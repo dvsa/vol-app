@@ -1,0 +1,32 @@
+{
+    // Mutation testing for the variation completion rules.
+    //
+    // Scoped to UpdateVariationCompletion and the rule classes moved out of it. It is a tool for
+    // this refactoring, not a check on the whole API, and it does not run in CI.
+    //
+    // Infection is not a dependency of this project. Install it outside the repository, then run
+    // it from app/api with pcov or Xdebug coverage enabled:
+    //
+    //   infection --threads=4
+    //
+    // Only lines that the tests execute are mutated. The reports are written to test/coverage/,
+    // which git ignores.
+    "source": {
+        "directories": [
+            "module/Api/src/Domain/CommandHandler/Application",
+            "module/Api/src/Service/Lva/Variation/Completion"
+        ]
+    },
+    "phpUnit": {
+        "configDir": "."
+    },
+    "testFrameworkExtraArgs": "--filter=UpdateVariationCompletion",
+    "logs": {
+        "text": "test/coverage/infection.log",
+        "summary": "test/coverage/infection-summary.log",
+        "json": "test/coverage/infection.json"
+    },
+    "mutators": {
+        "@default": true
+    }
+}
