@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Domain\AuthAwareTrait;
 use Dvsa\Olcs\Api\Domain\Service\VariationOperatingCentreHelper;
 use Dvsa\Olcs\Api\Domain\Service\UpdateOperatingCentreHelper;
 use Dvsa\Olcs\Api\Service\FinancialStandingHelperService;
+use Dvsa\Olcs\Api\Service\Lva\Variation\Completion\PsvVehicleSizeSections;
 use Dvsa\Olcs\Transfer\Command\Application\UpdateOperatingCentres as UpdateOperatingCentresCmd;
 use Psr\Container\ContainerInterface;
 
@@ -631,126 +632,15 @@ class UpdateVariationCompletion extends AbstractCommandHandler implements
 
     protected function updateRelatedVehiclesSizeSections(): void
     {
-        // If the section is no longer required then remove them
-        if (!$this->isPsv() || !$this->application->hasAuthChanged()) {
-            $allSections = [
-                'vehicles_size',
-                'psv_operate_large',
-                'psv_operate_small',
-                'psv_small_part_written',
-                'psv_small_conditions',
-                'psv_documentary_evidence_small',
-                'psv_documentary_evidence_large',
-                'psv_operate_novelty',
-                'psv_main_occupation_undertakings',
-            ];
+        $sections = PsvVehicleSizeSections::forVariation($this->application);
 
-            foreach ($allSections as $section) {
-                $this->markSectionUnchanged($section);
-            }
-
-            return;
-        }
-
-        $relatedSections = [];
-        $ignoredSections = [];
-
-        if ($this->application->isPsvVehicleSizeSmall()) {
-            $relatedSections = [
-                'psv_small_conditions',
-                'psv_documentary_evidence_small',
-                'psv_operate_novelty',
-            ];
-
-            $ignoredSections = [
-                'psv_operate_small',
-                'psv_operate_large',
-                'psv_small_part_written',
-                'psv_documentary_evidence_large',
-                'psv_main_occupation_undertakings',
-            ];
-        } elseif ($this->application->isPsvVehicleSizeMediumLarge()) {
-            $relatedSections = [
-                'psv_operate_large',
-                'psv_documentary_evidence_large',
-                'psv_operate_novelty',
-                'psv_main_occupation_undertakings',
-            ];
-
-            $ignoredSections = [
-                'psv_operate_small',
-                'psv_small_conditions',
-                'psv_documentary_evidence_small',
-                'psv_small_part_written',
-            ];
-        } elseif ($this->application->isPsvVehicleSizeBoth()) {
-            if ($this->application->isOperatingSmallPsvAsPartOfLarge()) {
-                $relatedSections = [
-                    'psv_operate_small',
-                    'psv_small_conditions',
-                    'psv_documentary_evidence_large',
-                    'psv_operate_novelty',
-                    'psv_small_part_written',
-                    'psv_main_occupation_undertakings',
-                ];
-
-                $ignoredSections = [
-                    'psv_operate_large',
-                    'psv_documentary_evidence_small',
-                ];
-            } elseif ($this->application->isPsvBothNotOperatingSmallPsvAsPartOfLarge()) {
-                $relatedSections = [
-                    'psv_operate_small',
-                    'psv_small_conditions',
-                    'psv_documentary_evidence_large',
-                    'psv_operate_novelty',
-                    'psv_documentary_evidence_small',
-                    'psv_main_occupation_undertakings',
-                ];
-
-                $ignoredSections = [
-                    'psv_operate_large',
-                    'psv_small_part_written',
-                ];
-            } else {
-                $relatedSections = [
-                    'psv_operate_small',
-                    'psv_documentary_evidence_large',
-                    'psv_operate_novelty',
-                    'psv_main_occupation_undertakings',
-                ];
-
-                $ignoredSections = [
-                    'psv_operate_large',
-                    'psv_small_part_written',
-                    'psv_small_conditions',
-                    'psv_documentary_evidence_small',
-                ];
-            }
-        }
-
-        //restricted licences have extra sections - in theory this doesn't matter for variations, but included to future-proof
-        if (!$this->application->isRestricted()) {
-            $restrictedOnlySections = [
-                'psv_main_occupation_undertakings',
-                'psv_documentary_evidence_large',
-            ];
-
-            foreach ($restrictedOnlySections as $restrictedOnlySection) {
-                if (($key = array_search($restrictedOnlySection, $relatedSections, true)) !== false) {
-                    unset($relatedSections[$key]);
-                    $ignoredSections[] = $restrictedOnlySection;
-                }
-            }
-        }
-
-        foreach ($relatedSections as $section) {
+        foreach ($sections->needed as $section) {
             if ($this->isUnchanged($section)) {
                 $this->markSectionRequired($section);
             }
         }
 
-        foreach ($ignoredSections as $section) {
+        foreach ($sections->notApplicable as $section) {
             $this->markSectionUnchanged($section);
         }
     }
