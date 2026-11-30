@@ -578,7 +578,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpPrinterLookupFilters')]
-    public function testHandleCommandInternalUserUsesFirstMatchingPrinterFilter(
+    public function testHandleCommandInternalUserFindsPrinterThroughEachFilter(
         bool $printerHasUser,
         bool $printerHasSubCategory
     ): void {

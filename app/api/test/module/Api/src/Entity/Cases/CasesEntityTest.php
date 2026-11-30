@@ -20,7 +20,6 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation as OrganisationEntity;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\Note\Note as NoteEntity;
 use Doctrine\Common\Collections\Criteria;
-use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Cases Entity Unit Tests
@@ -631,7 +630,7 @@ final class CasesEntityTest extends EntityTester
         $this->assertSame([$compliance], $sut->getComplianceComplaints()->getValues());
     }
 
-    #[Group('pins-current-behaviour')]
+    #[\PHPUnit\Framework\Attributes\Group('pins-current-behaviour')]
     public function testGetComplianceComplaintsIgnoresLoadedBooleans(): void
     {
         $sut = $this->entity;
@@ -653,7 +652,7 @@ final class CasesEntityTest extends EntityTester
         $this->assertSame([$environmental], $sut->getEnvironmentalComplaints()->getValues());
     }
 
-    #[Group('pins-current-behaviour')]
+    #[\PHPUnit\Framework\Attributes\Group('pins-current-behaviour')]
     public function testGetEnvironmentalComplaintsIgnoresLoadedBooleans(): void
     {
         $sut = $this->entity;

@@ -19,7 +19,6 @@ use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\Application\UndoGrant as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\Application\UndoCancelAllInterimFees as UndoCmd;
-use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Grant Goods Test
@@ -133,7 +132,7 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
         $this->assertEquals('Y', $task->getIsClosed());
     }
 
-    #[Group('pins-current-behaviour')]
+    #[\PHPUnit\Framework\Attributes\Group('pins-current-behaviour')]
     public function testHandleCommandDoesNotCloseALoadedTaskThatHoldsCategoryEntities(): void
     {
         $command = Cmd::create(['id' => 111]);
@@ -141,7 +140,10 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(222);
 
-        $task = new Task(new Category(), new SubCategory());
+        $task = new Task(
+            (new Category())->setId(Category::CATEGORY_APPLICATION),
+            (new SubCategory())->setId(Category::TASK_SUB_CATEGORY_APPLICATION_GRANT_FEE_DUE)
+        );
         $task->setIsClosed('N');
 
         $application = m::mock(ApplicationEntity::class)->makePartial();

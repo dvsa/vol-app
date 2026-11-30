@@ -131,7 +131,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpDuplicateVehicleRemovalDates')]
-    public function testHandleCommandMarksDuplicateVehicleRemovedOnlyWhenExistingOneIsStillSpecified(
+    public function testHandleCommandMarksDuplicateVehicleRemovedOnlyWhenExistingOneIsNotRemoved(
         ?string $existingRemovalDate,
         bool $expectRemoved
     ): void {
@@ -210,7 +210,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
     public static function dpDuplicateVehicleRemovalDates(): \Iterator
     {
-        yield 'existing vehicle still specified' => [null, true];
+        yield 'existing vehicle not removed' => [null, true];
         yield 'existing vehicle already removed' => ['2026-02-03T04:05:06+0000', false];
     }
 
