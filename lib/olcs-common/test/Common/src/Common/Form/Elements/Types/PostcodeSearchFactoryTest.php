@@ -8,15 +8,15 @@ use Common\Form\Elements\Types\PostcodeSearch;
 use Common\Form\Elements\Types\PostcodeSearchFactory;
 use Laminas\Form\Form;
 use Laminas\Form\FormElementManager;
-use Laminas\I18n\Translator\TranslatorInterface;
 use Laminas\ServiceManager\ServiceManager;
 use PHPUnit\Framework\TestCase;
+use Dvsa\Olcs\Utils\Translation\TranslatorDelegator as Translator;
 
 final class PostcodeSearchFactoryTest extends TestCase
 {
     public function testRegisteredFactoryInjectsTranslator(): void
     {
-        $translator = $this->createStub(TranslatorInterface::class);
+        $translator = $this->createStub(Translator::class);
         $translator->method('translate')->willReturnMap([
             ['postcode.type.home', 'default', null, 'home'],
             ['postcode.input', 'default', null, '%s address postcode'],
@@ -24,7 +24,7 @@ final class PostcodeSearchFactoryTest extends TestCase
             ['postcode.manual_entry', 'default', null, 'Enter %s address manually'],
         ]);
         $container = new ServiceManager();
-        $container->setService(TranslatorInterface::class, $translator);
+        $container->setService('translator', $translator);
         $config = require dirname(__DIR__, 7) . '/Common/config/module.config.php';
         self::assertSame(
             PostcodeSearchFactory::class,
