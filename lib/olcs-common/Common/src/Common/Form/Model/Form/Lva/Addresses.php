@@ -17,9 +17,7 @@ class Addresses
     #[Form\Name('correspondence_address')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
     #[Form\Options([
-        'input_label' => 'Correspondence address postcode',
-        'button_label' => 'Find correspondence address',
-        'manual_link_label' => 'Enter correspondence address manually',
+        'address_type' => 'postcode.type.correspondence',
     ])]
     public $correspondenceAddress;
 
@@ -36,9 +34,7 @@ class Addresses
     #[Form\Options([
         'label' => 'application_your-business_business-type.establishment.label',
         'hint' => 'application_your-business_business-type.establishment.hint',
-        'input_label' => 'Establishment address postcode',
-        'button_label' => 'Find establishment address',
-        'manual_link_label' => 'Enter establishment address manually',
+        'address_type' => 'postcode.type.establishment',
     ])]
     public $establishmentAddress;
 
@@ -50,9 +46,7 @@ class Addresses
     #[Form\Name('consultantAddress')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
     #[Form\Options([
-        'input_label' => 'Consultant address postcode',
-        'button_label' => 'Find consultant address',
-        'manual_link_label' => 'Enter consultant address manually',
+        'address_type' => 'postcode.type.consultant',
     ])]
     public $transportConsultantAddress;
 

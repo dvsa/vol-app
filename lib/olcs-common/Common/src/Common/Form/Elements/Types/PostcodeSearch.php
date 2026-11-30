@@ -10,6 +10,8 @@ namespace Common\Form\Elements\Types;
 
 use Common\Form\Element\OptionalSelect;
 use Laminas\Form\Fieldset;
+use Laminas\Form\FormInterface;
+use Laminas\I18n\Translator\TranslatorInterface;
 use Laminas\Form\Element\Text;
 use Laminas\Form\Element\Button;
 use Laminas\Form\Element\Select;
@@ -31,7 +33,7 @@ class PostcodeSearch extends Fieldset
      * @param null|int|string $name    Optional name for the element
      * @param array           $options Optional options for the element
      */
-    public function __construct($name = null, $options = [])
+    public function __construct(private readonly TranslatorInterface $translator, $name = null, $options = [])
     {
         parent::__construct($name, $options);
         $this->setAttribute('class', 'postcode-search');
@@ -51,7 +53,7 @@ class PostcodeSearch extends Fieldset
         $postcodeSearch->setOptions(
             [
                 'remove_if_readonly' => true,
-                'label' => 'Address postcode',
+                'label' => 'postcode.input',
                 'label_attributes' => [
                     'for' => $postcodeSearchId,
                 ],
@@ -60,7 +62,7 @@ class PostcodeSearch extends Fieldset
 
         $this->add($postcodeSearch);
 
-        $searchButton = new Button('search', ['label' => 'Find address']);
+        $searchButton = new Button('search', ['label' => 'postcode.find']);
         $searchButton->setAttributes(
             [
                 'type' => 'submit',
@@ -109,7 +111,7 @@ class PostcodeSearch extends Fieldset
         $manualLink->setValue(
             '<p class="govuk-visually-hidden hint govuk-hint postcode-connectionLost">%s</p><p class="hint govuk-hint"><a class="govuk-link" href=#>%s</a></p>'
         );
-        $manualLink->setTokens(['postcode.error.not-available', 'postcode.address.manual_entry']);
+        $manualLink->setTokens(['postcode.error.not-available', 'postcode.manual_entry']);
         $manualLink->setAttributes(
             [
                 'data-container-class' => 'js-visible'
@@ -120,14 +122,25 @@ class PostcodeSearch extends Fieldset
         $this->add($manualLink);
     }
 
-    public function setLabels(?string $inputLabel, ?string $buttonLabel, ?string $manualLinkLabel): void
+    #[\Override]
+    public function prepareElement(FormInterface $form): void
     {
-        $this->get('postcode')->setLabel($inputLabel ?? 'Address postcode');
-        $this->get('search')->setLabel($buttonLabel ?? 'Find address');
+        $type = $this->getOption('address_type');
+        $translatedType = $type === null || $type === '' ? '' : $this->translator->translate($type);
+
+        $this->get('postcode')->setLabel($this->formatLabel('postcode.input', $translatedType));
+        $this->get('search')->setLabel($this->formatLabel('postcode.find', $translatedType));
         $this->get('manual-link')->setTokens([
             'postcode.error.not-available',
-            $manualLinkLabel ?? 'postcode.address.manual_entry',
+            $this->formatLabel('postcode.manual_entry', $translatedType),
         ]);
+
+        parent::prepareElement($form);
+    }
+
+    private function formatLabel(string $key, string $type): string
+    {
+        return ucfirst(trim(preg_replace('/ {2,}/', ' ', sprintf($this->translator->translate($key), $type))));
     }
 
     /**

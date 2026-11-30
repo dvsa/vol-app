@@ -149,7 +149,8 @@ final class FormCollectionTest extends MockeryTestCase
      */
     public function testRenderForPostCodeElement(): void
     {
-        $this->element = new PostcodeSearch('postcode', ['wrapperElement' => 'div']);
+        $this->element = $this->postcodeSearch('postcode', ['wrapperElement' => 'div']);
+        $this->element->prepareElement(new Form());
 
         $viewHelper = $this->prepareViewHelper();
 
@@ -165,7 +166,7 @@ final class FormCollectionTest extends MockeryTestCase
 
     public function testRenderForPostCodeElementWithMessages(): void
     {
-        $this->element = new PostcodeSearch('postcode');
+        $this->element = $this->postcodeSearch('postcode');
         $this->element->setMessages(['Message']);
 
         $viewHelper = $this->prepareViewHelper(true);
@@ -179,8 +180,9 @@ final class FormCollectionTest extends MockeryTestCase
 
     public function testContextualPostcodeSearchHasVisibleLabelAndNoFieldset(): void
     {
-        $element = new PostcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
-        $element->setLabels('Home address postcode', 'Find home address', 'Enter home address manually');
+        $element = $this->postcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
+        $element->setOption('address_type', 'postcode.type.home');
+        $element->prepareElement(new Form());
         $element->setMessages(['Please enter a postcode']);
         $viewHelper = $this->prepareViewHelper(true);
         $viewHelper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($viewHelper->getView()));
@@ -205,7 +207,7 @@ final class FormCollectionTest extends MockeryTestCase
     {
         $form = new Form('test');
         $address = new Address('address');
-        $search = new PostcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
+        $search = $this->postcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
         $address->add($search);
         $form->add($address);
         $form->prepare();
@@ -222,6 +224,51 @@ final class FormCollectionTest extends MockeryTestCase
         self::assertSame(1, $xpath->query('//a[text()="Enter address manually"]')->length);
     }
 
+    public function testPostcodeSearchRendersTranslatedLabels(): void
+    {
+        $translations = [
+            [
+                'postcode.input' => '%s address postcode',
+                'postcode.find' => 'Find %s address',
+                'postcode.manual_entry' => 'Enter %s address manually',
+                'postcode.type.home' => 'home',
+            ],
+            [
+                'postcode.input' => 'Cod post y cyfeiriad %s',
+                'postcode.find' => "Dod o hyd i'r cyfeiriad %s",
+                'postcode.manual_entry' => 'Rhowch y cyfeiriad %s â llaw',
+                'postcode.type.home' => 'cartref',
+            ],
+        ];
+
+        foreach ($translations as $messages) {
+            $translator = m::mock(\Laminas\I18n\Translator\TranslatorInterface::class);
+            $translator->shouldReceive('translate')->andReturnUsing(
+                static fn($key) => $messages[$key] ?? $key
+            );
+            $helper = $this->prepareViewHelper(true);
+            $view = $helper->getView();
+            $view->plugin('translate')->setTranslator($translator);
+            $view->plugin('formbutton')->setTranslator($translator);
+            $row = (new \Common\Form\View\Helper\FormRow())->setView($view);
+            $row->setTranslator($translator);
+            $helper->setElementHelper($row);
+
+            $search = new PostcodeSearch($translator, 'searchPostcode', ['wrapperElement' => 'div']);
+            $search->setOption('address_type', 'postcode.type.home');
+            $search->prepareElement(new Form());
+            $markup = $helper($search, true);
+
+            $markup = html_entity_decode($markup, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            foreach (['postcode.input', 'postcode.find', 'postcode.manual_entry'] as $key) {
+                self::assertStringContainsString(
+                    ucfirst(sprintf($messages[$key], $messages['postcode.type.home'])),
+                    $markup
+                );
+            }
+        }
+    }
+
     public function testAddressFieldsetsRenderDistinctPostcodeSearchControls(): void
     {
         $form = new Form('test');
@@ -229,11 +276,9 @@ final class FormCollectionTest extends MockeryTestCase
         foreach ($types as $name) {
             $address = new Address($name, [
                 'label' => ucfirst($name) . ' address',
-                'input_label' => ucfirst($name) . ' address postcode',
-                'button_label' => 'Find ' . $name . ' address',
-                'manual_link_label' => 'Enter ' . $name . ' address manually',
+                'address_type' => 'postcode.type.' . $name,
             ]);
-            $address->add(new PostcodeSearch('searchPostcode', ['wrapperElement' => 'div']));
+            $address->add($this->postcodeSearch('searchPostcode', ['wrapperElement' => 'div']));
             $form->add($address);
         }
         $form->prepare();
@@ -260,7 +305,7 @@ final class FormCollectionTest extends MockeryTestCase
 
     public function testPostcodeInputDescribesFieldsetErrors(): void
     {
-        $element = new PostcodeSearch('lookup');
+        $element = $this->postcodeSearch('lookup');
         $element->setAttribute('id', 'address-lookup');
         $element->setMessages(['First error', 'Second error']);
         $postcode = $element->get('postcode');
@@ -282,7 +327,7 @@ final class FormCollectionTest extends MockeryTestCase
 
     public function testPostcodeInputWithoutErrorsPreservesDescriptions(): void
     {
-        $element = new PostcodeSearch('lookup');
+        $element = $this->postcodeSearch('lookup');
         $postcode = $element->get('postcode');
         $postcode->setAttribute('type', 'text');
         $postcode->setAttribute('aria-describedby', 'existing-hint');
@@ -300,9 +345,33 @@ final class FormCollectionTest extends MockeryTestCase
      *
      * @return FormCollectionViewHelper
      */
+    private function postcodeSearch(string $name, array $options = []): PostcodeSearch
+    {
+        return new PostcodeSearch($this->translator(), $name, $options);
+    }
+
+    private function translator(): Translator
+    {
+        $translator = m::mock(Translator::class)->makePartial();
+        $messages = [
+            'postcode.input' => '%s address postcode',
+            'postcode.find' => 'Find %s address',
+            'postcode.manual_entry' => 'Enter %s address manually',
+            'postcode.type.home' => 'home',
+            'postcode.type.work' => 'work',
+            'postcode.type.correspondence' => 'correspondence',
+            'postcode.type.establishment' => 'establishment',
+            'postcode.type.consultant' => 'consultant',
+        ];
+        $translator->shouldReceive('translate')->andReturnUsing(
+            static fn($key) => $messages[$key] ?? $key
+        );
+        return $translator;
+    }
+
     private function prepareViewHelper(bool $useCommonErrors = false)
     {
-        $translator = new Translator();
+        $translator = $this->translator();
         $translateHelper = new Translate();
         $translateHelper->setTranslator($translator);
 

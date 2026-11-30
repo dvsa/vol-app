@@ -680,6 +680,7 @@ return [
         ],
         'factories' => [
             DynamicSelect::class => DynamicSelectFactory::class,
+            \Common\Form\Elements\Types\PostcodeSearch::class => \Common\Form\Elements\Types\PostcodeSearchFactory::class,
             DynamicMultiCheckbox::class => DynamicMultiCheckboxFactory::class,
             DynamicRadio::class => DynamicRadioFactory::class,
             DynamicRadioHtml::class => DynamicRadioHtmlFactory::class,

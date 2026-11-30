@@ -22,17 +22,13 @@ class Address extends Fieldset
     public function prepareElement(FormInterface $form): void
     {
         if ($this->getLabel() === null || $this->getLabel() === '') {
-            $this->setLabel('Address');
+            $this->setLabel('postcode.address.legend');
         }
 
         if ($this->has('searchPostcode')) {
             $search = $this->get('searchPostcode');
             if ($search instanceof PostcodeSearch) {
-                $search->setLabels(
-                    $this->getOption('input_label'),
-                    $this->getOption('button_label'),
-                    $this->getOption('manual_link_label')
-                );
+                $search->setOption('address_type', $this->getOption('address_type'));
             }
         }
 

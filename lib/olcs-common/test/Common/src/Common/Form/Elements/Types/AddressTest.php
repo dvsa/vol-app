@@ -22,11 +22,9 @@ final class AddressTest extends TestCase
         foreach ($types as $name) {
             $address = new Address($name, [
                 'label' => ucfirst($name) . ' address',
-                'input_label' => ucfirst($name) . ' address postcode',
-                'button_label' => 'Find ' . $name . ' address',
-                'manual_link_label' => 'Enter ' . $name . ' address manually',
+                'address_type' => 'postcode.type.' . $name,
             ]);
-            $address->add(new PostcodeSearch('searchPostcode'));
+            $address->add(new PostcodeSearch(new \Laminas\I18n\Translator\Translator(), 'searchPostcode'));
             $form->add($address);
         }
 
@@ -34,12 +32,7 @@ final class AddressTest extends TestCase
 
         foreach ($types as $name) {
             $search = $form->get($name)->get('searchPostcode');
-            self::assertSame(ucfirst($name) . ' address postcode', $search->get('postcode')->getLabel());
-            self::assertSame('Find ' . $name . ' address', $search->get('search')->getLabel());
-            self::assertSame(
-                ['postcode.error.not-available', 'Enter ' . $name . ' address manually'],
-                $search->get('manual-link')->getTokens()
-            );
+            self::assertSame('postcode.type.' . $name, $search->getOption('address_type'));
         }
         self::assertNotSame(
             $form->get('home')->get('searchPostcode')->get('postcode')->getAttribute('id'),
@@ -47,29 +40,22 @@ final class AddressTest extends TestCase
         );
     }
 
-    public function testPartialLabelsUseDefaultsForUnspecifiedOptions(): void
-    {
-        $form = new Form('test');
-        $address = new Address('address', ['input_label' => 'postcode.translation.key']);
-        $address->add(new PostcodeSearch('searchPostcode'));
-        $form->add($address);
-        $form->prepare();
-
-        $search = $address->get('searchPostcode');
-        self::assertSame('postcode.translation.key', $search->get('postcode')->getLabel());
-        self::assertSame('Find address', $search->get('search')->getLabel());
-        self::assertSame(['postcode.error.not-available', 'Enter address manually'], $search->get('manual-link')->getTokens());
-    }
-
     public function testUnlabelledAddressGetsGenericLegendAndSearchLabels(): void
     {
         $form = new Form('test');
         $address = new Address('address');
-        $address->add(new PostcodeSearch('searchPostcode'));
+        $translator = $this->createStub(\Laminas\I18n\Translator\TranslatorInterface::class);
+        $translator->method('translate')->willReturnMap([
+            ['postcode.input', 'default', null, '%s address postcode'],
+            ['postcode.find', 'default', null, 'Find %s address'],
+            ['postcode.manual_entry', 'default', null, 'Enter %s address manually'],
+        ]);
+        $address->add(new PostcodeSearch($translator, 'searchPostcode'));
         $form->add($address);
         $form->prepare();
 
-        self::assertSame('Address', $address->getLabel());
+        self::assertSame('postcode.address.legend', $address->getLabel());
+        self::assertNull($address->get('searchPostcode')->getOption('address_type'));
         self::assertSame('Address postcode', $address->get('searchPostcode')->get('postcode')->getLabel());
         self::assertSame('Find address', $address->get('searchPostcode')->get('search')->getLabel());
         self::assertSame(

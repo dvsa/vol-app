@@ -21,9 +21,7 @@ class TransportManager
     #[Form\ComposedObject('Common\Form\Model\Fieldset\AddressOptional')]
     #[Form\Options([
         'label' => 'transport-manager-details-home-address',
-        'input_label' => 'Home address postcode',
-        'button_label' => 'Find home address',
-        'manual_link_label' => 'Enter home address manually',
+        'address_type' => 'postcode.type.home',
     ])]
     public $homeAddress = null;
 
@@ -31,9 +29,7 @@ class TransportManager
     #[Form\ComposedObject('Common\Form\Model\Fieldset\AddressOptional')]
     #[Form\Options([
         'label' => 'transport-manager-details-work-address',
-        'input_label' => 'Work address postcode',
-        'button_label' => 'Find work address',
-        'manual_link_label' => 'Enter work address manually',
+        'address_type' => 'postcode.type.work',
     ])]
     public $workAddress = null;
 

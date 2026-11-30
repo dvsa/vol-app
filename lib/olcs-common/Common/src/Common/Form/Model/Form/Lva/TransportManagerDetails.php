@@ -20,9 +20,7 @@ class TransportManagerDetails
     #[Form\Options([
         'label' => 'lva-tm-details-details-homeAddress',
         'label_attributes' => ['id' => 'homeAddress'],
-        'input_label' => 'Home address postcode',
-        'button_label' => 'Find home address',
-        'manual_link_label' => 'Enter home address manually',
+        'address_type' => 'postcode.type.home',
     ])]
     #[Form\Flags(['priority' => -20])]
     public $homeAddress;
@@ -31,9 +29,7 @@ class TransportManagerDetails
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
     #[Form\Options([
         'label' => 'lva-tm-details-details-workAddress',
-        'input_label' => 'Work address postcode',
-        'button_label' => 'Find work address',
-        'manual_link_label' => 'Enter work address manually',
+        'address_type' => 'postcode.type.work',
     ])]
     #[Form\Flags(['priority' => -30])]
     public $workAddress;
