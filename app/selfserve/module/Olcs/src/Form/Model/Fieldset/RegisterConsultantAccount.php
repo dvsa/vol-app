@@ -46,7 +46,7 @@ class RegisterConsultantAccount
     #[Form\Validator('Olcs\Form\Validator\UniqueConsultantDetails')]
     public $emailAddress = null;
 
-    #[Form\Attributes(['class' => 'long', 'autocomplete' => 'email'])]
+    #[Form\Attributes(['class' => 'long'])]
     #[Form\Options(['label' => 'confirm-email-address'])]
     #[Form\Type('Text')]
     #[Form\Filter('Laminas\Filter\StringTrim')]

@@ -40,7 +40,7 @@ class OperatorRegistration
     #[Form\Validator('Common\Form\Elements\Validators\EmailConfirm', options: ['token' => 'emailConfirm'])]
     public $emailAddress = null;
 
-    #[Form\Attributes(['class' => 'long', 'autocomplete' => 'email'])]
+    #[Form\Attributes(['class' => 'long'])]
     #[Form\Options(['label' => 'confirm-email-address'])]
     #[Form\Type('Text')]
     #[Form\Filter('Laminas\Filter\StringTrim')]

@@ -33,7 +33,7 @@ class MyDetails extends Base
     #[Form\Validator('Common\Form\Elements\Validators\EmailConfirm', options: ['token' => 'emailConfirm'])]
     public $emailAddress = null;
 
-    #[Form\Attributes(['class' => 'long', 'autocomplete' => 'email'])]
+    #[Form\Attributes(['class' => 'long'])]
     #[Form\Options(['label' => 'confirm-email-address', 'error-message' => 'myDetails_emailConfirms-error'])]
     #[Form\Type('Text')]
     #[Form\Filter('Laminas\Filter\StringTrim')]
