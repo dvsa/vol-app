@@ -18,20 +18,6 @@ use Laminas\Form\FormInterface;
  */
 class Address extends Fieldset
 {
-    public const TYPE_HOME = 'home';
-    public const TYPE_WORK = 'work';
-    public const TYPE_CORRESPONDENCE = 'correspondence';
-    public const TYPE_ESTABLISHMENT = 'establishment';
-    public const TYPE_CONSULTANT = 'consultant';
-
-    public const VALID_TYPES = [
-        self::TYPE_HOME,
-        self::TYPE_WORK,
-        self::TYPE_CORRESPONDENCE,
-        self::TYPE_ESTABLISHMENT,
-        self::TYPE_CONSULTANT,
-    ];
-
     #[\Override]
     public function prepareElement(FormInterface $form): void
     {
@@ -39,11 +25,14 @@ class Address extends Fieldset
             $this->setLabel('Address');
         }
 
-        $type = $this->getOption('address_type');
         if ($this->has('searchPostcode')) {
             $search = $this->get('searchPostcode');
             if ($search instanceof PostcodeSearch) {
-                $search->setAddressType($type);
+                $search->setLabels(
+                    $this->getOption('input_label'),
+                    $this->getOption('button_label'),
+                    $this->getOption('manual_link_label')
+                );
             }
         }
 

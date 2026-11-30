@@ -2,7 +2,6 @@
 
 namespace Olcs\Form\Model\Form;
 
-use Common\Form\Elements\Types\Address;
 use Laminas\Form\Annotation as Form;
 
 /**
@@ -20,12 +19,22 @@ class TransportManager
 
     #[Form\Name('home-address')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\AddressOptional')]
-    #[Form\Options(['label' => 'transport-manager-details-home-address', 'address_type' => Address::TYPE_HOME])]
+    #[Form\Options([
+        'label' => 'transport-manager-details-home-address',
+        'input_label' => 'Home address postcode',
+        'button_label' => 'Find home address',
+        'manual_link_label' => 'Enter home address manually',
+    ])]
     public $homeAddress = null;
 
     #[Form\Name('work-address')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\AddressOptional')]
-    #[Form\Options(['label' => 'transport-manager-details-work-address', 'address_type' => Address::TYPE_WORK])]
+    #[Form\Options([
+        'label' => 'transport-manager-details-work-address',
+        'input_label' => 'Work address postcode',
+        'button_label' => 'Find work address',
+        'manual_link_label' => 'Enter work address manually',
+    ])]
     public $workAddress = null;
 
     #[Form\Name('form-actions')]

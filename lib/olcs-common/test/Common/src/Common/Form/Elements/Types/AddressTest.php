@@ -18,15 +18,21 @@ final class AddressTest extends TestCase
     public function testPreparingAddressesConfiguresTheirPostcodeSearches(): void
     {
         $form = new Form('test');
-        foreach (Address::VALID_TYPES as $name) {
-            $address = new Address($name, ['label' => ucfirst($name) . ' address', 'address_type' => $name]);
+        $types = ['home', 'work', 'correspondence', 'establishment', 'consultant'];
+        foreach ($types as $name) {
+            $address = new Address($name, [
+                'label' => ucfirst($name) . ' address',
+                'input_label' => ucfirst($name) . ' address postcode',
+                'button_label' => 'Find ' . $name . ' address',
+                'manual_link_label' => 'Enter ' . $name . ' address manually',
+            ]);
             $address->add(new PostcodeSearch('searchPostcode'));
             $form->add($address);
         }
 
         $form->prepare();
 
-        foreach (Address::VALID_TYPES as $name) {
+        foreach ($types as $name) {
             $search = $form->get($name)->get('searchPostcode');
             self::assertSame(ucfirst($name) . ' address postcode', $search->get('postcode')->getLabel());
             self::assertSame('Find ' . $name . ' address', $search->get('search')->getLabel());
@@ -41,16 +47,18 @@ final class AddressTest extends TestCase
         );
     }
 
-    public function testUnsupportedAddressTypeIsRejected(): void
+    public function testPartialLabelsUseDefaultsForUnspecifiedOptions(): void
     {
         $form = new Form('test');
-        $address = new Address('address', ['address_type' => 'other']);
+        $address = new Address('address', ['input_label' => 'postcode.translation.key']);
         $address->add(new PostcodeSearch('searchPostcode'));
         $form->add($address);
-
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Unsupported address type: other');
         $form->prepare();
+
+        $search = $address->get('searchPostcode');
+        self::assertSame('postcode.translation.key', $search->get('postcode')->getLabel());
+        self::assertSame('Find address', $search->get('search')->getLabel());
+        self::assertSame(['postcode.error.not-available', 'Enter address manually'], $search->get('manual-link')->getTokens());
     }
 
     public function testUnlabelledAddressGetsGenericLegendAndSearchLabels(): void

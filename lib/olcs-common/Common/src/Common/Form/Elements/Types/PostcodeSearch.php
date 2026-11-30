@@ -51,7 +51,7 @@ class PostcodeSearch extends Fieldset
         $postcodeSearch->setOptions(
             [
                 'remove_if_readonly' => true,
-                'label' => 'Postcode search',
+                'label' => 'Address postcode',
                 'label_attributes' => [
                     'for' => $postcodeSearchId,
                 ],
@@ -120,16 +120,14 @@ class PostcodeSearch extends Fieldset
         $this->add($manualLink);
     }
 
-    public function setAddressType(?string $type): void
+    public function setLabels(?string $inputLabel, ?string $buttonLabel, ?string $manualLinkLabel): void
     {
-        if ($type !== null && !in_array($type, Address::VALID_TYPES, true)) {
-            throw new \InvalidArgumentException(sprintf('Unsupported address type: %s', $type));
-        }
-
-        $address = $type === null ? 'address' : $type . ' address';
-        $this->get('postcode')->setLabel(ucfirst($address) . ' postcode');
-        $this->get('search')->setLabel('Find ' . $address);
-        $this->get('manual-link')->setTokens(['postcode.error.not-available', 'Enter ' . $address . ' manually']);
+        $this->get('postcode')->setLabel($inputLabel ?? 'Address postcode');
+        $this->get('search')->setLabel($buttonLabel ?? 'Find address');
+        $this->get('manual-link')->setTokens([
+            'postcode.error.not-available',
+            $manualLinkLabel ?? 'postcode.address.manual_entry',
+        ]);
     }
 
     /**

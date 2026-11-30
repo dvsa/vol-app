@@ -157,7 +157,7 @@ final class FormCollectionTest extends MockeryTestCase
 
         $this->expectOutputRegex(
             '/^<div class="postcode-search" data-group="postcode">'
-            . '<label for=\"postcodeInput([0-9]+)\">Postcode search<\/label>'
+            . '<label for=\"postcodeInput([0-9]+)\">Address postcode<\/label>'
             . '<label for=\"selectAddress([0-9]+)\">postcode.select_address.label<\/label>'
             . '<\/div>$/'
         );
@@ -180,7 +180,7 @@ final class FormCollectionTest extends MockeryTestCase
     public function testContextualPostcodeSearchHasVisibleLabelAndNoFieldset(): void
     {
         $element = new PostcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
-        $element->setAddressType(Address::TYPE_HOME);
+        $element->setLabels('Home address postcode', 'Find home address', 'Enter home address manually');
         $element->setMessages(['Please enter a postcode']);
         $viewHelper = $this->prepareViewHelper(true);
         $viewHelper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($viewHelper->getView()));
@@ -225,15 +225,21 @@ final class FormCollectionTest extends MockeryTestCase
     public function testAddressFieldsetsRenderDistinctPostcodeSearchControls(): void
     {
         $form = new Form('test');
-        foreach (Address::VALID_TYPES as $name) {
-            $address = new Address($name, ['label' => ucfirst($name) . ' address', 'address_type' => $name]);
+        $types = ['home', 'work', 'correspondence', 'establishment', 'consultant'];
+        foreach ($types as $name) {
+            $address = new Address($name, [
+                'label' => ucfirst($name) . ' address',
+                'input_label' => ucfirst($name) . ' address postcode',
+                'button_label' => 'Find ' . $name . ' address',
+                'manual_link_label' => 'Enter ' . $name . ' address manually',
+            ]);
             $address->add(new PostcodeSearch('searchPostcode', ['wrapperElement' => 'div']));
             $form->add($address);
         }
         $form->prepare();
         $helper = $this->prepareViewHelper(true);
         $markup = '';
-        foreach (Address::VALID_TYPES as $name) {
+        foreach ($types as $name) {
             $markup .= $helper($form->get($name));
         }
 
@@ -241,8 +247,8 @@ final class FormCollectionTest extends MockeryTestCase
         $document->loadHTML($markup);
         $xpath = new \DOMXPath($document);
 
-        self::assertSame(count(Address::VALID_TYPES), $xpath->query('//fieldset')->length);
-        foreach (Address::VALID_TYPES as $type) {
+        self::assertSame(count($types), $xpath->query('//fieldset')->length);
+        foreach ($types as $type) {
             $name = ucfirst($type);
             $fieldset = $xpath->query('//fieldset[legend="' . $name . ' address"]')->item(0);
             self::assertNotNull($fieldset);

@@ -2,7 +2,6 @@
 
 namespace Common\Form\Model\Form\Lva;
 
-use Common\Form\Elements\Types\Address;
 use Laminas\Form\Annotation as Form;
 
 #[Form\Options(['prefer_form_input_filter' => true])]
@@ -18,13 +17,24 @@ class TransportManagerDetails
 
     #[Form\Name('homeAddress')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
-    #[Form\Options(['label' => 'lva-tm-details-details-homeAddress', 'label_attributes' => ['id' => 'homeAddress'], 'address_type' => Address::TYPE_HOME])]
+    #[Form\Options([
+        'label' => 'lva-tm-details-details-homeAddress',
+        'label_attributes' => ['id' => 'homeAddress'],
+        'input_label' => 'Home address postcode',
+        'button_label' => 'Find home address',
+        'manual_link_label' => 'Enter home address manually',
+    ])]
     #[Form\Flags(['priority' => -20])]
     public $homeAddress;
 
     #[Form\Name('workAddress')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
-    #[Form\Options(['label' => 'lva-tm-details-details-workAddress', 'address_type' => Address::TYPE_WORK])]
+    #[Form\Options([
+        'label' => 'lva-tm-details-details-workAddress',
+        'input_label' => 'Work address postcode',
+        'button_label' => 'Find work address',
+        'manual_link_label' => 'Enter work address manually',
+    ])]
     #[Form\Flags(['priority' => -30])]
     public $workAddress;
 

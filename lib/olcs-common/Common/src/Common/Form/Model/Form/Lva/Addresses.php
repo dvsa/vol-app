@@ -2,7 +2,6 @@
 
 namespace Common\Form\Model\Form\Lva;
 
-use Common\Form\Elements\Types\Address;
 use Laminas\Form\Annotation as Form;
 
 #[Form\Options(['prefer_form_input_filter' => true])]
@@ -17,7 +16,11 @@ class Addresses
 
     #[Form\Name('correspondence_address')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
-    #[Form\Options(['address_type' => Address::TYPE_CORRESPONDENCE])]
+    #[Form\Options([
+        'input_label' => 'Correspondence address postcode',
+        'button_label' => 'Find correspondence address',
+        'manual_link_label' => 'Enter correspondence address manually',
+    ])]
     public $correspondenceAddress;
 
     #[Form\Name('contact')]
@@ -30,7 +33,13 @@ class Addresses
 
     #[Form\Name('establishment_address')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\AddressOptional')]
-    #[Form\Options(['label' => 'application_your-business_business-type.establishment.label', 'hint' => 'application_your-business_business-type.establishment.hint', 'address_type' => Address::TYPE_ESTABLISHMENT])]
+    #[Form\Options([
+        'label' => 'application_your-business_business-type.establishment.label',
+        'hint' => 'application_your-business_business-type.establishment.hint',
+        'input_label' => 'Establishment address postcode',
+        'button_label' => 'Find establishment address',
+        'manual_link_label' => 'Enter establishment address manually',
+    ])]
     public $establishmentAddress;
 
     #[Form\Name('consultant')]
@@ -40,7 +49,11 @@ class Addresses
 
     #[Form\Name('consultantAddress')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
-    #[Form\Options(['address_type' => Address::TYPE_CONSULTANT])]
+    #[Form\Options([
+        'input_label' => 'Consultant address postcode',
+        'button_label' => 'Find consultant address',
+        'manual_link_label' => 'Enter consultant address manually',
+    ])]
     public $transportConsultantAddress;
 
     #[Form\Name('consultantContact')]
