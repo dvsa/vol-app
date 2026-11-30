@@ -3,6 +3,7 @@
 namespace Olcs\FormService\Form\Lva\People\SoleTrader;
 
 use Common\FormService\Form\Lva\People\SoleTrader\ApplicationSoleTrader as CommonApplicationSoleTrader;
+use Olcs\Form\Traits\Autocomplete;
 use Olcs\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Laminas\Form\Form;
 
@@ -30,7 +31,7 @@ class ApplicationSoleTrader extends CommonApplicationSoleTrader
         $form = parent::alterForm($form, $params);
 
         if ($params['location'] === 'external') {
-            $this->addSoleTraderAutocomplete($form);
+            $this->addPersonAutocomplete($form->get('data'));
         }
 
         if ($params['canModify'] === false) {

@@ -20,6 +20,7 @@ use Dvsa\Olcs\Transfer\Command;
 use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use LmcRbacMvc\Service\AuthorizationService;
+use Olcs\Form\Traits\Autocomplete;
 
 /**
  * Abstract Transport Managers Controller
@@ -29,6 +30,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 abstract class AbstractTransportManagersController extends CommonAbstractTmController
 {
     use GenericUpload;
+    use Autocomplete;
 
     public const TYPE_OTHER_LICENCE = 'OtherLicences';
     public const TYPE_PREVIOUS_CONVICTION = 'PreviousConvictions';
@@ -210,9 +212,7 @@ abstract class AbstractTransportManagersController extends CommonAbstractTmContr
         $details = $form->get('details');
         $details->get('emailAddress')->setAttribute('autocomplete', 'email');
         $birthDate = $details->get('birthDate');
-        $birthDate->getDayElement()->setAttribute('autocomplete', 'bday-day');
-        $birthDate->getMonthElement()->setAttribute('autocomplete', 'bday-month');
-        $birthDate->getYearElement()->setAttribute('autocomplete', 'bday-year');
+        $this->addBirthDateAutocomplete($birthDate);
 
         $homeAddress = $form->get('homeAddress');
         foreach (
