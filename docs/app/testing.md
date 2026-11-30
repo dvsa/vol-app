@@ -461,19 +461,19 @@ REGENERATE_SCHEMA_DRIFT_BASELINE=1 vendor/bin/phpunit \
 
 An in-memory `Criteria` filter (`$collection->matching($criteria)` on a list
 that is already loaded) can read a field of each record in two ways: by calling
-its getter, or by reading the stored property. From version 3, doctrine/collections always
-reads the stored property, and our `Criteria` filters are being moved to that
-way of reading (VOL-7595).
+its getter, or by reading the stored property. From version 3,
+doctrine/collections always reads the stored property, and our `Criteria`
+filters are being moved to that way of reading (VOL-7595).
 
 `app/api/test/module/Api/src/Entity/GetterReadsStoredValueTest.php` checks that
 the two reads give the same value for every mapped field of every entity, with
 the property untouched, set to representative values and set to null. Where the
-two reads agree, moving a filter to the stored read cannot change which records it
-returns. It lives
-in the normal unit suite, so it runs on every PR. Four fields are listed as
-known differences:
+two reads agree on those values, moving a filter to the stored read does not
+change which records it returns. It lives in the normal unit suite, so it runs
+on every PR. Four fields are listed as known differences:
 
-- `DocumentAnalysis::$token`: the getter returns `''` when nothing is stored.
+- `DocumentAnalysis::$token`: a loaded row holds a stream and the getter
+  returns its bytes as a string, or `''` when nothing is stored.
 - `BusRegSearchView::$isTxcApp`: the `bool` return type converts 0/1 and throws
   on null.
 - `BusRegSearchView::$organisationId`: there is no getter.

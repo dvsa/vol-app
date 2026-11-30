@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Entity;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Dvsa\OlcsTest\Support\DoctrineMetadata;
 use Dvsa\OlcsTest\Support\EntityFieldReads;
 use PHPUnit\Framework\TestCase;
 
@@ -20,7 +21,7 @@ class GetterReadsStoredValueTest extends TestCase
     #[\Ergebnis\PHPUnit\SlowTestDetector\Attribute\MaximumDuration(5000)]
     public function testGetterAndStoredValueAgreeForEveryMappedField(): void
     {
-        $entityManager = require __DIR__ . '/../../../../../phpstan-object-manager.php';
+        $entityManager = DoctrineMetadata::entityManager();
 
         $comparisons = 0;
         $differing = [];
@@ -78,14 +79,14 @@ class GetterReadsStoredValueTest extends TestCase
                     }
 
                     try {
-                        $viaGetter = EntityFieldReads::viaGetter($entity, $name);
-                    } catch (\Throwable $e) {
-                        $viaGetter = $e;
-                    }
-                    try {
                         $stored = EntityFieldReads::stored($entity, $name);
                     } catch (\Throwable $e) {
                         $stored = $e;
+                    }
+                    try {
+                        $viaGetter = EntityFieldReads::viaGetter($entity, $name);
+                    } catch (\Throwable $e) {
+                        $viaGetter = $e;
                     }
 
                     $comparisons++;
