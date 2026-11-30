@@ -120,15 +120,16 @@ class PostcodeSearch extends Fieldset
         $this->add($manualLink);
     }
 
-    public function setAddressType(string $type): void
+    public function setAddressType(?string $type): void
     {
-        if (!in_array($type, [Address::TYPE_HOME, Address::TYPE_WORK], true)) {
+        if ($type !== null && !in_array($type, Address::VALID_TYPES, true)) {
             throw new \InvalidArgumentException(sprintf('Unsupported address type: %s', $type));
         }
 
-        $this->get('postcode')->setLabel(ucfirst($type) . ' address postcode');
-        $this->get('search')->setLabel('Find ' . $type . ' address');
-        $this->get('manual-link')->setTokens(['postcode.error.not-available', 'Enter ' . $type . ' address manually']);
+        $address = $type === null ? 'address' : $type . ' address';
+        $this->get('postcode')->setLabel(ucfirst($address) . ' postcode');
+        $this->get('search')->setLabel('Find ' . $address);
+        $this->get('manual-link')->setTokens(['postcode.error.not-available', 'Enter ' . $address . ' manually']);
     }
 
     /**

@@ -18,7 +18,7 @@ final class AddressTest extends TestCase
     public function testPreparingAddressesConfiguresTheirPostcodeSearches(): void
     {
         $form = new Form('test');
-        foreach ([Address::TYPE_HOME, Address::TYPE_WORK] as $name) {
+        foreach (Address::VALID_TYPES as $name) {
             $address = new Address($name, ['label' => ucfirst($name) . ' address', 'address_type' => $name]);
             $address->add(new PostcodeSearch('searchPostcode'));
             $form->add($address);
@@ -26,7 +26,7 @@ final class AddressTest extends TestCase
 
         $form->prepare();
 
-        foreach ([Address::TYPE_HOME, Address::TYPE_WORK] as $name) {
+        foreach (Address::VALID_TYPES as $name) {
             $search = $form->get($name)->get('searchPostcode');
             self::assertSame(ucfirst($name) . ' address postcode', $search->get('postcode')->getLabel());
             self::assertSame('Find ' . $name . ' address', $search->get('search')->getLabel());
@@ -62,10 +62,10 @@ final class AddressTest extends TestCase
         $form->prepare();
 
         self::assertSame('Address', $address->getLabel());
-        self::assertSame('Postcode search', $address->get('searchPostcode')->get('postcode')->getLabel());
+        self::assertSame('Address postcode', $address->get('searchPostcode')->get('postcode')->getLabel());
         self::assertSame('Find address', $address->get('searchPostcode')->get('search')->getLabel());
         self::assertSame(
-            ['postcode.error.not-available', 'postcode.address.manual_entry'],
+            ['postcode.error.not-available', 'Enter address manually'],
             $address->get('searchPostcode')->get('manual-link')->getTokens()
         );
     }

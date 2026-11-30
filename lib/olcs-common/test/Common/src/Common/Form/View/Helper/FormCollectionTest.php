@@ -201,28 +201,54 @@ final class FormCollectionTest extends MockeryTestCase
         self::assertSame(1, $xpath->query('//a[text()="Enter home address manually"]')->length);
     }
 
+    public function testUntypedAddressRendersGenericPostcodeSearchLabels(): void
+    {
+        $form = new Form('test');
+        $address = new Address('address');
+        $search = new PostcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
+        $address->add($search);
+        $form->add($address);
+        $form->prepare();
+        $helper = $this->prepareViewHelper(true);
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($helper->getView()));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($address));
+        $xpath = new \DOMXPath($document);
+        $id = $search->get('postcode')->getAttribute('id');
+
+        self::assertSame(1, $xpath->query('//label[@for="' . $id . '" and text()="Address postcode"]')->length);
+        self::assertSame(1, $xpath->query('//button[text()="Find address"]')->length);
+        self::assertSame(1, $xpath->query('//a[text()="Enter address manually"]')->length);
+    }
+
     public function testAddressFieldsetsRenderDistinctPostcodeSearchControls(): void
     {
         $form = new Form('test');
-        foreach ([Address::TYPE_HOME, Address::TYPE_WORK] as $name) {
+        foreach (Address::VALID_TYPES as $name) {
             $address = new Address($name, ['label' => ucfirst($name) . ' address', 'address_type' => $name]);
             $address->add(new PostcodeSearch('searchPostcode', ['wrapperElement' => 'div']));
             $form->add($address);
         }
         $form->prepare();
         $helper = $this->prepareViewHelper(true);
+        $markup = '';
+        foreach (Address::VALID_TYPES as $name) {
+            $markup .= $helper($form->get($name));
+        }
 
         $document = new \DOMDocument();
-        $document->loadHTML($helper($form->get('home')) . $helper($form->get('work')));
+        $document->loadHTML($markup);
         $xpath = new \DOMXPath($document);
 
-        self::assertSame(2, $xpath->query('//fieldset')->length);
-        foreach (['Home', 'Work'] as $name) {
+        self::assertSame(count(Address::VALID_TYPES), $xpath->query('//fieldset')->length);
+        foreach (Address::VALID_TYPES as $type) {
+            $name = ucfirst($type);
             $fieldset = $xpath->query('//fieldset[legend="' . $name . ' address"]')->item(0);
             self::assertNotNull($fieldset);
             self::assertSame(1, $xpath->query('.//label[text()="' . $name . ' address postcode"]', $fieldset)->length);
-            self::assertSame(1, $xpath->query('.//button[text()="Find ' . strtolower($name) . ' address"]', $fieldset)->length);
-            self::assertSame(1, $xpath->query('.//a[text()="Enter ' . strtolower($name) . ' address manually"]', $fieldset)->length);
+            self::assertSame(1, $xpath->query('.//button[text()="Find ' . $type . ' address"]', $fieldset)->length);
+            self::assertSame(1, $xpath->query('.//a[text()="Enter ' . $type . ' address manually"]', $fieldset)->length);
         }
     }
 

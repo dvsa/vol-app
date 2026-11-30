@@ -207,7 +207,9 @@
           }
         ],
         "type": "\\Common\\Form\\Elements\\Types\\Address",
-        "options": []
+        "options": {
+          "address_type": "correspondence"
+        }
       }
     },
     {
@@ -523,7 +525,8 @@
         "type": "\\Common\\Form\\Elements\\Types\\Address",
         "options": {
           "label": "application_your-business_business-type.establishment.label",
-          "hint": "application_your-business_business-type.establishment.hint"
+          "hint": "application_your-business_business-type.establishment.hint",
+          "address_type": "establishment"
         }
       }
     },
@@ -755,7 +758,9 @@
           }
         ],
         "type": "\\Common\\Form\\Elements\\Types\\Address",
-        "options": []
+        "options": {
+          "address_type": "consultant"
+        }
       }
     },
     {

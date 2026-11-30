@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CommonTest\Form\Elements\Types;
 
+use Common\Form\Elements\Types\Address;
 use Common\Form\Elements\Types\PostcodeSearch;
 use DMS\PHPUnitExtensions\ArraySubset\Assert;
 use Laminas\Form\Element\Text;
@@ -39,6 +40,20 @@ final class PostcodeTest extends \PHPUnit\Framework\TestCase
         $this->assertNotEquals(
             $sut1->get('postcode')->getAttributes()['id'],
             $sut2->get('postcode')->getAttributes()['id']
+        );
+    }
+
+    public function testNullAddressTypeResetsContextualLabels(): void
+    {
+        $search = new PostcodeSearch('searchPostcode');
+        $search->setAddressType(Address::TYPE_HOME);
+        $search->setAddressType(null);
+
+        self::assertSame('Address postcode', $search->get('postcode')->getLabel());
+        self::assertSame('Find address', $search->get('search')->getLabel());
+        self::assertSame(
+            ['postcode.error.not-available', 'Enter address manually'],
+            $search->get('manual-link')->getTokens()
         );
     }
 

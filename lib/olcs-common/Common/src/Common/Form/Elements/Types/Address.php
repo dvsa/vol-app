@@ -20,6 +20,17 @@ class Address extends Fieldset
 {
     public const TYPE_HOME = 'home';
     public const TYPE_WORK = 'work';
+    public const TYPE_CORRESPONDENCE = 'correspondence';
+    public const TYPE_ESTABLISHMENT = 'establishment';
+    public const TYPE_CONSULTANT = 'consultant';
+
+    public const VALID_TYPES = [
+        self::TYPE_HOME,
+        self::TYPE_WORK,
+        self::TYPE_CORRESPONDENCE,
+        self::TYPE_ESTABLISHMENT,
+        self::TYPE_CONSULTANT,
+    ];
 
     #[\Override]
     public function prepareElement(FormInterface $form): void
@@ -29,7 +40,7 @@ class Address extends Fieldset
         }
 
         $type = $this->getOption('address_type');
-        if ($type !== null && $this->has('searchPostcode')) {
+        if ($this->has('searchPostcode')) {
             $search = $this->get('searchPostcode');
             if ($search instanceof PostcodeSearch) {
                 $search->setAddressType($type);
