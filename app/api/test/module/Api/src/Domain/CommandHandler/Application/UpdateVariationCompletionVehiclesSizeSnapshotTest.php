@@ -60,6 +60,36 @@ final class UpdateVariationCompletionVehiclesSizeSnapshotTest extends AbstractCo
         'PsvMainOccupationUndertakings',
     ];
 
+    /**
+     * The facts that handleCommand() and the vehicle size rules read. Each fact lists its possible values
+     * under the words used for it in a scenario name. The keys are the parameters of
+     * outcomeOfSavingVehiclesSize(), and the order here is the order of the snapshot file.
+     */
+    private const array FACTS = [
+        'operatorType' => [
+            'PSV' => Licence::LICENCE_CATEGORY_PSV,
+            'goods' => Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
+        ],
+        'authorityChanged' => ['changed' => true, 'not changed' => false],
+        'size' => [
+            'small' => Application::PSV_VEHICLE_SIZE_SMALL,
+            'medium/large' => Application::PSV_VEHICLE_SIZE_MEDIUM_LARGE,
+            'both' => Application::PSV_VEHICLE_SIZE_BOTH,
+            'not answered' => null,
+        ],
+        'smallInLargeFleet' => ['yes' => 'Y', 'no' => 'N', 'not answered' => null],
+        'licenceType' => [
+            'restricted' => Licence::LICENCE_TYPE_RESTRICTED,
+            'standard national' => Licence::LICENCE_TYPE_STANDARD_NATIONAL,
+        ],
+        'previousStatus' => [
+            'unchanged' => Application::VARIATION_STATUS_UNCHANGED,
+            'requires attention' => Application::VARIATION_STATUS_REQUIRES_ATTENTION,
+            'updated' => Application::VARIATION_STATUS_UPDATED,
+        ],
+        'isCaseworker' => ['operator' => false, 'caseworker' => true],
+    ];
+
     private bool $isCaseworker = false;
 
     #[\Override]
@@ -106,60 +136,59 @@ final class UpdateVariationCompletionVehiclesSizeSnapshotTest extends AbstractCo
     }
 
     /**
-     * Every combination of the facts that handleCommand() and the vehicle size rules read
+     * Every combination of the facts, named in words
      *
-     * @return iterable<string, array{string, bool, ?string, ?string, string, int, bool}>
+     * @return iterable<string, array<string, mixed>> scenario name => arguments of outcomeOfSavingVehiclesSize()
      */
     private static function scenarios(): iterable
     {
-        $operatorTypes = [Licence::LICENCE_CATEGORY_PSV => 'PSV', Licence::LICENCE_CATEGORY_GOODS_VEHICLE => 'goods'];
-        $sizes = [
-            Application::PSV_VEHICLE_SIZE_SMALL => 'small',
-            Application::PSV_VEHICLE_SIZE_MEDIUM_LARGE => 'medium/large',
-            Application::PSV_VEHICLE_SIZE_BOTH => 'both',
-            '' => 'not answered',
-        ];
-        $smallInLargeFleet = ['Y' => 'yes', 'N' => 'no', '' => 'not answered'];
-        $licenceTypes = [
-            Licence::LICENCE_TYPE_RESTRICTED => 'restricted',
-            Licence::LICENCE_TYPE_STANDARD_NATIONAL => 'standard national',
-        ];
+        foreach (self::combinationsOf(self::FACTS) as $words) {
+            $name = sprintf(
+                '%s, %s, authority %s, size: %s, small vehicles in a large fleet: %s, '
+                . 'size sections were %s, saved by %s',
+                $words['operatorType'],
+                $words['licenceType'],
+                $words['authorityChanged'],
+                $words['size'],
+                $words['smallInLargeFleet'],
+                $words['previousStatus'],
+                $words['isCaseworker']
+            );
 
-        foreach ($operatorTypes as $operatorType => $operatorTypeName) {
-            foreach ([true, false] as $authorityChanged) {
-                foreach ($sizes as $size => $sizeName) {
-                    foreach ($smallInLargeFleet as $answer => $answerName) {
-                        foreach ($licenceTypes as $licenceType => $licenceTypeName) {
-                            foreach (self::STATUS_NAMES as $previousStatus => $previousStatusName) {
-                                foreach ([false => 'operator', true => 'caseworker'] as $isCaseworker => $user) {
-                                    $name = sprintf(
-                                        '%s, %s, authority %s, size: %s, small vehicles in a large fleet: %s, '
-                                        . 'size sections were %s, saved by %s',
-                                        $operatorTypeName,
-                                        $licenceTypeName,
-                                        $authorityChanged ? 'changed' : 'not changed',
-                                        $sizeName,
-                                        $answerName,
-                                        $previousStatusName,
-                                        $user
-                                    );
+            $facts = [];
 
-                                    yield $name => [
-                                        $operatorType,
-                                        $authorityChanged,
-                                        $size ?: null,
-                                        $answer ?: null,
-                                        $licenceType,
-                                        $previousStatus,
-                                        (bool) $isCaseworker,
-                                    ];
-                                }
-                            }
-                        }
-                    }
+            foreach ($words as $fact => $word) {
+                $facts[$fact] = self::FACTS[$fact][$word];
+            }
+
+            yield $name => $facts;
+        }
+    }
+
+    /**
+     * One choice from each list, in every possible combination. The first list changes slowest.
+     *
+     * @param array<string, array<string, mixed>> $lists
+     *
+     * @return list<array<string, string>> for each combination: list name => the key chosen from that list
+     */
+    private static function combinationsOf(array $lists): array
+    {
+        $combinations = [[]];
+
+        foreach ($lists as $name => $list) {
+            $longer = [];
+
+            foreach ($combinations as $combination) {
+                foreach (array_keys($list) as $choice) {
+                    $longer[] = $combination + [$name => $choice];
                 }
             }
+
+            $combinations = $longer;
         }
+
+        return $combinations;
     }
 
     /**
