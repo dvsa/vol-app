@@ -1,0 +1,20 @@
+<?php
+$cookieAnalytics = $this->placeholder('cookieAnalytics')->getValue();
+if (!$cookieAnalytics) {
+    return;
+}
+
+$cfg = $this->config();
+
+$googleTag = (isset($cfg['google-tag']) ? $cfg['google-tag'] : null);
+if (empty($googleTag)) {
+    return;
+}
+?>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?php echo $googleTag['id']; ?>&gtm_auth=<?php echo trim($googleTag['gtm_auth']); ?>&gtm_preview=<?php echo trim($googleTag['gtm_preview']); ?>&gtm_cookies_win=x"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
