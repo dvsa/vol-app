@@ -52,7 +52,8 @@
             "spec": {
               "name": "emailAddress",
               "attributes": {
-                "class": "long"
+                "class": "long",
+                "autocomplete": "email"
               },
               "options": {
                 "label": "email-address",

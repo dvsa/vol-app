@@ -8,6 +8,7 @@ use Common\FormService\FormServiceManager;
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Lva\PeopleLvaService;
 use LmcRbacMvc\Service\AuthorizationService;
+use Olcs\Form\Traits\Autocomplete;
 
 /**
  * Variation SoleTrader
@@ -16,6 +17,8 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 class VariationSoleTrader extends CommonVariationSoleTrader
 {
+    use Autocomplete;
+
     protected FormHelperService $formHelper;
     protected AuthorizationService $authService;
     protected PeopleLvaService $peopleLvaService;
@@ -42,6 +45,10 @@ class VariationSoleTrader extends CommonVariationSoleTrader
     public function alterForm($form, array $params)
     {
         $form = parent::alterForm($form, $params);
+
+        if ($params['location'] === 'external') {
+            $this->addPersonAutocomplete($form->get('data'));
+        }
 
         $this->removeStandardFormActions($form);
 
