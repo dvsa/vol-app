@@ -1,0 +1,177 @@
+name: Cognito User Refresh
+
+permissions:
+  id-token: write
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: Target AWS account
+        required: true
+        type: choice
+        options:
+          - nonprod
+          - prod
+      environment:
+        description: Target environment
+        required: true
+        type: choice
+        options:
+          - dev
+          - int
+          - reg
+          - prep
+          - prod
+      dry_run:
+        description: Preview missing users without creating them
+        required: true
+        type: boolean
+        default: true
+
+concurrency:
+  group: cognito-refresh-${{ inputs.account }}-${{ inputs.environment }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-west-1
+  AWS_PAGER: ""
+
+jobs:
+  refresh-cognito:
+    name: Diff and refresh Cognito users
+    environment: ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Validate target environment
+        shell: bash
+        env:
+          ACCOUNT: ${{ inputs.account }}
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          set -euo pipefail
+          case "${ACCOUNT}/${ENVIRONMENT}" in
+            nonprod/dev|nonprod/int|nonprod/reg|prod/prep|prod/prod) ;;
+            prod/*)
+              echo "Production Cognito refreshes are restricted to prep or prod." >&2
+              exit 1
+              ;;
+            nonprod/*)
+              echo "Non-production Cognito refreshes are restricted to dev, int, or reg." >&2
+              exit 1
+              ;;
+            *)
+              echo "Unsupported account/environment pair: ${ACCOUNT}/${ENVIRONMENT}." >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ inputs.account == 'prod' && vars.ACCOUNT_PROD_TF_OIDC_ROLE || vars.ACCOUNT_NONPROD_TF_OIDC_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Submit AWS Batch job
+        id: submit-job
+        shell: bash
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+
+          case "${ENVIRONMENT}" in
+            dev) PLATFORM_ENV=dev REGION=eu-west-1 ;;
+            int) PLATFORM_ENV=qa REGION=eu-west-1 ;;
+            reg) PLATFORM_ENV=reg REGION=eu-west-1 ;;
+            prep) PLATFORM_ENV=prodsupp REGION=eu-west-1 ;;
+            prod) PLATFORM_ENV=app REGION=eu-west-1 ;;
+            *) echo "Unsupported environment: ${ENVIRONMENT}" >&2; exit 1 ;;
+          esac
+
+          BATCH_QUEUE="vol-app-${ENVIRONMENT}-default"
+          BATCH_JOB_DEF="vol-app-${ENVIRONMENT}-data-refresh"
+          OVERRIDES=$(jq -nc \
+            --arg env "${PLATFORM_ENV}" \
+            --arg region "${REGION}" \
+            --arg dryrun "${DRY_RUN}" \
+            '{"command":["/mnt/data/scripts/data_refresh/data_refresh.sh",$env,$region,$dryrun]}')
+
+          JOB_ID=$(aws batch submit-job \
+            --job-name "cognito-refresh-${ENVIRONMENT}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --job-queue "${BATCH_QUEUE}" \
+            --job-definition "${BATCH_JOB_DEF}" \
+            --container-overrides "${OVERRIDES}" \
+            --scheduling-priority-override 1 \
+            --share-identifier volapp \
+            --query jobId --output text)
+
+          echo "job_id=${JOB_ID}" >> "${GITHUB_OUTPUT}"
+          echo "Submitted ${JOB_ID} to ${BATCH_QUEUE} using ${BATCH_JOB_DEF}."
+
+      - name: Wait for job completion
+        id: check-status
+        timeout-minutes: 360
+        shell: bash
+        run: |
+          set -euo pipefail
+          JOB_ID='${{ steps.submit-job.outputs.job_id }}'
+
+          while true; do
+            STATUS=$(aws batch describe-jobs --jobs "${JOB_ID}" --query 'jobs[0].status' --output text)
+            echo "Job status: ${STATUS}"
+
+            if [[ "${STATUS}" == "SUCCEEDED" ]]; then
+              echo "status=${STATUS}" >> "${GITHUB_OUTPUT}"
+              break
+            fi
+
+            if [[ "${STATUS}" == "FAILED" ]]; then
+              REASON=$(aws batch describe-jobs --jobs "${JOB_ID}" --query 'jobs[0].statusReason' --output text)
+              echo "status=${STATUS}" >> "${GITHUB_OUTPUT}"
+              echo "Job failed: ${REASON}" >&2
+              exit 1
+            fi
+
+            sleep 30
+          done
+
+      - name: Get job logs
+        if: always()
+        shell: bash
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          set -euo pipefail
+          JOB_ID='${{ steps.submit-job.outputs.job_id }}'
+          LOG_STREAM=$(aws batch describe-jobs --jobs "${JOB_ID}" \
+            --query 'jobs[0].container.logStreamName' --output text)
+
+          if [[ -n "${LOG_STREAM}" && "${LOG_STREAM}" != "None" ]]; then
+            aws logs get-log-events \
+              --log-group-name "/aws/batch/vol-app-${ENVIRONMENT}-data-refresh" \
+              --log-stream-name "${LOG_STREAM}" \
+              --query 'events[*].message' --output text || true
+          else
+            echo "No log stream available."
+          fi
+
+      - name: Summary
+        if: always()
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          {
+            echo "## Cognito refresh summary"
+            echo "- Environment: \`${ENVIRONMENT}\`"
+            echo "- Dry run: \`${DRY_RUN}\`"
+            echo "- Existing Cognito users are preserved"
+            echo "- Only users missing from Cognito are created"
+            echo "- Job ID: \`${{ steps.submit-job.outputs.job_id }}\`"
+            echo "- Status: \`${{ steps.check-status.outputs.status }}\`"
+          } >> "${GITHUB_STEP_SUMMARY}"

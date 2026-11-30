@@ -1,138 +1,105 @@
 #!/opt/venv/bin/python
 
-import sys
-import boto3
-import botocore
-import string
-import random
+import argparse
 import csv
-import json
+import random
 import re
-import os
+import string
 
-emailRegex = re.compile(r'^([A-Za-z0-9]+[.-_])*[A-Za-z0-9]+@[A-Za-z0-9-]+(\.[A-Z|a-z]{2,})+$')
+import boto3
 
-# ${userPoolId}" "${params.Region}" ${environment} ${known_password_id} ${env.default_email} [csv_file]
-userPoolId = sys.argv[1]
-region = sys.argv[2]
-environment = sys.argv[3].lower()
-knownPasswordId = sys.argv[4]
-defaultEmail = sys.argv[5]
-csvFile = sys.argv[6] if len(sys.argv) > 6 else f"users-{environment}.txt"
+EMAIL_REGEX = re.compile(r'^([A-Za-z0-9]+[.-_])*[A-Za-z0-9]+@[A-Za-z0-9-]+(\.[A-Z|a-z]{2,})+$')
 
-# Aligned with expected environments in wrapper/S3/process
-allowed_environments = ["dev", "reg", "da", "qa", "demo", "prodsupp", "int", "pp", "app"]
-if environment not in allowed_environments:
-    raise Exception(f"Unrecognized environment: {environment}. Allowed: {allowed_environments}")
 
-userPoolUsers = []
-csvFileUsers = []
-
-uatUsersCsvFile = "/tmp/uat-users.txt"
-
-def get_known_password(environment_key, secretId, region):
-    client = boto3.client('secretsmanager', region_name=region)
-    response = client.get_secret_value(SecretId=secretId)
-    secrets = json.loads(response['SecretString'])
-    key = environment_key + "_known_password"
-    return secrets[key]
-
-def get_user_pool_users(userPoolId, region):
+def get_user_pool_users(client, user_pool_id):
     users = []
-    justUserNames = []
-    client = boto3.client('cognito-idp', region_name=region)
-    next_page = None
-    kwargs = {'UserPoolId': userPoolId}
-    users_remain = True
-    while users_remain:
-        if next_page:
-            kwargs['PaginationToken'] = next_page
-        response = client.list_users(**kwargs)
-        users.extend(response['Users'])
-        next_page = response.get('PaginationToken', None)
-        users_remain = next_page is not None
-    for user in users:
-        justUserNames.append(user['Username'])
-    return justUserNames
+    pagination_token = None
 
-def get_csv_file_users(csvFile):
-    with open(csvFile, 'r') as csvfile:
-        csvUsers = list(csv.reader(csvfile, delimiter='|'))
-    return csvUsers
+    while True:
+        kwargs = {'UserPoolId': user_pool_id}
+        if pagination_token:
+            kwargs['PaginationToken'] = pagination_token
+
+        response = client.list_users(**kwargs)
+        users.extend(response.get('Users', []))
+        pagination_token = response.get('PaginationToken')
+        if not pagination_token:
+            break
+
+    return {user['Username'].lower() for user in users}
+
+
+def get_database_users(csv_file):
+    users = {}
+    with open(csv_file, 'r', encoding='utf-8') as handle:
+        for row in csv.reader(handle, delimiter='|'):
+            if not row:
+                continue
+
+            username = row[0].strip().lower()
+            if not username:
+                continue
+
+            email = row[1].strip() if len(row) > 1 else ''
+            users[username] = email
+
+    return users
+
 
 def get_random_password():
-    letters_lower = string.ascii_lowercase
-    letters_upper = string.ascii_uppercase
-    numbers = string.digits
-    # 10 upper and lower letters
-    randomPassword = ''.join(random.choice(letters_lower) for i in range(5))
-    randomPassword = randomPassword + ''.join(random.choice(letters_upper) for i in range(5))
-    # 10 numbers
-    randomPassword = randomPassword + ''.join(random.choice(numbers) for i in range(10))
-    # and shuffle them
-    randomPassword = ''.join(random.sample(randomPassword, len(randomPassword)))
-    return randomPassword
+    lower = ''.join(random.choice(string.ascii_lowercase) for _ in range(5))
+    upper = ''.join(random.choice(string.ascii_uppercase) for _ in range(5))
+    numbers = ''.join(random.choice(string.digits) for _ in range(10))
+    characters = lower + upper + numbers
+    return ''.join(random.sample(characters, len(characters)))
 
-def load_users_into_pool(csvFileUsers, userPoolUsers, userPoolId, secretKnownPassword, defaultEmail, permanent):
-    client = boto3.client('cognito-idp', region_name=region)
-    # Each line seems to be [0]=username, [1]=email
-    for user in csvFileUsers:
-        if user[0].lower() in userPoolUsers:
-            print("Found user " + user[0].lower() + ", resetting password to known default")
-        else:
-            randomPassword = get_random_password()
-            print("Adding user " + user[0].lower())
-            if user[1] == "" or not re.fullmatch(emailRegex, user[1]):
-                print("User " + user[0].lower() + " has no email address or is invalid - using " + defaultEmail)
-                user[1] = defaultEmail
 
-            client.admin_create_user(
-                UserPoolId=userPoolId,
-                Username=user[0].lower(),
-                UserAttributes=[
-                    {'Name': 'email', 'Value': user[1]},
-                    {'Name': 'email_verified', 'Value': 'true'}
-                ],
-                TemporaryPassword=randomPassword,
-                MessageAction='SUPPRESS'
-            )
-        if secretKnownPassword == "random":
-            randomPassword = get_random_password()
-            knownPassword = randomPassword
-        else:
-            knownPassword = secretKnownPassword
+def main():
+    parser = argparse.ArgumentParser(description='Create database users missing from a Cognito user pool')
+    parser.add_argument('user_pool_id')
+    parser.add_argument('region')
+    parser.add_argument('environment')
+    parser.add_argument('known_password_id')
+    parser.add_argument('default_email')
+    parser.add_argument('csv_file')
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args()
 
-        client.admin_set_user_password(
-            UserPoolId=userPoolId,
-            Username=user[0].lower(),
-            Password=knownPassword,
-            Permanent=permanent
+    client = boto3.client('cognito-idp', region_name=args.region)
+    database_users = get_database_users(args.csv_file)
+    cognito_users = get_user_pool_users(client, args.user_pool_id)
+    missing_users = sorted(set(database_users) - cognito_users)
+
+    print(f'Database users: {len(database_users)}')
+    print(f'Cognito users: {len(cognito_users)}')
+    print(f'Missing users: {len(missing_users)}')
+
+    if args.dry_run:
+        for username in missing_users:
+            print(f'CREATE {username}')
+        print('Dry run: no users created')
+        return
+
+    for username in missing_users:
+        email = database_users[username]
+        if not email or not re.fullmatch(EMAIL_REGEX, email):
+            print(f'{username}: invalid or missing email; using {args.default_email}')
+            email = args.default_email
+
+        print(f'Creating user {username}')
+        client.admin_create_user(
+            UserPoolId=args.user_pool_id,
+            Username=username,
+            UserAttributes=[
+                {'Name': 'email', 'Value': email},
+                {'Name': 'email_verified', 'Value': 'true'}
+            ],
+            TemporaryPassword=get_random_password(),
+            MessageAction='SUPPRESS'
         )
 
-userPoolUsers = get_user_pool_users(userPoolId, region)
-csvFileUsers = get_csv_file_users(csvFile)
+    print(f'Created {len(missing_users)} users')
 
-# Logic for handling each environment, as expected by your wrapper and deployment process
-if environment in ["dev", "reg", "da", "qa", "demo", "prodsupp"]:
-    csvUatFileUsers = get_csv_file_users(uatUsersCsvFile)
-    knownPassword = get_known_password(environment, knownPasswordId, region)
-    # int needs known passwords for users
-    load_users_into_pool(csvFileUsers, userPoolUsers, userPoolId, knownPassword, defaultEmail, True)
-    # Reload the user pool now it has the DB extracted users in it
-    userPoolUsers = get_user_pool_users(userPoolId, region)
-    # And known passwords for UAT testers
-    load_users_into_pool(csvUatFileUsers, userPoolUsers, userPoolId, knownPassword, defaultEmail, True)
 
-if environment == "pp":
-    csvUatFileUsers = get_csv_file_users(uatUsersCsvFile)
-    knownPassword = get_known_password(environment, knownPasswordId, region)
-    # pp needs random passwords for users
-    load_users_into_pool(csvFileUsers, userPoolUsers, userPoolId, "random", defaultEmail, True)
-    # Reload the user pool now it has the DB extracted users in it
-    userPoolUsers = get_user_pool_users(userPoolId, region)
-    # But known passwords for UAT testers
-    load_users_into_pool(csvUatFileUsers, userPoolUsers, userPoolId, knownPassword, defaultEmail, True)
-
-if environment == "app":
-    # app just needs to load users with random password, but be in non-permanent mode to force reset password
-    load_users_into_pool(csvFileUsers, userPoolUsers, userPoolId, "random", defaultEmail, False)
+if __name__ == '__main__':
+    main()
