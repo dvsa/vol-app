@@ -96,8 +96,7 @@
             "spec": {
               "name": "emailConfirm",
               "attributes": {
-                "class": "long",
-                "autocomplete": "email"
+                "class": "long"
               },
               "options": {
                 "label": "confirm-email-address"
