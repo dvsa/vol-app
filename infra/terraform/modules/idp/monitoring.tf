@@ -9,11 +9,10 @@ locals {
 }
 
 # EventBridge log targets must be named /aws/events/*.
-#checkov:skip=CKV_AWS_158: This EventBridge log group intentionally uses the default AWS-managed log encryption, in line with the other IDP log groups.
-#checkov:skip=CKV_AWS_338: This application log group intentionally retains logs for 30 days to limit operational log storage.
 resource "aws_cloudwatch_log_group" "document_triggers" {
+  #checkov:skip=CKV_AWS_158: This EventBridge log group intentionally uses the default AWS-managed log encryption, in line with the other IDP log groups.
   name              = "/aws/events/${local.name_prefix}-document-triggers"
-  retention_in_days = 30
+  retention_in_days = 365
 }
 
 # EventBridge writes to CloudWatch Logs via a resource policy, not a role.
