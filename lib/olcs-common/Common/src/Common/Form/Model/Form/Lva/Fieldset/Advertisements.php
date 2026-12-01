@@ -15,6 +15,7 @@ class Advertisements
     public $radio;
 
     #[Form\ComposedObject('\Common\Form\Model\Form\Lva\Fieldset\AdvertisementsAdPlacedNow')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $adPlacedContent;
 
     #[Form\Attributes(['data-container-class' => 'ad-upload-later'])]

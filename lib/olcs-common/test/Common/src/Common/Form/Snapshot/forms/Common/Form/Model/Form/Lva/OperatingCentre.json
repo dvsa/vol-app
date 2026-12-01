@@ -372,7 +372,8 @@
                       "render_delimiters": false,
                       "fieldset-attributes": {
                         "id": "adPlacedDate_day"
-                      }
+                      },
+                      "fieldsetClass": "date adPlacedDate"
                     },
                     "type": "DateSelect"
                   }
@@ -453,13 +454,17 @@
                       "label": "application_operating-centres_authorisation-sub-action.advertisements.file",
                       "label_attributes": {
                         "class": "form-element__label"
-                      }
+                      },
+                      "wrapperElement": "div",
+                      "label-as-heading": true
                     }
                   }
                 }
               ],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           }
         ],

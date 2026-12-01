@@ -293,6 +293,62 @@ final class FormCollectionTest extends MockeryTestCase
         self::assertSame(1, $xpath->query('//a[text()="Enter address manually"]')->length);
     }
 
+    public function testAdvertContentUsesContainersAndKeepsDateFieldset(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\OperatingCentre::class
+            )
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'advertisements'
+        ));
+        $spec['elements'] = [];
+        unset($spec['input_filter']);
+        $elements = new \Laminas\Form\FormElementManager(new \Laminas\ServiceManager\ServiceManager());
+        $elements->setAlias('DateSelect', \Common\Form\Elements\Custom\DateSelect::class);
+        $elements->setInvokableClass(
+            \Common\Form\Elements\Custom\DateSelect::class,
+            \Common\Form\Elements\Custom\DateSelect::class
+        );
+        $form = (new \Laminas\Form\Factory($elements))->createForm($spec);
+        $form->prepare();
+        $content = $form->get('advertisements')->get('adPlacedContent');
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $plugins = $view->getHelperPluginManager();
+        $plugins->setService('formfile', new Helper\FormFile());
+        $plugins->setService('formhidden', new Helper\FormHidden());
+        $plugins->setService('forminput', new Helper\FormInput());
+        $plugins->setService('form', new Helper\Form());
+        $dateHelper = new \Common\Form\View\Helper\FormDateSelect();
+        $dateHelper->setView($view);
+        $dateHelper->setTranslator($this->translator());
+        $plugins->setService('formdateselect', $dateHelper);
+        $row = new \Common\Form\View\Helper\FormRow();
+        $row->setView($view);
+        $row->setTranslator($this->translator());
+        $helper->setElementHelper($row);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($content, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//div[@data-group="advertisements[adPlacedContent]"]')->length);
+        self::assertSame(1, $xpath->query('//div[@class="file-uploader"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset[contains(@class, "file-uploader")] | //div/legend')->length);
+        self::assertSame(1, $xpath->query('//div[@class="file-uploader"]/h2')->length);
+        self::assertSame(1, $xpath->query('//fieldset[.//input[@id="adPlacedDate_day"]]')->length);
+        self::assertSame(1, $xpath->query('//div[@class="file-uploader"]//input[@type="file"]')->length);
+        self::assertSame(1, $xpath->query('//fieldset[@class="date adPlacedDate"]/legend')->length);
+
+        $content->get('adPlacedDate')->setMessages(['dateMissing' => 'Enter a date']);
+        $document->loadHTML($helper($content, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//div[@class="validation-wrapper"]//fieldset[@class="date adPlacedDate"]/legend')->length);
+    }
+
     public function testPostcodeSearchRendersTranslatedLabels(): void
     {
         $translations = [
