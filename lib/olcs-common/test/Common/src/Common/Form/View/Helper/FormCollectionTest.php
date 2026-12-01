@@ -140,6 +140,62 @@ final class FormCollectionTest extends MockeryTestCase
         $this->assertStringStartsWith('<div ', $markup);
     }
 
+    public function testOperatingCentreGroupsOnlyVehicleNumbers(): void
+    {
+        $builder = new \Laminas\Form\Annotation\AttributeBuilder();
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            $builder->getFormSpecification(\Common\Form\Model\Form\Lva\OperatingCentre::class)
+        );
+        self::assertSame(
+            ['address', 'data', 'advertDetails', 'advertisements', 'form-actions'],
+            array_column(array_column($spec['fieldsets'], 'spec'), 'name')
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => in_array($item['spec']['name'], ['data', 'advertDetails'], true)
+        ));
+        $spec['elements'] = [];
+        $spec['input_filter'] = array_intersect_key($spec['input_filter'], array_flip(['data', 'advertDetails']));
+        $form = (new \Laminas\Form\Factory())->createForm($spec);
+        $form->get('advertDetails')->get('guidance')->setValue('<div class="newspaper-advert">Advert guidance</div>');
+        $form->prepare();
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->setResolver(new \Laminas\View\Resolver\TemplatePathStack([
+            'script_paths' => [__DIR__ . '/../../../../../../../Common/view'],
+        ]));
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $view->getHelperPluginManager()->setService('formLabel', (new Helper\FormLabel())->setView($view));
+        $view->getHelperPluginManager()->setService(
+            'formcheckbox',
+            (new \Common\Form\View\Helper\FormCheckbox(new Helper\FormCheckbox()))->setView($view)
+        );
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+        $markup = $helper($form->get('data')) . $helper($form->get('advertDetails'));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//fieldset[@data-group="data"]//input[@name="data[noOfVehiclesRequired]"]')->length);
+        self::assertSame(1, $xpath->query('//fieldset[@data-group="data"]//input[@name="data[noOfTrailersRequired]"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset[@data-group="data"]//*[@class="newspaper-advert" or @id="permission"]')->length);
+        self::assertSame(1, $xpath->query('//fieldset[@data-group="data"]/following-sibling::div[@data-group="advertDetails"]//*[@class="newspaper-advert"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-group="advertDetails"]//input[@id="permission"]')->length);
+
+        $form->setData([
+            'data' => ['noOfVehiclesRequired' => '1', 'noOfTrailersRequired' => '0'],
+            'advertDetails' => ['permission' => ['permission' => 'N']],
+        ]);
+        self::assertFalse($form->isValid());
+        self::assertNotEmpty($form->getMessages()['advertDetails']['permission']['permission']);
+        $form->setData([
+            'data' => ['noOfVehiclesRequired' => '1', 'noOfTrailersRequired' => '0'],
+            'advertDetails' => ['permission' => ['permission' => 'Y']],
+        ]);
+        self::assertTrue($form->isValid(), var_export($form->getMessages(), true));
+    }
+
     /**
      * @outputBuffering disabled
      */

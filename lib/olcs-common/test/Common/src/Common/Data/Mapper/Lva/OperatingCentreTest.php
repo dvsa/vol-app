@@ -46,6 +46,8 @@ final class OperatingCentreTest extends MockeryTestCase
             'data' => [
                 'noOfVehiclesRequired' => 10,
                 'noOfTrailersRequired' => 11,
+            ],
+            'advertDetails' => [
                 'permission' => [
                     'permission' => 13,
                 ]
@@ -94,7 +96,6 @@ final class OperatingCentreTest extends MockeryTestCase
     /**
      * @return \Iterator<(int | string), array<array<(array<(array<string> | int | string)> | int | string)>>>
      *
-     * @psalm-return list{list{array{version: 1, address: array{foo: 'bar'}, data: array{noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: array{permission: 'Y'}}, advertisements: array{radio: 'adPlaced', adPlacedContent: array{adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01'}}}, array{version: 1, address: array{foo: 'bar'}, noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: 'Y', adPlaced: 1, adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01', taIsOverridden: 'N'}}, list{array{version: 1, address: array{foo: 'bar'}, data: array{noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: array{permission: 'Y'}}, advertisements: array{radio: 'adSendByPost', adPlacedContent: array{adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01'}}}, array{version: 1, address: array{foo: 'bar'}, noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: 'Y', adPlaced: 0, adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01', taIsOverridden: 'N'}}, list{array{version: 1, address: array{foo: 'bar'}, data: array{noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: array{permission: 'Y'}}, advertisements: array{radio: 'adPlacedLater', adPlacedContent: array{adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01'}}}, array{version: 1, address: array{foo: 'bar'}, noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: 'Y', adPlaced: 2, adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01', taIsOverridden: 'N'}}}
      */
     public static function mapFromFormProvider(): \Iterator
     {
@@ -105,6 +106,8 @@ final class OperatingCentreTest extends MockeryTestCase
                 'data' => [
                     'noOfVehiclesRequired' => 10,
                     'noOfTrailersRequired' => 11,
+                ],
+                'advertDetails' => [
                     'permission' => [
                         'permission' => 'Y'
                     ]
@@ -137,6 +140,8 @@ final class OperatingCentreTest extends MockeryTestCase
                 'data' => [
                     'noOfVehiclesRequired' => 10,
                     'noOfTrailersRequired' => 11,
+                ],
+                'advertDetails' => [
                     'permission' => [
                         'permission' => 'Y'
                     ]
@@ -185,6 +190,8 @@ final class OperatingCentreTest extends MockeryTestCase
                 'noOfTrailersRequired' => [
                     'bar2'
                 ],
+            ],
+            'advertDetails' => [
                 'permission' => [
                     'permission' => [
                         'bar6'

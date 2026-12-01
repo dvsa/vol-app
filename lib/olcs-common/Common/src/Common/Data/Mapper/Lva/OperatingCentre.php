@@ -43,10 +43,8 @@ class OperatingCentre implements MapperInterface
             'data' => [
                 'noOfVehiclesRequired' => $data['noOfVehiclesRequired'],
                 'noOfTrailersRequired' => $data['noOfTrailersRequired'],
-                'permission' => [
-                    'permission' => $data['permission']
-                ],
             ],
+            'advertDetails' => ['permission' => ['permission' => $data['permission']]],
             'operatingCentre' => $data['operatingCentre'],
             'address' => $data['operatingCentre']['address'],
             'advertisements' => [
@@ -107,8 +105,8 @@ class OperatingCentre implements MapperInterface
             }
         }
 
-        if (isset($data['data']['permission']['permission'])) {
-            $mappedData['permission'] = $data['data']['permission']['permission'];
+        if (isset($data['advertDetails']['permission']['permission'])) {
+            $mappedData['permission'] = $data['advertDetails']['permission']['permission'];
         }
 
         return $mappedData;
@@ -221,7 +219,7 @@ class OperatingCentre implements MapperInterface
 
         if (isset($errors['permission'])) {
             foreach ($errors['permission'] as $message) {
-                $formMessages['data']['permission']['permission'][] = $message;
+                $formMessages['advertDetails']['permission']['permission'][] = $message;
             }
 
             unset($errors['permission']);

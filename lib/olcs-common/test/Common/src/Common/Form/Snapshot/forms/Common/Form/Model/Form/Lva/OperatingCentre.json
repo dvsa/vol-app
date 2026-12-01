@@ -210,7 +210,21 @@
                 "error-message": "Your total number of trailers"
               }
             }
-          },
+          }
+        ],
+        "fieldsets": [],
+        "type": "Laminas\\Form\\Fieldset",
+        "options": {
+          "label": "application_operating-centres_authorisation-sub-action.data"
+        }
+      }
+    },
+    {
+      "flags": [],
+      "spec": {
+        "name": "advertDetails",
+        "attributes": [],
+        "elements": [
           {
             "flags": [],
             "spec": {
@@ -258,7 +272,7 @@
         ],
         "type": "Laminas\\Form\\Fieldset",
         "options": {
-          "label": "application_operating-centres_authorisation-sub-action.data"
+          "wrapperElement": "div"
         }
       }
     },

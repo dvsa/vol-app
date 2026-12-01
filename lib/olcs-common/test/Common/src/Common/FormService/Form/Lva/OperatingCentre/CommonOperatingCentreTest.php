@@ -105,15 +105,20 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $permission = m::mock(ElementInterface::class);
 
         $dataFieldset = m::mock(Fieldset::class);
-        $dataFieldset
-            ->shouldReceive('get')
-            ->with('permission')
+        $this->form->shouldReceive('get')
+            ->with('advertDetails')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(Fieldset::class)
                     ->shouldReceive('get')
                     ->with('permission')
-                    ->andReturn($permission)
-                    ->once()
+                    ->andReturn(
+                        m::mock(ElementInterface::class)
+                            ->shouldReceive('get')
+                            ->with('permission')
+                            ->andReturn($permission)
+                            ->once()
+                            ->getMock()
+                    )
                     ->getMock()
             );
 
@@ -130,7 +135,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('alterElementLabel')
             ->once()
             ->shouldReceive('remove')
-            ->with($this->form, 'data->guidance')
+            ->with($this->form, 'advertDetails->guidance')
             ->once()
             ->shouldReceive('remove')
             ->with($dataFieldset, '-psv', FormHelperService::ALTER_LABEL_APPEND)
