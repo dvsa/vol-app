@@ -14,17 +14,6 @@
           {
             "flags": [],
             "spec": {
-              "name": "rows",
-              "attributes": {
-                "required": "required",
-                "value": ""
-              },
-              "type": "Hidden"
-            }
-          },
-          {
-            "flags": [],
-            "spec": {
               "name": "table",
               "options": {
                 "label": "row"
@@ -40,6 +29,16 @@
                 "value": ""
               },
               "type": "\\Common\\Form\\Elements\\InputFilters\\NoRender"
+            }
+          },
+          {
+            "flags": [],
+            "spec": {
+              "name": "rows",
+              "attributes": {
+                "value": ""
+              },
+              "type": "Hidden"
             }
           },
           {
@@ -95,7 +94,8 @@
                   "class": "legend"
                 },
                 "hint": "markup-traffic-area-help",
-                "hint-position": "below"
+                "hint-position": "below",
+                "label-as-heading": true
               }
             }
           },
@@ -168,7 +168,9 @@
               "options": {
                 "label": "application_operating-centres_authorisation.data.totAuthHgvVehiclesFieldset.hgvs-label",
                 "hint": "markup-operating-centres-authorisation",
-                "hint-position": "below"
+                "hint-position": "below",
+                "wrapperElement": "div",
+                "label-as-heading": true
               },
               "type": "Laminas\\Form\\Fieldset"
             }
@@ -231,7 +233,9 @@
               ],
               "fieldsets": [],
               "options": {
-                "label": "application_operating-centres_authorisation.data.totAuthTrailersFieldset.label"
+                "label": "application_operating-centres_authorisation.data.totAuthTrailersFieldset.label",
+                "wrapperElement": "div",
+                "label-as-heading": true
               },
               "type": "Laminas\\Form\\Fieldset"
             }
@@ -366,9 +370,7 @@
           "validators": [
             {
               "name": "Digits",
-              "options": {
-                "break_chain_on_failure": true
-              }
+              "break_chain_on_failure": true
             },
             {
               "name": "Between",
@@ -396,9 +398,7 @@
           "validators": [
             {
               "name": "Digits",
-              "options": {
-                "break_chain_on_failure": true
-              }
+              "break_chain_on_failure": true
             },
             {
               "name": "Between",
@@ -425,7 +425,8 @@
           "required": true,
           "validators": [
             {
-              "name": "Digits"
+              "name": "Digits",
+              "break_chain_on_failure": true
             },
             {
               "name": "Between",
@@ -451,7 +452,8 @@
           "name": "totCommunityLicences",
           "validators": [
             {
-              "name": "Digits"
+              "name": "Digits",
+              "break_chain_on_failure": true
             },
             {
               "name": "Between",

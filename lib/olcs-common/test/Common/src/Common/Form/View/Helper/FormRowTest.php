@@ -160,6 +160,37 @@ final class FormRowTest extends MockeryTestCase
         $this->assertMatchesRegularExpression('/^<div class="field "><table><\/table><\/div>$/', $result);
     }
 
+    public function testTrafficAreaSetHasHeadingAndTextWithoutLabel(): void
+    {
+        $this->setUpSut();
+        $element = $this->setUpElement(
+            \Common\Form\Elements\Types\TrafficAreaSet::class,
+            ['label' => 'Traffic area', 'hint' => null, 'label-as-heading' => true]
+        );
+        $element->setValue('Eastern &amp; Western');
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+
+        $result = $this->sut->__invoke($element);
+
+        $this->assertStringContainsString('<h2 class="legend">Traffic area</h2>', $result);
+        $this->assertStringContainsString('<div class="label">Eastern &amp;amp; Western</div>', $result);
+        $this->assertStringNotContainsString('<label', $result);
+    }
+
+    public function testLabelAsHeadingIsReusableAndEscapesHtml(): void
+    {
+        $this->setUpSut();
+        $element = $this->setUpElement('Text', ['label' => 'A & B', 'hint' => null, 'label-as-heading' => true]);
+        $this->viewHelperPluginManager()->setService('formtext', new LaminasHelper\FormText());
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+
+        $result = $this->sut->__invoke($element);
+
+        $this->assertStringContainsString('<h2 class="legend">A &amp; B</h2>', $result);
+        $this->assertStringContainsString('<input', $result);
+        $this->assertStringNotContainsString('<label', $result);
+    }
+
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeRendersSingleCheckbox(): void

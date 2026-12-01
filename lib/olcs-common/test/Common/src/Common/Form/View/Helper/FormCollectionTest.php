@@ -127,6 +127,19 @@ final class FormCollectionTest extends MockeryTestCase
         );
     }
 
+    public function testRenderFieldsetLabelAsHeading(): void
+    {
+        $element = new Fieldset('authorisation');
+        $element->setLabel('Vehicle authorisation');
+        $element->setOptions(['shouldWrap' => true, 'wrapperElement' => 'div', 'label-as-heading' => true]);
+
+        $markup = $this->prepareViewHelper()($element, true);
+
+        $this->assertStringContainsString('<h2 class="legend">Vehicle authorisation</h2>', $markup);
+        $this->assertStringNotContainsString('<legend', $markup);
+        $this->assertStringStartsWith('<div ', $markup);
+    }
+
     /**
      * @outputBuffering disabled
      */

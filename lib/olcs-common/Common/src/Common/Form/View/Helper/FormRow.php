@@ -266,6 +266,10 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
         $elementString = $elementHelper->render($element);
 
         if (isset($label) && '' !== $label) {
+            if ($element->getOption('label-as-heading') === true) {
+                return sprintf('<h2 class="legend">%s</h2>%s', $this->getEscapeHtmlHelper()($label), $elementString);
+            }
+
             // @NOTE commented this out, we need to be able to add HTML to a label, can't see that commenting this out
             // will affect anything
             //$label = $escapeHtmlHelper($label);

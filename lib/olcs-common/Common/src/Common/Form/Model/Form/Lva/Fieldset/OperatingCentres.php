@@ -12,18 +12,18 @@ class OperatingCentres
     public $version;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentresTotAuthHgvVehicles')]
-    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totAuthHgvVehiclesFieldset.hgvs-label', 'hint' => 'markup-operating-centres-authorisation', 'hint-position' => 'below'])]
+    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totAuthHgvVehiclesFieldset.hgvs-label', 'hint' => 'markup-operating-centres-authorisation', 'hint-position' => 'below', 'wrapperElement' => 'div', 'label-as-heading' => true])]
     public $totAuthHgvVehiclesFieldset;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentresTotAuthLgvVehicles')]
-    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totAuthLgvVehiclesFieldset.label'])]
+    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totAuthLgvVehiclesFieldset.label', 'label-as-heading' => true])]
     public $totAuthLgvVehiclesFieldset;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentresTotAuthTrailers')]
-    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totAuthTrailersFieldset.label'])]
+    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totAuthTrailersFieldset.label', 'wrapperElement' => 'div', 'label-as-heading' => true])]
     public $totAuthTrailersFieldset;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentresTotCommunityLicences')]
-    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totCommunityLicencesFieldset.label'])]
+    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totCommunityLicencesFieldset.label', 'label-as-heading' => true])]
     public $totCommunityLicencesFieldset;
 }
