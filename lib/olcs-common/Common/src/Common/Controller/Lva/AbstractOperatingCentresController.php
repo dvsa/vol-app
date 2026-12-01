@@ -288,7 +288,7 @@ abstract class AbstractOperatingCentresController extends AbstractController
             ->setData($data);
 
         if ($request->isPost()) {
-            $this->configureAdvertisementDateValidation($form, $data);
+            $this->configureAdvertisementValidation($form, $data);
         }
 
         $hasProcessedPostcode = $this->formHelper
@@ -403,7 +403,7 @@ abstract class AbstractOperatingCentresController extends AbstractController
             ->setData($data);
 
         if ($request->isPost()) {
-            $this->configureAdvertisementDateValidation($form, $data);
+            $this->configureAdvertisementValidation($form, $data);
         }
 
         if ($form->get('address')->has('searchPostcode')) {
@@ -640,14 +640,15 @@ abstract class AbstractOperatingCentresController extends AbstractController
         return $response->getResult();
     }
 
-    private function configureAdvertisementDateValidation($form, array $data): void
+    private function configureAdvertisementValidation($form, array $data): void
     {
-        if (
-            $form->has('advertisements')
-            && ($data['advertisements']['radio'] ?? null) !== OperatingCentre::VALUE_OPTION_AD_PLACED_NOW
-        ) {
-            $form->getInputFilter()->get('advertisements')->get('adPlacedContent')->get('adPlacedDate')
-                ->setValidateDateParts(false);
+        if ($form->has('advertisements')) {
+            $uploadNow = ($data['advertisements']['radio'] ?? null) === OperatingCentre::VALUE_OPTION_AD_PLACED_NOW;
+            $content = $form->getInputFilter()->get('advertisements')->get('adPlacedContent');
+            $content->get('adPlacedIn')->setRequired($uploadNow);
+            $date = $content->get('adPlacedDate');
+            $date->setRequired($uploadNow);
+            $date->setValidateDateParts($uploadNow);
         }
     }
 
