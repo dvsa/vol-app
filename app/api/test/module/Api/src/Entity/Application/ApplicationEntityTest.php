@@ -4395,7 +4395,7 @@ final class ApplicationEntityTest extends EntityTester
                 function (Criteria $item) use ($mockFee) {
                     $this->assertEquals(['invoicedDate' => Order::Descending], $item->orderings());
 
-                    return new \ArrayIterator([$mockFee]);
+                    return new ArrayCollection([$mockFee]);
                 }
             )
             ->getMock();
@@ -4451,7 +4451,7 @@ final class ApplicationEntityTest extends EntityTester
                 function (Criteria $item) use ($mockFee) {
                     $this->assertEquals(['invoicedDate' => Order::Descending], $item->orderings());
 
-                    return new \ArrayIterator([$mockFee]);
+                    return new ArrayCollection([$mockFee]);
                 }
             )
             ->getMock();
