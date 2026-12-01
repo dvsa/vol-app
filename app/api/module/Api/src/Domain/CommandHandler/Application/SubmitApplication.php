@@ -18,12 +18,15 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
 use Dvsa\Olcs\Api\Domain\Exception;
 use Dvsa\Olcs\Api\Domain\SlaCalculatorAwareInterface;
 use Dvsa\Olcs\Api\Domain\SlaCalculatorAwareTrait;
+use Dvsa\Olcs\Api\Domain\ToggleAwareInterface;
+use Dvsa\Olcs\Api\Domain\ToggleAwareTrait;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Entity\Application\Application as ApplicationEntity;
 use Dvsa\Olcs\Api\Entity\Application\ApplicationCompletion;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Api\Entity\System\Category as CategoryEntity;
+use Dvsa\Olcs\Api\Entity\System\FeatureToggle;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture;
 use Dvsa\Olcs\Transfer\Command\Application\CreateSnapshot as CreateSnapshotCmd;
@@ -36,11 +39,12 @@ use Psr\Container\ContainerInterface;
  *
  * @author Dan Eggleston <dan@stolenegg.com>
  */
-final class SubmitApplication extends AbstractCommandHandler implements TransactionedInterface, AuthAwareInterface, SlaCalculatorAwareInterface, CacheAwareInterface
+final class SubmitApplication extends AbstractCommandHandler implements TransactionedInterface, AuthAwareInterface, SlaCalculatorAwareInterface, CacheAwareInterface, ToggleAwareInterface
 {
     use AuthAwareTrait;
     use SlaCalculatorAwareTrait;
     use CacheAwareTrait;
+    use ToggleAwareTrait;
 
     protected $repoServiceName = 'Application';
     protected $extraRepos = ['TransportManagerApplication', 'Sla', 'Organisation'];
@@ -125,6 +129,15 @@ final class SubmitApplication extends AbstractCommandHandler implements Transact
      */
     private function analyseFinancialEvidence(ApplicationEntity $application)
     {
+        if ($this->toggleService->isDisabled(FeatureToggle::IDP)) {
+            Logger::info(
+                'IDP feature toggle is disabled; financial evidence analysis not requested on application submit',
+                ['application_id' => $application->getId()]
+            );
+
+            return;
+        }
+
         try {
             $this->result->merge(
                 $this->handleSideEffect(

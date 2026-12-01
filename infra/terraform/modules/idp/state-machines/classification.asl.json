@@ -10,7 +10,7 @@
       "Choices": [
         {
           "Condition": "{% $contains($states.input.key, $substring($now(), 0, 4) & '/' & $substring($now(), 5, 2)) %}",
-          "Next": "HeadObject"
+          "Next": "GetScanTags"
         }
       ],
       "Default": "SkipOutOfWindowDocument"
@@ -18,6 +18,104 @@
     "SkipOutOfWindowDocument": {
       "Type": "Succeed",
       "Comment": "Document key does not contain the current YYYY/MM segment. Not an error — it is simply outside the active processing window. No classification, no event emitted."
+    },
+    "GetScanTags": {
+      "Type": "Task",
+      "Comment": "Must run before HeadObject: the role can only read clean-tagged objects.",
+      "Resource": "arn:aws:states:::aws-sdk:s3:getObjectTagging",
+      "Parameters": {
+        "Bucket.$": "$.bucket",
+        "Key.$": "$.key"
+      },
+      "ResultPath": "$.existingTags",
+      "Next": "EvaluateScanStatus",
+      "Retry": [
+        {
+          "ErrorEquals": ["S3.ServiceException", "ThrottlingException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "EmitClassificationFailedEvent"
+        }
+      ]
+    },
+    "EvaluateScanStatus": {
+      "Type": "Pass",
+      "QueryLanguage": "JSONata",
+      "Comment": "scanStatus is MISSING when the object has no GuardDuty tag.",
+      "Output": "{% ( $tags := $states.input.existingTags.TagSet; $scan := $filter($tags, function($t){ $t.Key = 'GuardDutyMalwareScanStatus' })[0].Value; $merge([$states.input, { 'scanStatus': $exists($scan) ? $scan : 'MISSING', 'alreadyClassified': $count($filter($tags, function($t){ $t.Key = 'Classification' })) > 0, 'scanTagAttempts': ($exists($states.input.scanTagAttempts) ? $states.input.scanTagAttempts : 0) + 1 }]) ) %}",
+      "Next": "IsScannedClean"
+    },
+    "IsScannedClean": {
+      "Type": "Choice",
+      "QueryLanguage": "JSONata",
+      "Comment": "The scan event can arrive before the tag is written, so a missing tag is retried. Clean and already classified means a repeat delivery.",
+      "Choices": [
+        {
+          "Condition": "{% $states.input.scanStatus = 'NO_THREATS_FOUND' and $states.input.alreadyClassified %}",
+          "Next": "SkipAlreadyClassifiedDocument"
+        },
+        {
+          "Condition": "{% $states.input.scanStatus = 'NO_THREATS_FOUND' %}",
+          "Next": "HeadObject"
+        },
+        {
+          "Condition": "{% $states.input.scanStatus = 'MISSING' and $states.input.scanTagAttempts < 3 %}",
+          "Next": "WaitForScanTag"
+        }
+      ],
+      "Default": "EmitNotCleanEvent"
+    },
+    "WaitForScanTag": {
+      "Type": "Wait",
+      "Seconds": 5,
+      "Next": "GetScanTags"
+    },
+    "SkipAlreadyClassifiedDocument": {
+      "Type": "Pass",
+      "Parameters": {
+        "status": "SKIPPED",
+        "reason": "Document is already classified"
+      },
+      "End": true
+    },
+    "EmitNotCleanEvent": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::events:putEvents",
+      "ResultPath": null,
+      "Parameters": {
+        "Entries": [
+          {
+            "Detail": {
+              "bucket.$": "$.bucket",
+              "key.$": "$.key",
+              "object.$": "$.object",
+              "config.$": "$.config",
+              "status": "SKIPPED",
+              "reason": "Document is not tagged clean by GuardDuty",
+              "scanStatus.$": "$.scanStatus"
+            },
+            "DetailType": "DocumentProcessing-ClassificationSkipped",
+            "Source": "custom.documentProcessing"
+          }
+        ]
+      },
+      "Next": "ClassificationSkippedNotClean"
+    },
+    "ClassificationSkippedNotClean": {
+      "Type": "Pass",
+      "Parameters": {
+        "status": "SKIPPED",
+        "reason": "Document is not tagged clean by GuardDuty",
+        "scanStatus.$": "$.scanStatus"
+      },
+      "End": true
     },
     "HeadObject": {
       "Type": "Task",
@@ -95,7 +193,7 @@
     },
     "NormalizeClassification": {
       "Type": "Pass",
-      "Comment": "Lifts the Lambda verdict and the carried-through routing fields into a flat shape, dropping the model's token usage so state stays small. documentSizeBytes comes from the EventBridge object.size, as before. modelId replaces the old textractJobId diagnostic field.",
+      "Comment": "Lifts the Lambda verdict and the carried-through routing fields into a flat shape, dropping the model's token usage so state stays small. documentSizeBytes comes from the HeadObject ContentLength. modelId replaces the old textractJobId diagnostic field.",
       "Parameters": {
         "bucket.$": "$.bucket",
         "key.$": "$.key",
@@ -107,13 +205,14 @@
         "classifiedPages.$": "$.cls.verdict.classifiedPages",
         "dominantTypePages.$": "$.cls.verdict.dominantTypePages",
         "pageBreakdown.$": "$.cls.verdict.pageBreakdown",
-        "documentSizeBytes.$": "$.object.size",
+        "documentSizeBytes.$": "$.head.ContentLength",
         "modelId.$": "$.cls.verdict.modelId"
       },
       "Next": "GetExistingTags"
     },
     "GetExistingTags": {
       "Type": "Task",
+      "Comment": "Re-read before writing: putObjectTagging replaces the whole tag set.",
       "Resource": "arn:aws:states:::aws-sdk:s3:getObjectTagging",
       "Parameters": {
         "Bucket.$": "$.bucket",

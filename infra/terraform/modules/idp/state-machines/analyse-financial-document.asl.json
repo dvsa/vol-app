@@ -1,5 +1,5 @@
 {
-  "Comment": "Orchestrates the full IDP pipeline for a FinancialEvidenceDocumentSubmitted event from the VOL app (vol.api). Checks for an existing Classification S3 tag, optionally runs the Classification SM, then runs Extraction and AI Analysis SMs synchronously. Emits FinancialDocumentAnalysed on the default event bus.",
+  "Comment": "Orchestrates the full IDP pipeline for a FinancialEvidenceDocumentSubmitted event from the VOL app (vol.api). Confirms GuardDuty has tagged the document clean, checks for an existing Classification S3 tag, optionally runs the Classification SM, then runs Extraction and AI Analysis SMs synchronously. Emits FinancialDocumentAnalysed on the default event bus.",
   "StartAt": "BuildPipelineInput",
   "TimeoutSeconds": 2700,
   "States": {
@@ -30,7 +30,7 @@
         "Key.$": "$.key"
       },
       "ResultPath": "$.s3Tags",
-      "Next": "IsAlreadyClassified",
+      "Next": "IsScannedClean",
       "Retry": [
         {
           "ErrorEquals": ["S3.ServiceException", "ThrottlingException"],
@@ -46,6 +46,18 @@
           "Next": "EmitFailedEvent"
         }
       ]
+    },
+    "IsScannedClean": {
+      "Type": "Choice",
+      "QueryLanguage": "JSONata",
+      "Comment": "Before IsAlreadyClassified, so classified documents cannot bypass the check.",
+      "Choices": [
+        {
+          "Condition": "{% $count($filter($states.input.s3Tags.TagSet, function($t){ $t.Key = 'GuardDutyMalwareScanStatus' and $t.Value = 'NO_THREATS_FOUND' })) > 0 %}",
+          "Next": "IsAlreadyClassified"
+        }
+      ],
+      "Default": "EmitSkippedNotCleanEvent"
     },
     "IsAlreadyClassified": {
       "Type": "Choice",
@@ -319,6 +331,25 @@
               "application_id.$": "$.applicationId",
               "status": "SKIPPED",
               "reason": "Document is not a supported type for analysis"
+            },
+            "DetailType": "DocumentProcessing-FinancialDocumentSkipped",
+            "Source": "custom.documentProcessing"
+          }
+        ]
+      },
+      "End": true
+    },
+    "EmitSkippedNotCleanEvent": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::events:putEvents",
+      "Parameters": {
+        "Entries": [
+          {
+            "Detail": {
+              "analysis_token.$": "$.analysisToken",
+              "application_id.$": "$.applicationId",
+              "status": "SKIPPED",
+              "reason": "Document is not tagged clean by GuardDuty"
             },
             "DetailType": "DocumentProcessing-FinancialDocumentSkipped",
             "Source": "custom.documentProcessing"

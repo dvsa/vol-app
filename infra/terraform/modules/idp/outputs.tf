@@ -14,7 +14,7 @@ output "classification_sm_name" {
 }
 
 output "documents_key_prefix" {
-  description = "The S3 key prefix the EventBridge rule watches. Needed as the S3 bucket contains many different directories which are redundant to IDP. Useful for confirming the active filter without reading Terraform state."
+  description = "The S3 key prefix the GuardDuty scan result EventBridge rules watch. Needed as the S3 bucket contains many different directories which are redundant to IDP. Useful for confirming the active filter without reading Terraform state."
   value       = var.documents_key_prefix
 }
 
@@ -81,4 +81,14 @@ output "bank_statement_check_prompt_arn" {
 output "bank_statement_check_prompt_version_arn" {
   description = "ARN of the currently active immutable Bedrock prompt version used by the AI Analysis SM"
   value       = awscc_bedrock_prompt_version.bank_statement_check.arn
+}
+
+output "document_triggers_log_group_name" {
+  description = "Name of the CloudWatch log group recording GuardDuty scan results and Classification SM outcomes for IDP documents. The DocumentsTriggered and DocumentsSkipped metrics are derived from it."
+  value       = aws_cloudwatch_log_group.document_triggers.name
+}
+
+output "document_triggers_metric_namespace" {
+  description = "CloudWatch metric namespace holding the DocumentsTriggered and DocumentsSkipped metrics."
+  value       = local.document_triggers_metric_namespace
 }

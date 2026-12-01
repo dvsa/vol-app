@@ -98,9 +98,14 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->with(FeatureToggle::SMS_NUMBER_CAPTURE)
             ->andReturn(true)
             ->byDefault();
+        $this->toggleService->shouldReceive('isDisabled')
+            ->with(FeatureToggle::IDP)
+            ->andReturn(false)
+            ->byDefault();
 
         $this->mockedSmServices = [
             \LmcRbacMvc\Service\AuthorizationService::class => m::mock(\LmcRbacMvc\Service\AuthorizationService::class),
+            ToggleService::class => $this->toggleService,
             SmsNumberCapture::class => new SmsNumberCapture($this->toggleService),
             SlaCalculatorInterface::class => m::mock(SlaCalculator::class),
             CacheEncryption::class => m::mock(CacheEncryption::class),
@@ -974,6 +979,66 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommandWithAutoGrant(): void
     {
+        $command = $this->arrangeAutoGrantSubmission();
+
+        $this->expectedAnalyseFinancialEvidenceSideEffect();
+
+        $result = $this->sut->handleCommand($command);
+
+        // Verify the auto-grant message is in the results
+        $messages = $result->getMessages();
+        $this->assertContains('Application auto-granted', $messages);
+
+        // Verify the auto-granted flag is set
+        $this->assertTrue($result->getFlag('autoGranted'));
+    }
+
+    public function testHandleCommandRequestsAnalysisWhenIdpToggleEnabled(): void
+    {
+        $command = $this->arrangeAutoGrantSubmission();
+
+        $this->toggleService->shouldReceive('isDisabled')
+            ->with(FeatureToggle::IDP)
+            ->once()
+            ->andReturn(false);
+
+        $analysisResult = new Result();
+        $analysisResult->addMessage('Analysis requested for document 1');
+        $this->expectedSideEffect(
+            AnalyseFinancialEvidenceCmd::class,
+            ['application' => self::APP_ID],
+            $analysisResult
+        );
+
+        $result = $this->sut->handleCommand($command);
+
+        $this->assertContains('Analysis requested for document 1', $result->getMessages());
+    }
+
+    public function testHandleCommandDoesNotRequestAnalysisWhenIdpToggleDisabled(): void
+    {
+        $command = $this->arrangeAutoGrantSubmission();
+
+        $this->toggleService->shouldReceive('isDisabled')
+            ->with(FeatureToggle::IDP)
+            ->once()
+            ->andReturn(true);
+
+        // Explicit never(): the handler swallows exceptions from this side effect.
+        $this->commandHandler->shouldReceive('handleCommand')
+            ->with(m::type(AnalyseFinancialEvidenceCmd::class), false)
+            ->never();
+
+        $result = $this->sut->handleCommand($command);
+
+        $this->assertSame(self::APP_ID, $result->getId('application'));
+        $this->assertContains('Application updated', $result->getMessages());
+        $this->assertContains('Application auto-granted', $result->getMessages());
+        $this->assertTrue($result->getFlag('autoGranted'));
+    }
+
+    private function arrangeAutoGrantSubmission(): Cmd
+    {
         $this->setupIsInternalUser(false);
 
         $now = new \DateTime();
@@ -1077,15 +1142,6 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $this->expectedLicenceCacheClear($this->mockLic);
 
-        $this->expectedAnalyseFinancialEvidenceSideEffect();
-
-        $result = $this->sut->handleCommand($command);
-
-        // Verify the auto-grant message is in the results
-        $messages = $result->getMessages();
-        $this->assertContains('Application auto-granted', $messages);
-
-        // Verify the auto-granted flag is set
-        $this->assertTrue($result->getFlag('autoGranted'));
+        return $command;
     }
 }
