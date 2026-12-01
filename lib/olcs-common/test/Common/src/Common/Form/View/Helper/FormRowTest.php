@@ -817,6 +817,24 @@ final class FormRowTest extends MockeryTestCase
         $this->assertEquals('<div class=""><label for="files">Label</label></div>', $result);
     }
 
+    public function testAttachFilesButtonErrorHasVisibleValidationWrapper(): void
+    {
+        $this->setUpSut();
+        $helpers = $this->viewHelperPluginManager();
+        $helpers->setService('formfile', new LaminasHelper\FormFile());
+        $helpers->get('form_element')->setView($this->phpRenderer());
+        $element = new AttachFilesButton('files');
+        $element->setOptions(['value' => 'Choose file', 'hint' => 'File hint']);
+        $element->setAttribute('class', 'js-visually-hidden');
+        $element->setMessages(['fileCountTooFew' => 'Upload the advert']);
+
+        $markup = $this->sut->__invoke($element);
+        self::assertStringContainsString('class="validation-wrapper"', $markup);
+        self::assertStringContainsString('Upload the advert', $markup);
+        self::assertStringContainsString('id="files-error"', $markup);
+        self::assertStringContainsString('aria-describedby="files-hint&#x20;files-error"', $markup);
+    }
+
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Group('questionable')]
     #[\PHPUnit\Framework\Attributes\Test]

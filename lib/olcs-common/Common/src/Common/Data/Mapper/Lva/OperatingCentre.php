@@ -171,7 +171,7 @@ class OperatingCentre implements MapperInterface
 
         if (isset($errors['adPlacedIn'])) {
             foreach ($errors['adPlacedIn'] as $message) {
-                $formMessages['advertisements']['adPlacedIn'][] = $message;
+                $formMessages['advertisements']['adPlacedContent']['adPlacedIn'][] = $message;
             }
 
             unset($errors['adPlacedIn']);
@@ -179,7 +179,7 @@ class OperatingCentre implements MapperInterface
 
         if (isset($errors['adPlacedDate'])) {
             foreach ($errors['adPlacedDate'] as $message) {
-                $formMessages['advertisements']['adPlacedDate'][] = $message;
+                $formMessages['advertisements']['adPlacedContent']['adPlacedDate'][] = $message;
             }
 
             unset($errors['adPlacedDate']);
@@ -187,7 +187,7 @@ class OperatingCentre implements MapperInterface
 
         if (isset($errors['file'])) {
             foreach ($errors['file'] as $message) {
-                $formMessages['advertisements']['file']['upload'][] = $message;
+                $formMessages['advertisements']['adPlacedContent']['file']['file'][] = $message;
             }
 
             unset($errors['file']);
