@@ -54,7 +54,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "error-anchor": "add"
+        }
       }
     },
     {
@@ -340,21 +342,6 @@
   },
   "type": "Common\\Form\\Form",
   "input_filter": {
-    "table": {
-      "rows": {
-        "name": "rows",
-        "required": true,
-        "validators": [
-          {
-            "name": "Common\\Form\\Elements\\Validators\\TableRequiredValidator",
-            "options": {
-              "label": "record"
-            }
-          }
-        ]
-      },
-      "type": "Laminas\\InputFilter\\InputFilter"
-    },
     "dataTrafficArea": {
       "enforcementArea": {
         "name": "enforcementArea",

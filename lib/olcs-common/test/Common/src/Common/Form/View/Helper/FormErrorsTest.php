@@ -96,6 +96,19 @@ final class FormErrorsTest extends MockeryTestCase
         $this->assertEquals($expected, $sut($form));
     }
 
+    public function testConfiguredErrorAnchorLinksToAddButton(): void
+    {
+        $form = new Form();
+        $table = new \Laminas\Form\Fieldset('table');
+        $table->setOption('error-anchor', 'add');
+        $form->add($table);
+        $form->setMessages(['table' => [['ERR_OC_V_4' => 'ERR_OC_V_4']]]);
+
+        $result = $this->sut->__invoke($form);
+
+        $this->assertStringContainsString('<a href="#add">ERR_OC_V_4-translated</a>', $result);
+    }
+
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeRenderWithMessagesWithoutLabelOrAnchor(): void
