@@ -3,12 +3,31 @@
 import argparse
 import csv
 import random
-import re
 import string
+
+from email.errors import HeaderParseError
+from email.headerregistry import Address
 
 import boto3
 
-EMAIL_REGEX = re.compile(r'^([A-Za-z0-9]+[.-_])*[A-Za-z0-9]+@[A-Za-z0-9-]+(\.[A-Z|a-z]{2,})+$')
+
+def is_valid_email(email):
+    if not email or len(email) > 254:
+        return False
+
+    try:
+        address = Address(addr_spec=email)
+    except (TypeError, ValueError, HeaderParseError):
+        return False
+
+    if not address.username or not address.domain or '.' not in address.domain:
+        return False
+
+    labels = address.domain.split('.')
+    if not all(label and len(label) <= 63 for label in labels):
+        return False
+
+    return all(not label.startswith('-') and not label.endswith('-') for label in labels)
 
 
 def get_user_pool_users(client, user_pool_id):
@@ -82,7 +101,7 @@ def main():
 
     for username in missing_users:
         email = database_users[username]
-        if not email or not re.fullmatch(EMAIL_REGEX, email):
+        if not is_valid_email(email):
             print(f'{username}: invalid or missing email; using {args.default_email}')
             email = args.default_email
 
