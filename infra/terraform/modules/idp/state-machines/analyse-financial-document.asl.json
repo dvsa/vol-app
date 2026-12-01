@@ -30,7 +30,7 @@
         "Key.$": "$.key"
       },
       "ResultPath": "$.s3Tags",
-      "Next": "IsScannedClean",
+      "Next": "EvaluateScanStatus",
       "Retry": [
         {
           "ErrorEquals": ["S3.ServiceException", "ThrottlingException"],
@@ -47,17 +47,33 @@
         }
       ]
     },
+    "EvaluateScanStatus": {
+      "Type": "Pass",
+      "QueryLanguage": "JSONata",
+      "Comment": "scanStatus is MISSING when the object has no GuardDuty tag.",
+      "Output": "{% ( $scan := $filter($states.input.s3Tags.TagSet, function($t){ $t.Key = 'GuardDutyMalwareScanStatus' })[0].Value; $merge([$states.input, { 'scanStatus': $exists($scan) ? $scan : 'MISSING', 'scanTagAttempts': ($exists($states.input.scanTagAttempts) ? $states.input.scanTagAttempts : 0) + 1 }]) ) %}",
+      "Next": "IsScannedClean"
+    },
     "IsScannedClean": {
       "Type": "Choice",
       "QueryLanguage": "JSONata",
-      "Comment": "Before IsAlreadyClassified, so classified documents cannot bypass the check.",
+      "Comment": "Before IsAlreadyClassified, so classified documents cannot bypass the check. A missing tag is retried: the submit can arrive while the scan is still running.",
       "Choices": [
         {
-          "Condition": "{% $count($filter($states.input.s3Tags.TagSet, function($t){ $t.Key = 'GuardDutyMalwareScanStatus' and $t.Value = 'NO_THREATS_FOUND' })) > 0 %}",
+          "Condition": "{% $states.input.scanStatus = 'NO_THREATS_FOUND' %}",
           "Next": "IsAlreadyClassified"
+        },
+        {
+          "Condition": "{% $states.input.scanStatus = 'MISSING' and $states.input.scanTagAttempts < 18 %}",
+          "Next": "WaitForScanTag"
         }
       ],
       "Default": "EmitSkippedNotCleanEvent"
+    },
+    "WaitForScanTag": {
+      "Type": "Wait",
+      "Seconds": 10,
+      "Next": "GetExistingClassification"
     },
     "IsAlreadyClassified": {
       "Type": "Choice",
@@ -120,6 +136,20 @@
           "Variable": "$.classificationResult.smOutput.status",
           "StringEquals": "FAILED",
           "Next": "EmitFailedEvent"
+        },
+        {
+          "Comment": "The upload-triggered execution classified it first: re-read the tag and reuse it.",
+          "And": [
+            {
+              "Variable": "$.classificationResult.smOutput.reasonCode",
+              "IsPresent": true
+            },
+            {
+              "Variable": "$.classificationResult.smOutput.reasonCode",
+              "StringEquals": "ALREADY_CLASSIFIED"
+            }
+          ],
+          "Next": "GetExistingClassification"
         },
         {
           "Variable": "$.classificationResult.smOutput.status",

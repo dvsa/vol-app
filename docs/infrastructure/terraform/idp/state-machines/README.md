@@ -36,7 +36,9 @@ Things worth knowing when something is skipped:
 
 - GuardDuty only tags objects uploaded **after** tagging was enabled on the bucket. Older documents have no tag and are skipped.
 - AWS does not document whether the tag is written before the event is published, so the classification SM re-reads a missing tag up to 3 times, 5 seconds apart, before treating the document as not clean.
+- An application can be submitted while its evidence is still being scanned, so the orchestrator re-reads a missing tag every 10 seconds for about 3 minutes before skipping the document. A tag that is present and not clean skips straight away.
 - GuardDuty delivery is at-least-once. A repeat delivery for a document that already has a `Classification` tag ends immediately with no event.
+- The upload-triggered classification can finish while the orchestrator is starting its own. The classification SM then returns `reasonCode: ALREADY_CLASSIFIED`, and the orchestrator re-reads the tag and carries on to extraction with it.
 
 ## Triggered vs skipped documents
 

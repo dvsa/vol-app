@@ -81,6 +81,7 @@
       "Type": "Pass",
       "Parameters": {
         "status": "SKIPPED",
+        "reasonCode": "ALREADY_CLASSIFIED",
         "reason": "Document is already classified"
       },
       "End": true
