@@ -24,23 +24,23 @@ class FinancialHistoryData
     #[Form\Options(['tokens' => ['application_previous-history_financial-history.intro']])]
     public $hasAnyPerson;
 
-    #[Form\Options(['short-label' => 'short-label-financial-history-bankrupt', 'label' => 'application_previous-history_financial-history.finance.bankrupt', 'legend-attributes' => ['class' => 'form-element__label', 'aria-describedby' => 'mainq'], 'error-message' => 'financialHistoryData_bankrupt-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'bankrupt']])]
+    #[Form\Options(['short-label' => 'short-label-financial-history-bankrupts', 'label' => 'application_previous-history_financial-history.finance.bankrupt', 'legend-attributes' => ['class' => 'form-element__label'], 'error-message' => 'financialHistoryData_bankrupt-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'bankrupt']])]
     #[Form\Type('radio')]
     public $bankrupt;
 
-    #[Form\Options(['short-label' => 'short-label-financial-history-liquidation', 'label' => 'application_previous-history_financial-history.finance.liquidation', 'legend-attributes' => ['class' => 'form-element__label', 'aria-describedby' => 'mainq'], 'error-message' => 'financialHistoryData_liquidation-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'liquidation']])]
+    #[Form\Options(['short-label' => 'short-label-financial-history-liquidation', 'label' => 'application_previous-history_financial-history.finance.liquidation', 'legend-attributes' => ['class' => 'form-element__label'], 'error-message' => 'financialHistoryData_liquidation-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'liquidation']])]
     #[Form\Type('radio')]
     public $liquidation;
 
-    #[Form\Options(['short-label' => 'short-label-financial-history-receivership', 'label' => 'application_previous-history_financial-history.finance.receivership', 'legend-attributes' => ['class' => 'form-element__label', 'aria-describedby' => 'mainq'], 'error-message' => 'financialHistoryData_receivership-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'receiversip']])]
+    #[Form\Options(['short-label' => 'short-label-financial-history-receivership', 'label' => 'application_previous-history_financial-history.finance.receivership', 'legend-attributes' => ['class' => 'form-element__label'], 'error-message' => 'financialHistoryData_receivership-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'receiversip']])]
     #[Form\Type('radio')]
     public $receivership;
 
-    #[Form\Options(['short-label' => 'short-label-financial-history-administration', 'label' => 'application_previous-history_financial-history.finance.administration', 'legend-attributes' => ['class' => 'form-element__label', 'aria-describedby' => 'mainq'], 'error-message' => 'financialHistoryData_administration-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'administration']])]
+    #[Form\Options(['short-label' => 'short-label-financial-history-administration', 'label' => 'application_previous-history_financial-history.finance.administration', 'legend-attributes' => ['class' => 'form-element__label'], 'error-message' => 'financialHistoryData_administration-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'administration']])]
     #[Form\Type('radio')]
     public $administration;
 
-    #[Form\Options(['short-label' => 'short-label-financial-history-disqualified', 'fieldset-attributes' => ['id' => 'disqualified'], 'legend-attributes' => ['class' => 'form-element__label', 'aria-describedby' => 'mainq'], 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label' => 'application_previous-history_financial-history.finance.disqualified', 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'error-message' => 'financialHistoryData_disqualified-error'])]
+    #[Form\Options(['short-label' => 'short-label-financial-history-disqualified', 'fieldset-attributes' => ['id' => 'disqualified'], 'legend-attributes' => ['class' => 'form-element__label'], 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label' => 'application_previous-history_financial-history.finance.disqualified', 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'error-message' => 'financialHistoryData_disqualified-error'])]
     #[Form\Type('radio')]
     public $disqualified;
 
