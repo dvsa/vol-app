@@ -600,10 +600,11 @@ abstract class AbstractInternalController extends AbstractOlcsController
                 }
                 return $this->redirectTo($response->getResult());
             } elseif ($response->isClientError()) {
-                $this->addFlashErrorsFromMapper(
-                    $form,
-                    $mapperClass::mapFromErrors($form, $response->getResult())
-                );
+                $flashErrors = $mapperClass::mapFromErrors($form, $response->getResult());
+
+                if ($this->flashMessengerHelperService->addErrorMessages($flashErrors) === 0 && empty($form->getMessages())) {
+                    $this->flashMessengerHelperService->addUnknownError();
+                }
             } elseif ($response->isServerError()) {
                     $this->handleErrors($response->getResult());
             }
@@ -668,10 +669,11 @@ abstract class AbstractInternalController extends AbstractOlcsController
                 $this->flashMessengerHelperService->addSuccessMessage($successMessage);
                 return $this->redirectTo($response->getResult());
             } elseif ($response->isClientError()) {
-                $this->addFlashErrorsFromMapper(
-                    $form,
-                    $mapperClass::mapFromErrors($form, $response->getResult())
-                );
+                $flashErrors = $mapperClass::mapFromErrors($form, $response->getResult());
+
+                if ($this->flashMessengerHelperService->addErrorMessages($flashErrors) === 0 && empty($form->getMessages())) {
+                    $this->flashMessengerHelperService->addUnknownError();
+                }
             } elseif ($response->isServerError()) {
                 $this->handleErrors($response->getResult());
             }
@@ -703,43 +705,6 @@ abstract class AbstractInternalController extends AbstractOlcsController
         return $this->viewBuilder()->buildViewFromTemplate($editViewTemplate);
     }
 
-    /**
-     * Add mapper errors to the flash messenger, flattened to strings
-     *
-     * @param \Laminas\Form\FormInterface $form   form
-     * @param mixed                       $errors errors from mapFromErrors()
-     *
-     * @return void
-     */
-    protected function addFlashErrorsFromMapper($form, $errors): void
-    {
-        if (is_array($errors) && isset($errors['messages']) && is_array($errors['messages'])) {
-            $errors = $errors['messages'];
-        }
-
-        $messages = [];
-
-        if (is_array($errors)) {
-            array_walk_recursive(
-                $errors,
-                static function ($message) use (&$messages) {
-                    if (is_string($message) && trim($message) !== '') {
-                        $messages[] = $message;
-                    }
-                }
-            );
-        } elseif (is_string($errors) && trim($errors) !== '') {
-            $messages[] = $errors;
-        }
-
-        foreach ($messages as $message) {
-            $this->flashMessengerHelperService->addErrorMessage($message);
-        }
-
-        if ($messages === [] && empty($form->getMessages())) {
-            $this->flashMessengerHelperService->addErrorMessage('unknown-error');
-        }
-    }
 
     /**
      * Map from form
