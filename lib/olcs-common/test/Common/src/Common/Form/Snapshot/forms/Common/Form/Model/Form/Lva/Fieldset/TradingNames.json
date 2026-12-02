@@ -1,14 +1,21 @@
 {
   "name": "TradingNames",
-  "attributes": [],
+  "attributes": {
+    "class": "trading-name-field"
+  },
   "elements": [
     {
       "flags": [],
       "spec": {
         "name": "name",
         "attributes": {
-          "class": "long",
-          "id": ""
+          "class": "long"
+        },
+        "options": {
+          "label": "trading-name",
+          "label_options": {
+            "always_wrap": true
+          }
         },
         "type": "Text"
       }
@@ -35,6 +42,9 @@
     }
   ],
   "fieldsets": [],
+  "options": {
+    "wrapperElement": "div"
+  },
   "input_filter": {
     "name": {
       "name": "name",

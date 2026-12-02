@@ -119,6 +119,14 @@ fieldset,
   }
 }
 
+.trading-name-field input {
+  display: block;
+}
+
+.trading-name-field + .trading-name-field {
+  margin-top: 10px;
+}
+
 .pre-selected {
   background: $grey-3;
 }

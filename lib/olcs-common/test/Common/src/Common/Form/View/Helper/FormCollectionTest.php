@@ -140,6 +140,27 @@ final class FormCollectionTest extends MockeryTestCase
         $this->assertStringStartsWith('<div ', $markup);
     }
 
+    public function testTradingNameInputHasItsOwnLabelWithoutFieldsetMarkup(): void
+    {
+        $element = new Fieldset('tradingNames[0]', ['wrapperElement' => 'div']);
+        $element->setAttribute('class', 'trading-name-field');
+        $name = new \Laminas\Form\Element\Text('name');
+        $name->setLabel('trading-name');
+        $name->setLabelAttributes(['class' => 'form-element__question']);
+        $name->setLabelOption('always_wrap', true);
+        $element->add($name);
+
+        $markup = $this->prepareViewHelper(true)($element, true);
+
+        self::assertStringContainsString('<div class="trading-name-field"', $markup);
+        self::assertMatchesRegularExpression(
+            '/<label class="form-element__question"><span>trading-name<\\/span><input[^>]*><\\/label>/',
+            $markup
+        );
+        self::assertStringNotContainsString('<fieldset', $markup);
+        self::assertStringNotContainsString('<legend', $markup);
+    }
+
     public function testSafetyTableRendersTranslatedSubtitleAfterLegend(): void
     {
         $builder = new \Laminas\Form\Annotation\AttributeBuilder();

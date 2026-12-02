@@ -62,7 +62,11 @@ OLCS.addAnother = (function (document, $, undefined) {
         triggerSelector.on("click", function (e) {
           e.preventDefault();
 
-          var lastField = container.find(options.targetSelector).last().clone();
+          var targetFields = container.children(".trading-name-field");
+          if (!targetFields.length) {
+            targetFields = container.find(options.targetSelector);
+          }
+          var lastField = targetFields.last().clone();
           var newField = updateValues(lastField);
 
           // remove any error messages
