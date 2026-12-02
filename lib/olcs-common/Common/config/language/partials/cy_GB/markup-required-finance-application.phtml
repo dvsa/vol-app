@@ -2,22 +2,36 @@
     <div class="govuk-inset-text">
     <p>Er mwyn derbyn trwydded mae angen ichi brofi bod gennych ddigon o arian i gadw’ch cerbydau a rhedeg eich busnes.</p>
 
-    <p>Darllen rhagor am <?php echo $this->linkNewWindowExternal($this->url('guides/guide', ['guide' => 'financial-evidence']), 'sut i ddarparu tystiolaeth ariannol'); ?>.</p>
     </div>
 
+    <p class="govuk-body">Os byddwch yn cyflwyno datganiadau banc, rhaid iddynt:</p>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-5">
+        <li>fod yn enw’r person/sefydliad sy’n gwneud cais am y drwydded hon</li>
+        <li>cwmpasu’r cyfnod o 28 diwrnod yn union cyn y dyddiad y byddwch yn cyflwyno’r cais hwn</li>
+        <li>ddangos trafodion manwl yn ogystal â’r balans agoriadol a’r balans cau</li>
+    </ul>
+    <?php if ($location === 'external'): ?>
+    <div class="govuk-inset-text">
+        <iframe width="560" height="315" src="{{YOUTUBE_EMBED_URL_FINANCIAL_EVIDENCE_GUIDANCE}}" title="Y gofynion ar gyfer profi eich cyllid wrth wneud cais am drwydded gweithredwr cerbydau" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width: 100%; height: auto;"></iframe>
+    </div>
+    <?php endif; ?>
+    <p class="govuk-body">Rhaid ichi allu egluro unrhyw adneuon mawr neu anarferol i’r cyfrif yn ystod y cyfnod o 28 diwrnod.</p>
+    <p class="govuk-body">
+        <?php echo $this->linkNewWindowExternal($this->url('guides/guide', ['guide' => 'financial-evidence']), 'ffyrdd eraill o ddarparu tystiolaeth ariannol'); ?>.
+    </p>
     <div class="info-box info-box--grey info-box--large-padding">
-        <span class="info-box--h3">Faint fydd arnoch ei angen?</span>
+        <h2 class="info-box--h3">Faint fydd arnoch ei angen?</h2>
 
-        <h2 style="margin-top: 0;">&pound; <?php echo number_format($requiredFinance); ?></h2>
+        <p class="govuk-heading-l">&pound; <?php echo number_format($requiredFinance); ?></p>
 
         <p>Seilir y ffigur hwn ar:</p>
         <ul>
             <li>Y cais hwn ar gyfer <?php echo $applicationVehicles; ?> cerbyd<?php echo $applicationVehicles != 1 ? 'au' : ''; ?></li>
             <?php if ((int) $otherLicenceVehicles > 0): ?>
-                <li>maintenance of <?php echo $otherLicenceVehicles; ?> vehicle<?php echo $otherLicenceVehicles != 1 ? 's' : ''; ?> on your other licence(s)</li>
+                <li>cynnal a chadw <?php echo $otherLicenceVehicles; ?> cerbyd<?php echo $otherLicenceVehicles != 1 ? 'au' : ''; ?> ar eich trwyddedau eraill</li>
             <?php endif; ?>
             <?php if ((int) $otherApplicationVehicles > 0): ?>
-                <li>your other application(s) for <?php echo $otherApplicationVehicles; ?> vehicle<?php echo $otherApplicationVehicles != 1 ? 's' : ''; ?></li>
+                <li>eich ceisiadau eraill am <?php echo $otherApplicationVehicles; ?> cerbyd<?php echo $otherApplicationVehicles != 1 ? 'au' : ''; ?></li>
             <?php endif; ?>
         </ul>
 
