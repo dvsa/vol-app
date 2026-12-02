@@ -4,18 +4,52 @@ State machines wired together via EventBridge. ASL JSON definitions in `modules/
 
 ## Pipeline
 
+There are two entry points. Both refuse any document GuardDuty has not tagged clean (see [GuardDuty gate](#guardduty-gate)).
+
 ```
-S3 Object Created (Financial_Evidence_Digital/YYYY/MM)
-   ↓ EventBridge Object Created rule (prefix + year/month filter in SM)
-classification.asl.json          Claude on Bedrock → type + confidence + page breakdown
-   ↓ DocumentProcessing-Classified  (EventBridge rule filters on classification + numeric matchers)
-extraction.asl.json              Bedrock Data Automation, custom blueprint, splitter enabled
-   ↓ DocumentProcessing-Extracted
-context-gathering.asl.json       applicant profile from DynamoDB
-   ↓ DocumentProcessing-ContextGathered
-claude-analysis.asl.json         Bedrock managed prompt + forced tool use, persist to DDB
-   ↓ DocumentProcessing-Completed
+On upload (pre-classification)
+GuardDuty scan result NO_THREATS_FOUND (Financial_Evidence_Digital/YYYY/MM)
+   ↓ EventBridge rule (bucket + prefix + clean status; tag check and year/month filter in SM)
+classification.asl.json          Claude on Bedrock → type + confidence + page breakdown, Classification tag
+
+On application submit (only when the idp feature toggle is on)
+vol.api FinancialEvidenceDocumentSubmitted
+   ↓ EventBridge rule (scoped to this environment's documents bucket)
+analyse-financial-document.asl.json   orchestrator: clean check, then runs the SMs below synchronously
+   ├ classification.asl.json     only if the document has no Classification tag yet
+   ├ extraction.asl.json         Bedrock Data Automation, custom blueprint, splitter enabled
+   └ ai-analysis.asl.json        Bedrock managed prompt + forced tool use, report written to S3
+   ↓ DocumentProcessing-FinancialDocumentAnalysed (rule scoped to this environment's orchestrator)
+Batch job idp-store-document-analysis-result   stores the report against the document_analysis row
 ```
+
+## GuardDuty gate
+
+Documents are scanned by GuardDuty Malware Protection for S3, which is configured on the sabredav bucket in vol-terraform. GuardDuty tags each scanned object with `GuardDutyMalwareScanStatus` and publishes a `GuardDuty Malware Protection Object Scan Result` event to the default event bus. IDP only processes objects whose status is `NO_THREATS_FOUND`, and enforces that in four places:
+
+1. **Trigger rule**: `document_scanned_clean` only matches clean scan results, so classification cannot start before the scan has finished.
+2. **Classification SM**: `IsScannedClean` checks the tag before the document is opened. This covers the orchestrator, which starts the same SM without going through the rule.
+3. **Orchestrator SM**: `IsScannedClean` runs before anything else, so a document that already has a `Classification` tag cannot skip straight to extraction.
+4. **IAM**: the classification roles can only `GetObject` objects carrying the clean tag, so a regression in the checks above still cannot read an unscanned file.
+
+Things worth knowing when something is skipped:
+
+- GuardDuty only tags objects uploaded **after** tagging was enabled on the bucket. Older documents have no tag and are skipped.
+- AWS does not document whether the tag is written before the event is published, so the classification SM re-reads a missing tag up to 3 times, 5 seconds apart, before treating the document as not clean.
+- An application can be submitted while its evidence is still being scanned, so the orchestrator re-reads a missing tag every 10 seconds for about 3 minutes before skipping the document. A tag that is present and not clean skips straight away.
+- GuardDuty delivery is at-least-once. A repeat delivery for a document that already has a `Classification` tag ends immediately with no event.
+- The upload-triggered classification can finish while the orchestrator is starting its own. The classification SM then returns `reasonCode: ALREADY_CLASSIFIED`, and the orchestrator re-reads the tag and carries on to extraction with it.
+
+## Triggered vs skipped documents
+
+Every GuardDuty scan result for IDP documents, and every classification outcome, is written to the log group `/aws/events/vol-idp-<env>-document-triggers`. Two metrics in the `vol-idp-<env>` namespace are derived from it:
+
+| Metric               | Counts                                                                                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DocumentsTriggered` | Clean scan results, i.e. documents that start the classification SM                                                                            |
+| `DocumentsSkipped`   | Scan results that were not clean, plus `DocumentProcessing-ClassificationSkipped` events (the SM found the object was not tagged clean itself) |
+
+To find out why a document was skipped, search the log group for its key; the entry carries the scan status and, for GuardDuty results, the `statusReasons`.
 
 ## State machines
 
@@ -25,7 +59,8 @@ claude-analysis.asl.json         Bedrock managed prompt + forced tool use, persi
 
 Classifies PDFs via Claude on Amazon Bedrock. Reports the dominant document type + numeric confidence + page breakdown as a `DocumentProcessing-Classified` event; downstream routing is handled at the EventBridge bus.
 
-- **Trigger**: EventBridge `Object Created` rule on the sabredav S3 bucket, filtered to the `Financial_Evidence_Digital/` key prefix. A JSONata `$now()` check inside the SM further narrows to the current year/month — no re-deploy needed on rollover.
+- **Trigger**: EventBridge rule on GuardDuty clean scan results (`NO_THREATS_FOUND`) for the sabredav S3 bucket, filtered to the `Financial_Evidence_Digital/` key prefix. Also started synchronously by the orchestrator. A JSONata `$now()` check inside the SM further narrows to the current year/month — no re-deploy needed on rollover.
+- **GuardDuty gate**: reads the object's tags first and only continues if `GuardDutyMalwareScanStatus` is `NO_THREATS_FOUND`. Anything else emits `DocumentProcessing-ClassificationSkipped` with the scan status seen and ends as `SKIPPED`.
 - **Lambda**: `classify-document` — `GetObject` → base64 → Bedrock `InvokeModel` (Claude Haiku, forced `submit_classification` tool). PDF bytes never enter Step Functions state; only the small verdict is returned.
 - **S3 tagging**: reads existing tags and appends a `Classification` tag, preserving `ApplicationNumber`, `LicenceNumber`, etc.
 - **Emits**: `DocumentProcessing-Classified` with `{ classification, classificationConfidence, totalPages, classifiedPages, dominantTypePages, pageBreakdown, documentSizeBytes, modelId }`.
@@ -38,7 +73,7 @@ Classifies PDFs via Claude on Amazon Bedrock. Reports the dominant document type
 
 Invokes Bedrock Data Automation against the Terraform-managed BDA project (custom `bank-statement` blueprint).
 
-- **Trigger**: `DocumentProcessing-Classified` matching all of: `classification` in `[BANK_STATEMENT, TRANSACTION_REPORT]` AND `classificationConfidence >= 0.75` AND `totalPages <= 100` AND `documentSizeBytes <= 209715200`.
+- **Trigger**: started synchronously by the orchestrator (`analyse-financial-document.asl.json`), which applies the eligibility rules to a fresh classification first: `classification` in `[BANK_STATEMENT, TRANSACTION_REPORT]` AND `classificationConfidence >= 0.75` AND `totalPages <= 100` AND `documentSizeBytes <= 209715200`.
 - **BDA project config**: splitter enabled (multi-doc PDFs return per-segment output, only segments matching the blueprint get `custom_output`); image/video/audio modalities disabled; document granularity `DOCUMENT` only; bounding boxes off; markdown-only text format.
 - **Custom blueprint**: signed balance numbers (overdraft markers detected by BDA, not by Claude). Schema in `modules/idp/config/bank-statement-blueprint.json`.
 - **Polling**: invoked async via `InvokeDataAutomationAsync`, status polled via `GetDataAutomationStatus`.

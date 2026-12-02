@@ -29,15 +29,21 @@ data "aws_iam_policy_document" "classify_document_lambda" {
 
   # Read access on the documents bucket — HeadObject for the size pre-flight,
   # GetObject to stream the PDF bytes for inline base64 encoding.
+  # Tag condition backs up the SM's clean check.
   statement {
-    sid = "S3ReadDocuments"
+    sid = "S3ReadCleanDocuments"
     actions = [
       "s3:GetObject",
     ]
     resources = [
-      data.aws_s3_bucket.documents.arn,
       "${data.aws_s3_bucket.documents.arn}/*",
     ]
+
+    condition {
+      test     = "StringEquals"
+      variable = "s3:ExistingObjectTag/GuardDutyMalwareScanStatus"
+      values   = ["NO_THREATS_FOUND"]
+    }
   }
 
   # Bedrock InvokeModel scoped to '*' to cover the foundation models
@@ -83,12 +89,24 @@ data "aws_iam_policy_document" "classification_sm" {
     ]
   }
 
-  # GetObject (IsSupportedContentType), GetObjectTagging + PutObjectTagging
-  # (BuildUpdatedTagSet / TagWithClassification).
+  # GetObject authorises HeadObject, so the SM checks the scan tag first.
   statement {
-    sid = "S3DocumentOperations"
+    sid     = "S3ReadCleanDocuments"
+    actions = ["s3:GetObject"]
+    resources = [
+      "${data.aws_s3_bucket.documents.arn}/*",
+    ]
+
+    condition {
+      test     = "StringEquals"
+      variable = "s3:ExistingObjectTag/GuardDutyMalwareScanStatus"
+      values   = ["NO_THREATS_FOUND"]
+    }
+  }
+
+  statement {
+    sid = "S3DocumentTagging"
     actions = [
-      "s3:GetObject",
       "s3:GetObjectTagging",
       "s3:PutObjectTagging",
       "s3:ListBucket",
@@ -99,8 +117,8 @@ data "aws_iam_policy_document" "classification_sm" {
     ]
   }
 
-  # Emit DocumentProcessing-Classified / DocumentProcessing-ClassificationFailed
-  # events to the default EventBridge bus.
+  # Emit DocumentProcessing-Classified / DocumentProcessing-ClassificationFailed /
+  # DocumentProcessing-ClassificationSkipped events to the default EventBridge bus.
   statement {
     sid     = "EventBridgePutEvents"
     actions = ["events:PutEvents"]
@@ -199,6 +217,7 @@ data "aws_iam_policy_document" "extraction_sm" {
   }
 
   # Read input documents so BDA can be pointed at the S3 URI.
+  # No tag condition: unverified for BDA's read path.
   statement {
     sid     = "S3ReadDocuments"
     actions = ["s3:GetObject"]
