@@ -1,6 +1,6 @@
 # Classification state machine
 
-Classifies uploaded PDFs using Claude on Amazon Bedrock. Reports the **dominant document type + numeric confidence + page breakdown + document size** as a type-agnostic `DocumentProcessing-Classified` event; downstream routing happens at the EventBridge bus.
+Classifies uploaded PDFs using Claude on Amazon Bedrock, once GuardDuty has tagged them clean. Reports the **dominant document type + numeric confidence + page breakdown + document size** as a type-agnostic `DocumentProcessing-Classified` event; downstream routing happens at the EventBridge bus.
 
 ## Flow
 
@@ -8,10 +8,24 @@ Classifies uploaded PDFs using Claude on Amazon Bedrock. Reports the **dominant 
 stateDiagram-v2
     [*] --> FilterByCurrentYearMonth
 
-    FilterByCurrentYearMonth --> HeadObject: key contains current YYYY/MM
+    FilterByCurrentYearMonth --> GetScanTags: key contains current YYYY/MM
     FilterByCurrentYearMonth --> SkipOutOfWindowDocument: key is outside current month
 
     SkipOutOfWindowDocument --> [*]: silent success, no event
+
+    GetScanTags --> EvaluateScanStatus: tags read
+    GetScanTags --> EmitClassificationFailedEvent: error
+    EvaluateScanStatus --> IsScannedClean
+
+    IsScannedClean --> HeadObject: tagged NO_THREATS_FOUND
+    IsScannedClean --> SkipAlreadyClassifiedDocument: clean, already has a Classification tag
+    IsScannedClean --> WaitForScanTag: tag missing, fewer than 3 reads
+    IsScannedClean --> EmitNotCleanEvent: any other status, or still missing
+
+    WaitForScanTag --> GetScanTags: after 5 seconds
+    SkipAlreadyClassifiedDocument --> [*]: SKIPPED, no event
+    EmitNotCleanEvent --> ClassificationSkippedNotClean
+    ClassificationSkippedNotClean --> [*]: DocumentProcessing-ClassificationSkipped
 
     HeadObject --> IsSupportedContentType: ContentType resolved
     HeadObject --> EmitClassificationFailedEvent: error
@@ -37,6 +51,13 @@ stateDiagram-v2
         when month or year rolls over.
     end note
 
+    note right of IsScannedClean
+        Nothing opens the document until GuardDuty
+        has tagged it clean. A missing tag is re-read
+        because the scan result event can arrive
+        before the tag is written.
+    end note
+
     note right of ClassifyDocument
         Lambda: GetObject -> base64 -> Bedrock
         InvokeModel (forced submit_classification
@@ -47,18 +68,37 @@ stateDiagram-v2
 
 ## States
 
-| State                      | Type             | Purpose                                                 |
-| -------------------------- | ---------------- | ------------------------------------------------------- |
-| `FilterByCurrentYearMonth` | Choice (JSONata) | Skip documents outside the current year/month path      |
-| `SkipOutOfWindowDocument`  | Succeed          | Silent no-op for out-of-window uploads                  |
-| `HeadObject`               | Task             | Resolve `ContentType` for the format check              |
-| `IsSupportedContentType`   | Choice           | Reject non-PDF files with a typed event                 |
-| `ClassifyDocument`         | Task             | Invoke classify-document Lambda                         |
-| `NormalizeClassification`  | Pass             | Flatten Lambda verdict into top-level state             |
-| `GetExistingTags`          | Task             | Read current S3 object tags                             |
-| `BuildUpdatedTagSet`       | Pass (JSONata)   | Merge tags, replacing any existing `Classification` tag |
-| `TagWithClassification`    | Task             | Write merged tag set back to S3                         |
-| `EmitClassifiedEvent`      | Task             | EventBridge PutEvents                                   |
+| State                           | Type             | Purpose                                                 |
+| ------------------------------- | ---------------- | ------------------------------------------------------- |
+| `FilterByCurrentYearMonth`      | Choice (JSONata) | Skip documents outside the current year/month path      |
+| `SkipOutOfWindowDocument`       | Succeed          | Silent no-op for out-of-window uploads                  |
+| `GetScanTags`                   | Task             | Read the object's tags for the GuardDuty verdict        |
+| `EvaluateScanStatus`            | Pass (JSONata)   | Derive scan status, already-classified flag, read count |
+| `IsScannedClean`                | Choice (JSONata) | Continue only for objects tagged `NO_THREATS_FOUND`     |
+| `WaitForScanTag`                | Wait             | 5 second pause before re-reading a missing scan tag     |
+| `SkipAlreadyClassifiedDocument` | Pass             | End a repeat delivery without re-classifying            |
+| `EmitNotCleanEvent`             | Task             | EventBridge PutEvents for a document that is not clean  |
+| `HeadObject`                    | Task             | Resolve `ContentType` and the document size             |
+| `IsSupportedContentType`        | Choice           | Reject non-PDF files with a typed event                 |
+| `ClassifyDocument`              | Task             | Invoke classify-document Lambda                         |
+| `NormalizeClassification`       | Pass             | Flatten Lambda verdict into top-level state             |
+| `GetExistingTags`               | Task             | Re-read S3 object tags immediately before the write     |
+| `BuildUpdatedTagSet`            | Pass (JSONata)   | Merge tags, replacing any existing `Classification` tag |
+| `TagWithClassification`         | Task             | Write merged tag set back to S3                         |
+| `EmitClassifiedEvent`           | Task             | EventBridge PutEvents                                   |
+
+## GuardDuty gate
+
+After the year/month filter, the SM reads the object's tags and only continues when `GuardDutyMalwareScanStatus` is `NO_THREATS_FOUND`. This runs before `HeadObject` because the execution role is only allowed to read objects carrying that tag.
+
+| Tag state                                                 | What happens                                                                            |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `NO_THREATS_FOUND`, no `Classification` tag               | Classified as normal                                                                    |
+| `NO_THREATS_FOUND`, `Classification` tag present          | Ends as `SKIPPED` with no event; GuardDuty delivers at least once, so this is a repeat  |
+| Tag missing                                               | Re-read up to 3 times, 5 seconds apart, then treated as not clean with status `MISSING` |
+| `THREATS_FOUND`, `UNSUPPORTED`, `ACCESS_DENIED`, `FAILED` | Not opened; `DocumentProcessing-ClassificationSkipped` emitted with the status seen     |
+
+GuardDuty only tags objects uploaded after tagging was enabled on the bucket, so older documents are skipped with status `MISSING`.
 
 ## Dynamic year/month filter
 
@@ -111,7 +151,7 @@ The full `pageBreakdown` (including UNCLASSIFIED) is still emitted for caseworke
     "Detail": {
         "bucket": "...",
         "key": "...",
-        "object": { "size": 7390634, "versionId": "..." },
+        "object": { "versionId": "..." },
         "config": {
             "outputBucket": "vol-idp-dev-output",
             "bedrockProjectArn": "arn:aws:bedrock:eu-west-1:...:data-automation-project/...",
@@ -130,6 +170,28 @@ The full `pageBreakdown` (including UNCLASSIFIED) is still emitted for caseworke
         ],
         "documentSizeBytes": 7390634,
         "modelId": "eu.anthropic.claude-haiku-4-5-20251001-v1:0"
+    }
+}
+```
+
+`documentSizeBytes` comes from the SM's own `HeadObject` call; the GuardDuty scan result event that triggers the SM carries no size.
+
+### Skipped
+
+`DocumentProcessing-ClassificationSkipped` when the object is not tagged clean:
+
+```json
+{
+    "Source": "custom.documentProcessing",
+    "DetailType": "DocumentProcessing-ClassificationSkipped",
+    "Detail": {
+        "bucket": "...",
+        "key": "...",
+        "object": { "versionId": "..." },
+        "config": { "...": "..." },
+        "status": "SKIPPED",
+        "reason": "Document is not tagged clean by GuardDuty",
+        "scanStatus": "MISSING"
     }
 }
 ```
@@ -163,6 +225,7 @@ Adding a new document type is one new EventBridge rule + one new extraction SM â
 | Step                                      | Typical |
 | ----------------------------------------- | ------- |
 | FilterByCurrentYearMonth (JSONata Choice) | &lt;1 s |
+| GuardDuty tag check (up to 10 s if late)  | &lt;1 s |
 | HeadObject + IsSupportedContentType       | &lt;1 s |
 | classify-document Lambda (S3 + Bedrock)   | 5â€“15 s  |
 | Tag operations + EmitClassifiedEvent      | &lt;1 s |
