@@ -155,7 +155,7 @@ jobs:
             aws logs get-log-events \
               --log-group-name "/aws/batch/vol-app-${ENVIRONMENT}-data-refresh" \
               --log-stream-name "${LOG_STREAM}" \
-              --query 'events[*].message' --output text || true
+              --output json | jq -r '.events[].message' || true
           else
             echo "No log stream available."
           fi
