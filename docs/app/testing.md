@@ -314,9 +314,8 @@ Both PHPUnit configs register `Support\DoctrineDeprecations` as a bootstrap
 extension, so every run ends with the Doctrine deprecations it triggered:
 
 ```
-5 distinct Doctrine deprecations (248 occurrences):
+4 distinct Doctrine deprecations (214 occurrences):
   207x https://github.com/doctrine/orm/issues/11313
-  34x https://github.com/doctrine/collections/pull/472
   4x https://github.com/doctrine/collections/pull/389
   2x https://github.com/doctrine/orm/issues/12192
   1x https://github.com/doctrine/orm/pull/12005
@@ -461,16 +460,16 @@ REGENERATE_SCHEMA_DRIFT_BASELINE=1 vendor/bin/phpunit \
 
 An in-memory `Criteria` filter (`$collection->matching($criteria)` on a list
 that is already loaded) can read a field of each record in two ways: by calling
-its getter, or by reading the stored property. From version 3,
-doctrine/collections always reads the stored property, and our `Criteria`
-filters are being moved to that way of reading (VOL-7595).
+its getter, or by reading the stored property. doctrine/collections 2 called
+the getter. Version 3, which the API has used since VOL-7595, always reads the
+stored property.
 
 `app/api/test/module/Api/src/Entity/GetterReadsStoredValueTest.php` checks that
 the two reads give the same value for every mapped field of every entity, with
 the property untouched, set to representative values and set to null. Where the
-two reads agree on those values, moving a filter to the stored read does not
-change which records it returns. It lives in the normal unit suite, so it runs
-on every PR. Four fields are listed as known differences:
+two reads agree on those values, a filter sees the value the getter returns. It
+lives in the normal unit suite, so it runs on every PR. Four fields are listed
+as known differences:
 
 - `DocumentAnalysis::$token`: a loaded row holds a stream and the getter
   returns its bytes as a string, or `''` when nothing is stored.
