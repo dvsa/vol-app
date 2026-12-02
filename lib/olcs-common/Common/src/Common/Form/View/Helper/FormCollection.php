@@ -238,6 +238,11 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                     : sprintf('<legend%s>%s</legend>', $legendAttributesString, $label);
             }
 
+            $subtitle = $element->getOption('subtitle');
+            if ($subtitle !== null && $subtitle !== '') {
+                $legend .= $this->view->translate($subtitle);
+            }
+
             // it's helpful from a JS perspective to give our containers
             // (usually fieldsets) an attribute so we can latch on to them
             // explicitally rather than sniffing around in the DOM

@@ -16,7 +16,12 @@ class Safety
 
     #[Form\Name('table')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\TableRequired')]
-    #[Form\Options(['label' => 'safety-inspection-providers.table.title', 'label_options' => ['disable_html_escape' => 'true']])]
+    #[Form\Options([
+        'label' => 'safety-inspection-providers.table.title',
+        'label_options' => ['disable_html_escape' => 'true'],
+        'subtitle' => 'safety-inspection-providers.table.subtitle',
+        'shouldWrap' => true,
+    ])]
     #[Form\Attributes(['id' => 'table'])]
     public $table;
 

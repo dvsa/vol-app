@@ -140,6 +140,45 @@ final class FormCollectionTest extends MockeryTestCase
         $this->assertStringStartsWith('<div ', $markup);
     }
 
+    public function testSafetyTableRendersTranslatedSubtitleAfterLegend(): void
+    {
+        $builder = new \Laminas\Form\Annotation\AttributeBuilder();
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            $builder->getFormSpecification(\Common\Form\Model\Form\Lva\Safety::class)
+        );
+        $tableSpec = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'table'
+        ))[0]['spec'];
+        $element = new Fieldset('table', $tableSpec['options']);
+        $element->add(['name' => 'rows', 'type' => 'Hidden']);
+
+        $translator = m::mock(Translator::class)->makePartial();
+        $translator->shouldReceive('translate')->andReturnUsing(
+            static fn($key) => match ($key) {
+                'safety-inspection-providers.table.title' => 'Inspection providers',
+                'safety-inspection-providers.table.subtitle' => '<p>Provider <strong>guidance</strong></p>',
+                default => $key,
+            }
+        );
+        $helper = $this->prepareViewHelper(true);
+        $helper->setTranslator($translator);
+        $helper->getView()->plugin('translate')->setTranslator($translator);
+        $helper->getView()->getHelperPluginManager()->setService(
+            'formhidden',
+            (new Helper\FormHidden())->setView($helper->getView())
+        );
+
+        $markup = $helper($element, false);
+
+        self::assertStringContainsString(
+            '<legend>Inspection providers</legend><p>Provider <strong>guidance</strong></p>',
+            $markup
+        );
+        self::assertMatchesRegularExpression('/<\/p>.*<input[^>]*name="rows"/', $markup);
+        self::assertStringNotContainsString('&lt;strong&gt;', $markup);
+    }
+
     public function testOperatingCentreGroupsOnlyVehicleNumbers(): void
     {
         $builder = new \Laminas\Form\Annotation\AttributeBuilder();

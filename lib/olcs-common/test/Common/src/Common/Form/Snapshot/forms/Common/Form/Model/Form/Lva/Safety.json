@@ -191,7 +191,9 @@
           "label": "safety-inspection-providers.table.title",
           "label_options": {
             "disable_html_escape": "true"
-          }
+          },
+          "subtitle": "safety-inspection-providers.table.subtitle",
+          "shouldWrap": true
         }
       }
     },
