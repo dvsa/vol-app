@@ -10,7 +10,8 @@
     "validate": "docmd validate"
   },
   "dependencies": {
-    "@docmd/core": "0.10.1"
+    "@docmd/core": "0.10.1",
+    "markdown-it": "^15.0.3"
   },
   "engines": {
     "node": ">=22.12.0"

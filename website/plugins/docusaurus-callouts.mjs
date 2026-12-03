@@ -1,19 +1,7 @@
-// Makes Docusaurus-style callouts (`:::note`, `:::tip`, `:::info`, `:::warning`, `:::danger`,
-// `:::caution`) render in docmd as they did under Docusaurus. docmd 0.10 accepts most of them,
-// but its migration guide glosses over two differences, which this rewrites before each page is
-// parsed:
-//
-// - `:::tip` is docmd's tooltip container, so a tip comes out as an unstyled span. It is
-//   rewritten to docmd's own `::: callout tip`.
-// - docmd takes only the first word of an unquoted title as the title (and the second as a
-//   link), so `:::warning MFA Required` is titled "MFA". Even quoted, a title loses any
-//   `word=value` or `word:value` inside it. The title is passed as `title:"..."`, which docmd
-//   reads whole.
-//
-// Callouts may be indented inside list items. Fenced code blocks are left alone. If docmd
-// changes to handle these itself, this and its entry in docmd.config.mjs can be deleted.
+// Rewrites Docusaurus callouts that docmd 0.10 gets wrong: `:::tip` is its tooltip syntax, and it
+// keeps only the first word of an unquoted title. Delete this if docmd fixes both.
 
-import { fenceTracker } from "../markdown-fences.mjs";
+import { codeLines, lines } from "../markdown-code.mjs";
 
 export const plugin = {
   name: "vol-docusaurus-callouts",
@@ -23,7 +11,8 @@ export const plugin = {
 
 const CALLOUT = /^(\s*):::[ \t]*(note|tip|info|warning|danger|caution)(?:[ \t]+(.*?))?[ \t]*$/;
 
-// docmd accepts "...", '...' or “...” and has no escapes, so use a pair the title doesn't contain.
+// Only the `title:"..."` form keeps a title whole. docmd has no escapes, so pick quotes the title
+// doesn't contain.
 function titleArgument(title) {
   if (/^["'“«]/.test(title)) {
     return `title:${title}`;
@@ -46,11 +35,9 @@ function rewrite(line) {
   return title ? `${indent}${opener} ${titleArgument(title)}` : `${indent}${opener}`;
 }
 
-// Lines are rejoined with LF whatever they were split on. markdown-it converts CRLF to LF anyway.
 export function onBeforeParse(source) {
-  const inCode = fenceTracker();
-  return source
-    .split(/\r?\n/)
-    .map((line) => (inCode(line) ? line : rewrite(line)))
+  const code = codeLines(source);
+  return lines(source)
+    .map((line, number) => (code.has(number) ? line : rewrite(line)))
     .join("\n");
 }
