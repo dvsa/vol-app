@@ -76,7 +76,8 @@
         ],
         "fieldsets": [],
         "options": {
-          "label": "application_operating-centres_authorisation.data.totAuthLgvVehiclesFieldset.label"
+          "label": "application_operating-centres_authorisation.data.totAuthLgvVehiclesFieldset.label",
+          "label-as-heading": true
         },
         "type": "Laminas\\Form\\Fieldset"
       }
@@ -137,7 +138,8 @@
         ],
         "fieldsets": [],
         "options": {
-          "label": "application_operating-centres_authorisation.data.totCommunityLicencesFieldset.label"
+          "label": "application_operating-centres_authorisation.data.totCommunityLicencesFieldset.label",
+          "label-as-heading": true
         },
         "type": "Laminas\\Form\\Fieldset"
       }

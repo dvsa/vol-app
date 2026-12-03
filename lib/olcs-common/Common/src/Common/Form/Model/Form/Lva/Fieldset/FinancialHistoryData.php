@@ -24,7 +24,7 @@ class FinancialHistoryData
     #[Form\Options(['tokens' => ['application_previous-history_financial-history.intro']])]
     public $hasAnyPerson;
 
-    #[Form\Options(['short-label' => 'short-label-financial-history-bankrupts', 'label' => 'application_previous-history_financial-history.finance.bankrupt', 'legend-attributes' => ['class' => 'form-element__label'], 'error-message' => 'financialHistoryData_bankrupt-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'bankrupt']])]
+    #[Form\Options(['short-label' => 'short-label-financial-history-bankrupt', 'label' => 'application_previous-history_financial-history.finance.bankrupt', 'legend-attributes' => ['class' => 'form-element__label'], 'error-message' => 'financialHistoryData_bankrupt-error', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline'], 'fieldset-attributes' => ['id' => 'bankrupt']])]
     #[Form\Type('radio')]
     public $bankrupt;
 

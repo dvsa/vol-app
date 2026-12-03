@@ -826,9 +826,7 @@
                   "spec": {
                     "name": "hasOtherLicences",
                     "options": {
-                      "label": "transport-manager.other-licence.form.radio.label",
-                      "hint": "transport-manager.other-licence.form.radio.hint",
-                      "hint-class": "",
+                      "label": "transport-manager.other-licence.form.radio.hint",
                       "value_options": {
                         "Y": "Yes",
                         "N": "No"
@@ -898,8 +896,11 @@
                   }
                 }
               ],
-              "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "label": "transport-manager.other-licence.form.radio.label",
+                "label-as-heading": true
+              },
+              "type": "Laminas\\Form\\Fieldset"
             }
           },
           {
