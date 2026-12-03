@@ -742,11 +742,8 @@ module "service" {
         timeout  = 900,
         schedule = ["cron(0/30 6-20 * * ? *)"],
       },
-      # No transxchange-consumer job in reg: the TXC output queue is matched by EBSR submission id
-      # only, so two VOL environments consuming the same queue take each other's PDFs. dev uses
-      # txc-dev and int (QA) uses txc-int; reg has no TXC environment of its own. The reg
-      # transxchange_* parameters still name txc-int but the task role can no longer assume its
-      # consumer role, so reg map requests fail on purpose. Do not restore that grant on its own.
+      # No transxchange-consumer in reg: only int (QA) may use txc-int, so reg map requests fail
+      # on purpose (the task role cannot assume the txc-int consumer role).
       {
         name  = "liquibase",
         type  = "liquibase",
