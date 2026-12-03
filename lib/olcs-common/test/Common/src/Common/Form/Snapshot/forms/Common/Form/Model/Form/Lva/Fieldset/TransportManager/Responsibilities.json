@@ -325,6 +325,7 @@
         ],
         "options": {
           "label": "transport-manager.other-licence.form.radio.label",
+          "wrapperElement": "div",
           "label-as-heading": true
         },
         "type": "Laminas\\Form\\Fieldset"
