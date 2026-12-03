@@ -70,7 +70,6 @@ locals {
         "sts:AssumeRole"
       ]
       resources = [
-        "arn:aws:iam::000081644369:role/txc-int-consumer-role",
         "arn:aws:iam::054614622558:role/DBAM-ProdToDev-AssumeRole",
         "arn:aws:iam::054614622558:role/OLCS-DEVAPPCI-DEVCI-Cognito_Pool_Admin",
       ]
@@ -743,12 +742,8 @@ module "service" {
         timeout  = 900,
         schedule = ["cron(0/30 6-20 * * ? *)"],
       },
-      {
-        name     = "transxchange-consumer",
-        commands = ["queue:transxchange-consumer", "-v"],
-        timeout  = 90,
-        schedule = ["cron(0/2 6-20 * * ? *)"],
-      },
+      # No transxchange-consumer in reg: only int (QA) may use txc-int, so reg map requests fail
+      # on purpose (the task role cannot assume the txc-int consumer role).
       {
         name  = "liquibase",
         type  = "liquibase",
