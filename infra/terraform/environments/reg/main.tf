@@ -70,7 +70,6 @@ locals {
         "sts:AssumeRole"
       ]
       resources = [
-        "arn:aws:iam::000081644369:role/txc-int-consumer-role",
         "arn:aws:iam::054614622558:role/DBAM-ProdToDev-AssumeRole",
         "arn:aws:iam::054614622558:role/OLCS-DEVAPPCI-DEVCI-Cognito_Pool_Admin",
       ]
@@ -743,12 +742,11 @@ module "service" {
         timeout  = 900,
         schedule = ["cron(0/30 6-20 * * ? *)"],
       },
-      {
-        name     = "transxchange-consumer",
-        commands = ["queue:transxchange-consumer", "-v"],
-        timeout  = 90,
-        schedule = ["cron(0/2 6-20 * * ? *)"],
-      },
+      # No transxchange-consumer job in reg: the TXC output queue is matched by EBSR submission id
+      # only, so two VOL environments consuming the same queue take each other's PDFs. dev uses
+      # txc-dev and int (QA) uses txc-int; reg has no TXC environment of its own. The reg
+      # transxchange_* parameters still name txc-int but the task role can no longer assume its
+      # consumer role, so reg map requests fail on purpose. Do not restore that grant on its own.
       {
         name  = "liquibase",
         type  = "liquibase",
