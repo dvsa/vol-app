@@ -3,9 +3,7 @@ import { buildNavigation } from "./navigation.mjs";
 
 const docsDir = fileURLToPath(new URL("../docs/", import.meta.url));
 
-// Stamped into the footer so a reader can tell whether a deploy has landed: it changes on every
-// build, even one where no page content changed. GITHUB_SHA is set by Actions; a local build has
-// no commit to name, so it only gets the time.
+// Footer build stamp, to show whether a deploy has landed. GITHUB_SHA is only set in Actions.
 const builtAt = new Date().toLocaleString("en-GB", {
   dateStyle: "long",
   timeStyle: "short",
@@ -23,24 +21,21 @@ export default {
   src: "../docs",
   out: "build",
 
-  // logo.svg draws its wordmark in currentColor, which is black in an <img>; logo-dark.svg is the
-  // same file with a white wordmark for dark mode.
+  // logo.svg's wordmark is currentColor, which is black in an <img>.
   logo: {
     light: "img/logo.svg",
     dark: "img/logo-dark.svg",
     alt: "Driver and Vehicle Standards Agency logo",
   },
-  // Just the crest, which turns white in dark mode so it shows on a dark tab bar.
   favicon: "img/favicon.svg",
 
   navigation: buildNavigation(docsDir),
 
   markdown: {
-    // The docs are hard-wrapped. docmd's default turns every newline into a line break.
+    // docmd's default turns every newline into a <br>, breaking hard-wrapped paragraphs.
     breaks: false,
-    // Leave quotes and dashes as written, rather than converting them to typographic ones.
     typographer: false,
-    // GitHub-style heading anchors, so #links written against GitHub's rendering resolve.
+    // So #anchors match GitHub's, which the docs are also read on.
     headingIds: "github",
   },
 
@@ -50,8 +45,7 @@ export default {
   },
 
   layout: {
-    // No "copy page" buttons, which put the page's Markdown on the clipboard for pasting into an AI
-    // chat. (docmd embeds that Markdown in every page regardless.)
+    // The "copy page" buttons are for pasting into AI chats; off, like the AI widget below.
     copyWidgets: { enabled: false },
     footer: {
       branding: false,
@@ -63,20 +57,16 @@ export default {
   },
 
   plugins: {
-    // Edit links and the "Last updated" date. Commit history is off: it shows committers'
-    // Gravatar images, which would have every reader's browser request gravatar.com.
-    // The deploy workflow's checkout needs full history (fetch-depth: 0), or every page is dated
-    // to the latest commit.
+    // commitHistory would load committers' Gravatar images. "Last updated" needs the deploy's
+    // full-history checkout (fetch-depth: 0), or every page gets the latest commit's date.
     git: {
       repo: "https://github.com/dvsa/vol-app",
       branch: "main",
       commitHistory: false,
     },
-    // Renders Docusaurus-style callouts as they were (`:::tip`, titles); see the file for why.
     "./plugins/docusaurus-callouts.mjs": {},
-    // llms.txt and the OKF bundle stay on (static files in the build, as DVSA RFC-005 proposes
-    // for docmd sites). The AI chat widget is off: it calls api.docmd.io from readers' browsers,
-    // and RFC-005 leaves the policy on it open.
+    // The AI chat widget calls api.docmd.io from readers' browsers, which DVSA RFC-005 leaves
+    // open. llms.txt and the OKF bundle, static files, stay on as RFC-005 proposes.
     ai: false,
     analytics: false,
     openapi: false,

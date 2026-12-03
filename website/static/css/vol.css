@@ -1,5 +1,4 @@
-/* docmd displays every image as a block. The language icons sit inline in headings and list
-   items (e.g. "### ![](./assets/languages/php.svg) PHP"), as they did under Docusaurus. */
+/* docmd makes every image a block; the language icons sit inline in headings and lists. */
 .main-content img[src*="assets/languages/"] {
   display: inline-block;
   height: 1.2em;

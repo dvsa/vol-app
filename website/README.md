@@ -32,4 +32,4 @@ Link between pages with relative paths to the `.md` files, for example `[testing
 
 ## Configuration
 
-`docmd.config.mjs` holds the site settings, with comments explaining each one. docmd's AI chat widget is turned off there. `llms.txt` and an OKF bundle are generated alongside the site (see DVSA RFC-005).
+`docmd.config.mjs` holds the site settings. docmd's AI chat widget is turned off there. `llms.txt` and an OKF bundle are generated alongside the site (see DVSA RFC-005).

@@ -4,8 +4,7 @@
 # Build output
 /build
 
-# docmd copies a .mjs config to a timestamped file to load it, and removes it afterwards; a build
-# killed part-way can leave one behind.
+# Left behind by a docmd build killed part-way.
 /docmd.config-*.mjs
 
 # Misc
