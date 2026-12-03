@@ -8,7 +8,8 @@
         "name": "inPossession",
         "type": "OlcsCheckbox",
         "attributes": {
-          "class": "govuk-checkboxes__input"
+          "class": "govuk-checkboxes__input",
+          "id": "surrender-discs-in-possession"
         },
         "options": {
           "label": "licence.surrender.current_discs.in_possession.label",

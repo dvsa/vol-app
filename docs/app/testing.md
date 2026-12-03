@@ -22,7 +22,7 @@ API framework tests that pin the application shell for the laminas-mvc removal.
 
 ## Running the tests
 
-### Error-summary scrolling
+### Error-summary focus and scrolling
 
 From `app/cdn`, run `npm test -- test/error-summary.spec.js` to check error-link
 focus and visibility at desktop and mobile widths using the real GOV.UK component.
@@ -32,6 +32,11 @@ GOV.UK selects it for an unrelated input, falling back to that input's label.
 Recheck these tests when upgrading GOV.UK Frontend, as the adapter wraps its
 `getAssociatedLegendOrLabel` method. Normal question legends and GOV.UK's focus
 handling are unchanged.
+
+`Common\Form\View\Helper\FormErrors` must link to the answer input ID, not a
+`fieldset-attributes` or `label_attributes` ID. Radio and checkbox groups link
+to the first option's ID. Errors attached to non-answer elements, such as the
+current-discs header, must set `error-anchor` to the relevant answer control.
 
 ### PHP tests
 
