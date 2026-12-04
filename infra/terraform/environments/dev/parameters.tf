@@ -74,7 +74,7 @@ module "parameters" {
     olcs_imap_user                               = "svc_vol_maintreq_nonprod@dvsa.gov.uk"
     olcs_iu_cookie                               = "dev.olcs.dev-dvsacloud.uk"
     olcs_iu_uri                                  = "https://iuweb.dev.olcs.dev-dvsacloud.uk"
-    olcs_mail_dsn                                = "smtp://selenium-mail.olcs.dev-dvsacloud.uk:1025"
+    olcs_mail_dsn                                = "govuknotify://default"
     olcs_natreg_client_id                        = "f7dfe3f7-9d46-4fab-a113-7083d3c86a39"
     olcs_natreg_client_scope                     = "api://f7dfe3f7-9d46-4fab-a113-7083d3c86a39/.default"
     olcs_natreg_repute                           = "https://outbound-int.inr.dev-dvsacloud.uk"
