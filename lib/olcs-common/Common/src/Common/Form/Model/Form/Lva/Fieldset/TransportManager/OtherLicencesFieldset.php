@@ -5,7 +5,7 @@ namespace Common\Form\Model\Form\Lva\Fieldset\TransportManager;
 use Laminas\Form\Annotation as Form;
 
 #[Form\Attributes(['class' => 'table__form', 'id' => 'hasOtherLicences'])]
-#[Form\Options(['label' => 'transport-manager.other-licence.form.radio.label', 'label-as-heading' => true])]
+#[Form\Options(['label' => 'transport-manager.other-licence.form.radio.label', 'wrapperElement' => 'div', 'label-as-heading' => true])]
 #[Form\Name('otherLicencesFieldset')]
 class OtherLicencesFieldset
 {

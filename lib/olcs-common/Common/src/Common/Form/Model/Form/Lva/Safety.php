@@ -19,6 +19,7 @@ class Safety
     #[Form\Options([
         'label' => 'safety-inspection-providers.table.title',
         'label_options' => ['disable_html_escape' => 'true'],
+        'label-as-heading' => true,
         'subtitle' => 'safety-inspection-providers.table.subtitle',
         'shouldWrap' => true,
     ])]
