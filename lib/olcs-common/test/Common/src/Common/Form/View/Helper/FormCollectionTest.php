@@ -193,7 +193,7 @@ final class FormCollectionTest extends MockeryTestCase
         $markup = $helper($element, false);
 
         self::assertStringContainsString(
-            '<legend>Inspection providers</legend><p>Provider <strong>guidance</strong></p>',
+            '<h2 class="legend">Inspection providers</h2><p>Provider <strong>guidance</strong></p>',
             $markup
         );
         self::assertMatchesRegularExpression('/<\/p>.*<input[^>]*name="rows"/', $markup);
