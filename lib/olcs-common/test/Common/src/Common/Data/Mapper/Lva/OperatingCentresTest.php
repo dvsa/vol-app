@@ -214,9 +214,7 @@ final class OperatingCentresTest extends MockeryTestCase
                 ],
             ],
             'table' => [
-                'table' => [
-                    'bar7'
-                ]
+                'bar7'
             ],
             'dataTrafficArea' => [
                 'enforcementArea' => [
@@ -253,6 +251,30 @@ final class OperatingCentresTest extends MockeryTestCase
         $this->mockFlashMsg->shouldReceive('addCurrentErrorMessage')->once()->with('unit_ERR_MSG');
 
         OperatingCentres::mapFormErrors($form, $errors, $this->mockFlashMsg, $this->mockTranslator, self::LOCATION);
+    }
+
+    public function testMissingOperatingCentreErrorsLinkToAdd(): void
+    {
+        $form = new \Laminas\Form\Form();
+        $table = new \Laminas\Form\Fieldset('table');
+        $table->setOption('error-anchor', 'add');
+        $form->add($table);
+
+        OperatingCentres::mapFormErrors(
+            $form,
+            [
+                'totAuthHgvVehicles' => [['ERR_OC_V_4' => 'ERR_OC_V_4']],
+                'totAuthTrailers' => [['ERR_OC_T_4' => 'ERR_OC_T_4']],
+            ],
+            $this->mockFlashMsg,
+            $this->mockTranslator,
+            self::LOCATION
+        );
+
+        $this->assertSame(
+            ['table' => [['ERR_OC_V_4' => 'ERR_OC_V_4'], ['ERR_OC_T_4' => 'ERR_OC_T_4']]],
+            $form->getMessages()
+        );
     }
 
     public function testMapApiErrors(): void

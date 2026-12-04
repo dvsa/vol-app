@@ -24,7 +24,7 @@ class BusinessDetails
     public $name;
 
     #[Form\Attributes(['class' => 'add-another'])]
-    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TradingNames', true, options: ['count' => 1, 'label' => 'application_your-business_business-details.data.trading_names_optional', 'hint' => 'markup-trading-name-hint', 'hint-position' => 'below'])]
+    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TradingNames', true, options: ['count' => 1, 'label' => 'application_your-business_business-details.data.trading_names_optional', 'label-as-heading' => true, 'wrapperElement' => 'div', 'hint' => 'markup-trading-name-hint', 'hint-position' => 'below'])]
     public $tradingNames;
 
     #[Form\Attributes(['id' => 'natureOfBusiness', 'placeholder' => '', 'class' => 'extra-long'])]

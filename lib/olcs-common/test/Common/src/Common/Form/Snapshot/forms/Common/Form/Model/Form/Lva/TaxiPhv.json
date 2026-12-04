@@ -95,7 +95,8 @@
                   "class": "legend"
                 },
                 "hint": "markup-traffic-area-help",
-                "hint-position": "below"
+                "hint-position": "below",
+                "label-as-heading": true
               }
             }
           },

@@ -207,6 +207,12 @@ class FormElement extends LaminasFormElement
                 $this->addDescriptionId($element, $element->getAttribute('id') . '-hint');
             }
 
+            $errorsHelper = $renderer->plugin('form_element_errors');
+            assert($errorsHelper instanceof FormElementErrors);
+            if ($element->getMessages() !== []) {
+                $this->addDescriptionId($element, $errorsHelper->getErrorId($element));
+            }
+
             $attributes = $element->getAttributes();
             if (!isset($attributes['class'])) {
                 $attributes['class'] = '';
@@ -219,7 +225,7 @@ class FormElement extends LaminasFormElement
             $label = $renderer->translate($element->getOption('value'));
             $hint = $renderer->translate($element->getOption('hint'));
 
-            return sprintf(
+            return $errorsHelper->render($element) . sprintf(
                 self::FILE_CHOOSE_WRAPPER,
                 'attach-action__list',
                 'attach-action',

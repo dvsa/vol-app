@@ -14,7 +14,7 @@ class TrafficArea
     public $trafficArea;
 
     #[Form\Type('Common\Form\Elements\Types\TrafficAreaSet')]
-    #[Form\Options(['label' => 'application_operating-centres_authorisation.dataTrafficArea.label.new', 'label_attributes' => ['class' => 'legend'], 'hint' => 'markup-traffic-area-help', 'hint-position' => 'below'])]
+    #[Form\Options(['label' => 'application_operating-centres_authorisation.dataTrafficArea.label.new', 'label_attributes' => ['class' => 'legend'], 'hint' => 'markup-traffic-area-help', 'hint-position' => 'below', 'label-as-heading' => true])]
     public $trafficAreaSet;
 
     #[Form\Attributes(['id' => '', 'placeholder' => ''])]

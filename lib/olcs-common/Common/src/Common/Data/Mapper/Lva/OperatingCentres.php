@@ -128,7 +128,11 @@ class OperatingCentres implements MapperInterface
 
         if (isset($errors['totAuthHgvVehicles'])) {
             foreach ($errors['totAuthHgvVehicles'] as $message) {
-                $formMessages['data']['totAuthHgvVehiclesFieldset']['totAuthHgvVehicles'][] = $message;
+                if ($message === 'ERR_OC_V_4' || (is_array($message) && array_key_exists('ERR_OC_V_4', $message))) {
+                    $formMessages['table'][] = $message;
+                } else {
+                    $formMessages['data']['totAuthHgvVehiclesFieldset']['totAuthHgvVehicles'][] = $message;
+                }
             }
 
             unset($errors['totAuthHgvVehicles']);
@@ -144,7 +148,11 @@ class OperatingCentres implements MapperInterface
 
         if (isset($errors['totAuthTrailers'])) {
             foreach ($errors['totAuthTrailers'] as $message) {
-                $formMessages['data']['totAuthTrailersFieldset']['totAuthTrailers'][] = $message;
+                if ($message === 'ERR_OC_T_4' || (is_array($message) && array_key_exists('ERR_OC_T_4', $message))) {
+                    $formMessages['table'][] = $message;
+                } else {
+                    $formMessages['data']['totAuthTrailersFieldset']['totAuthTrailers'][] = $message;
+                }
             }
 
             unset($errors['totAuthTrailers']);
@@ -152,7 +160,7 @@ class OperatingCentres implements MapperInterface
 
         if (isset($errors['operatingCentres'])) {
             foreach ($errors['operatingCentres'] as $message) {
-                $formMessages['table']['table'][] = $message;
+                $formMessages['table'][] = $message;
             }
 
             unset($errors['operatingCentres']);

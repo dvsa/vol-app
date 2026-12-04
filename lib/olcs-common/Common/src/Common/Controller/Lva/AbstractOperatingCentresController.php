@@ -288,7 +288,7 @@ abstract class AbstractOperatingCentresController extends AbstractController
             ->setData($data);
 
         if ($request->isPost()) {
-            $this->configureAdvertisementDateValidation($form, $data);
+            $this->configureAdvertisementValidation($form, $data);
         }
 
         $hasProcessedPostcode = $this->formHelper
@@ -340,6 +340,7 @@ abstract class AbstractOperatingCentresController extends AbstractController
             }
         }
 
+        $this->moveAdvertisementUploadErrors($form);
         $this->scriptFactory->loadFile('add-operating-centre');
 
         return $this->render('add_operating_centre', $form);
@@ -403,7 +404,7 @@ abstract class AbstractOperatingCentresController extends AbstractController
             ->setData($data);
 
         if ($request->isPost()) {
-            $this->configureAdvertisementDateValidation($form, $data);
+            $this->configureAdvertisementValidation($form, $data);
         }
 
         if ($form->get('address')->has('searchPostcode')) {
@@ -469,6 +470,7 @@ abstract class AbstractOperatingCentresController extends AbstractController
             }
         }
 
+        $this->moveAdvertisementUploadErrors($form);
         $this->scriptFactory->loadFile('add-operating-centre');
 
         return $this->render('edit_operating_centre', $form);
@@ -640,14 +642,31 @@ abstract class AbstractOperatingCentresController extends AbstractController
         return $response->getResult();
     }
 
-    private function configureAdvertisementDateValidation($form, array $data): void
+    private function configureAdvertisementValidation($form, array $data): void
     {
-        if (
-            $form->has('advertisements')
-            && ($data['advertisements']['radio'] ?? null) !== OperatingCentre::VALUE_OPTION_AD_PLACED_NOW
-        ) {
-            $form->getInputFilter()->get('advertisements')->get('adPlacedContent')->get('adPlacedDate')
-                ->setValidateDateParts(false);
+        if ($form->has('advertisements')) {
+            $uploadNow = ($data['advertisements']['radio'] ?? null) === OperatingCentre::VALUE_OPTION_AD_PLACED_NOW;
+            $content = $form->getInputFilter()->get('advertisements')->get('adPlacedContent');
+            $content->get('adPlacedIn')->setRequired($uploadNow);
+            $date = $content->get('adPlacedDate');
+            $date->setRequired($uploadNow);
+            $date->setValidateDateParts($uploadNow);
+        }
+    }
+
+    private function moveAdvertisementUploadErrors(\Laminas\Form\FormInterface $form): void
+    {
+        if (!$form->has('advertisements')) {
+            return;
+        }
+
+        $advertisements = $form->get('advertisements');
+        $count = $advertisements->get('uploadedFileCount');
+        $messages = $count->getMessages();
+        if ($messages !== []) {
+            $file = $advertisements->get('adPlacedContent')->get('file')->get('file');
+            $file->setMessages(array_merge($file->getMessages(), $messages));
+            $count->setMessages([]);
         }
     }
 

@@ -6,6 +6,31 @@ const sass = require("sass");
 const assets = path.join(__dirname, "../assets");
 
 for (const app of ["internal", "selfserve"]) {
+  test(`${app} keeps the advert date legend styling when invalid`, async ({ page }) => {
+    const css = sass.compile(path.join(assets, `_styles/themes/${app}.scss`), {
+      logger: sass.Logger.silent,
+    }).css;
+    await page.setContent(`
+      <div class="field adPlacedDate">
+        <fieldset class="date adPlacedDate"><legend>Date of advert</legend></fieldset>
+      </div>
+      <div class="validation-wrapper">
+        <div class="field">
+          <fieldset class="date adPlacedDate"><legend>Date of advert</legend></fieldset>
+        </div>
+      </div>
+    `);
+    await page.addStyleTag({ content: css });
+    const normal = page.locator("legend").first();
+    const invalid = page.locator("legend").last();
+    await expect(invalid).toHaveCSS(
+      "font-weight",
+      await normal.evaluate((element) => getComputedStyle(element).fontWeight),
+    );
+  });
+}
+
+for (const app of ["internal", "selfserve"]) {
   test(`${app} keeps the file upload focus indicator with native input focus`, async ({ page }) => {
     const css = sass.compile(path.join(assets, `_styles/themes/${app}.scss`), {
       logger: sass.Logger.silent,

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace CommonTest\Common\FormService\Form\Lva\OperatingCentres;
 
 use Common\Form\Elements\Types\Table;
-use Common\Form\Elements\Validators\TableRequiredValidator;
 use Common\FormService\Form\Lva\OperatingCentres\VariationOperatingCentres;
 use Common\FormService\FormServiceManager;
 use Common\FormService\Form\Lva\Variation as VariationFormService;
@@ -13,9 +12,6 @@ use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Table\TableBuilder;
 use Common\Service\Table\TableFactory;
 use Laminas\Form\ElementInterface;
-use Laminas\InputFilter\Input;
-use Laminas\InputFilter\InputFilter;
-use Laminas\Validator\ValidatorChain;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\Form\Fieldset;
@@ -48,25 +44,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
 
         $fsm = m::mock(FormServiceManager::class)->makePartial();
 
-        $validators = [
-            0 => [
-                'instance' => m::mock(TableRequiredValidator::class),
-            ],
-        ];
-
-        $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->expects('getValidators')->andReturn($validators);
-        $rowsInput = m::mock(Input::class);
-        $rowsInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
-
-        $tableElement = m::mock(Table::class);
-        $tableElement->expects('get')->with('rows')->andReturn($rowsInput);
-
-        $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->expects('get')->with('table')->andReturn($tableElement);
-
         $this->form = m::mock(Form::class);
-        $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $lvaVariation = m::mock(VariationFormService::class);
         $lvaVariation->shouldReceive('alterForm')
@@ -102,9 +80,6 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         ];
 
         $this->mockPopulateFormTable([]);
-
-        $this->mockFormHelper->shouldReceive('getValidator->setMessage')
-            ->with('OperatingCentreNoOfOperatingCentres.required', 'required');
 
         $this->mockFormHelper->shouldReceive('remove')
             ->once()

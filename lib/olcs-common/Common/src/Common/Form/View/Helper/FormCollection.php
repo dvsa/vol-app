@@ -233,11 +233,14 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                     $legendAttributesString = ' ' . $legendAttributesString;
                 }
 
-                $legend = sprintf(
-                    '<legend%s>%s</legend>',
-                    $legendAttributesString,
-                    $label
-                );
+                $legend = $element->getOption('label-as-heading') === true
+                    ? sprintf('<h2 class="legend">%s</h2>', $label)
+                    : sprintf('<legend%s>%s</legend>', $legendAttributesString, $label);
+            }
+
+            $subtitle = $element->getOption('subtitle');
+            if ($subtitle !== null && $subtitle !== '') {
+                $legend .= $this->view->translate($subtitle);
             }
 
             // it's helpful from a JS perspective to give our containers

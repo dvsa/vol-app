@@ -177,6 +177,10 @@ class FormErrors extends AbstractHelper
      */
     protected function getNamedAnchor($element, ?string $elementPath = null, mixed $messageKey = null)
     {
+        if ($element->getOption('error-anchor')) {
+            return $element->getOption('error-anchor');
+        }
+
         $fallbackName = $elementPath !== null && str_contains($elementPath, '[')
             ? $elementPath
             : null;

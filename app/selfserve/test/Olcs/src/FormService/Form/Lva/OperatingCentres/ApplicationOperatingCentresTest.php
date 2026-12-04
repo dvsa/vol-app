@@ -4,12 +4,8 @@ declare(strict_types=1);
 
 namespace OlcsTest\FormService\Form\Lva\OperatingCentres;
 
-use Common\Form\Elements\Validators\TableRequiredValidator;
 use Common\Service\Table\TableFactory;
 use Laminas\Form\ElementInterface;
-use Laminas\InputFilter\InputFilterInterface;
-use Laminas\InputFilter\InputInterface;
-use Laminas\Validator\ValidatorChain;
 use Olcs\FormService\Form\Lva\OperatingCentres\ApplicationOperatingCentres;
 use Common\Form\Elements\Types\Table;
 use Common\FormService\FormServiceManager;
@@ -81,9 +77,6 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $tableElement = $this->mockPopulateFormTable([]);
 
-        $this->mockFormHelper->shouldReceive('getValidator->setMessage')
-            ->with('OperatingCentreNoOfOperatingCentres.required', 'required');
-
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
             ->with($this->form, 'dataTrafficArea');
@@ -121,27 +114,6 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
                 ->with('enforcementArea')
                 ->getMock()
             );
-
-        $rowsInput = m::mock(InputInterface::class);
-        $validatorChain = m::mock(ValidatorChain::class);
-        $rowsInput->shouldReceive('getValidatorChain')->andReturn($validatorChain);
-
-        // Simulate the getValidators method to return an array without the TableRequiredValidator initially
-        $validatorChain->shouldReceive('getValidators')->andReturn([]);
-
-        // Expect the attach method to be called with TableRequiredValidator
-        $validatorChain->shouldReceive('attach')->with(m::type(TableRequiredValidator::class));
-
-        // Mock the 'table' input filter to return the mocked 'rows' input
-        $tableInputFilter = m::mock(InputFilterInterface::class);
-        $tableInputFilter->shouldReceive('get')->with('rows')->andReturn($rowsInput);
-
-        // Mock the main form's input filter to return the mocked 'table' input filter
-        $formInputFilter = m::mock(InputFilterInterface::class);
-        $formInputFilter->shouldReceive('get')->with('table')->andReturn($tableInputFilter);
-
-        // Attach this input filter to the form
-        $this->form->shouldReceive('getInputFilter')->andReturn($formInputFilter);
 
         $this->mockAlterButtons($this->form, $this->mockFormHelper);
 

@@ -518,6 +518,19 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         );
     }
 
+    public function testAttachFilesButtonDisplaysItsError(): void
+    {
+        $this->prepareElement(AttachFilesButton::class);
+        $this->element->setMessages(['missing' => 'Upload the advert']);
+        $markup = $this->prepareViewHelper()($this->element, 'formCollection', '/');
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//*[@id="test-error" and contains(text(), "Upload the advert")]')->length);
+        self::assertSame('test-hint test-error', $xpath->evaluate('string(//input[@id="test"]/@aria-describedby)'));
+    }
+
     public function testRenderHintBelow(): void
     {
         $this->prepareElement('Text', ['hint-below' => 'HINT BELOW']);
