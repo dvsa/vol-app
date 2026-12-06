@@ -46,12 +46,12 @@ final class ApplicationPeopleTest extends MockeryTestCase
     public function testGetFormAndCanModify(): void
     {
         $formActions = m::mock(Form::class);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('cancel');
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(5)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\People')
@@ -66,7 +66,7 @@ final class ApplicationPeopleTest extends MockeryTestCase
     {
         $formActions = m::mock(Form::class);
         $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel');
 
@@ -89,8 +89,8 @@ final class ApplicationPeopleTest extends MockeryTestCase
             ->getMock();
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\People')
@@ -103,7 +103,7 @@ final class ApplicationPeopleTest extends MockeryTestCase
     {
         $formActions = m::mock(Form::class);
         $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel');
 
@@ -126,8 +126,8 @@ final class ApplicationPeopleTest extends MockeryTestCase
             ->getMock();
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\People')

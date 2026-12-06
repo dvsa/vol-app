@@ -21,10 +21,10 @@ final class AvailableCountriesTest extends TestCase
     {
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('get')
-            ->with('fields')
+            ->with('fields')->twice()
             ->andReturnSelf()
             ->shouldReceive('get')
-            ->with('countries')
+            ->with('countries')->twice()
             ->andReturnSelf()
             ->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)

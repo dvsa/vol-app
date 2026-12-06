@@ -51,14 +51,14 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         $params['canModify'] = true;
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('cancel');
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
 
-        $formActions->shouldReceive('has')->with('disqualify')->andReturn(true);
+        $formActions->expects('has')->with('disqualify')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('disqualify');
 
         $form = m::mock(Form::class);
@@ -67,8 +67,8 @@ final class LicenceSoleTraderTest extends MockeryTestCase
             ->once()
             ->with($form);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(4)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -88,11 +88,11 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('cancel');
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
 
         $formActions->shouldReceive('get->setValue')
@@ -105,8 +105,8 @@ final class LicenceSoleTraderTest extends MockeryTestCase
             ->once()
             ->with($form);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -127,11 +127,11 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('cancel');
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
 
         $formActions->shouldReceive('get->setValue')
@@ -144,8 +144,8 @@ final class LicenceSoleTraderTest extends MockeryTestCase
             ->once()
             ->with($form);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')

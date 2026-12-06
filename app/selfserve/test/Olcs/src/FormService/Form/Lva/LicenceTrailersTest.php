@@ -56,7 +56,7 @@ final class LicenceTrailersTest extends MockeryTestCase
             )
             ->once()
             ->shouldReceive('get')
-            ->with('form-actions')
+            ->with('form-actions')->once()
             ->andReturn(
                 m::mock(ElementInterface::class)
                 ->shouldReceive('get')

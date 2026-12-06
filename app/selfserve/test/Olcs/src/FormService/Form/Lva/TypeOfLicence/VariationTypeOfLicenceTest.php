@@ -46,7 +46,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
             ->with('Lva\TypeOfLicence')
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, $removeElement)
+            ->with($mockForm, $removeElement)->once()
             ->getMock();
 
         $this->fsm->shouldReceive('get')
@@ -124,7 +124,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
         $mockVehicleType = m::mock(Element::class);
 
         $mockLtypSiContentFieldset = m::mock(Fieldset::class);
-        $mockLtypSiContentFieldset->shouldReceive('get')
+        $mockLtypSiContentFieldset->expects('get')
             ->with('vehicle-type')
             ->andReturn($mockVehicleType);
 
@@ -134,7 +134,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
         $ltFieldset->shouldReceive('get')
             ->with('licence-type')
             ->andReturn($mockLicenceType);
-        $ltFieldset->shouldReceive('get')
+        $ltFieldset->expects('get')
             ->with('ltyp_siContent')
             ->andReturn($mockLtypSiContentFieldset);
         $ltFieldset->shouldReceive('setLabel')

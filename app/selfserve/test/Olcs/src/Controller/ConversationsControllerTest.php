@@ -98,9 +98,9 @@ final class ConversationsControllerTest extends TestCase
                                     );
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('isOk')
+        $mockResponse->expects('isOk')
                      ->andReturn(true);
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->expects('getResult')
                      ->andReturn(
                          [
                              'extra' => [
@@ -120,16 +120,16 @@ final class ConversationsControllerTest extends TestCase
 
         $mockHandleQuery = m::mock(HandleQuery::class)
                             ->makePartial();
-        $mockHandleQuery->shouldReceive('__invoke')
+        $mockHandleQuery->expects('__invoke')
                         ->andReturn($mockResponse);
 
-        $this->mockParams->shouldReceive('fromQuery')
+        $this->mockParams->expects('fromQuery')
                          ->with('page', 1)
                          ->andReturn(1);
-        $this->mockParams->shouldReceive('fromQuery')
+        $this->mockParams->expects('fromQuery')
                          ->with('limit', 10)
                          ->andReturn(10);
-        $this->mockParams->shouldReceive('fromQuery')
+        $this->mockParams->expects('fromQuery')
                          ->withNoArgs()
                          ->andReturn([]);
         $this->mockParams->shouldReceive('fromRoute')
@@ -172,7 +172,7 @@ final class ConversationsControllerTest extends TestCase
 
         $table = '<table/>';
 
-        $this->mockTableFactory->shouldReceive('buildTable')
+        $this->mockTableFactory->expects('buildTable')
                                ->with(
                                    'messages-view',
                                    [],
@@ -233,7 +233,7 @@ final class ConversationsControllerTest extends TestCase
                                ],
                            ],
                        );
-        $this->sut->shouldReceive('plugin')
+        $this->sut->expects('plugin')
                   ->with('currentUser')
                   ->andReturn($this->mockUser);
         $this->sut->shouldReceive('plugin')
@@ -342,7 +342,7 @@ final class ConversationsControllerTest extends TestCase
                                ['organisation' => ['isMessagingFileUploadEnabled' => true]],
                            ],
                        ]);
-        $this->sut->shouldReceive('plugin')->with('currentUser')->andReturn($this->mockUser);
+        $this->sut->expects('plugin')->with('currentUser')->andReturn($this->mockUser);
         $this->sut->shouldReceive('plugin')->with('url')->once()->andReturn($mockUrl);
 
         $this->mockFormHelperService->shouldReceive('createForm')
@@ -483,7 +483,7 @@ final class ConversationsControllerTest extends TestCase
                            })
                            ->andReturn($mockCommandReturn);
 
-        $this->sut->shouldReceive('plugin')
+        $this->sut->expects('plugin')
                   ->with('handleCommand')
                   ->andReturn($mockCommandHandler);
 
@@ -512,7 +512,7 @@ final class ConversationsControllerTest extends TestCase
                        ->with('form-actions')
                        ->andReturn($this->mockFormActions);
 
-        $this->mockFormActions->shouldReceive('get')
+        $this->mockFormActions->expects('get')
                               ->with('inputs')
                               ->andReturn($this->mockFormActions);
 

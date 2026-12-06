@@ -51,7 +51,7 @@ final class CandidatePermitSelectionTest extends TestCase
             '</table>';
 
         $tableBuilder = m::mock(TableBuilder::class);
-        $tableBuilder->shouldReceive('__toString')
+        $tableBuilder->expects('__toString')
             ->withNoArgs()
             ->andReturn($tableMarkup);
 
@@ -188,7 +188,7 @@ final class CandidatePermitSelectionTest extends TestCase
             ->ordered();
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('fields')
             ->andReturn($fieldset);
 

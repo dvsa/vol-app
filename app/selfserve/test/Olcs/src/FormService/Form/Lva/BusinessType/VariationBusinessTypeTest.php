@@ -44,9 +44,9 @@ final class VariationBusinessTypeTest extends MockeryTestCase
         $mockElement = m::mock(Element::class);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('save');
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
@@ -55,16 +55,16 @@ final class VariationBusinessTypeTest extends MockeryTestCase
         $formActions->shouldReceive('add')->once()->with(m::type(BackToVariationActionLink::class));
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('get')->with('data')
+        $mockForm->expects('get')->with('data')
             ->andReturn(
-                m::mock(ElementInterface::class)->shouldReceive('get')
+                m::mock(ElementInterface::class)->expects('get')
                     ->with('type')
                     ->andReturn($mockElement)
                     ->getMock()
             );
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->fh->shouldReceive('createForm')
             ->once()

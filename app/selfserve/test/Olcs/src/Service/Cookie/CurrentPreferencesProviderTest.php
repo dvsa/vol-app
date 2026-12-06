@@ -43,10 +43,10 @@ final class CurrentPreferencesProviderTest extends MockeryTestCase
     {
         $cookie = m::mock(Cookie::class);
 
-        $this->cookieState->shouldReceive('isValid')
+        $this->cookieState->expects('isValid')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->cookieState->shouldReceive('getPreferences')
+        $this->cookieState->expects('getPreferences')
             ->withNoArgs()
             ->andReturn($this->preferences);
 
@@ -65,7 +65,7 @@ final class CurrentPreferencesProviderTest extends MockeryTestCase
     {
         $cookie = null;
 
-        $this->cookieState->shouldReceive('isValid')
+        $this->cookieState->expects('isValid')
             ->withNoArgs()
             ->andReturnFalse();
 

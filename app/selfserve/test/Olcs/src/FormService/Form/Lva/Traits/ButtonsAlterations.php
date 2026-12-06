@@ -31,7 +31,7 @@ trait ButtonsAlterations
             )
             ->once()
             ->shouldReceive('get')
-            ->with('save')
+            ->with('save')->times(3)
             ->andReturn(
                 m::mock(ElementInterface::class)
                     ->shouldReceive('setLabel')

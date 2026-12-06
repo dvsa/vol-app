@@ -39,9 +39,9 @@ final class LicencePsvVehiclesTest extends MockeryTestCase
         $this->fsm->setService('lva-licence-vehicles_psv', $mockLicenceVehicles);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('saveAndContinue');
+        $formActions->expects('has')->with('saveAndContinue');
         $formActions->shouldReceive('remove')->with('saveAndContinue');
-        $formActions->shouldReceive('has')->with('cancel');
+        $formActions->expects('has')->with('cancel');
         $formActions->shouldReceive('remove')->with('cancel');
         $formActions->shouldReceive('get')
             ->with('save')
@@ -56,10 +56,10 @@ final class LicencePsvVehiclesTest extends MockeryTestCase
             ->getMock();
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->shouldReceive('has')->with('form-actions')->twice()->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->times(3)->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\PsvVehicles')
             ->andReturn($mockForm)
             ->getMock();

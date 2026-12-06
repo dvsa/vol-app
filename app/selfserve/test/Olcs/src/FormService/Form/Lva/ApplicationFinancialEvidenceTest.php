@@ -141,17 +141,17 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
         $mockUploadedFileCountInput = m::mock(ElementInterface::class);
         $mockValidatorChain = m::mock(ValidatorChain::class);
 
-        $mockForm->shouldReceive('getInputFilter')->andReturn($mockInputFilter);
-        $mockInputFilter->shouldReceive('get')->with('evidence')->andReturn($mockEvidenceInputFilter);
+        $mockForm->expects('getInputFilter')->andReturn($mockInputFilter);
+        $mockInputFilter->expects('get')->with('evidence')->andReturn($mockEvidenceInputFilter);
 
         $mockEvidenceInputFilter->shouldReceive('get')->with('uploadNowRadio')->andReturn(m::mock(ElementInterface::class)->shouldReceive('setRequired')->with(false)->getMock());
         $mockEvidenceInputFilter->shouldReceive('get')->with('uploadLaterRadio')->andReturn(m::mock(ElementInterface::class)->shouldReceive('setRequired')->with(false)->getMock());
 
-        $mockEvidenceInputFilter->shouldReceive('get')->with('uploadedFileCount')->andReturn($mockUploadedFileCountInput);
-        $mockUploadedFileCountInput->shouldReceive('getValidatorChain')->andReturn($mockValidatorChain);
+        $mockEvidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($mockUploadedFileCountInput);
+        $mockUploadedFileCountInput->expects('getValidatorChain')->andReturn($mockValidatorChain);
 
         $mockValidateIfValidator = m::mock(ValidateIf::class);
-        $this->vpm->shouldReceive('get')->with(ValidateIf::class)->andReturn($mockValidateIfValidator);
+        $this->vpm->expects('get')->with(ValidateIf::class)->andReturn($mockValidateIfValidator);
         $mockValidateIfValidator->shouldReceive('setOptions')->once();
         $mockValidatorChain->shouldReceive('attach')->with($mockValidateIfValidator)->once();
 

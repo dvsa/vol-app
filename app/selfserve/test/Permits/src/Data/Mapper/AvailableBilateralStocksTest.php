@@ -143,11 +143,11 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             ->once();
 
         $mockSubmitFieldset = m::mock(Fieldset::class);
-        $mockSubmitFieldset->shouldReceive('get')
+        $mockSubmitFieldset->expects('get')
             ->with('SubmitButton')
             ->andReturn($mockSubmitButtonField);
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('Submit')
             ->andReturn($mockSubmitFieldset);
 
@@ -234,11 +234,11 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             ->once();
 
         $mockSubmitFieldset = m::mock(Fieldset::class);
-        $mockSubmitFieldset->shouldReceive('get')
+        $mockSubmitFieldset->expects('get')
             ->with('SubmitButton')
             ->andReturn($mockSubmitButtonField);
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('Submit')
             ->andReturn($mockSubmitFieldset);
 
@@ -258,8 +258,8 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             ]
         ];
 
-        $mockForm->shouldReceive('get')->with('fields')->andReturn($mockFieldSet);
-        $mockFieldSet->shouldReceive('get')->with('irhpPermitStock')->andReturn($mockField);
+        $mockForm->shouldReceive('get')->with('fields')->twice()->andReturn($mockFieldSet);
+        $mockFieldSet->shouldReceive('get')->with('irhpPermitStock')->twice()->andReturn($mockField);
         $mockField->shouldReceive('setValueOptions')->with($valueOptions)->once();
         $mockField->shouldReceive('setValue')->with(12)->once();
         $mockField->shouldReceive('setOption')

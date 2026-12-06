@@ -74,7 +74,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel');
 
@@ -97,16 +97,16 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
             ->getMock();
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('get')->with('data')
+        $mockForm->expects('get')->with('data')
             ->andReturn(
-                m::mock(ElementInterface::class)->shouldReceive('get')
+                m::mock(ElementInterface::class)->expects('get')
                     ->with('type')
                     ->andReturn($mockElement)
                     ->getMock()
             );
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('has')->with('form-actions')->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->fh->shouldReceive('createForm')
             ->once()
@@ -145,7 +145,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel');
 
@@ -168,16 +168,16 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
             ->getMock();
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('get')->with('data')
+        $mockForm->expects('get')->with('data')
             ->andReturn(
-                m::mock(ElementInterface::class)->shouldReceive('get')
+                m::mock(ElementInterface::class)->expects('get')
                     ->with('type')
                     ->andReturn($mockElement)
                     ->getMock()
             );
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('has')->with('form-actions')->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->fh->shouldReceive('createForm')
             ->once()

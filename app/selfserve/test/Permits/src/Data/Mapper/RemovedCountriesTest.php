@@ -62,16 +62,16 @@ final class RemovedCountriesTest extends TestCase
             ->once();
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('removedCountries')
             ->andReturn($removedCountriesElement);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('countries')
             ->andReturn($countriesElement);
 
         $form = m::mock(Form::class);
         $form->shouldReceive('get')
-            ->with('fields')
+            ->with('fields')->twice()
             ->andReturn($fieldset);
 
         $removedCountries = new RemovedCountries();

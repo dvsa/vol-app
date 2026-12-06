@@ -66,11 +66,11 @@ final class BannerVisibilityProviderTest extends MockeryTestCase
             ->andReturn($cookie);
 
         $cookieState = m::mock(CookieState::class);
-        $cookieState->shouldReceive('isValid')
+        $cookieState->expects('isValid')
             ->withNoArgs()
             ->andReturn($cookieStateIsValid);
 
-        $this->cookieReader->shouldReceive('getState')
+        $this->cookieReader->expects('getState')
             ->with($cookie)
             ->andReturn($cookieState);
 

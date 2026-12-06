@@ -45,17 +45,17 @@ final class ApplicationTaxiPhvTest extends MockeryTestCase
         $formActions = m::mock(ElementInterface::class);
         $formActions->shouldReceive('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->with('save');
         $formActions->shouldReceive('remove')->with('saveAndContinue');
-        $formActions->shouldReceive('remove')->with('cancel');
+        $formActions->expects('remove')->with('cancel');
 
         $formActions->shouldReceive('add')->with(m::type(BackToApplicationActionLink::class));
 
         $form = m::mock(Form::class);
         $this->mockAlterButtons($form, $this->formHelper, $formActions);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
+        $form->expects('has')->with('form-actions')->andReturn(true);
         $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()->with('Lva\TaxiPhv')

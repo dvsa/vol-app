@@ -80,7 +80,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_DASHBOARD)
             ->andReturn(true);
 
@@ -102,7 +102,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_DASHBOARD)
             ->andReturn(true);
 
@@ -123,7 +123,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_DASHBOARD)
             ->andReturn(false);
 
@@ -144,7 +144,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_DASHBOARD)
             ->andReturn(false);
 

@@ -32,7 +32,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithViewModelReturnsViewModel(): void
     {
-        $this->sut->shouldReceive('attachCurrentMessages');
+        $this->sut->expects('attachCurrentMessages');
 
         $view = new \Laminas\View\Model\ViewModel();
 
@@ -44,11 +44,11 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithNormalRequest(): void
     {
-        $this->sut->shouldReceive('attachCurrentMessages')
-            ->shouldReceive('getRequest')
+        $this->sut->expects('attachCurrentMessages')
+            ->shouldReceive('getRequest')->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('isXmlHttpRequest')
+                ->expects('isXmlHttpRequest')
                 ->andReturn(false)
                 ->getMock()
             )
@@ -98,11 +98,11 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithXmlHttpRequest(): void
     {
-        $this->sut->shouldReceive('attachCurrentMessages')
-            ->shouldReceive('getRequest')
+        $this->sut->expects('attachCurrentMessages')
+            ->shouldReceive('getRequest')->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('isXmlHttpRequest')
+                ->expects('isXmlHttpRequest')
                 ->andReturn(true)
                 ->getMock()
             )

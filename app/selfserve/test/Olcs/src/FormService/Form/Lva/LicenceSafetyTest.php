@@ -51,9 +51,9 @@ final class LicenceSafetyTest extends MockeryTestCase
 
         $mockForm = m::mock();
         $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\Safety')
             ->andReturn($mockForm)
             ->shouldReceive('remove')

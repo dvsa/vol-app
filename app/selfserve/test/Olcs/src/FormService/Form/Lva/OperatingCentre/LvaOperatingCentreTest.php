@@ -44,13 +44,13 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->andReturnUsing(
                 fn($string) => 'translated-' . $string
             )
-            ->shouldReceive('translateReplace')
+            ->shouldReceive('translateReplace')->once()
             ->andReturnUsing(
                 fn($string, $vars) => 'translated-' . $string . '-' . implode('-', $vars)
             );
 
         $mockUrl = m::mock(UrlHelperService::class);
-        $mockUrl->shouldReceive('fromRoute')
+        $mockUrl->shouldReceive('fromRoute')->twice()
             ->andReturnUsing(
                 fn($route, $params) => $route . '-' . implode('-', $params)
             );
@@ -115,14 +115,14 @@ final class LvaOperatingCentreTest extends MockeryTestCase
 
         // Mock the InputFilter for address
         $addressInputFilter = m::mock(InputFilterInterface::class);
-        $addressInputFilter->shouldReceive('get')->with('postcode')->andReturn($postcodeInput);
+        $addressInputFilter->expects('get')->with('postcode')->andReturn($postcodeInput);
         $addressInputFilter->shouldReceive('get')->with('searchPostcode')->andReturn($inputsCollection);
 
         // Mock the main InputFilter
         $inputFilter = m::mock(InputFilterInterface::class);
-        $inputFilter->shouldReceive('get')->with('address')->andReturn($addressInputFilter);
+        $inputFilter->expects('get')->with('address')->andReturn($addressInputFilter);
 
-        $form->shouldReceive('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->andReturn($inputFilter);
 
         $radio = m::mock(ElementInterface::class)
             ->shouldReceive('getValueOptions')
@@ -157,7 +157,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->getMock();
 
         $form->shouldReceive('get')
-            ->with('advertisements')
+            ->with('advertisements')->twice()
             ->andReturn($advertisements);
 
         $this->sut->alterForm($form, $params);
@@ -220,14 +220,14 @@ final class LvaOperatingCentreTest extends MockeryTestCase
 
         // Mock the InputFilter for address
         $addressInputFilter = m::mock(InputFilterInterface::class);
-        $addressInputFilter->shouldReceive('get')->with('postcode')->andReturn($postcodeInput);
+        $addressInputFilter->expects('get')->with('postcode')->andReturn($postcodeInput);
         $addressInputFilter->shouldReceive('get')->with('searchPostcode')->andReturn($inputsCollection);
 
         // Mock the main InputFilter
         $inputFilter = m::mock(InputFilterInterface::class);
-        $inputFilter->shouldReceive('get')->with('address')->andReturn($addressInputFilter);
+        $inputFilter->expects('get')->with('address')->andReturn($addressInputFilter);
 
-        $form->shouldReceive('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->andReturn($inputFilter);
 
         // ... existing mocks ...
 
@@ -264,7 +264,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->getMock();
 
         $form->shouldReceive('get')
-            ->with('advertisements')
+            ->with('advertisements')->twice()
             ->andReturn($advertisements);
 
         $this->sut->alterForm($form, $params);

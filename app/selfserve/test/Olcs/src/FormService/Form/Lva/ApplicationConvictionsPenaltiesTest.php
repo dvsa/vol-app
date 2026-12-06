@@ -50,7 +50,7 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
     public function checkAlterForm(string $guidePath, string $guideName): void
     {
         $this->translator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->andReturn($guideName);
 
         $this->urlHelper
@@ -72,7 +72,7 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
 
         $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
         $ConvictionsReadMoreLink
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('readMoreLink')->andReturn(
                 m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with($guidePath)->getMock()
             )->getMock();
@@ -80,7 +80,7 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
         $form = m::mock(Form::class);
         $form
             ->shouldReceive('get')->with('data')->andReturn($dataTable)
-            ->shouldReceive('get')->with('convictionsReadMoreLink')->andReturn(
+            ->shouldReceive('get')->with('convictionsReadMoreLink')->once()->andReturn(
                 $ConvictionsReadMoreLink
             )->getMock();
 

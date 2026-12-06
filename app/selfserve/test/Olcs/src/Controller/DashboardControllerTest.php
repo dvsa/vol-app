@@ -83,7 +83,7 @@ final class DashboardControllerTest extends MockeryTestCase
         $this->sut->shouldReceive('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_LVA)
             ->andReturn($permissionSelfserveLva);
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_TM_DASHBOARD)
             ->andReturn($permissionSelfserveTmDashboard);
 
@@ -110,7 +110,7 @@ final class DashboardControllerTest extends MockeryTestCase
             ->with(RefData::PERMISSION_SELFSERVE_LVA)
             ->once()
             ->andReturn(true);
-        $this->sut->shouldReceive('getCurrentOrganisationId')
+        $this->sut->expects('getCurrentOrganisationId')
             ->with()
             ->andReturn($organisationId);
 
@@ -143,9 +143,9 @@ final class DashboardControllerTest extends MockeryTestCase
 
         $reportToggleResponse = m::mock(QueryResponse::class);
         $reportToggleResponse->shouldIgnoreMissing();
-        $reportToggleResponse->shouldReceive('getResult')->andReturn(['isEnabled' => 1]);
+        $reportToggleResponse->expects('getResult')->andReturn(['isEnabled' => 1]);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->expects('handleQuery')
                  ->andReturn($reportToggleResponse);
 
         $view = $this->sut->indexAction();
@@ -179,7 +179,7 @@ final class DashboardControllerTest extends MockeryTestCase
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'dashboard.tm.title')
             ->once();
-        $this->sut->shouldReceive('placeholder')->andReturn($placeholder);
+        $this->sut->expects('placeholder')->andReturn($placeholder);
 
         $this->mockDashboardTmApplicationsDataMapper->shouldReceive('map')
             ->with(['service data'])
