@@ -32,7 +32,6 @@ final class DocumentAnalysisListTest extends QueryHandlerTestCase
         $normaliser = m::mock(AnalysisResultNormaliser::class);
         $normaliser->allows('fromStored')->with(self::STORED_PAYLOAD)
             ->andReturn(NormalisedResult::fromRows(self::CURRENT_PAYLOAD['rows']));
-        $normaliser->allows('fromStored')->with(null)->andReturnNull();
         $this->mockedSmServices[AnalysisResultNormaliser::class] = $normaliser;
         $this->mockedSmServices[AnalysisAnnotationOverlay::class] = new AnalysisAnnotationOverlay();
 
@@ -133,20 +132,20 @@ final class DocumentAnalysisListTest extends QueryHandlerTestCase
     private function mockAnalysis(int $id, int $documentId, ?\DateTime $issuedDate): DocumentAnalysis
     {
         $document = m::mock(Document::class);
-        $document->allows('getId')->andReturn($documentId);
-        $document->allows('getDescription')->andReturn('August statement');
-        $document->allows('getFilename')->andReturn('documents/2026/statement.pdf');
-        $document->allows('getIssuedDate')->with(true)->andReturn($issuedDate);
+        $document->expects('getId')->withNoArgs()->andReturn($documentId);
+        $document->expects('getDescription')->withNoArgs()->andReturn('August statement');
+        $document->expects('getFilename')->withNoArgs()->andReturn('documents/2026/statement.pdf');
+        $document->expects('getIssuedDate')->with(true)->andReturn($issuedDate);
 
         $analysis = m::mock(DocumentAnalysis::class);
-        $analysis->allows('getId')->andReturn($id);
-        $analysis->allows('getDocument')->andReturn($document);
-        $analysis->allows('getStatus')->andReturn(DocumentAnalysis::STATUS_SUCCESS);
-        $analysis->allows('getAssessmentStatus')->andReturn('APPROVED');
-        $analysis->allows('getResultNormalised')->andReturn(self::STORED_PAYLOAD);
-        $analysis->allows('getAnnotations')->andReturnNull();
-        $analysis->allows('getErrorDetail')->andReturnNull();
-        $analysis->allows('getCompletedAt')->with(true)->andReturn(new \DateTime('2026-03-05 09:00:00'));
+        $analysis->expects('getId')->withNoArgs()->andReturn($id);
+        $analysis->shouldReceive('getDocument')->withNoArgs()->times(4)->andReturn($document);
+        $analysis->expects('getStatus')->withNoArgs()->andReturn(DocumentAnalysis::STATUS_SUCCESS);
+        $analysis->expects('getAssessmentStatus')->withNoArgs()->andReturn('APPROVED');
+        $analysis->expects('getResultNormalised')->withNoArgs()->andReturn(self::STORED_PAYLOAD);
+        $analysis->expects('getAnnotations')->withNoArgs()->andReturnNull();
+        $analysis->expects('getErrorDetail')->withNoArgs()->andReturnNull();
+        $analysis->expects('getCompletedAt')->with(true)->andReturn(new \DateTime('2026-03-05 09:00:00'));
 
         return $analysis;
     }

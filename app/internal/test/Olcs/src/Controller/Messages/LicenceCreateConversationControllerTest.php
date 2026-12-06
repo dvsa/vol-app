@@ -58,7 +58,7 @@ final class LicenceCreateConversationControllerTest extends MockeryTestCase
         $this->correlationIdOnForm = new Hidden('correlationId');
 
         $form = m::mock(Form::class);
-        $form->allows('get')->with('correlationId')->andReturn($this->correlationIdOnForm);
+        $form->expects('get')->with('correlationId')->andReturn($this->correlationIdOnForm);
 
         return $form;
     }
@@ -190,8 +190,8 @@ final class LicenceCreateConversationControllerTest extends MockeryTestCase
         $sut = $this->sut(['correlationId' => self::CORRELATION_ID]);
 
         $response = m::mock(Response::class);
-        $response->allows('isOk')->andReturn(true);
-        $response->allows('getResult')->andReturn([['id' => 9]]);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn([['id' => 9]]);
         $sut->expects('handleQuery')
             ->with(m::on(fn (Documents $query): bool => $query->getCorrelationId() === self::CORRELATION_ID))
             ->andReturn($response);

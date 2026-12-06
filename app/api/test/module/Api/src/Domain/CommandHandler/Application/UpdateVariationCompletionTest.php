@@ -1004,7 +1004,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->withCompletionShowingUpdatedOperatingCentres()
             ->build();
         $this->injectEntities($application);
-        $this->updateHelper()->allows('getMessages')->andReturn(static::VALIDATION_MESSAGES);
+        $this->updateHelper()->expects('getMessages')->withNoArgs()->andReturn(static::VALIDATION_MESSAGES);
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
         $command = Cmd::create([
@@ -1028,7 +1028,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->setUpSut();
         $application = ApplicationBuilder::variationForLicence(LicenceBuilder::aLicence())->withCompletionShowingUpdatedOperatingCentres()->build();
         $this->injectEntities($application);
-        $this->updateHelper()->allows('getMessages')->andReturn(static::NO_VALIDATION_MESSAGES);
+        $this->updateHelper()->expects('getMessages')->withNoArgs()->andReturn(static::NO_VALIDATION_MESSAGES);
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
         // Execute
@@ -1186,7 +1186,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->withCompletionShowingUpdatedOperatingCentres()
             ->build();
         $this->injectEntities($application);
-        $this->updateHelper()->allows('getMessages')->andReturn(static::VALIDATION_MESSAGES);
+        $this->updateHelper()->expects('getMessages')->withNoArgs()->andReturn(static::VALIDATION_MESSAGES);
         $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application)
             ->andReturn(2001);
@@ -1220,7 +1220,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->withCompletionShowingUpdatedOperatingCentres()
             ->build();
         $this->injectEntities($application);
-        $this->updateHelper()->allows('getMessages')->andReturn(static::VALIDATION_MESSAGES);
+        $this->updateHelper()->expects('getMessages')->withNoArgs()->andReturn(static::VALIDATION_MESSAGES);
         $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application)
             ->andReturn($applicationRequiredFinance);

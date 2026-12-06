@@ -230,7 +230,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     {
         $mockLocalAuthority = m::mock(Entity\Bus\LocalAuthority::class);
         $mockLocalAuthority
-            ->allows('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(780245);
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
@@ -258,7 +258,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     {
         $mockLocalAuthority = m::mock(Entity\Bus\LocalAuthority::class);
         $mockLocalAuthority
-            ->allows('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(780245);
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
@@ -287,7 +287,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     {
         $mockLocalAuthority = m::mock(Entity\Bus\LocalAuthority::class);
         $mockLocalAuthority
-            ->allows('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(780245);
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
@@ -316,12 +316,12 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     {
         $mockLocalAuthorityA = m::mock(Entity\Bus\LocalAuthority::class);
         $mockLocalAuthorityA
-            ->allows('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(780245);
 
         $mockLocalAuthorityB = m::mock(Entity\Bus\LocalAuthority::class);
         $mockLocalAuthorityB
-            ->allows('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(824578);
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthorityA);
@@ -348,9 +348,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     public function testLocalAuthorityUserCannotAccessTxcDocumentForDocumentWithNoAuthority(int $localAuthorityUserType): void
     {
         $mockLocalAuthority = m::mock(Entity\Bus\LocalAuthority::class);
-        $mockLocalAuthority
-            ->allows('getId')
-            ->andReturn(780245);
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
@@ -376,9 +373,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     public function testLocalAuthorityUserCannotAccessDocumentIfNoTxcInboxRecordsFoundForDocumentId(int $localAuthorityUserType): void
     {
         $mockLocalAuthority = m::mock(Entity\Bus\LocalAuthority::class);
-        $mockLocalAuthority
-            ->allows('getId')
-            ->andReturn(780245);
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
@@ -404,7 +398,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     ): m\MockInterface {
         if ($relatedOrganisation === null) {
             $relatedOrganisation = m::mock(Entity\Organisation\Organisation::class);
-            $relatedOrganisation->allows('getId')->andReturn(567890);
         }
 
         $mockDoc = m::mock(Entity\Doc\Document::class);
@@ -420,9 +413,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         }
 
         $mockDoc->allows('getIsExternal')->andReturn($isExternal);
-        $mockDoc->allows('getId')->andReturn(static::DOCUMENT_ID);
         $mockDoc->allows('getCreatedBy->getId')->andReturn($createdById);
-        $mockDoc->allows('getRelatedOrganisation')->andReturn($relatedOrganisation);
         $mockDoc->allows('getCategory')->andReturn($mockCategory);
         $mockDoc->allows('getSubCategory')->andReturn($mockSubCategory);
         $mockDoc->allows('getDescription')->andReturn($description);
@@ -458,54 +449,30 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         switch ($userType) {
             case static::IS_SYSTEM_USER:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_INTERNAL_USER:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_EXTERNAL_USER:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
                 $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
                 break;
             case static::IS_LOCAL_AUTHORITY_USER:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
                 $mockIdentity->allows('getUser->hasRoles')->with([Entity\User\Role::ROLE_LOCAL_AUTHORITY_USER, Entity\User\Role::ROLE_LOCAL_AUTHORITY_ADMIN])->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
                 break;
             case static::IS_LOCAL_AUTHORITY_ADMIN:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
                 $mockIdentity->allows('getUser->hasRoles')->with([Entity\User\Role::ROLE_LOCAL_AUTHORITY_USER, Entity\User\Role::ROLE_LOCAL_AUTHORITY_ADMIN])->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(true);
                 break;
             case static::IS_TRANSPORT_MANAGER_USER:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
                 $mockIdentity->allows('getUser->hasRoles')->with([Entity\User\Role::ROLE_OPERATOR_TM])->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
                 break;
             default:
                 /** @noinspection PhpUnhandledExceptionInspection */

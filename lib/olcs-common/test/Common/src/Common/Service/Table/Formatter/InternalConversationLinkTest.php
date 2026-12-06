@@ -120,7 +120,7 @@ final class InternalConversationLinkTest extends MockeryTestCase
         }
 
         $this->urlHelper
-            ->allows('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRoute, $expectedParams)
             ->andReturns($expectedUrl);
 

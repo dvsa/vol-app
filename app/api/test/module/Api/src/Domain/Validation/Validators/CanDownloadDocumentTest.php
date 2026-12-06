@@ -110,11 +110,8 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
             ->with([Entity\User\Role::ROLE_OPERATOR_TM])
             ->andReturn($transportManager);
 
-        $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn($transportManager);
         $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn($internal);
         $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(!$internal);
-        $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-        $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
         $this->auth->allows('getIdentity')->andReturn($identity);
     }
 }

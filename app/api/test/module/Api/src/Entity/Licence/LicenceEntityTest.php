@@ -1201,7 +1201,7 @@ final class LicenceEntityTest extends EntityTester
         $application->shouldReceive('getLgvDeclarationConfirmation')->once()->withNoArgs()->andReturnTrue();
         $application->shouldReceive('getGoodsOrPsv')->once()->withNoArgs()->andReturn($goodsOrPsv);
         $application->shouldReceive('getTotAuthTrailers')->once()->withNoArgs()->andReturn($totAuthTrailers);
-        $application->allows('getTotAuthVehicles')->andReturn($totAuthVehicles);
+        $application->expects('getTotAuthVehicles')->withNoArgs()->andReturn($totAuthVehicles);
 
         /** @var Entity $licence */
         $licence = $this->instantiate(Entity::class);

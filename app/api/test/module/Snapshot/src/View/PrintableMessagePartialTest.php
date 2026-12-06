@@ -83,30 +83,30 @@ final class PrintableMessagePartialTest extends MockeryTestCase
         $createdOn = new \DateTime('2025-05-15T10:00:00+00:00');
 
         $createdBy = m::mock();
-        $createdBy->allows('getContactDetails')->withNoArgs()->andReturns(null);
-        $createdBy->allows('getTeam')->withNoArgs()->andReturns($team);
-        $createdBy->allows('getLoginId')->withNoArgs()->andReturns($loginId);
+        $createdBy->expects('getContactDetails')->withNoArgs()->andReturns(null);
+        $createdBy->expects('getTeam')->withNoArgs()->andReturns($team);
+        $createdBy->expects('getLoginId')->withNoArgs()->andReturns($loginId);
 
         $content = m::mock();
-        $content->allows('getText')->withNoArgs()->andReturns($body);
+        $content->expects('getText')->withNoArgs()->andReturns($body);
 
         $reads = [];
         if ($readByLoginId !== null) {
             $readUser = m::mock();
-            $readUser->allows('getContactDetails')->withNoArgs()->andReturns(null);
-            $readUser->allows('getLoginId')->withNoArgs()->andReturns($readByLoginId);
+            $readUser->shouldReceive('getContactDetails')->withNoArgs()->twice()->andReturns(null);
+            $readUser->expects('getLoginId')->withNoArgs()->andReturns($readByLoginId);
 
             $read = m::mock();
-            $read->allows('getUser')->withNoArgs()->andReturns($readUser);
-            $read->allows('getCreatedOn')->with(true)->andReturns(clone $createdOn);
+            $read->shouldReceive('getUser')->withNoArgs()->times(3)->andReturns($readUser);
+            $read->expects('getCreatedOn')->with(true)->andReturns(clone $createdOn);
 
             $reads[] = $read;
         }
 
         $message = m::mock();
-        $message->allows('getCreatedBy')->withNoArgs()->andReturns($createdBy);
-        $message->allows('getMessagingContent')->withNoArgs()->andReturns($content);
-        $message->allows('getCreatedOn')->with(true)->andReturns(clone $createdOn);
+        $message->shouldReceive('getCreatedBy')->withNoArgs()->times(3)->andReturns($createdBy);
+        $message->expects('getMessagingContent')->withNoArgs()->andReturns($content);
+        $message->expects('getCreatedOn')->with(true)->andReturns(clone $createdOn);
         $message->allows('getUserMessageReads')->withNoArgs()->andReturns($reads);
 
         return $this->renderer->render(

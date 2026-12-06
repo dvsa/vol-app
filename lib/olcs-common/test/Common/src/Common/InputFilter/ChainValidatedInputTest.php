@@ -914,7 +914,7 @@ final class ChainValidatedInputTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $mockValidatorChain = m::mock(ValidatorChain::class)->shouldIgnoreMissing();
-        $mockValidatorChain->allows('getMessages')->andReturn(static::MESSAGES_FOR_AN_INVALID_INPUT);
+        $mockValidatorChain->expects('getMessages')->withNoArgs()->andReturn(static::MESSAGES_FOR_AN_INVALID_INPUT);
         $this->sut->setValidatorChain($mockValidatorChain);
 
         // Execute

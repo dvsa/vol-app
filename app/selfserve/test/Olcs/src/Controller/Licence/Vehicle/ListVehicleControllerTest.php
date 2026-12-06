@@ -441,7 +441,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
         $this->injectRemovedVehiclesQueryResultData($this->serviceLocatorMock, ['count' => 1, 'results' => []]);
         $this->urlHelperMock
-            ->allows('fromRoute')
+            ->expects('fromRoute')
             ->with(...static::ROUTE_CONFIGURATION_FOR_LICENCE_WITH_REMOVED_VEHICLES_SHOWING_AND_FOCUSED)
             ->andReturn(static::A_URL);
 
@@ -464,7 +464,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
         $this->injectRemovedVehiclesQueryResultData($this->serviceLocatorMock, ['count' => 1, 'results' => []]);
         $this->urlHelperMock
-            ->allows('fromRoute')
+            ->expects('fromRoute')
             ->with(...static::ROUTE_CONFIGURATION_FOR_LICENCE_WITHOUT_REMOVED_VEHICLES_SHOWING)
             ->andReturn(static::A_URL);
 

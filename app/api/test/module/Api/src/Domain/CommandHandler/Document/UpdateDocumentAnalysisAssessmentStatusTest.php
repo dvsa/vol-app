@@ -197,7 +197,7 @@ final class UpdateDocumentAnalysisAssessmentStatusTest extends AbstractCommandHa
         }
 
         $analysis = m::mock(DocumentAnalysisEntity::class);
-        $analysis->allows('getStatus')->andReturn($status);
+        $analysis->expects('getStatus')->withNoArgs()->andReturn($status);
         $analysis->allows('getVersion')->andReturn(7);
         $analysis->allows('getResultNormalised')->andReturn(self::STORED);
         $analysis->allows('getAnnotations')->andReturn(null);

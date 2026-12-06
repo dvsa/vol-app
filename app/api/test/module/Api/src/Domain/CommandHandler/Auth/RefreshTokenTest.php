@@ -122,12 +122,8 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
             $instance = $this->setUpMockService(AuthorizationService::class);
 
             $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class);
-            $mockUser->allows('getLoginId')->withNoArgs()->andReturn($this->username);
 
             $identity = m::mock(IdentityInterface::class);
-            $identity->allows('getUser')->withNoArgs()->andReturn($mockUser);
-
-            $instance->allows('getIdentity')->withNoArgs()->andReturn($identity);
 
             $this->serviceManager()->setService(AuthorizationService::class, $instance);
         }

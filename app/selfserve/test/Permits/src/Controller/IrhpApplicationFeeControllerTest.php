@@ -35,7 +35,7 @@ final class IrhpApplicationFeeControllerTest extends MockeryTestCase
     public function setUp(): void
     {
         $translationHelper = m::mock(TranslationHelperService::class);
-        $translationHelper->allows('translate')->andReturnArg(0);
+        $translationHelper->expects('translate')->with('permits.page.fee.browser.title')->andReturnArg(0);
 
         $this->sut = new IrhpApplicationFeeController(
             $translationHelper,
@@ -46,14 +46,15 @@ final class IrhpApplicationFeeControllerTest extends MockeryTestCase
         );
 
         $params = m::mock(Params::class);
-        $params->allows('__invoke')->andReturnSelf();
-        $params->allows('fromRoute')->with('id', -1)->andReturn(21);
+        $params->expects('__invoke')->withNoArgs()->andReturnSelf();
+        $params->expects('fromRoute')->with('id', -1)->andReturn(21);
 
         $url = m::mock(Url::class);
-        $url->allows('fromRoute')->andReturn('https://ssweb/permits/application/21/payment-result');
+        $url->expects('fromRoute')
+            ->with('permits/application/payment-result', ['id' => 21], ['force_canonical' => true])->andReturn('https://ssweb/permits/application/21/payment-result');
 
         $placeholder = m::mock(AbstractPlugin::class);
-        $placeholder->allows('setPlaceholder');
+        $placeholder->expects('setPlaceholder')->with('pageTitle', 'permits.page.fee.browser.title')->andReturnNull();
 
         $this->handleCommand = m::mock(HandleCommand::class);
         $this->handleQuery = m::mock(HandleQuery::class);
@@ -70,7 +71,7 @@ final class IrhpApplicationFeeControllerTest extends MockeryTestCase
                 'handleQuery' => $this->handleQuery,
             ] as $name => $plugin
         ) {
-            $plugin->allows('setController');
+            $plugin->expects('setController')->andReturnNull();
             $plugins->setService($name, $plugin);
         }
         $this->sut->setPluginManager($plugins);

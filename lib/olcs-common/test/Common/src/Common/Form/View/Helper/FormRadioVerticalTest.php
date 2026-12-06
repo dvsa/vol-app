@@ -102,7 +102,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $fieldset = $this->wrapElementInFieldset($this->setUpRadio());
-        $this->renderer()->allows('render')->andReturns(static::RENDERED_TEMPLATE);
+        $this->renderer()->expects('render')->andReturns(static::RENDERED_TEMPLATE);
 
         // Execute
         $this->sut->render($fieldset);
@@ -118,7 +118,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $fieldset = $this->setUpRadio();
-        $this->renderer()->allows('render')->andReturns(static::RENDERED_TEMPLATE);
+        $this->renderer()->expects('render')->andReturns(static::RENDERED_TEMPLATE);
 
         // Execute
         $this->sut->render($fieldset);
@@ -133,7 +133,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $this->renderer()->allows('render')->andReturns(static::RENDERED_TEMPLATE);
+        $this->renderer()->expects('render')->andReturns(static::RENDERED_TEMPLATE);
 
         // Execute
         $result = $this->sut->render($this->setUpRadio());

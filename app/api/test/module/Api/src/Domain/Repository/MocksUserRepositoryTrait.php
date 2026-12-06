@@ -41,10 +41,6 @@ trait MocksUserRepositoryTrait
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('User')) {
             $instance = $this->setUpMockService(UserRepository::class);
-            $instance->allows('injectEntity')->andReturnUsing(function (Application $entity) {
-                /* @see \Dvsa\OlcsTest\MocksRepositoriesTrait::injectEntities() */
-                $this->userRepositoryStorage['id'][$entity->getId()] = $entity;
-            });
             $instance->allows('fetchUsingId')->andReturnUsing(function ($command) {
                 assert(is_callable([$command, 'getId']));
                 return $this->userRepositoryStorage['id'][$command->getId()] ?? null;

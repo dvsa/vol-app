@@ -224,14 +224,14 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $session = $this->identitySession();
-        $session->allows('offsetGet')->with('identity')->andReturnUsing(static function () {
+        $session->expects('offsetGet')->with('identity')->andReturnUsing(static function () {
             $user = new User();
             $user->setId(1);
             return $user;
         });
 
         $cacheService = $this->cacheService();
-        $cacheService->allows('hasCustomItem')->andReturnTrue();
+        $cacheService->expects('hasCustomItem')->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, '1')->andReturnTrue();
 
         $cacheService->expects('getCustomItem')
             ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, '1')->andReturn(static::DATA_WITHOUT_ROLES)->once();
@@ -247,7 +247,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $session = $this->identitySession();
-        $session->allows('offsetGet')->with('identity')->andReturnNull();
+        $session->expects('offsetGet')->with('identity')->andReturnNull();
 
         // Expectations
         $querySender = $this->querySender();
@@ -264,7 +264,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $session = $this->identitySession();
-        $session->allows('offsetGet')->with('identity')->andReturn(new User());
+        $session->expects('offsetGet')->with('identity')->andReturn(new User());
 
         // Expectations
         $querySender = $this->querySender();
@@ -281,14 +281,14 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $session = $this->identitySession();
-        $session->allows('offsetGet')->with('identity')->andReturnUsing(static function () {
+        $session->expects('offsetGet')->with('identity')->andReturnUsing(static function () {
             $user = new User();
             $user->setId(1);
             return $user;
         });
 
         $cacheService = $this->cacheService();
-        $cacheService->allows('hasCustomItem')->andReturnFalse();
+        $cacheService->expects('hasCustomItem')->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, '1')->andReturnFalse();
 
         // Expectations
         $querySender = $this->querySender();
@@ -349,7 +349,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $tokenSession = $this->tokenSession();
-        $tokenSession->allows('read')->andReturn(static::TOKEN_SESSION_DATA);
+        $tokenSession->shouldReceive('read')->withNoArgs()->twice()->andReturn(static::TOKEN_SESSION_DATA);
 
         // Expectations
         $refreshService = $this->refreshTokenService();
@@ -368,7 +368,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $tokenSession = $this->tokenSession();
-        $tokenSession->allows('isEmpty')->andReturnTrue();
+        $tokenSession->expects('isEmpty')->withNoArgs()->andReturnTrue();
 
         // Expectations
         $refreshService = $this->refreshTokenService();

@@ -334,32 +334,34 @@ class CreateTest extends AbstractCommandHandlerTestCase
         $senderId = 291;
 
         $sender = m::mock(User::class);
-        $sender->allows('getId')->andReturn($senderId);
+        $sender->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($senderId);
         $this->mockedSmServices[AuthorizationService::class]->allows('getIdentity->getUser')->andReturn($sender);
 
         $licence = m::mock(Licence::class);
-        $licence->allows('getId')->andReturn(7);
+        $licence->expects('getId')->withNoArgs()->andReturn(7);
 
         $task = m::mock(Task::class);
-        $task->allows('setDescription');
-        $task->allows('setActionDate');
-        $task->allows('getId')->andReturn(1);
-        $task->allows('getDescription')->andReturn(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY);
-        $task->allows('getActionDate')->andReturn(new \DateTimeImmutable());
-        $task->allows('getLicence')->andReturn($licence);
-        $task->allows('getApplication')->andReturn(null);
+        $task->expects('setDescription')->with(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY)
+            ->andReturnNull();
+        $task->expects('setActionDate')->andReturnNull();
+        $task->expects('getId')->withNoArgs()->andReturn(1);
+        $task->expects('getDescription')
+            ->withNoArgs()->andReturn(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY);
+        $task->expects('getActionDate')->withNoArgs()->andReturn(new \DateTimeImmutable());
+        $task->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $task->expects('getApplication')->withNoArgs()->andReturn(null);
 
         $conversation = m::mock(MessagingConversation::class);
-        $conversation->allows('getId')->andReturn(1);
-        $conversation->allows('getIsClosed')->andReturn(0);
-        $conversation->allows('getIsArchived')->andReturn(0);
-        $conversation->allows('getTask')->andReturn($task);
-        $conversation->allows('getRelatedLicence')->andReturn($licence);
+        $conversation->expects('getId')->withNoArgs()->andReturn(1);
+        $conversation->expects('getIsClosed')->withNoArgs()->andReturn(0);
+        $conversation->expects('getIsArchived')->withNoArgs()->andReturn(0);
+        $conversation->shouldReceive('getTask')->withNoArgs()->times(3)->andReturn($task);
+        $conversation->expects('getRelatedLicence')->withNoArgs()->andReturn($licence);
 
-        $this->repoMap[ConversationRepo::class]->allows('fetchById')->with(1)->andReturn($conversation);
-        $this->repoMap[MessageContentRepo::class]->allows('save');
-        $this->repoMap[MessageRepo::class]->allows('save');
-        $this->repoMap[TaskRepo::class]->allows('save');
+        $this->repoMap[ConversationRepo::class]->shouldReceive('fetchById')->with(1)->times(3)->andReturn($conversation);
+        $this->repoMap[MessageContentRepo::class]->expects('save')->andReturnNull();
+        $this->repoMap[MessageRepo::class]->expects('save')->andReturnNull();
+        $this->repoMap[TaskRepo::class]->expects('save')->andReturnNull();
         $this->expectedSideEffect(SendNewMessageNotificationToOperators::class, ['id' => 7], new Result());
 
         $this->mockedSmServices[CacheEncryption::class]

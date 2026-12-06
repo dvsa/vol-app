@@ -86,7 +86,7 @@ final class PaymentProcessingFeesControllerTest extends MockeryTestCase
     private function apiAnswers(bool $ok, array $result = []): void
     {
         $response = m::mock(Response::class);
-        $response->allows('isOk')->andReturn($ok);
+        $response->expects('isOk')->withNoArgs()->andReturn($ok);
         $response->allows('getResult')->andReturn($result);
 
         $this->handleCommand

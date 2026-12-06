@@ -36,13 +36,13 @@ final class DiscPrintingControllerTest extends MockeryTestCase
         );
 
         $flashMessenger = m::mock(LaminasSessionFlashMessenger::class);
-        $flashMessenger->allows('setController');
+        $flashMessenger->expects('setController')->andReturnNull();
         $flashMessenger->expects('addErrorMessage')->with('message.post_max_size_exceeded');
 
         $params = m::mock(Params::class);
-        $params->allows('setController');
-        $params->allows('__invoke')->andReturnSelf();
-        $params->allows('fromPost')->with('operator-location')->andReturn(['niFlag' => 'N']);
+        $params->expects('setController')->andReturnNull();
+        $params->expects('__invoke')->withNoArgs()->andReturnSelf();
+        $params->expects('fromPost')->with('operator-location')->andReturn(['niFlag' => 'N']);
 
         // a real plugin manager, so a call the controller can't answer fails as it does on a server
         $plugins = new PluginManager(new ServiceManager());

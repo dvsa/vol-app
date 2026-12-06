@@ -47,15 +47,15 @@ HTML;');
         string $expectedReadBy,
     ): void {
 
-        $this->sut->allows('getSenderName')
+        $this->sut->expects('getSenderName')
             ->with($row)
             ->andReturn($expectedSenderName);
 
-        $this->sut->allows('getFileList')
+        $this->sut->expects('getFileList')
             ->with($row)
             ->andReturn($expectedFileList);
 
-        $this->sut->allows('getFirstReadBy')
+        $this->sut->expects('getFirstReadBy')
             ->with($row)
             ->andReturn($expectedReadBy);
 
@@ -96,8 +96,8 @@ HTML;');
             ],
         ];
 
-        $this->sut->allows('getSenderName')->with($row)->andReturn('Jo Sender');
-        $this->sut->allows('getFileList')->with($row)->andReturn('');
+        $this->sut->expects('getSenderName')->with($row)->andReturn('Jo Sender');
+        $this->sut->expects('getFileList')->with($row)->andReturn('');
 
         $output = $this->sut->format($row);
 
