@@ -30,14 +30,14 @@ class CloseTest extends AbstractCommandHandlerTestCase
 
         $defaultMockTask = m::mock(Entity\Task\Task::class)
                             ->makePartial()
-                            ->allows('getId')
+                            ->expects('getId')->withNoArgs()->andReturnNull()
                             ->getMock();
         $defaultMockConversation = m::mock(Entity\Messaging\MessagingConversation::class)
                                     ->makePartial()
-                                    ->allows('getTask')
+                                    ->expects('getTask')->withNoArgs()
                                     ->andReturn($defaultMockTask)
                                     ->getMock()
-                                    ->allows('getRelatedLicence')
+                                    ->expects('getRelatedLicence')->withNoArgs()
                                     ->getMock();
         $this->repoMap[Repository\Conversation::class]
             ->allows('fetchUsingId')

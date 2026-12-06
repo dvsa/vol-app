@@ -130,7 +130,7 @@ final class LoginControllerTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $this->currentUserMock->allows('getIdentity')->andReturn($this->identity(false));
+        $this->currentUserMock->expects('getIdentity')->withNoArgs()->andReturn($this->identity(false));
 
         // Expect
         $this->redirectHelperMock->expects('toRoute')->with(LoginController::ROUTE_INDEX)->andReturn($this->redirect());
@@ -200,10 +200,6 @@ final class LoginControllerTest extends MockeryTestCase
 
         $this->flashMessengerMock->allows()->hasMessages(LoginController::FLASH_MESSAGE_NAMESPACE_INPUT)->andReturn(false);
         $this->flashMessengerMock->allows()->hasMessages(LoginController::FLASH_MESSAGE_NAMESPACE_AUTH_ERROR)->andReturn(true);
-        $this->flashMessengerMock
-            ->allows('getMessages')
-            ->with(LoginController::FLASH_MESSAGE_NAMESPACE_INPUT)
-            ->andReturn(['{"username": "username", "password":"abc"}']);
 
         $this->flashMessengerMock->shouldReceive('getMessagesFromNamespace')
             ->with(LoginController::FLASH_MESSAGE_NAMESPACE_AUTH_ERROR)
@@ -249,7 +245,8 @@ final class LoginControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
 
-        $this->redirectHelperMock->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelperMock->expects('toRoute')
+            ->with(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
 
         // Expect
         $this->flashMessengerMock->expects('addMessage')->withArgs(function ($message, $namespace) {
@@ -271,7 +268,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('getIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_SUCCESSFUL));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_SUCCESSFUL));
 
         // Expect
         $this->redirectHelperMock->expects()->toRoute(LoginController::ROUTE_INDEX)->andReturn($this->redirect());
@@ -295,7 +292,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_SUCCESSFUL));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_SUCCESSFUL));
 
         // Expect
         $this->redirectHelperMock->expects()->toUrl('https://localhost/goto/url')->andReturn($this->redirect());
@@ -318,7 +315,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_SUCCESSFUL));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_SUCCESSFUL));
 
         // Expect
         $this->redirectHelperMock->expects()->toRoute(LoginController::ROUTE_INDEX)->andReturn($this->redirect());
@@ -340,7 +337,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_CHALLENGE_NEW_PASSWORD_REQUIRED));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_CHALLENGE_NEW_PASSWORD_REQUIRED));
 
         $this->redirectHelperMock
             ->allows()
@@ -368,11 +365,12 @@ final class LoginControllerTest extends MockeryTestCase
             ['username' => 'username', 'password' => 'password']
         );
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_CHALLENGE_NEW_PASSWORD_REQUIRED));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_CHALLENGE_NEW_PASSWORD_REQUIRED));
 
-        $this->authChallengeContainerMock->allows('setChallengeName')->andReturnSelf();
-        $this->authChallengeContainerMock->allows('setChallengeSession')->andReturnSelf();
-        $this->authChallengeContainerMock->allows('setChallengedIdentity')->andReturnSelf();
+        $this->authChallengeContainerMock->expects('setChallengeName')
+            ->with(LoginController::CHALLENGE_NEW_PASSWORD_REQUIRED)->andReturnSelf();
+        $this->authChallengeContainerMock->expects('setChallengeSession')->with('challengeSession')->andReturnSelf();
+        $this->authChallengeContainerMock->expects('setChallengedIdentity')->with('username')->andReturnSelf();
         $this->authenticationAdapterMock->allows('getIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
@@ -396,7 +394,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_CHALLENGE_UNSUPPORTED));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_CHALLENGE_UNSUPPORTED));
 
         // Expect
         $this->redirectHelperMock->expects()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
@@ -417,8 +415,8 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_FAILURE));
-        $this->flashMessengerMock->allows('addMessage')->withAnyArgs();
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_FAILURE));
+        $this->flashMessengerMock->shouldReceive('addMessage')->withAnyArgs()->twice();
 
         // Expect
         $this->redirectHelperMock->expects()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
@@ -439,7 +437,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_FAILURE));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_FAILURE));
         $this->redirectHelperMock->allows()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
 
         // Expect
@@ -463,7 +461,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_USER_NOT_EXIST));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_USER_NOT_EXIST));
         $this->redirectHelperMock->allows()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
 
         // Expect
@@ -485,7 +483,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_CREDENTIAL_INVALID));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_CREDENTIAL_INVALID));
         $this->redirectHelperMock->allows()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
 
         // Expect
@@ -507,7 +505,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->allows('setIdentity')->andReturn($this->identity())->byDefault();
         $this->authenticationAdapterMock->allows('setCredential')->andReturn($this->identity())->byDefault();
 
-        $this->authenticationServiceMock->allows('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_FAILURE_ACCOUNT_DISABLED));
+        $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_FAILURE_ACCOUNT_DISABLED));
         $this->redirectHelperMock->allows()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
 
         // Expect

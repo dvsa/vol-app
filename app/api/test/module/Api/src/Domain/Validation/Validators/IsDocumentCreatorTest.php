@@ -55,7 +55,7 @@ final class IsDocumentCreatorTest extends AbstractValidatorsTestCase
         $this->setupMockUser(self::CURRENT_USER_ID);
 
         $mockDoc = m::mock(Document::class);
-        $mockDoc->allows('getCreatedBy')->andReturnNull();
+        $mockDoc->expects('getCreatedBy')->withNoArgs()->andReturnNull();
 
         $this->mockRepo(Repository\Document::class)
             ->expects('fetchById')
@@ -68,10 +68,10 @@ final class IsDocumentCreatorTest extends AbstractValidatorsTestCase
     private function getMockDocument(int $createdById): m\MockInterface
     {
         $mockCreator = m::mock(User::class);
-        $mockCreator->allows('getId')->andReturn($createdById);
+        $mockCreator->expects('getId')->withNoArgs()->andReturn($createdById);
 
         $mockDoc = m::mock(Document::class);
-        $mockDoc->allows('getCreatedBy')->andReturn($mockCreator);
+        $mockDoc->expects('getCreatedBy')->withNoArgs()->andReturn($mockCreator);
 
         return $mockDoc;
     }
@@ -79,6 +79,6 @@ final class IsDocumentCreatorTest extends AbstractValidatorsTestCase
     private function setupMockUser(int $userId): void
     {
         $user = $this->mockUser();
-        $user->allows('getId')->andReturn($userId);
+        $user->expects('getId')->withNoArgs()->andReturn($userId);
     }
 }

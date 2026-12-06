@@ -102,7 +102,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testTabsAreBuiltFromAnalysesOnly(): void
     {
         $sut = $this->createSut(LicenceController::class);
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
 
         $sut->expects('handleQuery')
             ->once()
@@ -132,7 +132,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testLatestTabWithoutADateFallsBackToUnknownDateWhenUnselected(): void
     {
         $sut = $this->createSut(LicenceController::class);
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
 
         $sut->expects('handleQuery')
             ->once()
@@ -156,7 +156,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testTabsCarryTheMappedAssessmentContent(): void
     {
         $sut = $this->createSut(ApplicationController::class);
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
 
         $sut->expects('handleQuery')
             ->once()
@@ -205,10 +205,10 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testFailedAnalysisQueryShowsNoTabs(): void
     {
         $sut = $this->createSut(ApplicationController::class);
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
 
         $response = m::mock(CqrsResponse::class);
-        $response->allows('isOk')->andReturnFalse();
+        $response->expects('isOk')->withNoArgs()->andReturnFalse();
         $sut->expects('handleQuery')->andReturn($response);
         $sut->expects('render')->andReturnUsing(static fn(ViewModel $view) => $view);
 
@@ -221,7 +221,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $reviewForm = m::mock(Form::class);
 
         $sut = $this->createSut(ApplicationController::class, null, $reviewForm);
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
         $sut->expects('handleQuery')->andReturn($this->okResponse([]));
         $sut->expects('render')->andReturnUsing(static fn(ViewModel $view) => $view);
 
@@ -246,7 +246,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         bool $expectedCanReview
     ): void {
         $sut = $this->createSut(ApplicationController::class);
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
         $sut->expects('handleQuery')->andReturn($this->okResponse([
             $this->assessedAnalysis(9, 'pass', $assessmentStatus),
         ]));
@@ -264,7 +264,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testTabWithoutAnAssessmentCannotBeReviewed(): void
     {
         $sut = $this->createSut(ApplicationController::class);
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
         $sut->expects('handleQuery')->andReturn($this->okResponse([
             ['id' => 9, 'documentId' => 12, 'documentDate' => null, 'resultNormalised' => null],
         ]));
@@ -300,8 +300,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         ];
 
         $sut = $this->createSut($class, $flashMessenger, $this->reviewForm($post, true));
-        $sut->allows('getIdentifier')->andReturn(42);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleQuery')->andReturn($this->okResponse([
             $this->assessedAnalysis(8, 'pass'),
             // The page's own view of the flags plays no part in the outcome.
@@ -350,8 +350,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 
         $sut = $this->createSut(ApplicationController::class, $flashMessenger, $this->reviewForm($post, true));
         $sut->expects('handleCommand')->andReturn($this->commandResponse($ok, $status));
-        $sut->allows('getIdentifier')->andReturn(42);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleQuery')->andReturn($this->okResponse([$this->assessedAnalysis(9, 'pass')]));
         $response = $this->expectRedirectToRefresh($sut);
 
@@ -368,8 +368,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 
         $sut = $this->createSut(ApplicationController::class, $flashMessenger, $this->reviewForm($post, true));
         $sut->shouldNotReceive('handleCommand');
-        $sut->allows('getIdentifier')->andReturn(42);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleQuery')->andReturn($this->okResponse([$this->assessedAnalysis(8, 'pass')]));
         $response = $this->expectRedirectToRefresh($sut);
 
@@ -386,8 +386,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 
         $sut = $this->createSut(ApplicationController::class, $flashMessenger, $this->reviewForm($post, true));
         $sut->shouldNotReceive('handleCommand');
-        $sut->allows('getIdentifier')->andReturn(42);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleQuery')->andReturn($this->okResponse([
             ['id' => 9, 'documentId' => 12, 'documentDate' => null, 'resultNormalised' => null],
         ]));
@@ -413,7 +413,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flashMessenger->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flashMessenger, $this->reviewForm($post, $formIsValid));
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleQuery');
         $sut->shouldNotReceive('handleCommand');
         $response = $this->expectRedirectToRefresh($sut);
@@ -467,14 +467,14 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $formHelper = m::mock(FormHelperService::class);
         $container = m::mock(ContainerInterface::class);
-        $container->allows('get')->with(NiTextTranslation::class)->andReturn(m::mock(NiTextTranslation::class));
-        $container->allows('get')->with(AuthorizationService::class)->andReturn(m::mock(AuthorizationService::class));
-        $container->allows('get')->with(StringHelperService::class)->andReturn(new StringHelperService());
-        $container->allows('get')->with(RestrictionHelperService::class)->andReturn(m::mock(RestrictionHelperService::class));
-        $container->allows('get')->with(FlashMessengerHelperService::class)->andReturn(m::mock(FlashMessengerHelperService::class));
+        $container->expects('get')->with(NiTextTranslation::class)->andReturn(m::mock(NiTextTranslation::class));
+        $container->expects('get')->with(AuthorizationService::class)->andReturn(m::mock(AuthorizationService::class));
+        $container->expects('get')->with(StringHelperService::class)->andReturn(new StringHelperService());
+        $container->expects('get')->with(RestrictionHelperService::class)->andReturn(m::mock(RestrictionHelperService::class));
+        $container->expects('get')->with(FlashMessengerHelperService::class)->andReturn(m::mock(FlashMessengerHelperService::class));
         $container->expects('get')->with(FormHelperService::class)->andReturn($formHelper);
-        $container->allows('get')->with(TableFactory::class)->andReturn(m::mock(TableFactory::class));
-        $container->allows('get')->with('navigation')->andReturn([]);
+        $container->expects('get')->with(TableFactory::class)->andReturn(m::mock(TableFactory::class));
+        $container->expects('get')->with('navigation')->andReturn([]);
 
         $controller = (new FinancialEvidenceAssessmentControllerFactory())($container, $class);
 
@@ -514,8 +514,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('params')->with('child_id')->andReturn('9');
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('params')->with('child_id')->andReturn('9');
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
         $sut->expects('handleQuery')->andReturn($this->okResponse([$this->assessedAnalysis(8, 'fail')]));
         $response = new Response();
         $sut->expects('redirectToIndex')->withNoArgs()->andReturn($response);
@@ -530,8 +530,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('params')->with('child_id')->andReturn('9');
-        $sut->allows('getIdentifier')->andReturn(42);
+        $sut->expects('params')->with('child_id')->andReturn('9');
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
         $sut->expects('handleQuery')->andReturn($this->okResponse([
             ['id' => 9, 'documentId' => 12, 'documentDate' => null, 'resultNormalised' => null],
         ]));
@@ -569,9 +569,9 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturn('/back');
 
         $sut = $this->createSut(ApplicationController::class, null, null, $formHelper, $tableFactory);
-        $sut->allows('params')->with('child_id')->andReturn('9');
-        $sut->allows('getIdentifier')->andReturn(42);
-        $sut->allows('getRequest')->andReturn(new Request());
+        $sut->expects('params')->with('child_id')->andReturn('9');
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn(new Request());
         $sut->expects('handleQuery')->andReturn($this->okResponse([$analysis]));
         $sut->expects('url')->withNoArgs()->andReturn($url);
         $sut->expects('render')->andReturnUsing(static fn(ViewModel $view) => $view);
@@ -595,9 +595,9 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testChangeReviewWithViewPassesQuerySetsShowPassOverride(): void
     {
         $analysisIdElement = m::mock(ElementInterface::class);
-        $analysisIdElement->allows('setValue')->andReturnSelf();
+        $analysisIdElement->expects('setValue')->with('9')->andReturnSelf();
         $decisionForm = m::mock(Form::class);
-        $decisionForm->allows('get')->with('analysisId')->andReturn($analysisIdElement);
+        $decisionForm->expects('get')->with('analysisId')->andReturn($analysisIdElement);
 
         $formHelper = m::mock(FormHelperService::class);
         $formHelper->expects('createForm')->with(FinancialEvidenceIssueOverride::class, true, false)->andReturn(m::mock(Form::class));
@@ -605,15 +605,15 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $formHelper->expects('createForm')->with(FinancialEvidenceDecision::class, true, false)->andReturn($decisionForm);
 
         $tableFactory = m::mock(TableFactory::class);
-        $tableFactory->allows('prepareTable')->andReturn('rendered-table');
+        $tableFactory->expects('prepareTable')->andReturn('rendered-table');
 
         $request = new Request();
         $request->setQuery(new Parameters(['view' => 'passes']));
 
         $sut = $this->createSut(ApplicationController::class, null, null, $formHelper, $tableFactory);
-        $sut->allows('params')->with('child_id')->andReturn('9');
-        $sut->allows('getIdentifier')->andReturn(42);
-        $sut->allows('getRequest')->andReturn($request);
+        $sut->expects('params')->with('child_id')->andReturn('9');
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($request);
         $sut->expects('handleQuery')->andReturn($this->okResponse([$this->assessedAnalysis(9, 'fail')]));
         $sut->expects('url')->andReturn(m::mock(Url::class)->allows('fromRoute')->andReturn('/back')->getMock());
         $sut->expects('render')->andReturnUsing(static fn(ViewModel $view) => $view);
@@ -630,12 +630,12 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $formHelper = m::mock(FormHelperService::class);
-        $formHelper->allows('createForm')->andReturn(m::mock(Form::class));
+        $formHelper->shouldReceive('createForm')->times(3)->andReturn(m::mock(Form::class));
 
         $sut = $this->createSut(ApplicationController::class, $flash, null, $formHelper);
-        $sut->allows('params')->with('child_id')->andReturn('9');
-        $sut->allows('getIdentifier')->andReturn(42);
-        $sut->allows('getRequest')->andReturn($this->postRequest(['analysisId' => '9']));
+        $sut->expects('params')->with('child_id')->andReturn('9');
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
+        $sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($this->postRequest(['analysisId' => '9']));
         $sut->expects('handleQuery')->andReturn($this->okResponse([$this->assessedAnalysis(9, 'fail')]));
         $sut->shouldNotReceive('handleCommand');
         $response = $this->expectRedirectBackToChangeReview($sut);
@@ -653,7 +653,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && (int)$c->getId() === 9 && $c->getRow() === 'largeDeposit' && $c->getComment() === 'Checked by hand'
@@ -672,7 +672,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')->andReturn($this->commandResponse(false, null));
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -684,7 +684,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $post = ['analysisId' => '9', 'row' => 'largeDeposit', 'changeRecommendation' => 'N', 'comment' => ''];
 
         $sut = $this->createSut(ApplicationController::class);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -700,7 +700,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && $c->getComment() === 'Just a note' && $c->getChangeRecommendation() === 'N'))
@@ -721,7 +721,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $form = $this->reviewForm($post, false, ['comment' => ['lva-financial-evidence-assessment-error-reason-required']]);
 
         $sut = $this->createSut(ApplicationController::class, m::mock(FlashMessengerHelperService::class));
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getRequest')->withNoArgs()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $sut->shouldNotReceive('redirect');
 
@@ -748,11 +748,11 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $form->expects('setData')->with(m::on(
             static fn(array $data): bool => $data[FinancialEvidenceOverrideRules::CONTEXT_ANALYSER_FLAG] === $expected
         ))->andReturnNull();
-        $form->allows('isValid')->andReturnFalse();
-        $form->allows('getMessages')->andReturn(['comment' => ['x']]);
+        $form->expects('isValid')->withNoArgs()->andReturnFalse();
+        $form->expects('getMessages')->withNoArgs()->andReturn(['comment' => ['x']]);
 
         $sut = $this->createSut(ApplicationController::class, m::mock(FlashMessengerHelperService::class));
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getRequest')->withNoArgs()->andReturn($this->postRequest($post));
 
         $page = ReviewPageMapper::mapFromAnalysis($this->assessedAnalysis(9, $flag));
 
@@ -775,7 +775,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag && $c->getComment() === ''))
             ->andReturn($this->commandResponse(true, null));
@@ -792,7 +792,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -808,7 +808,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -830,7 +830,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -849,7 +849,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'Y'
@@ -869,7 +869,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'N'))
@@ -891,7 +891,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $analysis['resultNormalised']['rows']['name']['flag'] = $flag;
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'N' && $c->getComment() === ''))
@@ -931,7 +931,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && (int)$c->getId() === 9 && $c->getRow() === 'largeDeposit' && $c->getComment() === 'Checked by hand'
@@ -950,7 +950,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')->andReturn($this->commandResponse(false, null));
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -962,7 +962,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $post = ['analysisId' => '9', 'row' => 'largeDeposit', 'changeRecommendation' => 'N', 'comment' => ''];
 
         $sut = $this->createSut(ApplicationController::class);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -978,7 +978,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && $c->getComment() === 'Just a note' && $c->getChangeRecommendation() === 'N'))
@@ -999,7 +999,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $post = ['analysisId' => '9', 'row' => 'largeDeposit', 'changeRecommendation' => 'Y', 'comment' => ''];
 
         $sut = $this->createSut(ApplicationController::class, m::mock(FlashMessengerHelperService::class));
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getRequest')->withNoArgs()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $sut->shouldNotReceive('redirect');
 
@@ -1027,7 +1027,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $response = $this->expectRedirectBackToChangeReview($sut);
 
@@ -1051,7 +1051,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -1070,7 +1070,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'Y'
@@ -1090,7 +1090,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'N'
@@ -1117,7 +1117,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $analysis['resultNormalised']['rows']['name']['flag'] = $flag;
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'N' && $c->getComment() === ''))
@@ -1169,7 +1169,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         ];
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -1184,7 +1184,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $post = ['analysisId' => '9', 'saveDecision' => 'decide'];
 
         $sut = $this->createSut(ApplicationController::class, m::mock(FlashMessengerHelperService::class));
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getRequest')->withNoArgs()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $sut->shouldNotReceive('redirect');
 
@@ -1202,7 +1202,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $response = $this->expectRedirectBackToChangeReview($sut);
 
@@ -1218,7 +1218,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addUnknownError')->withNoArgs()->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldNotReceive('handleCommand');
         $this->expectRedirectBackToChangeReview($sut);
 
@@ -1240,7 +1240,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $flash->expects('addSuccessMessage')->with($message)->andReturnNull();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->expects('getRequest')->withNoArgs()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($c): bool => $c instanceof UpdateDocumentAnalysisAssessmentStatus
                 && (int)$c->getId() === 9 && $c->getStatus() === $decision))
@@ -1476,7 +1476,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     private function commandResponse(bool $ok, ?string $assessmentStatus): CqrsResponse
     {
         $response = m::mock(CqrsResponse::class);
-        $response->allows('isOk')->andReturn($ok);
+        $response->expects('isOk')->withNoArgs()->andReturn($ok);
         $response->allows('getResult')->andReturn([
             'id' => ['documentAnalysis' => 9],
             'messages' => [],
@@ -1489,8 +1489,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     private function okResponse(array $analyses): CqrsResponse
     {
         $response = m::mock(CqrsResponse::class);
-        $response->allows('isOk')->andReturnTrue();
-        $response->allows('getResult')->andReturn(['analyses' => $analyses]);
+        $response->expects('isOk')->withNoArgs()->andReturnTrue();
+        $response->expects('getResult')->withNoArgs()->andReturn(['analyses' => $analyses]);
 
         return $response;
     }
@@ -1503,7 +1503,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $post = ['analysisId' => '9', 'decision' => 'APPROVED', 'saveDecision' => 'decide'];
 
         $sut = $this->createSut(ApplicationController::class, $flashMessenger);
-        $sut->allows('getRequest')->andReturn($this->postRequest($post));
+        $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->expects('handleCommand')
             ->with(m::on(static fn($command): bool => $command instanceof UpdateDocumentAnalysisAssessmentStatus
                 && (int)$command->getId() === 9 && $command->getStatus() === 'APPROVED'))
@@ -1520,8 +1520,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     private function refusal(array $messages): CqrsResponse
     {
         $response = m::mock(CqrsResponse::class);
-        $response->allows('isOk')->andReturnFalse();
-        $response->allows('getResult')->andReturn(['messages' => $messages]);
+        $response->expects('isOk')->withNoArgs()->andReturnFalse();
+        $response->expects('getResult')->withNoArgs()->andReturn(['messages' => $messages]);
 
         return $response;
     }

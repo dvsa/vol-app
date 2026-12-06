@@ -101,10 +101,10 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut = $this->sut(['action' => 'reply', 'correlationId' => self::CORRELATION_ID]);
 
         $response = m::mock(Response::class);
-        $response->allows('isClientError')->andReturn(false);
-        $response->allows('isOk')->andReturn(true);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
         $sent = [];
-        $sut->allows('handleCommand')->andReturnUsing(function (Upload $command) use (&$sent, $response) {
+        $sut->expects('handleCommand')->andReturnUsing(function (Upload $command) use (&$sent, $response) {
             $sent[] = $command;
 
             return $response;
@@ -185,7 +185,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut->expects('processFiles')->andReturn(false);
 
         $response = m::mock(Response::class);
-        $response->allows('isOk')->andReturn(true);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
         $sut->expects('handleCommand')
             ->with(m::on(function (CreateMessageCommand $command): bool {
                 $this->assertSame(self::CORRELATION_ID, $command->getCorrelationId());
@@ -236,7 +236,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut->expects('processFiles')->never();
 
         $response = m::mock(Response::class);
-        $response->allows('isOk')->andReturn(true);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
         $sut->expects('handleCommand')
             ->with(m::on(fn (CreateMessageCommand $command): bool => $command->getCorrelationId() === null
                 && $command->getMessageContent() === 'A valid reply'))
@@ -322,8 +322,8 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut = $this->sut(['action' => 'reply', 'correlationId' => self::CORRELATION_ID]);
 
         $response = m::mock(Response::class);
-        $response->allows('isOk')->andReturn(true);
-        $response->allows('getResult')->andReturn([['id' => 9]]);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn([['id' => 9]]);
         $sut->expects('handleQuery')
             ->with(m::on(fn (Documents $query): bool => $query->getCorrelationId() === self::CORRELATION_ID))
             ->andReturn($response);

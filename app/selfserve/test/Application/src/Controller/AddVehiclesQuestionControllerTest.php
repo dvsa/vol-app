@@ -315,7 +315,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = new Request();
         $applicationQueryResponse = $this->applicationCqrsResponse(static::APPLICATION_DATA_COMPLETED_WITHOUT_VEHICLES);
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($applicationQueryResponse);
 
@@ -335,7 +335,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $request = new Request();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->applicationCqrsResponse(self::APPLICATION_DATA_WITH_VEHICLES));
 
@@ -355,7 +355,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = new Request();
         $applicationData = [static::APPLICATION_IS_VARIATION_KEY => static::IS_VARIATION];
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->applicationCqrsResponse($applicationData));
         $routeMatch = new RouteMatch([static::APPLICATION_ID_ROUTE_PARAMETER_NAME => static::VARIATION_ID]);
@@ -375,7 +375,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $expectedException = new NotFoundException();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andThrow($expectedException);
 
@@ -421,7 +421,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->invalidCqrsResponse($invalidStatusCode));
 
@@ -540,7 +540,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $request = $this->postRequest();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->applicationCqrsResponse(static::APPLICATION_DATA_WITH_VEHICLES));
 
@@ -583,7 +583,8 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = $this->postRequest(static::INPUT_WITH_AN_INVALID_RADIO_OPTION);
 
-        $this->redirectHelper()->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelper()->expects('toRoute')
+            ->with('lva-application/vehicles', ['application' => 1])->andReturn($this->redirect());
 
         // Expect
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message, $namespace) {
@@ -603,7 +604,8 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = $this->postRequest(static::INPUT_WITH_AN_INVALID_RADIO_OPTION);
 
-        $this->redirectHelper()->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelper()->expects('toRoute')
+            ->with('lva-application/vehicles', ['application' => 1])->andReturn($this->redirect());
 
         // Expect
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
@@ -622,7 +624,8 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $request = $this->postRequest(static::INPUT_WITH_AN_INVALID_RADIO_OPTION);
-        $this->redirectHelper()->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelper()->expects('toRoute')
+            ->with('lva-application/vehicles', ['application' => 1])->andReturn($this->redirect());
 
         // Expect
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
@@ -641,7 +644,8 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $request = $this->postRequest(static::INPUT_WITH_THE_RADIO_OPTION_SET_TO_YES_STRING);
-        $this->redirectHelper()->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelper()->expects('toRoute')
+            ->with('lva-application/vehicles', ['application' => 1])->andReturn($this->redirect());
 
         // Expect
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
@@ -790,7 +794,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->enablePopulationOfCsrfDataBeforeFormValidation();
         $this->setUpSut();
         $request = $this->postRequest(static::GO_TO_OVERVIEW_WITHOUT_SUBMITTING_VEHICLES_INPUT_SET);
-        $this->commandSender()->allows('send')->with(IsInstanceOf::anInstanceOf(UpdateVehicles::class))->andThrow(BailOutException::class);
+        $this->commandSender()->expects('send')->with(IsInstanceOf::anInstanceOf(UpdateVehicles::class))->andThrow(BailOutException::class);
 
         // Expect
         $this->expectException(BailOutException::class);
@@ -827,7 +831,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->enablePopulationOfCsrfDataBeforeFormValidation();
         $this->setUpSut();
         $request = $this->postRequest(static::GO_TO_OVERVIEW_WITHOUT_SUBMITTING_VEHICLES_INPUT_SET);
-        $this->commandSender()->allows('send')->andReturn($this->invalidCqrsResponse($invalidStatusCode));
+        $this->commandSender()->expects('send')->andReturn($this->invalidCqrsResponse($invalidStatusCode));
 
         // Expect
         $this->expectException(BadCommandResponseException::class);
@@ -846,7 +850,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = $this->postRequest(static::GO_TO_OVERVIEW_WITHOUT_SUBMITTING_VEHICLES_INPUT_SET);
         $expectedException = new BailOutException(static::BAILOUT_EXCEPTION_MESSAGE, static::BAILOUT_EXCEPTION_RESPONSE);
-        $this->commandSender()->allows('send')->andThrow($expectedException);
+        $this->commandSender()->expects('send')->andThrow($expectedException);
 
         // Expect
         $this->expectExceptionObject($expectedException);
@@ -866,7 +870,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $expectedRedirect = $this->redirect();
 
         // Expect
-        $this->redirectHelper()->allows('toRoute')->with(...static::APPLICATION_OVERVIEW_ROUTE_CONFIG)->andReturn($expectedRedirect);
+        $this->redirectHelper()->expects('toRoute')->with(...static::APPLICATION_OVERVIEW_ROUTE_CONFIG)->andReturn($expectedRedirect);
 
         // Execute
         $result = $this->sut->indexAction($request, $this->routeMatch());
@@ -885,7 +889,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $request = $this->postRequest();
         $routeMatch = new RouteMatch([static::APPLICATION_ID_ROUTE_PARAMETER_NAME => static::VARIATION_ID]);
         $applicationData = [static::APPLICATION_IS_VARIATION_KEY => static::IS_VARIATION];
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->applicationCqrsResponse($applicationData));
 
@@ -905,7 +909,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $expectedException = new NotFoundException();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andThrow($expectedException);
 
@@ -953,7 +957,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->invalidCqrsResponse($invalidStatusCode));
 

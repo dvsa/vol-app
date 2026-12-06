@@ -43,19 +43,19 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $this->trafficAreaValidator = m::mock(TrafficAreaValidator::class);
 
         $sm = m::mock(ServiceLocatorInterface::class);
-        $sm->allows('get')
+        $sm->expects('get')
             ->with(AddressHelperService::class)
             ->andReturn($this->addressService);
 
-        $sm->allows('get')
+        $sm->expects('get')
             ->with('RepositoryServiceManager')
             ->andReturnSelf()
             ->getMock()
-            ->allows('get')
+            ->expects('get')
             ->with('Document')
             ->andReturn($this->documentRepo)
             ->getMock()
-            ->allows('get')
+            ->expects('get')
             ->with('TrafficAreaValidator')
             ->andReturn($this->trafficAreaValidator);
 
@@ -67,9 +67,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
     public function testValidateWithErrorsInternal(bool $isPsv, bool $isRestricted, array $commandData, array $expected): void
     {
         $entity = m::mock();
-        $entity->allows('isPsv')->andReturn($isPsv);
+        $entity->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn($isPsv);
         $entity->allows('isRestricted')->andReturn($isRestricted);
-        $entity->allows('isGoods')->andReturn(!$isPsv);
+        $entity->expects('isGoods')->withNoArgs()->andReturn(!$isPsv);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -78,8 +78,6 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         if (!empty($expected)) {
             $this->expectException(ValidationException::class);
             $this->expectExceptionMessage(var_export($expected, true));
-        } else {
-            $this->expectNotToPerformAssertions();
         }
 
         $this->sut->validate($entity, $command, false);

@@ -165,14 +165,10 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     ): m\MockInterface {
         if ($relatedOrganisation === null) {
             $relatedOrganisation = m::mock(Entity\Organisation\Organisation::class);
-            $relatedOrganisation->allows('getId')->andReturn(567890);
         }
 
         $mockDoc = m::mock(Entity\Doc\Document::class);
-        $mockDoc->allows('getIsExternal')->andReturn($isExternal);
-        $mockDoc->allows('getId')->andReturn(static::DOCUMENT_ID);
         $mockDoc->allows('getCreatedBy->getId')->andReturn($createdById);
-        $mockDoc->allows('getRelatedOrganisation')->andReturn($relatedOrganisation);
         $mockDoc->allows('getApplication')->andReturn($relatedApplication);
         $mockDoc->allows('getIsPostSubmissionUpload')->andReturn($isPostSubmissionUpload);
 
@@ -182,7 +178,6 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     private function getMockOrganisation(): m\MockInterface
     {
         $mockOrganisation = m::mock(Entity\Organisation\Organisation::class);
-        $mockOrganisation->allows('getId')->andReturn(567890);
 
         return $mockOrganisation;
     }
@@ -190,7 +185,6 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     private function getMockApplication(bool $isSubmitted = false): m\MockInterface
     {
         $mockApplication = m::mock(Entity\Application\Application::class);
-        $mockApplication->allows('getId')->andReturn(567890);
         $mockApplication->allows('getStatus->getId')->andReturn($isSubmitted ? Entity\Application\Application::APPLICATION_STATUS_VALID : Entity\Application\Application::APPLICATION_STATUS_NOT_SUBMITTED);
 
         return $mockApplication;
@@ -218,27 +212,18 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
         switch ($userType) {
             case static::IS_SYSTEM_USER:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_INTERNAL_USER:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_EXTERNAL_USER:
                 $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
                 $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
                 break;
             default:
                 /** @noinspection PhpUnhandledExceptionInspection */

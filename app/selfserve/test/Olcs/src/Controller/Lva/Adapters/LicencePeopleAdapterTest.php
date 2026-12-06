@@ -47,7 +47,6 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
         $this->mockPplSrv = m::mock(PeopleLvaService::class);
 
         $mockContainer = m::mock(ContainerInterface::class);
-        $mockContainer->allows('get')->with('Table')->andReturn($this->mockTbl);
 
         $this->sut = m::mock(LicencePeopleAdapter::class, [$mockContainer, $this->mockPplSrv])
             ->makePartial()

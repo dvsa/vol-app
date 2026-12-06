@@ -26,7 +26,6 @@ final class DocumentsTest extends QueryHandlerTestCase
         $this->mockRepo(Repository\Document::class, Repository\Document::class);
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
         $authService->allows('getIdentity->getUser->getId')->andReturn(self::USER_ID);
 
         $this->mockedSmServices = [

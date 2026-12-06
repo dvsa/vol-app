@@ -66,13 +66,13 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
             ]
         )->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $this->sut->allows('getRequest')->andReturn($this->request);
-        $this->sut->allows('getIdentifier')->andReturn((string) self::APPLICATION_ID);
+        $this->sut->expects('getRequest')->withNoArgs()->andReturn($this->request);
+        $this->sut->expects('getIdentifier')->withNoArgs()->andReturn((string) self::APPLICATION_ID);
     }
 
     public function testIndexActionGetPopulatesFormFromSavedAnswers(): void
     {
-        $this->request->allows('isPost')->andReturnFalse();
+        $this->request->shouldReceive('isPost')->withNoArgs()->twice()->andReturnFalse();
 
         $this->lvaAdapter->expects('getData')->with(self::APPLICATION_ID)->andReturn([
             'id' => self::APPLICATION_ID,
@@ -177,6 +177,6 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
     private function givenPost(array $post): void
     {
         $this->request->allows('isPost')->andReturnTrue();
-        $this->request->allows('getPost')->andReturn(new Parameters($post));
+        $this->request->expects('getPost')->withNoArgs()->andReturn(new Parameters($post));
     }
 }

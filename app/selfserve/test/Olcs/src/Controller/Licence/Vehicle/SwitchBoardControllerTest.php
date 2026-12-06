@@ -323,7 +323,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $this->formValidatorMock->allows('isValid')->andReturnUsing(function ($form) {
+        $this->formValidatorMock->shouldReceive('isValid')->twice()->andReturnUsing(function ($form) {
             $form->isValid();
             return false;
         });
