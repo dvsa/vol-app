@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "POST",
+    "uri": "/scanning/document",
+    "headers": {
+      "Content-Type": "multipart/form-data; boundary=framework-test-boundary"
+    },
+    "body": "--framework-test-boundary\r\nContent-Disposition: form-data; name=\"description\"\r\nContent-Length: 1\r\n\r\n5\r\n--framework-test-boundary\r\nContent-Type: application/pdf\r\nContent-Disposition: form-data; name=\"image\"; filename=\"scan.pdf\"\r\nContent-Length: 19\r\n\r\n%PDF-framework-test\r\n--framework-test-boundary--\r\n"
+  },
+  "response": {
+    "status": 415,
+    "reason": "Unsupported Media Type",
+    "headers": {
+      "Content-Type": [
+        "application/json; charset=utf-8"
+      ]
+    },
+    "body": "{\"status\":415,\"title\":\"Unsupported Media Type\"}",
+    "json": {
+      "status": 415,
+      "title": "Unsupported Media Type"
+    }
+  }
+}

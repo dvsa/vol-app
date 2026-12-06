@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "PUT",
+    "uri": "/api/presiding-tc/7/",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "id=7&version=2&name=Framework+Test&user=3"
+  },
+  "response": {
+    "status": 422,
+    "reason": "Unprocessable Content",
+    "headers": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "body": "{\"name\":{\"isEmpty\":\"Value is required and can't be empty\"},\"id\":{\"isEmpty\":\"Value is required and can't be empty\"},\"user\":{\"isEmpty\":\"Value is required and can't be empty\"}}",
+    "json": {
+      "name": {
+        "isEmpty": "Value is required and can't be empty"
+      },
+      "id": {
+        "isEmpty": "Value is required and can't be empty"
+      },
+      "user": {
+        "isEmpty": "Value is required and can't be empty"
+      }
+    }
+  }
+}
