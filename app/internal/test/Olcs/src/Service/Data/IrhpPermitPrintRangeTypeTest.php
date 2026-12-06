@@ -27,7 +27,7 @@ final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
     {
         parent::setUp();
 
-        $this->transferAnnotationBuilder->shouldReceive('createQuery')
+        $this->transferAnnotationBuilder->expects('createQuery')
             ->with(m::type(ReadyToPrintRangeType::class))
             ->andReturn($this->query);
 

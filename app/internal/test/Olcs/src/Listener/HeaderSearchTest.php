@@ -87,40 +87,40 @@ final class HeaderSearchTest extends TestCase
         $mockForm = new \Laminas\Form\Form();
 
         $this->mockSearchSrv
-            ->shouldReceive('setIndex')->with($index)
+            ->expects('setIndex')->with($index)
             ->shouldReceive('getFilters')->with([]);
 
         $sff = new SearchFilterFieldset();
         $sff->setName('filter');
         $sff->setSearchService($this->mockSearchSrv);
-        $this->mockFormElmMngr->shouldReceive('get')
+        $this->mockFormElmMngr->expects('get')
             ->with('SearchFilterFieldset', ['index' => $index, 'name' => 'filter'])
             ->andReturn($sff);
 
         $srf = new SearchDateRangeFieldset();
         $srf->setName('dateRanges');
         $srf->setSearchService($this->mockSearchSrv);
-        $this->mockFormElmMngr->shouldReceive('get')
+        $this->mockFormElmMngr->expects('get')
             ->with('SearchDateRangeFieldset', ['index' => $index, 'name' => 'dateRanges'])
             ->andReturn($srf);
 
         $sof = new SearchOrderFieldset();
         $sof->setName('sort');
         $sof->setSearchService($this->mockSearchSrv);
-        $this->mockFormElmMngr->shouldReceive('get')
+        $this->mockFormElmMngr->expects('get')
             ->with(SearchOrderFieldset::class, ['index' => $index, 'name' => 'sort'])
             ->andReturn($sof);
 
         $mockHsForm = \Mockery::mock();
 
         $this->mockFormHlp
-            ->shouldReceive('createForm')->with(Form\HeaderSearch::class, false)->andReturn($mockHsForm)
-            ->shouldReceive('createForm')->with(Form\SearchFilter::class, false)->andReturn($mockForm);
+            ->expects('createForm')->with(Form\HeaderSearch::class, false)->andReturn($mockHsForm)
+            ->shouldReceive('createForm')->with(Form\SearchFilter::class, false)->once()->andReturn($mockForm);
 
         $userObject = new User();
         $userObject->setUserData($userData);
 
-        $this->mockAuthService->shouldReceive('getIdentity')
+        $this->mockAuthService->expects('getIdentity')
             ->andReturn($userObject);
 
         $mockElement = \Mockery::mock();
@@ -132,13 +132,13 @@ final class HeaderSearchTest extends TestCase
         $placeholder = new Placeholder();
         $placeholder->getContainer('headerSearch')->set('foobar');
 
-        $this->mockViewHlprMngr->shouldReceive('get')->with('placeholder')->andReturn($placeholder);
+        $this->mockViewHlprMngr->shouldReceive('get')->with('placeholder')->twice()->andReturn($placeholder);
 
         /** @var \Laminas\Mvc\MvcEvent | m\MockInterface $mockEvent */
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
-        $mockEvent->shouldReceive('getRouteMatch')->andReturnSelf();
+        $mockEvent->expects('getRouteMatch')->andReturnSelf();
         $mockEvent->shouldReceive('getParams')->andReturn($params);
-        $mockEvent->shouldReceive('getParam')->with('index')->andReturn($index);
+        $mockEvent->expects('getParam')->with('index')->andReturn($index);
 
         $this->sut->__invoke($this->mockSm, HeaderSearch::class);
         $this->sut->onDispatch($mockEvent);

@@ -53,10 +53,10 @@ final class ApplicationFormPopulatorTest extends TestCase
         $country2Fieldset = m::mock(Fieldset::class);
 
         $countryFieldsetGenerator = m::mock(CountryFieldsetGenerator::class);
-        $countryFieldsetGenerator->shouldReceive('generate')
+        $countryFieldsetGenerator->expects('generate')
             ->with($country1Data)
             ->andReturn($country1Fieldset);
-        $countryFieldsetGenerator->shouldReceive('generate')
+        $countryFieldsetGenerator->expects('generate')
             ->with($country2Data)
             ->andReturn($country2Fieldset);
 
@@ -101,10 +101,10 @@ final class ApplicationFormPopulatorTest extends TestCase
         ];
 
         $formFactory = m::mock(FormFactory::class);
-        $formFactory->shouldReceive('create')
+        $formFactory->expects('create')
             ->with($fieldsFieldsetParams)
             ->andReturn($fieldsFieldset);
-        $formFactory->shouldReceive('create')
+        $formFactory->expects('create')
             ->with($countriesFieldsetParams)
             ->andReturn($countriesFieldset);
 

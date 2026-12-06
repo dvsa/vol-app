@@ -83,7 +83,7 @@ final class CacheClearControllerTest extends MockeryTestCase
             ->with('contentTitle', 'Clear cache');
 
         $this->sut
-            ->shouldReceive('placeholder')
+            ->shouldReceive('placeholder')->twice()
             ->andReturn($placeholder);
 
         $formActions = m::mock(FieldsetInterface::class);
@@ -158,7 +158,7 @@ final class CacheClearControllerTest extends MockeryTestCase
             )
             ->andReturn($response);
 
-        $this->flashMessenger->shouldReceive('addSuccessMessage');
+        $this->flashMessenger->expects('addSuccessMessage');
         $this->flashMessenger->shouldNotReceive('addErrorMessage');
 
         $redirect = m::mock(Redirect::class);

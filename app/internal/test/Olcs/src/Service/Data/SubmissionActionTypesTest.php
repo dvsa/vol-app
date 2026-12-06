@@ -89,7 +89,7 @@ final class SubmissionActionTypesTest extends AbstractDataServiceTestCase
 
         $mockRefData = [];
 
-        $this->refDataService->shouldReceive('fetchListData')
+        $this->refDataService->expects('fetchListData')
             ->with('sub_st_rec')
             ->andReturn($mockRefData);
 

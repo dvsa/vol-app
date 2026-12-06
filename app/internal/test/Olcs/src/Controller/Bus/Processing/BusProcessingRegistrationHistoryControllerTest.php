@@ -52,7 +52,7 @@ final class BusProcessingRegistrationHistoryControllerTest extends MockeryTestCa
         );
 
         $mockParams = $mockPluginManager->get('params');
-        $mockParams->shouldReceive('fromRoute')->with('action', null)->andReturn('delete');
+        $mockParams->expects('fromRoute')->with('action', null)->andReturn('delete');
 
         $this->sut->setPluginManager($mockPluginManager);
 

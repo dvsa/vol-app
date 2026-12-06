@@ -94,14 +94,14 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->form->shouldReceive('get')->with('dataTrafficArea')->once()->andReturn($mockTaElement);
 
         $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->shouldReceive('attach');
-        $validatorChain->shouldReceive('getValidators')->andReturn([]);
+        $validatorChain->expects('attach');
+        $validatorChain->expects('getValidators')->andReturn([]);
 
         $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->shouldReceive('get')->andReturnSelf();
-        $inputFilter->shouldReceive('getValidatorChain')->andReturn($validatorChain);
+        $inputFilter->shouldReceive('get')->twice()->andReturnSelf();
+        $inputFilter->expects('getValidatorChain')->andReturn($validatorChain);
 
-        $this->form->shouldReceive('getInputFilter')->andReturn($inputFilter);
+        $this->form->expects('getInputFilter')->andReturn($inputFilter);
 
         $mockTaElement->shouldReceive('get->setValueOptions')->with('POSSIBLE_TRAFFIC_AREAS')->once();
         $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once();
@@ -125,7 +125,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             ->with('schedule41')
             ->once()
             ->shouldReceive('getColumns')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($columns)
             ->shouldReceive('setColumns')
             ->with(
@@ -138,28 +138,28 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             ->once();
 
         $tableElement = m::mock(Table::class);
-        $tableElement->shouldReceive('getTable')
+        $tableElement->expects('getTable')
             ->withNoArgs()
             ->andReturn($table);
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('table')
             ->andReturn($tableElement);
 
-        $this->form->shouldReceive('has')
+        $this->form->expects('has')
             ->with('table')
             ->andReturnTrue();
 
         $this->form->shouldReceive('get')
-            ->with('table')
+            ->with('table')->twice()
             ->andReturn($fieldset);
 
-        $this->tableBuilder->shouldReceive('prepareTable')
+        $this->tableBuilder->expects('prepareTable')
             ->with('lva-operating-centres', $data, [])
             ->andReturn($table);
 
-        $this->mockFormHelper->shouldReceive('populateFormTable')
+        $this->mockFormHelper->expects('populateFormTable')
             ->with($fieldset, $table);
 
         return $tableElement;

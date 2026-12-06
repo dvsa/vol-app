@@ -49,20 +49,20 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
         $this->sm->method('get')->willReturnMap([['oneRowInTablesRequired', $mockValidator]]);
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\GoodsVehicles')
             ->andReturn($mockForm)
             ->shouldReceive('populateFormTable')
-            ->with($mockTableElement, $mockTable);
+            ->with($mockTableElement, $mockTable)->once();
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('has')->with('form-actions')->andReturn(true);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 
-        $mockForm->shouldReceive('get')->with('table')->andReturn($mockTableElement);
+        $mockForm->expects('get')->with('table')->andReturn($mockTableElement);
 
         $mockForm->shouldReceive('getInputFilter->get->get->getValidatorChain->attach')
             ->with($mockValidator);
@@ -74,10 +74,10 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
         $mockLicenceVariationVehicles = m::mock(Form::class);
         $this->formService->setService('lva-licence-variation-vehicles', $mockLicenceVariationVehicles);
 
-        $mockLicence->shouldReceive('alterForm')
+        $mockLicence->expects('alterForm')
             ->with($mockForm);
 
-        $mockLicenceVariationVehicles->shouldReceive('alterForm')
+        $mockLicenceVariationVehicles->expects('alterForm')
             ->with($mockForm);
         // <<--- END SUT::alterForm
 

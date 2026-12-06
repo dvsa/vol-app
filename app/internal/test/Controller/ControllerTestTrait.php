@@ -67,9 +67,9 @@ trait ControllerTestTrait
     protected function setPost(array $data = []): void
     {
         $this->request
-            ->shouldReceive('isPost')
+            ->expects('isPost')
             ->andReturn(true)
-            ->shouldReceive('getPost')
+            ->shouldReceive('getPost')->once()
             ->andReturn($data);
     }
 

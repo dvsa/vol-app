@@ -37,7 +37,7 @@ final class SplitScreenControllerTest extends MockeryTestCase
     {
 
         // Expectations
-        $this->mockScriptFactory->shouldReceive('loadFile')
+        $this->mockScriptFactory->expects('loadFile')
             ->with('split-screen');
 
         $view = $this->sut->indexAction();

@@ -88,45 +88,45 @@ final class TransportManagerTest extends MockeryTestCase
         $mockCheckRepute->shouldReceive('setVisible')->with(true)->andReturnSelf();
 
         $mockDetailsReview = m::mock(PageMvc::class);
-        $mockDetailsReview->shouldReceive('setVisible')->with(true);
+        $mockDetailsReview->expects('setVisible')->with(true);
 
         $sidebarNav = m::mock(Navigation::class);
-        $sidebarNav->shouldReceive('findById')
+        $sidebarNav->expects('findById')
             ->with('transport_manager_details_review')
             ->andReturn($mockDetailsReview);
         $sidebarNav->expects('findById')
             ->times($isInternalEdit ? 1 : 0)
             ->with('transport-manager-quick-actions-check-repute')
             ->andReturn($mockCheckRepute);
-        $sidebarNav->shouldReceive('findById')
+        $sidebarNav->expects('findById')
             ->with('transport-manager-quick-actions-remove')
             ->andReturn(
                 m::mock(PageMvc::class)
-                    ->shouldReceive('setVisible')
+                    ->expects('setVisible')
                     ->with(false)
                     ->getMock()
             );
-        $sidebarNav->shouldReceive('findById')
+        $sidebarNav->expects('findById')
             ->with('transport-manager-quick-actions-merge')
             ->andReturn(
                 m::mock(PageMvc::class)
-                    ->shouldReceive('setVisible')
+                    ->expects('setVisible')
                     ->with(false)
                     ->getMock()
             );
-        $sidebarNav->shouldReceive('findById')
+        $sidebarNav->expects('findById')
             ->with('transport-manager-quick-actions-unmerge')
             ->andReturn(
                 m::mock(PageMvc::class)
-                    ->shouldReceive('setVisible')
+                    ->expects('setVisible')
                     ->with(false)
                     ->getMock()
             );
-        $sidebarNav->shouldReceive('findById')
+        $sidebarNav->expects('findById')
             ->with('transport-manager-quick-actions-undo-disqualification')
             ->andReturn(
                 m::mock(PageMvc::class)
-                    ->shouldReceive('setVisible')
+                    ->expects('setVisible')
                     ->with(false)
                     ->getMock()
             );
@@ -135,17 +135,17 @@ final class TransportManagerTest extends MockeryTestCase
 
         $mockContainer = m::mock(Container::class);
         $mockContainer->shouldReceive('prepend')->with($pageTitle);
-        $mockContainer->shouldReceive('set')->with($tm);
+        $mockContainer->expects('set')->with($tm);
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->shouldReceive('getContainer')->with('pageTitle')->andReturn($mockContainer);
-        $mockPlaceholder->shouldReceive('getContainer')->with('transportManager')->andReturn($mockContainer);
+        $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
             m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->expects('get')->with('placeholder')->andReturn($mockPlaceholder);
         $mockViewHelperManager->shouldReceive('get')->with('pageTitle')->andReturn($mockContainer);
         $mockViewHelperManager->shouldReceive('get')->with('url')->andReturn($mockUrl);
 
@@ -201,17 +201,17 @@ final class TransportManagerTest extends MockeryTestCase
 
         $mockContainer = m::mock(Container::class);
         $mockContainer->shouldReceive('prepend')->with($pageTitle);
-        $mockContainer->shouldReceive('set')->with($tm);
+        $mockContainer->expects('set')->with($tm);
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->shouldReceive('getContainer')->with('pageTitle')->andReturn($mockContainer);
-        $mockPlaceholder->shouldReceive('getContainer')->with('transportManager')->andReturn($mockContainer);
+        $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
             m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->expects('get')->with('placeholder')->andReturn($mockPlaceholder);
         $mockViewHelperManager->shouldReceive('get')->with('pageTitle')->andReturn($mockContainer);
         $mockViewHelperManager->shouldReceive('get')->with('url')->andReturn($mockUrl);
 
@@ -223,19 +223,19 @@ final class TransportManagerTest extends MockeryTestCase
             ->with('transport-manager-quick-actions-check-repute')
             ->andReturn($mockCheckRepute);
 
-        $sidebarNav->shouldReceive('findById')
+        $sidebarNav->expects('findById')
             ->with('transport-manager-quick-actions-unmerge')
             ->andReturn(
                 m::mock(PageMvc::class)
-                    ->shouldReceive('setVisible')
+                    ->expects('setVisible')
                     ->with(false)
                     ->getMock()
             );
-        $sidebarNav->shouldReceive('findById')
+        $sidebarNav->expects('findById')
             ->with('transport-manager-quick-actions-undo-disqualification')
             ->andReturn(
                 m::mock(PageMvc::class)
-                    ->shouldReceive('setVisible')
+                    ->expects('setVisible')
                     ->with(false)
                     ->getMock()
             );
@@ -283,11 +283,11 @@ final class TransportManagerTest extends MockeryTestCase
             ->andReturn($url);
 
         $sidebarNav = m::mock(Navigation::class);
-        $sidebarNav->shouldReceive('findById')
+        $sidebarNav->expects('findById')
             ->with('transport-manager-quick-actions-merge')
             ->andReturn(
                 m::mock(PageMvc::class)
-                    ->shouldReceive('setVisible')
+                    ->expects('setVisible')
                     ->with(false)
                     ->getMock()
             );
@@ -301,17 +301,17 @@ final class TransportManagerTest extends MockeryTestCase
 
         $mockContainer = m::mock(Container::class);
         $mockContainer->shouldReceive('prepend')->with($pageTitle);
-        $mockContainer->shouldReceive('set')->with($tm);
+        $mockContainer->expects('set')->with($tm);
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->shouldReceive('getContainer')->with('pageTitle')->andReturn($mockContainer);
-        $mockPlaceholder->shouldReceive('getContainer')->with('transportManager')->andReturn($mockContainer);
+        $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
             m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->expects('get')->with('placeholder')->andReturn($mockPlaceholder);
         $mockViewHelperManager->shouldReceive('get')->with('pageTitle')->andReturn($mockContainer);
         $mockViewHelperManager->shouldReceive('get')->with('url')->andReturn($mockUrl);
 
@@ -382,11 +382,11 @@ final class TransportManagerTest extends MockeryTestCase
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('right-sidebar')->andReturn($sidebarNav);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
-        $mockSl->shouldReceive('get')->with(AuthorizationService::class)->andReturn($mockAuthService);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('right-sidebar')->andReturn($sidebarNav);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with(AuthorizationService::class)->andReturn($mockAuthService);
 
         $sut = new TransportManager();
         $service = $sut->__invoke($mockSl, TransportManager::class);

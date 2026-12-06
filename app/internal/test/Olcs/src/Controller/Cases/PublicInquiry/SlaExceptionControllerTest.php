@@ -65,7 +65,7 @@ final class SlaExceptionControllerTest extends MockeryTestCase
         $form = $this->createSlaExceptionForm($slaExceptionId);
 
         $controller->shouldReceive('plugin')->with('params')->andReturn($params)->once();
-        $controller->shouldReceive('params')->withNoArgs()->andReturn($params);
+        $controller->shouldReceive('params')->withNoArgs()->times(3)->andReturn($params);
         $controller->shouldReceive('placeholder')->withNoArgs()->andReturn($placeholder)->twice();
         $controller->shouldReceive('getRequest')->withNoArgs()->andReturn($request)->twice();
         $controller->shouldReceive('getForm')->with(PublicInquirySlaException::class)->andReturn($form)->once();

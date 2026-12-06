@@ -85,7 +85,7 @@ final class ApplicationOverviewHelperServiceTest extends MockeryTestCase
             ->with('lva-' . $lva . '/interim', [], [], true)
             ->andReturn('INTERIM_URL')
             ->shouldReceive('fromRoute')
-            ->with('lva-application/change-of-entity', ['application' => 69])
+            ->with('lva-application/change-of-entity', ['application' => 69])->once()
             ->andReturn('CHANGE_OF_ENTITY_URL')
             ->shouldReceive('fromRoute')
             ->with('licence/grace-periods', ['licence' => 123])
@@ -394,7 +394,7 @@ final class ApplicationOverviewHelperServiceTest extends MockeryTestCase
     public function testGetInterimStatus(mixed $applicationData, mixed $expected): void
     {
         $this->urlHelperService
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with('lva-application/interim', [], [], true)
             ->andReturn('INTERIM_URL');
 
@@ -423,7 +423,7 @@ final class ApplicationOverviewHelperServiceTest extends MockeryTestCase
     public function testGetChangeOfEntity(mixed $application, mixed $expected): void
     {
         $this->urlHelperService
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'lva-application/change-of-entity',
                 [

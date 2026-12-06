@@ -46,7 +46,7 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
             ->with('organisation')
             ->andReturn($organisationId)
             ->getMock();
-        $this->sut->shouldReceive('params')->andReturn($mockParams);
+        $this->sut->expects('params')->andReturn($mockParams);
 
         $this->sut->shouldReceive('mapTaskFilters')->once()
             ->with(
@@ -72,11 +72,11 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
         // mock form
         $mockForm =  m::mock();
 
-        $this->sut->shouldReceive('getTaskForm')->with($filters)->andReturn($mockForm);
+        $this->sut->expects('getTaskForm')->with($filters)->andReturn($mockForm);
 
-        $this->sut->shouldReceive('setTableFilters')->with($mockForm);
+        $this->sut->expects('setTableFilters')->with($mockForm);
 
-        $this->sut->shouldReceive('loadScripts')
+        $this->sut->expects('loadScripts')
             ->with(['tasks', 'table-actions', 'forms/filter']);
 
         $this->sut->shouldReceive('renderView')->once()->andReturn('view');

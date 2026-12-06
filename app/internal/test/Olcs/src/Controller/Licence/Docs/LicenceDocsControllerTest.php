@@ -56,7 +56,7 @@ final class LicenceDocsControllerTest extends MockeryTestCase
     {
         $controller = $this->sut;
 
-        $controller->shouldReceive('getFromRoute')->with('licence')->andReturn(123);
+        $controller->expects('getFromRoute')->with('licence')->andReturn(123);
 
         $expectedFilters = [
             'sort' => 'issuedDate',

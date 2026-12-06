@@ -77,7 +77,7 @@ final class BusRegMarkerTest extends TestCase
 
         $this->setupBusRegMarker($busRegId, $busReg);
 
-        $mockMarkerService->shouldReceive('addData')->with('busReg', $busReg);
+        $mockMarkerService->expects('addData')->with('busReg', $busReg);
 
         $routeParam = new RouteParam();
         $routeParam->setValue($busRegId);
@@ -110,9 +110,9 @@ final class BusRegMarkerTest extends TestCase
         $mockMarkerService = m::mock(MarkerService::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
-        $mockSl->shouldReceive('get')->with(MarkerService::class)->andReturn($mockMarkerService);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with(MarkerService::class)->andReturn($mockMarkerService);
 
         $service = $this->sut->__invoke($mockSl, BusRegMarker::class);
 

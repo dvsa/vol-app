@@ -235,7 +235,7 @@ final class UnlicensedOperatorBusinessDetailsTest extends TestCase
         $formErrors = null;
         $form = m::mock(\Laminas\Form\FormInterface::class);
         $form
-            ->shouldReceive('setMessages')
+            ->expects('setMessages')
             ->andReturnUsing(
                 function ($messages) use (&$formErrors) {
                     $formErrors = $messages;

@@ -40,9 +40,9 @@ final class TransportManagerFurnitureTest extends TestCase
 
         $sl = m::mock(ContainerInterface::class);
 
-        $sl->shouldReceive('get')->with('ViewHelperManager')->andReturn($this->mockViewHelperManager);
-        $sl->shouldReceive('get')->with('QuerySender')->andReturn($this->mockQuerySender);
-        $sl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $sl->expects('get')->with('ViewHelperManager')->andReturn($this->mockViewHelperManager);
+        $sl->expects('get')->with('QuerySender')->andReturn($this->mockQuerySender);
+        $sl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
 
         $this->sut->__invoke($sl, TransportManagerFurniture::class);
     }
@@ -73,7 +73,7 @@ final class TransportManagerFurnitureTest extends TestCase
         $event = new Event(null, $routeParam);
 
         $response = m::mock();
-        $response->shouldReceive('isOk')->andReturn(false);
+        $response->expects('isOk')->andReturn(false);
 
         $this->mockQuerySender->shouldReceive('send')->once()
             ->with(m::type(TransportManagerQry::class))
@@ -94,7 +94,7 @@ final class TransportManagerFurnitureTest extends TestCase
         $event = new Event(null, $routeParam);
 
         $mockPlaceholder = m::mock();
-        $mockPlaceholder->shouldReceive('getContainer')
+        $mockPlaceholder->expects('getContainer')
             ->with('pageTitle')
             ->andReturn(
                 m::mock()
@@ -104,7 +104,7 @@ final class TransportManagerFurnitureTest extends TestCase
                 ->getMock()
             )
             ->shouldReceive('getContainer')
-            ->with('horizontalNavigationId')
+            ->with('horizontalNavigationId')->once()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('set')
@@ -113,7 +113,7 @@ final class TransportManagerFurnitureTest extends TestCase
                     ->getMock()
             )
             ->shouldReceive('getContainer')
-            ->with('right')
+            ->with('right')->once()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('set')
@@ -122,7 +122,7 @@ final class TransportManagerFurnitureTest extends TestCase
                     ->getMock()
             )
             ->shouldReceive('getContainer')
-            ->with('status')
+            ->with('status')->once()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('set')
@@ -132,14 +132,14 @@ final class TransportManagerFurnitureTest extends TestCase
             );
 
         $this->mockViewHelperManager->shouldReceive('get')
-            ->with('placeholder')->andReturn($mockPlaceholder);
+            ->with('placeholder')->times(4)->andReturn($mockPlaceholder);
 
         $mockUrl = m::mock();
-        $mockUrl->shouldReceive('__invoke')
+        $mockUrl->expects('__invoke')
             ->with('transport-manager/details', ['transportManager' => 111], [], true)
             ->andReturn('url');
 
-        $this->mockViewHelperManager->shouldReceive('get')
+        $this->mockViewHelperManager->expects('get')
             ->with('url')->andReturn($mockUrl);
 
         $data = [
@@ -154,8 +154,8 @@ final class TransportManagerFurnitureTest extends TestCase
         ];
 
         $response = m::mock();
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getResult')->andReturn($data);
+        $response->expects('isOk')->andReturn(true);
+        $response->expects('getResult')->andReturn($data);
 
         $this->mockQuerySender->shouldReceive('send')->once()
             ->with(m::type(TransportManagerQry::class))

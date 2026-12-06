@@ -172,7 +172,7 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
             $this->mockFormHelper->shouldReceive('disableElement')->with($mockForm, 'fields->checklistStatus')->once();
             $valueOptions[RefData::CONTINUATION_DETAIL_STATUS_PRINTED] = 'E (not continued)';
             $mockElement->shouldReceive('setValueOptions')->with($valueOptions)->once();
-            $mockElement->shouldReceive('setAttribute');
+            $mockElement->expects('setAttribute');
         }
 
         $continuationDetail = ['status' => ['id' => $status], 'received' => ($received) ? 'Y' : 'N'];

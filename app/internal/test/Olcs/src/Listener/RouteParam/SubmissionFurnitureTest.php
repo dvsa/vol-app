@@ -145,9 +145,9 @@ final class SubmissionFurnitureTest extends MockeryTestCase
         $mockCommandSender = m::mock(CommandSender::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
-        $mockSl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
 
         $service = $this->sut->__invoke($mockSl, SubmissionsFurniture::class);
 

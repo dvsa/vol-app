@@ -51,10 +51,10 @@ final class LicencePsvVehiclesTest extends AbstractLvaFormServiceTestCase
         // Mocks
         $mockForm = m::mock();
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('has')->with('form-actions')->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->twice()->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with($this->formName)
             ->andReturn($mockForm)
             ->shouldReceive('alterElementLabel')

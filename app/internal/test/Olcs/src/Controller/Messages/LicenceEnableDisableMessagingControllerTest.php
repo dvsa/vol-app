@@ -197,7 +197,7 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
                              ->once()
                              ->with($mockForm, $this->request);
 
-        $this->request->shouldReceive('isPost')
+        $this->request->expects('isPost')
                       ->andReturn(true);
 
         $mockHandleCommand

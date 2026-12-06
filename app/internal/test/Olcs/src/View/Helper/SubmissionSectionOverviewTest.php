@@ -53,7 +53,7 @@ final class SubmissionSectionOverviewTest extends TestCase
 
         $mockView = m::mock(\Laminas\View\Renderer\RendererInterface::class);
 
-        $mockView->shouldReceive('render');
+        $mockView->expects('render');
 
         $sut->setView($mockView);
 

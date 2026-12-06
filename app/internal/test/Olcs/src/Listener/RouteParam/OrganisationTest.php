@@ -65,7 +65,7 @@ final class OrganisationTest extends MockeryTestCase
         $this->mocNavMenu = m::mock(AbstractContainer::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')
+        $mockSl->shouldReceive('get')->times(5)
             ->andReturnUsing(
                 function ($class) {
                     $map = [
@@ -94,7 +94,7 @@ final class OrganisationTest extends MockeryTestCase
             ->shouldReceive('getResult')->with()->once()->andReturn($orgData);
 
         $this->mockMarkerSrv
-            ->shouldReceive('addData')
+            ->expects('addData')
             ->with('organisation', $orgData);
     }
 
@@ -120,7 +120,7 @@ final class OrganisationTest extends MockeryTestCase
         $id = 1;
 
         $this->mockResponse
-            ->shouldReceive('isOk')
+            ->expects('isOk')
             ->andReturn(false);
 
         //  expect
@@ -149,7 +149,7 @@ final class OrganisationTest extends MockeryTestCase
 
         $mockMenuItem = m::mock()
             ->shouldReceive('setVisible')
-            ->with(false)
+            ->with(false)->times(6)
             ->getMock();
 
         $this->mocNavMenu
@@ -186,7 +186,7 @@ final class OrganisationTest extends MockeryTestCase
 
         $mockMenuItem = m::mock()
             ->shouldReceive('setVisible')
-            ->with(false)
+            ->with(false)->times(5)
             ->getMock();
 
         $this->mocNavMenu

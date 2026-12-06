@@ -207,11 +207,11 @@ final class VariationControllerTraitTest extends MockeryTestCase
     {
         $mockResponse = m::mock();
         $mockResponse->shouldReceive('isNotFound')->andReturn(false);
-        $mockResponse->shouldReceive('isOk')->andReturn(true);
-        $mockResponse->shouldReceive('getResult')->andReturn($applicationData);
+        $mockResponse->expects('isOk')->andReturn(true);
+        $mockResponse->expects('getResult')->andReturn($applicationData);
 
         $mockPluginManager = m::mock(\Laminas\Mvc\Controller\PluginManager::class)->makePartial();
         $this->sut->setPluginManager($mockPluginManager);
-        $mockPluginManager->shouldReceive('get')->with('handleQuery', null)->andReturn($mockResponse);
+        $mockPluginManager->expects('get')->with('handleQuery', null)->andReturn($mockResponse);
     }
 }

@@ -229,17 +229,17 @@ final class LetterGenerationControllerTest extends MockeryTestCase
             m::mock(Navigation::class),
         ])->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('fetchTemplateById')->with(1)->andReturn(['letterType' => ['id' => 7]]);
+        $sut->expects('fetchTemplateById')->with(1)->andReturn(['letterType' => ['id' => 7]]);
 
         $response = m::mock();
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getResult')->andReturn([
+        $response->expects('isOk')->andReturn(true);
+        $response->expects('getResult')->andReturn([
             'letterTypeChoices' => [
                 ['letterChoice' => ['id' => 20, 'label' => 'Final request', 'groupLabel' => 'First or final request', 'inputType' => 'radio', 'displayOrder' => 2, 'isActive' => true]],
                 ['letterChoice' => ['id' => 10, 'label' => 'First request', 'groupLabel' => 'First or final request', 'inputType' => 'radio', 'displayOrder' => 1, 'isActive' => true]],
             ],
         ]);
-        $sut->shouldReceive('handleQuery')->andReturn($response);
+        $sut->expects('handleQuery')->andReturn($response);
 
         $method = new \ReflectionMethod(Sut::class, 'fetchLetterChoicesForLetterType');
         $choices = $method->invoke($sut, 1);
@@ -298,11 +298,11 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     private function accordionFor(?string $goodsOrPsv): array
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchActiveIssueTypes')->andReturn([
+        $sut->expects('fetchActiveIssueTypes')->andReturn([
             ['id' => 1, 'name' => 'Adverts', 'isActive' => true],
             ['id' => 2, 'name' => 'Finance', 'isActive' => true],
         ]);
-        $sut->shouldReceive('fetchActiveLetterIssues')->andReturn([
+        $sut->expects('fetchActiveLetterIssues')->andReturn([
             ['id' => 10, 'currentVersion' => ['letterIssueType' => ['id' => 1], 'goodsOrPsv' => ['id' => 'lcat_gv']]],
             ['id' => 20, 'currentVersion' => ['letterIssueType' => ['id' => 2], 'goodsOrPsv' => null]],
             ['id' => 21, 'currentVersion' => ['letterIssueType' => ['id' => 2], 'goodsOrPsv' => 'lcat_psv']],
@@ -326,8 +326,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testOtherIssueIsLastInItsGroup(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchActiveIssueTypes')->andReturn([['id' => 2, 'name' => 'Finance', 'isActive' => true]]);
-        $sut->shouldReceive('fetchActiveLetterIssues')->andReturn([
+        $sut->expects('fetchActiveIssueTypes')->andReturn([['id' => 2, 'name' => 'Finance', 'isActive' => true]]);
+        $sut->expects('fetchActiveLetterIssues')->andReturn([
             ['id' => 30, 'issueKey' => 'FI-OTHER', 'currentVersion' => ['letterIssueType' => ['id' => 2], 'isOther' => true]],
             ['id' => 20, 'issueKey' => 'FI01', 'currentVersion' => ['letterIssueType' => ['id' => 2]]],
             ['id' => 21, 'issueKey' => 'FI02', 'currentVersion' => ['letterIssueType' => ['id' => 2], 'isOther' => false]],
@@ -359,16 +359,16 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $request->getQuery()->fromArray($query);
 
         $placeholder = m::mock(Placeholder::class);
-        $placeholder->shouldReceive('setPlaceholder');
+        $placeholder->expects('setPlaceholder');
 
         $viewBuilder = m::mock(ViewBuilder::class);
-        $viewBuilder->shouldReceive('buildView')->andReturnUsing(fn(ViewModel $view) => $view);
+        $viewBuilder->expects('buildView')->andReturnUsing(fn(ViewModel $view) => $view);
 
-        $sut->shouldReceive('getRequest')->andReturn($request);
-        $sut->shouldReceive('extractRouteParams')->andReturn([]);
-        $sut->shouldReceive('placeholder')->andReturn($placeholder);
-        $sut->shouldReceive('viewBuilder')->andReturn($viewBuilder);
-        $sut->shouldReceive('fetchAppendicesForLetterType')->andReturn([]);
+        $sut->expects('getRequest')->andReturn($request);
+        $sut->expects('extractRouteParams')->andReturn([]);
+        $sut->expects('placeholder')->andReturn($placeholder);
+        $sut->expects('viewBuilder')->andReturn($viewBuilder);
+        $sut->expects('fetchAppendicesForLetterType')->andReturn([]);
         $sut->shouldReceive('fetchPreviousLetters')->andReturn([])->byDefault();
         $sut->shouldReceive('csrfToken')->andReturn('csrf-hash')->byDefault();
 
@@ -407,8 +407,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testCreateLetterFormCarriesACsrfToken(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('buildAccordionData')->andReturn([]);
-        $sut->shouldReceive('fetchLetterChoicesForLetterType')->andReturn([]);
+        $sut->expects('buildAccordionData')->andReturn([]);
+        $sut->expects('fetchLetterChoicesForLetterType')->andReturn([]);
         $sut->shouldReceive('csrfToken')->once()->andReturn('abc123-token');
 
         $view = $this->runCreateAction($sut, ['template' => '5']);
@@ -469,9 +469,9 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $sent = [['id' => 392, 'label' => '11/11/2026 16:24 - First request - 2 issues', 'issueIds' => [15, 1]]];
 
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterContext')->andReturn([]);
-        $sut->shouldReceive('buildAccordionData')->andReturn([]);
-        $sut->shouldReceive('fetchLetterChoicesForLetterType')->andReturn([]);
+        $sut->expects('fetchLetterContext')->andReturn([]);
+        $sut->expects('buildAccordionData')->andReturn([]);
+        $sut->expects('fetchLetterChoicesForLetterType')->andReturn([]);
         $sut->shouldReceive('fetchPreviousLetters')->with(5, ['type' => 'application', 'id' => 8])->once()->andReturn($sent);
 
         $view = $this->runCreateAction($sut, ['template' => '5', 'application' => '8']);
@@ -492,7 +492,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testPreviousLettersAreLookedUpByLetterTypeAndWhatTheLetterIsRaisedOn(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchTemplateById')->with(5)->andReturn(['letterType' => ['id' => 7]]);
+        $sut->expects('fetchTemplateById')->with(5)->andReturn(['letterType' => ['id' => 7]]);
         $sut->shouldReceive('handleQuery')
             ->with(m::on(
                 static fn($query): bool => $query instanceof PreviouslySent
@@ -527,7 +527,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testAFailedLookupOfPreviousLettersDoesNotStopTheForm(\Throwable $failure): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchTemplateById')->andReturn(['letterType' => ['id' => 7]]);
+        $sut->expects('fetchTemplateById')->andReturn(['letterType' => ['id' => 7]]);
         $sut->shouldReceive('handleQuery')->with(m::type(PreviouslySent::class))->once()->andThrow($failure);
 
         $this->assertSame([], $this->invokeProtectedOn($sut, 'fetchPreviousLetters', 5, ['type' => 'application', 'id' => 8]));
@@ -547,7 +547,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testNoPreviousLettersWithoutAnEntityOrALetterType(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchTemplateById')->andReturn(['letterType' => null]);
+        $sut->expects('fetchTemplateById')->andReturn(['letterType' => null]);
         $sut->shouldNotReceive('handleQuery');
 
         $this->assertSame([], $this->invokeProtectedOn($sut, 'fetchPreviousLetters', 5, []));
@@ -608,7 +608,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     {
         $sut = $this->bareSut();
         $sut->shouldReceive('handleQuery')
-            ->with(m::type($queryClass))
+            ->with(m::type($queryClass))->twice()
             ->andReturnUsing(function ($query) use ($total, $row) {
                 $this->assertSame(100, (int) $query->getLimit());
                 $offset = ((int) $query->getPage() - 1) * 100;
@@ -644,8 +644,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testFetchLetterChoicesDropsChoicesForTheOtherLicenceType(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchTemplateById')->with(1)->andReturn(['letterType' => ['id' => 7]]);
-        $sut->shouldReceive('handleQuery')->andReturn($this->okResponse([
+        $sut->shouldReceive('fetchTemplateById')->with(1)->times(3)->andReturn(['letterType' => ['id' => 7]]);
+        $sut->shouldReceive('handleQuery')->times(3)->andReturn($this->okResponse([
             'letterTypeChoices' => [
                 ['letterChoice' => ['id' => 1, 'label' => 'Interims', 'isActive' => true, 'goodsOrPsv' => ['id' => 'lcat_gv']]],
                 ['letterChoice' => ['id' => 2, 'label' => 'Is final', 'isActive' => true, 'goodsOrPsv' => null]],
@@ -662,7 +662,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testRadioGroupHiddenByGoodsOrPsvIsNotDemanded(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterChoicesForLetterType')->with(1, 'lcat_psv')->andReturn([]);
+        $sut->expects('fetchLetterChoicesForLetterType')->with(1, 'lcat_psv')->andReturn([]);
 
         $method = new \ReflectionMethod(Sut::class, 'validateRequiredRadioChoices');
 
@@ -677,10 +677,10 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $request->setMethod('POST');
         $request->getPost()->fromArray(['letterType' => '5']);
         $request->getQuery()->fromArray(['licence' => '7']);
-        $sut->shouldReceive('getRequest')->andReturn($request);
-        $sut->shouldReceive('extractRouteParams')->andReturn([]);
-        $sut->shouldReceive('fetchTemplateById')->with(5)->andReturn(['letterType' => ['id' => 3]]);
-        $sut->shouldReceive('fetchLetterContext')
+        $sut->expects('getRequest')->andReturn($request);
+        $sut->expects('extractRouteParams')->andReturn([]);
+        $sut->expects('fetchTemplateById')->with(5)->andReturn(['letterType' => ['id' => 3]]);
+        $sut->expects('fetchLetterContext')
             ->with(['type' => 'licence', 'id' => 7])
             ->andReturn(['goodsOrPsv' => 'lcat_psv', 'isNi' => false]);
 
@@ -688,8 +688,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $sut->shouldReceive('fetchLetterChoicesForLetterType')->with(5, 'lcat_psv')->once()->andReturn([]);
 
         $failed = m::mock(Response::class);
-        $failed->shouldReceive('isOk')->andReturn(false);
-        $failed->shouldReceive('getResult')->andReturn(['messages' => ['stop here']]);
+        $failed->expects('isOk')->andReturn(false);
+        $failed->expects('getResult')->andReturn(['messages' => ['stop here']]);
         $sut->shouldReceive('handleCommand')->once()->andReturn($failed);
 
         $response = $sut->generateAction();
@@ -709,16 +709,16 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $request->setMethod('POST');
         $request->getPost()->fromArray(['letterType' => '5', 'letterIssues' => ['20']] + $post);
         $request->getQuery()->fromArray(['licence' => '7']);
-        $sut->shouldReceive('getRequest')->andReturn($request);
-        $sut->shouldReceive('getResponse')->andReturn(new \Laminas\Http\Response());
-        $sut->shouldReceive('extractRouteParams')->andReturn([]);
-        $sut->shouldReceive('fetchTemplateById')->andReturn(['letterType' => ['id' => 3]]);
-        $sut->shouldReceive('fetchLetterContext')->andReturn(['goodsOrPsv' => null, 'isNi' => false]);
-        $sut->shouldReceive('fetchLetterChoicesForLetterType')->andReturn([]);
+        $sut->expects('getRequest')->andReturn($request);
+        $sut->expects('getResponse')->andReturn(new \Laminas\Http\Response());
+        $sut->expects('extractRouteParams')->andReturn([]);
+        $sut->expects('fetchTemplateById')->andReturn(['letterType' => ['id' => 3]]);
+        $sut->expects('fetchLetterContext')->andReturn(['goodsOrPsv' => null, 'isNi' => false]);
+        $sut->expects('fetchLetterChoicesForLetterType')->andReturn([]);
 
         $refused = m::mock(Response::class);
-        $refused->shouldReceive('isOk')->andReturn(false);
-        $refused->shouldReceive('getResult')->andReturn(['messages' => ['stop here']]);
+        $refused->expects('isOk')->andReturn(false);
+        $refused->expects('getResult')->andReturn(['messages' => ['stop here']]);
 
         $command = null;
         $sut->shouldReceive('handleCommand')->once()->andReturnUsing(
@@ -766,15 +766,15 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $request = new Request();
         $request->setMethod('POST');
         $request->getPost()->fromArray(['letterType' => '5', 'letterIssues' => ['20'], 'startFromLetter' => '392']);
-        $sut->shouldReceive('getRequest')->andReturn($request);
-        $sut->shouldReceive('getResponse')->andReturn(new \Laminas\Http\Response());
-        $sut->shouldReceive('extractRouteParams')->andReturn([]);
-        $sut->shouldReceive('fetchTemplateById')->andReturn(['letterType' => ['id' => 3]]);
-        $sut->shouldReceive('fetchLetterChoicesForLetterType')->andReturn([]);
+        $sut->expects('getRequest')->andReturn($request);
+        $sut->expects('getResponse')->andReturn(new \Laminas\Http\Response());
+        $sut->expects('extractRouteParams')->andReturn([]);
+        $sut->expects('fetchTemplateById')->andReturn(['letterType' => ['id' => 3]]);
+        $sut->expects('fetchLetterChoicesForLetterType')->andReturn([]);
         $sut->shouldReceive('handleCommand')->once()->andReturn($this->okResponse(
             ['id' => ['letterInstance' => 401], 'messages' => ['Letter generated']] + ($flags === [] ? [] : ['flags' => $flags])
         ));
-        $sut->shouldReceive('fetchLetterInstanceById')->with(401)->andReturn(['id' => 401]);
+        $sut->expects('fetchLetterInstanceById')->with(401)->andReturn(['id' => 401]);
 
         return json_decode($sut->generateAction()->getContent(), true);
     }
@@ -808,15 +808,15 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $request = new Request();
         $request->setMethod('POST');
         $request->getPost()->fromArray(['letterType' => '5', 'letterIssues' => ['20']]);
-        $sut->shouldReceive('getRequest')->andReturn($request);
-        $sut->shouldReceive('getResponse')->andReturn(new \Laminas\Http\Response());
-        $sut->shouldReceive('extractRouteParams')->andReturn([]);
-        $sut->shouldReceive('fetchTemplateById')->andReturn(['letterType' => ['id' => 3]]);
-        $sut->shouldReceive('fetchLetterChoicesForLetterType')->andReturn([]);
+        $sut->expects('getRequest')->andReturn($request);
+        $sut->expects('getResponse')->andReturn(new \Laminas\Http\Response());
+        $sut->expects('extractRouteParams')->andReturn([]);
+        $sut->expects('fetchTemplateById')->andReturn(['letterType' => ['id' => 3]]);
+        $sut->expects('fetchLetterChoicesForLetterType')->andReturn([]);
 
         $refused = m::mock(Response::class);
-        $refused->shouldReceive('isOk')->andReturn(false);
-        $refused->shouldReceive('getResult')->andReturn(['messages' => $messages]);
+        $refused->expects('isOk')->andReturn(false);
+        $refused->expects('getResult')->andReturn(['messages' => $messages]);
         $sut->shouldReceive('handleCommand')->once()->andReturn($refused);
 
         $response = $sut->generateAction();
@@ -848,8 +848,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $response = new \Laminas\Http\Response();
         $response->getHeaders()->addHeaderLine(\Common\Module::CSRF_ERROR_HEADER, '1');
 
-        $sut->shouldReceive('getRequest')->andReturn($request);
-        $sut->shouldReceive('getResponse')->andReturn($response);
+        $sut->expects('getRequest')->andReturn($request);
+        $sut->shouldReceive('getResponse')->twice()->andReturn($response);
     }
 
     /**
@@ -874,8 +874,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testGenerateRejectsGet(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('getRequest')->andReturn(new Request());
-        $sut->shouldReceive('getResponse')->andReturn(new \Laminas\Http\Response());
+        $sut->expects('getRequest')->andReturn(new Request());
+        $sut->shouldReceive('getResponse')->twice()->andReturn(new \Laminas\Http\Response());
         $sut->shouldReceive('handleCommand')->never();
 
         $response = $sut->generateAction();
@@ -932,9 +932,9 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testChangeIssuesPreTicksIssuesOnTheLetter(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterInstanceById')->with(55)->andReturn($this->letterForChangeIssues());
-        $sut->shouldReceive('fetchLetterContext')->andReturn(['goodsOrPsv' => 'lcat_psv']);
-        $sut->shouldReceive('buildAccordionData')->andReturn($this->financeAccordion());
+        $sut->expects('fetchLetterInstanceById')->with(55)->andReturn($this->letterForChangeIssues());
+        $sut->expects('fetchLetterContext')->andReturn(['goodsOrPsv' => 'lcat_psv']);
+        $sut->expects('buildAccordionData')->andReturn($this->financeAccordion());
 
         $view = $this->runChangeIssues($sut, ['id' => '55', 'from' => 'edit']);
 
@@ -963,9 +963,9 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         ]];
 
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterInstanceById')->andReturn($letter);
-        $sut->shouldReceive('fetchLetterContext')->andReturn([]);
-        $sut->shouldReceive('buildAccordionData')->andReturn($this->financeAccordion());
+        $sut->expects('fetchLetterInstanceById')->andReturn($letter);
+        $sut->expects('fetchLetterContext')->andReturn([]);
+        $sut->expects('buildAccordionData')->andReturn($this->financeAccordion());
 
         $accordion = $this->runChangeIssues($sut, ['id' => '55'])->getVariable('accordionData');
 
@@ -992,9 +992,9 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $accordion[1]['issues'][] = ['id' => 29, 'issueKey' => 'FI-OTHER', 'currentVersion' => ['heading' => 'Other issue', 'isOther' => true]];
 
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterInstanceById')->andReturn($letter);
-        $sut->shouldReceive('fetchLetterContext')->andReturn([]);
-        $sut->shouldReceive('buildAccordionData')->andReturn($accordion);
+        $sut->expects('fetchLetterInstanceById')->andReturn($letter);
+        $sut->expects('fetchLetterContext')->andReturn([]);
+        $sut->expects('buildAccordionData')->andReturn($accordion);
 
         $finance = $this->runChangeIssues($sut, ['id' => '55'])->getVariable('accordionData')[1];
 
@@ -1004,7 +1004,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testChangeIssuesUsesTheApplicationThenLicenceForGoodsOrPsv(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterInstanceById')->andReturn(
+        $sut->expects('fetchLetterInstanceById')->andReturn(
             $this->letterForChangeIssues(['application' => ['id' => 3]])
         );
         $sut->shouldReceive('fetchLetterContext')->with(['type' => 'application', 'id' => 3])->once()
@@ -1017,7 +1017,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testChangeIssuesOnALetterThatCanNoLongerChangeIsLocked(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterInstanceById')->andReturn(
+        $sut->expects('fetchLetterInstanceById')->andReturn(
             $this->letterForChangeIssues(['status' => ['id' => 'ltr_sts_sent'], 'isOpenForChanges' => false, 'isSent' => true])
         );
         $sut->shouldReceive('buildAccordionData')->never();
@@ -1053,18 +1053,18 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         ])->makePartial()->shouldAllowMockingProtectedMethods();
 
         $params = m::mock(\Laminas\Mvc\Controller\Plugin\Params::class);
-        $params->shouldReceive('fromQuery')->with('id')->andReturn('55');
-        $params->shouldReceive('fromQuery')->with('sections', [])->andReturn(['10']);
-        $params->shouldReceive('fromQuery')->andReturn([]);
-        $sut->shouldReceive('params')->andReturn($params);
-        $sut->shouldReceive('fetchLetterInstanceById')->with(55)->andReturn(
+        $params->expects('fromQuery')->with('id')->andReturn('55');
+        $params->expects('fromQuery')->with('sections', [])->andReturn(['10']);
+        $params->shouldReceive('fromQuery')->times(3)->andReturn([]);
+        $sut->shouldReceive('params')->times(5)->andReturn($params);
+        $sut->expects('fetchLetterInstanceById')->with(55)->andReturn(
             $this->letterForChangeIssues($letter)
         );
 
         $response = new \Laminas\Http\Response();
         $redirect = m::mock(\Laminas\Mvc\Controller\Plugin\Redirect::class);
         $redirect->shouldReceive('toUrl')->with('/letter/preview?id=55')->once()->andReturn($response);
-        $sut->shouldReceive('redirect')->andReturn($redirect);
+        $sut->expects('redirect')->andReturn($redirect);
 
         $this->assertSame($response, $sut->editAction());
     }
@@ -1072,7 +1072,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testChangeIssuesForAMissingLetterIs404(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterInstanceById')->andReturn(null);
+        $sut->expects('fetchLetterInstanceById')->andReturn(null);
 
         $this->assertSame(404, $this->runChangeIssues($sut, ['id' => '55'])->getStatusCode());
         $this->assertSame(404, $this->runChangeIssues($this->bareSut(), [])->getStatusCode());
@@ -1083,8 +1083,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $request = new Request();
         $request->setMethod('POST');
         $request->getPost()->fromArray($post);
-        $sut->shouldReceive('getRequest')->andReturn($request);
-        $sut->shouldReceive('getResponse')->andReturn(new \Laminas\Http\Response());
+        $sut->expects('getRequest')->andReturn($request);
+        $sut->expects('getResponse')->andReturn(new \Laminas\Http\Response());
 
         $response = $sut->updateIssuesAction();
 
@@ -1101,7 +1101,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
                 && $cmd->getConfirmLoss() === true))
             ->once()
             ->andReturn($this->okResponse(['flags' => ['addedIssueIds' => []], 'messages' => []]));
-        $sut->shouldReceive('fetchLetterInstanceById')->andReturn(['letterInstanceIssues' => [], 'letterInstanceTodos' => []]);
+        $sut->expects('fetchLetterInstanceById')->andReturn(['letterInstanceIssues' => [], 'letterInstanceTodos' => []]);
 
         $result = $this->postUpdateIssues($sut, ['letterInstanceId' => '55', 'letterIssues' => ['21', '20'], 'confirmLoss' => '1']);
 
@@ -1115,7 +1115,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
             ->with(m::on(fn($cmd) => $cmd->getSelectedIssues() === [] && !$cmd->getConfirmLoss()))
             ->once()
             ->andReturn($this->okResponse(['flags' => [], 'messages' => []]));
-        $sut->shouldReceive('fetchLetterInstanceById')->andReturn([]);
+        $sut->expects('fetchLetterInstanceById')->andReturn([]);
 
         $this->assertTrue($this->postUpdateIssues($sut, ['letterInstanceId' => '55'])['json']['success']);
     }
@@ -1123,7 +1123,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testUpdateIssuesAsksForConfirmation(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('handleCommand')->andReturn($this->okResponse([
+        $sut->expects('handleCommand')->andReturn($this->okResponse([
             'flags' => ['confirmationRequired' => true],
             'messages' => ['Bank statements', 'Send a lease'],
         ]));
@@ -1138,11 +1138,11 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testUpdateIssuesReturnsRemainingIds(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('handleCommand')->andReturn($this->okResponse([
+        $sut->expects('handleCommand')->andReturn($this->okResponse([
             'flags' => ['addedIssueIds' => [903], 'movedTodoIds' => [61 => 904]],
             'messages' => ['Issues updated: 1 added, 0 removed'],
         ]));
-        $sut->shouldReceive('fetchLetterInstanceById')->with(55)->andReturn([
+        $sut->expects('fetchLetterInstanceById')->with(55)->andReturn([
             'letterInstanceIssues' => [['id' => 501], ['id' => 903]],
             'letterInstanceTodos' => [['id' => 61]],
         ]);
@@ -1158,12 +1158,12 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testUpdateIssuesShowsTheValidationMessage(): void
     {
         $failed = m::mock(Response::class);
-        $failed->shouldReceive('isOk')->andReturn(false);
-        $failed->shouldReceive('getResult')->andReturn([
+        $failed->expects('isOk')->andReturn(false);
+        $failed->expects('getResult')->andReturn([
             'messages' => [['Issues can only be changed on a draft or ready letter']],
         ]);
         $sut = $this->bareSut();
-        $sut->shouldReceive('handleCommand')->andReturn($failed);
+        $sut->expects('handleCommand')->andReturn($failed);
 
         $result = $this->postUpdateIssues($sut, ['letterInstanceId' => '55']);
 
@@ -1174,8 +1174,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testUpdateIssuesRejectsGet(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('getRequest')->andReturn(new Request());
-        $sut->shouldReceive('getResponse')->andReturn(new \Laminas\Http\Response());
+        $sut->expects('getRequest')->andReturn(new Request());
+        $sut->shouldReceive('getResponse')->twice()->andReturn(new \Laminas\Http\Response());
         $sut->shouldReceive('handleCommand')->never();
 
         $this->assertSame(405, $sut->updateIssuesAction()->getStatusCode());
@@ -1207,9 +1207,9 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testChangeIssuesCarriesACsrfToken(): void
     {
         $sut = $this->bareSut();
-        $sut->shouldReceive('fetchLetterInstanceById')->andReturn($this->letterForChangeIssues());
-        $sut->shouldReceive('fetchLetterContext')->andReturn([]);
-        $sut->shouldReceive('buildAccordionData')->andReturn([]);
+        $sut->expects('fetchLetterInstanceById')->andReturn($this->letterForChangeIssues());
+        $sut->expects('fetchLetterContext')->andReturn([]);
+        $sut->expects('buildAccordionData')->andReturn([]);
         $sut->shouldReceive('csrfToken')->once()->andReturn('abc123-token');
 
         $view = $this->runChangeIssues($sut, ['id' => '55']);
@@ -1261,8 +1261,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $request->setMethod($method);
         $request->getHeaders()->addHeaderLine('Content-Type', $contentType);
         $request->setContent((string) json_encode($body));
-        $sut->shouldReceive('getRequest')->andReturn($request);
-        $sut->shouldReceive('getResponse')->andReturn(new \Laminas\Http\Response());
+        $sut->expects('getRequest')->andReturn($request);
+        $sut->expects('getResponse')->andReturn(new \Laminas\Http\Response());
 
         $response = $sut->{$action . 'Action'}();
 
@@ -1328,8 +1328,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testARefusedSaveSaysWhyEvenWhenTheMessagesAreNested(string $action, array $body): void
     {
         $refused = m::mock(Response::class);
-        $refused->shouldReceive('isOk')->andReturn(false);
-        $refused->shouldReceive('getResult')->andReturn([
+        $refused->expects('isOk')->andReturn(false);
+        $refused->expects('getResult')->andReturn([
             'messages' => ['editedHeading' => ['stringLengthTooLong' => 'The heading is too long']],
         ]);
         $sut = $this->bareSut();
@@ -1348,8 +1348,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     public function testARefusedSaveWithNoReasonGivenStillReadsProperly(string $action, array $body): void
     {
         $refused = m::mock(Response::class);
-        $refused->shouldReceive('isOk')->andReturn(false);
-        $refused->shouldReceive('getResult')->andReturn(['messages' => []]);
+        $refused->expects('isOk')->andReturn(false);
+        $refused->expects('getResult')->andReturn(['messages' => []]);
         $sut = $this->bareSut();
         $sut->shouldReceive('handleCommand')->once()->andReturn($refused);
 
@@ -1486,9 +1486,9 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $flash = m::mock(FlashMessengerHelperService::class);
         $flash->shouldReceive('clearCurrentMessagesFromContainer');
         $navigationPage = m::mock();
-        $navigationPage->shouldReceive('setActive');
+        $navigationPage->expects('setActive');
         $navigation = m::mock(Navigation::class);
-        $navigation->shouldReceive('findOneBy')->andReturn($navigationPage);
+        $navigation->expects('findOneBy')->andReturn($navigationPage);
 
         $sut = m::mock(Sut::class, [
             m::mock(TranslationHelperService::class),
@@ -1501,13 +1501,13 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $params->shouldReceive('fromQuery')
             ->andReturnUsing(static fn (string $name, mixed $default = null): mixed => $query[$name] ?? $default);
         $placeholder = m::mock(Placeholder::class);
-        $placeholder->shouldReceive('setPlaceholder');
+        $placeholder->expects('setPlaceholder');
         $viewBuilder = m::mock(ViewBuilder::class);
-        $viewBuilder->shouldReceive('buildView')->andReturnUsing(static fn (ViewModel $view): ViewModel => $view);
+        $viewBuilder->expects('buildView')->andReturnUsing(static fn (ViewModel $view): ViewModel => $view);
 
         $sut->shouldReceive('params')->andReturn($params);
-        $sut->shouldReceive('placeholder')->andReturn($placeholder);
-        $sut->shouldReceive('viewBuilder')->andReturn($viewBuilder);
+        $sut->expects('placeholder')->andReturn($placeholder);
+        $sut->expects('viewBuilder')->andReturn($viewBuilder);
         $sut->shouldReceive('handleQuery')->andReturn($this->okResponse($letter));
         $sut->shouldReceive('fetchLetterInstanceById')->andReturn($letter);
         $sut->shouldReceive('checkRequiredSections')->andReturn([]);
@@ -1671,7 +1671,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         // can't be built, so a mock that only accepted the right route would hide a wrong first try
         $asked = [];
         $url = m::mock(\Laminas\Mvc\Controller\Plugin\Url::class);
-        $url->shouldReceive('fromRoute')->andReturnUsing(
+        $url->expects('fromRoute')->andReturnUsing(
             static function (string $route, array $params) use (&$asked): string {
                 $asked[] = [$route, $params];
 
@@ -1679,7 +1679,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
             }
         );
         $sut = $this->bareSut();
-        $sut->shouldReceive('url')->andReturn($url);
+        $sut->expects('url')->andReturn($url);
 
         $this->assertSame('/the-send-form', $this->invokeProtectedOn($sut, 'buildPrintActionUrl', $letter, 99));
         $this->assertSame([[$route, $routeParams + ['doc' => 99, 'action' => 'print']]], $asked);

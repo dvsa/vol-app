@@ -38,7 +38,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->andReturn($mockForm);
 
         $mockForm
@@ -63,18 +63,18 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
 
         $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
         $ConvictionsReadMoreLink
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('readMoreLink')->andReturn(
                 m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with('dummy-url')->getMock()
             )->getMock();
 
         $mockForm
-            ->shouldReceive('get')->with('convictionsReadMoreLink')->andReturn(
+            ->expects('get')->with('convictionsReadMoreLink')->andReturn(
                 $ConvictionsReadMoreLink
             )->getMock();
 
         $this->translator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('convictions-and-penalties-guidance-route-param')
             ->andReturn('dummy-translated-param');
 

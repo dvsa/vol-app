@@ -106,7 +106,7 @@ final class LicenceTest extends TestCase
             $mockMarkerService->shouldReceive('addData')->with('organisation', $licenceData['organisation'])->once();
             $mockMarkerService->shouldReceive('addData')->with('cases', $licenceData['cases'])->once();
 
-            $mockLicenceService->shouldReceive('setId')->with($licenceId);
+            $mockLicenceService->expects('setId')->with($licenceId);
 
             $mockViewHelperManager->shouldReceive('get->getContainer')->with('licence')->andReturn(
                 m::mock(Placeholder::class)
@@ -605,15 +605,15 @@ final class LicenceTest extends TestCase
         $mainNav = m::mock(Navigation::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('DataServiceManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with(\Common\Service\Data\Licence::class)->andReturn($mockLicenceService);
-        $mockSl->shouldReceive('get')->with(\Common\Service\Data\Surrender::class)->andReturn($mockSurrenderService);
-        $mockSl->shouldReceive('get')->with('right-sidebar')->andReturn($mockNavigation);
-        $mockSl->shouldReceive('get')->with(MarkerService::class)->andReturn($mockMarkerService);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mainNav);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->shouldReceive('get')->with('DataServiceManager')->twice()->andReturnSelf();
+        $mockSl->expects('get')->with(\Common\Service\Data\Licence::class)->andReturn($mockLicenceService);
+        $mockSl->expects('get')->with(\Common\Service\Data\Surrender::class)->andReturn($mockSurrenderService);
+        $mockSl->expects('get')->with('right-sidebar')->andReturn($mockNavigation);
+        $mockSl->expects('get')->with(MarkerService::class)->andReturn($mockMarkerService);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with('navigation')->andReturn($mainNav);
 
         $sut = new Licence();
         $service = $sut->__invoke($mockSl, Licence::class);
@@ -783,19 +783,19 @@ final class LicenceTest extends TestCase
 
         if (!$surrender) {
             if ($type === RefData::LICENCE_CATEGORY_GOODS_VEHICLE) {
-                $mainNav->shouldReceive('findOneById')->with('licence_bus')->andReturn(
+                $mainNav->expects('findOneById')->with('licence_bus')->andReturn(
                     m::mock()->shouldReceive('setVisible')->with(0)->once()->getMock()
                 )->getMock();
             }
 
-            $mainNav->shouldReceive('findOneById')->with('licence_surrender')->andReturn(
+            $mainNav->expects('findOneById')->with('licence_surrender')->andReturn(
                 m::mock()->shouldReceive('setVisible')->with(0)->once()->getMock()
             )->getMock();
         } else {
             if ($type === RefData::LICENCE_CATEGORY_GOODS_VEHICLE) {
                 $mockLicenceBusMenu = m::mock(AbstractPage::class);
                 $mockLicenceBusMenu->shouldReceive('setVisible')->with(0)->once()->getMock();
-                $mainNav->shouldReceive('findOneById')->with('licence_bus')->andReturn(
+                $mainNav->expects('findOneById')->with('licence_bus')->andReturn(
                     $mockLicenceBusMenu
                 );
             }
@@ -803,13 +803,13 @@ final class LicenceTest extends TestCase
 
         if ($type === RefData::LICENCE_CATEGORY_PSV) {
             $communityLicencesPage = m::mock(AbstractPage::class);
-            $communityLicencesPage->shouldReceive('getLabel')
+            $communityLicencesPage->expects('getLabel')
                 ->andReturn('licences.page');
             $communityLicencesPage->shouldReceive('setLabel')
                 ->with('licences.page.psv')
                 ->once();
 
-            $mainNav->shouldReceive('findOneById')
+            $mainNav->expects('findOneById')
                 ->with('licence_community_licences')
                 ->andReturn($communityLicencesPage);
 

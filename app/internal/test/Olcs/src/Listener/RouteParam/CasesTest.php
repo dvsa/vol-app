@@ -156,10 +156,10 @@ final class CasesTest extends MockeryTestCase
         $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mockNavigation);
-        $mockSl->shouldReceive('get')->with(AnnotationBuilder::class)->andReturn($mockAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('navigation')->andReturn($mockNavigation);
+        $mockSl->expects('get')->with(AnnotationBuilder::class)->andReturn($mockAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
 
         $service = $this->sut->__invoke($mockSl, Cases::class);
 

@@ -64,7 +64,7 @@ final class TeamTest extends AbstractDataServiceTestCase
             ->shouldReceive('isOk')
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->twice()
             ->andReturn($results)
             ->getMock();
 

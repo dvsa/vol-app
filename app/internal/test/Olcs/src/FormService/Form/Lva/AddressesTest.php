@@ -45,7 +45,7 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         $this->formHelper
-            ->shouldReceive('createForm')->andReturn($mockForm);
+            ->expects('createForm')->andReturn($mockForm);
 
         //  check set label
         $mockElmSaveBtn = m::mock(\Laminas\Form\ElementInterface::class);
@@ -71,7 +71,7 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
             ->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('email')
                     ->andReturn(
                         m::mock(Input::class)
@@ -79,7 +79,7 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
                             ->getMock()
                     )
                     ->shouldReceive('get')
-                    ->with('phone_primary')
+                    ->with('phone_primary')->once()
                     ->andReturn(
                         m::mock(Input::class)
                             ->shouldReceive('setRequired')->once()->with(false)->andReturnSelf()
@@ -109,13 +109,13 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
     public function testSmsNumberOptional(): void
     {
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $this->formHelper->shouldReceive('createForm')->andReturn($mockForm);
+        $this->formHelper->expects('createForm')->andReturn($mockForm);
         $this->captureIs(true);
 
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn(
+        $mockForm->expects('get')->with('form-actions')->andReturn(
             m::mock(\Laminas\Form\FieldsetInterface::class)
-                ->shouldReceive('get')->andReturn(
-                    m::mock(\Laminas\Form\ElementInterface::class)->shouldReceive('setLabel')->getMock()
+                ->expects('get')->andReturn(
+                    m::mock(\Laminas\Form\ElementInterface::class)->expects('setLabel')->getMock()
                 )
                 ->getMock()
         );
@@ -126,14 +126,14 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
         $consultantAddress->expects('useNamesAsIds')->withNoArgs()->andReturnNull();
         $mockForm->expects('get')->with('consultantAddress')->andReturn($consultantAddress);
 
-        $optional = m::mock(Input::class)->shouldReceive('setRequired')->with(false)->andReturnSelf()->getMock();
+        $optional = m::mock(Input::class)->shouldReceive('setRequired')->with(false)->twice()->andReturnSelf()->getMock();
         $contact = m::mock(InputFilter::class);
-        $contact->shouldReceive('get')->with('email')->andReturn($optional);
-        $contact->shouldReceive('get')->with('phone_primary')->andReturn($optional);
+        $contact->expects('get')->with('email')->andReturn($optional);
+        $contact->expects('get')->with('phone_primary')->andReturn($optional);
         $contact->shouldReceive('get')->with('phone_sms')->never();
         $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->shouldReceive('get')->with('contact')->andReturn($contact);
-        $mockForm->shouldReceive('getInputFilter')->andReturn($inputFilter);
+        $inputFilter->expects('get')->with('contact')->andReturn($contact);
+        $mockForm->expects('getInputFilter')->andReturn($inputFilter);
 
         $this->sut->getForm(
             ['typeOfLicence' => ['licenceType' => 'ltyp_sn'], 'corrPhoneContacts' => ['unit_PhoneContacts']]
@@ -143,13 +143,13 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
     public function testSmsNumberHiddenUntilCaptureIsOn(): void
     {
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $this->formHelper->shouldReceive('createForm')->andReturn($mockForm);
+        $this->formHelper->expects('createForm')->andReturn($mockForm);
         $this->captureIs(false);
 
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn(
+        $mockForm->expects('get')->with('form-actions')->andReturn(
             m::mock(\Laminas\Form\FieldsetInterface::class)
-                ->shouldReceive('get')->andReturn(
-                    m::mock(\Laminas\Form\ElementInterface::class)->shouldReceive('setLabel')->getMock()
+                ->expects('get')->andReturn(
+                    m::mock(\Laminas\Form\ElementInterface::class)->expects('setLabel')->getMock()
                 )
                 ->getMock()
         );
@@ -163,13 +163,13 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
             ->once()
             ->with($mockForm, 'contact', ['phone_sms', 'phone_sms_id', 'phone_sms_version']);
 
-        $optional = m::mock(Input::class)->shouldReceive('setRequired')->with(false)->andReturnSelf()->getMock();
+        $optional = m::mock(Input::class)->shouldReceive('setRequired')->with(false)->twice()->andReturnSelf()->getMock();
         $contact = m::mock(InputFilter::class);
-        $contact->shouldReceive('get')->with('email')->andReturn($optional);
-        $contact->shouldReceive('get')->with('phone_primary')->andReturn($optional);
+        $contact->expects('get')->with('email')->andReturn($optional);
+        $contact->expects('get')->with('phone_primary')->andReturn($optional);
         $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->shouldReceive('get')->with('contact')->andReturn($contact);
-        $mockForm->shouldReceive('getInputFilter')->andReturn($inputFilter);
+        $inputFilter->expects('get')->with('contact')->andReturn($contact);
+        $mockForm->expects('getInputFilter')->andReturn($inputFilter);
 
         $this->sut->getForm(
             ['typeOfLicence' => ['licenceType' => 'ltyp_sn'], 'corrPhoneContacts' => ['unit_PhoneContacts']]
@@ -182,8 +182,8 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
         $sms = m::mock(\Laminas\Form\ElementInterface::class);
         $sms->shouldReceive('setOption')->with('hint', null)->once()->andReturnSelf();
         $contact = m::mock(\Laminas\Form\FieldsetInterface::class);
-        $contact->shouldReceive('has')->with('phone_sms')->andReturn(true);
-        $contact->shouldReceive('get')->with('phone_sms')->andReturn($sms);
-        $mockForm->shouldReceive('get')->with('contact')->andReturn($contact);
+        $contact->expects('has')->with('phone_sms')->andReturn(true);
+        $contact->expects('get')->with('phone_sms')->andReturn($sms);
+        $mockForm->expects('get')->with('contact')->andReturn($contact);
     }
 }

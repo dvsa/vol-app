@@ -177,11 +177,11 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn($query);
 
         $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->with('action')->andReturn($action);
+        $mockParams->expects('fromPost')->with('action')->andReturn($action);
         $mockParams->shouldReceive('fromPost')->with('id')->andReturn($id);
 
         $this->sut
-            ->shouldReceive('getRequest')->andReturn($mockRequest)
+            ->shouldReceive('getRequest')->twice()->andReturn($mockRequest)
             ->shouldReceive('params')->withNoArgs()->andReturn($mockParams)
             ->shouldReceive('params')->with($paramName)->andReturn(200)
             ->shouldReceive('redirect->toRoute')

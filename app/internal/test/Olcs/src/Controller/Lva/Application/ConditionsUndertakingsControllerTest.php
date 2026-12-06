@@ -84,9 +84,9 @@ final class ConditionsUndertakingsControllerTest extends AbstractLvaControllerTe
             ->with(m::mock())
             ->shouldReceive('getTableName')
             ->andReturn('lva-conditions-undertakings')
-            ->shouldReceive('attachMainScripts');
+            ->shouldReceive('attachMainScripts')->once();
 
-        $this->sut->shouldReceive('getForm')
+        $this->sut->expects('getForm')
             ->andReturn($mockForm);
 
         $this->mockRender();
