@@ -74,70 +74,70 @@ final class NoOfPermitsTest extends TestCase
             )
             ->andReturn($translatedGuidanceText);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.no-of-permits.multiple-issued',
                 [4, 8]
             )
             ->andReturn($for2018Hint);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.no-of-permits.one-issued',
                 [11]
             )
             ->andReturn($for2019Hint);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.no-of-permits.none-issued',
                 [12]
             )
             ->andReturn($for2020Hint);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.all-issued',
                 [2021, 12]
             )
             ->andReturn($for2021Html);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.for-year',
                 [2018]
             )
             ->andReturn($label2018Html);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.for-year',
                 [2019]
             )
             ->andReturn($label2019Html);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.for-year',
                 [2020]
             )
             ->andReturn($label2020Html);
 
-        $this->translationHelperService->shouldReceive('translate')
+        $this->translationHelperService->expects('translate')
             ->with('permits.page.multilateral.no-of-permits.permit-fees')
             ->andReturn('Permit fees:');
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.fee-per-year',
                 [100, 2020]
             )
             ->andReturn('<strong>£100</strong> per permit required for use in 2020.');
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.fee-per-year',
                 [133, 2019]
             )
             ->andReturn('<strong>£133</strong> per permit required for use in 2019.');
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.fee-per-year',
                 [166, 2018]
@@ -327,19 +327,19 @@ final class NoOfPermitsTest extends TestCase
             )
             ->andReturn($translatedGuidanceText);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.all-issued',
                 [2018, 12]
             )
             ->andReturn($for2018Html);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.all-issued',
                 [2019, 12]
             )
             ->andReturn($for2019Html);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.all-issued',
                 [2020, 12]

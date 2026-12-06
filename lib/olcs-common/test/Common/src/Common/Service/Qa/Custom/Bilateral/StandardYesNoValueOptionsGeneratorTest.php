@@ -30,7 +30,7 @@ final class StandardYesNoValueOptionsGeneratorTest extends MockeryTestCase
         ];
 
         $yesNoValueOptionsGenerator = m::mock(YesNoValueOptionsGenerator::class);
-        $yesNoValueOptionsGenerator->shouldReceive('generate')
+        $yesNoValueOptionsGenerator->expects('generate')
             ->with('Yes', 'No')
             ->andReturn($standardValueOptions);
 

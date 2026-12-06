@@ -31,7 +31,7 @@ final class LicenceGoodsVehiclesFiltersTest extends MockeryTestCase
         $mockForm = m::mock();
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\VehicleFilter', false)
             ->andReturn($mockForm);
 
@@ -65,17 +65,17 @@ final class LicenceGoodsVehiclesFiltersTest extends MockeryTestCase
             'Z' => 'Z',
         ];
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('vrm')
             ->andReturn(
                 m::mock()
-                ->shouldReceive('setValueOptions')
+                ->expects('setValueOptions')
                 ->with($options)
                 ->getMock()
             );
 
         // <<-- START SUT::getForm
-        $this->formHelper->shouldReceive('remove')
+        $this->formHelper->expects('remove')
             ->with($mockForm, 'specified');
         // <<-- END SUT::getForm
 

@@ -38,10 +38,8 @@ final class CqrsTraitTest extends MockeryTestCase
 
     public function testShowApiMessagesFromResponseStream(): void
     {
-        self::expectNotToPerformAssertions();
-
         $mockCqrsResp = m::mock(Response::class)
-            ->shouldReceive('getHttpResponse')->andReturn(m::mock(HttpResponse\Stream::class))
+            ->expects('getHttpResponse')->andReturn(m::mock(HttpResponse\Stream::class))
             ->getMock();
 
         $this->sut->testShowApiMessagesFromResponse($mockCqrsResp);

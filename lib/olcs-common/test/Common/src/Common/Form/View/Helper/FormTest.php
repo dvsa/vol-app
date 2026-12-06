@@ -120,25 +120,25 @@ final class FormTest extends TestCase
     public function testReadonly(): void
     {
         $mockElement = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockElement->shouldReceive('getName')->andReturn('name');
+        $mockElement->expects('getName')->andReturn('name');
 
         $mockHelper = m::mock(FormCollection::class);
         $mockHelper->shouldReceive('setReadOnly')->once()->with(true);
-        $mockHelper->shouldReceive('__invoke')->with($mockElement)->andReturn('element');
+        $mockHelper->expects('__invoke')->with($mockElement)->andReturn('element');
 
         $iterator = new PriorityList();
         $iterator->insert('array_key', $mockElement);
 
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $mockForm->shouldReceive('prepare');
-        $mockForm->shouldReceive('getIterator')->andReturn($iterator);
-        $mockForm->shouldReceive('getOption')->with('readonly')->andReturn(true);
-        $mockForm->shouldReceive('getAttributes')->andReturn([]);
+        $mockForm->expects('prepare');
+        $mockForm->expects('getIterator')->andReturn($iterator);
+        $mockForm->shouldReceive('getOption')->with('readonly')->twice()->andReturn(true);
+        $mockForm->expects('getAttributes')->andReturn([]);
         $mockForm->shouldReceive('getAttribute')->with('action')->once()->andReturn('foo');
 
         $mockView = m::mock(RendererInterface::class);
-        $mockView->shouldReceive('formCollection')->andReturn($mockHelper);
-        $mockView->shouldReceive('plugin')->with('readonlyformrow')->andReturn($mockHelper);
+        $mockView->expects('formCollection')->andReturn($mockHelper);
+        $mockView->expects('plugin')->with('readonlyformrow')->andReturn($mockHelper);
 
         $sut = new FormViewHelper();
         $sut->setView($mockView);
@@ -268,7 +268,7 @@ final class FormTest extends TestCase
             ->shouldReceive('hasAttribute')->once()->with('keepEmptyFieldset')->andReturn(false)
             ->shouldReceive('count')->once()->andReturn(1)
             ->shouldReceive('has')->once()->with('rows')->andReturn(true)
-            ->shouldReceive('get')->with('rows')->andReturn($mockRowsElm)
+            ->shouldReceive('get')->with('rows')->times(3)->andReturn($mockRowsElm)
             ->shouldReceive('get')->once()->with('table')->andReturn($mockTableElement)
             ->getMock();
 

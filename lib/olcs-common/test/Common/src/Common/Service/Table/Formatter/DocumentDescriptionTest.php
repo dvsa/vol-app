@@ -47,7 +47,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with('getfile', ['identifier' => 666])
             ->andReturn('URL');
 
@@ -139,7 +139,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
             'id' => 666,
         ];
 
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with('getfile', ['identifier' => 666])
             ->andReturn('URL');
 

@@ -24,7 +24,7 @@ final class FormFieldsetTest extends MockeryTestCase
 
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);
         $mockView
-            ->shouldReceive('plugin')->with('FormCollection')->andReturn($mockFormCollection)
+            ->expects('plugin')->with('FormCollection')->andReturn($mockFormCollection)
             ->shouldReceive('plugin')
             ->with(Helper\Readonly\FormFileUploadList::class)
             ->andReturn($mockFileUploadList);

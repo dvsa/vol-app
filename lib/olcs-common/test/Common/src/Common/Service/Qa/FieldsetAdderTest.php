@@ -50,7 +50,7 @@ final class FieldsetAdderTest extends MockeryTestCase
             ->once();
 
         $this->form = m::mock(Form::class);
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('qa')
             ->andReturn($qaWrapperFieldset);
 

@@ -38,16 +38,16 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
         $mockValidator = m::mock();
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\GoodsVehicles')
             ->andReturn($mockForm)
             ->shouldReceive('populateFormTable')
-            ->with($mockTableElement, $mockTable)
+            ->with($mockTableElement, $mockTable)->once()
             ->shouldReceive('remove')
             ->once()
             ->with($mockForm, 'shareInfo');
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('table')
             ->andReturn($mockTableElement);
 
@@ -58,7 +58,7 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
         $mockApplication = m::mock('\Common\FormService\FormServiceInterface');
         $this->formService->setService('lva-application', $mockApplication);
 
-        $mockApplication->shouldReceive('alterForm')
+        $mockApplication->expects('alterForm')
             ->with($mockForm);
         // <<--- END SUT::alterForm
 

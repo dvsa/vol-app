@@ -56,7 +56,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->mockFormHelper->shouldReceive('remove')
             ->never();
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(ElementInterface::class)
@@ -106,7 +106,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
 
         $dataFieldset = m::mock(Fieldset::class);
         $dataFieldset
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('permission')
             ->andReturn(
                 m::mock(ElementInterface::class)
@@ -118,7 +118,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             );
 
         $this->form->shouldReceive('get')
-            ->with('data')
+            ->with('data')->twice()
             ->andReturn($dataFieldset);
 
         $this->mockFormHelper->shouldReceive('remove')
@@ -138,7 +138,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->once()
             ->with($permission, '-psv', FormHelperService::ALTER_LABEL_APPEND);
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(ElementInterface::class)
@@ -188,7 +188,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->never();
 
         $this->form->shouldReceive('get')
-            ->with('form-actions')
+            ->with('form-actions')->twice()
             ->andReturn(
                 m::mock(ElementInterface::class)
                     ->shouldReceive('has')
@@ -240,7 +240,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->mockFormHelper->shouldReceive('remove')
             ->never();
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(ElementInterface::class)
@@ -261,11 +261,11 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $addressElement->shouldReceive('remove')
             ->once()
             ->with('searchPostcode')
-            ->shouldReceive('get')
+            ->shouldReceive('get')->times(5)
             ->andReturn($elem);
 
         $this->form->shouldReceive('get')
-            ->with('address')
+            ->with('address')->twice()
             ->andReturn($addressElement);
 
         $this->form->shouldReceive('getInputFilter->get')
@@ -304,7 +304,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->mockFormHelper->shouldReceive('remove')
             ->never();
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(ElementInterface::class)
@@ -318,30 +318,30 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->with(false);
 
         $data = m::mock(ElementInterface::class);
-        $data->shouldReceive('has')
+        $data->expects('has')
             ->with('noOfTrailersRequired')
             ->andReturn(true);
 
-        $data->shouldReceive('get')
+        $data->expects('get')
             ->with('noOfVehiclesRequired')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                ->shouldReceive('setAttribute')
+                ->expects('setAttribute')
                 ->with('data-current', 10)
                 ->getMock()
             );
 
-        $data->shouldReceive('get')
+        $data->expects('get')
             ->with('noOfTrailersRequired')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                    ->shouldReceive('setAttribute')
+                    ->expects('setAttribute')
                     ->with('data-current', 11)
                     ->getMock()
             );
 
         $this->form->shouldReceive('get')
-            ->with('data')
+            ->with('data')->times(3)
             ->andReturn($data);
 
         $this->form->shouldReceive('get')

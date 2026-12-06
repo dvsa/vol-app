@@ -50,18 +50,18 @@ final class TaskDescriptionTest extends MockeryTestCase
         ];
         $query = ['q1' => 1];
 
-        $this->router->shouldReceive('match')
+        $this->router->expects('match')
             ->with($this->request)
             ->andReturn($this->mockRouteMatch);
-        $this->mockRouteMatch->shouldReceive('getMatchedRouteName')
+        $this->mockRouteMatch->expects('getMatchedRouteName')
             ->withNoArgs()
             ->andReturn($matchedRouteName);
 
-        $this->mockRouteMatch->shouldReceive('getParams')
+        $this->mockRouteMatch->expects('getParams')
             ->withNoArgs()
             ->andReturn($params);
 
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with(
                 'task_action',
                 $expected,

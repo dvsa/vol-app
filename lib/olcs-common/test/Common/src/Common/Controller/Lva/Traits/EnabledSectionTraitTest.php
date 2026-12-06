@@ -55,7 +55,7 @@ final class EnabledSectionTraitTest extends MockeryTestCase
                 ->andReturn(true);
 
         $this->mockStringHelper
-                ->shouldReceive('camelToUnderscore')
+                ->expects('camelToUnderscore')
                 ->with('typeOfLicence')->andReturn('type_of_licence')
                 ->shouldReceive('camelToUnderscore')
                 ->with('businessType')->andReturn('business_type')

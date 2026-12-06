@@ -258,7 +258,7 @@ final class OperatingCentresTest extends MockeryTestCase
     public function testMapApiErrors(): void
     {
         $this->mockTranslator
-            ->shouldReceive('translateReplace')
+            ->shouldReceive('translateReplace')->times(3)
             ->andReturnUsing(
                 static function ($key, $args) {
                     static::assertEquals(key($args) . '_' . self::LOCATION, $key);

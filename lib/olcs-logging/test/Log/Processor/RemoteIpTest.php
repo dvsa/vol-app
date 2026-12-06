@@ -25,7 +25,7 @@ final class RemoteIpTest extends TestCase
         $ip = '192.168.1.54';
 
         $mockRemoteAddr = m::mock(RemoteAddress::class);
-        $mockRemoteAddr->shouldReceive('getIpAddress')->andReturn($ip);
+        $mockRemoteAddr->expects('getIpAddress')->andReturn($ip);
 
         $sut = new RemoteIp();
         $sut->setRemoteAddress($mockRemoteAddr);

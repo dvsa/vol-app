@@ -45,7 +45,7 @@ final class SearchTypeTest extends TestCase
         $returnedNav = m::mock(Navigation::class);
 
         $mockNavFactory = m::mock(NavigationFactory::class);
-        $mockNavFactory->shouldReceive('getNavigation')
+        $mockNavFactory->expects('getNavigation')
             ->with(m::type('array'))
             ->andReturn($returnedNav);
 
@@ -91,8 +91,8 @@ final class SearchTypeTest extends TestCase
         $mockRoleService = m::mock(RoleService::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with(SearchTypeManager::class)->andReturn($mockStm);
-        $mockSl->shouldReceive('get')->with(RoleService::class)->andReturn($mockRoleService);
+        $mockSl->expects('get')->with(SearchTypeManager::class)->andReturn($mockStm);
+        $mockSl->expects('get')->with(RoleService::class)->andReturn($mockRoleService);
 
         $sut = new SearchType();
         $service = $sut->__invoke($mockSl, SearchType::class);
@@ -106,7 +106,7 @@ final class SearchTypeTest extends TestCase
     protected function getMockRoleService(bool $match, array $roles): m\MockInterface
     {
         $mockRoleService = m::mock(RoleService::class);
-        $mockRoleService->shouldReceive('matchIdentityRoles')
+        $mockRoleService->expects('matchIdentityRoles')
             ->with($roles)
             ->andReturn($match);
 

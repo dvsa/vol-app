@@ -73,7 +73,7 @@ final class FeeUrlExternalTest extends MockeryTestCase
             ->andReturn($routeMatch);
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRoute, $expectedRouteParams, ['query' => ['foo' => 'bar']], true)
             ->andReturn($expectedUrl);
 

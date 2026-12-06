@@ -132,7 +132,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         ];
 
         // Expectations
-        $this->dateHelper->shouldReceive('getDate')
+        $this->dateHelper->expects('getDate')
             ->with(\DateTime::W3C)
             ->andReturn('2014-01-20 10:10:10');
 
@@ -172,7 +172,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         $hasConvictions = m::mock(\Laminas\Form\Fieldset::class);
         $hasConvictions->shouldReceive('unsetValueOption')->with('Y');
         $hasConvictions->shouldReceive('unsetValueOption')->with('N');
-        $hasConvictions->shouldReceive('setOption')->with('hint', 'string');
+        $hasConvictions->expects('setOption')->with('hint', 'string');
         $convictions = m::mock(\Laminas\Form\Fieldset::class);
         $convictions->shouldReceive('removeAttribute')->with('class');
         $hasPreviousLicences = m::mock(\Laminas\Form\Fieldset::class);
@@ -180,9 +180,9 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         $hasPreviousLicences->shouldReceive('unsetValueOption')->with('N');
         $previousLicences = m::mock(\Laminas\Form\Fieldset::class);
         $previousLicences->shouldReceive('removeAttribute')->with('class');
-        $fieldset->shouldReceive('get')->with('hasConvictions')->andReturn($hasConvictions);
-        $fieldset->shouldReceive('get')->with('convictions')->andReturn($convictions);
-        $fieldset->shouldReceive('get')->with('previousLicences')->andReturn($previousLicences);
+        $fieldset->expects('get')->with('hasConvictions')->andReturn($hasConvictions);
+        $fieldset->expects('get')->with('convictions')->andReturn($convictions);
+        $fieldset->expects('get')->with('previousLicences')->andReturn($previousLicences);
         $fieldset->shouldReceive('get')->with('hasPreviousLicences')->andReturn($hasPreviousLicences);
 
         $mockResponse = m::mock();
@@ -217,10 +217,10 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
             ->once()
             ->with($previousLicences, $licenceTable, 'previousLicences');
 
-        $this->translationHelper->shouldReceive('translate')->andReturn('string');
-        $this->translationHelper->shouldReceive('translateReplace')->andReturn('string');
+        $this->translationHelper->expects('translate')->andReturn('string');
+        $this->translationHelper->expects('translateReplace')->andReturn('string');
 
-        $this->urlHelper->shouldReceive('fromRoute')->andReturn('string');
+        $this->urlHelper->expects('fromRoute')->andReturn('string');
 
         $this->sut->alterPreviousHistoryFieldsetTm($fieldset, $tm);
     }
@@ -229,36 +229,36 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
     {
         $fieldset = m::mock(\Laminas\Form\Fieldset::class);
         $hasConvictions = m::mock(\Laminas\Form\Fieldset::class);
-        $hasConvictions->shouldReceive('unsetValueOption')->with('Y');
-        $hasConvictions->shouldReceive('unsetValueOption')->with('N');
-        $hasConvictions->shouldReceive('setOption')->with('hint', 'string');
+        $hasConvictions->expects('unsetValueOption')->with('Y');
+        $hasConvictions->expects('unsetValueOption')->with('N');
+        $hasConvictions->expects('setOption')->with('hint', 'string');
         $convictions = m::mock(\Laminas\Form\Fieldset::class);
-        $convictions->shouldReceive('removeAttribute')->with('class');
+        $convictions->expects('removeAttribute')->with('class');
         $hasPreviousLicences = m::mock(\Laminas\Form\Fieldset::class);
-        $hasPreviousLicences->shouldReceive('unsetValueOption')->with('Y');
-        $hasPreviousLicences->shouldReceive('unsetValueOption')->with('N');
+        $hasPreviousLicences->expects('unsetValueOption')->with('Y');
+        $hasPreviousLicences->expects('unsetValueOption')->with('N');
         $previousLicences = m::mock(\Laminas\Form\Fieldset::class);
-        $previousLicences->shouldReceive('removeAttribute')->with('class');
-        $fieldset->shouldReceive('get')->with('hasConvictions')->andReturn($hasConvictions);
-        $fieldset->shouldReceive('get')->with('convictions')->andReturn($convictions);
-        $fieldset->shouldReceive('get')->with('previousLicences')->andReturn($previousLicences);
-        $fieldset->shouldReceive('get')->with('hasPreviousLicences')->andReturn($hasPreviousLicences);
+        $previousLicences->expects('removeAttribute')->with('class');
+        $fieldset->shouldReceive('get')->with('hasConvictions')->times(3)->andReturn($hasConvictions);
+        $fieldset->shouldReceive('get')->with('convictions')->twice()->andReturn($convictions);
+        $fieldset->shouldReceive('get')->with('previousLicences')->twice()->andReturn($previousLicences);
+        $fieldset->shouldReceive('get')->with('hasPreviousLicences')->twice()->andReturn($hasPreviousLicences);
 
         $tmId = 111;
 
         $mockResponse = m::mock();
 
         // Expectations
-        $this->transferAnnotationBuilder->shouldReceive('createQuery')
+        $this->transferAnnotationBuilder->expects('createQuery')
             ->with(\Dvsa\Olcs\Transfer\Query\Tm\TransportManager::class)
             ->andReturn($this->query);
 
-        $mockResponse->shouldReceive('isOk')
+        $mockResponse->expects('isOk')
             ->andReturn(true);
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->expects('getResult')
             ->andReturn(['id' => $tmId, 'removedDate' => null]);
 
-        $this->queryService->shouldReceive('send')
+        $this->queryService->expects('send')
             ->with($this->query)
             ->andReturn($mockResponse);
 
@@ -280,10 +280,10 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
             ->once()
             ->with($previousLicences, $licenceTable, 'previousLicences');
 
-        $this->translationHelper->shouldReceive('translate')->andReturn('string');
-        $this->translationHelper->shouldReceive('translateReplace')->andReturn('string');
+        $this->translationHelper->expects('translate')->andReturn('string');
+        $this->translationHelper->expects('translateReplace')->andReturn('string');
 
-        $this->urlHelper->shouldReceive('fromRoute')->andReturn('string');
+        $this->urlHelper->expects('fromRoute')->andReturn('string');
 
         $this->sut->alterPreviousHistoryFieldset($fieldset, $tmId);
     }

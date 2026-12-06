@@ -20,7 +20,7 @@ final class VersionTest extends MockeryTestCase
     private function createMockViewWithDataCapture(array &$capturedData): RendererInterface
     {
         $mockView = m::mock(RendererInterface::class);
-        $mockView->shouldReceive('render')
+        $mockView->expects('render')
             ->with(Version::TEMPLATE_PATH, m::capture($capturedData))
             ->andReturn('template rendered with captured data');
         return $mockView;

@@ -18,7 +18,7 @@ final class FeaturesEnabledForMethodFactoryTest extends TestCase
         $mockQuerySender = m::mock(QuerySender::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
         $sut = new FeaturesEnabledForMethodFactory();
         $service = $sut->__invoke($mockSl, FeaturesEnabledForMethod::class);
 

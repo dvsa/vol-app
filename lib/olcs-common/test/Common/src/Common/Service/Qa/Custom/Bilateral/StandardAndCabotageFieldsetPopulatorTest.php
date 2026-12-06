@@ -76,7 +76,7 @@ final class StandardAndCabotageFieldsetPopulatorTest extends MockeryTestCase
         $this->yesNoRadioOptionsApplier = m::mock(YesNoRadioOptionsApplier::class);
 
         $standardYesNoValueOptionsGenerator = m::mock(StandardYesNoValueOptionsGenerator::class);
-        $standardYesNoValueOptionsGenerator->shouldReceive('generate')
+        $standardYesNoValueOptionsGenerator->expects('generate')
             ->withNoArgs()
             ->andReturn(self::STANDARD_YES_NO_VALUE_OPTIONS);
 

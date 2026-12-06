@@ -30,7 +30,7 @@ final class ReadOnlyActionsTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->mockView = m::mock(RendererInterface::class)
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->andReturnUsing(
                 static fn($text) => $text . '-translated'
             )

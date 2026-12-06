@@ -27,11 +27,11 @@ final class CachingQueryServiceFactoryTest extends MockeryTestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn($config);
-        $mockSl->shouldReceive('get')->with('Logger')->andReturn(m::mock(\Psr\Log\LoggerInterface::class));
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn(m::mock(AnnotationBuilder::class));
-        $mockSl->shouldReceive('get')->with(QueryService::class)->andReturn(m::mock(QueryService::class));
-        $mockSl->shouldReceive('get')->with(CacheEncryption::class)->andReturn(m::mock(CacheEncryption::class));
+        $mockSl->expects('get')->with('Config')->andReturn($config);
+        $mockSl->expects('get')->with('Logger')->andReturn(m::mock(\Psr\Log\LoggerInterface::class));
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn(m::mock(AnnotationBuilder::class));
+        $mockSl->expects('get')->with(QueryService::class)->andReturn(m::mock(QueryService::class));
+        $mockSl->expects('get')->with(CacheEncryption::class)->andReturn(m::mock(CacheEncryption::class));
 
         $sut = new CachingQueryServiceFactory();
         $service = $sut->__invoke($mockSl, CachingQueryService::class);
@@ -45,7 +45,7 @@ final class CachingQueryServiceFactoryTest extends MockeryTestCase
         $this->expectExceptionMessage('Query cache config key missing');
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn([]);
+        $mockSl->expects('get')->with('Config')->andReturn([]);
 
         $sut = new CachingQueryServiceFactory();
         $sut->__invoke($mockSl, CachingQueryService::class);
@@ -65,7 +65,7 @@ final class CachingQueryServiceFactoryTest extends MockeryTestCase
         $this->expectExceptionMessage('Query cache enabled/disabled config key missing');
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn($config);
+        $mockSl->expects('get')->with('Config')->andReturn($config);
 
         $sut = new CachingQueryServiceFactory();
         $sut->__invoke($mockSl, CachingQueryService::class);

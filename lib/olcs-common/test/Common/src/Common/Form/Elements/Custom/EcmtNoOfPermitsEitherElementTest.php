@@ -51,7 +51,7 @@ final class EcmtNoOfPermitsEitherElementTest extends MockeryTestCase
             ]
         ];
 
-        $ecmtNoOfPermitsEitherElement->shouldReceive('callParentGetInputSpecification')
+        $ecmtNoOfPermitsEitherElement->expects('callParentGetInputSpecification')
             ->withNoArgs()
             ->andReturn($parentInputSpecification);
 

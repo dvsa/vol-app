@@ -44,7 +44,7 @@ final class FinancialHistoryTest extends MockeryTestCase
 
         $mockForm = m::mock(Form::class);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialHistory', $request)
             ->andReturn($mockForm);
 
@@ -64,22 +64,22 @@ final class FinancialHistoryTest extends MockeryTestCase
 
         // Mocks
         $mockConfirmationLabel = m::mock(SingleCheckbox::class);
-        $mockConfirmationLabel->shouldReceive('setLabel')
+        $mockConfirmationLabel->expects('setLabel')
             ->with('application_previous-history_financial-history.insolvencyConfirmation.title.ni')
             ->andReturnSelf();
 
         $mockDataFieldset = m::mock(Fieldset::class);
-        $mockDataFieldset->shouldReceive('get')->with('financialHistoryConfirmation')->andReturn(
-            m::mock(ElementInterface::class)->shouldReceive('get')->with('insolvencyConfirmation')->andReturn($mockConfirmationLabel)
+        $mockDataFieldset->expects('get')->with('financialHistoryConfirmation')->andReturn(
+            m::mock(ElementInterface::class)->expects('get')->with('insolvencyConfirmation')->andReturn($mockConfirmationLabel)
                 ->getMock()
         );
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('data')
             ->andReturn($mockDataFieldset);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialHistory', $request)
             ->andReturn($mockForm);
 
@@ -123,21 +123,21 @@ final class FinancialHistoryTest extends MockeryTestCase
         /** @var HtmlTranslated|m\Mock $mockHasAnyPersonElement */
         $mockHasAnyPersonElement = m::mock(ElementInterface::class);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialHistory', $request)
             ->andReturn($mockForm);
 
         $this->formHelper->shouldReceive('remove')->once()->with($mockForm, 'data->financeHint');
         $this->formHelper->shouldReceive('remove')->once()->with($mockForm, 'data->financialHistoryConfirmation');
 
-        $mockForm->shouldReceive('get')->with('data')->andReturn($mockDataFieldset);
-        $mockDataFieldset->shouldReceive('get')->with('hasAnyPerson')->andReturn($mockHasAnyPersonElement);
+        $mockForm->expects('get')->with('data')->andReturn($mockDataFieldset);
+        $mockDataFieldset->expects('get')->with('hasAnyPerson')->andReturn($mockHasAnyPersonElement);
         $mockHasAnyPersonElement
             ->shouldReceive('setTokens')
             ->with([[sprintf('Has the new %s been:', $personDescription)]])
             ->once();
 
-        $this->translator->shouldReceive('translate')->andReturn([sprintf('Has the new %s been:', $personDescription)]);
+        $this->translator->expects('translate')->andReturn([sprintf('Has the new %s been:', $personDescription)]);
 
         $form = $this->sut->getForm(
             $request,

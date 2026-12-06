@@ -45,18 +45,18 @@ final class ResponseHelperServiceTest extends MockeryTestCase
             ->getMock();
 
         $mockHeaders = m::mock()
-            ->shouldReceive('addHeaderLine')->with('Content-Type', 'text/csv')->andReturnSelf()
+            ->expects('addHeaderLine')->with('Content-Type', 'text/csv')->andReturnSelf()
             ->shouldReceive('addHeaderLine')
             ->once()
             ->with('Content-Disposition', 'attachment; filename="foo.csv"')
             ->andReturnSelf()
-            ->shouldReceive('addHeaderLine')->with('Content-Length', 9)->andReturnSelf()
+            ->shouldReceive('addHeaderLine')->with('Content-Length', 9)->once()->andReturnSelf()
             ->getMock();
 
         /** @var \Laminas\Http\Response|m\MockInterface $response */
         $response = m::mock(\Laminas\Http\Response::class)
             ->shouldReceive('getHeaders')->once()->andReturn($mockHeaders)
-            ->shouldReceive('setContent')->with($body)
+            ->shouldReceive('setContent')->with($body)->once()
             ->getMock();
 
         $result = $this->sut->tableToCsv($response, $table, 'foo');

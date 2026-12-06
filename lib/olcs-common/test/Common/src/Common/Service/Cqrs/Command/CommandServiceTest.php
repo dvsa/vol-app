@@ -83,7 +83,7 @@ final class CommandServiceTest extends MockeryTestCase
     public function testSend404ErrorWithRoute(): void
     {
         $this->mockCmd->shouldReceive('isValid')->once()->andReturn(true);
-        $this->mockRouter->shouldReceive('assemble')->andThrow(new RouterRuntimeException('err_message'));
+        $this->mockRouter->expects('assemble')->andThrow(new RouterRuntimeException('err_message'));
         $this->mockFlashMsgr->shouldReceive('addErrorMessage')->with('DEBUG: err_message');
 
         $this->expectException(Exception::class);
@@ -227,7 +227,7 @@ final class CommandServiceTest extends MockeryTestCase
             ->getMock();
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
             ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
@@ -273,7 +273,7 @@ final class CommandServiceTest extends MockeryTestCase
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
             ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
@@ -320,7 +320,7 @@ final class CommandServiceTest extends MockeryTestCase
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
             ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
@@ -365,7 +365,7 @@ final class CommandServiceTest extends MockeryTestCase
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
             ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
@@ -411,7 +411,7 @@ final class CommandServiceTest extends MockeryTestCase
             ->shouldReceive('assemble')->once()->andReturn('unit_uri');
 
         $this->mockContainer
-            ->shouldReceive('offsetGet')
+            ->expects('offsetGet')
             ->with('storage')
             ->andReturn(['AccessToken' => 'access_token']);
 
@@ -425,7 +425,7 @@ final class CommandServiceTest extends MockeryTestCase
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
             ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 

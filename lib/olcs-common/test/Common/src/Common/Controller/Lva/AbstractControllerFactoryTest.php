@@ -41,7 +41,7 @@ final class AbstractControllerFactoryTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockSm->shouldReceive('get')->with('Config')->andReturn($config);
+        $this->mockSm->expects('get')->with('Config')->andReturn($config);
 
         $this->assertTrue($this->sut->canCreate($this->mockSm, $requestedName));
     }
@@ -59,7 +59,7 @@ final class AbstractControllerFactoryTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockSm->shouldReceive('get')->with('Config')->andReturn($config);
+        $this->mockSm->expects('get')->with('Config')->andReturn($config);
 
         $this->assertFalse($this->sut->canCreate($this->mockSm, $requestedName));
     }
@@ -77,7 +77,7 @@ final class AbstractControllerFactoryTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockSm->shouldReceive('get')->with('Config')->andReturn($config);
+        $this->mockSm->expects('get')->with('Config')->andReturn($config);
 
         $this->assertInstanceOf('\stdClass', ($this->sut)($this->mockSm, $requestedName));
     }
@@ -94,7 +94,7 @@ final class AbstractControllerFactoryTest extends MockeryTestCase
             ],
         ];
 
-        $this->mockSm->shouldReceive('get')->with('Config')->andReturn($config);
+        $this->mockSm->expects('get')->with('Config')->andReturn($config);
 
         $actual = ($this->sut)($this->mockSm, $requestedName);
         $this->assertInstanceOf(FactoryInterface::class, $actual);

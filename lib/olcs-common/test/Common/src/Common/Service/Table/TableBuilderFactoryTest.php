@@ -30,23 +30,23 @@ final class TableBuilderFactoryTest extends MockeryTestCase
 
         $serviceLocator = m::mock(ServiceManager::class);
 
-        $serviceLocator->shouldReceive('get')
+        $serviceLocator->expects('get')
             ->with('Config')
             ->andReturn($config);
 
-        $serviceLocator->shouldReceive('get')
+        $serviceLocator->expects('get')
             ->with(Permission::class)
             ->andReturn($permissionService);
 
-        $serviceLocator->shouldReceive('get')
+        $serviceLocator->expects('get')
             ->with('translator')
             ->andReturn($translator);
 
-        $serviceLocator->shouldReceive('get')
+        $serviceLocator->expects('get')
             ->with('Helper\Url')
             ->andReturn($urlHelperService);
 
-        $serviceLocator->shouldReceive('get')
+        $serviceLocator->expects('get')
             ->with(FormatterPluginManager::class)
             ->andReturn($formatterPluginManager);
 

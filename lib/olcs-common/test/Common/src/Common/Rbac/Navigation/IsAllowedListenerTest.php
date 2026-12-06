@@ -82,7 +82,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
             ->once()
             ->andReturn($policy)
             //
-            ->shouldReceive('getGuards')
+            ->shouldReceive('getGuards')->once()
             ->andReturn(
                 [
                     \LmcRbacMvc\Guard\RoutePermissionsGuard::class => $rules,
@@ -170,7 +170,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
         };
 
         return m::mock(ContainerInterface::class)
-            ->shouldReceive('get')
+            ->shouldReceive('get')->twice()
             ->andReturnUsing($closure)
             ->getMock();
     }

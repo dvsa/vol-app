@@ -83,10 +83,10 @@ final class CheckboxFieldsetPopulatorTest extends MockeryTestCase
             ->andReturn($checkbox);
 
         $translateableTextHandler = m::mock(TranslateableTextHandler::class);
-        $translateableTextHandler->shouldReceive('translate')
+        $translateableTextHandler->expects('translate')
             ->with($labelOptions)
             ->andReturn($translatedLabel);
-        $translateableTextHandler->shouldReceive('translate')
+        $translateableTextHandler->expects('translate')
             ->with($notCheckedMessageOptions)
             ->andReturn($translatedNotCheckedMessage);
 

@@ -110,68 +110,68 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->once()
             ->with($this->form, 'dataTrafficArea');
 
-        $this->translator->shouldReceive('translateReplace')
+        $this->translator->expects('translateReplace')
             ->with('current-authorisation-hint', [10])
             ->andReturn('current-authorisation-hint-10')
             ->shouldReceive('translateReplace')
-            ->with('current-authorisation-hint', [11])
+            ->with('current-authorisation-hint', [11])->once()
             ->andReturn('current-authorisation-hint-11')
             ->shouldReceive('translateReplace')
-            ->with('current-authorisation-hint', [12])
+            ->with('current-authorisation-hint', [12])->once()
             ->andReturn('current-authorisation-hint-12');
 
         $data = m::mock(ElementInterface::class);
-        $data->shouldReceive('has')
+        $data->expects('has')
             ->with('totAuthLgvVehiclesFieldset')
             ->andReturn(true)
             ->shouldReceive('has')
-            ->with('totAuthHgvVehiclesFieldset')
+            ->with('totAuthHgvVehiclesFieldset')->once()
             ->andReturn(true)
             ->shouldReceive('has')
-            ->with('totAuthTrailersFieldset')
+            ->with('totAuthTrailersFieldset')->once()
             ->andReturn(true)
             ->shouldReceive('has')
-            ->with('totCommunityLicencesFieldset')
+            ->with('totCommunityLicencesFieldset')->once()
             ->andReturn(true)
             ->shouldReceive('get')
-            ->with('totAuthLgvVehiclesFieldset')
+            ->with('totAuthLgvVehiclesFieldset')->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('totAuthLgvVehicles')
                     ->andReturn(
-                        m::mock()->shouldReceive('setOption')->with('hint-below', 'current-authorisation-hint-10')->getMock()
+                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-10')->getMock()
                     )
                     ->getMock()
             )
             ->shouldReceive('get')
-            ->with('totAuthHgvVehiclesFieldset')
+            ->with('totAuthHgvVehiclesFieldset')->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('totAuthHgvVehicles')
                     ->andReturn(
-                        m::mock()->shouldReceive('setOption')->with('hint-below', 'current-authorisation-hint-11')->getMock()
+                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-11')->getMock()
                     )
                     ->getMock()
             )
             ->shouldReceive('get')
-            ->with('totAuthTrailersFieldset')
+            ->with('totAuthTrailersFieldset')->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('totAuthTrailers')
                     ->andReturn(
-                        m::mock()->shouldReceive('setOption')->with('hint-below', 'current-authorisation-hint-12')->getMock()
+                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-12')->getMock()
                     )
                     ->getMock()
             );
 
         $this->form->shouldReceive('get')
-            ->with('data')
+            ->with('data')->times(7)
             ->andReturn($data);
 
-        $this->mockFormHelper->shouldReceive('disableElement')
+        $this->mockFormHelper->expects('disableElement')
             ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences');
 
         $form = $this->sut->getForm($params);
@@ -191,7 +191,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->with('schedule41')
             ->once()
             ->shouldReceive('getColumns')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($columns)
             ->shouldReceive('setColumns')
             ->with(
@@ -204,28 +204,28 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->once();
 
         $tableElement = m::mock(Table::class);
-        $tableElement->shouldReceive('getTable')
+        $tableElement->expects('getTable')
             ->withNoArgs()
             ->andReturn($table);
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('table')
             ->andReturn($tableElement);
 
-        $this->form->shouldReceive('has')
+        $this->form->expects('has')
             ->with('table')
             ->andReturnTrue();
 
         $this->form->shouldReceive('get')
-            ->with('table')
+            ->with('table')->twice()
             ->andReturn($fieldset);
 
-        $this->tableBuilder->shouldReceive('prepareTable')
+        $this->tableBuilder->expects('prepareTable')
             ->with('lva-variation-operating-centres', $data, [])
             ->andReturn($table);
 
-        $this->mockFormHelper->shouldReceive('populateFormTable')
+        $this->mockFormHelper->expects('populateFormTable')
             ->with($fieldset, $table);
 
         return $tableElement;

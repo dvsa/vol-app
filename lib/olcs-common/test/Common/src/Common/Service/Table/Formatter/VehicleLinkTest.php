@@ -38,7 +38,7 @@ final class VehicleLinkTest extends MockeryTestCase
     {
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'licence/vehicle/view/GET',
                 ['vehicle' => 1],

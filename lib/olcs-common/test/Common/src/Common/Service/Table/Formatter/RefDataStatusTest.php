@@ -76,7 +76,7 @@ final class RefDataStatusTest extends MockeryTestCase
             ->andReturn($statusHelper);
 
         $this->translator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->andReturn($description);
 
         $this->assertEquals($outputStatus, $this->sut->format($data, $column));

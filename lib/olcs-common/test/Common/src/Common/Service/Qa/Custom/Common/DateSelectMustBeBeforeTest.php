@@ -45,7 +45,7 @@ final class DateSelectMustBeBeforeTest extends MockeryTestCase
             ]
         ];
 
-        $dateSelectMustBeBefore->shouldReceive('callParentGetInputSpecification')
+        $dateSelectMustBeBefore->expects('callParentGetInputSpecification')
             ->andReturn($parentInputSpecification);
 
         $expectedInputSpecification = [

@@ -87,7 +87,7 @@ final class SectorsFieldsetPopulatorTest extends MockeryTestCase
             ->globally()
             ->ordered();
 
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('qaElement')
             ->andReturn($radio);
 

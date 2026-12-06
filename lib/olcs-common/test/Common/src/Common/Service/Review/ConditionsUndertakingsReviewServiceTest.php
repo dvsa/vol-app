@@ -34,7 +34,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
         $mockTranslationHelper = m::mock(TranslationHelperService::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslationHelper')
+        $abstractReviewServiceServices->expects('getTranslationHelper')
             ->withNoArgs()
             ->andReturn($mockTranslationHelper);
 

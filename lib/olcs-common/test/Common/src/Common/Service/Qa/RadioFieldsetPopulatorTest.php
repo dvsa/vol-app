@@ -77,7 +77,7 @@ final class RadioFieldsetPopulatorTest extends MockeryTestCase
             ->andReturn($radio);
 
         $translateableTextHandler = m::mock(TranslateableTextHandler::class);
-        $translateableTextHandler->shouldReceive('translate')
+        $translateableTextHandler->expects('translate')
             ->with($notSelectedMessageOptions)
             ->andReturn($translatedNotSelectedMessage);
 

@@ -41,12 +41,12 @@ final class TranslateableTextHandlerTest extends MockeryTestCase
         $translated = 'testTranslateableText';
 
         $translationHelper = m::mock(TranslationHelperService::class);
-        $translationHelper->shouldReceive('translateReplace')
+        $translationHelper->expects('translateReplace')
             ->with($translateableTextKey, $formattedTranslateableTextParameters)
             ->andReturn($translated);
 
         $formattedTranslateableTextParametersGenerator = m::mock(FormattedTranslateableTextParametersGenerator::class);
-        $formattedTranslateableTextParametersGenerator->shouldReceive('generate')
+        $formattedTranslateableTextParametersGenerator->expects('generate')
             ->with($translateableTextParameters)
             ->andReturn($formattedTranslateableTextParameters);
 

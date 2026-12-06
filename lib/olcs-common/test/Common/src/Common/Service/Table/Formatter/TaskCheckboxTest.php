@@ -38,7 +38,7 @@ final class TaskCheckboxTest extends MockeryTestCase
     {
         $column = [];
 
-        $this->tableBuilder->shouldReceive('replaceContent')
+        $this->tableBuilder->expects('replaceContent')
             ->with('{{[elements/checkbox]}}', $data)
             ->andReturn('checkbox markup');
 

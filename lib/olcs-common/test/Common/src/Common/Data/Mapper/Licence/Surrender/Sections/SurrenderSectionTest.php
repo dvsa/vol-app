@@ -29,11 +29,11 @@ final class SurrenderSectionTest extends MockeryTestCase
     public function testDiscsSurrenderSection($data, $expected): void
     {
         $mockSurrender = ['surrender' => $data];
-        $this->mockTranslator->shouldReceive('translate')->with('DISCHEADING')->andReturn('DISCHEADING');
-        $this->mockTranslator->shouldReceive('translate')->with('licence.surrender.review.label.discs.possession')->andReturn($expected[0]['label']);
-        $this->mockTranslator->shouldReceive('translate')->with('licence.surrender.review.label.discs.lost')->andReturn($expected[1]['label']);
-        $this->mockTranslator->shouldReceive('translate')->with('licence.surrender.review.label.discs.stolen')->andReturn($expected[2]['label']);
-        $this->mockUrlHelper->shouldReceive('fromRoute')->with('licence/surrender/current-discs/review/GET', [], [], true)->andReturn('discBackLInk');
+        $this->mockTranslator->expects('translate')->with('DISCHEADING')->andReturn('DISCHEADING');
+        $this->mockTranslator->expects('translate')->with('licence.surrender.review.label.discs.possession')->andReturn($expected[0]['label']);
+        $this->mockTranslator->expects('translate')->with('licence.surrender.review.label.discs.lost')->andReturn($expected[1]['label']);
+        $this->mockTranslator->expects('translate')->with('licence.surrender.review.label.discs.stolen')->andReturn($expected[2]['label']);
+        $this->mockUrlHelper->shouldReceive('fromRoute')->with('licence/surrender/current-discs/review/GET', [], [], true)->times(4)->andReturn('discBackLInk');
 
         $sut = new SurrenderSection(
             $mockSurrender,
@@ -266,15 +266,15 @@ final class SurrenderSectionTest extends MockeryTestCase
     public function testOperatorLicence($data, $expected): void
     {
         $mockSurrender = ['surrender' => $data];
-        $this->mockTranslator->shouldReceive('translate')->with('DOCUMENTHEADING')->andReturn('DOCUMENTHEADING');
-        $this->mockTranslator->shouldReceive('translate')->with('surrender.review.label.documents.operatorLicenceDocument')->andReturn($expected[0]['label']);
+        $this->mockTranslator->expects('translate')->with('DOCUMENTHEADING')->andReturn('DOCUMENTHEADING');
+        $this->mockTranslator->expects('translate')->with('surrender.review.label.documents.operatorLicenceDocument')->andReturn($expected[0]['label']);
 
         // use this to get the appropriate translation key
         $translationString = $this->getTranslationStrings($this->dataName());
 
-        $this->mockTranslator->shouldReceive('translate')->with($translationString)->andReturn($expected[0]['answer']);
+        $this->mockTranslator->expects('translate')->with($translationString)->andReturn($expected[0]['answer']);
 
-        $this->mockUrlHelper->shouldReceive('fromRoute')->with('licence/surrender/operator-licence/review/GET', [], [], true)->andReturn($expected[0]['change']['sectionLink']);
+        $this->mockUrlHelper->shouldReceive('fromRoute')->with('licence/surrender/operator-licence/review/GET', [], [], true)->twice()->andReturn($expected[0]['change']['sectionLink']);
 
         $sut = new SurrenderSection(
             $mockSurrender,
@@ -386,15 +386,15 @@ final class SurrenderSectionTest extends MockeryTestCase
     public function testCommunityLicence($data, $expected): void
     {
         $mockSurrender = ['surrender' => $data];
-        $this->mockTranslator->shouldReceive('translate')->with('DOCUMENTHEADING')->andReturn('DOCUMENTHEADING');
-        $this->mockTranslator->shouldReceive('translate')->with('surrender.review.label.documents.communityLicenceDocument')->andReturn($expected[0]['label']);
+        $this->mockTranslator->expects('translate')->with('DOCUMENTHEADING')->andReturn('DOCUMENTHEADING');
+        $this->mockTranslator->expects('translate')->with('surrender.review.label.documents.communityLicenceDocument')->andReturn($expected[0]['label']);
 
         // use this to get the appropriate translation key
         $translationString = $this->getTranslationStrings($this->dataName());
 
-        $this->mockTranslator->shouldReceive('translate')->with($translationString)->andReturn($expected[0]['answer']);
+        $this->mockTranslator->expects('translate')->with($translationString)->andReturn($expected[0]['answer']);
 
-        $this->mockUrlHelper->shouldReceive('fromRoute')->with('licence/surrender/community-licence/review/GET', [], [], true)->andReturn($expected[0]['change']['sectionLink']);
+        $this->mockUrlHelper->shouldReceive('fromRoute')->with('licence/surrender/community-licence/review/GET', [], [], true)->twice()->andReturn($expected[0]['change']['sectionLink']);
 
         $sut = new SurrenderSection(
             $mockSurrender,

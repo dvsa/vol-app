@@ -92,11 +92,11 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
             'value' => $this->value
         ];
 
-        $this->translateableTextHandler->shouldReceive('translate')
+        $this->translateableTextHandler->expects('translate')
             ->with($this->labelOptions)
             ->andReturn($this->translatedLabel);
 
-        $this->translateableTextHandler->shouldReceive('translate')
+        $this->translateableTextHandler->expects('translate')
             ->with($this->hintOptions)
             ->andReturn($this->translatedHint);
 
@@ -123,7 +123,7 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
             'value' => $this->value
         ];
 
-        $this->translateableTextHandler->shouldReceive('translate')
+        $this->translateableTextHandler->expects('translate')
             ->with($this->labelOptions)
             ->andReturn($this->translatedLabel);
 
@@ -141,7 +141,7 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
             'value' => $this->value
         ];
 
-        $this->translateableTextHandler->shouldReceive('translate')
+        $this->translateableTextHandler->expects('translate')
             ->with($this->hintOptions)
             ->andReturn($this->translatedHint);
 

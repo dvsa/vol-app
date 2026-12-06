@@ -64,17 +64,17 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
 
         $tolFieldset = m::mock(Fieldset::class);
         $tolFieldset->shouldReceive('get')
-            ->with('operator-location')
+            ->with('operator-location')->twice()
             ->andReturn($mockOl)
             ->shouldReceive('get')
-            ->with('operator-type')
+            ->with('operator-type')->twice()
             ->andReturn($mockOt)
             ->shouldReceive('get')
-            ->with('licence-type')
+            ->with('licence-type')->once()
             ->andReturn($mockLt);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('type-of-licence')
             ->andReturn($tolFieldset);
 
@@ -127,7 +127,7 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
         $mockLt = m::mock(Element\Select::class);
 
         $ltFieldset = m::mock(Fieldset::class);
-        $ltFieldset->shouldReceive('get')
+        $ltFieldset->expects('get')
             ->with('licence-type')
             ->andReturn($mockLt);
         $ltFieldset->shouldReceive('setLabel')
@@ -136,31 +136,31 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
 
         $tolFieldset = m::mock(Fieldset::class);
         $tolFieldset->shouldReceive('get')
-            ->with('operator-location')
+            ->with('operator-location')->twice()
             ->andReturn($mockOl)
             ->shouldReceive('get')
-            ->with('operator-type')
+            ->with('operator-type')->twice()
             ->andReturn($mockOt)
             ->shouldReceive('get')
-            ->with('licence-type')
+            ->with('licence-type')->times(3)
             ->andReturn($ltFieldset);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('type-of-licence')
             ->andReturn($tolFieldset);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('cancel');
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
         $formActions->shouldReceive('add')->once()->with(m::type(BackToLicenceActionLink::class));
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->fh->shouldReceive('createForm')
             ->once()

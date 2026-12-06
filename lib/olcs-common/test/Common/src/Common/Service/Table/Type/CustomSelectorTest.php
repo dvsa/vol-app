@@ -43,7 +43,7 @@ final class CustomSelectorTest extends MockeryTestCase
         ];
         $column = ['name' => 'someName', 'data-field' => 'someDataKey'];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -72,10 +72,10 @@ final class CustomSelectorTest extends MockeryTestCase
         ];
 
         $this->table
-            ->shouldReceive('getFieldset')
+            ->expects('getFieldset')
             ->andReturn($fieldset)
             ->shouldReceive('isRowDisabled')
-            ->with($data)
+            ->with($data)->once()
             ->andReturn(true);
 
         $response = $this->sut->render($data, $column);
@@ -100,7 +100,7 @@ final class CustomSelectorTest extends MockeryTestCase
             'data-field' => 'someDataKey'
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -125,7 +125,7 @@ final class CustomSelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -153,7 +153,7 @@ final class CustomSelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);

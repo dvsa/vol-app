@@ -45,10 +45,10 @@ final class RedirectTest extends MockeryTestCase
         $mockController->shouldReceive('getRequest->isXmlHttpRequest')
             ->andReturn(false);
 
-        $this->sut->shouldReceive('getController')
+        $this->sut->expects('getController')
             ->andReturn($mockController)
             ->shouldReceive('toRoute')
-            ->with($route, $params, $options, false)
+            ->with($route, $params, $options, false)->once()
             ->andReturn('REDIRECT');
 
         $this->assertEquals('REDIRECT', $this->sut->toRouteAjax($route, $params, $options));
@@ -65,7 +65,7 @@ final class RedirectTest extends MockeryTestCase
         $mockResponse->shouldReceive('getHeaders->addHeaders')
             ->with(['Content-Type' => 'application/json']);
 
-        $mockResponse->shouldReceive('setContent')
+        $mockResponse->expects('setContent')
             ->with('{"status":302,"location":"URI"}');
 
         $mockController = m::mock(\Laminas\Mvc\Controller\AbstractActionController::class);
@@ -82,13 +82,13 @@ final class RedirectTest extends MockeryTestCase
             );
 
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
-        $mockEvent->shouldReceive('getResponse')
+        $mockEvent->expects('getResponse')
             ->andReturn($mockResponse);
 
-        $mockController->shouldReceive('getEvent')
+        $mockController->expects('getEvent')
             ->andReturn($mockEvent);
 
-        $this->sut->shouldReceive('getController')
+        $this->sut->shouldReceive('getController')->twice()
             ->andReturn($mockController)
             ->shouldReceive('toRoute')
             ->with($route, $params, [], false);
@@ -99,7 +99,7 @@ final class RedirectTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\Group('controller_plugin')]
     public function testRefreshAjax(): void
     {
-        $this->sut->shouldReceive('toRouteAjax')
+        $this->sut->expects('toRouteAjax')
             ->with(null, [], [], true)
             ->andReturn('REDIRECT');
 

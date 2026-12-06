@@ -31,12 +31,11 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 
     public function testAttachMainScripts(): void
     {
-        self::expectNotToPerformAssertions();
         $mockScript = m::mock();
 
-        $this->container->shouldReceive('get')->with(ScriptFactory::class)->andReturn($mockScript);
+        $this->container->expects('get')->with(ScriptFactory::class)->andReturn($mockScript);
 
-        $mockScript->shouldReceive('loadFile')
+        $mockScript->expects('loadFile')
             ->with('lva-crud');
 
         $this->sut->attachMainScripts();
@@ -55,7 +54,7 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
     public function testAlterTable(): void
     {
         $table = m::mock(\Common\Service\Table\TableBuilder::class);
-        $table->shouldReceive('removeAction')->with('restore')->andReturnNull();
+        $table->expects('removeAction')->with('restore')->andReturnNull();
 
         $this->assertNull($this->sut->alterTable($table));
     }

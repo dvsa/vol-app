@@ -45,7 +45,7 @@ final class GuidanceHelperServiceTest extends MockeryTestCase
             ->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('append')
+                ->expects('append')
                 ->with($message)
                 ->getMock()
             );

@@ -19,9 +19,9 @@ final class FormAnnotationBuilderFactoryTest extends MockeryTestCase
         $mockFilterManager = m::mock(\Laminas\Filter\FilterPluginManager::class);
 
         $mockServiceLocator = m::mock(ContainerInterface::class);
-        $mockServiceLocator->shouldReceive('get')->with('FormElementManager')->andReturn($mockFormFactory);
-        $mockServiceLocator->shouldReceive('get')->with('ValidatorManager')->andReturn($mockValidatorManager);
-        $mockServiceLocator->shouldReceive('get')->with('FilterManager')->andReturn($mockFilterManager);
+        $mockServiceLocator->expects('get')->with('FormElementManager')->andReturn($mockFormFactory);
+        $mockServiceLocator->expects('get')->with('ValidatorManager')->andReturn($mockValidatorManager);
+        $mockServiceLocator->expects('get')->with('FilterManager')->andReturn($mockFilterManager);
 
         $sut = new FormAnnotationBuilderFactory();
         $this->assertInstanceOf(

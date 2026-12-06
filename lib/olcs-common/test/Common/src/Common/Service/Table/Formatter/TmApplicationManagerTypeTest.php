@@ -61,13 +61,13 @@ final class TmApplicationManagerTypeTest extends MockeryTestCase
         ];
 
         $this->application
-            ->shouldReceive('getMvcEvent')
+            ->expects('getMvcEvent')
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getRouteMatch')
+                    ->expects('getRouteMatch')
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getParam')
+                            ->expects('getParam')
                             ->with('transportManager')
                             ->andReturn(1)
                             ->getMock()
@@ -76,12 +76,12 @@ final class TmApplicationManagerTypeTest extends MockeryTestCase
             );
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(null, $routeParams)
             ->andReturn('url');
 
         if ($data['action'] !== '') {
-            $this->translator->shouldReceive('translate')
+            $this->translator->expects('translate')
                 ->with($message)
                 ->andReturn($status)
                 ->getMock();

@@ -340,7 +340,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->getMock();
 
         $this->mockContainer
-            ->shouldReceive('offsetGet')
+            ->expects('offsetGet')
             ->with('storage')
             ->andReturn(['AccessToken' => 'access_token']);
 

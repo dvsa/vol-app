@@ -95,9 +95,9 @@ final class SearchTest extends MockeryTestCase
 
     public function testFetchResultsTable(): void
     {
-        $this->searchTypeManager->shouldReceive('get')->with('application')->andReturn(new SearchType());
+        $this->searchTypeManager->expects('get')->with('application')->andReturn(new SearchType());
 
-        $this->tableService->shouldReceive('buildTable')->andReturn('table');
+        $this->tableService->expects('buildTable')->andReturn('table');
 
         $mockRequest = m::mock(HttpRequest::class);
         $mockRequest->shouldReceive('getPost')->withNoArgs()->andReturn(null);
@@ -111,9 +111,9 @@ final class SearchTest extends MockeryTestCase
 
     public function testFetchResultsTableNoResults(): void
     {
-        $this->searchTypeManager->shouldReceive('get')->with('application')->andReturn(new SearchType());
+        $this->searchTypeManager->expects('get')->with('application')->andReturn(new SearchType());
 
-        $this->tableService->shouldReceive('buildTable')->andReturn('table');
+        $this->tableService->expects('buildTable')->andReturn('table');
 
         $mockRequest = m::mock(HttpRequest::class);
         $mockRequest->shouldReceive('getPost')->withNoArgs()->andReturn(null);
@@ -139,17 +139,17 @@ final class SearchTest extends MockeryTestCase
         );
 
         $mockIndex = m::mock();
-        $mockIndex->shouldReceive('getFilters')->withNoArgs()->andReturn([]);
-        $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->andReturn([]);
-        $mockIndex->shouldReceive('getSearchIndices')->withNoArgs()->andReturn($index);
+        $mockIndex->shouldReceive('getFilters')->withNoArgs()->times(5)->andReturn([]);
+        $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->times(3)->andReturn([]);
+        $mockIndex->expects('getSearchIndices')->withNoArgs()->andReturn($index);
 
-        $this->searchTypeManager->shouldReceive('get')->with($index)->andReturn($mockIndex);
+        $this->searchTypeManager->shouldReceive('get')->with($index)->times(9)->andReturn($mockIndex);
 
         $this->viewHelperManager->shouldReceive('get->getContainer->getValue')->andReturn(m::mock(\Common\Form\Form::class));
 
         $mockRequest = m::mock(HttpRequest::class);
-        $mockRequest->shouldReceive('getPost')->withNoArgs()->andReturn([]);
-        $mockRequest->shouldReceive('getQuery')->withNoArgs()->andReturn([]);
+        $mockRequest->shouldReceive('getPost')->withNoArgs()->twice()->andReturn([]);
+        $mockRequest->shouldReceive('getQuery')->withNoArgs()->twice()->andReturn([]);
 
         $this->sut->setIndex($index);
         $this->sut->setRequest($mockRequest);
@@ -173,17 +173,17 @@ final class SearchTest extends MockeryTestCase
         );
 
         $mockIndex = m::mock();
-        $mockIndex->shouldReceive('getFilters')->withNoArgs()->andReturn([]);
-        $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->andReturn([]);
-        $mockIndex->shouldReceive('getSearchIndices')->withNoArgs()->andReturn($index);
+        $mockIndex->shouldReceive('getFilters')->withNoArgs()->times(5)->andReturn([]);
+        $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->times(3)->andReturn([]);
+        $mockIndex->expects('getSearchIndices')->withNoArgs()->andReturn($index);
 
-        $this->searchTypeManager->shouldReceive('get')->with($index)->andReturn($mockIndex);
+        $this->searchTypeManager->shouldReceive('get')->with($index)->times(9)->andReturn($mockIndex);
 
         $this->viewHelperManager->shouldReceive('get->getContainer->getValue')->andReturn(m::mock(\Common\Form\Form::class));
 
         $mockRequest = m::mock(HttpRequest::class);
-        $mockRequest->shouldReceive('getPost')->with()->andReturn([]);
-        $mockRequest->shouldReceive('getQuery')->with()->andReturn([]);
+        $mockRequest->shouldReceive('getPost')->with()->twice()->andReturn([]);
+        $mockRequest->shouldReceive('getQuery')->with()->twice()->andReturn([]);
 
         $this->sut->setIndex($index);
         $this->sut->setRequest($mockRequest);

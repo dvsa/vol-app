@@ -37,7 +37,7 @@ final class PageTitleTest extends MockeryTestCase
         $this->routeMatch->shouldReceive('getParam')->with('action')->andReturn('someaction');
         $this->translate->shouldReceive('__invoke')->with($keyToTranslate)->andReturn('translated');
 
-        $this->placeholder->shouldReceive('getContainer')->with('pageTitle')->andReturn($pageTitlePlaceholder);
+        $this->placeholder->expects('getContainer')->with('pageTitle')->andReturn($pageTitlePlaceholder);
 
         $app = m::mock();
         $app->shouldReceive('getMvcEvent->getRouteMatch')->andReturn($this->routeMatch);

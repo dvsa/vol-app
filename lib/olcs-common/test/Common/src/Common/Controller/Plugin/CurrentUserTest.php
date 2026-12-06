@@ -25,7 +25,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         /** @var AuthorizationServiceInterface|\Mockery\MockInterface $mockAuth */
         $mockAuth = m::mock(AuthorizationServiceInterface::class);
-        $mockAuth->shouldReceive('getIdentity')->andReturn($userObj);
+        $mockAuth->expects('getIdentity')->andReturn($userObj);
 
         $sut = new CurrentUser($mockAuth);
 

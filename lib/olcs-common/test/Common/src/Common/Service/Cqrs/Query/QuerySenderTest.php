@@ -29,8 +29,8 @@ final class QuerySenderTest extends MockeryTestCase
         $this->mockAnnotationBuilder = m::mock();
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('QueryService')->andReturn($this->mockQueryService);
-        $sm->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($this->mockAnnotationBuilder);
+        $sm->expects('get')->with('QueryService')->andReturn($this->mockQueryService);
+        $sm->expects('get')->with('TransferAnnotationBuilder')->andReturn($this->mockAnnotationBuilder);
 
         $this->sut->__invoke($sm, QuerySender::class);
     }

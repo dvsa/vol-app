@@ -47,13 +47,13 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
         $mockValidator = m::mock();
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\GoodsVehicles')
             ->andReturn($mockForm)
             ->shouldReceive('populateFormTable')
-            ->with($mockTableElement, $mockTable);
+            ->with($mockTableElement, $mockTable)->once();
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('table')
             ->andReturn($mockTableElement);
 
@@ -67,10 +67,10 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
         $mockLicenceVariationVehicles = m::mock('\Common\FormService\FormServiceInterface');
         $this->formService->setService('lva-licence-variation-vehicles', $mockLicenceVariationVehicles);
 
-        $mockLicence->shouldReceive('alterForm')
+        $mockLicence->expects('alterForm')
             ->with($mockForm);
 
-        $mockLicenceVariationVehicles->shouldReceive('alterForm')
+        $mockLicenceVariationVehicles->expects('alterForm')
             ->with($mockForm);
         // <<--- END SUT::alterForm
 

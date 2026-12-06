@@ -21,7 +21,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity = new User();
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
         $sut = new CurrentUser($mockAuthService, '1234');
 
         $this->assertEquals('Not logged in', $sut->getFullName());
@@ -37,7 +37,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
         $sut = new CurrentUser($mockAuthService, '1234');
 
         $this->assertEquals('Not logged in', $sut->getFullName());
@@ -58,10 +58,10 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $mockView = m::mock(RendererInterface::class);
-        $mockView->shouldReceive('personName')
+        $mockView->expects('personName')
             ->with($person, ['forename', 'familyName'])
             ->andReturn('Terry Barret-Edgecombe');
 
@@ -85,10 +85,10 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $mockView = m::mock(RendererInterface::class);
-        $mockView->shouldReceive('personName')
+        $mockView->expects('personName')
             ->with([], ['forename', 'familyName'])
             ->andReturn('');
 
@@ -109,7 +109,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
@@ -158,7 +158,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
@@ -188,7 +188,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
@@ -217,7 +217,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
@@ -246,7 +246,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
@@ -279,7 +279,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
@@ -312,7 +312,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
@@ -340,7 +340,7 @@ final class CurrentUserTest extends MockeryTestCase
         $identity->setUserData($userData);
 
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $mockAuthService->shouldReceive('getIdentity')->twice()->andReturn($identity);
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
@@ -351,7 +351,7 @@ final class CurrentUserTest extends MockeryTestCase
     {
         $mockAuthService = m::mock(AuthorizationService::class);
         $mockAuthService->shouldReceive('getIdentity')->andReturn(new User());
-        $mockAuthService->shouldReceive('isGranted')
+        $mockAuthService->expects('isGranted')
             ->with('internal-user')
             ->andReturn(true);
 

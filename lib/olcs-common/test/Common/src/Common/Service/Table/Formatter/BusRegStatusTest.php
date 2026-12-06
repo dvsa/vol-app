@@ -56,13 +56,13 @@ final class BusRegStatusTest extends MockeryTestCase
             'description' => '_TRNSLT_' . $regStatusDesc,
         ];
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->andReturnUsing(
                 static fn($key) => '_TRNSLT_' . $key
             );
 
-        $this->viewHelperManager->shouldReceive('get')->with('status')->andReturn($this->statusHelper);
-        $this->statusHelper->shouldReceive('__invoke')
+        $this->viewHelperManager->expects('get')->with('status')->andReturn($this->statusHelper);
+        $this->statusHelper->expects('__invoke')
             ->with($statusArray)
             ->andReturn($statusLabel);
 

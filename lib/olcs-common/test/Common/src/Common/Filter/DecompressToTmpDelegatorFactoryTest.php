@@ -26,8 +26,8 @@ final class DecompressToTmpDelegatorFactoryTest extends MockeryTestCase
         $mockFileSystem = m::mock(Filesystem::class);
 
         $mockSl = m::mock(ServiceManager::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn(['tmpDirectory' => $tmpDir]);
-        $mockSl->shouldReceive('get')
+        $mockSl->expects('get')->with('Config')->andReturn(['tmpDirectory' => $tmpDir]);
+        $mockSl->expects('get')
                ->with(\Common\Filesystem\Filesystem::class)
                ->andReturn($mockFileSystem);
 

@@ -89,7 +89,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages);
 
         $this->assertEquals($expected, $sut($form));
@@ -126,7 +126,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -141,7 +141,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn(null);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -181,7 +181,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -196,7 +196,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn(null);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -235,7 +235,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -250,7 +250,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn(null);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -289,7 +289,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -304,7 +304,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn(null);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -337,7 +337,7 @@ final class FormErrorsTest extends MockeryTestCase
         // Expectations
         $form->shouldReceive('hasValidated')->andReturn(true)
             ->shouldReceive('isValid')->andReturn(false)
-            ->shouldReceive('getMessages')->andReturn($messages)
+            ->shouldReceive('getMessages')->once()->andReturn($messages)
             ->shouldReceive('has')->once()->with('foo')->andReturn(true)
             ->shouldReceive('get')->with('foo')->once()->andReturn($mockFoo);
 
@@ -346,7 +346,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->shouldReceive('get')->with('postcode')->twice()->andReturn(
                 m::mock(ElementInterface::class)->shouldReceive('getAttribute')->with('id')->twice()->andReturn('PC_ID')->getMock()
             )
-            ->shouldReceive('getLabel')->andReturn('Default Label');
+            ->shouldReceive('getLabel')->once()->andReturn('Default Label');
 
         $this->assertMatchesRegularExpression($expected, $sut($form));
     }
@@ -376,9 +376,9 @@ final class FormErrorsTest extends MockeryTestCase
         $element->setLabel('Default Label');
 
         // Expectations
-        $form->shouldReceive('getMessages')->andReturn($messages)
+        $form->expects('getMessages')->andReturn($messages)
             ->shouldReceive('has')->once()->with('foo')->andReturn(true)
-            ->shouldReceive('get')->with('foo')->andReturn($element);
+            ->shouldReceive('get')->with('foo')->once()->andReturn($element);
 
         $this->assertMatchesRegularExpression($expected, $sut($form));
     }
@@ -407,9 +407,9 @@ final class FormErrorsTest extends MockeryTestCase
         $element = $this->setUpElement('NAME');
 
         // Expectations
-        $form->shouldReceive('getMessages')->andReturn($messages)
+        $form->expects('getMessages')->andReturn($messages)
             ->shouldReceive('has')->once()->with('foo')->andReturn(true)
-            ->shouldReceive('get')->with('foo')->andReturn($element);
+            ->shouldReceive('get')->with('foo')->once()->andReturn($element);
 
         $this->assertMatchesRegularExpression($expected, $sut($form));
     }
@@ -444,7 +444,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('getOption')
             ->once()
@@ -463,7 +463,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('foo')
             ->andReturn(true);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -507,7 +507,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -522,7 +522,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn(null);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -562,7 +562,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -577,7 +577,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn(null);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -614,7 +614,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('getOption')
             ->once()
@@ -624,15 +624,15 @@ final class FormErrorsTest extends MockeryTestCase
             ->once()
             ->with('formErrorsParagraph')
             ->andReturn(null)
-            ->shouldReceive('getOption')
+            ->shouldReceive('getOption')->times(10)
             ->andReturn(null)
-            ->shouldReceive('getAttribute')
+            ->shouldReceive('getAttribute')->twice()
             ->andReturn(null)
             ->shouldReceive('has')
             ->times(3)
             ->andReturn(false)
-            ->shouldReceive('getName')->andReturn(null)
-            ->shouldReceive('getLabel')->andReturn('Default Label');
+            ->shouldReceive('getName')->twice()->andReturn(null)
+            ->shouldReceive('getLabel')->twice()->andReturn('Default Label');
 
         $this->assertMatchesRegularExpression($expected, $sut($form));
     }
@@ -670,7 +670,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -685,7 +685,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn(null);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -726,7 +726,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -741,7 +741,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn($paragraph);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 
@@ -781,7 +781,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->andReturn(true)
             ->shouldReceive('isValid')
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->once()
             ->andReturn($messages)
             ->shouldReceive('has')
             ->once()
@@ -796,7 +796,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->with('formErrorsParagraph')
             ->andReturn($paragraph);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturn($element);
 

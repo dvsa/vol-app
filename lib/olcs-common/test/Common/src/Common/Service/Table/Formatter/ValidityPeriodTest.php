@@ -52,20 +52,20 @@ final class ValidityPeriodTest extends MockeryTestCase
         ];
 
         $dateFormatService = m::mock(DateFormat::class);
-        $dateFormatService->shouldReceive('__invoke')
+        $dateFormatService->expects('__invoke')
             ->with($validFromTimestamp, IntlDateFormatter::MEDIUM, IntlDateFormatter::NONE, $locale)
             ->andReturn('1 Jan 2019');
-        $dateFormatService->shouldReceive('__invoke')
+        $dateFormatService->expects('__invoke')
             ->with($validToTimestamp, IntlDateFormatter::MEDIUM, IntlDateFormatter::NONE, $locale)
             ->andReturn('31 Dec 2019');
 
-        $this->translator->shouldReceive('getLocale')
+        $this->translator->expects('getLocale')
             ->andReturn($locale);
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('permits.irhp.fee-breakdown.validity-period.cell')
             ->andReturn('%s to %s');
 
-        $this->viewHelperManager->shouldReceive('get')
+        $this->viewHelperManager->expects('get')
             ->with('DateFormat')
             ->andReturn($dateFormatService);
 

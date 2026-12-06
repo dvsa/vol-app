@@ -32,7 +32,7 @@ final class VariationSoleTraderTest extends MockeryTestCase
         $this->mockVariationService = m::mock(VariationLvaService::class);
         $fsl = m::mock(FormServiceManager::class)->makePartial();
 
-        $fsl->shouldReceive('get')
+        $fsl->expects('get')
             ->with('lva-variation')
             ->andReturn($this->mockVariationService);
 
@@ -45,7 +45,7 @@ final class VariationSoleTraderTest extends MockeryTestCase
         $params['canModify'] = true;
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('disqualify')->andReturn(true);
+        $formActions->expects('has')->with('disqualify')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('disqualify');
 
         $form = m::mock(\Common\Form\Form::class);
@@ -54,8 +54,8 @@ final class VariationSoleTraderTest extends MockeryTestCase
             ->once()
             ->with($form);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -86,7 +86,7 @@ final class VariationSoleTraderTest extends MockeryTestCase
             ->with($form);
 
         $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -118,7 +118,7 @@ final class VariationSoleTraderTest extends MockeryTestCase
             ->with($form);
 
         $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')

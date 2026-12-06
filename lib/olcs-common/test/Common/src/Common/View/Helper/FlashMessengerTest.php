@@ -54,7 +54,7 @@ final class FlashMessengerTest extends MockeryTestCase
     {
         $namespace = 'foo';
 
-        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')
+        $this->flashMessengerPlugin->expects('getMessagesFromNamespace')
             ->with('foo')
             ->andReturn(['foo', 'bar']);
 
@@ -72,12 +72,12 @@ final class FlashMessengerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\Group('flash_messenger_view_helper')]
     public function testRenderWithoutMessages(): void
     {
-        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')
+        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn([]);
 
-        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')
+        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')->times(5)
             ->andReturn([])
-            ->shouldReceive('getCurrentMessages')
+            ->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn([]);
 
         $markup = $this->sut->render();
@@ -89,12 +89,12 @@ final class FlashMessengerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\Group('flash_messenger_view_helper')]
     public function testInvokeWithoutMessages(): void
     {
-        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')
+        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn([]);
 
-        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')
+        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')->times(5)
             ->andReturn([])
-            ->shouldReceive('getCurrentMessages')
+            ->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn([]);
 
         $obj = $this->sut;
@@ -108,12 +108,12 @@ final class FlashMessengerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\Group('flash_messenger_view_helper')]
     public function testRenderWithMessages(): void
     {
-        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')
+        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn(['foo']);
 
-        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')
+        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')->times(5)
             ->andReturn(['bar'])
-            ->shouldReceive('getCurrentMessages')
+            ->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn(['baz']);
 
         $expected = '<div class="notice-container"><div class="notice--danger"><p role="alert">*bar*</p></div>'

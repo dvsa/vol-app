@@ -46,7 +46,7 @@ final class FormFileUploadListTest extends MockeryTestCase
 
         /** @var Address | m\MockInterface $mockOtherElm */
         $mockOtherElm = m::mock(Address::class);
-        $mockOtherElm->shouldReceive('getName')->withAnyArgs()->andReturn('unit_Address');
+        $mockOtherElm->expects('getName')->withAnyArgs()->andReturn('unit_Address');
 
         $list = new FileUploadList()
             ->add($mockFileItem)
@@ -54,13 +54,13 @@ final class FormFileUploadListTest extends MockeryTestCase
             ->add($mockFileItem2);
 
         $mockFormItem = m::mock(Helper\Readonly\FormItem::class);
-        $mockFormItem->shouldReceive('render')->andReturn('_FORM_ITEM_RENDER_RESULT_');
+        $mockFormItem->shouldReceive('render')->times(4)->andReturn('_FORM_ITEM_RENDER_RESULT_');
 
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);
         $mockView
-            ->shouldReceive('plugin')->with('readonlyformitem')->andReturn($mockFormItem)
-            ->shouldReceive('translate')->andReturnUsing(
+            ->shouldReceive('plugin')->with('readonlyformitem')->times(4)->andReturn($mockFormItem)
+            ->shouldReceive('translate')->once()->andReturnUsing(
                 static fn($arg) => '_TRANSL_' . $arg
             );
 

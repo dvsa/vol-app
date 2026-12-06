@@ -52,7 +52,7 @@ final class FeeIdUrlTest extends MockeryTestCase
             ->getMock();
 
         $router
-            ->shouldReceive('match')
+            ->expects('match')
             ->with($request)
             ->andReturn($this->mockRouteMatch)
             ->getMock();
@@ -70,11 +70,11 @@ final class FeeIdUrlTest extends MockeryTestCase
     public function testFormat(): void
     {
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->expects('getMatchedRouteName')
             ->andReturn('licence/fee/transaction');
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with('licence/fee', ['fee' => 1, 'action' => 'edit-fee'], ['query' => ['foo' => 'bar']], true)
             ->andReturn('the_url');
 

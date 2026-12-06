@@ -43,7 +43,7 @@ final class ConstrainedCountriesListTest extends MockeryTestCase
             ]
         ];
 
-        $this->translator->shouldReceive('translate')->andReturnUsing(
+        $this->translator->shouldReceive('translate')->times(3)->andReturnUsing(
             static fn($key) => '_TRNSLT_' . $key
         );
         $this->assertEquals(
@@ -69,7 +69,7 @@ final class ConstrainedCountriesListTest extends MockeryTestCase
                 ],
             ]
         ];
-        $this->translator->shouldReceive('translate')->andReturnUsing(
+        $this->translator->shouldReceive('translate')->times(3)->andReturnUsing(
             static fn($key) => '_TRNSLT_' . $key
         );
         $this->assertEquals(
@@ -83,7 +83,7 @@ final class ConstrainedCountriesListTest extends MockeryTestCase
         $data = [
             'constrainedCountries' => []
         ];
-        $this->translator->shouldReceive('translate')->andReturnUsing(
+        $this->translator->expects('translate')->andReturnUsing(
             static fn($key) => '_TRNSLT_' . $key
         );
         $this->assertEquals(

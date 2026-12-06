@@ -33,7 +33,7 @@ final class YesNoWithMarkupForNoPopulatorTest extends MockeryTestCase
         ];
 
         $radioFactory = m::mock(RadioFactory::class);
-        $radioFactory->shouldReceive('create')
+        $radioFactory->expects('create')
             ->with('qaElement')
             ->andReturn($yesNoRadio);
 

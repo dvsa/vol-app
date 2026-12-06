@@ -103,7 +103,7 @@ final class ChecklistControllerTest extends MockeryTestCase
         );
         $this->request->setMethod('POST');
         $this->request->setPost(new \Laminas\Stdlib\Parameters($post));
-        $this->sut->shouldReceive('getForm')->andReturn($form);
+        $this->sut->expects('getForm')->andReturn($form);
         if ($commandResponse !== null) {
             $this->sut->shouldReceive('handleCommand')->once()
                 ->with(IsEqual::equalTo(UpdateSmsNumber::create(['id' => 77, 'smsNumber' => '+447700900123'])))
@@ -117,7 +117,7 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $form = m::mock(\Common\Form\Form::class);
         $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->andReturn($valid);
+        $form->expects('isValid')->andReturn($valid);
         $form->shouldReceive('has')->with('smsNumber')->andReturn($hasSms);
         $form->shouldReceive('get->get->getValue')->andReturn('+447700900123');
         return $form;
@@ -130,7 +130,7 @@ final class ChecklistControllerTest extends MockeryTestCase
         $redirect = m::mock();
         $redirect->shouldReceive('toRoute')->once()
             ->with(ChecklistController::FINANCES_ROUTE, [], [], true)->andReturn('redirected');
-        $this->sut->shouldReceive('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->andReturn($redirect);
 
         $this->assertSame('redirected', $this->sut->indexAction());
     }
@@ -139,13 +139,13 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $this->prepareIndex(
             ['smsNumber' => ['smsNumber' => '07700900123']],
-            m::mock()->shouldReceive('isOk')->andReturn(true)->getMock(),
+            m::mock()->expects('isOk')->andReturn(true)->getMock(),
             $this->aForm(true)
         );
         $redirect = m::mock();
         $redirect->shouldReceive('toRoute')->once()
             ->with(ChecklistController::FINANCES_ROUTE, [], [], true)->andReturn('redirected');
-        $this->sut->shouldReceive('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->andReturn($redirect);
 
         $this->assertSame('redirected', $this->sut->indexAction());
     }
@@ -154,7 +154,7 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $this->prepareIndex(
             ['smsNumber' => ['smsNumber' => '07700900123']],
-            m::mock()->shouldReceive('isOk')->andReturn(false)->getMock(),
+            m::mock()->expects('isOk')->andReturn(false)->getMock(),
             $this->aForm(true)
         );
         $this->sut->shouldReceive('redirect')->never();
@@ -165,13 +165,13 @@ final class ChecklistControllerTest extends MockeryTestCase
 
     public function testGetDoesNotSave(): void
     {
-        $this->sut->shouldReceive('params')->with('continuationDetailId')->andReturn(99);
-        $this->sut->shouldReceive('handleQuery')->andReturn(
-            m::mock()->shouldReceive('isOk')->andReturn(true)->getMock()
-                ->shouldReceive('getResult')->andReturn($this->indexData())->getMock()
+        $this->sut->shouldReceive('params')->with('continuationDetailId')->twice()->andReturn(99);
+        $this->sut->shouldReceive('handleQuery')->twice()->andReturn(
+            m::mock()->shouldReceive('isOk')->twice()->andReturn(true)->getMock()
+                ->shouldReceive('getResult')->twice()->andReturn($this->indexData())->getMock()
         );
         $this->request->setMethod('GET');
-        $this->sut->shouldReceive('getForm')->andReturn(m::mock(\Common\Form\Form::class));
+        $this->sut->expects('getForm')->andReturn(m::mock(\Common\Form\Form::class));
         $this->sut->shouldReceive('handleCommand')->never();
         $this->sut->shouldReceive('redirect')->never();
 

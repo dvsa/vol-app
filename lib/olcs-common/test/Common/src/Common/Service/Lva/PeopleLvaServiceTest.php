@@ -45,18 +45,18 @@ final class PeopleLvaServiceTest extends MockeryTestCase
         $mockTitleElement = m::Mock(Element::class);
 
         $fieldset = m::mock(FieldsetInterface::class);
-        $fieldset->shouldReceive('has')
+        $fieldset->expects('has')
             ->with('title')
             ->andReturn(true);
-        $fieldset->shouldReceive('has')
+        $fieldset->shouldReceive('has')->times(5)
             ->andReturn(false);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('title')
             ->andReturn($mockTitleElement);
 
         /** @var Form|m\Mock $form */
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('data')
             ->andReturn($fieldset);
         $form->shouldReceive('setAttribute')

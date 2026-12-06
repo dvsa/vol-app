@@ -34,8 +34,8 @@ final class GenericUploadTest extends MockeryTestCase
     public function testUploadFile($fileData, $data, $expect): void
     {
         $this->mockResp
-            ->shouldReceive('isOk')->andReturn(true)
-            ->shouldReceive('isClientError')->andReturn(false);
+            ->expects('isOk')->andReturn(true)
+            ->shouldReceive('isClientError')->once()->andReturn(false);
 
         $this->assertTrue($this->sut->callUploadFile($fileData, $data));
 
@@ -95,8 +95,8 @@ final class GenericUploadTest extends MockeryTestCase
         $this->expectException(\Exception::class);
 
         $this->mockResp
-            ->shouldReceive('isOk')->andReturn(false)
-            ->shouldReceive('isClientError')->andReturn(false);
+            ->expects('isOk')->andReturn(false)
+            ->shouldReceive('isClientError')->once()->andReturn(false);
 
         $fileData = [
             'name' => 'unit_Name2',
@@ -110,8 +110,8 @@ final class GenericUploadTest extends MockeryTestCase
         $this->expectException(InvalidMimeException::class);
 
         $this->mockResp
-            ->shouldReceive('isClientError')->andReturn(true)
-            ->shouldReceive('getResult')->andReturn(
+            ->expects('isClientError')->andReturn(true)
+            ->shouldReceive('getResult')->once()->andReturn(
                 [
                     'messages' => [
                         'ERR_MIME' => 'NOT_EXPECT_ERROR_MESSAGE',
@@ -133,8 +133,8 @@ final class GenericUploadTest extends MockeryTestCase
         $this->expectExceptionMessage('EXPECT_ERROR_MESSAGE');
 
         $this->mockResp
-            ->shouldReceive('isClientError')->andReturn(true)
-            ->shouldReceive('getResult')->andReturn(
+            ->expects('isClientError')->andReturn(true)
+            ->shouldReceive('getResult')->once()->andReturn(
                 [
                     'messages' => [
                         'ERR_EBSR_MIME' => 'EXPECT_ERROR_MESSAGE',
@@ -153,7 +153,7 @@ final class GenericUploadTest extends MockeryTestCase
     public function testDeleteFile(): void
     {
         $this->sut->stubResponse = m::mock()->makePartial();
-        $this->sut->stubResponse->shouldReceive('isOk')
+        $this->sut->stubResponse->expects('isOk')
             ->andReturn(true);
 
         $this->assertTrue($this->sut->callDeleteFile(123));

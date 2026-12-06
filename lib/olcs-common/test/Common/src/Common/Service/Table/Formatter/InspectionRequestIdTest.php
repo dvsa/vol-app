@@ -69,7 +69,7 @@ final class InspectionRequestIdTest extends MockeryTestCase
 
         // expectations
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRouteName, $expectedUrlParams)
             ->andReturn($expectedUrl);
 

@@ -170,10 +170,10 @@ final class OperatingCentreTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
         $fm = m::mock(FlashMessengerHelperService::class);
         $th = m::mock(TranslationHelperService::class);
-        $th->shouldReceive('translateReplace')
+        $th->expects('translateReplace')
             ->with('ERR_OC_PC_TA_GB', ['url'])
             ->andReturn('translated');
-        $th->shouldReceive('translateReplace')
+        $th->expects('translateReplace')
             ->with('ERR_TA_PSV_SR_EXTERNAL', ['Foo'])
             ->andReturn('translated 2');
 
@@ -312,7 +312,7 @@ final class OperatingCentreTest extends MockeryTestCase
         $mockTranslatorService = m::mock(TranslationHelperService::class);
         $taGuidesUrl = "__TEST__";
 
-        $mockTranslatorService->shouldReceive('translateReplace')
+        $mockTranslatorService->expects('translateReplace')
             ->with('ERR_OC_PC_TA_GB', ['__TEST__'])
             ->andReturn('translated');
 

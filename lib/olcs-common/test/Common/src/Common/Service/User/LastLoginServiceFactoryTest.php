@@ -18,7 +18,7 @@ final class LastLoginServiceFactoryTest extends MockeryTestCase
         $mockCommandSender = m::mock(CommandSender::class);
 
         $mockServiceLocator = m::mock(ContainerInterface::class);
-        $mockServiceLocator->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockServiceLocator->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
 
         $sut = new LastLoginServiceFactory();
         $instance = $sut->__invoke($mockServiceLocator, LastLoginService::class);

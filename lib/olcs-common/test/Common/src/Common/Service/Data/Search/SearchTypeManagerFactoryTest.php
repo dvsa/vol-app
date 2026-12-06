@@ -22,7 +22,7 @@ final class SearchTypeManagerFactoryTest extends TestCase
         $sut = new SearchTypeManagerFactory();
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn($serviceConfig);
+        $mockSl->expects('get')->with('Config')->andReturn($serviceConfig);
 
         $service = $sut->__invoke($mockSl, SearchTypeManager::class);
 
