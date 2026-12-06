@@ -318,7 +318,7 @@ class QueryHandlerTestCase extends MockeryTestCase
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)
-            ->atLeast()->once()
+            ->once()
             ->andReturn($isInternalUser);
     }
 }

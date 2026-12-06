@@ -112,7 +112,7 @@ final class CommandServiceTest extends MockeryTestCase
 
         $mockResp = m::mock(HttpResponse::class);
         $mockResp->shouldReceive('getStatusCode')
-            ->withNoArgs()->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_404);
+            ->withNoArgs()->twice()->andReturn(HttpResponse::STATUS_CODE_404);
 
         $this->mockClient
             ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
@@ -132,7 +132,7 @@ final class CommandServiceTest extends MockeryTestCase
 
         $mockResp = m::mock(HttpResponse::class);
         $mockResp->shouldReceive('getStatusCode')
-            ->withNoArgs()->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_403);
+            ->withNoArgs()->times(3)->andReturn(HttpResponse::STATUS_CODE_403);
         $mockResp->shouldReceive('getBody')->with()->once()->andReturn('HTTP BODY');
 
         $this->mockClient
@@ -151,7 +151,7 @@ final class CommandServiceTest extends MockeryTestCase
 
         $mockResp = m::mock(HttpResponse::class);
         $mockResp->shouldReceive('getStatusCode')
-            ->withNoArgs()->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_500);
+            ->withNoArgs()->times(4)->andReturn(HttpResponse::STATUS_CODE_500);
         $mockResp->shouldReceive('getBody')->with()->once()->andReturn('HTTP BODY');
 
         $this->mockClient

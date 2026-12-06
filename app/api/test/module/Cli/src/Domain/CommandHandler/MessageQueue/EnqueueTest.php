@@ -107,7 +107,7 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
             ->with(['QueueUrl' => 'queue_url', 'MessageBody' => 123, 'DelaySeconds' => 1])->times(1)->andThrow(\Exception::class);
 
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
-        $this->logger->shouldReceive('notice')->atLeast()->once()->andReturnNull();
+        $this->logger->shouldReceive('notice')->once()->andReturnNull();
         $this->logger->shouldIgnoreMissing();
 
         Logger::setLogger($this->logger);

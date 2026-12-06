@@ -208,7 +208,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['homeAddressId' => $expectedAddressId = 1234,]);
 
         // Define Expectations
-        $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && $command->getId() === $expectedAddressId)->atLeast()->once()->andReturn(new Result());
+        $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && $command->getId() === $expectedAddressId)->once()->andReturn(new Result());
 
         // Execute
         $sut->handleCommand($command);
@@ -224,7 +224,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create([]);
 
         // Define Expectations
-        $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && null === $command->getId())->atLeast()->once()->andReturn(new Result());
+        $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && null === $command->getId())->twice()->andReturn(new Result());
 
         // Execute
         $sut->handleCommand($command);

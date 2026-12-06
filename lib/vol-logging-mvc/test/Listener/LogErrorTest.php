@@ -20,10 +20,10 @@ final class LogErrorTest extends TestCase
         $sut = new LogError();
 
         $mockEvents = m::mock(EventManagerInterface::class);
-        $mockEvents->shouldReceive('attach')->atLeast()->once()
+        $mockEvents->shouldReceive('attach')->once()
             ->with(MvcEvent::EVENT_DISPATCH_ERROR, [$sut, 'onDispatchError'], 0)
             ->andReturnNull();
-        $mockEvents->shouldReceive('attach')->atLeast()->once()
+        $mockEvents->shouldReceive('attach')->once()
             ->with(MvcEvent::EVENT_RENDER_ERROR, [$sut, 'onDispatchError'], 0)
             ->andReturnNull();
 
@@ -57,7 +57,7 @@ final class LogErrorTest extends TestCase
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldReceive('getParam')->with('exception')->twice()->andReturn($exception);
         $mockEvent->expects('getParam')->with('exceptionNoLog')->andReturn(null);
-        $mockEvent->shouldReceive('getRouteMatch->getParams')->atLeast()->once()->andReturn($params);
+        $mockEvent->shouldReceive('getRouteMatch->getParams')->once()->andReturn($params);
 
         $mockHelper = m::mock(LogException::class);
         $mockHelper->expects('logException')->with($exception, ['data' => $params])->andReturnNull();
@@ -71,7 +71,7 @@ final class LogErrorTest extends TestCase
     public function testOnDispatchErrorNoException(): void
     {
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->shouldReceive('getParam')->atLeast()->once()->with('exception')->andReturn(null);
+        $mockEvent->shouldReceive('getParam')->once()->with('exception')->andReturn(null);
 
         $sut = new LogError();
         $sut->onDispatchError($mockEvent);
@@ -82,7 +82,7 @@ final class LogErrorTest extends TestCase
         $exception = new \Exception();
 
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->shouldReceive('getParam')->atLeast()->once()->with('exception')->andReturn($exception);
+        $mockEvent->shouldReceive('getParam')->once()->with('exception')->andReturn($exception);
         $mockEvent->expects('getParam')->with('exceptionNoLog')->andReturn(true);
 
         $sut = new LogError();
