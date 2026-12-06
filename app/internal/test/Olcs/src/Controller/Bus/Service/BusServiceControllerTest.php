@@ -49,7 +49,7 @@ final class BusServiceControllerTest extends MockeryTestCase
 
         $licenceId = 110;
         $params = m::mock()
-            ->shouldReceive('fromRoute')->with('licence')->andReturn($licenceId)
+            ->expects('fromRoute')->with('licence')->andReturn($licenceId)
             ->getMock();
 
         $this->sut
@@ -62,38 +62,38 @@ final class BusServiceControllerTest extends MockeryTestCase
         $mockTableFieldset = m::mock(\Laminas\Form\Fieldset::class);
 
         $mockConditionsFieldset = m::mock(\Laminas\Form\Fieldset::class);
-        $mockConditionsFieldset->shouldReceive('get')->with('table')->andReturn($mockTableFieldset);
+        $mockConditionsFieldset->expects('get')->with('table')->andReturn($mockTableFieldset);
 
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $mockForm->shouldReceive('get')->with('conditions')->andReturn($mockConditionsFieldset);
+        $mockForm->expects('get')->with('conditions')->andReturn($mockConditionsFieldset);
         $mockForm->shouldReceive('hasAttribute')->with('action')->andReturnNull();
         $mockForm->shouldReceive('setAttribute')->with('action', '');
 
-        $this->formHelper->shouldReceive('createForm')->with($type)->andReturn($mockForm);
-        $this->formHelper->shouldReceive('setFormActionFromRequest')->with(
+        $this->formHelper->expects('createForm')->with($type)->andReturn($mockForm);
+        $this->formHelper->expects('setFormActionFromRequest')->with(
             $mockForm,
             m::type('object')
         )->andReturn($mockForm);
-        $this->formHelper->shouldReceive('populateFormTable')->with(
+        $this->formHelper->expects('populateFormTable')->with(
             m::type('object'),
             m::type(TableBuilder::class)
         )->andReturn($mockForm);
 
         $mockTable = m::mock(TableBuilder::class);
 
-        $this->tableFactory->shouldReceive('prepareTable')->with(
+        $this->tableFactory->expects('prepareTable')->with(
             m::type('string'),
             m::type('array')
         )->andReturn($mockTable);
 
         $response = m::mock()
-            ->shouldReceive('isServerError')
+            ->expects('isServerError')
             ->andReturn(false)
-            ->shouldReceive('isClientError')
+            ->shouldReceive('isClientError')->once()
             ->andReturn(false)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->once()
             ->andReturn(
                 [
                     'results' => [],
@@ -138,7 +138,7 @@ final class BusServiceControllerTest extends MockeryTestCase
 
         $busRegId = 56;
         $params = m::mock()
-            ->shouldReceive('fromRoute')->with('busRegId')->andReturn($busRegId)
+            ->expects('fromRoute')->with('busRegId')->andReturn($busRegId)
             ->getMock();
 
         $this->sut

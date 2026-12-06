@@ -36,7 +36,7 @@ final class AddressTest extends MockeryTestCase
 
         $string = 'Unit 9, Shapely Industrial Estate, Harehills, Leeds, LS9 2FA';
 
-        $this->addressFormatter->shouldReceive('format')
+        $this->addressFormatter->expects('format')
             ->with($address, ['addressFields' => ['addressLine1', 'addressLine2', 'addressLine3', 'addressLine4', 'town', 'postcode', 'countryCode']])
             ->andReturn($string);
 

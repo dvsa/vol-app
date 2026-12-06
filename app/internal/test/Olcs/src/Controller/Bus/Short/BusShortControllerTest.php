@@ -55,7 +55,7 @@ final class BusShortControllerTest extends MockeryTestCase
 
         $busRegId = 56;
         $params = m::mock()
-            ->shouldReceive('fromRoute')->with('busRegId')->andReturn($busRegId)
+            ->expects('fromRoute')->with('busRegId')->andReturn($busRegId)
             ->getMock();
 
         $this->sut

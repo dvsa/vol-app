@@ -63,10 +63,10 @@ final class CountryFieldsetGeneratorTest extends TestCase
         ];
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with($period44TranslationKey)
             ->andReturn($period44Name);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with($period45TranslationKey)
             ->andReturn($period45Name);
 
@@ -131,21 +131,21 @@ final class CountryFieldsetGeneratorTest extends TestCase
             ]
         ];
 
-        $formFactory->shouldReceive('create')
+        $formFactory->expects('create')
             ->with($countryFieldsetParams)
             ->andReturn($countryFieldset);
-        $formFactory->shouldReceive('create')
+        $formFactory->expects('create')
             ->with($periodSelectorSelectParams)
             ->andReturn($periodSelectorSelect);
-        $formFactory->shouldReceive('create')
+        $formFactory->expects('create')
             ->with($periodsFieldsetParams)
             ->andReturn($periodsFieldset);
 
         $periodFieldsetGenerator = m::mock(PeriodFieldsetGenerator::class);
-        $periodFieldsetGenerator->shouldReceive('generate')
+        $periodFieldsetGenerator->expects('generate')
             ->with($period44Data, $countryType)
             ->andReturn($period44Fieldset);
-        $periodFieldsetGenerator->shouldReceive('generate')
+        $periodFieldsetGenerator->expects('generate')
             ->with($period45Data, $countryType)
             ->andReturn($period45Fieldset);
 

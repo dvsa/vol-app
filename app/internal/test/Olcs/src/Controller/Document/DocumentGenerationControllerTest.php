@@ -35,8 +35,8 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
 
     public function testNewLetterEntryRedirectsToTheLettersFlow(): void
     {
-        $this->sut->shouldReceive('params')->with('id')->andReturn('new-7');
-        $this->sut->shouldReceive('isLettersDatabaseDrivenEnabled')->andReturn(true);
+        $this->sut->expects('params')->with('id')->andReturn('new-7');
+        $this->sut->expects('isLettersDatabaseDrivenEnabled')->andReturn(true);
 
         $result = $this->sut->listTemplateBookmarksAction();
 
@@ -52,11 +52,11 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
      */
     public function testPlainTemplateIdLoadsBookmarksEvenWhenLinkedToALetterType(): void
     {
-        $this->sut->shouldReceive('params')->with('id')->andReturn('7');
-        $this->sut->shouldReceive('isLettersDatabaseDrivenEnabled')->andReturn(true);
+        $this->sut->expects('params')->with('id')->andReturn('7');
+        $this->sut->expects('isLettersDatabaseDrivenEnabled')->andReturn(true);
 
         $paragraphs = m::mock(CqrsResponse::class);
-        $paragraphs->shouldReceive('isOk')->andReturn(false);
+        $paragraphs->expects('isOk')->andReturn(false);
         $this->sut->shouldReceive('handleQuery')->once()->andReturn($paragraphs);
 
         $result = $this->sut->listTemplateBookmarksAction();
@@ -67,7 +67,7 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
 
     public function testOnlyTheNewLetterEntryGoesToTheLettersFlowOnSubmit(): void
     {
-        $this->sut->shouldReceive('isLettersDatabaseDrivenEnabled')->andReturn(true);
+        $this->sut->shouldReceive('isLettersDatabaseDrivenEnabled')->times(3)->andReturn(true);
 
         $this->assertTrue($this->sut->shouldRedirectToLetterChoices(['details' => ['documentTemplate' => 'new-7']]));
         $this->assertFalse($this->sut->shouldRedirectToLetterChoices(['details' => ['documentTemplate' => '7']]));
@@ -76,7 +76,7 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
 
     public function testNothingGoesToTheLettersFlowWhenTheToggleIsOff(): void
     {
-        $this->sut->shouldReceive('isLettersDatabaseDrivenEnabled')->andReturn(false);
+        $this->sut->expects('isLettersDatabaseDrivenEnabled')->andReturn(false);
 
         $this->assertFalse($this->sut->shouldRedirectToLetterChoices(['details' => ['documentTemplate' => 'new-7']]));
     }
@@ -95,7 +95,7 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
 
         $request = new Request();
         $request->setRequestUri('/case/12/documents/generate');
-        $sut->shouldReceive('getRequest')->andReturn($request);
+        $sut->expects('getRequest')->andReturn($request);
 
         $response = new Response();
         $redirect = m::mock(Redirect::class);
@@ -107,7 +107,7 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
             ]])
             ->once()
             ->andReturn($response);
-        $sut->shouldReceive('redirect')->andReturn($redirect);
+        $sut->expects('redirect')->andReturn($redirect);
 
         $method = new \ReflectionMethod(DocumentGenerationController::class, 'redirectToLetterChoices');
 

@@ -92,7 +92,7 @@ final class PhoneContactTest extends MockeryTestCase
         $elements = new PriorityList();
         $elements->insert(1, $mockField);
         $elements->insert(2, $mockField2);
-        $fieldset->shouldReceive('getIterator')->andReturn($elements);
+        $fieldset->expects('getIterator')->andReturn($elements);
 
         /** @var \Laminas\Form\Form $mockForm */
         $mockForm = m::mock(FormInterface::class)

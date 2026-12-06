@@ -40,7 +40,7 @@ abstract class AbstractLvaFormServiceTestCase extends MockeryTestCase
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->andReturn($mockForm);
 
         $mockForm

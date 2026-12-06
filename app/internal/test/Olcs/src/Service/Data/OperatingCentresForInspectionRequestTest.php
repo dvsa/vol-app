@@ -110,7 +110,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
             ->shouldReceive('isOk')
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->once()
             ->andReturn($results)
             ->getMock();
 

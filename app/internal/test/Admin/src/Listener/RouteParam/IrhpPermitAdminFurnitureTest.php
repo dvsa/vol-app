@@ -278,10 +278,10 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
         $mockNavigation = m::mock(Navigation::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
-        $mockSl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mockNavigation);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockSl->expects('get')->with('navigation')->andReturn($mockNavigation);
 
         $sut = new IrhpPermitAdminFurniture();
         $service = $sut->__invoke($mockSl, IrhpPermitAdminFurniture::class);

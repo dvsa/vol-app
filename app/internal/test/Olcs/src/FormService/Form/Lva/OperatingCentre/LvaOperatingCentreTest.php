@@ -57,7 +57,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             )
             ->once()
             ->shouldReceive('get')
-            ->with('advertisements')
+            ->with('advertisements')->once()
             ->andReturn(
                 m::mock(ElementInterface::class)
                     ->shouldReceive('get')
@@ -86,7 +86,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                 ->getMock()
             )
             ->shouldReceive('get')
-            ->with('data')
+            ->with('data')->twice()
             ->andReturn(
                 m::mock(ElementInterface::class)
                     ->shouldReceive('get')
@@ -147,10 +147,10 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->with('searchPostcode')
             ->andReturn($postcodeSearchInputFilter);
 
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->andReturn(
                 m::mock(InputFilterInterface::class)
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('address')
                     ->andReturn($addressInputFilter)
                     ->getMock()

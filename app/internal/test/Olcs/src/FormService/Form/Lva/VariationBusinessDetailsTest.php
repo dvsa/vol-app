@@ -34,7 +34,7 @@ final class VariationBusinessDetailsTest extends MockeryTestCase
             'isLicenseApplicationPsv' => false,
         ];
 
-        $this->fsm->shouldReceive('get')
+        $this->fsm->expects('get')
             ->with('lva-variation')
             ->andReturn(
                 m::mock()

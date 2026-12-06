@@ -55,10 +55,10 @@ final class VirtualDirectoryTest extends MockeryTestCase
     public function getChildReturnsNamedChild(): void
     {
         $child1 = Mockery::mock(INode::class);
-        $child1->shouldReceive('getName')->andReturn('file1.rtf');
+        $child1->expects('getName')->andReturn('file1.rtf');
 
         $child2 = Mockery::mock(INode::class);
-        $child2->shouldReceive('getName')->andReturn('file2.doc');
+        $child2->expects('getName')->andReturn('file2.doc');
 
         $sut = new VirtualDirectory('parent', [$child1, $child2]);
 
@@ -71,7 +71,7 @@ final class VirtualDirectoryTest extends MockeryTestCase
     public function getChildThrowsNotFoundForMissingChild(): void
     {
         $child = Mockery::mock(INode::class);
-        $child->shouldReceive('getName')->andReturn('existing-file.rtf');
+        $child->expects('getName')->andReturn('existing-file.rtf');
 
         $sut = new VirtualDirectory('parent', [$child]);
 
@@ -85,7 +85,7 @@ final class VirtualDirectoryTest extends MockeryTestCase
     public function childExistsReturnsTrueForExistingChild(): void
     {
         $child = Mockery::mock(INode::class);
-        $child->shouldReceive('getName')->andReturn('existing-file.rtf');
+        $child->expects('getName')->andReturn('existing-file.rtf');
 
         $sut = new VirtualDirectory('parent', [$child]);
 
@@ -96,7 +96,7 @@ final class VirtualDirectoryTest extends MockeryTestCase
     public function childExistsReturnsFalseForMissingChild(): void
     {
         $child = Mockery::mock(INode::class);
-        $child->shouldReceive('getName')->andReturn('existing-file.rtf');
+        $child->expects('getName')->andReturn('existing-file.rtf');
 
         $sut = new VirtualDirectory('parent', [$child]);
 

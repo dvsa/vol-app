@@ -146,13 +146,13 @@ final class RedisLockBackendTest extends MockeryTestCase
         $lockInfo->uri = $uri;
 
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:' . $uri)
             ->andReturn(serialize($lockInfo));
 
         // Parent path lookup for /documents
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:/documents')
             ->andReturn(false);
 
@@ -169,13 +169,13 @@ final class RedisLockBackendTest extends MockeryTestCase
         $uri = '/documents/test.rtf';
 
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:' . $uri)
             ->andReturn(false);
 
         // Parent path lookup for /documents
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:/documents')
             ->andReturn(false);
 
@@ -199,7 +199,7 @@ final class RedisLockBackendTest extends MockeryTestCase
         $childLock->uri = $uri . '/test.rtf';
 
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:' . $uri)
             ->andReturn(serialize($parentLock));
 
@@ -212,7 +212,7 @@ final class RedisLockBackendTest extends MockeryTestCase
             });
 
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:/documents/test.rtf')
             ->andReturn(serialize($childLock));
 
@@ -234,18 +234,18 @@ final class RedisLockBackendTest extends MockeryTestCase
         $parentLock->depth = \Sabre\DAV\Server::DEPTH_INFINITY;
 
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:' . $uri)
             ->andReturn(false);
 
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:/documents')
             ->andReturn(serialize($parentLock));
 
         // Parent path lookup for /documents/subdir
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:/documents/subdir')
             ->andReturn(false);
 
@@ -266,18 +266,18 @@ final class RedisLockBackendTest extends MockeryTestCase
         $parentLock->depth = 0;
 
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:' . $uri)
             ->andReturn(false);
 
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:/documents')
             ->andReturn(serialize($parentLock));
 
         // Parent path lookup for /documents/subdir
         $this->redis
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('webdav_lock:/documents/subdir')
             ->andReturn(false);
 

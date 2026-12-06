@@ -39,7 +39,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $this->urlHelper = m::mock(UrlHelperService::class);
         $this->translator = m::mock(TranslationHelperService::class);
         $validatorPluginManager = m::mock(ValidatorPluginManager::class);
-        $validatorPluginManager->shouldReceive('get')->with(ValidateIf::class)->andReturn($this->createMock(ValidateIf::class));
+        $validatorPluginManager->expects('get')->with(ValidateIf::class)->andReturn($this->createMock(ValidateIf::class));
 
         $serviceManager = $this->createMock(ServiceLocatorInterface::class);
         $serviceManager->method('get')->willReturnMap([
@@ -81,23 +81,23 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->shouldReceive('attach');
+        $validatorChain->expects('attach');
         $validatorChain->shouldReceive('getValidators')->andReturn([]);
 
         $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->shouldReceive('get')->andReturnSelf();
-        $inputFilter->shouldReceive('setRequired');
-        $inputFilter->shouldReceive('getValidatorChain')->andReturn($validatorChain);
+        $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();
+        $inputFilter->shouldReceive('setRequired')->twice();
+        $inputFilter->expects('getValidatorChain')->andReturn($validatorChain);
 
-        $mockForm->shouldReceive('getInputFilter')->andReturn($inputFilter);
+        $mockForm->expects('getInputFilter')->andReturn($inputFilter);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
         $formActions->shouldReceive('get->setLabel')->once();
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('has')->with('form-actions')->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->twice()->andReturn($formActions);
         $mockForm->shouldReceive('get')
             ->with('evidence')
             ->andReturn(
@@ -129,7 +129,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
             )
             ->once();
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialEvidence', $request)
             ->andReturn($mockForm)
             ->shouldReceive('remove')

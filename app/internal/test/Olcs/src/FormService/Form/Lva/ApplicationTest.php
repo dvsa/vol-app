@@ -32,10 +32,10 @@ final class ApplicationTest extends MockeryTestCase
         $form = m::mock(Form::class);
         $formActions = m::mock(Fieldset::class);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->twice()->andReturn($formActions);
 
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('get->setLabel')->once()->with('internal.save.button');
 
         $this->sut->alterForm($form);

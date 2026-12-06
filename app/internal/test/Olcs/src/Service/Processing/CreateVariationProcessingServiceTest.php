@@ -56,7 +56,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
     {
         $form = m::mock(\Laminas\Form\Form::class);
 
-        $form->shouldReceive('getData')
+        $form->expects('getData')
             ->andReturn(['data' => ['foo' => 'bar']]);
 
         $this->assertEquals(['foo' => 'bar'], $this->sut->getDataFromForm($form));
@@ -70,9 +70,9 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $result = ['id' => ['application' => 111]];
 
         $response = m::mock();
-        $response->shouldReceive('isOk')
+        $response->expects('isOk')
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->once()
             ->andReturn($result);
 
         $commandContainer = m::mock(CommandContainerInterface::class);
@@ -108,14 +108,14 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $mockForm = m::mock();
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('CreateVariation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')
             ->andReturn(false);
 
-        $this->dateHelper->shouldReceive('getDate')
+        $this->dateHelper->expects('getDate')
             ->andReturn('2014-01-02');
 
         $mockForm->shouldReceive('setData')
@@ -135,13 +135,13 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $mockForm = m::mock();
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('CreateVariation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')
             ->andReturn(true)
-            ->shouldReceive('getPost')
+            ->shouldReceive('getPost')->once()
             ->andReturn($postData);
 
         $mockForm->shouldReceive('setData')

@@ -18,7 +18,7 @@ final class SubmissionSectionMultipleTablesFactoryTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslationHelperService::class);
 
         $mockServiceLocator = m::mock(ContainerInterface::class);
-        $mockServiceLocator->shouldReceive('get')->with(TranslationHelperService::class)
+        $mockServiceLocator->expects('get')->with(TranslationHelperService::class)
             ->andReturn($mockTranslator);
 
         $sut = new SubmissionSectionMultipleTablesFactory();

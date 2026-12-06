@@ -111,10 +111,10 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
     public function mockUserListResponse(): m\MockInterface
     {
         $mockUserListResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->expects('isOk')
             ->isCallCountConstrained()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->once()
             ->andReturn(['results' => $this->userList])
             ->getMock();
 
@@ -124,10 +124,10 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
     public function mockUserListResponseEmpty(): m\MockInterface
     {
         $mockUserListResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->expects('isOk')
             ->isCallCountConstrained()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->once()
             ->andReturn([])
             ->getMock();
 
@@ -140,10 +140,10 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
     public function mockCurrentUserResponse(): m\MockInterface
     {
         $mockCurrentUserResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->expects('isOk')
             ->isCallCountConstrained()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->once()
             ->andReturn($this->currentUser)
             ->getMock();
         return $mockCurrentUserResponse;
@@ -152,7 +152,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
     public function mockCurrentUserResponseIsOkFalse(): m\MockInterface
     {
         $mockCurrentUserResponseIsOkFalse = m::mock()
-            ->shouldReceive('isOk')
+            ->expects('isOk')
             ->isCallCountConstrained()
             ->andReturn(false)
             ->getMock();

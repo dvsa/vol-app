@@ -113,7 +113,7 @@ final class BusRegActionTest extends MockeryTestCase
                 ->andReturnSelf()
                 ->getMock();
             $buttonMocks[$buttonId] = $buttonMock;
-            $mockSidebar->shouldReceive('findOneBy')
+            $mockSidebar->expects('findOneBy')
                 ->with('id', $buttonId)
                 ->andReturn($buttonMock);
         }
@@ -141,10 +141,10 @@ final class BusRegActionTest extends MockeryTestCase
         $mockQueryService = m::mock();
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('right-sidebar')->andReturn($mockSidebar);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('right-sidebar')->andReturn($mockSidebar);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
 
         $service = $this->sut->__invoke($mockSl, BusRegAction::class);
 

@@ -24,8 +24,8 @@ final class ConfirmItemTest extends TestCase
 
         $mockParams = m::mock(Params::class);
 
-        $mockParams->shouldReceive('fromRoute')->with('case')->andReturn(21);
-        $mockParams->shouldReceive('fromRoute')->with('application')->andReturn("75,34");
+        $mockParams->expects('fromRoute')->with('case')->andReturn(21);
+        $mockParams->expects('fromRoute')->with('application')->andReturn("75,34");
 
         $sut = new ConfirmItem(['case', 'ids' => 'application']);
         $sut->setParams($mockParams);

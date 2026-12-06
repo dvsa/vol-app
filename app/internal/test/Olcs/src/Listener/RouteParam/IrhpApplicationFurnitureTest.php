@@ -61,7 +61,7 @@ final class IrhpApplicationFurnitureTest extends TestCase
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
-        $mockQuerySender->shouldReceive('send')->andReturn($mockResult);
+        $mockQuerySender->expects('send')->andReturn($mockResult);
 
         if ($irhpApplicationData === false) {
             $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
@@ -158,7 +158,7 @@ final class IrhpApplicationFurnitureTest extends TestCase
             )
             ->getMock();
 
-        $this->sut->shouldReceive('getGrantability')->with($irhpApplication)
+        $this->sut->expects('getGrantability')->with($irhpApplication)
             ->andReturn(['grantable' => $data['isGrantable']]);
 
         $mockNavigation = m::mock(\Laminas\Navigation\Navigation::class);
@@ -322,12 +322,12 @@ final class IrhpApplicationFurnitureTest extends TestCase
         $mockApplication = m::mock(\Laminas\Mvc\Application::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
-        $mockSl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mockNavigation);
-        $mockSl->shouldReceive('get')->with('right-sidebar')->andReturn($mockSidebar);
-        $mockSl->shouldReceive('get')->with('Application')->andReturn($mockApplication);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockSl->expects('get')->with('navigation')->andReturn($mockNavigation);
+        $mockSl->expects('get')->with('right-sidebar')->andReturn($mockSidebar);
+        $mockSl->expects('get')->with('Application')->andReturn($mockApplication);
 
         $sut = new IrhpApplicationFurniture();
         $service = $sut->__invoke($mockSl, IrhpApplicationFurniture::class);

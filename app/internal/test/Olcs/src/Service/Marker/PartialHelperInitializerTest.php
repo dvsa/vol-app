@@ -26,12 +26,12 @@ final class PartialHelperInitializerTest extends MockeryTestCase
         $partial = m::mock(Partial::class);
 
         $helperPluginManager = m::mock(HelperPluginManager::class);
-        $helperPluginManager->shouldReceive('get')
+        $helperPluginManager->expects('get')
             ->with('partial')
             ->andReturn($partial);
 
         $parentServiceLocator = m::mock(ContainerInterface::class);
-        $parentServiceLocator->shouldReceive('get')
+        $parentServiceLocator->expects('get')
             ->with('ViewHelperManager')
             ->andReturn($helperPluginManager);
 

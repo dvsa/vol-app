@@ -24,7 +24,7 @@ final class AddFormDefaultDataTest extends TestCase
 
         $mockParams = m::mock(Params::class);
 
-        $mockParams->shouldReceive('fromRoute')->with('case')->andReturn(21);
+        $mockParams->expects('fromRoute')->with('case')->andReturn(21);
 
         $sut = new AddFormDefaultData(['case' => AddFormDefaultData::FROM_ROUTE, 'static' => 'value']);
         $sut->setParams($mockParams);

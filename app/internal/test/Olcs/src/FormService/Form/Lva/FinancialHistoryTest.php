@@ -39,9 +39,9 @@ final class FinancialHistoryTest extends MockeryTestCase
         $formActions = m::mock(Form::class);
         $formActions->shouldReceive('get->setLabel')->once();
 
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialHistory', $request)
             ->andReturn($mockForm);
 

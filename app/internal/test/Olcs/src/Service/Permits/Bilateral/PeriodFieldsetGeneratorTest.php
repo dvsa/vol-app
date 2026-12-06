@@ -83,7 +83,7 @@ final class PeriodFieldsetGeneratorTest extends TestCase
             ]
         ];
 
-        $this->formFactory->shouldReceive('create')
+        $this->formFactory->expects('create')
             ->with($periodFieldsetParams)
             ->andReturn($periodFieldset);
 

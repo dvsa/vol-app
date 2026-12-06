@@ -13,7 +13,6 @@ use Dvsa\OlcsTest\Controller\ControllerPluginManagerHelper;
 
 final class SubmissionSectionsFactoryTest extends MockeryTestCase
 {
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     public function testInvoke(): void
     {
         $caseId = 84;
@@ -22,7 +21,7 @@ final class SubmissionSectionsFactoryTest extends MockeryTestCase
 
         $mockPluginManager = $pluginManagerHelper->getMockPluginManager(['params' => 'Params']);
         $mockParamsPlugin = $mockPluginManager->get('params');
-        $mockParamsPlugin->shouldReceive('fromRoute')->with('case')
+        $mockParamsPlugin->expects('fromRoute')->with('case')
             ->andReturn($caseId);
 
         $caseData = [
@@ -33,39 +32,39 @@ final class SubmissionSectionsFactoryTest extends MockeryTestCase
         ];
 
         $mockCaseService = m::mock(\Olcs\Service\Data\Cases::class);
-        $mockCaseService->shouldReceive('fetchData')->with($caseId)
+        $mockCaseService->expects('fetchData')->with($caseId)
             ->andReturn($caseData);
 
         $mockFormElementManager = m::mock(\Laminas\Form\FormElementManager::class);
 
         $mockServiceLocator = m::mock(ContainerInterface::class);
 
-        $mockServiceLocator->shouldReceive('get')->with('FormElementManager')
+        $mockServiceLocator->expects('get')->with('FormElementManager')
             ->andReturn($mockFormElementManager);
-        $mockServiceLocator->shouldReceive('get')->with('ControllerPluginManager')
+        $mockServiceLocator->expects('get')->with('ControllerPluginManager')
             ->andReturnSelf();
-        $mockServiceLocator->shouldReceive('get')->with('DataServiceManager')
+        $mockServiceLocator->expects('get')->with('DataServiceManager')
             ->andReturnSelf();
-        $mockServiceLocator->shouldReceive('get')->with(\Olcs\Service\Data\Cases::class)
+        $mockServiceLocator->expects('get')->with(\Olcs\Service\Data\Cases::class)
             ->andReturn($mockCaseService);
-        $mockServiceLocator->shouldReceive('get')->with('params')
+        $mockServiceLocator->expects('get')->with('params')
             ->andReturn($mockParamsPlugin);
 
         $mockHiddenElement = m::mock(\Laminas\Form\Element\Hidden::class);
         $mockServiceLocator->shouldReceive('get')->with('Hidden')
             ->andReturn($mockHiddenElement);
-        $mockHiddenElement->shouldReceive('setValue')->with($transportManagerId);
+        $mockHiddenElement->expects('setValue')->with($transportManagerId);
         $mockDynamicSelectElement = m::mock(\Common\Form\Element\DynamicSelect::class);
-        $mockDynamicSelectElement->shouldReceive('setOptions')->with(m::type('array'));
+        $mockDynamicSelectElement->expects('setOptions')->with(m::type('array'));
         $mockSubmitElement = m::mock(\Laminas\Form\Element\Submit::class);
-        $mockSubmitElement->shouldReceive('setOptions')->with(m::type('array'));
+        $mockSubmitElement->expects('setOptions')->with(m::type('array'));
         $mockDynamicMultiCheckboxElement = m::mock(\Common\Form\Element\DynamicMultiCheckbox::class);
-        $mockDynamicMultiCheckboxElement->shouldReceive('setOptions')->with(m::type('array'));
+        $mockDynamicMultiCheckboxElement->expects('setOptions')->with(m::type('array'));
 
-        $mockFormElementManager->shouldReceive('get')->with('Hidden')->andReturn($mockHiddenElement);
-        $mockFormElementManager->shouldReceive('get')->with('DynamicSelect')->andReturn($mockDynamicSelectElement);
-        $mockFormElementManager->shouldReceive('get')->with('Submit')->andReturn($mockSubmitElement);
-        $mockFormElementManager->shouldReceive('get')
+        $mockFormElementManager->expects('get')->with('Hidden')->andReturn($mockHiddenElement);
+        $mockFormElementManager->expects('get')->with('DynamicSelect')->andReturn($mockDynamicSelectElement);
+        $mockFormElementManager->expects('get')->with('Submit')->andReturn($mockSubmitElement);
+        $mockFormElementManager->expects('get')
             ->with('DynamicMultiCheckbox')
             ->andReturn($mockDynamicMultiCheckboxElement);
 

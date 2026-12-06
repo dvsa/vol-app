@@ -95,7 +95,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->andReturnSelf();
         $mockDataService->shouldReceive('setCountry')->with($value)->andReturnSelf();
         $mockDataService->shouldReceive('setIrhpPermitStock')->with($value)->andReturnSelf();
-        $mockDataService->shouldReceive('fetchListOptions')->withNoArgs()->andReturn($list);
+        $mockDataService->expects('fetchListOptions')->withNoArgs()->andReturn($list);
 
         $view = $this->sut->entityListAction();
 

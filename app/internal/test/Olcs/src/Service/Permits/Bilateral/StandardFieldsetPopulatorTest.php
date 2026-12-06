@@ -67,10 +67,10 @@ final class StandardFieldsetPopulatorTest extends TestCase
             ->ordered();
 
         $noOfPermitsElementGenerator = m::mock(NoOfPermitsElementGenerator::class);
-        $noOfPermitsElementGenerator->shouldReceive('generate')
+        $noOfPermitsElementGenerator->expects('generate')
             ->with($field1)
             ->andReturn($noOfPermitsElement1);
-        $noOfPermitsElementGenerator->shouldReceive('generate')
+        $noOfPermitsElementGenerator->expects('generate')
             ->with($field2)
             ->andReturn($noOfPermitsElement2);
 

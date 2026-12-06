@@ -35,7 +35,7 @@ final class DecisionsControllerTest extends MockeryTestCase
         mixed $expectedRedirRouteName
     ): void {
         $params = m::mock()
-            ->shouldReceive('fromRoute')->with('case')->andReturn($id)
+            ->expects('fromRoute')->with('case')->andReturn($id)
             ->getMock();
 
         $redirect = m::mock()
@@ -50,14 +50,14 @@ final class DecisionsControllerTest extends MockeryTestCase
             ->getMock();
 
         $response = m::mock()
-            ->shouldReceive('isOk')
+            ->expects('isOk')
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->once()
             ->andReturn($data)
             ->getMock();
 
         $this->sut
-            ->shouldReceive('params')
+            ->expects('params')
             ->andReturn($params)
             ->shouldReceive('handleQuery')
             ->once()

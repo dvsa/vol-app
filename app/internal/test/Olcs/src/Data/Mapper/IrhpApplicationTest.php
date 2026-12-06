@@ -267,7 +267,7 @@ final class IrhpApplicationTest extends MockeryTestCase
             ]
         ];
 
-        $this->applicationStepsPostDataTransformer->shouldReceive('getTransformed')
+        $this->applicationStepsPostDataTransformer->expects('getTransformed')
             ->with($applicationSteps, $preTransformedQaData)
             ->andReturn($postTransformedQaData);
 

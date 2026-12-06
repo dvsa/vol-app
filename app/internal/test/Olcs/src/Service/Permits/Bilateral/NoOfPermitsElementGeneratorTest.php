@@ -36,7 +36,7 @@ final class NoOfPermitsElementGeneratorTest extends TestCase
         ];
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('permits.irhp.range.type.cabotageValue.journeyValue')
             ->andReturn($translatedLabel);
 
@@ -54,7 +54,7 @@ final class NoOfPermitsElementGeneratorTest extends TestCase
         $noOfPermitsElement = m::mock(BilateralNoOfPermitsElement::class);
 
         $formFactory = m::mock(FormFactory::class);
-        $formFactory->shouldReceive('create')
+        $formFactory->expects('create')
             ->with($bilateralNoOfPermitsElementParams)
             ->andReturn($noOfPermitsElement);
 

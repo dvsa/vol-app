@@ -21,7 +21,7 @@ final class EditorJsTest extends MockeryTestCase
         $this->mockHtmlConverter = m::mock(HtmlConverter::class);
 
         $mockServiceManager = m::mock(\Laminas\ServiceManager\ServiceManager::class);
-        $mockServiceManager->shouldReceive('get')
+        $mockServiceManager->expects('get')
             ->with(HtmlConverter::class)
             ->andReturn($this->mockHtmlConverter);
 

@@ -62,13 +62,13 @@ final class ConfirmTest extends TestCase
             ->twice()
             ->andReturn('action')
             ->shouldReceive('setAttribute')
-            ->with('action', 'action?foo=bar')
+            ->with('action', 'action?foo=bar')->once()
             ->shouldReceive('get')
             ->with('custom')
             ->once()
             ->andReturnSelf()
             ->shouldReceive('setValue')
-            ->with('custom')
+            ->with('custom')->once()
             ->shouldReceive('get')
             ->with('form-actions')
             ->twice()
@@ -91,15 +91,15 @@ final class ConfirmTest extends TestCase
             ->getMock();
 
         $this->sut
-            ->shouldReceive('getForm')
+            ->expects('getForm')
             ->with('Confirm')
             ->andReturn($mockFormCustomLabels)
-            ->shouldReceive('params')
+            ->shouldReceive('params')->twice()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('fromPost')
+                    ->expects('fromPost')
                     ->andReturn([])
-                    ->shouldReceive('fromQuery')
+                    ->shouldReceive('fromQuery')->once()
                     ->andReturn(['foo' => 'bar'])
                     ->getMock()
             );
@@ -126,8 +126,8 @@ final class ConfirmTest extends TestCase
         $plugin = new Confirm();
 
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $mockForm->shouldReceive('setData')->withAnyArgs()->andReturn($mockForm);
-        $mockForm->shouldReceive('isValid')->andReturn(true);
+        $mockForm->expects('setData')->withAnyArgs()->andReturn($mockForm);
+        $mockForm->expects('isValid')->andReturn(true);
         $mockForm
             ->shouldReceive('get')
             ->andReturn(
@@ -139,18 +139,18 @@ final class ConfirmTest extends TestCase
 
         $mockParams = m::mock('\StdClass[fromPost]');
         $mockParams
-            ->shouldReceive('fromPost')
+            ->expects('fromPost')
             ->andReturn(['form-actions' => ['confirm' => 'confirm']])
-            ->shouldReceive('fromQuery')
+            ->shouldReceive('fromQuery')->once()
             ->andReturn([])
             ->getMock();
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
+        $mockRequest->expects('isPost')->andReturn(true);
 
-        $this->sut->shouldReceive('getForm')->with('Confirm')->andReturn($mockForm);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
-        $this->sut->shouldReceive('params')->andReturn($mockParams);
+        $this->sut->expects('getForm')->with('Confirm')->andReturn($mockForm);
+        $this->sut->expects('getRequest')->andReturn($mockRequest);
+        $this->sut->shouldReceive('params')->twice()->andReturn($mockParams);
         $this->sut->shouldReceive('setTerminal')->andReturn(true);
 
         $plugin->setController($this->sut);
@@ -165,8 +165,8 @@ final class ConfirmTest extends TestCase
         $plugin = new Confirm();
 
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $mockForm->shouldReceive('setData')->withAnyArgs()->andReturn($mockForm);
-        $mockForm->shouldReceive('isValid')->andReturn(false);
+        $mockForm->expects('setData')->withAnyArgs()->andReturn($mockForm);
+        $mockForm->expects('isValid')->andReturn(false);
         $mockForm->shouldReceive('get')
             ->with('form-actions')
             ->twice()
@@ -189,18 +189,18 @@ final class ConfirmTest extends TestCase
 
         $mockParams = m::mock('\StdClass[fromPost]');
         $mockParams
-            ->shouldReceive('fromPost')
+            ->expects('fromPost')
             ->andReturn(['form-actions' => ['confirm' => 'confirm']])
-            ->shouldReceive('fromQuery')
+            ->shouldReceive('fromQuery')->once()
             ->andReturn([])
             ->getMock();
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
+        $mockRequest->expects('isPost')->andReturn(true);
 
-        $this->sut->shouldReceive('getForm')->with('Confirm')->andReturn($mockForm);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
-        $this->sut->shouldReceive('params')->andReturn($mockParams);
+        $this->sut->expects('getForm')->with('Confirm')->andReturn($mockForm);
+        $this->sut->expects('getRequest')->andReturn($mockRequest);
+        $this->sut->shouldReceive('params')->twice()->andReturn($mockParams);
 
         $plugin->setController($this->sut);
         $result = $plugin->__invoke('some message');

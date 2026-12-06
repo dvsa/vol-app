@@ -45,7 +45,7 @@ final class LicenceOverviewHelperServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('getViewDataProvider')]
     public function testGetViewData(mixed $licenceData, mixed $expectedViewData): void
     {
-        $this->urlHelperService->shouldReceive('fromRoute')
+        $this->urlHelperService->expects('fromRoute')
             ->with(
                 'licence/grace-periods',
                 [

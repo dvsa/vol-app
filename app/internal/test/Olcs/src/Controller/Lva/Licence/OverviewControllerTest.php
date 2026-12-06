@@ -66,7 +66,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
     {
         $licenceId = 123;
 
-        $this->sut->shouldReceive('params')
+        $this->sut->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -200,7 +200,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $licenceId = 123;
         $organisationId = 234;
 
-        $this->sut->shouldReceive('params')
+        $this->sut->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -273,7 +273,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->once()
             ->with($postData)
             ->andReturnSelf()
-            ->shouldReceive('getData')
+            ->shouldReceive('getData')->once()
             ->andReturn($formData);
 
         $form->shouldReceive('isValid')
@@ -284,7 +284,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->shouldReceive('remove')
             ->with($form, 'details->reviewDate')
             ->shouldReceive('remove')
-            ->with($form, 'details->translateToWelsh');
+            ->with($form, 'details->translateToWelsh')->once();
 
         $this->mockTcAreaSelect($form);
 
@@ -307,7 +307,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         );
 
         $this->sut->shouldReceive('addSuccessMessage')->once();
-        $this->sut->shouldReceive('reload')->andReturn('REDIRECT');
+        $this->sut->expects('reload')->andReturn('REDIRECT');
 
         $this->assertEquals('REDIRECT', $this->sut->indexAction());
     }
@@ -317,7 +317,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $licenceId = 123;
         $organisationId = 234;
 
-        $this->sut->shouldReceive('params')
+        $this->sut->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -388,7 +388,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->once()
             ->with($postData)
             ->andReturnSelf()
-            ->shouldReceive('getData')
+            ->shouldReceive('getData')->once()
             ->andReturn($formData);
 
         $form->shouldReceive('isValid')
@@ -399,7 +399,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->shouldReceive('remove')
             ->with($form, 'details->reviewDate')
             ->shouldReceive('remove')
-            ->with($form, 'details->translateToWelsh');
+            ->with($form, 'details->translateToWelsh')->once();
 
         $this->mockTcAreaSelect($form);
 
@@ -438,7 +438,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
     {
         $licenceId = 123;
 
-        $this->sut->shouldReceive('params')
+        $this->sut->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -542,11 +542,11 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ],
         ];
 
-        $this->sut->shouldReceive('params')
+        $this->sut->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
-        $this->mockFormHelper->shouldReceive('createForm')
+        $this->mockFormHelper->expects('createForm')
             ->with('LicenceOverview');
 
         $this->expectQuery(OverviewQuery::class, ['id' => $licenceId], $overviewData);

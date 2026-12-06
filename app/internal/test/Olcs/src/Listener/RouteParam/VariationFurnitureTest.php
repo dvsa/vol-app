@@ -41,9 +41,9 @@ final class VariationFurnitureTest extends TestCase
 
         $sl = m::mock(ContainerInterface::class);
 
-        $sl->shouldReceive('get')->with('ViewHelperManager')->andReturn($this->mockViewHelperManager);
-        $sl->shouldReceive('get')->with('QuerySender')->andReturn($this->mockQuerySender);
-        $sl->shouldReceive('get')->with('Router')->andReturn($this->mockRouter);
+        $sl->expects('get')->with('ViewHelperManager')->andReturn($this->mockViewHelperManager);
+        $sl->expects('get')->with('QuerySender')->andReturn($this->mockQuerySender);
+        $sl->expects('get')->with('Router')->andReturn($this->mockRouter);
 
         $this->sut->__invoke($sl, VariationFurniture::class);
     }
@@ -74,7 +74,7 @@ final class VariationFurnitureTest extends TestCase
         $event = new Event(null, $routeParam);
 
         $response = m::mock();
-        $response->shouldReceive('isOk')->andReturn(false);
+        $response->expects('isOk')->andReturn(false);
 
         $this->mockQuerySender->shouldReceive('send')->once()
             ->with(m::type(VariationQry::class))
@@ -94,7 +94,7 @@ final class VariationFurnitureTest extends TestCase
         ];
 
         $mockPlaceholder = m::mock();
-        $mockPlaceholder->shouldReceive('getContainer')
+        $mockPlaceholder->expects('getContainer')
             ->with('pageTitle')
             ->andReturn(
                 m::mock()
@@ -104,7 +104,7 @@ final class VariationFurnitureTest extends TestCase
                 ->getMock()
             )
             ->shouldReceive('getContainer')
-            ->with('pageSubtitle')
+            ->with('pageSubtitle')->once()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('set')
@@ -113,7 +113,7 @@ final class VariationFurnitureTest extends TestCase
                 ->getMock()
             )
             ->shouldReceive('getContainer')
-            ->with('status')
+            ->with('status')->once()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('set')
@@ -122,7 +122,7 @@ final class VariationFurnitureTest extends TestCase
                     ->getMock()
             )
             ->shouldReceive('getContainer')
-            ->with('horizontalNavigationId')
+            ->with('horizontalNavigationId')->once()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('set')
@@ -131,7 +131,7 @@ final class VariationFurnitureTest extends TestCase
                     ->getMock()
             )
             ->shouldReceive('getContainer')
-            ->with('right')
+            ->with('right')->once()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('set')
@@ -140,10 +140,10 @@ final class VariationFurnitureTest extends TestCase
                     ->getMock()
             );
 
-        $this->mockViewHelperManager->shouldReceive('get')
+        $this->mockViewHelperManager->expects('get')
             ->with('placeholder')->andReturn($mockPlaceholder);
 
-        $this->mockRouter->shouldReceive('assemble')
+        $this->mockRouter->expects('assemble')
             ->with(['licence' => 222], ['name' => 'lva-licence'])
             ->andReturn('url');
 
@@ -160,8 +160,8 @@ final class VariationFurnitureTest extends TestCase
         ];
 
         $response = m::mock();
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getResult')->andReturn($data);
+        $response->expects('isOk')->andReturn(true);
+        $response->expects('getResult')->andReturn($data);
 
         $this->mockQuerySender->shouldReceive('send')->once()
             ->with(m::type(VariationQry::class))
