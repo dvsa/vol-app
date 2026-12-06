@@ -115,9 +115,10 @@ final class ByConversationTest extends QueryHandlerTestCase
         $conversation->setTask($mockTask);
 
         $mockUserMessageRead = m::mock(MessagingUserMessageRead::class);
-        $mockUserMessageRead->shouldReceive('setLastReadOn')->times(count($messages));
+        $mockUserMessageRead->shouldReceive('setLastReadOn')->times(count($messages))->andReturnNull();
         $this->repoMap[Repository\MessagingUserMessageRead::class]->shouldReceive('fetchByMessageIdAndUserId')->times(count($messages))->andReturn($mockUserMessageRead);
-        $this->repoMap[Repository\MessagingUserMessageRead::class]->shouldReceive('save')->times(count($messages));
+        $this->repoMap[Repository\MessagingUserMessageRead::class]->shouldReceive('save')->times(count($messages))
+            ->andReturnNull();
 
         $result = $this->sut->handleQuery($query);
 

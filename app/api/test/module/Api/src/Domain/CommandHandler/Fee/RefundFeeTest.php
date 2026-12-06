@@ -156,7 +156,8 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Fee']
             ->shouldReceive('save')
             ->once()
-            ->with($fee);
+            ->with($fee)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelFeeCmd::class,

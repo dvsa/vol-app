@@ -69,7 +69,8 @@ final class NoOfPermitsMoroccoAnswerSaverTest extends MockeryTestCase
 
         $noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($irhpPermitApplication, $expectedUpdatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $noOfPermitsMoroccoAnswerSaver = new NoOfPermitsMoroccoAnswerSaver(
             $genericAnswerFetcher,

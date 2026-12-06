@@ -40,7 +40,8 @@ final class PartialHelperInitializerTest extends MockeryTestCase
         $this->instance = m::mock(stdClass::class);
         $this->instance->shouldReceive('setPartialHelper')
             ->with($partial)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut = new PartialHelperInitializer();
     }

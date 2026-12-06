@@ -71,6 +71,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('delete')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicSuspensionReason']
@@ -80,7 +81,8 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('delete')
             ->with('suspensionReason')
-            ->once();
+            ->once()
+            ->andReturnNull();
     }
 
     protected function mockDeleteWithdrawals(mixed $ids): void
@@ -98,6 +100,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('delete')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicWithdrawalReason']
@@ -107,7 +110,8 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('delete')
             ->with('withdrawalReason')
-            ->once();
+            ->once()
+            ->andReturnNull();
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('statusProvider')]
@@ -145,6 +149,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('changeStatusAndExpiryDate')
             ->with($this->refData[$status], null)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $communityLic = null;

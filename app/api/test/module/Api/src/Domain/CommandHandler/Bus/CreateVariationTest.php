@@ -61,7 +61,8 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

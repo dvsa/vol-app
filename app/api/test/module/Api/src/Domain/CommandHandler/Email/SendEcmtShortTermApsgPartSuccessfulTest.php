@@ -85,7 +85,7 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitStock->expects('getPeriodNameKey')->withNoArgs()
@@ -105,7 +105,8 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->expects('getFirstIrhpPermitApplication')->withNoArgs()
@@ -138,7 +139,8 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($periodNameKey)
             ->once()
@@ -149,7 +151,8 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()
@@ -226,7 +229,7 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitStock->expects('getPeriodNameKey')->withNoArgs()
@@ -246,7 +249,8 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->expects('getFirstIrhpPermitApplication')->withNoArgs()
@@ -278,7 +282,8 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($periodNameKey)
             ->once()
@@ -289,7 +294,8 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()

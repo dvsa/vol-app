@@ -54,7 +54,7 @@ final class SendEcmtShortTermAutomaticallyWithdrawnTest extends AbstractPermitTe
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
 
@@ -103,7 +103,7 @@ final class SendEcmtShortTermAutomaticallyWithdrawnTest extends AbstractPermitTe
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
 

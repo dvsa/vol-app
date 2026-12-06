@@ -47,11 +47,13 @@ final class ModifiedAnswerUpdaterTest extends MockeryTestCase
 
         $this->applicationAnswersClearer->shouldReceive('clearAfterApplicationStep')
             ->with($this->qaContext)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, $newAnswer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->modifiedAnswerUpdater->update($this->qaContext, 'old_answer', $newAnswer);
     }
@@ -63,7 +65,8 @@ final class ModifiedAnswerUpdaterTest extends MockeryTestCase
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, $newAnswer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->modifiedAnswerUpdater->update($this->qaContext, $oldAnswer, $newAnswer);
     }

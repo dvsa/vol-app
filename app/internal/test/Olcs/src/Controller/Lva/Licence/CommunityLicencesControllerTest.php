@@ -138,7 +138,7 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
 
         $tableBuilder = m::mock(TableBuilder::class);
         $tableBuilder->shouldReceive('getRows')->withNoArgs()->times(3)->andReturn([]);
-        $tableBuilder->shouldReceive('removeAction')->times(4);
+        $tableBuilder->shouldReceive('removeAction')->times(4)->andReturnNull();
 
         $tablePlugin = m::mock();
         $tablePlugin->expects('buildTable')->andReturn($tableBuilder);
@@ -182,15 +182,18 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
 
         $this->mockFormHelper->shouldReceive('populateFormTable')
             ->once()
-            ->with(m::any(), $tableBuilder);
+            ->with(m::any(), $tableBuilder)
+            ->andReturnNull();
 
         $this->mockFormHelper->shouldReceive('setFormActionFromRequest')
             ->once()
-            ->with($form, $this->request);
+            ->with($form, $this->request)
+            ->andReturnNull();
 
         $this->mockScriptFactory->shouldReceive('loadFiles')
             ->once()
-            ->with(['forms/filter', 'community-licence']);
+            ->with(['forms/filter', 'community-licence'])
+            ->andReturnNull();
 
         $this->sut->shouldReceive('render')
             ->once()

@@ -83,7 +83,7 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitStock->expects('getPeriodNameKey')->withNoArgs()
@@ -97,7 +97,8 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->expects('getFirstIrhpPermitApplication')->withNoArgs()
@@ -125,7 +126,8 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($this->periodNameKey)
             ->once()
@@ -136,7 +138,8 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->with($this->previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()
@@ -185,7 +188,8 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($this->periodNameKey)
             ->once()
@@ -196,7 +200,8 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->with($this->previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()

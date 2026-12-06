@@ -122,11 +122,13 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['EventHistory']
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $licence = m::mock(Licence::class)
             ->shouldReceive('setStatus')->with(null)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(1)
             ->getMock();
@@ -140,7 +142,8 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

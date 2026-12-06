@@ -85,12 +85,13 @@ final class UpdateStatusTest extends AbstractCommandHandlerTestCase
         );
 
         $tma = m::mock(TmaEntity::class);
-        $tma->shouldReceive('getId')->withNoArgs()->once();
-        $tma->shouldReceive('setTmApplicationStatus')->with($this->refData[TmaEntity::STATUS_INCOMPLETE])->once();
-        $tma->shouldReceive('setOpDigitalSignature')->with(null)->once();
-        $tma->shouldReceive('setOpSignatureType')->with(null)->once();
-        $tma->shouldReceive('setTmDigitalSignature')->with(null)->once();
-        $tma->shouldReceive('setTmSignatureType')->with(null)->once();
+        $tma->shouldReceive('getId')->withNoArgs()->once()->andReturnNull();
+        $tma->shouldReceive('setTmApplicationStatus')->with($this->refData[TmaEntity::STATUS_INCOMPLETE])->once()
+            ->andReturnNull();
+        $tma->shouldReceive('setOpDigitalSignature')->with(null)->once()->andReturnNull();
+        $tma->shouldReceive('setOpSignatureType')->with(null)->once()->andReturnNull();
+        $tma->shouldReceive('setTmDigitalSignature')->with(null)->once()->andReturnNull();
+        $tma->shouldReceive('setTmSignatureType')->with(null)->once()->andReturnNull();
 
         $this->repoMap['TransportManagerApplication']
             ->shouldReceive('fetchUsingId')
@@ -101,7 +102,8 @@ final class UpdateStatusTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerApplication']
             ->shouldReceive('save')
             ->once()
-            ->with($tma);
+            ->with($tma)
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

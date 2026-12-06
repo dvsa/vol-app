@@ -116,7 +116,8 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
                 'licensing-information-standard',
                 ['licNo' => 'AB12345678', 'operatorName' => $orgName, 'url' => 'http://selfserve/correspondence'],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $result = new Result();
 
@@ -199,7 +200,8 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
                 'licensing-information-standard',
                 m::type('array'),
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(SendEmail::class, ['to' => 'foo1@bar.com'], new Result());
 

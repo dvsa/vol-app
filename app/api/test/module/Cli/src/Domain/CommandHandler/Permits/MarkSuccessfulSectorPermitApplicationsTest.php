@@ -71,12 +71,14 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends AbstractCommandHa
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('log')
             ->with($successfulCandidatePermitsInSectorId7, m::type(Result::class))
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('write')
             ->with($successfulCandidatePermitsInSectorId7)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermitsInSectorId3 = [
             ['id' => 10, 'emissions_category' => RefData::EMISSIONS_CATEGORY_EURO6_REF],
@@ -103,12 +105,14 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends AbstractCommandHa
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('log')
             ->with($successfulCandidatePermitsInSectorId3, m::type(Result::class))
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('write')
             ->with($successfulCandidatePermitsInSectorId3)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermitsInSectorId2 = [];
 
@@ -127,12 +131,14 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends AbstractCommandHa
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('log')
             ->with($successfulCandidatePermitsInSectorId2, m::type(Result::class))
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('write')
             ->with($successfulCandidatePermitsInSectorId2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedMessages = [
             'STEP 2b:',

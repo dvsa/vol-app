@@ -213,7 +213,8 @@ final class SearchTest extends MockeryTestCase
                     ->andReturn('merged');
         $booleanTerm->shouldReceive('setValue')
                     ->once()
-                    ->with('0');
+                    ->with('0')
+                    ->andReturnNull();
 
         $internalSearchAbstract = m::mock(InternalSearchAbstract::class);
         $internalSearchAbstract->shouldReceive('getFilters')->withNoArgs()

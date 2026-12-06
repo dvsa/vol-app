@@ -48,15 +48,15 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $quotaG = m::mock(IrhpPermitJurisdictionQuota::class);
         $quotaG->shouldReceive('getId')->once()->withNoArgs()->andReturn($idQuotaG);
-        $quotaG->shouldReceive('update')->once()->with($amountQuotaG);
+        $quotaG->shouldReceive('update')->once()->with($amountQuotaG)->andReturnNull();
 
         $quotaM = m::mock(IrhpPermitJurisdictionQuota::class);
         $quotaM->shouldReceive('getId')->once()->withNoArgs()->andReturn($idQuotaM);
-        $quotaM->shouldReceive('update')->once()->with($amountQuotaM);
+        $quotaM->shouldReceive('update')->once()->with($amountQuotaM)->andReturnNull();
 
         $quotaN = m::mock(IrhpPermitJurisdictionQuota::class);
         $quotaN->shouldReceive('getId')->once()->withNoArgs()->andReturn($idQuotaN);
-        $quotaN->shouldReceive('update')->once()->with($amountQuotaN);
+        $quotaN->shouldReceive('update')->once()->with($amountQuotaN)->andReturnNull();
 
         $returnedRecords = [$quotaG, $quotaM, $quotaN];
 
@@ -69,7 +69,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitJurisdictionQuota']
             ->shouldReceive('save')
             ->times(3)
-            ->with(m::type(IrhpPermitJurisdictionQuota::class));
+            ->with(m::type(IrhpPermitJurisdictionQuota::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

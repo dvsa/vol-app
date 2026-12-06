@@ -93,7 +93,7 @@ final class InForceInterimTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $this->repoMap['GoodsDisc']->shouldReceive('save')
             ->once()

@@ -50,11 +50,11 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
             ->with('Lva\GoodsVehicles')
             ->andReturn($mockForm)
             ->shouldReceive('populateFormTable')
-            ->with($mockTableElement, $mockTable)->once();
+            ->with($mockTableElement, $mockTable)->once()->andReturnNull();
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $mockForm->expects('has')->with('form-actions')->andReturn(true);
         $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
@@ -72,10 +72,12 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
         $this->formService->setService('lva-licence-variation-vehicles', $mockLicenceVariationVehicles);
 
         $mockLicence->expects('alterForm')
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $mockLicenceVariationVehicles->expects('alterForm')
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
         // <<--- END SUT::alterForm
 
         $mockTableElement->shouldReceive('get->getValue')

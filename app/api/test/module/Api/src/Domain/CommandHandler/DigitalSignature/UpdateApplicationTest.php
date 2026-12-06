@@ -46,10 +46,10 @@ final class UpdateApplicationTest extends AbstractCommandHandlerTestCase
         $application->expects('updateDigitalSignature')->with(
             $this->refData[RefData::SIG_DIGITAL_SIGNATURE],
             $this->references[DigitalSignatureEntity::class][$digitalSignatureId]
-        );
+        )->andReturnNull();
 
         $this->repoMap['Application']->expects('fetchById')->with($applicationId)->andReturn($application);
-        $this->repoMap['Application']->expects('save')->with(m::type(ApplicationEntity::class));
+        $this->repoMap['Application']->expects('save')->with(m::type(ApplicationEntity::class))->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletion::class,

@@ -137,7 +137,8 @@ final class CreateHearingTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PiHearing']->shouldReceive('save')
             ->with(m::type(PiHearingEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $publishData = [

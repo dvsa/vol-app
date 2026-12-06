@@ -111,7 +111,8 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee)
             ->shouldReceive('save')
             ->with($fee)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $expectedData = ['id' => $feeId];

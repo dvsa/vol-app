@@ -44,7 +44,8 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
 
         $this->applicationFormPopulator->shouldReceive('populate')
             ->with($this->form, $data)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertEquals(
             $data,
@@ -91,10 +92,12 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
         $chPeriodsInputFilter = m::mock(InputFilter::class);
         $chPeriodsInputFilter->shouldReceive('remove')
             ->with('period42')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $chPeriodsInputFilter->shouldReceive('remove')
             ->with('period44')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $chInput = m::mock(Input::class);
         $chInput->expects('get')
@@ -111,7 +114,8 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
             ->andReturn($countryInputs);
         $countriesInputFilter->shouldReceive('remove')
             ->with('NO')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter
@@ -128,7 +132,8 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
 
         $this->applicationFormPopulator->shouldReceive('populate')
             ->with($this->form, $data)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertEquals(
             $data,

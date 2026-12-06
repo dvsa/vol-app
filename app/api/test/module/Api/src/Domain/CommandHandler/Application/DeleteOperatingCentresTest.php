@@ -81,7 +81,8 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($aoc1);
+            ->with($aoc1)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,
@@ -183,9 +184,11 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $licence->shouldReceive('setEnforcementArea')
             ->once()
             ->with(null)
+            ->andReturnNull()
             ->shouldReceive('setTrafficArea')
             ->once()
-            ->with(null);
+            ->with(null)
+            ->andReturnNull();
 
         /** @var Application $application */
         $application = $this->mapReference(Application::class, 111);
@@ -197,11 +200,13 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($aoc1);
+            ->with($aoc1)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,

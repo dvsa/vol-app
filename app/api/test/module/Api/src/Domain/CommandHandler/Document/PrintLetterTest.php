@@ -514,7 +514,8 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
             }
         );
         $this->mockLetterInstanceRepo->expects('fetchByDocument')->with(self::DOC_ID)->andReturn($letter);
-        $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->times($expectSave ? 1 : 0);
+        $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->times($expectSave ? 1 : 0)
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -557,7 +558,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $this->mockDocRepo->expects('fetchUsingId')->andReturn($this->mockDocE);
         $this->mockPrintSrv->shouldReceive('canPrint')->andReturn(true)->shouldReceive('canEmail')->andReturn(true);
         $this->commandHandler->shouldReceive('handleCommand')->twice()->andReturn(new Result());
-        $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->once();
+        $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->once()->andReturnNull();
 
         $this->sut->handleCommand(TransferCmd\Document\PrintLetter::create([
             'id' => self::DOC_ID,

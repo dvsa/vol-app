@@ -47,7 +47,8 @@ final class CloseCaseTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockCase)
             ->shouldReceive('save')
             ->with(m::type(CasesEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

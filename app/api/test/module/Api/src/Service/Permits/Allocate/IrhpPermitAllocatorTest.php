@@ -82,7 +82,8 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
                 $this->assertEquals(502, $irhpPermit->getPermitNumber());
                 $this->assertSame($pendingStatus, $irhpPermit->getStatus());
                 return true;
-            }));
+            }))
+            ->andReturnNull();
 
         $result = new Result();
 
@@ -153,7 +154,8 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
                 $this->assertEquals(752, $irhpPermit->getPermitNumber());
                 $this->assertSame($pendingStatus, $irhpPermit->getStatus());
                 return true;
-            }));
+            }))
+            ->andReturnNull();
 
         $result = new Result();
 

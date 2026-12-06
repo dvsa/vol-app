@@ -62,6 +62,7 @@ final class SystemInfoMessageTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($messages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->assertEquals($errors, SystemInfoMessage::mapFromErrors($mockForm, $errors));

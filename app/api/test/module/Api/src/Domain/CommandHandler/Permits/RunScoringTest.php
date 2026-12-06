@@ -83,7 +83,8 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(true);
@@ -110,13 +111,15 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_IN_PROGRESS])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $initialiseScopeResult = new Result();
         $initialiseScopeResult->addMessage('InitialiseScope output');
@@ -186,13 +189,15 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_SUCCESSFUL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -232,7 +237,8 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitStock']->shouldReceive('refresh')
             ->with($irhpPermitStock)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(false);
@@ -241,13 +247,15 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_PREREQUISITE_FAIL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -276,7 +284,8 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitStock']->shouldReceive('refresh')
             ->with($irhpPermitStock)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(true);
@@ -297,13 +306,15 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_PREREQUISITE_FAIL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -347,7 +358,8 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(true);
@@ -374,13 +386,15 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_IN_PROGRESS])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $initialiseScopeResult = new Result();
         $initialiseScopeResult->addMessage('InitialiseScope output');
@@ -457,13 +471,15 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_UNEXPECTED_FAIL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -516,7 +532,8 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(true);
@@ -543,13 +560,15 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_IN_PROGRESS])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $initialiseScopeResult = new Result();
         $initialiseScopeResult->addMessage('InitialiseScope output');
@@ -617,13 +636,15 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_SUCCESSFUL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

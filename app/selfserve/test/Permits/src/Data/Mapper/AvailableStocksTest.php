@@ -90,7 +90,8 @@ final class AvailableStocksTest extends TestCase
             ->andReturnSelf()
             ->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedData = [
             'type' => RefData::ECMT_SHORT_TERM_PERMIT_TYPE_ID,
@@ -160,7 +161,8 @@ final class AvailableStocksTest extends TestCase
             ->andReturnSelf()
             ->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedData = [
             'type' => RefData::ECMT_SHORT_TERM_PERMIT_TYPE_ID,

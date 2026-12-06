@@ -43,6 +43,7 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateOtherLicence')
             ->with('123', 'foo', 'Y', '01/01/2015', '2', '01/01/2014')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -61,6 +62,7 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($otherLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(

@@ -61,9 +61,9 @@ final class UpdateSection26Test extends AbstractCommandHandlerTestCase
         $this->repoMap['Vehicle']->shouldReceive('fetchById')->with(222)->once()->andReturn($vehicle222);
         $this->repoMap['Vehicle']->shouldReceive('fetchById')->with(333)->once()->andReturn($vehicle333);
 
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle111)->once();
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle222)->once();
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle333)->once();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle111)->once()->andReturnNull();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle222)->once()->andReturnNull();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle333)->once()->andReturnNull();
 
         $this->mockedSmServices['Elasticsearch\Search']->shouldReceive('updateVehicleSection26')->
             with($data['ids'], true)->once()->andReturn(true);
@@ -106,9 +106,9 @@ final class UpdateSection26Test extends AbstractCommandHandlerTestCase
         $this->repoMap['Vehicle']->shouldReceive('fetchById')->with(222)->once()->andReturn($vehicle222);
         $this->repoMap['Vehicle']->shouldReceive('fetchById')->with(333)->once()->andReturn($vehicle333);
 
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle111)->once();
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle222)->once();
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle333)->once();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle111)->once()->andReturnNull();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle222)->once()->andReturnNull();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle333)->once()->andReturnNull();
 
         $this->mockedSmServices['Elasticsearch\Search']->shouldReceive('updateVehicleSection26')->
             with($data['ids'], false)->once()->andReturn(false);

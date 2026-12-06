@@ -75,7 +75,8 @@ final class OptionListGeneratorTest extends MockeryTestCase
 
         $this->directSource->shouldReceive('populateOptionList')
             ->with($optionList, $sourceOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertEquals(
             $optionList,

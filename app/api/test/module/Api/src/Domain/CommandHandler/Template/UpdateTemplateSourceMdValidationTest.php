@@ -46,10 +46,10 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
         $template = m::mock(Template::class);
         $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => $dataset]);
         $template->expects('getFormat')->withNoArgs()->andReturn('md');
-        $template->shouldReceive('setSource')->once()->with($source);
+        $template->shouldReceive('setSource')->once()->with($source)->andReturnNull();
 
         $this->repoMap['Template']->expects('fetchUsingId')->andReturn($template);
-        $this->repoMap['Template']->shouldReceive('save')->once();
+        $this->repoMap['Template']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -95,10 +95,10 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
         $template = m::mock(Template::class);
         $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => $dataset]);
         $template->expects('getFormat')->withNoArgs()->andReturn('html');
-        $template->shouldReceive('setSource')->with('ok')->once();
+        $template->shouldReceive('setSource')->with('ok')->once()->andReturnNull();
 
         $this->repoMap['Template']->expects('fetchUsingId')->andReturn($template);
-        $this->repoMap['Template']->shouldReceive('save')->once();
+        $this->repoMap['Template']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -126,10 +126,10 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
         $template = m::mock(Template::class);
         $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => $dataset]);
         $template->expects('getFormat')->withNoArgs()->andReturn('md');
-        $template->shouldReceive('setSource')->once()->with($source);
+        $template->shouldReceive('setSource')->once()->with($source)->andReturnNull();
 
         $this->repoMap['Template']->expects('fetchUsingId')->andReturn($template);
-        $this->repoMap['Template']->shouldReceive('save')->once();
+        $this->repoMap['Template']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
 

@@ -60,7 +60,7 @@ final class SendInternationalGoodsTest extends AbstractCommandHandlerTestCase
             SendInternationalGoods::EMAIL_TEMPLATE,
             [],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

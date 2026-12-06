@@ -39,6 +39,7 @@ final class HistoryListTest extends QueryHandlerTestCase
         $this->repoMap['BusRegHistory']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchList')
             ->once()
             ->with($query, Query::HYDRATE_OBJECT)

@@ -47,7 +47,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $lvaApplication = m::mock(Form::class);
         $lvaApplication->shouldReceive('alterForm')
             ->once()
-            ->with($this->form);
+            ->with($this->form)
+            ->andReturnNull();
 
         $fsm = m::mock(FormServiceManager::class);
 
@@ -86,7 +87,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
-            ->with($this->form, 'dataTrafficArea');
+            ->with($this->form, 'dataTrafficArea')
+            ->andReturnNull();
 
         $tableElement->shouldReceive('get->getTable->removeColumn')
             ->with('noOfComplaints');
@@ -107,7 +109,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $this->mockFormHelper->shouldReceive('alterElementLabel')
             ->once()
-            ->with($totCommunityLicences, '-external-app', FormHelperService::ALTER_LABEL_APPEND);
+            ->with($totCommunityLicences, '-external-app', FormHelperService::ALTER_LABEL_APPEND)
+            ->andReturnNull();
 
         $this->form->expects('has')
             ->with('dataTrafficArea')
@@ -119,6 +122,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
                 m::mock(ElementInterface::class)
                 ->expects('remove')
                 ->with('enforcementArea')
+                ->andReturnNull()
                 ->getMock()
             );
 
@@ -130,7 +134,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $validatorChain->expects('getValidators')->withNoArgs()->andReturn([]);
 
         // Expect the attach method to be called with TableRequiredValidator
-        $validatorChain->shouldReceive('attach')->with(m::type(TableRequiredValidator::class))->twice();
+        $validatorChain->shouldReceive('attach')->with(m::type(TableRequiredValidator::class))->twice()
+            ->andReturnNull();
 
         // Mock the 'table' input filter to return the mocked 'rows' input
         $tableInputFilter = m::mock(InputFilterInterface::class);
@@ -161,9 +166,11 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $table->shouldReceive('removeColumn')
             ->with('noOfComplaints')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('removeAction')
             ->with('schedule41')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getColumns')
             ->withNoArgs()->once()
             ->andReturn($columns)
@@ -175,7 +182,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
                     ]
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $tableElement = m::mock(Table::class);
         $tableElement->shouldReceive('getTable')
@@ -200,7 +208,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             ->andReturn($table);
 
         $this->mockFormHelper->expects('populateFormTable')
-            ->with($fieldset, $table);
+            ->with($fieldset, $table)
+            ->andReturnNull();
 
         return $tableElement;
     }

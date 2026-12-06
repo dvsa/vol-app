@@ -60,7 +60,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitSectorQuota']
             ->shouldReceive('save')
             ->times(count($sectorResults))
-            ->with(m::type(IrhpPermitSectorQuota::class));
+            ->with(m::type(IrhpPermitSectorQuota::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -113,7 +113,8 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = new Result();
         $result->addMessage('Traffic area updated');
@@ -201,7 +202,8 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['OperatingCentre']->expects('fetchById')
             ->with(222)
@@ -264,7 +266,8 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->mockedSmServices[AddressHelperService::class]->shouldReceive('fetchTrafficAreaByPostcodeOrUprn')
             ->once()

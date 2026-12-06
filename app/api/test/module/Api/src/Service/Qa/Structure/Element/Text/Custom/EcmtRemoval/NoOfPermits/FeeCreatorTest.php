@@ -108,13 +108,16 @@ final class FeeCreatorTest extends MockeryTestCase
         $commandHandlerManager = m::mock(CommandHandlerManager::class);
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($cancelFeeCommand1, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($cancelFeeCommand2, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($createFeeCommand, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
         $currentDateTimeFactory->expects('create')->withNoArgs()

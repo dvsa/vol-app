@@ -80,7 +80,7 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
         $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(false);
         $this->conn->shouldReceive('insert')->once()->with('notify_message', m::on(
             fn($r) => $r['status'] === 'nms_created' && $r['notify_id'] === null && $r['sent_on'] !== null
-        ));
+        ))->andReturn('');
 
         $this->sut->recordEmail('a@example.com', [], null, null, null);
     }
@@ -107,9 +107,11 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
     public function testInsertUsesSavepointInsideTransaction(): void
     {
         $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(true);
-        $this->conn->shouldReceive('createSavepoint')->with('notify_message_record')->once()->ordered();
-        $this->conn->shouldReceive('insert')->once()->ordered();
-        $this->conn->shouldReceive('releaseSavepoint')->with('notify_message_record')->once()->ordered();
+        $this->conn->shouldReceive('createSavepoint')->with('notify_message_record')->once()->ordered()
+            ->andReturnNull();
+        $this->conn->shouldReceive('insert')->once()->ordered()->andReturn('');
+        $this->conn->shouldReceive('releaseSavepoint')->with('notify_message_record')->once()->ordered()
+            ->andReturnNull();
 
         $this->sut->recordEmail('a@example.com', [], 'id', null, null);
     }
@@ -117,9 +119,9 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
     public function testFailedInsertRollsBackSavepoint(): void
     {
         $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(true);
-        $this->conn->shouldReceive('createSavepoint')->with('notify_message_record')->once();
+        $this->conn->shouldReceive('createSavepoint')->with('notify_message_record')->once()->andReturnNull();
         $this->conn->shouldReceive('insert')->once()->andThrow(new \RuntimeException('boom'));
-        $this->conn->shouldReceive('rollbackSavepoint')->with('notify_message_record')->once();
+        $this->conn->shouldReceive('rollbackSavepoint')->with('notify_message_record')->once()->andReturnNull();
         $this->conn->shouldNotReceive('releaseSavepoint');
 
         $this->expectException(\RuntimeException::class);

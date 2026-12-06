@@ -72,13 +72,15 @@ final class AnswersSummaryGeneratorTest extends MockeryTestCase
             ->with($this->answersSummary, $this->irhpApplication, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->defaultAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($this->answersSummary, $this->irhpApplication, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->answersSummary,
@@ -97,13 +99,15 @@ final class AnswersSummaryGeneratorTest extends MockeryTestCase
             ->with($this->answersSummary, $this->irhpApplication, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->customRowsAdderForType2->shouldReceive('addRows')
             ->with($this->answersSummary, $this->irhpApplication, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->answersSummary,

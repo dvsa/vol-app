@@ -114,11 +114,13 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(Withdraw::class, ['id' => 123], new Result());
@@ -206,11 +208,13 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(Withdraw::class, ['id' => 123], new Result());
@@ -286,11 +290,13 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
             ->setLicenceType(new \Dvsa\Olcs\Api\Entity\System\RefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL));
 
         $this->repoMap['Application']->expects('fetchById')->with(532)->andReturn($application);
-        $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class));
+        $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(
@@ -344,11 +350,13 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
         $application->setPublicationLinks($publicationLinks);
 
         $this->repoMap['Application']->expects('fetchById')->with(532)->andReturn($application);
-        $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class));
+        $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(
@@ -409,11 +417,13 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(CeaseGoodsDiscsForApplication::class, ['application' => 1], new Result());
@@ -459,7 +469,8 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $feeEntity = m::mock(Fee::class);
         $feeEntity->expects('getFeeType')->withNoArgs()->andReturn(
@@ -476,6 +487,7 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(CeaseGoodsDiscsForApplication::class, ['application' => 1], new Result());

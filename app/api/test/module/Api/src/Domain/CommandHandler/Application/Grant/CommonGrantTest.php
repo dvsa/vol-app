@@ -192,7 +192,7 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
         $licence->expects('isRestricted')->withNoArgs()->andReturn(true);
-        $licence->shouldReceive('setEstablishmentCd')->once()->with(null);
+        $licence->shouldReceive('setEstablishmentCd')->once()->with(null)->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
@@ -205,7 +205,8 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CancelAllInterimFees');
@@ -259,7 +260,7 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
         $licence->expects('isRestricted')->withNoArgs()->andReturn(true);
-        $licence->shouldReceive('setEstablishmentCd')->once()->with(null);
+        $licence->shouldReceive('setEstablishmentCd')->once()->with(null)->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
@@ -271,7 +272,8 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CancelAllInterimFees');

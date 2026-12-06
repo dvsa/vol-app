@@ -32,7 +32,8 @@ final class AvailableCountriesTest extends TestCase
             ->andReturnSelf()
             ->shouldReceive('setValue')
             ->with($expectedValue)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $availableCountries = new AvailableCountries();
 

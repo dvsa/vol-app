@@ -120,7 +120,8 @@ final class GenerateSlaTargetDateTest extends AbstractCommandHandlerTestCase
             ->with($params[$entityParam])
             ->andReturn($entity)
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $sla1 = m::mock(SlaEntity::class)->makePartial();
         $sla1->setId(1);

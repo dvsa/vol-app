@@ -97,7 +97,8 @@ final class LicenceTest extends AbstractDataServiceTestCase
 
         $this->flashMessengerHelper->shouldReceive('addErrorMessage')
             ->with('unknown-error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertEquals([], $this->sut->fetchLicenceListData());
     }

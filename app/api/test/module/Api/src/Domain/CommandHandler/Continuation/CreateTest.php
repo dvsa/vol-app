@@ -107,7 +107,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('createContinuationDetails')
             ->with([2 => 333], false, ContinuationDetailEntity::STATUS_PREPARED, 11)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [

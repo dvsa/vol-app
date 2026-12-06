@@ -98,7 +98,8 @@ final class WithdrawBusRegTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

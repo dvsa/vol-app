@@ -51,12 +51,14 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         $answerWriter = m::mock(AnswerWriter::class);
         $answerWriter->shouldReceive('write')
             ->with($irhpApplicationEntity, $permitsRequired)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $feeCreator = m::mock(FeeCreator::class);
         $feeCreator->shouldReceive('create')
             ->with($irhpApplicationEntity, $permitsRequired)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $noOfPermitsAnswerSaver = new NoOfPermitsAnswerSaver(
             $genericAnswerFetcher,

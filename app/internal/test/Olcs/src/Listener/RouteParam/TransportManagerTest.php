@@ -42,7 +42,8 @@ final class TransportManagerTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onTransportManager';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($eventManager);
     }
@@ -85,7 +86,7 @@ final class TransportManagerTest extends MockeryTestCase
         $mockCheckRepute->shouldReceive('setVisible')->with(true)->andReturnSelf();
 
         $mockDetailsReview = m::mock(PageMvc::class);
-        $mockDetailsReview->expects('setVisible')->with(true);
+        $mockDetailsReview->expects('setVisible')->with(true)->andReturnNull();
 
         $sidebarNav = m::mock(Navigation::class);
         $sidebarNav->expects('findById')
@@ -101,6 +102,7 @@ final class TransportManagerTest extends MockeryTestCase
                 m::mock(PageMvc::class)
                     ->expects('setVisible')
                     ->with(false)
+                    ->andReturnNull()
                     ->getMock()
             );
         $sidebarNav->expects('findById')
@@ -109,6 +111,7 @@ final class TransportManagerTest extends MockeryTestCase
                 m::mock(PageMvc::class)
                     ->expects('setVisible')
                     ->with(false)
+                    ->andReturnNull()
                     ->getMock()
             );
         $sidebarNav->expects('findById')
@@ -117,6 +120,7 @@ final class TransportManagerTest extends MockeryTestCase
                 m::mock(PageMvc::class)
                     ->expects('setVisible')
                     ->with(false)
+                    ->andReturnNull()
                     ->getMock()
             );
         $sidebarNav->expects('findById')
@@ -125,18 +129,19 @@ final class TransportManagerTest extends MockeryTestCase
                 m::mock(PageMvc::class)
                     ->expects('setVisible')
                     ->with(false)
+                    ->andReturnNull()
                     ->getMock()
             );
 
         $this->setupGetTransportManager($sut, $isInternalEdit, $tm);
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->expects('set')->with($tm);
+        $mockContainer->expects('set')->with($tm)->andReturnNull();
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
-            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->getMock()
+            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
@@ -182,12 +187,12 @@ final class TransportManagerTest extends MockeryTestCase
         $this->setupGetTransportManager($sut, $isInternalEdit, $tm);
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->expects('set')->with($tm);
+        $mockContainer->expects('set')->with($tm)->andReturnNull();
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
-            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->getMock()
+            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
@@ -207,6 +212,7 @@ final class TransportManagerTest extends MockeryTestCase
                 m::mock(PageMvc::class)
                     ->expects('setVisible')
                     ->with(false)
+                    ->andReturnNull()
                     ->getMock()
             );
         $sidebarNav->expects('findById')
@@ -215,6 +221,7 @@ final class TransportManagerTest extends MockeryTestCase
                 m::mock(PageMvc::class)
                     ->expects('setVisible')
                     ->with(false)
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -264,6 +271,7 @@ final class TransportManagerTest extends MockeryTestCase
                 m::mock(PageMvc::class)
                     ->expects('setVisible')
                     ->with(false)
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -275,12 +283,12 @@ final class TransportManagerTest extends MockeryTestCase
         $this->setupGetTransportManager($sut, $isInternalEdit, $tm);
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->expects('set')->with($tm);
+        $mockContainer->expects('set')->with($tm)->andReturnNull();
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
-            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->getMock()
+            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);

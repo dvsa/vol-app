@@ -39,16 +39,17 @@ final class XmlStructureInputFactoryTest extends TestCase
 
         $mockXsdValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
         $mockXsdValidator->shouldReceive('setXsd')->once()
-            ->with('http://www.transxchange.org.uk/schema/' . $schemaVersion . '/TransXChange_registration.xsd');
+            ->with('http://www.transxchange.org.uk/schema/' . $schemaVersion . '/TransXChange_registration.xsd')
+            ->andReturnNull();
 
         if ($fallbackSchemaVersion !== null) {
             $config['ebsr']['transxchange_fallback_schema_version'] = $fallbackSchemaVersion;
             $mockXsdValidator->expects('setFallbackXsd')->with(
                 'http://www.transxchange.org.uk/schema/' . $fallbackSchemaVersion . '/TransXChange_registration.xsd'
-            );
+            )->andReturnNull();
         }
-        $mockXsdValidator->shouldReceive('setMaxErrors')->once()->with($maxSchemaErrors);
-        $mockXsdValidator->shouldReceive('setXmlMessageExclude')->once()->with($xmlMessageExclude);
+        $mockXsdValidator->shouldReceive('setMaxErrors')->once()->with($maxSchemaErrors)->andReturnNull();
+        $mockXsdValidator->shouldReceive('setXmlMessageExclude')->once()->with($xmlMessageExclude)->andReturnNull();
 
         $mockFilter = m::mock(\Laminas\Filter\AbstractFilter::class);
         $mockValidator = m::mock(\Laminas\Validator\AbstractValidator::class);

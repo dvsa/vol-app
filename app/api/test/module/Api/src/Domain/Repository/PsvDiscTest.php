@@ -109,8 +109,8 @@ final class PsvDiscTest extends RepositoryTestCase
     public function testSetIsPrintingOffAndAssignNumbers(): void
     {
         $query = m::mock();
-        $query->expects('execute')->with(['id' => 1, 'discNo' => 634]);
-        $query->expects('execute')->with(['id' => 32, 'discNo' => 635]);
+        $query->expects('execute')->with(['id' => 1, 'discNo' => 634])->andReturnNull();
+        $query->expects('execute')->with(['id' => 32, 'discNo' => 635])->andReturnNull();
 
         $this->dbQueryService->shouldReceive('get')
             ->with('Discs\PsvDiscsSetIsPrintingOffAndDiscNo')->twice()

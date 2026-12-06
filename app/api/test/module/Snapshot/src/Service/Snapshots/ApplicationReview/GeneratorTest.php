@@ -146,7 +146,8 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->niTranslation->shouldReceive('setLocaleForNiFlag')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
         $sections = [
             'vehicles' => 'bar',
@@ -246,7 +247,8 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->niTranslation->shouldReceive('setLocaleForNiFlag')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
         $this->sectionAccessService->expects('getAccessibleSections')
             ->with($this->application)
@@ -348,7 +350,8 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->niTranslation->shouldReceive('setLocaleForNiFlag')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
         $this->sectionAccessService->expects('getAccessibleSections')
             ->with($this->application)
@@ -430,7 +433,7 @@ final class GeneratorTest extends MockeryTestCase
                 }
             );
 
-        $this->niTranslation->shouldReceive('setLocaleForNiFlag')->once()->with('Y');
+        $this->niTranslation->shouldReceive('setLocaleForNiFlag')->once()->with('Y')->andReturnNull();
 
         $this->sectionAccessService->expects('getAccessibleSections')
             ->with($this->application)

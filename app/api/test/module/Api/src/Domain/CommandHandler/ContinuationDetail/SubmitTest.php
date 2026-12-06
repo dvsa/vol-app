@@ -60,7 +60,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(154, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
             ->with(654)->once()->andReturn(['FEE 1']);
@@ -94,7 +94,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(154, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
             ->with(654)->once()->andReturn(['FEE 1']);
@@ -131,7 +131,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(154, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
             ->with(654)->once()->andReturn([]);
@@ -175,7 +175,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(154, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
             ->with(654)->once()->andReturn([]);

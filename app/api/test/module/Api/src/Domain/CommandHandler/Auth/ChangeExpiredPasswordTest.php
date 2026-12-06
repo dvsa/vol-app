@@ -76,7 +76,8 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
 
         $mockUser = m::mock(UserEntity::class);
         $mockUser->shouldReceive('setLastLoginAt')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUserRepo->expects('fetchByLoginId')->with('username')->andReturn([$mockUser]);
 

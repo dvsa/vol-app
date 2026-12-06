@@ -79,11 +79,11 @@ final class FinancialEvidenceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->expects('attach');
+        $validatorChain->expects('attach')->andReturnNull();
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();
-        $inputFilter->shouldReceive('setRequired')->with(false)->twice();
+        $inputFilter->shouldReceive('setRequired')->with(false)->twice()->andReturnNull();
         $inputFilter->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
         $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
@@ -103,6 +103,7 @@ final class FinancialEvidenceTest extends MockeryTestCase
                         ->shouldReceive('setName')
                         ->with('uploadNow')
                         ->once()
+                        ->andReturnNull()
                         ->getMock()
                     )
                     ->once()
@@ -113,12 +114,14 @@ final class FinancialEvidenceTest extends MockeryTestCase
                             ->shouldReceive('setName')
                             ->with('uploadNow')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
                     ->shouldReceive('setOption')
                     ->with('hint', 'BAR')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once();
@@ -128,7 +131,8 @@ final class FinancialEvidenceTest extends MockeryTestCase
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->with($mockForm, 'evidence->uploadNow')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = $this->sut->getForm($request);
 

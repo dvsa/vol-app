@@ -155,7 +155,7 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLinkMock)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class))->once();
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -249,7 +249,7 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
             ->with(m::type(UnpublishedPiQry::class))->times(5)
             ->andReturn($publicationLinkMock)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class))->times(3);
+            ->with(m::type(PublicationLinkEntity::class))->times(3)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -320,7 +320,7 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
             ->with(m::type(UnpublishedPiQry::class))
             ->andReturn($publicationLinkMock)
             ->shouldReceive('delete')
-            ->with(m::type(PublicationLinkEntity::class))->once();
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

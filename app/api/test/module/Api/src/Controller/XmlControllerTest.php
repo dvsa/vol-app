@@ -106,7 +106,7 @@ final class XmlControllerTest extends TestCase
         $mockSl = m::mock(PluginManager::class);
         $mockSl->expects('get')->with('response', null)->andReturn($mockResponse);
         $mockSl->expects('get')->with('params', null)->andReturn($mockParams);
-        $mockSl->shouldReceive('setController')->times(3);
+        $mockSl->shouldReceive('setController')->times(3)->andReturnNull();
 
         return $mockSl;
     }

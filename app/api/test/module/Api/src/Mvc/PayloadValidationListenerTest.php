@@ -35,7 +35,8 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $mockEventManager = m::mock(EventManagerInterface::class);
         $mockEventManager->shouldReceive('attach')
             ->once()
-            ->with(MvcEvent::EVENT_ROUTE, m::type(\Closure::class), 1);
+            ->with(MvcEvent::EVENT_ROUTE, m::type(\Closure::class), 1)
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }

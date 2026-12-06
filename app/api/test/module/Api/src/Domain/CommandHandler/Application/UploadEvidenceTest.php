@@ -243,12 +243,15 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setAdPlaced')
             ->with(ApplicationOperatingCentreEntity::AD_UPLOAD_NOW)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAdPlacedIn')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAdPlacedDate')
             ->with('2017-01-02')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $documentCollection = new ArrayCollection([]);
@@ -312,7 +315,8 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('save')
             ->with($mockOperatingCentre)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [],
@@ -353,12 +357,15 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setAdPlaced')
             ->with(ApplicationOperatingCentreEntity::AD_UPLOAD_NOW)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAdPlacedIn')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAdPlacedDate')
             ->with('2017-01-02')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $documentCollection = new ArrayCollection([]);
@@ -401,7 +408,8 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('save')
             ->with($mockOperatingCentre)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [],

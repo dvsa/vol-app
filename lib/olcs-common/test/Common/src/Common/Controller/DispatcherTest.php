@@ -53,8 +53,8 @@ final class DispatcherTest extends MockeryTestCase
     public function testCallActionNotCallable(): void
     {
         $this->routeMatch->expects('getParam')->with('action')->andReturn('private');
-        $this->routeMatch->expects('setParam')->with('action', 'not-found');
-        $this->mvcEvent->expects('setError')->with(Application::ERROR_CONTROLLER_CANNOT_DISPATCH);
+        $this->routeMatch->expects('setParam')->with('action', 'not-found')->andReturnNull();
+        $this->mvcEvent->expects('setError')->with(Application::ERROR_CONTROLLER_CANNOT_DISPATCH)->andReturnNull();
         $this->mvcEvent->expects('getResponse')->withNoArgs()->twice()->andReturn($this->response);
         $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->twice()->andReturn($this->routeMatch);
 
@@ -70,8 +70,8 @@ final class DispatcherTest extends MockeryTestCase
     public function testCallActionWithNoAction(): void
     {
         $this->routeMatch->expects('getParam')->with('action')->andReturnNull();
-        $this->routeMatch->expects('setParam')->with('action', 'not-found');
-        $this->mvcEvent->expects('setError')->with(Application::ERROR_CONTROLLER_CANNOT_DISPATCH);
+        $this->routeMatch->expects('setParam')->with('action', 'not-found')->andReturnNull();
+        $this->mvcEvent->expects('setError')->with(Application::ERROR_CONTROLLER_CANNOT_DISPATCH)->andReturnNull();
         $this->mvcEvent->expects('getResponse')->withNoArgs()->twice()->andReturn($this->response);
         $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->twice()->andReturn($this->routeMatch);
 

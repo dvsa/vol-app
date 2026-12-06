@@ -84,7 +84,8 @@ final class CreateVehicleListDocumentTest extends AbstractCommandHandlerTestCase
             ->andReturn($document)
             ->shouldReceive('save')
             ->once()
-            ->with($document);
+            ->with($document)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

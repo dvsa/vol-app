@@ -61,8 +61,9 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
             'id-1',
             null,
             null
-        );
-        $this->recorder->shouldReceive('recordEmail')->once()->with('second@example.com', m::type('array'), 'id-2', null, null);
+        )->andReturnNull();
+        $this->recorder->shouldReceive('recordEmail')->once()->with('second@example.com', m::type('array'), 'id-2', null, null)
+            ->andReturnNull();
 
         $this->sut->send($email);
     }
@@ -78,7 +79,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
             'id-1',
             null,
             null
-        );
+        )->andReturnNull();
 
         $this->sut->send($email);
     }
@@ -89,14 +90,15 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         $email->addCc('cc@example.com');
         $this->notifyClient->shouldReceive('sendEmail')->twice()->andReturn(['id' => 'id-1'], ['id' => 'id-2']);
 
-        $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', m::type('array'), 'id-1', null, null);
+        $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', m::type('array'), 'id-1', null, null)
+            ->andReturnNull();
         $this->recorder->shouldReceive('recordEmail')->once()->with(
             'cc@example.com',
             m::on(fn($c) => !isset($c['redirectedTo'])),
             'id-2',
             null,
             null
-        );
+        )->andReturnNull();
 
         $this->sut->send($email);
     }
@@ -115,8 +117,10 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
             }
         );
 
-        $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', m::type('array'), null, '400', 'bad address');
-        $this->recorder->shouldReceive('recordEmail')->once()->with('second@example.com', m::type('array'), 'id-2', null, null);
+        $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', m::type('array'), null, '400', 'bad address')
+            ->andReturnNull();
+        $this->recorder->shouldReceive('recordEmail')->once()->with('second@example.com', m::type('array'), 'id-2', null, null)
+            ->andReturnNull();
 
         $this->sut->send($email);
     }

@@ -52,19 +52,23 @@ final class VariationBusinessDetailsTest extends MockeryTestCase
         // Expectations
         $mockApplicationFormService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->fh->shouldReceive('remove')
             ->with($form, 'allow-email')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($form, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->sut->alterForm($form, $params);
     }

@@ -60,7 +60,7 @@ final class CreateTxcInboxTest extends AbstractCommandHandlerTestCase
         $busReg->shouldReceive('getLocalAuthoritys')->withNoArgs()->once()->andReturn($localAuthorities);
         $busReg->shouldReceive('isFromEbsr')->withNoArgs()->twice()->andReturn(true);
         $busReg->shouldReceive('getVariationNo')->withNoArgs()->twice()->andReturn(123456);
-        $busReg->shouldReceive('setTxcInboxs')->once()->with(m::type(ArrayCollection::class));
+        $busReg->shouldReceive('setTxcInboxs')->once()->with(m::type(ArrayCollection::class))->andReturnNull();
 
         $command = Cmd::create(['id' => $busRegId]);
 
@@ -70,7 +70,8 @@ final class CreateTxcInboxTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Bus']->shouldReceive('save')
             ->once()
-            ->with(m::type(BusRegEntity::class));
+            ->with(m::type(BusRegEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

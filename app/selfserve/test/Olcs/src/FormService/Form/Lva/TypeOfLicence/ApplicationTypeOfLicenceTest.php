@@ -52,6 +52,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
                     ->shouldReceive('setLabel')
                     ->with('lva.external.save_and_continue.button')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
                 )
                 ->once()
@@ -67,6 +68,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->save')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->fsm->shouldReceive('get')
@@ -77,6 +79,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
                 ->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();

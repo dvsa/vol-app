@@ -87,7 +87,8 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,
@@ -148,7 +149,8 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://internal/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

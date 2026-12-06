@@ -60,7 +60,8 @@ final class CheckedValueUpdaterTest extends MockeryTestCase
             ->andReturn(true);
         $this->checkableApplication->shouldReceive('updateChecked')
             ->with($checked)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->checkedValueUpdater->updateIfRequired($this->checkableApplication, $checked);
     }
@@ -74,20 +75,23 @@ final class CheckedValueUpdaterTest extends MockeryTestCase
             ->with('Y')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->taskRepo->shouldReceive('save')
             ->with($task)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->checkableApplication->expects('requiresPreAllocationCheck')
             ->withNoArgs()
             ->andReturn(true);
         $this->checkableApplication->shouldReceive('updateChecked')
             ->with($checked)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->checkableApplication->expects('fetchOpenSubmissionTask')
             ->withNoArgs()
             ->andReturn($task);
@@ -104,7 +108,8 @@ final class CheckedValueUpdaterTest extends MockeryTestCase
             ->andReturn(true);
         $this->checkableApplication->shouldReceive('updateChecked')
             ->with($checked)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->checkableApplication->expects('fetchOpenSubmissionTask')
             ->withNoArgs()
             ->andReturn(null);

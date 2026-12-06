@@ -45,6 +45,7 @@ final class DeleteTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with('tp')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

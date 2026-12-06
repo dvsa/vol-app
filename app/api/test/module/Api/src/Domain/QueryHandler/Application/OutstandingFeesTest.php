@@ -79,6 +79,7 @@ final class OutstandingFeesTest extends QueryHandlerTestCase
         return m::mock()
             ->expects('serialize')
             ->with([0 => 'licence', 'feeTransactions' => ['transaction'], 'feeType' => ['feeType']])
+            ->andReturnNull()
             ->getMock();
     }
 }

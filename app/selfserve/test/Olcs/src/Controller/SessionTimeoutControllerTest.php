@@ -149,6 +149,7 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($identity);
         $this->identityProviderMock->expects('clearSession')
-            ->withNoArgs();
+            ->withNoArgs()
+            ->andReturnNull();
     }
 }

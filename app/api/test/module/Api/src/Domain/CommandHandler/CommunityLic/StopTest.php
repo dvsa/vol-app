@@ -103,6 +103,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->with(
                 $this->refData[CommunityLicEntity::STATUS_SUSPENDED]
             )
+            ->andReturnNull()
             ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -139,6 +140,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with(m::type(CommunityLicEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $communityLicSuspension = null;
@@ -223,6 +225,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
                 $this->refData[CommunityLicEntity::STATUS_SUSPENDED]
             )
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -259,6 +262,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with(m::type(CommunityLicEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $communityLicSuspension = null;
@@ -341,6 +345,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
                 $this->refData[CommunityLicEntity::STATUS_WITHDRAWN]
             )
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockLicence = m::mock()
@@ -364,6 +369,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with(m::type(CommunityLicEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $communityLicWithdrawal = null;

@@ -31,7 +31,7 @@ final class GetListTest extends QueryHandlerTestCase
 
         $mockRule = m::mock(Entity\Task\TaskAllocationRule::class)
             ->shouldReceive('getUser')->withNoArgs()->once()->andReturn($mockUser)
-            ->shouldReceive('setUser')->with(null)->once()
+            ->shouldReceive('setUser')->with(null)->once()->andReturnNull()
             //
             ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->once()
@@ -67,7 +67,7 @@ final class GetListTest extends QueryHandlerTestCase
             //
             ->shouldReceive('fetchCount')->with($query)->once()->andReturn(1)
             ->shouldReceive('hasRows')->with($query)->once()->andReturn(true)
-            ->shouldReceive('disableSoftDeleteable')->withNoArgs()->once();
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()->once()->andReturnNull();
 
         $this->assertSame(
             [

@@ -54,7 +54,8 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $mockApplication = m::mock(Application::class);
         $mockApplication->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->fsm->setService('lva-application', $mockApplication);
 

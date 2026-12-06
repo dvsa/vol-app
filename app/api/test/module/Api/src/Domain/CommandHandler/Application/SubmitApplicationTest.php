@@ -228,7 +228,8 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']
             ->shouldReceive('save')
             ->with($this->mockApp)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedTaskData = [
             'category' => CategoryEntity::CATEGORY_APPLICATION,
@@ -459,7 +460,8 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedTaskData = [
             'category' => CategoryEntity::CATEGORY_APPLICATION,
@@ -592,7 +594,8 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedTaskData = [
             'category' => CategoryEntity::CATEGORY_APPLICATION,
@@ -708,7 +711,8 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         if (!empty($tmaStat)) {
             $this->mockTmaRepo->shouldReceive('fetchStatByAppId')->once()->with(self::APP_ID)->andReturn($tmaStat);
@@ -1092,7 +1096,8 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']
             ->shouldReceive('save')
             ->with($this->mockApp)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         // Expect snapshot to be created
         $snapshotResult = new Result();

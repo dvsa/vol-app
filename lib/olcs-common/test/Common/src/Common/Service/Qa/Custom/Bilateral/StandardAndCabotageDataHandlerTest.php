@@ -75,7 +75,8 @@ final class StandardAndCabotageDataHandlerTest extends MockeryTestCase
         $warningVisibleElement = m::mock(Hidden::class);
         $warningVisibleElement->shouldReceive('setValue')
             ->with($submittedAnswer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionFieldset = m::mock(Fieldset::class);
         $questionFieldset->expects('get')
@@ -88,7 +89,8 @@ final class StandardAndCabotageDataHandlerTest extends MockeryTestCase
 
         $this->warningAdder->shouldReceive('add')
             ->with($questionFieldset, 'qanda.bilaterals.standard-and-cabotage.warning')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->standardAndCabotageDataHandler->setData($this->qaForm);
     }

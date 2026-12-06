@@ -83,18 +83,19 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     ->andReturn($id)
 
                     ->shouldReceive('setProhibitionDate')
-                    ->with(m::type(\DateTime::class))->once()
+                    ->with(m::type(\DateTime::class))->once()->andReturnNull()
 
                     ->shouldReceive('setClearedDate')
-                    ->with(m::type(\DateTime::class))->once()
+                    ->with(m::type(\DateTime::class))->once()->andReturnNull()
 
                     ->shouldReceive('setIsTrailer')
-                    ->with("N")->once()
+                    ->with("N")->once()->andReturnNull()
 
                     ->getMock()
             )
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

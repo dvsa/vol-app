@@ -61,7 +61,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['FeatureToggle']
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(FeatureToggleEntity::class));
+            ->with(m::type(FeatureToggleEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

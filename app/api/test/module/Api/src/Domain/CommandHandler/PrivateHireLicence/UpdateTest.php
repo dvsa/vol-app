@@ -171,9 +171,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AddressHelperService::class]->shouldReceive('fetchTrafficAreaByPostcodeOrUprn')
             ->with('S1 4QT')->once()->andReturn($trafficArea);
 
-        $this->repoMap['PrivateHireLicence']->shouldReceive('save')->once();
+        $this->repoMap['PrivateHireLicence']->shouldReceive('save')->once()->andReturnNull();
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')->once();
+        $this->repoMap['ContactDetails']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
@@ -230,9 +230,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AddressHelperService::class]->shouldReceive('fetchTrafficAreaByPostcodeOrUprn')
             ->with('S1 4QT')->once()->andReturn($trafficArea1);
 
-        $this->repoMap['PrivateHireLicence']->shouldReceive('save')->once();
+        $this->repoMap['PrivateHireLicence']->shouldReceive('save')->once()->andReturnNull();
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')->once();
+        $this->repoMap['ContactDetails']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->with(Permission::SELFSERVE_USER, null)

@@ -206,7 +206,8 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->mockAuthAdapter
             ->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -289,7 +290,8 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ->andReturn($data['contactDetails']);
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
-            ->times($eventHistoryTimes);
+            ->times($eventHistoryTimes)
+            ->andReturnNull();
 
         /** @var UserEntity $savedUser */
         $savedUser = null;
@@ -311,7 +313,8 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->mockAuthAdapter
             ->shouldReceive('changeAttribute')
             ->with('login_id', 'email', $existingEmail)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedUserCacheClear([$userId]);
         $result = $this->sut->handleCommand($command);

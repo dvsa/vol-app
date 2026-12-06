@@ -50,7 +50,7 @@ final class VerifyOtpTest extends AbstractCommandHandlerTestCase
         $this->repoMap['RetrievalOtp']->shouldReceive('fetchLatestActive')->once()->andReturn($otp);
         $this->repoMap['RetrievalOtp']->shouldReceive('claimAttempt')->with(1)->once()->andReturn(4);
         $this->repoMap['RetrievalOtp']->shouldReceive('consume')->with(1, m::type(\DateTime::class))->once()->andReturn(true);
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(VerifyOtpCmd::create(['token' => 'tok', 'code' => '123456', 'ip' => '1.2.3.4']));
 
@@ -69,7 +69,7 @@ final class VerifyOtpTest extends AbstractCommandHandlerTestCase
         $this->repoMap['RetrievalOtp']->expects('fetchLatestActive')->andReturn($otp);
         $this->repoMap['RetrievalOtp']->shouldReceive('claimAttempt')->with(1)->once()->andReturn(4);
         $this->repoMap['RetrievalOtp']->shouldReceive('consume')->never();
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(VerifyOtpCmd::create(['token' => 'tok', 'code' => '999999', 'ip' => '1.2.3.4']));
 
@@ -89,7 +89,7 @@ final class VerifyOtpTest extends AbstractCommandHandlerTestCase
         // No attempt slot left → the code is never verified and cannot be consumed.
         $this->repoMap['RetrievalOtp']->shouldReceive('claimAttempt')->with(1)->once()->andReturn(-1);
         $this->repoMap['RetrievalOtp']->shouldReceive('consume')->never();
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(VerifyOtpCmd::create(['token' => 'tok', 'code' => 'wrong!', 'ip' => '1.2.3.4']));
 

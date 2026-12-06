@@ -46,20 +46,21 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $formActions->expects('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify');
+        $formActions->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(Form::class);
 
         $this->mockVariationService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $form->shouldReceive('has')->with('form-actions')->times(4)->andReturn(true);
         $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
@@ -83,11 +84,11 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $formActions->shouldReceive('get->setValue')
             ->once()
@@ -97,7 +98,8 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $this->mockVariationService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
         $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
@@ -122,11 +124,11 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $formActions->shouldReceive('get->setValue')
             ->once()
@@ -136,7 +138,8 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $this->mockVariationService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
         $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
@@ -147,7 +150,8 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $this->peopleLvaService->shouldReceive('lockPersonForm')
             ->once()
-            ->with($form, 'bar');
+            ->with($form, 'bar')
+            ->andReturnNull();
 
         $this->sut->getForm($params);
     }

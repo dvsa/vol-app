@@ -35,7 +35,7 @@ final class DeleteEntitiesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['SystemParameter']->shouldReceive('getDisableDataRetentionDelete')
             ->with()->once()->andReturn(false);
         $this->repoMap['SystemParameter']->shouldReceive('getSystemDataRetentionUser')->with()->once()->andReturn(34);
-        $this->repoMap['DataRetention']->shouldReceive('runCleanupProc')->with(9, 34)->once();
+        $this->repoMap['DataRetention']->shouldReceive('runCleanupProc')->with(9, 34)->once()->andReturnNull();
         $this->repoMap['Queue']->shouldReceive('isItemTypeQueued')->with(Queue::TYPE_REMOVE_DELETED_DOCUMENTS)->once()
             ->andReturn(true);
 
@@ -70,7 +70,7 @@ final class DeleteEntitiesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['SystemParameter']->shouldReceive('getDisableDataRetentionDelete')
             ->with()->once()->andReturn(false);
         $this->repoMap['SystemParameter']->shouldReceive('getSystemDataRetentionUser')->with()->once()->andReturn(34);
-        $this->repoMap['DataRetention']->shouldReceive('runCleanupProc')->with(9, 34)->once();
+        $this->repoMap['DataRetention']->shouldReceive('runCleanupProc')->with(9, 34)->once()->andReturnNull();
         $this->repoMap['Queue']->shouldReceive('isItemTypeQueued')->with(Queue::TYPE_REMOVE_DELETED_DOCUMENTS)->once()
             ->andReturn(false);
 
@@ -98,7 +98,7 @@ final class DeleteEntitiesTest extends AbstractCommandHandlerTestCase
             ->with()->once()->andReturn(false);
         $this->repoMap['SystemParameter']->shouldReceive('getDataRetentionDeleteLimit')->with()->once()->andReturn(54);
         $this->repoMap['SystemParameter']->shouldReceive('getSystemDataRetentionUser')->with()->once()->andReturn(34);
-        $this->repoMap['DataRetention']->shouldReceive('runCleanupProc')->with(54, 34)->once();
+        $this->repoMap['DataRetention']->shouldReceive('runCleanupProc')->with(54, 34)->once()->andReturnNull();
         $this->repoMap['Queue']->shouldReceive('isItemTypeQueued')->with(Queue::TYPE_REMOVE_DELETED_DOCUMENTS)->once()
             ->andReturn(true);
 

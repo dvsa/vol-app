@@ -78,7 +78,8 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
             ->with($qaContext1, $postData)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep1 = m::mock(SupplementedApplicationStep::class);
         $supplementedApplicationStep1->expects('getFormControlStrategy')->withNoArgs()
@@ -102,7 +103,8 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
             ->with($qaContext2, $postData)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep2 = m::mock(SupplementedApplicationStep::class);
         $supplementedApplicationStep2->expects('getFormControlStrategy')->withNoArgs()
@@ -143,7 +145,8 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

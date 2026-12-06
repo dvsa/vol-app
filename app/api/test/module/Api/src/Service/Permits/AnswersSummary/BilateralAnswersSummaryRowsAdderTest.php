@@ -38,7 +38,8 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
             ->with($countryNamesAnswersSummaryRow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication1CountryName = 'Hungary';
         $irhpPermitApplication1CountryNameFormatted = 'Hungary formatted';
@@ -118,34 +119,40 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
             ->with($country1AnswersSummaryRow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $bilateralIpaAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($answersSummary, $irhpPermitApplication1, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $answersSummary->shouldReceive('addRow')
             ->with($country2AnswersSummaryRow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $bilateralIpaAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($answersSummary, $irhpPermitApplication2, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $answersSummary->shouldReceive('addRow')
             ->with($country3AnswersSummaryRow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $bilateralIpaAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($answersSummary, $irhpPermitApplication3, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $bilateralAnswersSummaryRowsAdder = new BilateralAnswersSummaryRowsAdder(
             $answersSummaryRowFactory,

@@ -52,6 +52,7 @@ final class ApplicationTransportManagerTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('markup-lva-tm-video-guidance')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
 

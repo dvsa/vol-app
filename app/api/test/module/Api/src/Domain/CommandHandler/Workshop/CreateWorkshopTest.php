@@ -100,7 +100,7 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
             ->with(123)
             ->andReturn($contactDetails)
             ->shouldReceive('save')
-            ->with($contactDetails)->once();
+            ->with($contactDetails)->once()->andReturnNull();
 
         /** @var WorkshopEntity $savedWorkshop */
         $savedWorkshop = null;
@@ -116,13 +116,16 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(WorkshopEntity::class), EventHistoryTypeEntity::EVENT_CODE_ADD_SAFETY_INSPECTOR)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($contactDetails, EventHistoryTypeEntity::EVENT_CODE_ADD_SAFETY_INSPECTOR, null, $licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($contactDetails->getAddress(), EventHistoryTypeEntity::EVENT_CODE_ADD_SAFETY_INSPECTOR, null, $licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

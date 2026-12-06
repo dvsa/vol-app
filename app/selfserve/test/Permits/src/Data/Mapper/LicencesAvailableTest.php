@@ -60,7 +60,7 @@ final class LicencesAvailableTest extends TestCase
         ];
 
         $mockRadio = m::mock(Radio::class);
-        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions);
+        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions)->andReturnNull();
 
         $mockRadioVertical = m::mock(Fieldset::class);
         $mockRadioVertical->shouldReceive('get')->once()->with('licence')->andReturn($mockRadio);
@@ -144,7 +144,7 @@ final class LicencesAvailableTest extends TestCase
         ];
 
         $mockRadio = m::mock(Radio::class);
-        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions);
+        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions)->andReturnNull();
 
         $mockRadioVertical = m::mock(Fieldset::class);
         $mockRadioVertical->shouldReceive('get')->once()->with('licence')->andReturn($mockRadio);
@@ -216,7 +216,7 @@ final class LicencesAvailableTest extends TestCase
         $outputData['warning'] = 'permits.irhp.bilateral.already-applied';
 
         $mockRadio = m::mock(Radio::class);
-        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions);
+        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions)->andReturnNull();
 
         $mockRadioVertical = m::mock(Fieldset::class);
         $mockRadioVertical->shouldReceive('get')->once()->with('licence')->andReturn($mockRadio);

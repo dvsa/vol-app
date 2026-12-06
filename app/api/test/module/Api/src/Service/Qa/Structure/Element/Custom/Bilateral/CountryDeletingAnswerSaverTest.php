@@ -70,7 +70,8 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, self::YES_VALUE)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertNull(
             $this->countryDeletingAnswerSaver->save($this->qaContext, self::POST_DATA, self::YES_VALUE)

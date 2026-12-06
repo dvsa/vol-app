@@ -61,7 +61,8 @@ final class IsValidBasedWarningAdderTest extends MockeryTestCase
         $warningVisibleElement = m::mock(Hidden::class);
         $warningVisibleElement->shouldReceive('setValue')
             ->with(1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionFieldset = m::mock(Fieldset::class);
         $questionFieldset->expects('get')
@@ -70,7 +71,8 @@ final class IsValidBasedWarningAdderTest extends MockeryTestCase
 
         $this->warningAdder->shouldReceive('add')
             ->with($questionFieldset, self::WARNING_KEY, self::PRIORITY)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->qaForm->expects('getQuestionFieldset')->withNoArgs()
             ->andReturn($questionFieldset);

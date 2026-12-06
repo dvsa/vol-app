@@ -76,7 +76,8 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
-            ->times(count($associatedOperatingCentres));
+            ->times(count($associatedOperatingCentres))
+            ->andReturnNull();
 
         $application->expects('getOperatingCentres')
             ->withNoArgs()
@@ -102,7 +103,8 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
             ->with('Y')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $task2 = m::mock(TaskEntity::class)->makePartial();
         $task2->setIsClosed('Y');
@@ -116,12 +118,14 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['Application']->shouldReceive('delete')
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = new Result();
 

@@ -69,6 +69,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setOption')
                             ->with('shouldEscapeMessages', false)
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -94,6 +95,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                                 . $params['guide']
                             )
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -103,7 +105,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->getMock();
 
         $postcodeInput = m::mock(InputInterface::class);
-        $postcodeInput->shouldReceive('setRequired')->with(false)->once();
+        $postcodeInput->shouldReceive('setRequired')->with(false)->once()->andReturnNull();
 
         // Mock the collection of inputs for searchPostcode
         $inputsCollection = m::mock(CollectionInputFilter::class);
@@ -125,6 +127,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('setValueOptions')
             ->with($this->valueOptions)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $advertisements = m::mock(ElementInterface::class)
@@ -139,15 +142,18 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('markup-lva-oc-ad-upload-later-text')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
             ->shouldReceive('setLabel')
             ->with('lva-operating-centre-radio-label')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setOption')
             ->with('hint', 'lva-operating-centre-radio-hint')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form->shouldReceive('get')
@@ -172,6 +178,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setOption')
                             ->with('shouldEscapeMessages', false)
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -197,6 +204,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                                 . $params['guide']
                             )
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -206,7 +214,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->getMock();
 
         $postcodeInput = m::mock(InputInterface::class);
-        $postcodeInput->shouldReceive('setRequired')->with(false)->once();
+        $postcodeInput->shouldReceive('setRequired')->with(false)->once()->andReturnNull();
 
         // Mock the collection of inputs for searchPostcode
         $inputsCollection = m::mock(CollectionInputFilter::class);
@@ -230,6 +238,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('setValueOptions')
             ->with($this->valueOptions)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $advertisements = m::mock(ElementInterface::class)
@@ -244,15 +253,18 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('markup-lva-oc-ad-upload-later-text')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
             ->shouldReceive('setLabel')
             ->with('lva-operating-centre-radio-label')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setOption')
             ->with('hint', 'lva-operating-centre-radio-hint')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form->shouldReceive('get')

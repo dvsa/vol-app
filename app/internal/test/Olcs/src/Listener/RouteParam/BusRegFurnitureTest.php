@@ -53,7 +53,8 @@ final class BusRegFurnitureTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegFurniture';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -99,6 +100,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with($status)
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -108,6 +110,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                 m::mock()
                 ->shouldReceive('set')->with('<a class="govuk-link" href="">111</a>/route no')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -118,6 +121,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with('org name, Variation 3')
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -128,6 +132,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('licence_bus')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -160,6 +165,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                 ->shouldReceive('__invoke')
                 ->once()
                 ->with('licence/bus', ['licence' => 101], [], true)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();

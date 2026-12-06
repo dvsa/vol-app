@@ -30,6 +30,7 @@ final class ContinuationTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($messages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));

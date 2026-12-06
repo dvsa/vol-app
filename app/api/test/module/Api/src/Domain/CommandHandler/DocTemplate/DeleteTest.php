@@ -49,19 +49,22 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()
-            ->with('DocIdentifier');
+            ->with('DocIdentifier')
+            ->andReturnNull();
 
         $this->repoMap['DocTemplate']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($docTemplate)
             ->shouldReceive('delete')
             ->once()
-            ->with($docTemplate);
+            ->with($docTemplate)
+            ->andReturnNull();
 
         $this->repoMap['Document']
             ->shouldReceive('delete')
             ->once()
-            ->with($document);
+            ->with($document)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -96,12 +99,14 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturn($docTemplate)
             ->shouldReceive('delete')
             ->once()
-            ->with($docTemplate);
+            ->with($docTemplate)
+            ->andReturnNull();
 
         $this->repoMap['Document']
             ->shouldReceive('delete')
             ->once()
-            ->with($document);
+            ->with($document)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -96,11 +96,13 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Task']->shouldReceive('save')
             ->once()
-            ->with($task);
+            ->with($task)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CancelLicenceFees');
@@ -157,7 +159,8 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Task']->shouldReceive('save')->never();
 

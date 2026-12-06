@@ -70,7 +70,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['SiPenalty']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($penaltyEntity);
         $this->repoMap['SiPenalty']->shouldReceive('save')
             ->with(m::type(SiPenaltyEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [

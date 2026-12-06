@@ -108,7 +108,8 @@ final class SendTmUserCreatedTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/' . $uriPart . '/442/transport-managers/details/' . $tmaId . '/edit-details/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

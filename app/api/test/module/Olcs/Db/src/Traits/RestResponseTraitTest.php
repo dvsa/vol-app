@@ -73,11 +73,13 @@ final class RestResponseTraitTest extends \PHPUnit\Framework\TestCase
 
         $mockResponse->shouldReceive('setStatusCode')
             ->once()
-            ->with($expected['code']);
+            ->with($expected['code'])
+            ->andReturnNull();
 
         $mockResponse->shouldReceive('setContent')
             ->once()
-            ->with($expectedContent);
+            ->with($expectedContent)
+            ->andReturnNull();
 
         $mockResponse->expects('getReasonPhrase')->withNoArgs()
             ->andReturn($expected['reasonPhrase']);

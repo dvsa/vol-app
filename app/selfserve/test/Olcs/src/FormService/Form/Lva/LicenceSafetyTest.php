@@ -44,6 +44,7 @@ final class LicenceSafetyTest extends MockeryTestCase
                 ->shouldReceive('setAttribute')
                 ->with('class', 'govuk-button')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->once()
@@ -58,6 +59,7 @@ final class LicenceSafetyTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->getForm();

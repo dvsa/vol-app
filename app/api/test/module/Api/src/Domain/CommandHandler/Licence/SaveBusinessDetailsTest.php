@@ -161,10 +161,10 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
         //  mock organisation entity
         $this->mockOrgEntity
             ->shouldReceive('getVersion')->withNoArgs()->once()->andReturn(self::VERSION + 1)
-            ->shouldReceive('setName')->once()->with('unit_OrgName')
-            ->shouldReceive('setCompanyOrLlpNo')->once()->with('123456798')
-            ->shouldReceive('setAllowEmail')->once()->with('Yes')
-            ->shouldReceive('setNatureOfBusiness')->with('unit_NoB')->once()
+            ->shouldReceive('setName')->once()->with('unit_OrgName')->andReturnNull()
+            ->shouldReceive('setCompanyOrLlpNo')->once()->with('123456798')->andReturnNull()
+            ->shouldReceive('setAllowEmail')->once()->with('Yes')->andReturnNull()
+            ->shouldReceive('setNatureOfBusiness')->with('unit_NoB')->once()->andReturnNull()
             ->shouldReceive('setContactDetails')->with(null)->once()->andReturnUsing(
                 function () {
                 }
@@ -218,7 +218,7 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
         //  mock organisation entity
         $this->mockOrgEntity
             ->shouldReceive('getVersion')->withNoArgs()->once()->andReturn(self::VERSION)
-            ->shouldReceive('setNatureOfBusiness')->once()->with('')
+            ->shouldReceive('setNatureOfBusiness')->once()->with('')->andReturnNull()
             ->shouldReceive('setContactDetails')->never();
 
         //  mock licence repo

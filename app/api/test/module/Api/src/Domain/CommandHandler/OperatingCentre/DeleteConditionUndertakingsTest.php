@@ -115,9 +115,11 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             ->shouldReceive('delete')
             ->with($this->mapReference(ConditionUndertaking::class, 101))
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($this->mapReference(ConditionUndertaking::class, 102))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = Cmd::create($data);
 
@@ -167,9 +169,11 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             ->shouldReceive('delete')
             ->with($this->mapReference(ConditionUndertaking::class, 101))
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($this->mapReference(ConditionUndertaking::class, 102))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = Cmd::create($data);
 

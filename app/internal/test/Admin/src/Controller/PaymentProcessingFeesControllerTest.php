@@ -103,7 +103,7 @@ final class PaymentProcessingFeesControllerTest extends MockeryTestCase
         $this->apiAnswers(true);
 
         $this->flashMessenger->expects('addSuccessMessage')->with('fees.create.success');
-        $this->redirect->expects('toRouteAjax')->with(self::ROUTE, [], ['query' => []]);
+        $this->redirect->expects('toRouteAjax')->with(self::ROUTE, [], ['query' => []])->andReturnNull();
 
         $this->createFee(m::mock(FormInterface::class));
     }

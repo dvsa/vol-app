@@ -42,7 +42,7 @@ final class UpdateAuthSignatureTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 12)
             ->once()->andReturn($application);
-        $this->repoMap['Application']->shouldReceive('save')->with($application)->once();
+        $this->repoMap['Application']->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,

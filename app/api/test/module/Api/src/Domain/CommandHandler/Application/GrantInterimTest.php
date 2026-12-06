@@ -117,7 +117,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchInterimFeesByApplicationId')
             ->with(111, true)
@@ -204,7 +204,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $this->repoMap['Fee']->expects('fetchInterimFeesByApplicationId')
             ->with(111, true)
@@ -290,7 +290,8 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchInterimFeesByApplicationId')
             ->with(111, true)

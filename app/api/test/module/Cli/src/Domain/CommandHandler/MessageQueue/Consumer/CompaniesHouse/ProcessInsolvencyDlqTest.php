@@ -40,11 +40,13 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
 
         $this->repoMap['MessageFailures']
             ->shouldReceive('saveOnFlush')
-            ->times(4);
+            ->times(4)
+            ->andReturnNull();
 
         $this->repoMap['MessageFailures']
             ->shouldReceive('flushAll')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Organisation']
             ->shouldReceive('getByCompanyOrLlpNo')
@@ -80,11 +82,13 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
 
         $this->repoMap['MessageFailures']
             ->shouldReceive('saveOnFlush')
-            ->times(2);
+            ->times(2)
+            ->andReturnNull();
 
         $this->repoMap['MessageFailures']
             ->shouldReceive('flushAll')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Organisation']
             ->shouldReceive('getByCompanyOrLlpNo')->with('0000')
@@ -167,7 +171,8 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
 
         $queueService->shouldReceive('deleteMessage')
             ->with('process_insolvency_dlq_url', 1)
-            ->times(4);
+            ->times(4)
+            ->andReturn([]);
 
         return $queueService;
     }
@@ -241,7 +246,8 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
 
         $queueService->shouldReceive('deleteMessage')
             ->with('process_insolvency_dlq_url', 1)
-            ->times(2);
+            ->times(2)
+            ->andReturn([]);
 
         return $queueService;
     }

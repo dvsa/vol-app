@@ -118,7 +118,8 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -156,7 +157,8 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

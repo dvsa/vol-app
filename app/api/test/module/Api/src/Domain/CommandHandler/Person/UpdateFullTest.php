@@ -66,6 +66,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($person)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $response = $this->sut->handleCommand($command);

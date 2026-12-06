@@ -190,7 +190,8 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['QaApplicationAnswersClearer']->shouldReceive('clear')
             ->with($this->irhpPermitApplicationEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $cmdResult = new Result();
         $cmdResult->addId('irhpPermitApplication', 333);

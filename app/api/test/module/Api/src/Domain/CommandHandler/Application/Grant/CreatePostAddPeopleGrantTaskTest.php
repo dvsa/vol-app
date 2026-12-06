@@ -69,7 +69,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
             ->expects('getApplicationOrganisationPersonsAdded')->withNoArgs()
             ->andReturn($applicationOrganisationPersons);
 
-        $this->commandHandler->expects('handleCommand');
+        $this->commandHandler->expects('handleCommand')->andReturnNull();
 
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
         $this->assertEquals(

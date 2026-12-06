@@ -54,7 +54,8 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
 
         $appService->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $form = $this->sut->getForm([]);
 
@@ -71,14 +72,16 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->with('Lva\TypeOfLicence')
             ->andReturn($mockForm);
 
-        $this->fh->expects('disableElement')->with($mockForm, 'type-of-licence->licence-type->licence-type');
+        $this->fh->expects('disableElement')->with($mockForm, 'type-of-licence->licence-type->licence-type')
+            ->andReturnNull();
 
         $appService = m::mock(Application::class);
         $this->fsm->setService('lva-application', $appService);
 
         $appService->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $form = $this->sut->getForm([]);
 
@@ -99,6 +102,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('setValue')
             ->with($locationValue)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm = m::mock(Form::class)
@@ -118,9 +122,11 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
         $this->fh->shouldReceive('disableElement')
             ->with($mockForm, 'type-of-licence->operator-location')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->with($mockOperatorLocation, $message)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->setAndLockOperatorLocation($mockForm, $location);
@@ -173,6 +179,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
                         ->shouldReceive('setRequired')
                         ->with(false)
                         ->once()
+                        ->andReturnNull()
                         ->getMock()
                     )
                     ->once()
@@ -327,7 +334,8 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
         $ltypSiContentInputFilter = m::mock(InputFilter::class);
         $ltypSiContentInputFilter->shouldReceive('remove')
             ->with('lgv-declaration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $licenceTypeInputFilter = m::mock(InputFilter::class);
         $licenceTypeInputFilter->expects('get')
@@ -437,7 +445,8 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
         $licenceTypeInputFilter = m::mock(InputFilter::class);
         $licenceTypeInputFilter->shouldReceive('remove')
             ->with('ltyp_siContent')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $typeOfLicenceInputFilter = m::mock(InputFilter::class);
         $typeOfLicenceInputFilter->expects('get')

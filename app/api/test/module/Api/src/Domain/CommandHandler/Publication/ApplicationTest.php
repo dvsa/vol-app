@@ -114,7 +114,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLink)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class))->once();
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -164,7 +164,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLink)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class))->once();
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -218,7 +218,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLink)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class))->once();
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -272,7 +272,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLink)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class))->once();
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

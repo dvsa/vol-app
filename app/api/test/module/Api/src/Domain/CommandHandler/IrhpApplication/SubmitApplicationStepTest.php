@@ -116,12 +116,14 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap[self::REPOSITORY_NAME]->shouldReceive('save')
             ->with($this->qaEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 

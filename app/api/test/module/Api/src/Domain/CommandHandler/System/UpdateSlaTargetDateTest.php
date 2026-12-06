@@ -77,7 +77,7 @@ final class UpdateSlaTargetDateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($params['entityType'], $params['entityId'])
             ->andReturn($slaTargetDateEntity)
-            ->shouldReceive('save')->once();
+            ->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

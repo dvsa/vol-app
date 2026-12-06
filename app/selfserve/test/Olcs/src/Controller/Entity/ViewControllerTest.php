@@ -137,7 +137,8 @@ final class ViewControllerTest extends MockeryTestCase
             ->andReturn($operatingCentresColumns);
         $mockOperatingCentresTableBuilder->shouldReceive('setColumns')
             ->with($expectedUpdatedOperatingCentresColumns)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockTable->expects('buildTable')
             ->with('entity-view-operating-centres-anonymous', $mockResult['operatingCentres'], [], false)
@@ -313,7 +314,8 @@ final class ViewControllerTest extends MockeryTestCase
             ->andReturn($operatingCentresColumns);
         $mockOperatingCentresTableBuilder->shouldReceive('setColumns')
             ->with($expectedUpdatedOperatingCentresColumns)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockTable->expects('buildTable')
             ->with('entity-view-operating-centres-partner', $mockResult['operatingCentres'], [], false)

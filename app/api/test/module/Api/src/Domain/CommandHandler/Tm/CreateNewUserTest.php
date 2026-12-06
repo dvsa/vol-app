@@ -231,16 +231,19 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $mockApplication = m::mock(Application::class);
         $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once();
+        $this->mockedAdapter->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->with('Foo')->once()
             ->andReturn([])
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Application']->shouldReceive('fetchById')
             ->once()
@@ -415,12 +418,14 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with('Foo')
             ->andReturn(['foo'])
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -486,13 +491,16 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->with('Foo')->once()
             ->andReturn([])
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Application']->shouldReceive('fetchById')
             ->once()

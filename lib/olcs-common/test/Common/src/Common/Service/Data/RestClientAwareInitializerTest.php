@@ -43,7 +43,8 @@ final class RestClientAwareInitializerTest extends MockeryTestCase
         $restClient = m::mock(RestClient::class);
         $restClient->shouldReceive('setLanguage')
             ->with($lang)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $resolver = m::mock(Resolver::class);
         $resolver->expects('getClient')
@@ -66,7 +67,8 @@ final class RestClientAwareInitializerTest extends MockeryTestCase
         $instance = m::mock(RestClientAware::class);
         $instance->shouldReceive('setRestClient')
             ->with($restClient)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $instance->expects('getServiceName')
             ->withNoArgs()
             ->andReturn($serviceName);

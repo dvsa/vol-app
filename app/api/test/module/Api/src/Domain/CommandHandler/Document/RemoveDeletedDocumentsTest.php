@@ -71,10 +71,10 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['DocumentToDelete']
             ->shouldReceive('fetchListOfDocumentToDelete')->with(100)->once()->andReturn($documentsToDelete)
-            ->shouldReceive('delete')->with($documentsToDelete[0])->once()
-            ->shouldReceive('delete')->with($documentsToDelete[2])->once()
-            ->shouldReceive('delete')->with($documentsToDelete[3])->once()
-            ->shouldReceive('save')->with($documentsToDelete[1])->once()
+            ->shouldReceive('delete')->with($documentsToDelete[0])->once()->andReturnNull()
+            ->shouldReceive('delete')->with($documentsToDelete[2])->once()->andReturnNull()
+            ->shouldReceive('delete')->with($documentsToDelete[3])->once()->andReturnNull()
+            ->shouldReceive('save')->with($documentsToDelete[1])->once()->andReturnNull()
             ->shouldReceive('fetchListOfDocumentToDeleteIncludingPostponed')->with(1)->once()->andReturn([]);
 
         $result = $this->sut->handleCommand($command);

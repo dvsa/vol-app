@@ -106,7 +106,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockTranslationHelper
             ->shouldReceive('translateReplace')
             ->with('termsAgreedLabel', ['URL'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUrlHelper
             ->shouldReceive('fromRoute')
@@ -117,12 +118,14 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockScriptFactory
             ->shouldReceive('loadFile')
             ->with('user-registration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'page.title.user-registration.add')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $view = $this->sut->addAction();
@@ -175,7 +178,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($postData);
+        $mockForm->shouldReceive('setData')->once()->with($postData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
@@ -199,7 +202,8 @@ final class UserRegistrationControllerTest extends TestCase
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-registration.page.check-email.title')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatSaveData')->once()->with($postData)->andReturn($postData);
@@ -235,7 +239,7 @@ final class UserRegistrationControllerTest extends TestCase
         $termsAgreedElement->setLabel('termsAgreedLabel');
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($postData);
+        $mockForm->shouldReceive('setData')->twice()->with($postData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturnSelf();
@@ -262,12 +266,14 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockFlashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->once()
-            ->with('unknown-error');
+            ->with('unknown-error')
+            ->andReturnNull();
 
         $this->mockTranslationHelper
             ->shouldReceive('translateReplace')
             ->with('termsAgreedLabel', ['URL'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUrlHelper
             ->shouldReceive('fromRoute')
@@ -278,7 +284,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockScriptFactory
             ->shouldReceive('loadFile')
             ->with('user-registration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatSaveData')->once()->with($postData)->andReturn($postData);
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($postData);
@@ -322,12 +329,12 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($formattedPostData);
+        $mockForm->shouldReceive('setData')->once()->with($formattedPostData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
 
         $mockFormAddress = m::mock(\Common\Form\Form::class);
-        $mockFormAddress->shouldReceive('setData')->once()->with($formattedPostData);
+        $mockFormAddress->shouldReceive('setData')->once()->with($formattedPostData)->andReturnNull();
 
         $this->mockFormHelper
             ->shouldReceive('createFormWithRequest')
@@ -363,7 +370,8 @@ final class UserRegistrationControllerTest extends TestCase
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-registration.page.check-details.title')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($formattedPostData);
@@ -411,10 +419,10 @@ final class UserRegistrationControllerTest extends TestCase
         $termsAgreedElement->setLabel('termsAgreedLabel');
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($formattedPostData);
+        $mockForm->shouldReceive('setData')->twice()->with($formattedPostData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
-        $mockForm->shouldReceive('setMessages')->once()->with(m::type('array'));
+        $mockForm->shouldReceive('setMessages')->once()->with(m::type('array'))->andReturnNull();
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturnSelf();
         $mockForm->shouldReceive('get')->once()->with('termsAgreed')->andReturn($termsAgreedElement);
 
@@ -439,7 +447,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockTranslationHelper
             ->shouldReceive('translateReplace')
             ->with('termsAgreedLabel', ['URL'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUrlHelper
             ->shouldReceive('fromRoute')
@@ -450,7 +459,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockScriptFactory
             ->shouldReceive('loadFile')
             ->with('user-registration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($formattedPostData);
 
@@ -493,7 +503,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($formattedPostData);
+        $mockForm->shouldReceive('setData')->once()->with($formattedPostData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
 
@@ -517,7 +527,8 @@ final class UserRegistrationControllerTest extends TestCase
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-registration.page.account-created.title')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatSaveData')->once()->with($formattedPostData)->andReturn($formattedPostData);
@@ -566,10 +577,10 @@ final class UserRegistrationControllerTest extends TestCase
         $termsAgreedElement->setLabel('termsAgreedLabel');
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($formattedPostData);
+        $mockForm->shouldReceive('setData')->twice()->with($formattedPostData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
-        $mockForm->shouldReceive('setMessages')->once()->with(m::type('array'));
+        $mockForm->shouldReceive('setMessages')->once()->with(m::type('array'))->andReturnNull();
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturnSelf();
         $mockForm->shouldReceive('get')->once()->with('termsAgreed')->andReturn($termsAgreedElement);
 
@@ -594,7 +605,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockTranslationHelper
             ->shouldReceive('translateReplace')
             ->with('termsAgreedLabel', ['URL'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUrlHelper
             ->shouldReceive('fromRoute')
@@ -605,7 +617,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockScriptFactory
             ->shouldReceive('loadFile')
             ->with('user-registration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatSaveData')->once()->with($formattedPostData)->andReturn($formattedPostData);
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($formattedPostData);

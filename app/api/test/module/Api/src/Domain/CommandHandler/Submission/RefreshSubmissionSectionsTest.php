@@ -131,7 +131,7 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 3)
             ->andReturn($submissionMock)
             ->shouldReceive('save')
-            ->with($submissionMock)->once();
+            ->with($submissionMock)->once()->andReturnNull();
 
         $this->mockedSmServices[SubmissionGenerator::class]->shouldReceive('generateSubmissionSectionData')->once()
             ->andReturn($refreshData);
@@ -187,7 +187,7 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 3)
             ->andReturn($submissionMock)
             ->shouldReceive('save')
-            ->with($submissionMock)->once();
+            ->with($submissionMock)->once()->andReturnNull();
 
         $this->mockedSmServices[SubmissionGenerator::class]->shouldReceive('generateSubmissionSectionData')->once()
             ->andReturn($refreshData);

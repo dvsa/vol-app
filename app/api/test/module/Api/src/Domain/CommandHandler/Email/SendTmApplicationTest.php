@@ -93,7 +93,7 @@ final class SendTmApplicationTest extends AbstractCommandHandlerTestCase
                 'signInLink' => 'http://selfserve/' . $uriPart . '/442/transport-managers/details/75/edit-details/'
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -150,7 +150,7 @@ final class SendTmApplicationTest extends AbstractCommandHandlerTestCase
                 'signInLink' => 'http://selfserve/' . $uriPart . '/442/transport-managers/details/75/edit-details/'
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

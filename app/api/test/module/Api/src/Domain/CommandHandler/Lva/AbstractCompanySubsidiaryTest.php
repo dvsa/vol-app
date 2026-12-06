@@ -137,7 +137,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, self::VERSION)
             ->andReturn($mockSubsidiaryEntity)
             //
-            ->shouldReceive('save')->once()->with($mockSubsidiaryEntity);
+            ->shouldReceive('save')->once()->with($mockSubsidiaryEntity)->andReturnNull();
 
         //  call
         $actual = $this->sut->update($command);
@@ -171,7 +171,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
             ->with($expectIds)
             ->andReturn([$mockCsEntity, $mockCsEntity2])
             //
-            ->shouldReceive('delete')->twice()->with(m::anyOf($mockCsEntity, $mockCsEntity2));
+            ->shouldReceive('delete')->twice()->with(m::anyOf($mockCsEntity, $mockCsEntity2))->andReturnNull();
 
         //  call
         $actual = $this->sut->delete($command);

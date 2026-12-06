@@ -127,15 +127,17 @@ final class FinancialHistoryTest extends MockeryTestCase
             ->with('Lva\FinancialHistory', $request)
             ->andReturn($mockForm);
 
-        $this->formHelper->shouldReceive('remove')->once()->with($mockForm, 'data->financeHint');
-        $this->formHelper->shouldReceive('remove')->once()->with($mockForm, 'data->financialHistoryConfirmation');
+        $this->formHelper->shouldReceive('remove')->once()->with($mockForm, 'data->financeHint')->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->once()->with($mockForm, 'data->financialHistoryConfirmation')
+            ->andReturnNull();
 
         $mockForm->expects('get')->with('data')->andReturn($mockDataFieldset);
         $mockDataFieldset->expects('get')->with('hasAnyPerson')->andReturn($mockHasAnyPersonElement);
         $mockHasAnyPersonElement
             ->shouldReceive('setTokens')
             ->with([[sprintf('Has the new %s been:', $personDescription)]])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->translator->expects('translate')->andReturn([sprintf('Has the new %s been:', $personDescription)]);
 

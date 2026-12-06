@@ -43,9 +43,9 @@ final class LicenceTaxiPhvTest extends MockeryTestCase
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('has')->with('cancel')->twice()->andReturn(true);
 
-        $formActions->expects('remove')->with('save');
-        $formActions->expects('remove')->with('saveAndContinue');
-        $formActions->shouldReceive('remove')->with('cancel')->twice();
+        $formActions->expects('remove')->with('save')->andReturnNull();
+        $formActions->expects('remove')->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldReceive('remove')->with('cancel')->twice()->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
         $form->shouldReceive('has')->with('form-actions')->times(4)->andReturn(true);

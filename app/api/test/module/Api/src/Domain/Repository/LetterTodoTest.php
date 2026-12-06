@@ -37,9 +37,9 @@ final class LetterTodoTest extends RepositoryTestCase
 
     private function expectNewVersionSaved(LetterTodo $todo): void
     {
-        $this->em->expects('persist')->with(m::type(LetterTodoVersion::class));
-        $this->em->expects('persist')->with($todo);
-        $this->em->expects('flush')->withNoArgs();
+        $this->em->expects('persist')->with(m::type(LetterTodoVersion::class))->andReturnNull();
+        $this->em->expects('persist')->with($todo)->andReturnNull();
+        $this->em->expects('flush')->withNoArgs()->andReturnNull();
     }
 
     public function testFlaggingRequiresInputCreatesANewVersion(): void
@@ -78,8 +78,8 @@ final class LetterTodoTest extends RepositoryTestCase
         $currentVersion = $todo->getCurrentVersion();
         $todo->setRequiresInput(false);
 
-        $this->em->expects('persist')->with($todo);
-        $this->em->expects('flush')->withNoArgs();
+        $this->em->expects('persist')->with($todo)->andReturnNull();
+        $this->em->expects('flush')->withNoArgs()->andReturnNull();
 
         $this->sut->save($todo);
 

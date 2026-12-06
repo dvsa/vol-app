@@ -121,7 +121,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
                 }
                 $permitSaveCount++;
                 return true;
-            }))->times(6);
+            }))->times(6)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

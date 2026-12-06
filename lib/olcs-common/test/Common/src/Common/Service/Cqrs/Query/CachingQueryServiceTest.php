@@ -47,7 +47,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
 
         $this->mockQS = m::mock(QueryServiceInterface::class);
         $this->mockQS
-            ->shouldReceive('setRecoverHttpClientException')->with(false)
+            ->shouldReceive('setRecoverHttpClientException')->with(false)->andReturnNull()
             ->shouldReceive('send')
             ->with($this->mockQuery)
             ->andReturn($this->mockResult);
@@ -104,7 +104,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $response->expects('getResult')->withNoArgs()->andReturn($cacheResult);
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException')->with(false)->times(2);
+        $mockQS->expects('setRecoverHttpClientException')->with(false)->times(2)->andReturnNull();
         $mockQS->expects('send')->with($cacheCqrsQueryContainer)->andReturn($response);
 
         $sut = new CachingQueryService($mockQS, $this->mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
@@ -139,7 +139,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $response->expects('getStatusCode')->withNoArgs()->andReturn($httpFailureCode);
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException')->with(false);
+        $mockQS->expects('setRecoverHttpClientException')->with(false)->andReturnNull();
         $mockQS->expects('send')->with($cqrsQueryContainer)->andReturn($response);
 
         $sut = new CachingQueryService($mockQS, $this->mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
@@ -221,7 +221,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException')->with(false);
+        $mockQS->expects('setRecoverHttpClientException')->with(false)->andReturnNull();
         $mockQS->expects('send')->with($mockQuery)->andReturn($this->mockResult);
 
         $this->mockResult->expects('isOk')->withNoArgs()->andReturnTrue();
@@ -230,9 +230,10 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockCache->expects('hasItem')->with('cqrs_cache_key', 'encryption_mode')->andReturnFalse();
 
         $mockLogger = m::mock(\Psr\Log\LoggerInterface::class);
-        $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered();
-        $mockLogger->expects('debug')->with('Storing in local cache: dto_class_name')->ordered();
-        $mockLogger->expects('error')->with('Cache failure: No TTL value found for this query')->ordered();
+        $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered()->andReturnNull();
+        $mockLogger->expects('debug')->with('Storing in local cache: dto_class_name')->ordered()->andReturnNull();
+        $mockLogger->expects('error')->with('Cache failure: No TTL value found for this query')->ordered()
+            ->andReturnNull();
 
         $sut = new CachingQueryService($mockQS, $mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
         $sut->setLogger($mockLogger);
@@ -260,7 +261,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException')->with(false);
+        $mockQS->expects('setRecoverHttpClientException')->with(false)->andReturnNull();
         $mockQS->expects('send')->with($mockQuery)->andReturn($this->mockResult);
 
         $this->mockResult->expects('isOk')->withNoArgs()->andReturnTrue();
@@ -280,9 +281,10 @@ final class CachingQueryServiceTest extends MockeryTestCase
             ->andReturn();
 
         $mockLogger = m::mock(\Psr\Log\LoggerInterface::class);
-        $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered();
-        $mockLogger->expects('debug')->with('Storing in local cache: dto_class_name')->ordered();
-        $mockLogger->expects('debug')->with('Storing in persistent cache with TTL of ' . $cacheTtl . ' seconds: dto_class_name')->ordered();
+        $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered()->andReturnNull();
+        $mockLogger->expects('debug')->with('Storing in local cache: dto_class_name')->ordered()->andReturnNull();
+        $mockLogger->expects('debug')->with('Storing in persistent cache with TTL of ' . $cacheTtl . ' seconds: dto_class_name')->ordered()
+            ->andReturnNull();
 
         $sut = new CachingQueryService($mockQS, $mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
         $sut->setLogger($mockLogger);
@@ -322,7 +324,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException')->with(false)->twice();
+        $mockQS->expects('setRecoverHttpClientException')->with(false)->twice()->andReturnNull();
 
         /**
          * The query is sent twice, but we only go once to the persistent cache
@@ -337,10 +339,11 @@ final class CachingQueryServiceTest extends MockeryTestCase
             ->andReturn($this->mockResult);
 
         $mockLogger = m::mock(\Psr\Log\LoggerInterface::class);
-        $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered();
-        $mockLogger->expects('debug')->with('Fetching from persistent cache: dto_class_name')->ordered();
-        $mockLogger->expects('debug')->with('Storing in local cache: dto_class_name')->ordered();
-        $mockLogger->expects('debug')->with('Fetching from local cache: dto_class_name')->ordered();
+        $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered()->andReturnNull();
+        $mockLogger->expects('debug')->with('Fetching from persistent cache: dto_class_name')->ordered()
+            ->andReturnNull();
+        $mockLogger->expects('debug')->with('Storing in local cache: dto_class_name')->ordered()->andReturnNull();
+        $mockLogger->expects('debug')->with('Fetching from local cache: dto_class_name')->ordered()->andReturnNull();
 
         $sut = new CachingQueryService($mockQS, $mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
         $sut->setLogger($mockLogger);
@@ -366,7 +369,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException')->with(false);
+        $mockQS->expects('setRecoverHttpClientException')->with(false)->andReturnNull();
         $mockQS->expects('send')->with($mockQuery)->andReturn($this->mockResult);
 
         $mockCache = m::mock(CacheEncryptionService::class);
@@ -379,9 +382,10 @@ final class CachingQueryServiceTest extends MockeryTestCase
             ->andThrow(new \Exception('exception_msg'));
 
         $mockLogger = m::mock(\Psr\Log\LoggerInterface::class);
-        $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered();
-        $mockLogger->expects('debug')->with('Fetching from persistent cache: dto_class_name')->ordered();
-        $mockLogger->expects('error')->with('Cache failure: exception_msg')->ordered();
+        $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered()->andReturnNull();
+        $mockLogger->expects('debug')->with('Fetching from persistent cache: dto_class_name')->ordered()
+            ->andReturnNull();
+        $mockLogger->expects('error')->with('Cache failure: exception_msg')->ordered()->andReturnNull();
 
         $sut = new CachingQueryService($mockQS, $mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
         $sut->setLogger($mockLogger);

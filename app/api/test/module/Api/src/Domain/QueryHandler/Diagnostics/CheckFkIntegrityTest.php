@@ -52,14 +52,16 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
             ->with('DUMMY-CREATE-QUERY')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturn(0);
 
         $this->mockPdo
             ->shouldReceive('exec')
             ->with('DUMMY-POPULATE-QUERY')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturn(0);
 
         $mockStatement = m::mock(PDOStatement::class);
         $this->mockPdo
@@ -73,7 +75,8 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
             ->shouldReceive('execute')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturn(false);
 
         $mockStatement
             ->shouldReceive('fetchAll')

@@ -95,7 +95,8 @@ final class ConversationsControllerTest extends TestCase
                                             $this->assertInstanceOf(Form::class, $form);
                                             return true;
                                         },
-                                    );
+                                    )
+                                    ->andReturnNull();
 
         $mockResponse = m::mock(Response::class);
         $mockResponse->expects('isOk')->withNoArgs()
@@ -154,7 +155,8 @@ final class ConversationsControllerTest extends TestCase
         $mockUrl = m::mock(Url::class);
         $mockUrl->shouldReceive('fromRoute')
                 ->once()
-                ->with('conversations');
+                ->with('conversations')
+                ->andReturnNull();
 
         $this->sut->shouldReceive('params')->withNoArgs()
                   ->andReturn($this->mockParams);
@@ -186,7 +188,8 @@ final class ConversationsControllerTest extends TestCase
 
         $mockFormElement = m::mock(Hidden::class);
         $mockFormElement->shouldReceive('setValue')
-                        ->once();
+                        ->once()
+                        ->andReturnNull();
 
         $this->mockForm->shouldReceive('get')
                        ->once()
@@ -200,7 +203,8 @@ final class ConversationsControllerTest extends TestCase
 
         $this->mockFormActions->shouldReceive('remove')
                               ->zeroOrMoreTimes()
-                              ->with('guidance');
+                              ->with('guidance')
+                              ->andReturnNull();
 
         $this->mockForm->shouldReceive('get')
                        ->once()
@@ -248,14 +252,16 @@ final class ConversationsControllerTest extends TestCase
 
         $mockFormElement = m::mock(Hidden::class);
         $mockFormElement->shouldReceive('setValue')
-                        ->once();
+                        ->once()
+                        ->andReturnNull();
         $mockFormElement->shouldReceive('getAttribute')
                         ->once()
                         ->with('class')
                         ->andReturn('file-upload');
         $mockFormElement->shouldReceive('setAttribute')
                         ->once()
-                        ->with('class', 'file-upload last');
+                        ->with('class', 'file-upload last')
+                        ->andReturnNull();
 
         $this->mockForm->shouldReceive('get')
                        ->once()
@@ -274,7 +280,8 @@ final class ConversationsControllerTest extends TestCase
 
         $this->mockForm->shouldReceive('setData')
                        ->once()
-                       ->with([]);
+                       ->with([])
+                       ->andReturnNull();
 
         $mockRequest = m::mock(Request::class);
         $mockRequest->shouldReceive('isPost')->withNoArgs()
@@ -311,7 +318,8 @@ final class ConversationsControllerTest extends TestCase
                           $rf = new \ReflectionFunction($listener);
                           return $rf->getClosureThis() === $this->sut && $rf->getName() === 'getUploadedFiles';
                       }),
-                  );
+                  )
+                  ->andReturnNull();
 
         $view = $this->sut->addAction();
         $this->assertInstanceOf(ViewModel::class, $view);
@@ -353,14 +361,15 @@ final class ConversationsControllerTest extends TestCase
         $mockFormElement = m::mock(Hidden::class);
         $mockFormElement->shouldReceive('setValue')
                         ->once()
-                        ->with(m::on(static fn($v): bool => is_string($v) && preg_match('/^[0-9a-f]{40}$/', $v) === 1));
+                        ->with(m::on(static fn($v): bool => is_string($v) && preg_match('/^[0-9a-f]{40}$/', $v) === 1))
+                        ->andReturnNull();
         $mockFormElement->shouldReceive('getAttribute')->once()->with('class')->andReturn('file-upload');
-        $mockFormElement->shouldReceive('setAttribute')->once()->with('class', 'file-upload last');
+        $mockFormElement->shouldReceive('setAttribute')->once()->with('class', 'file-upload last')->andReturnNull();
 
         $this->mockForm->shouldReceive('get')->once()->with('correlationId')->andReturn($mockFormElement);
         $this->mockFormActions->shouldReceive('get')->once()->with('file')->andReturn($mockFormElement);
         $this->mockForm->shouldReceive('get')->once()->with('form-actions')->andReturn($this->mockFormActions);
-        $this->mockForm->shouldReceive('setData')->once()->with([]);
+        $this->mockForm->shouldReceive('setData')->once()->with([])->andReturnNull();
 
         $mockRequest = m::mock(Request::class);
         $mockRequest->shouldReceive('isPost')->once()->withNoArgs()->andReturn(true);
@@ -424,7 +433,8 @@ final class ConversationsControllerTest extends TestCase
 
         $this->mockFlashMessengerHelper->shouldReceive('addErrorMessage')
                                        ->once()
-                                       ->with('There was an server error when submitting your conversation; please try later');
+                                       ->with('There was an server error when submitting your conversation; please try later')
+                                       ->andReturnNull();
 
         $view = $this->sut->addAction();
 
@@ -449,7 +459,8 @@ final class ConversationsControllerTest extends TestCase
 
         $this->mockForm->shouldReceive('setData')
                        ->once()
-                       ->with([]);
+                       ->with([])
+                       ->andReturnNull();
 
         $this->mockParams->shouldReceive('fromPost')
                          ->once()
@@ -490,7 +501,8 @@ final class ConversationsControllerTest extends TestCase
         $mockFormElement = m::mock(Text::class);
         $mockFormElement->shouldReceive('setValue')
                         ->once()
-                        ->with('1');
+                        ->with('1')
+                        ->andReturnNull();
         $mockFormElement->shouldReceive('getValue')->withNoArgs()
                         ->once()
                         ->andReturn('abc');
@@ -506,7 +518,8 @@ final class ConversationsControllerTest extends TestCase
                               ->andReturn($mockFormElement);
         $this->mockFormActions->shouldReceive('remove')
                               ->once()
-                              ->with('guidance');
+                              ->with('guidance')
+                              ->andReturnNull();
         $this->mockForm->shouldReceive('get')
                        ->once()
                        ->with('form-actions')
@@ -523,7 +536,8 @@ final class ConversationsControllerTest extends TestCase
 
         $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')
                                        ->once()
-                                       ->with('Reply submitted successfully');
+                                       ->with('Reply submitted successfully')
+                                       ->andReturnNull();
 
         $mockViewModel = m::mock(ViewModel::class);
         $mockViewModel->shouldReceive('getVariable')

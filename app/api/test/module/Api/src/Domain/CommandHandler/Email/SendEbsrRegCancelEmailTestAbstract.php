@@ -119,7 +119,7 @@ abstract class SendEbsrRegCancelEmailTestAbstract extends AbstractCommandHandler
                 'pdfType' => null
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

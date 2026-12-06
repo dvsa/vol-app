@@ -58,7 +58,8 @@ final class TransportManagerFurnitureTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onTransportManager';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($events);
     }
@@ -101,6 +102,7 @@ final class TransportManagerFurnitureTest extends TestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with('<a class="govuk-link" href="url">Bob Smith</a>')
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -110,6 +112,7 @@ final class TransportManagerFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('transport_manager')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -119,6 +122,7 @@ final class TransportManagerFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with(m::type(ViewModel::class))
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -128,6 +132,7 @@ final class TransportManagerFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->with($tmStatus)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
 

@@ -80,7 +80,8 @@ final class RecommendWaiveTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee)
             ->shouldReceive('save')
             ->with($fee)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

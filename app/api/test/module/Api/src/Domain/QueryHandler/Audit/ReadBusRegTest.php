@@ -43,6 +43,7 @@ final class ReadBusRegTest extends QueryHandlerTestCase
         $this->repoMap['BusRegReadAudit']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchList')
             ->once()
             ->with($query, Query::HYDRATE_OBJECT)

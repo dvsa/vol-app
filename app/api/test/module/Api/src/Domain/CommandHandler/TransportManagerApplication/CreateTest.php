@@ -128,7 +128,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $user->setTransportManager($mockTm);
 
         $this->repoMap['User']->shouldReceive('fetchForTma')->with(234)->once()->andReturn($user);
-        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()
+        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull()
             ->shouldReceive('fetchByTmAndApplication')
             ->with(21, 863, true)
             ->once()

@@ -70,7 +70,8 @@ final class NoOfPermitsEitherFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'insetAndSection1Header', $expectedInsetAndSection1HeaderMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedQaRadioParams = [
             'name' => 'emissionsCategory',
@@ -91,13 +92,15 @@ final class NoOfPermitsEitherFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedQaRadioParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $htmlAdder->shouldReceive('add')
             ->with($fieldset, 'section2Header', $expectedSection2HeaderMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedEcmtNoOfPermitsEitherElementParams = [
             'type' => EcmtNoOfPermitsEitherElement::class,
@@ -121,7 +124,8 @@ final class NoOfPermitsEitherFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedEcmtNoOfPermitsEitherElementParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $translator = m::mock(TranslationHelperService::class);
         $translator->expects('translate')

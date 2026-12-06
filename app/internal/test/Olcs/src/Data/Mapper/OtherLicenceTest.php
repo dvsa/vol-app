@@ -103,6 +103,7 @@ final class OtherLicenceTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($formMessages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $errors = [

@@ -54,7 +54,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $lvaApplication = m::mock(\Common\Form\Form::class);
         $lvaApplication->shouldReceive('alterForm')
             ->once()
-            ->with($this->form);
+            ->with($this->form)
+            ->andReturnNull();
 
         $fsm->setService('lva-application', $lvaApplication);
 
@@ -92,7 +93,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->form->shouldReceive('get')->with('dataTrafficArea')->once()->andReturn($mockTaElement);
 
         $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->expects('attach');
+        $validatorChain->expects('attach')->andReturnNull();
         $validatorChain->expects('getValidators')->withNoArgs()->andReturn([]);
 
         $inputFilter = m::mock(InputFilter::class);
@@ -102,7 +103,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $mockTaElement->shouldReceive('get->setValueOptions')->with('POSSIBLE_TRAFFIC_AREAS')->once();
-        $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once();
+        $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once()->andReturnNull();
 
         $mockTaElement->shouldReceive('get->setValueOptions')->with('POSSIBLE_ENFORCEMENT_AREAS')->once();
 
@@ -122,6 +123,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $table->shouldReceive('removeAction')
             ->with('schedule41')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getColumns')
             ->withNoArgs()->once()
             ->andReturn($columns)
@@ -133,7 +135,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
                     ]
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $tableElement = m::mock(Table::class);
         $tableElement->expects('getTable')
@@ -158,7 +161,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             ->andReturn($table);
 
         $this->mockFormHelper->expects('populateFormTable')
-            ->with($fieldset, $table);
+            ->with($fieldset, $table)
+            ->andReturnNull();
 
         return $tableElement;
     }

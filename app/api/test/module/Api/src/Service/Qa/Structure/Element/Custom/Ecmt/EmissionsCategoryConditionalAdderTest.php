@@ -64,7 +64,8 @@ final class EmissionsCategoryConditionalAdderTest extends MockeryTestCase
 
         $this->noOfPermits->shouldReceive('addEmissionsCategory')
             ->with($emissionsCategory)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->emissionsCategoryConditionalAdder->addIfRequired(
             $this->noOfPermits,

@@ -120,11 +120,13 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setGrantAuthority')
             ->with(m::on(fn($refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['LicenceVehicle']
             ->expects('save')
             ->with($newLicenceVehicle)
+            ->andReturnNull()
             ->getMock();
 
         $this->expectGrantSideEffectsAndAssertGranted($command, $application, $licence);
@@ -191,12 +193,14 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setGrantAuthority')
             ->with(m::on(fn($refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('save')
             ->with($newLicenceVehicle)
             ->times($expectRemoved ? 1 : 0)
+            ->andReturnNull()
             ->getMock();
 
         $this->expectGrantSideEffectsAndAssertGranted($command, $application, $licence);
@@ -219,14 +223,16 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffectAsSystemUser(EndInterimCmd::class, ['id' => 111], new Result());
 
         $licence->expects('copyInformationFromApplication')
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');
@@ -339,6 +345,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $licence->expects('copyInformationFromApplication')
             ->with($application)
+            ->andReturnNull()
             ->shouldReceive('getLicenceVehicles->matching')
             ->andReturn($licenceVehicles);
 
@@ -347,7 +354,8 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['GoodsDisc']->shouldReceive('updateExistingGoodsDiscs')->with($application)->once()
             ->andReturn(41);
@@ -430,7 +438,8 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         );
 
         $licence->expects('copyInformationFromApplication')
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
         $licence->shouldReceive('getPsvDiscsNotCeased->count')->with()->once()->andReturn(123);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -438,9 +447,10 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
-        $this->repoMap['PsvDisc']->shouldReceive('ceaseDiscsForLicence')->with(222)->once();
+        $this->repoMap['PsvDisc']->shouldReceive('ceaseDiscsForLicence')->with(222)->once()->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');
@@ -534,6 +544,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $licence->expects('copyInformationFromApplication')
             ->with($application)
+            ->andReturnNull()
             ->shouldReceive('getPsvDiscs->matching')
             ->andReturn(null);
 
@@ -542,7 +553,8 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');
@@ -634,7 +646,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()->andReturn($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
         $licence->shouldReceive('getPsvDiscsNotCeased->count')->andReturn(0);
         $licence->expects('getTotAuthVehicles')->withNoArgs()->andReturn(1);
-        $licence->expects('copyInformationFromApplication')->with($application);
+        $licence->expects('copyInformationFromApplication')->with($application)->andReturnNull();
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $feeEntity = m::mock(Fee::class);
@@ -650,7 +662,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setFees(new ArrayCollection([$feeEntity]));
 
         $this->repoMap['Application']->expects('fetchUsingId')->with($command)->andReturn($application)
-            ->shouldReceive('save')->with($application)->once();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');

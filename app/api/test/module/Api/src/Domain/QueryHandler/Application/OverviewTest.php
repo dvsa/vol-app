@@ -111,6 +111,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->shouldReceive('handleCommand')
             ->with(UpdateApplicationCompletionCmd::class)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->shouldReceive('getCommandHandler')->withNoArgs()

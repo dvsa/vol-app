@@ -118,7 +118,8 @@ final class MyAccountTest extends QueryHandlerTestCase
         ];
 
         $this->mockedSmServices[CacheEncryption::class]->expects('setCustomItem')
-            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId);
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId)
+            ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
         $this->assertEquals(
@@ -202,7 +203,8 @@ final class MyAccountTest extends QueryHandlerTestCase
         ];
 
         $this->mockedSmServices[CacheEncryption::class]->expects('setCustomItem')
-            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId);
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId)
+            ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
         $this->assertEquals(
@@ -271,7 +273,8 @@ final class MyAccountTest extends QueryHandlerTestCase
         ];
 
         $this->mockedSmServices[CacheEncryption::class]->expects('setCustomItem')
-            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId);
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId)
+            ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
         $this->assertEquals(

@@ -54,7 +54,7 @@ final class AutoGrantTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getApplicationTracking')->withNoArgs()->once()->andReturn($tracking);
         $application->shouldReceive('getOverrideOoo')->withNoArgs()->once()->andReturn(false);
         $application->shouldReceive('getApplicationReferredToPi')->withNoArgs()->once()->andReturn('N');
-        $application->shouldReceive('setWasAutoGranted')->with(true)->once();
+        $application->shouldReceive('setWasAutoGranted')->with(true)->once()->andReturnNull();
 
         $refData = $this->refData;
 
@@ -65,7 +65,8 @@ final class AutoGrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         // Expect Overview command to set tracking
         $overviewResult = new Result();
@@ -132,7 +133,7 @@ final class AutoGrantTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getApplicationTracking')->withNoArgs()->once()->andReturn($tracking);
         $application->shouldReceive('getOverrideOoo')->withNoArgs()->once()->andReturn(true);
         $application->shouldReceive('getApplicationReferredToPi')->withNoArgs()->once()->andReturn('Y');
-        $application->shouldReceive('setWasAutoGranted')->with(true)->once();
+        $application->shouldReceive('setWasAutoGranted')->with(true)->once()->andReturnNull();
         $refData = $this->refData;
 
         $this->repoMap['Application']
@@ -142,7 +143,8 @@ final class AutoGrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $overviewResult = new Result();
 

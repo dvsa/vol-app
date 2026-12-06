@@ -95,7 +95,8 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['CommunityLic']->shouldReceive('save')
             ->once()
-            ->with($pendingRecord);
+            ->with($pendingRecord)
+            ->andReturnNull();
 
         $data = [
             'isBatchReprint' => false,
@@ -156,7 +157,8 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
 
         $licence->shouldReceive('setTotCommunityLicences')
             ->with(0)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
@@ -168,11 +170,13 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['CommunityLic']->shouldReceive('save')
             ->once()
-            ->with($activeRecord);
+            ->with($activeRecord)
+            ->andReturnNull();
 
         $this->repoMap['Licence']->shouldReceive('save')
             ->once()
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

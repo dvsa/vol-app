@@ -35,16 +35,18 @@ final class InsufficientFinancesFormTest extends TestCase
     ): void {
         $yesNoInput = m::mock(ElementInterface::class);
         if ($expectYesNoSetMessage) {
-            $yesNoInput->shouldReceive('setErrorMessage')->with('continuations.insufficient-finances.no')->once();
+            $yesNoInput->shouldReceive('setErrorMessage')->with('continuations.insufficient-finances.no')->once()
+                ->andReturnNull();
         }
 
         $fileCountInput = m::mock(ElementInterface::class);
-        $fileCountInput->shouldReceive('setRequired')->with($expectFileCountRequired)->once();
+        $fileCountInput->shouldReceive('setRequired')->with($expectFileCountRequired)->once()->andReturnNull();
         $fileCountInput->shouldReceive('setErrorMessage')->with('continuations.insufficient-finances.upload-files')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $radioInput = m::mock(ElementInterface::class);
-        $radioInput->shouldReceive('setRequired')->with($expectRadioRequired)->once();
+        $radioInput->shouldReceive('setRequired')->with($expectRadioRequired)->once()->andReturnNull();
 
         $this->initForm($radioValue, $yesNoValue, $yesNoInput, $fileCountInput, $radioInput);
         $this->sut->isValid();

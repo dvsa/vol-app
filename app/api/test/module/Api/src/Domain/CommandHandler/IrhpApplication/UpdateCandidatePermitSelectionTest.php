@@ -63,12 +63,14 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
             ->with(true)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($candidatePermit1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermit2Id = 40;
         $candidatePermit2 = m::mock(IrhpCandidatePermit::class);
@@ -79,12 +81,14 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
             ->with(false)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($candidatePermit2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermit3Id = 60;
         $candidatePermit3 = m::mock(IrhpCandidatePermit::class);
@@ -95,12 +99,14 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
             ->with(true)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($candidatePermit3)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermits = [$candidatePermit1, $candidatePermit2, $candidatePermit3];
 

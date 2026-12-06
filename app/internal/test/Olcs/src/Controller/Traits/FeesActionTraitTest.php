@@ -39,7 +39,7 @@ final class FeesActionTraitTest extends MockeryTestCase
     {
         $filters = ['unit_filters'];
 
-        $this->mockForm->shouldReceive('setData')->with(['unit_filters'])->once($filters);
+        $this->mockForm->shouldReceive('setData')->with(['unit_filters'])->once($filters)->andReturnNull();
 
         /** @var \Common\Service\Helper\FormHelperService $mockFormHlpr */
         $this->mockFormHlpr

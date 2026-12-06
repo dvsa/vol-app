@@ -41,14 +41,16 @@ final class UpdateAnnualTestHistoryTest extends AbstractCommandHandlerTestCase
         /** @var CasesEntity $cases */
         $cases = m::mock(CasesEntity::class)->makePartial();
         $cases->shouldReceive('updateAnnualTestHistory')->with('')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Cases']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($cases)
             ->shouldReceive('save')
             ->with(m::type(CasesEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

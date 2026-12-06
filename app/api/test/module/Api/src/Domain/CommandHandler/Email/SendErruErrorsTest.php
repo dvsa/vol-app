@@ -102,7 +102,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
                 'filename' => $filename
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -163,7 +163,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
                 'filename' => $filename
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

@@ -52,6 +52,7 @@ final class MoveDocumentTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with('document')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

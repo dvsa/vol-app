@@ -86,9 +86,11 @@ final class RefuseIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth
             ->shouldReceive('update')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('refuse')
             ->once()
             ->with($this->refData[IrfoPsvAuthEntity::STATUS_REFUSED])
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id);
 
@@ -98,7 +100,8 @@ final class RefuseIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')
             ->with(m::type(IrfoPsvAuthEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(CancelFeesDto::class, ['id' => $id], new Result());
 

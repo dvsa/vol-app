@@ -37,7 +37,7 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices = [
             TemplateRenderer::class => m::mock(TemplateRenderer::class),
         ];
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody');
+        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->andReturnNull();
 
         parent::setUp();
     }
@@ -316,18 +316,18 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
         $removedTm1 = m::mock(TransportManagerLicence::class);
         $removedTm1->expects('getId')->withNoArgs()->andReturn(10);
         $removedTm1->expects('getTransportManager')->withNoArgs()->andReturn($tm);
-        $removedTm1->shouldReceive('setLastTmFirstEmailDate')->once();
+        $removedTm1->shouldReceive('setLastTmFirstEmailDate')->once()->andReturnNull();
 
         $removedTm2 = m::mock(TransportManagerLicence::class);
-        $removedTm2->shouldReceive('setLastTmFirstEmailDate')->once();
+        $removedTm2->shouldReceive('setLastTmFirstEmailDate')->once()->andReturnNull();
 
         $tmlRepo->shouldReceive('fetchRemovedTmForLicence')
             ->with(1)
             ->once()
             ->andReturn([$removedTm1, $removedTm2]);
 
-        $tmlRepo->shouldReceive('save')->with($removedTm1)->once();
-        $tmlRepo->shouldReceive('save')->with($removedTm2)->once();
+        $tmlRepo->shouldReceive('save')->with($removedTm1)->once()->andReturnNull();
+        $tmlRepo->shouldReceive('save')->with($removedTm2)->once()->andReturnNull();
 
         $generateResult = new Result();
         $generateResult->addId('document', 123);
@@ -431,8 +431,8 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
             $tm->expects('getId')->withNoArgs()->andReturn(1);
             $tmlEntity->expects('getTransportManager')->withNoArgs()->andReturn($tm);
 
-            $tmlEntity->shouldReceive('setLastTmFirstEmailDate')->once();
-            $tmlRepo->shouldReceive('save')->with($tmlEntity)->once();
+            $tmlEntity->shouldReceive('setLastTmFirstEmailDate')->once()->andReturnNull();
+            $tmlRepo->shouldReceive('save')->with($tmlEntity)->once()->andReturnNull();
 
             $tmlRepo->shouldReceive('fetchRemovedTmForLicence')
                 ->with($eligibleLicence->getId())
@@ -528,7 +528,7 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
         $removedTm = m::mock(TransportManagerLicence::class);
         $removedTm->expects('getId')->withNoArgs()->andReturn(10);
         $removedTm->expects('getTransportManager')->withNoArgs()->andReturn($tm);
-        $removedTm->shouldReceive('setLastTmFirstEmailDate')->once();
+        $removedTm->shouldReceive('setLastTmFirstEmailDate')->once()->andReturnNull();
 
         $tmlRepo->shouldReceive('fetchRemovedTmForLicence')
             ->with(1)
@@ -537,7 +537,8 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
 
         $tmlRepo->shouldReceive('save')
             ->with($removedTm)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $generateResult = new Result();
         $generateResult->addId('document', 123);

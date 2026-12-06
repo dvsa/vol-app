@@ -63,13 +63,16 @@ final class RadioFieldsetPopulatorTest extends MockeryTestCase
         $radio = m::mock(QaRadio::class);
         $radio->shouldReceive('setValueOptions')
             ->with($updatedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $radio->shouldReceive('setValue')
             ->with($value)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $radio->shouldReceive('setOption')
             ->with('not_selected_message', $translatedNotSelectedMessage)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $radioFactory = m::mock(RadioFactory::class);
         $radioFactory->shouldReceive('create')->with('qaElement')
@@ -84,7 +87,8 @@ final class RadioFieldsetPopulatorTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('add')
             ->with($radio)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 

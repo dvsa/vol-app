@@ -108,16 +108,19 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[$submissionStatus])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($this->irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($this->irhpApplication, EventHistoryTypeEntity::IRHP_APPLICATION_SUBMITTED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedQueueSideEffect(
             self::IRHP_APPLICATION_ID,
@@ -160,16 +163,19 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[$submissionStatus])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($this->irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($this->irhpApplication, EventHistoryTypeEntity::IRHP_APPLICATION_SUBMITTED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedQueueSideEffect(
             self::IRHP_APPLICATION_ID,

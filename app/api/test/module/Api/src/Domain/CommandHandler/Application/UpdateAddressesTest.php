@@ -154,7 +154,8 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['TrafficAreaValidator']
             ->shouldReceive('validateTrafficAreaWithPostcode')
             ->with($application, $expectedPostcode)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SetDefaultTrafficAreaAndEnforcementArea::class,
@@ -200,7 +201,8 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -53,7 +53,7 @@ final class LicenceTest extends RepositoryTestCase
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->assertSame($result, $this->sut->fetchByCaseId(1, Query::HYDRATE_OBJECT, 1));
 
@@ -248,7 +248,7 @@ final class LicenceTest extends RepositoryTestCase
     public function testFetchByVrm(bool $checkByStatus, string $expectedExtraJoin, string $expectedExtra): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->withNoArgs();
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturnNull();
         $qb->stubbedQuery()->expects('getResult')->withNoArgs()->andReturn(['RESULTS']);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchByVrm('ABC123', $checkByStatus));
@@ -569,7 +569,7 @@ final class LicenceTest extends RepositoryTestCase
     private function expectSoftDeleteableDisabledFor(string $entityClass): void
     {
         $filter = m::mock(SoftDeleteableFilter::class);
-        $filter->expects('disableForEntity')->with($entityClass);
+        $filter->expects('disableForEntity')->with($entityClass)->andReturnNull();
 
         $filters = m::mock(FilterCollection::class);
         $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();

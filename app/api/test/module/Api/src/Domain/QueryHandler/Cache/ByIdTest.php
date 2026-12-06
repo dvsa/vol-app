@@ -73,7 +73,8 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $this->mockedSmServices[CacheEncryption::class]
             ->expects('setCustomItem')
-            ->with($cacheId, $cacheValue, $uniqueId);
+            ->with($cacheId, $cacheValue, $uniqueId)
+            ->andReturn(false);
 
         $query = ByIdQry::create($queryParams);
         $this->assertEquals($cacheValue, $this->sut->handleQuery($query));

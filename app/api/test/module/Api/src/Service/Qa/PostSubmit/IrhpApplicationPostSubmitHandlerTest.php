@@ -41,26 +41,30 @@ final class IrhpApplicationPostSubmitHandlerTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitRepo->shouldReceive('save')
             ->with($irhpPermit1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermit2 = m::mock(IrhpPermit::class);
         $irhpPermit2->shouldReceive('regenerateIssueDateAndExpiryDate')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitRepo->shouldReceive('save')
             ->with($irhpPermit2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermits = [$irhpPermit1, $irhpPermit2];
 

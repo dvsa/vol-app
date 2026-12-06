@@ -247,7 +247,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
             ->with($workflowId)
             ->andReturn(false);
 
-        $this->repoMap['Cases']->expects('save')->with(m::type(CasesEntity::class));
+        $this->repoMap['Cases']->expects('save')->with(m::type(CasesEntity::class))->andReturnNull();
 
         $taskResult = new Result();
         $taskResult->addId('task', 88);

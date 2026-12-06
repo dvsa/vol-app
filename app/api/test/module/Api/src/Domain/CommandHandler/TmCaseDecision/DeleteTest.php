@@ -53,7 +53,8 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturn($tmCaseDecisionEntity)
             ->shouldReceive('delete')
             ->with(m::type(TmCaseDecisionEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

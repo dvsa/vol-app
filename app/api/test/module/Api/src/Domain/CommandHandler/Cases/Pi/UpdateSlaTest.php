@@ -71,7 +71,8 @@ final class UpdateSlaTest extends AbstractCommandHandlerTestCase
             ->andReturn($pi)
             ->shouldReceive('save')
             ->with(m::type(PiEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             GenerateSlaTargetDateCmd::class,

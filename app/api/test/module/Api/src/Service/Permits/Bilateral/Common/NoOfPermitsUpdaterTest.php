@@ -106,14 +106,16 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
             ->with($updatedAnswers)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplicationRepo = m::mock(IrhpPermitApplicationRepository::class);
         $irhpPermitApplicationRepo->shouldReceive('save')
             ->with($irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
         $feeTypeRepo->expects('getLatestByProductReference')
@@ -137,15 +139,18 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         $commandHandlerManager = m::mock(CommandHandlerManager::class);
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($createFeeCommand1, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($createFeeCommand2, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $applicationFeesClearer = m::mock(ApplicationFeesClearer::class);
         $applicationFeesClearer->shouldReceive('clear')
             ->with($irhpPermitApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
         $currentDateTimeFactory->expects('create')

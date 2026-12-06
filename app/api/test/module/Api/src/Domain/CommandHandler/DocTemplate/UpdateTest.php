@@ -116,11 +116,13 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 $command->getSuppressFromOp(),
                 m::type(Entity\Letter\LetterType::class)
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $docTemplate->shouldReceive('setLetterType')
             ->with(m::type(Entity\Letter\LetterType::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $document = m::mock(DocumentEntity::class)->makePartial();
         $document->setId(222);
@@ -139,7 +141,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $docTemplate->shouldReceive('updateDocument')
             ->with(m::type(DocumentEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['FileUploader']
             ->shouldReceive('upload')

@@ -146,7 +146,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission->shouldReceive('getCase->getLicence->getId')->andReturn(121)->getMock();
         $submission->shouldReceive('getCase->getLicence->getLicNo')->andReturn('AB123456')->getMock();
         $submission->expects('getInformationCompleteDate')->withNoArgs()->andReturn('2015-01-01')->getMock();
-        $submission->shouldReceive('setAssignedDate')->once()->getMock();
+        $submission->shouldReceive('setAssignedDate')->once()->andReturnNull()->getMock();
         $submission->shouldReceive('getCase->isTm')->andReturn(false)->getMock();
 
         $this->repoMap['Task']->shouldReceive('fetchAssignedToSubmission')
@@ -412,7 +412,8 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ->andReturn($task)
             ->shouldReceive('save')
             ->once()
-            ->with($task);
+            ->with($task)
+            ->andReturnNull();
 
         /** @var SubmissionEntity $savedSubmission */
         $savedSubmission = null;
@@ -757,9 +758,9 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission->shouldReceive('getCase->getLicence->getId')->andReturn(121)->getMock();
         $submission->shouldReceive('getCase->getLicence->getLicNo')->andReturn('AB123456')->getMock();
         $submission->expects('getTcSlaStarted')->withNoArgs()->andReturn($tcSlaStarted)->getMock();
-        $submission->expects('setTcSlaStarted')->with(1)->getMock();
+        $submission->expects('setTcSlaStarted')->with(1)->andReturnNull()->getMock();
         $submission->expects('getInformationCompleteDate')->withNoArgs()->andReturn('2015-01-01')->getMock();
-        $submission->shouldReceive('setAssignedDate')->times($assignDateTimes)->getMock();
+        $submission->shouldReceive('setAssignedDate')->times($assignDateTimes)->andReturnNull()->getMock();
         $submission->shouldReceive('getCase->isTm')->andReturn(false)->getMock();
 
         $this->repoMap['Task']->shouldReceive('fetchAssignedToSubmission')

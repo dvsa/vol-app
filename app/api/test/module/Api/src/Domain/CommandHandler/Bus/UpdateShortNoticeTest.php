@@ -47,6 +47,7 @@ final class UpdateShortNoticeTest extends AbstractCommandHandlerTestCase
         $shortNotice = m::mock(ShortNoticeEntity::class);
         $shortNotice->shouldReceive('update')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
@@ -55,7 +56,8 @@ final class UpdateShortNoticeTest extends AbstractCommandHandlerTestCase
             ->andReturn($shortNotice)
             ->shouldReceive('save')
             ->with(m::type(ShortNoticeEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

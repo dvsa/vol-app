@@ -58,7 +58,8 @@ final class ThirdCountryFieldsetPopulatorTest extends MockeryTestCase
                 $yesNo,
                 'qanda.bilaterals.third-country.not-selected-message'
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $thirdCountryFieldsetPopulator = new ThirdCountryFieldsetPopulator(
             $translator,

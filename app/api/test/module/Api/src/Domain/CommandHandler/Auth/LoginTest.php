@@ -36,8 +36,10 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     public function handleCommandAdapterSetsUsernameAndPasswordFromCommand(): void
     {
         // Expectations
-        $this->authenticationAdapter()->expects('setIdentity')->withArgs([$testUsername = 'testUsername']);
-        $this->authenticationAdapter()->expects('setCredential')->withArgs([$testPassword = 'testPassword']);
+        $this->authenticationAdapter()->expects('setIdentity')->withArgs([$testUsername = 'testUsername'])
+            ->andReturnNull();
+        $this->authenticationAdapter()->expects('setCredential')->withArgs([$testPassword = 'testPassword'])
+            ->andReturnNull();
 
         // Execute
         $this->sut->handleCommand(\Dvsa\Olcs\Transfer\Command\Auth\Login::create([
@@ -67,7 +69,8 @@ final class LoginTest extends AbstractCommandHandlerTestCase
             ->andReturns([$user]);
         $this->userRepository()
             ->expects('updateLastLogin')
-            ->withArgs([$user, m::type(\DateTime::class), $user]);
+            ->withArgs([$user, m::type(\DateTime::class), $user])
+            ->andReturnNull();
 
         // Execute
         $result = $this->sut->handleCommand(\Dvsa\Olcs\Transfer\Command\Auth\Login::create([
@@ -255,7 +258,8 @@ final class LoginTest extends AbstractCommandHandlerTestCase
             ->andReturns([$user]);
         $this->userRepository()
             ->expects('updateLastLogin')
-            ->withArgs([$user, m::type(\DateTime::class), $user]);
+            ->withArgs([$user, m::type(\DateTime::class), $user])
+            ->andReturnNull();
 
         // Execute
         $result = $this->sut->handleCommand(\Dvsa\Olcs\Transfer\Command\Auth\Login::create([

@@ -92,19 +92,23 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $restrictedCountries->shouldReceive('addRestrictedCountry')
             ->with($greeceRestrictedCountry)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $restrictedCountries->shouldReceive('addRestrictedCountry')
             ->with($hungaryRestrictedCountry)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $restrictedCountries->shouldReceive('addRestrictedCountry')
             ->with($italyRestrictedCountry)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $restrictedCountries->shouldReceive('addRestrictedCountry')
             ->with($russiaRestrictedCountry)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $restrictedCountriesFactory = m::mock(RestrictedCountriesFactory::class);
         $restrictedCountriesFactory->expects('create')

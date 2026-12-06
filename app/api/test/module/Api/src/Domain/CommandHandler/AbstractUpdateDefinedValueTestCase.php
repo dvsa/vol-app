@@ -58,7 +58,8 @@ abstract class AbstractUpdateDefinedValueTestCase extends AbstractCommandHandler
                 ->with($this->refData[$this->definedValue])
                 ->once()
                 ->globally()
-                ->ordered();
+                ->ordered()
+                ->andReturnNull();
         } else {
             $entity->shouldReceive($this->entityMethodName)
                 ->with($this->definedValue)
@@ -71,7 +72,8 @@ abstract class AbstractUpdateDefinedValueTestCase extends AbstractCommandHandler
             ->with($entity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

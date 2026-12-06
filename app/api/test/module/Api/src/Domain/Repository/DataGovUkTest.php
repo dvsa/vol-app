@@ -60,7 +60,8 @@ final class DataGovUkTest extends MockeryTestCase
         $this->mockStmt
             ->shouldReceive('bindValue')
             ->times(count($areas))
-            ->with(m::anyOf(1, 2, 3), m::pattern('/^areaKey/'), ParameterType::STRING);
+            ->with(m::anyOf(1, 2, 3), m::pattern('/^areaKey/'), ParameterType::STRING)
+            ->andReturnNull();
 
         $this->mockConn
             ->shouldReceive('prepare')
@@ -78,7 +79,8 @@ final class DataGovUkTest extends MockeryTestCase
         $this->mockStmt
             ->shouldReceive('bindValue')
             ->times(count($areas))
-            ->with(m::anyOf(1, 2, 3), m::pattern('/^areaKey/'), ParameterType::STRING);
+            ->with(m::anyOf(1, 2, 3), m::pattern('/^areaKey/'), ParameterType::STRING)
+            ->andReturnNull();
 
         $this->mockConn
             ->shouldReceive('prepare')
@@ -96,7 +98,8 @@ final class DataGovUkTest extends MockeryTestCase
         $this->mockStmt
             ->shouldReceive('bindValue')
             ->times(count($areas))
-            ->with(1, 'areaKey1', ParameterType::STRING);
+            ->with(1, 'areaKey1', ParameterType::STRING)
+            ->andReturnNull();
 
         /** @var Connection $mockConn */
         $this->mockConn

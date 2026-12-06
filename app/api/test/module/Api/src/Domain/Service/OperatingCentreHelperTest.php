@@ -440,7 +440,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             ->with($entity)
             ->andReturn($documents)
             ->shouldReceive('save')
-            ->with($document)->once();
+            ->with($document)->once()->andReturnNull();
 
         $this->sut->saveDocuments($entity, $operatingCentre, $documentRepo);
 
@@ -473,7 +473,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             ->with(Address::class, 123)
             ->andReturn($address)
             ->shouldReceive('save')
-            ->with(m::type(OperatingCentre::class))->once();
+            ->with(m::type(OperatingCentre::class))->once()->andReturnNull();
 
         $oc = $this->sut->createOperatingCentre($command, $commandHandler, $result, $ocRepo);
 
@@ -506,7 +506,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
 
         $repo = m::mock();
-        $repo->shouldReceive('save')->once()->with($loc);
+        $repo->shouldReceive('save')->once()->with($loc)->andReturnNull();
 
         $this->sut->updateOperatingCentreLink($loc, $licence, $command, $repo);
 
@@ -536,7 +536,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
 
         $repo = m::mock();
-        $repo->shouldReceive('save')->once()->with($loc);
+        $repo->shouldReceive('save')->once()->with($loc)->andReturnNull();
 
         $this->sut->updateOperatingCentreLink($loc, $licence, $command, $repo);
 

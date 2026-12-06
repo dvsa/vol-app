@@ -143,9 +143,9 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletion::class,

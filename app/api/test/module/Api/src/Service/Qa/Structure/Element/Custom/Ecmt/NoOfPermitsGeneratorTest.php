@@ -133,7 +133,8 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
                 $stockId
             )
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $emissionsCategoryConditionalAdder->shouldReceive('addIfRequired')
             ->with(
                 $noOfPermits,
@@ -143,7 +144,8 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
                 $stockId
             )
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $stockAvailabilityCounter = m::mock(StockAvailabilityCounter::class);
         $stockAvailabilityCounter->expects('getCount')

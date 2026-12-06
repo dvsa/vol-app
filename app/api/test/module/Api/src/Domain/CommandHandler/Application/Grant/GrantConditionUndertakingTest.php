@@ -253,7 +253,8 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             )
             ->shouldReceive('delete')
             ->once()
-            ->with($lcu1);
+            ->with($lcu1)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

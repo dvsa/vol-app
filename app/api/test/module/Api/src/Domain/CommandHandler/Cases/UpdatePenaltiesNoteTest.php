@@ -42,7 +42,7 @@ final class UpdatePenaltiesNoteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Cases']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($cases);
-        $this->repoMap['Cases']->shouldReceive('save')->with(m::type(CasesEntity::class))->once();
+        $this->repoMap['Cases']->shouldReceive('save')->with(m::type(CasesEntity::class))->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
 

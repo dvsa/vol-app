@@ -71,6 +71,7 @@ final class CommonGoodsVehiclesFiltersTest extends MockeryTestCase
                 m::mock()
                 ->expects('setValueOptions')
                 ->with($options)
+                ->andReturnNull()
                 ->getMock()
             );
 

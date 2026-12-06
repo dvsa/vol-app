@@ -97,7 +97,8 @@ final class CreateDocumentTest extends AbstractCommandHandlerTestCase
             ->andReturn($scan)
             ->shouldReceive('delete')
             ->once()
-            ->with($scan);
+            ->with($scan)
+            ->andReturnNull();
 
         $result = new Result();
         $result->addMessage('Upload');
@@ -180,7 +181,8 @@ final class CreateDocumentTest extends AbstractCommandHandlerTestCase
             ->andReturn($scan)
             ->shouldReceive('delete')
             ->once()
-            ->with($scan);
+            ->with($scan)
+            ->andReturnNull();
 
         $result = new Result();
         $result->addMessage('Upload');

@@ -59,7 +59,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['FeeType']
             ->shouldReceive('save')
             ->once()
-            ->with($newFeeType);
+            ->with($newFeeType)
+            ->andReturnNull();
 
         $newFeeType->shouldReceive('getId')
             ->withNoArgs()

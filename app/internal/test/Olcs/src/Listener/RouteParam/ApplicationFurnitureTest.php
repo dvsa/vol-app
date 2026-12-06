@@ -63,7 +63,8 @@ final class ApplicationFurnitureTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onApplicationFurniture';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($events);
     }
@@ -108,6 +109,7 @@ final class ApplicationFurnitureTest extends TestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with('<a class="govuk-link" href="url">AB123</a> / 111')
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -117,6 +119,7 @@ final class ApplicationFurnitureTest extends TestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with('Foo ltd')
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -126,6 +129,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($status)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -135,6 +139,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('application')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -144,6 +149,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($isMlh)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -153,6 +159,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with(m::type(ViewModel::class))
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -208,6 +215,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('<a class="govuk-link" href="url">AB123</a> / 111')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -217,6 +225,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('Foo ltd')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -226,6 +235,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($status)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -235,6 +245,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('application')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -244,6 +255,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($isMlh)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -253,6 +265,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with(m::type(ViewModel::class))
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -308,6 +321,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('AB123 / 111')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -317,6 +331,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('Foo ltd')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -326,6 +341,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($status)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -335,6 +351,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($isMlh)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -344,6 +361,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('application')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -353,6 +371,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with(m::type(ViewModel::class))
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -404,6 +423,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('111')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -413,6 +433,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('Foo ltd')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -422,6 +443,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($status)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -431,6 +453,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('application')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -440,6 +463,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($isMlh)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -449,6 +473,7 @@ final class ApplicationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with(m::type(ViewModel::class))
+                    ->andReturnNull()
                     ->getMock()
             );
 

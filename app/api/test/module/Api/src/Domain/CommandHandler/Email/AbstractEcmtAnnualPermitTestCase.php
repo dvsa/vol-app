@@ -63,7 +63,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $applicationFee = '10.00';
 
@@ -134,7 +134,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $applicationFee = '10.00';
 
@@ -273,7 +273,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $applicationFee = '10.00';
 

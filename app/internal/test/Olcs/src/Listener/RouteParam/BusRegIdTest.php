@@ -62,7 +62,8 @@ final class BusRegIdTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegId';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -96,6 +97,7 @@ final class BusRegIdTest extends MockeryTestCase
             ->shouldReceive('trigger')
             ->once()
             ->with('licence', 101)
+            ->andReturnNull()
             ->getMock()
         );
         $event = new Event(null, $routeParam);
@@ -111,6 +113,7 @@ final class BusRegIdTest extends MockeryTestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with($busReg)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -133,6 +136,7 @@ final class BusRegIdTest extends MockeryTestCase
                 ->shouldReceive('setVisible')
                 ->once()
                 ->with(false)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();

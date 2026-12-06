@@ -299,7 +299,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(123)
             ->once()
-            ->shouldReceive('setMakeModel')->with('Foo')->once()
+            ->shouldReceive('setMakeModel')->with('Foo')->once()->andReturnNull()
             ->getMock();
 
         $this->repoMap['Vehicle']
@@ -310,7 +310,8 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Vehicle']
             ->shouldReceive('save')
             ->with($mockVehicle)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('save')
             ->once()

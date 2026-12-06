@@ -130,7 +130,7 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
             ->with($mockForm, 'registeredAddress')->once()
             ->andReturnSelf()
             ->shouldReceive('alterElementLabel')
-            ->with($mockName, '.partnership', FormHelperService::ALTER_LABEL_APPEND)->once();
+            ->with($mockName, '.partnership', FormHelperService::ALTER_LABEL_APPEND)->once()->andReturnNull();
 
         $form = $this->sut->getForm($orgType, $hasInforceLicences, $hasOrganisationSubmittedLicenceApplication);
 
@@ -169,7 +169,7 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
             ->with($mockForm, 'data->tradingNames')->once()
             ->andReturnSelf()
             ->shouldReceive('alterElementLabel')
-            ->with($mockName, '.other', FormHelperService::ALTER_LABEL_APPEND)->once();
+            ->with($mockName, '.other', FormHelperService::ALTER_LABEL_APPEND)->once()->andReturnNull();
 
         $form = $this->sut->getForm($orgType, $hasInforceLicences, $hasOrganisationSubmittedLicenceApplication);
 

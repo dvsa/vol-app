@@ -50,7 +50,8 @@ final class UpdateUserLastLoginAtTest extends AbstractCommandHandlerTestCase
                     return false;
                 }
                 return true;
-            }));
+            }))
+            ->andReturnNull();
 
         $command = Cmd::create([
             'secureToken' => 'test'

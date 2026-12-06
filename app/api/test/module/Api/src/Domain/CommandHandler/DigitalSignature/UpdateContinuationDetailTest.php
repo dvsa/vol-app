@@ -45,13 +45,14 @@ final class UpdateContinuationDetailTest extends AbstractCommandHandlerTestCase
         $continuationDetail->expects('updateDigitalSignature')->with(
             $this->refData[RefData::SIG_DIGITAL_SIGNATURE],
             $this->references[DigitalSignatureEntity::class][$digitalSignatureId]
-        );
+        )->andReturnNull();
 
         $this->repoMap['ContinuationDetail']->expects('fetchById')
             ->with($continuationDetailId)
             ->andReturn($continuationDetail);
         $this->repoMap['ContinuationDetail']->expects('save')
-            ->with(m::type(ContinuationDetailEntity::class));
+            ->with(m::type(ContinuationDetailEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($cmd);
         $this->assertEquals($this->expectedResultMessages(), $result->getMessages());

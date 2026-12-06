@@ -43,7 +43,7 @@ final class SendPtrNotificationForUnregisteredUserTest extends AbstractCommandHa
             'ptr-notification_unregistered-user',
             [],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

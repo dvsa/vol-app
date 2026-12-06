@@ -44,6 +44,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
                             ->shouldReceive('setValue')
                             ->with('markup-required-finance-application')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()

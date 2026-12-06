@@ -39,7 +39,8 @@ final class PermitStartDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'hint', $expectedMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedElementSpecification = [
             'name' => 'qaElement',
@@ -60,7 +61,8 @@ final class PermitStartDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedElementSpecification)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $permitStartDateFieldsetPopulator = new PermitStartDateFieldsetPopulator($translator, $htmlAdder);
 

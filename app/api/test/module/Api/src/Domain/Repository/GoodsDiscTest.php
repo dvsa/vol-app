@@ -156,9 +156,9 @@ final class GoodsDiscTest extends RepositoryTestCase
     public function testSetIsPrintingOffAndAssignNumbers(): void
     {
         $query = m::mock();
-        $query->expects('execute')->with(['id' => 1, 'discNo' => 634]);
-        $query->expects('execute')->with(['id' => 32, 'discNo' => 635]);
-        $query->expects('execute')->with(['id' => 4, 'discNo' => 636]);
+        $query->expects('execute')->with(['id' => 1, 'discNo' => 634])->andReturnNull();
+        $query->expects('execute')->with(['id' => 32, 'discNo' => 635])->andReturnNull();
+        $query->expects('execute')->with(['id' => 4, 'discNo' => 636])->andReturnNull();
 
         $this->dbQueryService->shouldReceive('get')
             ->with('Discs\GoodsDiscsSetIsPrintingOffAndDiscNo')->times(3)

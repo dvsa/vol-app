@@ -104,7 +104,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->with('file', [])
             ->andReturn([])
             ->shouldReceive('populateBookmarks')
-            ->with('file', [])->once();
+            ->with('file', [])->once()->andReturnNull();
 
         $this->sut->generateFromTemplate('x');
     }
@@ -130,7 +130,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->with('file', ['y' => 1])
             ->andReturn($query)
             ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once();
+            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once()->andReturnNull();
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -219,7 +219,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->with('file', ['y' => 1, 'licence' => 111])
             ->andReturn($query)
             ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once();
+            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once()->andReturnNull();
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -261,7 +261,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->with('file', ['y' => 1, 'application' => 111])
             ->andReturn($query)
             ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once();
+            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once()->andReturnNull();
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -373,7 +373,8 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $this->queryHandlerManager->shouldNotReceive('handleQuery');
 
         $this->document->expects('populateBookmarks')
-            ->with('file', ['knownValues' => 2]);
+            ->with('file', ['knownValues' => 2])
+            ->andReturnNull();
 
         $this->sut->generateFromTemplate(
             'myTemplate',
@@ -420,7 +421,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->with('file', ['y' => 1])
             ->andReturn($query)
             ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once();
+            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once()->andReturnNull();
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()

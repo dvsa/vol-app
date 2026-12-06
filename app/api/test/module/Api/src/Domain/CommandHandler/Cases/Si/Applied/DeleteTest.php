@@ -41,7 +41,8 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['SiPenalty']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($penaltyEntity);
         $this->repoMap['SiPenalty']->shouldReceive('delete')
             ->with(m::type(SiPenaltyEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [

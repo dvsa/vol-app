@@ -59,8 +59,9 @@ final class SlaExceptionControllerTest extends MockeryTestCase
         $params->shouldReceive('fromPost')->with('form-actions')->andReturn(null)->once();
 
         $placeholder = m::mock(Placeholder::class);
-        $placeholder->shouldReceive('setPlaceholder')->with('form', m::type(Form::class))->once();
-        $placeholder->shouldReceive('setPlaceholder')->with('contentTitle', 'Add SLA Exception')->once();
+        $placeholder->shouldReceive('setPlaceholder')->with('form', m::type(Form::class))->once()->andReturnNull();
+        $placeholder->shouldReceive('setPlaceholder')->with('contentTitle', 'Add SLA Exception')->once()
+            ->andReturnNull();
 
         $form = $this->createSlaExceptionForm($slaExceptionId);
 
@@ -89,7 +90,8 @@ final class SlaExceptionControllerTest extends MockeryTestCase
 
         $flashMessenger->shouldReceive('addSuccessMessage')
             ->with('SLA Exception added successfully')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $controller->shouldReceive('redirectTo')->with([])->andReturn('redirected')->once();
 

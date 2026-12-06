@@ -44,7 +44,8 @@ final class DeletePartnerTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($contactDetailsEntity)
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

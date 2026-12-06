@@ -66,7 +66,8 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(true);
 
@@ -79,40 +80,47 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->with(2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2019)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication2020->shouldReceive('updatePermitsRequired')
             ->with(4)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2020)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('saveOnFlush')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpPermitApplication']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpApplication->shouldReceive('haveFeesRequiredChanged')->withNoArgs()
             ->once()
@@ -195,7 +203,8 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(true);
 
@@ -208,41 +217,48 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->with(2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2019)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication2020->shouldReceive('updatePermitsRequired')
             ->with(4)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2020)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('saveOnFlush')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpApplication->shouldReceive('haveFeesRequiredChanged')->withNoArgs()
             ->once()
@@ -327,7 +343,8 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn($irhpPermitTypeId);
         $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
         $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(true);
 
@@ -398,7 +415,8 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')
             ->never();
         $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
@@ -417,13 +435,15 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->with(2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2019)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication2020->shouldReceive('updatePermitsRequired')
@@ -496,7 +516,8 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')
             ->never();
         $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
@@ -515,13 +536,15 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->with(2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2019)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication2020->shouldReceive('updatePermitsRequired')

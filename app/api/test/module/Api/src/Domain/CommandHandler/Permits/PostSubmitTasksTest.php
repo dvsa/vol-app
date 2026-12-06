@@ -51,7 +51,8 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsCandidatePermitsIrhpCandidatePermitsCreator']->shouldReceive('createIfRequired')
             ->with($this->irhpApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             IrhpApplicationSnapshotCmd::class,
@@ -90,7 +91,8 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsCandidatePermitsIrhpCandidatePermitsCreator']->shouldReceive('createIfRequired')
             ->with($this->irhpApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             IrhpApplicationSnapshotCmd::class,

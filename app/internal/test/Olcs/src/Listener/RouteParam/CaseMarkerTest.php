@@ -43,7 +43,8 @@ final class CaseMarkerTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onCase';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -81,9 +82,9 @@ final class CaseMarkerTest extends TestCase
         ];
 
         $this->mockQuery(['id' => 128,], $case);
-        $mockMarkerService->shouldReceive('addData')->with('organisation', 'ORG')->once();
-        $mockMarkerService->shouldReceive('addData')->with('cases', [$case])->once();
-        $mockMarkerService->shouldReceive('addData')->with('configCase', ['hideLink' => true])->once();
+        $mockMarkerService->shouldReceive('addData')->with('organisation', 'ORG')->once()->andReturnNull();
+        $mockMarkerService->shouldReceive('addData')->with('cases', [$case])->once()->andReturnNull();
+        $mockMarkerService->shouldReceive('addData')->with('configCase', ['hideLink' => true])->once()->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue(128);

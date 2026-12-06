@@ -118,7 +118,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile(0, true, 0, 'PRINT_USER', 999);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -146,11 +146,12 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn('TEMP_FILE.rtf');
 
-        $this->convertToPdfService->shouldReceive('convert')->with('TEMP_FILE.rtf', 'TEMP_FILE.pdf')->once();
+        $this->convertToPdfService->shouldReceive('convert')->with('TEMP_FILE.rtf', 'TEMP_FILE.pdf')->once()
+            ->andReturnNull();
 
         $this->expectLpr('Anonymous', 0, true, 1);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -181,7 +182,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
         $this->convertToPdfService->shouldReceive('convert')->with('TEMP_FILE.rtf', 'TEMP_FILE.pdf')->once()
             ->andThrow(\Dvsa\Olcs\Api\Domain\Exception\RestResponseException::class, 'TEST MESSAGE');
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error generating the PDF TEMP_FILE.rtf : TEST MESSAGE');
@@ -215,7 +216,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
         $this->convertToPdfService->shouldReceive('convert')->with('TEMP_FILE.rtf', 'TEMP_FILE.pdf')->once()
             ->andThrow(\Laminas\Http\Client\Adapter\Exception\TimeoutException::class, 'Timeout');
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error generating the PDF TEMP_FILE.rtf : Timeout');
@@ -240,7 +241,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile();
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -265,7 +266,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile(1);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error generating the PDF : OUTPUT PDF');
@@ -290,7 +291,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile(0, false);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('PDF file does not exist : TEMP_FILE.pdf');
@@ -315,7 +316,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile(0, true, 1);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error executing lpr command : OUTPUT LPR');
@@ -344,7 +345,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile();
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -446,7 +447,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -542,7 +543,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
                 0
             )->never();
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error executing pdfunite command : PDF MERGE ERROR');
@@ -615,7 +616,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile();
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

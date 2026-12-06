@@ -448,7 +448,8 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
 
         $queueService->shouldReceive('deleteMessage')
             ->with('process_insolvency_queue_url', 1)
-            ->once();
+            ->once()
+            ->andReturn([]);
 
         return $queueService;
     }
@@ -737,9 +738,11 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn('1234');
         $mockCompany
             ->expects('setInsolvencyProcessed')
-            ->with(true);
+            ->with(true)
+            ->andReturnNull();
         $mockCompany->shouldReceive('setInsolvencyPractitioners')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['CompaniesHouseCompany']
             ->shouldReceive('getLatestByCompanyNumber')->with('1234')
@@ -749,6 +752,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $this->repoMap['CompaniesHouseCompany']
             ->shouldReceive('save')
             ->with($mockCompany)
-            ->twice();
+            ->twice()
+            ->andReturnNull();
     }
 }

@@ -39,8 +39,9 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()->andReturn($applications);
 
         foreach ($applications as $application) {
-            $applicationRepo->shouldReceive('save')->with($application)->once();
-            $this->mockedSmServices[Creator::class]->shouldReceive('create')->withSomeOfArgs($application)->once();
+            $applicationRepo->shouldReceive('save')->with($application)->once()->andReturnNull();
+            $this->mockedSmServices[Creator::class]->shouldReceive('create')->withSomeOfArgs($application)->once()
+                ->andReturnNull();
         }
 
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\InterimEndDateEnforcement::create([]));

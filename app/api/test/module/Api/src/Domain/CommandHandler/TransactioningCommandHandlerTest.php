@@ -52,11 +52,11 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
     {
         $command = m::mock(CommandInterface::class);
 
-        $this->repo->shouldReceive('beginTransaction')->withNoArgs()->once();
+        $this->repo->shouldReceive('beginTransaction')->withNoArgs()->once()->andReturnNull();
 
         $this->wrapped->shouldReceive('handleCommand')->once()->with($command)->andReturn(['result']);
 
-        $this->repo->shouldReceive('commit')->withNoArgs()->once();
+        $this->repo->shouldReceive('commit')->withNoArgs()->once()->andReturnNull();
 
         $this->assertEquals(['result'], $this->sut->handleCommand($command));
     }
@@ -67,13 +67,13 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $this->repo->shouldReceive('beginTransaction')->withNoArgs()->once();
+        $this->repo->shouldReceive('beginTransaction')->withNoArgs()->once()->andReturnNull();
 
         $this->wrapped->shouldReceive('handleCommand')->once()->with($command)->andReturn(['result']);
 
         $this->repo->shouldReceive('commit')->withNoArgs()->once()->andThrow(new \Exception());
 
-        $this->repo->shouldReceive('rollback')->withNoArgs()->once();
+        $this->repo->shouldReceive('rollback')->withNoArgs()->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -85,13 +85,13 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $this->repo->expects('beginTransaction')->withNoArgs();
+        $this->repo->expects('beginTransaction')->withNoArgs()->andReturnNull();
 
         $this->wrapped->expects('handleCommand')
             ->with($command)
             ->andThrow(new \Error('Call to a member function getId() on null'));
 
-        $this->repo->expects('rollback')->withNoArgs();
+        $this->repo->expects('rollback')->withNoArgs()->andReturnNull();
         $this->repo->shouldReceive('commit')->never();
 
         $this->sut->handleCommand($command);

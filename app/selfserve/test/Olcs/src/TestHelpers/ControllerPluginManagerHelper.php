@@ -36,7 +36,7 @@ class ControllerPluginManagerHelper
     public function getMockPluginManager(array $plugins): m\MockInterface
     {
         $mockPluginManager = m::mock(\Laminas\Mvc\Controller\PluginManager::class);
-        $mockPluginManager->shouldReceive('setController');
+        $mockPluginManager->shouldReceive('setController')->andReturnNull();
 
         foreach ($plugins as $name => $class) {
             $mockPlugin = $this->getMockPlugin($class);

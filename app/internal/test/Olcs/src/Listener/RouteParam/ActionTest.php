@@ -34,7 +34,8 @@ final class ActionTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onAction';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -51,7 +52,7 @@ final class ActionTest extends TestCase
         $mockRouter = m::mock(RouteStackInterface::class);
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->expects('set')->with($action);
+        $mockContainer->expects('set')->with($action)->andReturnNull();
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('action')->andReturn($mockContainer);

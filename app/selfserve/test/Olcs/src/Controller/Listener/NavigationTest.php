@@ -70,7 +70,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
                 20
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -93,7 +94,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
                 ]
             ]);
 
-        $this->mockQuerySender->shouldReceive('featuresEnabled')->with([$this->messagingToggle])->once();
+        $this->mockQuerySender->shouldReceive('featuresEnabled')->with([$this->messagingToggle])->once()
+            ->andReturnNull();
 
         $this->mockNavigation
             ->shouldReceive('findBy')
@@ -147,7 +149,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
                 ]
             ]);
 
-        $this->mockQuerySender->shouldReceive('featuresEnabled')->with([$this->messagingToggle])->once();
+        $this->mockQuerySender->shouldReceive('featuresEnabled')->with([$this->messagingToggle])->once()
+            ->andReturnNull();
 
         $this->navigationExpectations();
 
@@ -202,7 +205,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
                 ]
             ]);
 
-        $this->mockQuerySender->shouldReceive('featuresEnabled')->once()->with([$this->messagingToggle]);
+        $this->mockQuerySender->shouldReceive('featuresEnabled')->once()->with([$this->messagingToggle])
+            ->andReturnNull();
 
         $this->navigationExpectations();
 
@@ -250,7 +254,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
         $mockEvent->shouldReceive('getRequest')->once()->withNoArgs()->andReturn($request);
 
-        $this->mockQuerySender->shouldReceive('featuresEnabled')->once()->with([$this->messagingToggle]);
+        $this->mockQuerySender->shouldReceive('featuresEnabled')->once()->with([$this->messagingToggle])
+            ->andReturnNull();
 
         $this->sut->onDispatch($mockEvent);
 

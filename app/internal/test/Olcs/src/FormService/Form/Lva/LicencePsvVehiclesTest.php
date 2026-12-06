@@ -42,6 +42,7 @@ final class LicencePsvVehiclesTest extends AbstractLvaFormServiceTestCase
                 ->shouldReceive('setAttribute')
                 ->with('class', 'govuk-button')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -59,6 +60,7 @@ final class LicencePsvVehiclesTest extends AbstractLvaFormServiceTestCase
             ->andReturn($mockForm)
             ->shouldReceive('alterElementLabel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form = $this->sut->getForm();

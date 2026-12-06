@@ -44,6 +44,7 @@ final class UpdateTotalCommunityLicencesTest extends AbstractCommandHandlerTestC
             ->shouldReceive('updateTotalCommunityLicences')
             ->with(1)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Licence']
@@ -54,6 +55,7 @@ final class UpdateTotalCommunityLicencesTest extends AbstractCommandHandlerTestC
             ->shouldReceive('save')
             ->with($mockLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLic']

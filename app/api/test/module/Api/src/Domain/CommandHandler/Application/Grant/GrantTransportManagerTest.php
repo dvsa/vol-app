@@ -84,7 +84,8 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
             ->andReturn($application);
 
         $this->repoMap['TransportManagerLicence']->expects('delete')
-            ->with($tmLicence);
+            ->with($tmLicence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -151,11 +152,14 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerLicence']->shouldReceive('delete')
             ->with($ltm)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['OtherLicence']->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -222,7 +226,8 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManagerLicence']->shouldReceive('delete')
             ->with($ltm)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('TmNominatedTask');

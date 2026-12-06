@@ -58,6 +58,7 @@ final class TaskTest extends QueryHandlerTestCase
         $this->repoMap['Task']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
             ->with($query)->once()
             ->andReturn($task);

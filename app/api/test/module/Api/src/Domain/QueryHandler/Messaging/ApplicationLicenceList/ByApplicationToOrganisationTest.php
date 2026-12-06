@@ -60,7 +60,7 @@ final class ByApplicationToOrganisationTest extends QueryHandlerTestCase
                 $this->assertEquals(1, $argument->getOrganisation());
                 return true;
             }
-        ))->once();
+        ))->once()->andReturnNull();
 
         $this->sut->handleQuery($query);
     }

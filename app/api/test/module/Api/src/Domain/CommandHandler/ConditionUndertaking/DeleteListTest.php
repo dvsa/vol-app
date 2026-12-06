@@ -53,16 +53,17 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ConditionUndertaking']
             ->shouldReceive('fetchById')->with(self::CU_ID)->once()->andReturn($mockCu1)
-            ->shouldReceive('delete')->with($mockCu1)->once()
+            ->shouldReceive('delete')->with($mockCu1)->once()->andReturnNull()
 
             ->shouldReceive('fetchById')->with(self::CU2_ID)->once()->andReturn($mockCu2)
-            ->shouldReceive('delete')->with($mockCu2)->once()
+            ->shouldReceive('delete')->with($mockCu2)->once()->andReturnNull()
 
             ->shouldReceive('deleteFromVariations')->with($command->getIds())->once()->andReturn($cntDel);
 
         $this->mockedSmServices['EventHistoryCreator']
             ->shouldReceive('create')
-            ->twice();
+            ->twice()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

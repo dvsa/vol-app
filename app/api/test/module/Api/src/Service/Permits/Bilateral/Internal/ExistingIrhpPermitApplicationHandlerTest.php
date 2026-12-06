@@ -98,37 +98,43 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
             ->with($this->irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplication->shouldReceive('updateIrhpPermitWindow')
             ->with($irhpPermitWindow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->questionHandlerDelegator->shouldReceive('delegate')
             ->with($this->irhpPermitApplication, $this->applicationStep1, self::REQUIRED_PERMITS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->questionHandlerDelegator->shouldReceive('delegate')
             ->with($this->irhpPermitApplication, $this->applicationStep2, self::REQUIRED_PERMITS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplication->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplicationRepo->shouldReceive('save')
             ->with($this->irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->existingIrhpPermitApplicationHandler->handle(
             $this->irhpPermitApplication,
@@ -143,25 +149,29 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
             ->with($this->irhpPermitApplication, $this->applicationStep1, self::REQUIRED_PERMITS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->questionHandlerDelegator->shouldReceive('delegate')
             ->with($this->irhpPermitApplication, $this->applicationStep2, self::REQUIRED_PERMITS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplication->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplicationRepo->shouldReceive('save')
             ->with($this->irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->existingIrhpPermitApplicationHandler->handle(
             $this->irhpPermitApplication,

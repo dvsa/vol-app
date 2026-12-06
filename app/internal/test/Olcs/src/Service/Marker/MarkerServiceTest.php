@@ -51,10 +51,10 @@ final class MarkerServiceTest extends TestCase
         $mockMarkerPlugin->shouldReceive('get')->with('mockMarker1')->once()->andReturn($mockMarker1);
         $mockMarkerPlugin->shouldReceive('get')->with('mockMarker2')->once()->andReturn($mockMarker2);
 
-        $mockMarker1->shouldReceive('setData')->with(['KEY' => $data])->once();
+        $mockMarker1->shouldReceive('setData')->with(['KEY' => $data])->once()->andReturnNull();
         $mockMarker1->shouldReceive('canRender')->with()->once()->andReturn(true);
 
-        $mockMarker2->shouldReceive('setData')->with(['KEY' => $data])->once();
+        $mockMarker2->shouldReceive('setData')->with(['KEY' => $data])->once()->andReturnNull();
         $mockMarker2->shouldReceive('canRender')->with()->once()->andReturn(false);
 
         $markers = $this->sut->getMarkers();

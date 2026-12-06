@@ -57,7 +57,7 @@ final class RefuseInterimTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

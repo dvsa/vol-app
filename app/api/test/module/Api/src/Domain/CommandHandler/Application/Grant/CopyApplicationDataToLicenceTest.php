@@ -63,14 +63,16 @@ final class CopyApplicationDataToLicenceTest extends AbstractCommandHandlerTestC
 
         $licence->shouldReceive('copyInformationFromApplication')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

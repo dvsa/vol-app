@@ -75,7 +75,7 @@ final class DeleteListConditionUndertakingTest extends AbstractCommandHandlerTes
 
         $this->repoMap['ConditionUndertaking']
             ->shouldReceive('fetchById')->with(self::CU_ID_1)->once()->andReturn($mockConditionUndertaking1)
-            ->shouldReceive('delete')->with($mockConditionUndertaking1)->once()
+            ->shouldReceive('delete')->with($mockConditionUndertaking1)->once()->andReturnNull()
             ->shouldReceive('fetchById')->with(self::CU_ID_2)->once()->andReturn($mockConditionUndertaking2);
 
         $this->repoMap['ConditionUndertaking']->shouldReceive('save')->once()->andReturnUsing(

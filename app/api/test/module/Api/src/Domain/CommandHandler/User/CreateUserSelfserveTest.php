@@ -83,19 +83,21 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mockedAdapter->shouldReceive('register')
-            ->with('login_id', 'abcdef123456', 'test1@test.me')->once()->byDefault();
+            ->with('login_id', 'abcdef123456', 'test1@test.me')->once()->byDefault()->andReturnNull();
 
         $command = Cmd::create($data);
 
         $this->repoMap['User']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('populateRefDataReference')
@@ -282,12 +284,14 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var TeamEntity $user */
         $team = m::mock(Team::class)->makePartial();
@@ -320,12 +324,14 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([m::mock(UserEntity::class)])
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -373,12 +379,14 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('populateRefDataReference')
@@ -387,7 +395,8 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['ContactDetails']->shouldReceive('populateRefDataReference')
             ->once()
@@ -399,7 +408,8 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('save')
             ->once()
-            ->with(m::type(UserEntity::class));
+            ->with(m::type(UserEntity::class))
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

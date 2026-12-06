@@ -81,7 +81,8 @@ final class LanguageListenerTest extends MockeryTestCase
 
         $this->translator->shouldReceive('setLocale')
             ->once()
-            ->with('en_GB');
+            ->with('en_GB')
+            ->andReturnNull();
 
         $this->sut->onRoute($e);
     }
@@ -106,7 +107,8 @@ final class LanguageListenerTest extends MockeryTestCase
 
         $this->translator->shouldReceive('setLocale')
             ->once()
-            ->with('cy_GB');
+            ->with('cy_GB')
+            ->andReturnNull();
 
         $this->sut->onRoute($e);
     }
@@ -131,11 +133,13 @@ final class LanguageListenerTest extends MockeryTestCase
 
         $this->flashMessenger->shouldReceive('addCurrentErrorMessage')
             ->once()
-            ->with('Only English and Welsh languages are supported');
+            ->with('Only English and Welsh languages are supported')
+            ->andReturnNull();
 
         $this->translator->shouldReceive('setLocale')
             ->once()
-            ->with('cy_GB');
+            ->with('cy_GB')
+            ->andReturnNull();
 
         $this->sut->onRoute($e);
     }

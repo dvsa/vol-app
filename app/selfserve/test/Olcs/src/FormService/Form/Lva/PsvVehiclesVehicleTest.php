@@ -42,11 +42,13 @@ final class PsvVehiclesVehicleTest extends MockeryTestCase
 
         $mockVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->formHelper->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'licence-vehicle->receivedDate');
+            ->with($mockForm, 'licence-vehicle->receivedDate')
+            ->andReturnNull();
 
         $this->sut->alterForm($mockForm, $params);
     }

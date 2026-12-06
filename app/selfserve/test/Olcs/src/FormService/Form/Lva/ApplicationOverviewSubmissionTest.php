@@ -67,6 +67,7 @@ final class ApplicationOverviewSubmissionTest extends MockeryTestCase
         //  expect
         $mockDescElm = m::mock(\Laminas\Form\ElementInterface::class)
             ->shouldReceive('setLabel')->once()->with('application.overview.submission.desc.notcomplete')
+            ->andReturnNull()
             ->getMock();
 
         $this->mockForm
@@ -86,10 +87,10 @@ final class ApplicationOverviewSubmissionTest extends MockeryTestCase
 
         $this->mockForm
             ->shouldReceive('get')->with('submitPay')->zeroOrMoreTimes()->andReturn($mockElm)
-            ->shouldReceive('setAttribute')->with('action', 'unit_ActionUrl')->zeroOrMoreTimes();
+            ->shouldReceive('setAttribute')->with('action', 'unit_ActionUrl')->zeroOrMoreTimes()->andReturnNull();
 
         $this->mockFormHlp
-            ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()
-            ->shouldReceive('remove')->zeroOrMoreTimes();
+            ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()->andReturnNull()
+            ->shouldReceive('remove')->zeroOrMoreTimes()->andReturnNull();
     }
 }

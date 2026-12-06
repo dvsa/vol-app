@@ -83,12 +83,13 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['OperatingCentreHelper']->shouldReceive('validate')
             ->once()
             ->with($application, $command, false)
+            ->andReturnNull()
             ->shouldReceive('createOperatingCentre')
             ->once()
             ->with($command, $this->commandHandler, m::type(Result::class), $this->repoMap['OperatingCentre'])
             ->andReturn($oc)
             ->shouldReceive('saveDocuments')
-            ->with($application, $oc, $this->repoMap['Document'])->once()
+            ->with($application, $oc, $this->repoMap['Document'])->once()->andReturnNull()
             ->shouldReceive('updateOperatingCentreLink')
             ->once()
             ->with(
@@ -96,7 +97,8 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
                 $application,
                 $command,
                 $this->repoMap['ApplicationOperatingCentre']
-            );
+            )
+            ->andReturnNull();
 
         $data = [
             'id' => $applicationId,

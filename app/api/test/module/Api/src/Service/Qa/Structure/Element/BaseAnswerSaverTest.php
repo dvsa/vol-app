@@ -62,7 +62,8 @@ final class BaseAnswerSaverTest extends MockeryTestCase
     {
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, $this->qaElementValue, null)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->baseAnswerSaver->save($this->qaContext, $this->postData);
     }
@@ -72,7 +73,8 @@ final class BaseAnswerSaverTest extends MockeryTestCase
     {
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, $this->qaElementValue, $questionType)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->baseAnswerSaver->save($this->qaContext, $this->postData, $questionType);
     }

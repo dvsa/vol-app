@@ -51,7 +51,8 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['IrhpPermitWindow']
             ->expects('delete')
-            ->with($irhpPermitWindow);
+            ->with($irhpPermitWindow)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

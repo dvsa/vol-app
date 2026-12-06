@@ -59,7 +59,8 @@ final class VariationFurnitureTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onVariationFurniture';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($events);
     }
@@ -101,6 +102,7 @@ final class VariationFurnitureTest extends TestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with('<a class="govuk-link" href="url">AB123</a> / 111')
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -110,6 +112,7 @@ final class VariationFurnitureTest extends TestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with('Foo ltd')
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -119,6 +122,7 @@ final class VariationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($status)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -128,6 +132,7 @@ final class VariationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('application')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -137,6 +142,7 @@ final class VariationFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with(m::type(ViewModel::class))
+                    ->andReturnNull()
                     ->getMock()
             );
 

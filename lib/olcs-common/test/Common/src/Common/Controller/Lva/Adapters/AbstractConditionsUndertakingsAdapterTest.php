@@ -36,7 +36,8 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
         $this->container->expects('get')->with(ScriptFactory::class)->andReturn($mockScript);
 
         $mockScript->expects('loadFile')
-            ->with('lva-crud');
+            ->with('lva-crud')
+            ->andReturnNull();
 
         $this->sut->attachMainScripts();
     }

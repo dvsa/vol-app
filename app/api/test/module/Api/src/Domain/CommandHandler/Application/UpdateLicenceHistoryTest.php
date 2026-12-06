@@ -48,6 +48,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateLicenceHistory')
             ->with('Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -57,6 +58,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $data = [
@@ -133,6 +135,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateLicenceHistory')
             ->with('Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -142,6 +145,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $data = [

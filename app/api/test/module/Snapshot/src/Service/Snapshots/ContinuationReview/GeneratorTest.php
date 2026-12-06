@@ -186,7 +186,8 @@ final class GeneratorTest extends MockeryTestCase
         $this->niTextTranslation
             ->shouldReceive('setLocaleForNiFlag')
             ->with('N')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sectionAccessService
             ->shouldReceive('getAccessibleSectionsForLicenceContinuation')

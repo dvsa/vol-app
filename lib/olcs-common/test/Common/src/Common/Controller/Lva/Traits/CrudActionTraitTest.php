@@ -237,7 +237,8 @@ final class CrudActionTraitTest extends MockeryTestCase
 
         $this->mockFlashMessengerHelper->shouldReceive('addWarningMessage')
             ->once()
-            ->with('please-select-row');
+            ->with('please-select-row')
+            ->andReturnNull();
 
         $this->sut->shouldReceive('redirect->refresh')
             ->once()

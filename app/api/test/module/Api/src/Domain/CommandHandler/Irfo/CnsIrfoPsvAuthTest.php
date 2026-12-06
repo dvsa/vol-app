@@ -71,9 +71,11 @@ final class CnsIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth
             ->shouldReceive('update')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('continuationNotSought')
             ->once()
             ->with($this->refData[IrfoPsvAuthEntity::STATUS_CNS])
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
@@ -82,7 +84,8 @@ final class CnsIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')
             ->with(m::type(IrfoPsvAuthEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

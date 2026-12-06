@@ -73,7 +73,7 @@ final class LicenceDocsControllerTest extends MockeryTestCase
 
         $controller->shouldReceive('getDocumentsTable')->with($expectedFilters)->once()->andReturn($table);
         $controller->shouldReceive('getViewWithLicence')->with(['table' => $table])->once()->andReturn($view);
-        $controller->shouldReceive('loadScripts')->with(['documents', 'table-actions'])->once();
+        $controller->shouldReceive('loadScripts')->with(['documents', 'table-actions'])->once()->andReturnNull();
         $controller->shouldReceive('renderView')->with($view)->once()->andReturn('RENDERED');
 
         self::assertSame('RENDERED', $controller->documentsAction());

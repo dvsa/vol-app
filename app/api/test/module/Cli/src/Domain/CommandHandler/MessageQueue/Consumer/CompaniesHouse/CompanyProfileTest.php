@@ -51,7 +51,8 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
 
         $this->mockedSmServices[Queue::class]
             ->expects('deleteMessage')
-            ->with('company_profile_queue_url', 'ab123');
+            ->with('company_profile_queue_url', 'ab123')
+            ->andReturn([]);
 
         $cmd = CompanyProfileCmd::create([]);
         $this->sut->handleCommand($cmd);
@@ -76,7 +77,8 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
 
         $this->mockedSmServices[Queue::class]
             ->expects('deleteMessage')
-            ->with('company_profile_queue_url', 'ab123');
+            ->with('company_profile_queue_url', 'ab123')
+            ->andReturn([]);
 
         $cmd = CompanyProfileCmd::create([]);
         $this->sut->handleCommand($cmd);
@@ -115,11 +117,13 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
 
         $this->mockedSmServices[Queue::class]
             ->expects('sendMessage')
-            ->with($message->toArray());
+            ->with($message->toArray())
+            ->andReturnNull();
 
         $this->mockedSmServices[Queue::class]
             ->expects('deleteMessage')
-            ->with('company_profile_queue_url', 'ab123');
+            ->with('company_profile_queue_url', 'ab123')
+            ->andReturn([]);
 
         $cmd = CompanyProfileCmd::create([]);
         $this->sut->handleCommand($cmd);

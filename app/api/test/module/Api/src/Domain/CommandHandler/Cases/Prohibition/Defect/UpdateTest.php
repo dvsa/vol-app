@@ -73,21 +73,23 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
                     ->expects('setProhibition')
                     ->with(m::type(Entity\Prohibition\Prohibition::class))
+                    ->andReturnNull()
 
                     // Get ID
                     ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
 
                     ->shouldReceive('setDefectType')
-                    ->with("My Defect Type String")->once()
+                    ->with("My Defect Type String")->once()->andReturnNull()
 
                     ->shouldReceive('setNotes')
-                    ->with("My Defect Info String")->once()
+                    ->with("My Defect Info String")->once()->andReturnNull()
 
                     ->getMock()
             )
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

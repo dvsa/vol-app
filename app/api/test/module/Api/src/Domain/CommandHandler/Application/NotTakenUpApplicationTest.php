@@ -118,12 +118,14 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result1 = new Result();
@@ -239,12 +241,14 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result1 = new Result();

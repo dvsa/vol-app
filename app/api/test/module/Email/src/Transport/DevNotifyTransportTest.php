@@ -102,7 +102,7 @@ final class DevNotifyTransportTest extends MockeryTestCase
         $this->converter->expects('convert')->with('Hi')->andReturn(
             new RenderedContent(new \League\CommonMark\Node\Block\Document(), '<p>Hi</p>')
         );
-        $this->inner->shouldReceive('send')->once();
+        $this->inner->shouldReceive('send')->once()->andReturnNull();
 
         $recorder->shouldReceive('recordEmail')->once()->with(
             'user@example.com',
@@ -110,7 +110,7 @@ final class DevNotifyTransportTest extends MockeryTestCase
             null,
             null,
             null
-        );
+        )->andReturnNull();
 
         $sut->send($email);
     }

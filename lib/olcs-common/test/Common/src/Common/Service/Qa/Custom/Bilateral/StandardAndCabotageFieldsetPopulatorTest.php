@@ -54,7 +54,8 @@ final class StandardAndCabotageFieldsetPopulatorTest extends MockeryTestCase
         $this->yesContentRadio = m::mock(Radio::class);
         $this->yesContentRadio->shouldReceive('setValueOptions')
             ->with($expectedValueOptionsForYes)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $radioFactory = m::mock(RadioFactory::class);
         $radioFactory->shouldReceive('create')
@@ -65,7 +66,8 @@ final class StandardAndCabotageFieldsetPopulatorTest extends MockeryTestCase
         $this->yesNoRadio = m::mock(StandardAndCabotageYesNoRadio::class);
         $this->yesNoRadio->shouldReceive('setOption')
             ->with('yesContentElement', $this->yesContentRadio)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $standardAndCabotageYesNoRadioFactory = m::mock(StandardAndCabotageYesNoRadioFactory::class);
         $standardAndCabotageYesNoRadioFactory->shouldReceive('create')
@@ -93,26 +95,32 @@ final class StandardAndCabotageFieldsetPopulatorTest extends MockeryTestCase
         $this->fieldset = m::mock(Fieldset::class);
         $this->fieldset->shouldReceive('add')
             ->with($warningVisibleParams)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->fieldset->shouldReceive('add')
             ->with($this->yesNoRadio)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->fieldset->shouldReceive('add')
             ->with($this->yesContentRadio)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->fieldset->shouldReceive('setOption')
             ->with('radio-element', 'qaElement')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->fieldset->shouldReceive('setLabel')
             ->with('qanda.bilaterals.cabotage.question')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->fieldset->shouldReceive('setLabelAttributes')
             ->with(['class' => 'govuk-visually-hidden'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->standardAndCabotageFieldsetPopulator = new StandardAndCabotageFieldsetPopulator(
             $radioFactory,
@@ -135,7 +143,8 @@ final class StandardAndCabotageFieldsetPopulatorTest extends MockeryTestCase
                 null,
                 'qanda.bilaterals.cabotage.not-selected-message'
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->standardAndCabotageFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }
@@ -153,7 +162,8 @@ final class StandardAndCabotageFieldsetPopulatorTest extends MockeryTestCase
                 'N',
                 'qanda.bilaterals.cabotage.not-selected-message'
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->standardAndCabotageFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }
@@ -172,11 +182,13 @@ final class StandardAndCabotageFieldsetPopulatorTest extends MockeryTestCase
                 'Y',
                 'qanda.bilaterals.cabotage.not-selected-message'
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->yesContentRadio->shouldReceive('setValue')
             ->with($answerValue)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->standardAndCabotageFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }

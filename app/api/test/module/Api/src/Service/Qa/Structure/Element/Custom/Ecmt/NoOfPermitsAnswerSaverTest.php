@@ -48,7 +48,8 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
             ->with($euro5Answer, $euro6Answer)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
         $irhpApplication->expects('getFirstIrhpPermitApplication')->withNoArgs()
@@ -65,14 +66,16 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         $conditionalFeeUpdater = m::mock(ConditionalFeeUpdater::class);
         $conditionalFeeUpdater->shouldReceive('updateFees')
             ->with($irhpApplication, $oldTotal)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitApplicationRepo = m::mock(IrhpPermitApplicationRepository::class);
         $irhpPermitApplicationRepo->shouldReceive('save')
             ->with($irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $noOfPermitsAnswerFetcher = m::mock(NoOfPermitsAnswerFetcher::class);
         $noOfPermitsAnswerFetcher->expects('fetch')

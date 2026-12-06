@@ -108,7 +108,8 @@ final class ProcessToValidTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->repoMap['LicenceStatusRule']->shouldReceive('fetchToValid')->once()->andReturn($licenceStatueRules);
-        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once();
+        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once()
+            ->andReturnNull();
         $this->repoMap['LicenceVehicle']->shouldReceive('clearVehicleSection26')->with(46)->once()->andReturn(23);
 
         $result = $this->sut->handleCommand($command);

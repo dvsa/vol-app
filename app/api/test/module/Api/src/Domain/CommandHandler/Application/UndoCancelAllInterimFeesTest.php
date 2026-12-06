@@ -41,6 +41,7 @@ final class UndoCancelAllInterimFeesTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('setFeeStatus')
                     ->with($this->refData[FeeEntity::STATUS_OUTSTANDING])
                     ->once()
+                    ->andReturnNull()
                     ->getMock(),
                 24 => m::mock(FeeEntity::class)
                     ->shouldReceive('isCancelled')->withNoArgs()
@@ -49,6 +50,7 @@ final class UndoCancelAllInterimFeesTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('setFeeStatus')
                     ->with($this->refData[FeeEntity::STATUS_OUTSTANDING])
                     ->once()
+                    ->andReturnNull()
                     ->getMock(),
                 25 => m::mock(FeeEntity::class)
                     ->shouldReceive('isCancelled')->withNoArgs()
@@ -77,9 +79,11 @@ final class UndoCancelAllInterimFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($this->references[FeeEntity::class][23])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($this->references[FeeEntity::class][24])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = UndoCancelAllInterimFeesCmd::create(['id' => 542]);
         $result = $this->sut->handleCommand($command);

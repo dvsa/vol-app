@@ -45,13 +45,15 @@ abstract class AbstractCallEntityMethodTestCase extends AbstractCommandHandlerTe
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap[$this->repoServiceName]->shouldReceive('save')
             ->with($entity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

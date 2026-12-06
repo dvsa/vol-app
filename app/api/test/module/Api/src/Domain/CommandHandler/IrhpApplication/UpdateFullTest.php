@@ -85,18 +85,22 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsCheckableCheckedValueUpdater']->shouldReceive('updateIfRequired')
             ->with($irhpApplicationEntity, $cmdData['checked'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('updateCorCertificateNumber')
             ->once()
-            ->with($cmdData['corCertificateNumber']);
+            ->with($cmdData['corCertificateNumber'])
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('updateDateReceived')
             ->once()
-            ->with($cmdData['dateReceived']);
+            ->with($cmdData['dateReceived'])
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('resetSectionCompletion')->withNoArgs()
-            ->twice();
+            ->twice()
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('isApplicationPathEnabled')
             ->withNoArgs()
@@ -116,7 +120,8 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($irhpApplicationEntity, EventHistoryTypeEntity::IRHP_APPLICATION_UPDATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('section updated');
@@ -133,7 +138,8 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsBilateralInternalApplicationUpdater']->shouldReceive('update')
             ->with($irhpApplicationEntity, $command->getPermitsRequired())
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -186,18 +192,22 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsCheckableCheckedValueUpdater']->shouldReceive('updateIfRequired')
             ->with($irhpApplicationEntity, $cmdData['checked'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('updateCorCertificateNumber')
             ->once()
-            ->with($cmdData['corCertificateNumber']);
+            ->with($cmdData['corCertificateNumber'])
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('updateDateReceived')
             ->once()
-            ->with($cmdData['dateReceived']);
+            ->with($cmdData['dateReceived'])
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('resetSectionCompletion')->withNoArgs()
-            ->twice();
+            ->twice()
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('isApplicationPathEnabled')
             ->withNoArgs()
@@ -217,7 +227,8 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($irhpApplicationEntity, EventHistoryTypeEntity::IRHP_APPLICATION_UPDATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']
             ->shouldReceive('refresh')
@@ -279,15 +290,18 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsCheckableCheckedValueUpdater']->shouldReceive('updateIfRequired')
             ->with($irhpApplicationEntity, $cmdData['checked'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('updateCorCertificateNumber')
             ->once()
-            ->with($cmdData['corCertificateNumber']);
+            ->with($cmdData['corCertificateNumber'])
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('updateDateReceived')
             ->once()
-            ->with($cmdData['dateReceived']);
+            ->with($cmdData['dateReceived'])
+            ->andReturnNull();
 
         $irhpApplicationEntity->shouldReceive('isApplicationPathEnabled')
             ->withNoArgs()
@@ -302,7 +316,8 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($irhpApplicationEntity, EventHistoryTypeEntity::IRHP_APPLICATION_UPDATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result2 = new Result();
 
@@ -358,15 +373,18 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsCheckableCheckedValueUpdater']->shouldReceive('updateIfRequired')
             ->with($irhpApplicationEntity, $cmdData['checked'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpApplicationEntity
             ->shouldReceive('updateCorCertificateNumber')
             ->once()
             ->with($cmdData['corCertificateNumber'])
+            ->andReturnNull()
             ->shouldReceive('updateDateReceived')
             ->once()
             ->with($cmdData['dateReceived'])
+            ->andReturnNull()
             ->shouldReceive('isApplicationPathEnabled')
             ->withNoArgs()
             ->once()
@@ -378,24 +396,30 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('resetSectionCompletion')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('makeDeclaration')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']
             ->shouldReceive('save')
             ->with($irhpApplicationEntity)
             ->times(3)
+            ->andReturnNull()
             ->shouldReceive('refresh')
             ->with($irhpApplicationEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($irhpApplicationEntity, EventHistoryTypeEntity::IRHP_APPLICATION_UPDATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result2 = new Result();
 
@@ -457,7 +481,8 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationEntity->shouldReceive('resetSectionCompletion')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']
             ->shouldReceive('refresh')

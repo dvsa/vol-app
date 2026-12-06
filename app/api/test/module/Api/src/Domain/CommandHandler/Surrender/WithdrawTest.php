@@ -122,7 +122,8 @@ final class WithdrawTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['EventHistory']
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $licence = $this->getTestingLicence();
         $this->repoMap['Licence']
@@ -134,7 +135,8 @@ final class WithdrawTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->with(m::type(LicenceEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->queryHandler
             ->shouldReceive('handleQuery')

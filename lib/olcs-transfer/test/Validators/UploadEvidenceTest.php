@@ -38,9 +38,11 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->shouldReceive('setMessage')
             ->with('translated', UploadEvidence::UPLOAD_ADVERT)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('error')
             ->with(UploadEvidence::UPLOAD_ADVERT)
             ->once()
+            ->andReturnNull()
             ->getMock();
         $this->assertEquals($expected, $this->sut->isValid($value, $context));
     }

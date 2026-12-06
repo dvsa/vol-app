@@ -50,9 +50,11 @@ final class DeleteFinancialStandingRateListTest extends AbstractCommandHandlerTe
             ->shouldReceive('delete')
             ->with($mockRate1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($mockRate2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

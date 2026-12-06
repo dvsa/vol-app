@@ -46,7 +46,7 @@ final class ResolveTest extends QueryHandlerTestCase
         $link->expects('getSourceContext')->withNoArgs()->andReturn('publication:1');
 
         $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->with('tok')->once()->andReturn($link);
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
         $this->mockedSmServices['FileUploader']->expects('supportsPresignedUrls')->withNoArgs()->andReturn(false);
 
         $result = $this->sut->handleQuery(ResolveQry::create(['token' => 'tok']));
@@ -76,7 +76,7 @@ final class ResolveTest extends QueryHandlerTestCase
         $link->expects('getSourceContext')->withNoArgs()->andReturn('publication:1');
 
         $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->with('tok')->once()->andReturn($link);
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
         $this->mockedSmServices['FileUploader']->expects('supportsPresignedUrls')->withNoArgs()->andReturn(true);
 
         $result = $this->sut->handleQuery(ResolveQry::create(['token' => 'tok']));

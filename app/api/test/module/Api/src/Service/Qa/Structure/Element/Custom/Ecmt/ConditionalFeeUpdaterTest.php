@@ -53,7 +53,8 @@ final class ConditionalFeeUpdaterTest extends MockeryTestCase
 
         $this->feeUpdater->shouldReceive('updateFees')
             ->with($this->irhpApplication, $newTotal)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->conditionalFeeUpdater->updateFees($this->irhpApplication, $this->oldTotal);
     }

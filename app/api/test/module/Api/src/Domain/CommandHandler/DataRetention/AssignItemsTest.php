@@ -64,13 +64,13 @@ final class AssignItemsTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $dataRetentionRecord1 = m::mock(DataRetention::class);
-        $dataRetentionRecord1->shouldReceive('setAssignedTo')->once()->with($userEntity);
+        $dataRetentionRecord1->shouldReceive('setAssignedTo')->once()->with($userEntity)->andReturnNull();
 
         $dataRetentionRecord2 = m::mock(DataRetention::class);
-        $dataRetentionRecord2->shouldReceive('setAssignedTo')->once()->with($userEntity);
+        $dataRetentionRecord2->shouldReceive('setAssignedTo')->once()->with($userEntity)->andReturnNull();
 
         $dataRetentionRecord3 = m::mock(DataRetention::class);
-        $dataRetentionRecord3->shouldReceive('setAssignedTo')->once()->with($userEntity);
+        $dataRetentionRecord3->shouldReceive('setAssignedTo')->once()->with($userEntity)->andReturnNull();
 
         $this->repoMap['DataRetention']
             ->shouldReceive('fetchById')
@@ -92,15 +92,18 @@ final class AssignItemsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['DataRetention']->shouldReceive('save')
             ->once()
-            ->with($dataRetentionRecord1);
+            ->with($dataRetentionRecord1)
+            ->andReturnNull();
 
         $this->repoMap['DataRetention']->shouldReceive('save')
             ->once()
-            ->with($dataRetentionRecord2);
+            ->with($dataRetentionRecord2)
+            ->andReturnNull();
 
         $this->repoMap['DataRetention']->shouldReceive('save')
             ->once()
-            ->with($dataRetentionRecord3);
+            ->with($dataRetentionRecord3)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

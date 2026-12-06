@@ -50,7 +50,8 @@ final class DeleteLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(LicenceEntity::class));
+            ->with(m::type(LicenceEntity::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceStatusRule']
             ->shouldReceive('fetchById')->with(1)
@@ -63,12 +64,14 @@ final class DeleteLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
                         m::mock(LicenceEntity::class)
                             ->shouldReceive('setDecisions')
                             ->once()
-                            ->with(m::type(ArrayCollection::class))->getMock()
+                            ->with(m::type(ArrayCollection::class))
+                            ->andReturnNull()->getMock()
                     )->getMock()
             )
             ->shouldReceive('delete')
             ->once()
-            ->with(m::type(LicenceStatusRule::class));
+            ->with(m::type(LicenceStatusRule::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

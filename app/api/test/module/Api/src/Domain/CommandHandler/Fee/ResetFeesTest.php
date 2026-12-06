@@ -88,9 +88,11 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->once()
             ->with($fee1)
+            ->andReturnNull()
             ->shouldReceive('save')
             ->once()
-            ->with($fee2);
+            ->with($fee2)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

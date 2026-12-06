@@ -104,7 +104,8 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
         $this->mockCpmsService
             ->shouldReceive('handleResponse')
             ->once()
-            ->with($guid, $cpmsData, $fee1);
+            ->with($guid, $cpmsData, $fee1)
+            ->andReturnNull();
 
         $resolveResult = new Result();
         $resolveResult
@@ -205,7 +206,8 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
         $this->mockCpmsService
             ->shouldReceive('handleResponse')
             ->once()
-            ->with($guid, $cpmsData, $fee1);
+            ->with($guid, $cpmsData, $fee1)
+            ->andReturnNull();
 
         $resolveResult = new Result();
         $resolveResult
@@ -307,7 +309,8 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
         $this->mockCpmsService
             ->shouldReceive('handleResponse')
             ->once()
-            ->with($guid, $cpmsData, $fee1);
+            ->with($guid, $cpmsData, $fee1)
+            ->andReturnNull();
 
         $resolveResult = new Result();
         $resolveResult

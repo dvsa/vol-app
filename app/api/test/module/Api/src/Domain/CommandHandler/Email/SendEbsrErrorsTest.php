@@ -98,7 +98,7 @@ final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
             $this->template,
             $expectedTemplateVars,
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

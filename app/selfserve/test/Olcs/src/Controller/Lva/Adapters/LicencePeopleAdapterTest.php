@@ -58,7 +58,8 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
     {
         $this->sut->expects('canModify')->withNoArgs()->andReturn(false);
 
-        $this->mockPplSrv->shouldReceive('lockOrganisationForm')->once()->with($this->mockForm, $this->mockTbl);
+        $this->mockPplSrv->shouldReceive('lockOrganisationForm')->once()->with($this->mockForm, $this->mockTbl)
+            ->andReturnNull();
 
         $this->mockTbl->shouldReceive('getAction')->never();
 
@@ -72,9 +73,10 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
 
         $this->mockPplSrv->shouldReceive('lockOrganisationForm')->never();
 
-        $this->mockTbl->shouldReceive('getAction')->once()->with('add');
-        $this->mockTbl->shouldReceive('removeAction')->once()->with('add');
-        $this->mockTbl->shouldReceive('addAction')->with('add', ['label' => 'lva.section.title.add_director'])->once();
+        $this->mockTbl->shouldReceive('getAction')->once()->with('add')->andReturnNull();
+        $this->mockTbl->shouldReceive('removeAction')->once()->with('add')->andReturnNull();
+        $this->mockTbl->shouldReceive('addAction')->with('add', ['label' => 'lva.section.title.add_director'])->once()
+            ->andReturnNull();
 
         $this->sut->alterFormForOrganisation($this->mockForm, $this->mockTbl);
     }

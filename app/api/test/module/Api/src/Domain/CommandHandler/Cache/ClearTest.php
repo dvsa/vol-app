@@ -357,8 +357,8 @@ final class ClearTest extends AbstractCommandHandlerTestCase
             )
             ->andReturn(['key-a', 'key-b'], ['key-c']);
 
-        $this->redis->expects('del')->with(['key-a', 'key-b']);
-        $this->redis->expects('del')->with(['key-c']);
+        $this->redis->expects('del')->with(['key-a', 'key-b'])->andReturn(0);
+        $this->redis->expects('del')->with(['key-c'])->andReturn(0);
 
         $result = $this->sut->handleCommand(Command::create([
             'namespace' => 'translation_key, cqrs',
@@ -398,8 +398,8 @@ final class ClearTest extends AbstractCommandHandlerTestCase
                 return $pages[$call++][1];
             });
 
-        $this->redis->expects('del')->with(['key-a', 'key-b']);
-        $this->redis->expects('del')->with(['key-c']);
+        $this->redis->expects('del')->with(['key-a', 'key-b'])->andReturn(0);
+        $this->redis->expects('del')->with(['key-c'])->andReturn(0);
 
         $result = $this->sut->handleCommand(Command::create([
             'namespace' => 'sys_param',

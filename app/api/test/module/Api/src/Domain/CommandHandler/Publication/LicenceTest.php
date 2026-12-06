@@ -83,7 +83,7 @@ final class LicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')->with('T', 'N&P')->once()
             ->andReturn($publication);
         $this->repoMap['PublicationLink']->shouldReceive('fetchSingleUnpublished')->once()->andReturn($publicationLink)
-            ->shouldReceive('save')->with(m::type(PublicationLinkEntity::class))->once();
+            ->shouldReceive('save')->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')->with('LicencePublication', $publicationLink, [])->once()
@@ -112,7 +112,7 @@ final class LicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')->with('T', 'A&D')->once()
             ->andReturn($publication);
         $this->repoMap['PublicationLink']->shouldReceive('fetchSingleUnpublished')->once()->andReturn($publicationLink)
-            ->shouldReceive('save')->with(m::type(PublicationLinkEntity::class))->once();
+            ->shouldReceive('save')->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')->with('LicencePublication', $publicationLink, [])->once()

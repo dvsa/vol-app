@@ -86,12 +86,15 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['OperatingCentreHelper']->shouldReceive('validate')
             ->once()
             ->with($licence, $command, false, $loc)
+            ->andReturnNull()
             ->shouldReceive('saveDocuments')
             ->once()
             ->with($licence, $oc, $this->repoMap['Document'])
+            ->andReturnNull()
             ->shouldReceive('updateOperatingCentreLink')
             ->once()
-            ->with($loc, $licence, $command, $this->repoMap['LicenceOperatingCentre']);
+            ->with($loc, $licence, $command, $this->repoMap['LicenceOperatingCentre'])
+            ->andReturnNull();
 
         $data = [
             'id' => null,
@@ -160,15 +163,18 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['OperatingCentreHelper']
             ->shouldReceive('validate')
             ->once()
-            ->with($licence, $command, false, $loc);
+            ->with($licence, $command, false, $loc)
+            ->andReturnNull();
 
         $this->mockedSmServices['OperatingCentreHelper']
             ->shouldReceive('saveDocuments')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['OperatingCentreHelper']
             ->shouldReceive('updateOperatingCentreLink')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedSaveAddressData = [
             'id' => null,
@@ -194,7 +200,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($oc->getAddress(), EventHistoryTypeEntity::EVENT_CODE_EDIT_OPERATING_CENTRE, null, $licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[AuthorizationService::class]
                 ->shouldReceive('isGranted')

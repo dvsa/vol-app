@@ -59,7 +59,8 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
             ->andReturn([])
             ->shouldReceive('save')
             ->once()
-            ->with($mockRate);
+            ->with($mockRate)
+            ->andReturnNull();
 
         $mockRate
             ->shouldReceive('setGoodsOrPsv')

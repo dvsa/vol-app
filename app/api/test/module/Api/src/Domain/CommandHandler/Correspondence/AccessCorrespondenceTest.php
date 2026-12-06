@@ -52,14 +52,17 @@ final class AccessCorrespondenceTest extends AbstractCommandHandlerTestCase
                 m::mock(CorrespondenceInbox::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAccessed')
                     ->with('Y')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(CorrespondenceInbox::class));
+            ->with(m::type(CorrespondenceInbox::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

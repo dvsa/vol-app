@@ -53,6 +53,7 @@ final class HistoryTest extends QueryHandlerTestCase
         $this->repoMap['EventHistory']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockEventHistory])
@@ -98,7 +99,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->expects('disableSoftDeleteable')->withNoArgs()
+            ->expects('disableSoftDeleteable')->withNoArgs()->andReturnNull()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockEventHistory])
@@ -135,7 +136,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->expects('disableSoftDeleteable')->withNoArgs()
+            ->expects('disableSoftDeleteable')->withNoArgs()->andReturnNull()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockEventHistory])
@@ -173,7 +174,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->expects('disableSoftDeleteable')->withNoArgs()
+            ->expects('disableSoftDeleteable')->withNoArgs()->andReturnNull()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockEventHistory])
@@ -212,7 +213,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->expects('disableSoftDeleteable')->withNoArgs()
+            ->expects('disableSoftDeleteable')->withNoArgs()->andReturnNull()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockEventHistory])

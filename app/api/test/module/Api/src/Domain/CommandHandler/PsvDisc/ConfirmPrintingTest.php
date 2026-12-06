@@ -64,19 +64,23 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockQueue)
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['PsvDisc']
             ->expects('setIsPrintingOffAndAssignNumbers')
             ->with([1, 2, 3], $startNumber)
+            ->andReturnNull()
             ->getMock();
 
         $mockDiscSequence = m::mock()
             ->shouldReceive('setDiscStartNumber')
             ->with($licenceType, $endNumber + 1)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['DiscSequence']
@@ -86,6 +90,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockDiscSequence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
@@ -132,13 +137,16 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockQueue)
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['PsvDisc']
             ->expects('setIsPrintingOff')
             ->with([1, 2, 3])
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
@@ -188,6 +196,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockQueue)
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->handleCommand($command);

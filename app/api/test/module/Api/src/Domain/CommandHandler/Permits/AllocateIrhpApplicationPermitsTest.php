@@ -93,17 +93,20 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
@@ -111,11 +114,13 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, null, null)
-            ->times($irhpPermitApplication1PermitsRequired);
+            ->times($irhpPermitApplication1PermitsRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication2, null, null)
-            ->times($irhpPermitApplication2PermitsRequired);
+            ->times($irhpPermitApplication2PermitsRequired)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
@@ -150,17 +155,20 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
             ->with($this->irhpApplicationId)
@@ -169,7 +177,8 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, null, $expiryDate)
-            ->times($irhpPermitApplication1PermitsRequired);
+            ->times($irhpPermitApplication1PermitsRequired)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
@@ -218,17 +227,20 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
@@ -246,19 +258,23 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, $euro6EmissionsStandardCriteria, null)
-            ->times($irhpPermitApplication1RequiredEuro6);
+            ->times($irhpPermitApplication1RequiredEuro6)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication2, $euro5EmissionsStandardCriteria, null)
-            ->times($irhpPermitApplication2RequiredEuro5);
+            ->times($irhpPermitApplication2RequiredEuro5)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication2, $euro6EmissionsStandardCriteria, null)
-            ->times($irhpPermitApplication2RequiredEuro6);
+            ->times($irhpPermitApplication2RequiredEuro6)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication3, $euro5EmissionsStandardCriteria, null)
-            ->times($irhpPermitApplication3RequiredEuro5);
+            ->times($irhpPermitApplication3RequiredEuro5)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
@@ -372,17 +388,20 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
@@ -405,31 +424,38 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, $standardSingleCriteria, null)
-            ->times($irhpPermitApplication1StandardRequired);
+            ->times($irhpPermitApplication1StandardRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, $cabotageSingleCriteria, null)
-            ->times($irhpPermitApplication1CabotageRequired);
+            ->times($irhpPermitApplication1CabotageRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication2, $standardMultipleCriteria, null)
-            ->times($irhpPermitApplication2StandardRequired);
+            ->times($irhpPermitApplication2StandardRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication3, null, null)
-            ->times($irhpPermitApplication3MoroccoRequired);
+            ->times($irhpPermitApplication3MoroccoRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication4, null, $irhpPermitApplication4ExpiryDate)
-            ->times($irhpPermitApplication4MoroccoRequired);
+            ->times($irhpPermitApplication4MoroccoRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication5, null, $irhpPermitApplication5ExpiryDate)
-            ->times($irhpPermitApplication5MoroccoRequired);
+            ->times($irhpPermitApplication5MoroccoRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication6, null, $irhpPermitApplication6ExpiryDate)
-            ->times($irhpPermitApplication6MoroccoRequired);
+            ->times($irhpPermitApplication6MoroccoRequired)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
@@ -465,7 +491,8 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
@@ -494,17 +521,20 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
@@ -544,17 +574,20 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
@@ -598,7 +631,8 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             ->andReturn('unknown-allocation-mode');
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)

@@ -160,7 +160,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -235,7 +235,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -284,7 +284,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -338,7 +338,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -387,7 +387,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -436,7 +436,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([$ev1, $ev2]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -485,7 +485,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

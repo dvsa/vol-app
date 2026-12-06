@@ -123,14 +123,14 @@ final class FormTest extends TestCase
         $mockElement->expects('getName')->withNoArgs()->andReturn('name');
 
         $mockHelper = m::mock(FormCollection::class);
-        $mockHelper->shouldReceive('setReadOnly')->once()->with(true);
+        $mockHelper->shouldReceive('setReadOnly')->once()->with(true)->andReturnNull();
         $mockHelper->expects('__invoke')->with($mockElement)->andReturn('element');
 
         $iterator = new PriorityList();
         $iterator->insert('array_key', $mockElement);
 
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $mockForm->expects('prepare')->withNoArgs();
+        $mockForm->expects('prepare')->withNoArgs()->andReturnNull();
         $mockForm->expects('getIterator')->withNoArgs()->andReturn($iterator);
         $mockForm->shouldReceive('getOption')->with('readonly')->twice()->andReturn(true);
         $mockForm->expects('getAttributes')->withNoArgs()->andReturn([]);
@@ -156,7 +156,7 @@ final class FormTest extends TestCase
             ->getMock();
 
         $mockHelper = m::mock(FormCollection::class)
-            ->shouldReceive('setReadOnly')->with(false)->once()->getMock();
+            ->shouldReceive('setReadOnly')->with(false)->once()->andReturnNull()->getMock();
 
         $iterator = new PriorityList();
         $iterator->insert('array_key', $mockFieldsetKeepEmpty);
@@ -213,7 +213,7 @@ final class FormTest extends TestCase
             ->shouldReceive('hasAttribute')->once()->with('keepEmptyFieldset')->andReturn(false)
             ->shouldReceive('count')->withNoArgs()->once()->andReturn(1)
             ->shouldReceive('getElements')->once()->with()->andReturn([$mockElmHidden])
-            ->shouldReceive('setAttribute')->once()->with('class', 'hidden')
+            ->shouldReceive('setAttribute')->once()->with('class', 'hidden')->andReturnNull()
             ->shouldReceive('getFieldsets')->once()->with()->andReturn([])
             ->shouldReceive('has')->once()->with('rows')->andReturn(false)
             ->getMock();
@@ -222,6 +222,7 @@ final class FormTest extends TestCase
             ->shouldReceive('setReadOnly')
             ->with(false)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $iterator = new PriorityList();
@@ -241,7 +242,7 @@ final class FormTest extends TestCase
         $mockView = m::mock(RendererInterface::class)
             ->shouldReceive('formCollection')->times(4)->andReturn($mockHelper)
             ->shouldReceive('plugin')->once()->with('formrow')->andReturn($mockHelper)
-            ->shouldReceive('addTags')->times(3)
+            ->shouldReceive('addTags')->times(3)->andReturnNull()
             ->getMock();
 
         $sut = new FormViewHelper();
@@ -276,6 +277,7 @@ final class FormTest extends TestCase
             ->shouldReceive('setReadOnly')
             ->with(false)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $iterator = new PriorityList();
@@ -293,7 +295,7 @@ final class FormTest extends TestCase
         $mockView = m::mock(RendererInterface::class)
             ->shouldReceive('formCollection')->times(2)->andReturn($mockHelper)
             ->shouldReceive('plugin')->once()->with('formrow')->andReturn($mockHelper)
-            ->shouldReceive('addTags')->times(1)
+            ->shouldReceive('addTags')->times(1)->andReturnNull()
             ->getMock();
 
         $sut = new FormViewHelper();

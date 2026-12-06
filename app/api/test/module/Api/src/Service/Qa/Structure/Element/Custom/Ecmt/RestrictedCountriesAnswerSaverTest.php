@@ -127,12 +127,14 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ->with($selectedCountry1Reference)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->arrayCollection->shouldReceive('add')
             ->with($selectedCountry2Reference)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow->getIrhpPermitStock->getId')
             ->andReturn($stockId);
@@ -141,13 +143,15 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ->with($this->arrayCollection)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpApplicationRepo->shouldReceive('save')
             ->with($this->irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with(
@@ -155,7 +159,8 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
                 true,
                 Question::QUESTION_TYPE_BOOLEAN
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->stockBasedRestrictedCountryIdsProvider->expects('getIds')
             ->with($stockId)
@@ -186,13 +191,15 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ->with($this->arrayCollection)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpApplicationRepo->shouldReceive('save')
             ->with($this->irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with(
@@ -200,7 +207,8 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
                 false,
                 Question::QUESTION_TYPE_BOOLEAN
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->restrictedCountriesAnswerSaver->save($this->qaContext, $postData);
     }

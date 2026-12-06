@@ -62,6 +62,7 @@ final class ApproveIrfoGvPermitTest extends AbstractCommandHandlerTestCase
         $irfoGvPermit->shouldReceive('approve')
             ->once()
             ->with($this->refData[IrfoGvPermitEntity::STATUS_APPROVED], $fees)
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
@@ -70,7 +71,8 @@ final class ApproveIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             ->andReturn($irfoGvPermit)
             ->shouldReceive('save')
             ->with(m::type(IrfoGvPermitEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Fee']->expects('fetchFeesByIrfoGvPermitId')
             ->with($id)

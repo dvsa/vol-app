@@ -138,7 +138,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addId('fee', 222);
@@ -205,6 +206,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(RefData::APP_VEHICLE_TYPE_HGV),
                 0
             )
+            ->andReturnNull()
             ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
                 m::mock(Licence::class)
@@ -219,7 +221,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('5 fee(s) cancelled');
@@ -280,7 +283,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL),
                 $this->mapRefData(RefData::APP_VEHICLE_TYPE_PSV),
                 0
-            );
+            )
+            ->andReturnNull();
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
             ->once()
@@ -288,7 +292,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $appFee = m::mock(FeeEntity::class);
         $appFee
@@ -625,6 +630,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData($expectedVehicleType),
                 $expectedLgvDeclarationConfirmation
             )
+            ->andReturnNull()
             ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
                 m::mock(Licence::class)
@@ -639,7 +645,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('5 fee(s) cancelled');

@@ -118,6 +118,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
                     m::mock()
                     ->expects('setLabel')
                     ->with('save.continue.button')
+                    ->andReturnNull()
                     ->getMock()
                 )->getMock()
             );
@@ -146,6 +147,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
 
         $mockForm->expects('setData')
             ->with($postData)
+            ->andReturnNull()
             ->shouldReceive('get')
             ->with('form-actions')->once()
             ->andReturn(
@@ -156,6 +158,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
                     m::mock()
                     ->expects('setLabel')
                     ->with('save.continue.button')
+                    ->andReturnNull()
                     ->getMock()
                 )->getMock()
             );

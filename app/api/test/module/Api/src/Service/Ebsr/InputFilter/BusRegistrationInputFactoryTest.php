@@ -36,7 +36,7 @@ final class BusRegistrationInputFactoryTest extends TestCase
         $mockBreakValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
 
         $mockMapFilter = m::mock(MapXmlFile::class);
-        $mockMapFilter->expects('setMapping')->with($mockMappings);
+        $mockMapFilter->expects('setMapping')->with($mockMappings)->andReturnNull();
 
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->expects('get')->with('config')->andReturn([]);
@@ -95,7 +95,7 @@ final class BusRegistrationInputFactoryTest extends TestCase
         $mockFilter = m::mock(\Laminas\Filter\AbstractFilter::class);
 
         $mockMapFilter = m::mock(MapXmlFile::class);
-        $mockMapFilter->expects('setMapping')->with($mockMappings);
+        $mockMapFilter->expects('setMapping')->with($mockMappings)->andReturnNull();
 
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->expects('get')->with('config')->andReturn($config);

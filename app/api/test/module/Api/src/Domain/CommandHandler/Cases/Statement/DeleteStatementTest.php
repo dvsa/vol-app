@@ -56,13 +56,14 @@ final class DeleteStatementTest extends AbstractCommandHandlerTestCase
             ->andReturn($statementEntity)
             ->shouldReceive('delete')
             ->with(m::type(StatementEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Document']->shouldReceive('fetchListForStatement')->with($id)->once()->andReturn(
             ['DOCUMENT1', 'DOCUMENT2']
         );
-        $this->repoMap['Document']->shouldReceive('delete')->with('DOCUMENT1')->once();
-        $this->repoMap['Document']->shouldReceive('delete')->with('DOCUMENT2')->once();
+        $this->repoMap['Document']->shouldReceive('delete')->with('DOCUMENT1')->once()->andReturnNull();
+        $this->repoMap['Document']->shouldReceive('delete')->with('DOCUMENT2')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

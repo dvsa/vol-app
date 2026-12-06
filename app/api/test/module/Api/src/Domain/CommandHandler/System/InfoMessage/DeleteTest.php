@@ -32,7 +32,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['SystemInfoMessage']
             ->shouldReceive('fetchById')->with($id)->once()->andReturn($mockEntity)
-            ->shouldReceive('delete')->once()->with($mockEntity)
+            ->shouldReceive('delete')->once()->with($mockEntity)->andReturnNull()
             ->getMock();
 
         $actual = $this->sut->handleCommand($command);

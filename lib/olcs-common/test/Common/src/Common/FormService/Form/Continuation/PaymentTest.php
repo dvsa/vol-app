@@ -44,6 +44,7 @@ final class PaymentTest extends MockeryTestCase
                     ->shouldReceive('remove')
                     ->with('pay')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('get')
                     ->with('cancel')
                     ->andReturn(
@@ -51,6 +52,7 @@ final class PaymentTest extends MockeryTestCase
                         ->shouldReceive('setLabel')
                         ->with('back-to-fees')
                         ->once()
+                        ->andReturnNull()
                         ->shouldReceive('setAttribute')->with('class', 'govuk-button govuk-button--secondary')
                         ->andReturn('class', 'govuk-button govuk-button--secondary')
                         ->once()
@@ -73,6 +75,7 @@ final class PaymentTest extends MockeryTestCase
             ->shouldReceive('append')
             ->with('selfserve-card-payments-disabled')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $data = [

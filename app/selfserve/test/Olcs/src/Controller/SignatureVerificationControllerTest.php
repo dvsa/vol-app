@@ -94,7 +94,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
             ->andReturn(CallbackClaim::replayComplete(self::SUCCESS));
         $this->sut->shouldNotReceive('handleCommand');
         $this->logger->shouldReceive('warning')->once()
-            ->with('GOV.UK One Login callback replayed; reusing the first outcome', m::type('array'));
+            ->with('GOV.UK One Login callback replayed; reusing the first outcome', m::type('array'))
+            ->andReturnNull();
         $this->logger->shouldNotReceive('error');
         $this->expectRedirectTo(self::SUCCESS);
 
@@ -107,7 +108,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         $this->store->shouldReceive('claim')
             ->with(self::CODE, '1234')->once()->andReturn(CallbackClaim::foreignReplay());
         $this->logger->shouldReceive('error')->once()
-            ->with('GOV.UK One Login authorisation code replayed by a different user', m::type('array'));
+            ->with('GOV.UK One Login authorisation code replayed by a different user', m::type('array'))
+            ->andReturnNull();
 
         $this->apiReturns([
             'redirect_url' => self::SUCCESS,
@@ -115,7 +117,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
             'error' => 'Code 400 : Request returned non-200 status code',
         ]);
 
-        $this->flashMessengerHelper->shouldReceive('offsetSet')->once()->with('govUkAccountError', true);
+        $this->flashMessengerHelper->shouldReceive('offsetSet')->once()->with('govUkAccountError', true)
+            ->andReturnNull();
 
         // Must never overwrite the real owner's stored destination.
         $this->store->shouldNotReceive('recordOutcome');
@@ -133,7 +136,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
             'redirect_url' => self::SUCCESS,
             'redirect_url_on_error' => self::FAILURE,
         ]);
-        $this->store->shouldReceive('recordOutcome')->once()->with(self::CODE, self::USER, self::SUCCESS);
+        $this->store->shouldReceive('recordOutcome')->once()->with(self::CODE, self::USER, self::SUCCESS)
+            ->andReturnNull();
         $this->logger->shouldNotReceive('warning');
         $this->logger->shouldNotReceive('error');
         $this->expectRedirectTo(self::SUCCESS);
@@ -152,9 +156,11 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
             'error' => 'Code 400 : Request returned non-200 status code',
         ]);
 
-        $this->flashMessengerHelper->shouldReceive('offsetSet')->once()->with('govUkAccountError', true);
+        $this->flashMessengerHelper->shouldReceive('offsetSet')->once()->with('govUkAccountError', true)
+            ->andReturnNull();
 
-        $this->store->shouldReceive('recordOutcome')->once()->with(self::CODE, self::USER, self::FAILURE);
+        $this->store->shouldReceive('recordOutcome')->once()->with(self::CODE, self::USER, self::FAILURE)
+            ->andReturnNull();
         $this->expectRedirectTo(self::FAILURE);
 
         $this->sut->indexAction();
@@ -202,7 +208,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         $response->expects('getResult')->withNoArgs()->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
         $sut->expects('handleCommand')->andReturn($response);
 
-        $this->store->shouldReceive('recordOutcome')->once()->with('', self::USER, self::SUCCESS);
+        $this->store->shouldReceive('recordOutcome')->once()->with('', self::USER, self::SUCCESS)->andReturnNull();
 
         $redirect = m::mock();
         $redirect->shouldReceive('toUrl')->once()->with(self::SUCCESS)->andReturn(new Response());

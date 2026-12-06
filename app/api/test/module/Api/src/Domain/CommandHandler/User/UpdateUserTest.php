@@ -83,6 +83,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
 
         $mockAuthAdapter = m::mock(ValidatableAdapterInterface::class)
             ->shouldReceive('registerIfNotPresent')->with('login_id', 'GENERATED_PASSWORD', 'test1@test.me')
+            ->andReturnNull()
             ->getMock();
 
         $this->mockedSmServices = [
@@ -168,7 +169,8 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[ValidatableAdapterInterface::class]
             ->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var TeamEntity $user */
         $team = m::mock(Team::class)->makePartial();
@@ -320,7 +322,8 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->shouldReceive('getOrganisation')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
             ->once()
@@ -386,7 +389,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->makePartial()
             ->expects('isAllowedToPerformActionOnRoles')->with([])
             ->andReturn(true)
-            ->shouldReceive('setId')->with(1000)->once()
+            ->shouldReceive('setId')->with(1000)->once()->andReturnNull()
             ->getMock();
 
         $loggedInUser->setId($loggedInUserId);
@@ -432,7 +435,8 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('save')
             ->once()
-            ->with(m::type(UserEntity::class));
+            ->with(m::type(UserEntity::class))
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendUserTemporaryPasswordDto::class,
@@ -465,7 +469,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             );
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false);
+            ->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnNull();
 
         $this->expectedUserCacheClear([$userId]);
         $result = $this->sut->handleCommand($command);
@@ -510,7 +514,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->makePartial()
             ->expects('isAllowedToPerformActionOnRoles')->with([])
             ->andReturn(true)
-            ->shouldReceive('setId')->with(1000)->once()
+            ->shouldReceive('setId')->with(1000)->once()->andReturnNull()
             ->getMock();
 
         $loggedInUser->setId($loggedInUserId);
@@ -526,10 +530,11 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[ValidatableAdapterInterface::class]
             ->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false);
+            ->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnNull();
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
@@ -576,7 +581,8 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('save')
             ->once()
-            ->with(m::type(UserEntity::class));
+            ->with(m::type(UserEntity::class))
+            ->andReturnNull();
 
         $documentId = 333;
         $generateAndStoreResult = new Result();
@@ -737,7 +743,8 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->shouldReceive('getOrganisation')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
@@ -1039,7 +1046,8 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[ValidatableAdapterInterface::class]
             ->shouldReceive('disableUser')
             ->with('login_id')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
@@ -1081,7 +1089,8 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->shouldReceive('getOrganisation')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
             ->once()

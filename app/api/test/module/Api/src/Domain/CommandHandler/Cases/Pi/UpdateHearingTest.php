@@ -147,7 +147,8 @@ final class UpdateHearingTest extends AbstractCommandHandlerTestCase
             ->andReturn($piHearing)
             ->shouldReceive('save')
             ->with(m::type(PiHearingEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $publishData = [

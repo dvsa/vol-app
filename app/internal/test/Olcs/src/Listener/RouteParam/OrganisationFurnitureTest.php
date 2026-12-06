@@ -51,7 +51,8 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onOrganisation';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -93,7 +94,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->with('operator')->getMock()
+                m::mock()->shouldReceive('set')->once()->with('operator')->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('right')
@@ -113,6 +114,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($isMlh)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()->with('isMlh')
@@ -121,6 +123,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()
@@ -128,6 +131,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('org name')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
@@ -167,13 +171,14 @@ final class OrganisationFurnitureTest extends MockeryTestCase
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->with('operator')->getMock()
+                m::mock()->shouldReceive('set')->once()->with('operator')->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('pageTitle')
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('org name')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -195,6 +200,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($isMlh)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()->with('isMlh')
@@ -203,6 +209,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()
@@ -210,6 +217,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('AB123456')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();

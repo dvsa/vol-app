@@ -381,7 +381,8 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
             ->andReturn($organisation)
             ->shouldReceive('save')
             ->once()
-            ->with($organisation);
+            ->with($organisation)
+            ->andReturnNull();
 
         $this->assertSame($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY], $organisation->getType());
 

@@ -29,7 +29,8 @@ final class FieldsetModifierTest extends MockeryTestCase
             ->with($fieldset)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fieldsetModifierImplementation2 = m::mock(FieldsetModifierInterface::class);
         $fieldsetModifierImplementation2->expects('shouldModify')
@@ -44,7 +45,8 @@ final class FieldsetModifierTest extends MockeryTestCase
             ->with($fieldset)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fieldsetModifier = new FieldsetModifier();
         $fieldsetModifier->registerModifier($fieldsetModifierImplementation1);

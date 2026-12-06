@@ -52,6 +52,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with('cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm = m::mock(Form::class)
@@ -76,6 +77,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
             ->shouldReceive('populateFormTable')
             ->with($mockFieldset, $mockTable)
             ->once()
+            ->andReturnNull()
 
             ->getMock();
 
@@ -87,6 +89,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
                 ->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('get')
@@ -97,6 +100,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
                     ->shouldReceive('alterForm')
                     ->with($mockForm)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();

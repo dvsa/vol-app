@@ -73,13 +73,14 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()
-            ->with('ABC');
+            ->with('ABC')
+            ->andReturnNull();
 
         $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($document)
             ->shouldReceive('delete')
-            ->with($document)->once();
+            ->with($document)->once()->andReturnNull();
 
         $correspondenceInbox1 = m::mock(CorrespondenceInboxEntity::class);
         $correspondenceInbox2 = m::mock(CorrespondenceInboxEntity::class);
@@ -91,9 +92,11 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($correspondenceInbox1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($correspondenceInbox2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $slaTargetDate1 = m::mock(SlaTargetDateEntity::class);
         $slaTargetDate2 = m::mock(SlaTargetDateEntity::class);
@@ -105,9 +108,11 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->once()
             ->with($slaTargetDate1)
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($slaTargetDate2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -143,13 +148,14 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()
-            ->with('ABC');
+            ->with('ABC')
+            ->andReturnNull();
 
         $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($document)
             ->shouldReceive('delete')
-            ->with($document)->once();
+            ->with($document)->once()->andReturnNull();
 
         $this->repoMap['CorrespondenceInbox']->shouldReceive('fetchByDocumentId')
             ->with($documentId)
@@ -199,12 +205,13 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $document->setIdentifier('ABC');
         $document->setId($documentId);
         $document->expects('getCreatedBy')->withNoArgs()->andReturn($createdByUser);
-        $document->shouldReceive('setLicence')->with(null)->once();
-        $document->shouldReceive('setApplication')->with(null)->once();
+        $document->shouldReceive('setLicence')->with(null)->once()->andReturnNull();
+        $document->shouldReceive('setApplication')->with(null)->once()->andReturnNull();
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()
-            ->with('ABC');
+            ->with('ABC')
+            ->andReturnNull();
 
         $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
@@ -212,8 +219,9 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($document)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
-            ->with($document)->once();
+            ->with($document)->once()->andReturnNull();
 
         $this->repoMap['CorrespondenceInbox']->shouldReceive('fetchByDocumentId')
             ->with($documentId)
@@ -265,13 +273,14 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()
-            ->with('ABC');
+            ->with('ABC')
+            ->andReturnNull();
 
         $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($document)
             ->shouldReceive('delete')
-            ->with($document)->once();
+            ->with($document)->once()->andReturnNull();
 
         $this->repoMap['CorrespondenceInbox']->shouldReceive('fetchByDocumentId')
             ->with($documentId)

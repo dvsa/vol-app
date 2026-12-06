@@ -95,6 +95,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TradingName']->shouldReceive('delete')
             ->once()
             ->with($this->references[TradingNameEntity::class][2])
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with(m::type(TradingNameEntity::class))->once()
             ->andReturnUsing(
@@ -160,6 +161,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TradingName']->shouldReceive('delete')
             ->once()
             ->with($this->references[TradingNameEntity::class][2])
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with(m::type(TradingNameEntity::class))->once()
             ->andReturnUsing(

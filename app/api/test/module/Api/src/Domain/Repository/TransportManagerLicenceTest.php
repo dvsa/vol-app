@@ -210,7 +210,7 @@ final class TransportManagerLicenceTest extends RepositoryTestCase
     private function expectSoftDeleteableDisabledFor(string $entityClass): void
     {
         $filter = m::mock(SoftDeleteableFilter::class);
-        $filter->expects('disableForEntity')->with($entityClass);
+        $filter->expects('disableForEntity')->with($entityClass)->andReturnNull();
 
         $filters = m::mock(FilterCollection::class);
         $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();

@@ -89,7 +89,8 @@ final class UserControllerTest extends MockeryTestCase
             fn($arg) => $arg . "_translated"
         );
 
-        $mockGuidanceHelper->shouldReceive('append')->with('name-change.locked.guidance.message_translated');
+        $mockGuidanceHelper->shouldReceive('append')->with('name-change.locked.guidance.message_translated')
+            ->andReturnNull();
     }
 
     #[\Override]
@@ -131,7 +132,7 @@ final class UserControllerTest extends MockeryTestCase
 
         $this->mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
 
-        $this->mockUser->expects('setUsers')->with($data, $paramsArr);
+        $this->mockUser->expects('setUsers')->with($data, $paramsArr)->andReturnNull();
 
         $this->mockScriptFactory->shouldReceive('loadFiles')->once()->with(['lva-crud'])->andReturnNull();
 
@@ -168,9 +169,9 @@ final class UserControllerTest extends MockeryTestCase
         $this->mockResponse->expects('isOk')->withNoArgs()->andReturn(false);
         $this->sut->expects('handleQuery')->andReturn($this->mockResponse);
 
-        $this->mockFlashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once();
+        $this->mockFlashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once()->andReturnNull();
 
-        $this->mockUser->expects('setUsers')->with([], $paramsArr);
+        $this->mockUser->expects('setUsers')->with([], $paramsArr)->andReturnNull();
 
         $this->mockScriptFactory->shouldReceive('loadFiles')->once()->with(['lva-crud'])->andReturnNull();
 
@@ -210,14 +211,15 @@ final class UserControllerTest extends MockeryTestCase
             ->with(m::type(TransferQry\User\UserSelfserve::class))
             ->andReturn($this->mockResponse);
 
-        $this->sut->shouldReceive('lockNameFields')->once();
+        $this->sut->shouldReceive('lockNameFields')->once()->andReturnNull();
 
         $this->mockRequest->expects('isPost')->withNoArgs()->andReturn(false); // false NOT to simulate form submission
 
         $this->mockParams->expects('fromRoute')->with('id', null)->andReturn($id);
 
-        $this->mockForm->expects('setData')->with($this->sut->formatLoadData($rawEditData))// happy path.
-            ->shouldReceive('unsetValueOption')->with('tm')->once()
+        $this->mockForm->expects('setData')->with($this->sut->formatLoadData($rawEditData))
+            ->andReturnNull()// happy path.
+            ->shouldReceive('unsetValueOption')->with('tm')->once()->andReturnNull()
             ->shouldReceive('get')->with('main')->once()->andReturnSelf();
 
         $this->mockFormHelper
@@ -270,7 +272,7 @@ final class UserControllerTest extends MockeryTestCase
             ->with('manage-users.update.success')->andReturnNull();
 
         $this->mockForm->expects('isValid')->withNoArgs()->andReturn(true);
-        $this->mockForm->expects('setData')->with($rawEditData);
+        $this->mockForm->expects('setData')->with($rawEditData)->andReturnNull();
         $this->mockForm->expects('getData')->withNoArgs()->andReturn($rawEditData);
 
         $this->mockFormHelper->expects('createFormWithRequest')->with('User', $this->mockRequest)->andReturn($this->mockForm);
@@ -313,7 +315,7 @@ final class UserControllerTest extends MockeryTestCase
             ->with('manage-users.create.success')->andReturnNull();
 
         $this->mockForm->expects('isValid')->withNoArgs()->andReturn(true);
-        $this->mockForm->expects('setData')->with($rawEditData);
+        $this->mockForm->expects('setData')->with($rawEditData)->andReturnNull();
         $this->mockForm->expects('getData')->withNoArgs()->andReturn($rawEditData);
 
         $this->mockFormHelper->expects('createFormWithRequest')->with('User', $this->mockRequest)->andReturn($this->mockForm);
@@ -380,11 +382,11 @@ final class UserControllerTest extends MockeryTestCase
         $mockElementFamilyName = m::mock(Element::class);
         $mockFieldSet->shouldReceive('get')->with('familyName')->once()->andReturn($mockElementFamilyName);
         $mockPermissionElement = m::mock(Element::class);
-        $mockPermissionElement->shouldReceive('unsetValueOption')->with('tm')->once();
+        $mockPermissionElement->shouldReceive('unsetValueOption')->with('tm')->once()->andReturnNull();
         $mockFieldSet->shouldReceive('get')->with('permission')->once()->andReturn($mockPermissionElement);
 
         $this->mockForm
-            ->expects('setData')->with($this->sut->formatLoadData($rawEditData))// happy path.
+            ->expects('setData')->with($this->sut->formatLoadData($rawEditData))->andReturnNull()// happy path.
             ->shouldReceive('get')->with('main')->twice()->andReturn($mockFieldSet);
 
         $this->mockFormHelper
@@ -394,23 +396,28 @@ final class UserControllerTest extends MockeryTestCase
         $this->mockFormHelper
             ->shouldReceive('lockElement')
             ->with($mockElementForename, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockFormHelper
             ->shouldReceive('lockElement')
             ->with($mockElementFamilyName, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockFormHelper
             ->shouldReceive('disableElement')
             ->with($this->mockForm, 'main->forename')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockFormHelper
             ->shouldReceive('disableElement')
             ->with($this->mockForm, 'main->familyName')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockFormHelper
             ->shouldReceive('disableElement')
             ->with($this->mockForm, 'main->loginId')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockIsEnabledResponse = m::mock(Response::class);
         $mockIsEnabledResponse->expects('getResult')->withNoArgs()->andReturn([
@@ -434,7 +441,7 @@ final class UserControllerTest extends MockeryTestCase
             ->with(m::type(TransferQry\User\UserSelfserve::class))
             ->andReturn($this->mockResponse);
 
-        $this->mockFlashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once();
+        $this->mockFlashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once()->andReturnNull();
 
         $mockRedirect = m::mock(Redirect::class);
         $mockRedirect

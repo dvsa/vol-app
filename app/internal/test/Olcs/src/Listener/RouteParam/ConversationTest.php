@@ -45,7 +45,8 @@ final class ConversationTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onConversation';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -92,7 +93,8 @@ final class ConversationTest extends TestCase
 
         $mockAbstractPage->shouldReceive('setVisible')
                          ->twice()
-                         ->with(false);
+                         ->with(false)
+                         ->andReturnNull();
 
         $mockPage = $this->createStub(AbstractPage::class);
 

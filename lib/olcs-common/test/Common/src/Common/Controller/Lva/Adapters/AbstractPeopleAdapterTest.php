@@ -44,14 +44,14 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
     public function testLoadPeopleDataLic(): void
     {
-        $this->sut->shouldReceive('loadPeopleDataForLicence')->once()->with(self::ID);
+        $this->sut->shouldReceive('loadPeopleDataForLicence')->once()->with(self::ID)->andReturnNull();
 
         $this->assertTrue($this->sut->loadPeopleData(AbstractController::LVA_LIC, self::ID));
     }
 
     public function testLoadPeopleDataOth(): void
     {
-        $this->sut->shouldReceive('loadPeopleDataForApplication')->twice()->with(self::ID);
+        $this->sut->shouldReceive('loadPeopleDataForApplication')->twice()->with(self::ID)->andReturnNull();
 
         $this->assertTrue($this->sut->loadPeopleData(AbstractController::LVA_VAR, self::ID));
         $this->assertTrue($this->sut->loadPeopleData(AbstractController::LVA_APP, self::ID));
@@ -130,9 +130,11 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
             ->shouldReceive('removeAction')
             ->with('add')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('addAction')
             ->with('add', ['label' => $expected])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->expects('getOrganisationType')->withNoArgs()

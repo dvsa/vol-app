@@ -30,7 +30,7 @@ class EnableTest extends AbstractCommandHandlerTestCase
         $mockCommand = EnableCommand::create(['organisation' => 111]);
 
         $mockOrganisation = m::mock(Organisation::class);
-        $mockOrganisation->expects('setIsMessagingDisabled')->with(false);
+        $mockOrganisation->expects('setIsMessagingDisabled')->with(false)->andReturnNull();
         $mockOrganisation->expects('getId')->withNoArgs()->andReturn(111);
         $this->expectedOrganisationCacheClear($mockOrganisation);
 
@@ -40,7 +40,8 @@ class EnableTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockOrganisation);
         $this->repoMap[OrganisationRepo::class]
             ->expects('save')
-            ->with($mockOrganisation);
+            ->with($mockOrganisation)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($mockCommand);
 

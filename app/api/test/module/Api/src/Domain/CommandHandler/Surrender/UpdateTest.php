@@ -37,24 +37,24 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $surrenderEntity = m::mock(SurrenderEntity::class);
 
         if (array_key_exists('communityLicenceDocumentStatus', $data)) {
-            $surrenderEntity->shouldReceive('setCommunityLicenceDocumentStatus')->with(null)->once();
+            $surrenderEntity->shouldReceive('setCommunityLicenceDocumentStatus')->with(null)->once()->andReturnNull();
         }
         if (array_key_exists('digitalSignature', $data)) {
-            $surrenderEntity->shouldReceive('setDigitalSignature')->with(null)->once();
+            $surrenderEntity->shouldReceive('setDigitalSignature')->with(null)->once()->andReturnNull();
         }
 
         if (array_key_exists('status', $data)) {
-            $surrenderEntity->shouldReceive('setStatus')->with(null)->once();
+            $surrenderEntity->shouldReceive('setStatus')->with(null)->once()->andReturnNull();
             if ($data['status'] == SurrenderEntity::SURRENDER_STATUS_DISCS_COMPLETE) {
-                $surrenderEntity->shouldReceive('setDiscDestroyed')->with(null)->once();
-                $surrenderEntity->shouldReceive('setDiscLost')->with(null)->once();
-                $surrenderEntity->shouldReceive('setDiscLostInfo')->with(null)->once();
-                $surrenderEntity->shouldReceive('setDiscStolen')->with(null)->once();
-                $surrenderEntity->shouldReceive('setDiscStolenInfo')->with(null)->once();
+                $surrenderEntity->shouldReceive('setDiscDestroyed')->with(null)->once()->andReturnNull();
+                $surrenderEntity->shouldReceive('setDiscLost')->with(null)->once()->andReturnNull();
+                $surrenderEntity->shouldReceive('setDiscLostInfo')->with(null)->once()->andReturnNull();
+                $surrenderEntity->shouldReceive('setDiscStolen')->with(null)->once()->andReturnNull();
+                $surrenderEntity->shouldReceive('setDiscStolenInfo')->with(null)->once()->andReturnNull();
             } elseif ($data['status'] == SurrenderEntity::SURRENDER_STATUS_LIC_DOCS_COMPLETE) {
                 if (array_key_exists('licenceDocumentStatus', $data)) {
-                    $surrenderEntity->shouldReceive('setLicenceDocumentStatus')->with(null)->once();
-                    $surrenderEntity->shouldReceive('setLicenceDocumentInfo')->with(null)->once();
+                    $surrenderEntity->shouldReceive('setLicenceDocumentStatus')->with(null)->once()->andReturnNull();
+                    $surrenderEntity->shouldReceive('setLicenceDocumentInfo')->with(null)->once()->andReturnNull();
                     if (
                         $data['licenceDocumentStatus'] == SurrenderEntity::SURRENDER_DOC_STATUS_DESTROYED
                         && (array_key_exists('licenceDocumentInfo', $data) && !empty($data['licenceDocumentInfo']))
@@ -62,43 +62,44 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                         $surrenderEntity->shouldReceive('setLicenceDocumentInfo')->with(null)->once();
                     } else {
                         if (array_key_exists('licenceDocumentInfo', $data)) {
-                            $surrenderEntity->shouldReceive('setLicenceDocumentInfo')->with($data['licenceDocumentInfo'])->once();
+                            $surrenderEntity->shouldReceive('setLicenceDocumentInfo')->with($data['licenceDocumentInfo'])->once()
+                                ->andReturnNull();
                         }
                     }
                 }
             }
         }
         if (array_key_exists('discDestroyed', $data)) {
-            $surrenderEntity->shouldReceive('setDiscDestroyed')->with('1')->once();
+            $surrenderEntity->shouldReceive('setDiscDestroyed')->with('1')->once()->andReturnNull();
         }
         if (array_key_exists('discLost', $data)) {
-            $surrenderEntity->shouldReceive('setDiscLost')->with('0')->once();
+            $surrenderEntity->shouldReceive('setDiscLost')->with('0')->once()->andReturnNull();
         }
         if (array_key_exists('discLostInfo', $data)) {
-            $surrenderEntity->shouldReceive('setDiscLostInfo')->with('text')->once();
+            $surrenderEntity->shouldReceive('setDiscLostInfo')->with('text')->once()->andReturnNull();
         }
         if (array_key_exists('discStolen', $data)) {
-            $surrenderEntity->shouldReceive('setDiscStolen')->with('2')->once();
+            $surrenderEntity->shouldReceive('setDiscStolen')->with('2')->once()->andReturnNull();
         }
         if (array_key_exists('discStolenInfo', $data)) {
-            $surrenderEntity->shouldReceive('setDiscStolenInfo')->with('text')->once();
+            $surrenderEntity->shouldReceive('setDiscStolenInfo')->with('text')->once()->andReturnNull();
         }
 
         if (array_key_exists('signatureType', $data)) {
-            $surrenderEntity->shouldReceive('setSignatureType')->once();
+            $surrenderEntity->shouldReceive('setSignatureType')->once()->andReturnNull();
         }
 
         if (array_key_exists('communityLicenceDocumentInfo', $data)) {
             $surrenderEntity->shouldReceive('setCommunityLicenceDocumentInfo')
-                ->with('some community licence doc info')->once();
+                ->with('some community licence doc info')->once()->andReturnNull();
         }
 
         if (array_key_exists('ecmsChecked', $data)) {
-            $surrenderEntity->shouldReceive('setEcmsChecked')->with(true)->once();
+            $surrenderEntity->shouldReceive('setEcmsChecked')->with(true)->once()->andReturnNull();
         }
 
         if (array_key_exists('signatureChecked', $data)) {
-            $surrenderEntity->shouldReceive('setSignatureChecked')->with(true)->once();
+            $surrenderEntity->shouldReceive('setSignatureChecked')->with(true)->once()->andReturnNull();
         }
 
         $surrenderEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn(1);
@@ -111,7 +112,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Surrender']
             ->shouldReceive('save')
             ->with(m::type(SurrenderEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

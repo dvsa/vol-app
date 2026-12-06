@@ -47,6 +47,7 @@ final class GuidanceHelperServiceTest extends MockeryTestCase
                 m::mock()
                 ->expects('append')
                 ->with($message)
+                ->andReturnNull()
                 ->getMock()
             );
 

@@ -51,11 +51,11 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TaskAllocationRule']->shouldReceive('fetchByIds')
             ->with([1304, 2016])->once()->andReturn([$tar1, $tar2]);
 
-        $this->repoMap['TaskAlphaSplit']->shouldReceive('delete')->with($tas1)->once();
-        $this->repoMap['TaskAlphaSplit']->shouldReceive('delete')->with($tas2)->once();
+        $this->repoMap['TaskAlphaSplit']->shouldReceive('delete')->with($tas1)->once()->andReturnNull();
+        $this->repoMap['TaskAlphaSplit']->shouldReceive('delete')->with($tas2)->once()->andReturnNull();
 
-        $this->repoMap['TaskAllocationRule']->shouldReceive('delete')->with($tar1)->once();
-        $this->repoMap['TaskAllocationRule']->shouldReceive('delete')->with($tar2)->once();
+        $this->repoMap['TaskAllocationRule']->shouldReceive('delete')->with($tar1)->once()->andReturnNull();
+        $this->repoMap['TaskAllocationRule']->shouldReceive('delete')->with($tar2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

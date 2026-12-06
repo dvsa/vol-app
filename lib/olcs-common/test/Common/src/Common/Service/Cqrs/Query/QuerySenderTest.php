@@ -48,6 +48,7 @@ final class QuerySenderTest extends MockeryTestCase
         $this->mockQueryService
             ->shouldReceive('setRecoverHttpClientException')->with(false)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('send')
             ->once()
             ->with($constructedQuery)

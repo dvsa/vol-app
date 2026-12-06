@@ -70,7 +70,8 @@ final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
             ->with($this->qaContext, Answer::BILATERAL_STANDARD_ONLY)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->standardAndCabotageAnswerSaver->save($this->qaContext, $this->postData);
     }
@@ -90,7 +91,8 @@ final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
             ->with($this->qaContext, $answerValue)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->standardAndCabotageAnswerSaver->save($this->qaContext, $this->postData);
     }

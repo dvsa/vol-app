@@ -33,9 +33,9 @@ final class XmlStructureInputFactoryTest extends TestCase
         ];
 
         $mockXsdValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
-        $mockXsdValidator->shouldReceive('setXsd')->once()->with($xmlNs . $erruVersion);
-        $mockXsdValidator->shouldReceive('setMaxErrors')->once()->with($maxSchemaErrors);
-        $mockXsdValidator->shouldReceive('setXmlMessageExclude')->once()->with($xmlExclude);
+        $mockXsdValidator->shouldReceive('setXsd')->once()->with($xmlNs . $erruVersion)->andReturnNull();
+        $mockXsdValidator->shouldReceive('setMaxErrors')->once()->with($maxSchemaErrors)->andReturnNull();
+        $mockXsdValidator->shouldReceive('setXmlMessageExclude')->once()->with($xmlExclude)->andReturnNull();
 
         $mockFilter = m::mock(\Laminas\Filter\AbstractFilter::class);
 

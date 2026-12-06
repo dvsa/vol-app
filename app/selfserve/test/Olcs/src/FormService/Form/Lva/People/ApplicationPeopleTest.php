@@ -47,7 +47,7 @@ final class ApplicationPeopleTest extends MockeryTestCase
     {
         $formActions = m::mock(Form::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $form = m::mock(Form::class);
         $form->expects('has')->with('form-actions')->andReturn(true);
@@ -67,7 +67,7 @@ final class ApplicationPeopleTest extends MockeryTestCase
         $formActions = m::mock(Form::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $formActions->shouldReceive('get')
             ->with('save')
@@ -76,12 +76,15 @@ final class ApplicationPeopleTest extends MockeryTestCase
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->times(3)
@@ -103,7 +106,7 @@ final class ApplicationPeopleTest extends MockeryTestCase
         $formActions = m::mock(Form::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $formActions->shouldReceive('get')
             ->with('save')
@@ -112,12 +115,15 @@ final class ApplicationPeopleTest extends MockeryTestCase
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->times(3)
@@ -134,9 +140,11 @@ final class ApplicationPeopleTest extends MockeryTestCase
             ->shouldReceive('removeValidator')
             ->with($form, 'table->rows', TableRequiredValidator::class)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('attachValidator')
             ->with($form, 'table->rows', m::type(TableRequiredValidator::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->getForm(['canModify' => false, 'isPartnership' => true]);

@@ -26,7 +26,8 @@ final class NoOfPermitsAnswerClearerTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $qaContext = m::mock(QaContext::class);
         $qaContext->expects('getQaEntity')
@@ -36,14 +37,16 @@ final class NoOfPermitsAnswerClearerTest extends MockeryTestCase
         $applicationFeesClearer = m::mock(ApplicationFeesClearer::class);
         $applicationFeesClearer->shouldReceive('clear')
             ->with($irhpPermitApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitApplicationRepo = m::mock(IrhpPermitApplicationRepository::class);
         $irhpPermitApplicationRepo->shouldReceive('save')
             ->with($irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $noOfPermitsAnswerClearer = new NoOfPermitsAnswerClearer($applicationFeesClearer, $irhpPermitApplicationRepo);
 

@@ -930,6 +930,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('validatePsv')
                     ->with($application, m::type(UpdateOperatingCentresCmd::class))
                     ->once()
+                    ->andReturnNull()
                     ->getMock();
 
                 $this->vocHelper
@@ -942,6 +943,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('validateTotalAuthTrailers')
                     ->with($application, m::type(UpdateOperatingCentresCmd::class), $totals)
                     ->once()
+                    ->andReturnNull()
                     ->getMock();
 
                 $this->vocHelper
@@ -954,9 +956,11 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                 ->shouldReceive('validateTotalAuthHgvVehicles')
                 ->with($application, m::type(UpdateOperatingCentresCmd::class), $totals)
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('validateTotalAuthLgvVehicles')
                 ->with($application, m::type(UpdateOperatingCentresCmd::class))
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('getMessages')->withNoArgs()
                 ->andReturn(['foo'])
                 ->once();
@@ -968,7 +972,8 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -1049,7 +1054,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             $this->assertInstanceOf(UpdateOperatingCentres::class, $arg2);
             $this->assertSame($expectedVehicles, $arg2->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
@@ -1089,7 +1094,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                 );
             }
             return true;
-        });
+        })->andReturnNull();
 
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
@@ -1113,7 +1118,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             $this->assertInstanceOf(UpdateOperatingCentres::class, $arg2);
             $this->assertSame($expectedVehicles, $arg2->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
@@ -1153,7 +1158,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                 );
             }
             return true;
-        });
+        })->andReturnNull();
 
         $this->applyStandardFinancialStandingHelperExpectations($application);
 

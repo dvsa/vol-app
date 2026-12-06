@@ -79,6 +79,7 @@ final class PublicHolidayTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($messages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->assertEquals($errors, PublicHoliday::mapFromErrors($mockForm, $errors));

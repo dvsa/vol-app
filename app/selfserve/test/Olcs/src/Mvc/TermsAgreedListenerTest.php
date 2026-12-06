@@ -46,7 +46,8 @@ final class TermsAgreedListenerTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
                 $priority
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($em, $priority);
     }
@@ -125,11 +126,11 @@ final class TermsAgreedListenerTest extends MockeryTestCase
         $this->urlHelper->expects('fromRoute')->with(TermsAgreedListener::ROUTE_WELCOME)->andReturn($redirectUrl);
 
         $responseHeaders = m::mock(Headers::class);
-        $responseHeaders->expects('addHeaderLine')->with('Location', $redirectUrl);
+        $responseHeaders->expects('addHeaderLine')->with('Location', $redirectUrl)->andReturnNull();
 
         $response = m::mock(ResponseInterface::class);
         $response->expects('getHeaders')->withNoArgs()->andReturn($responseHeaders);
-        $response->expects('setStatusCode')->with(303);
+        $response->expects('setStatusCode')->with(303)->andReturnNull();
 
         $event = $this->getEvent();
         $event->expects('getResponse')->withNoArgs()->andReturn($response);

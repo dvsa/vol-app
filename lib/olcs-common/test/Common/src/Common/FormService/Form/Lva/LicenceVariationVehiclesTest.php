@@ -34,9 +34,11 @@ final class LicenceVariationVehiclesTest extends MockeryTestCase
         $this->formHelper->shouldReceive('remove')
             ->once()
             ->with($mockForm, 'data->hasEnteredReg')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'data->notice');
+            ->with($mockForm, 'data->notice')
+            ->andReturnNull();
 
         $this->sut->alterForm($mockForm);
     }

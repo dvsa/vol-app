@@ -43,6 +43,7 @@ final class ReadCaseTest extends QueryHandlerTestCase
         $this->repoMap['CasesReadAudit']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchList')
             ->once()
             ->with($query, Query::HYDRATE_OBJECT)

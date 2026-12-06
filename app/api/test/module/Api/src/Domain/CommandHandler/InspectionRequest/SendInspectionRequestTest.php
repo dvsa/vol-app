@@ -382,7 +382,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
             'inspection-request',
             $expected,
             'blank'
-        );
+        )->andReturnNull();
 
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->shouldReceive('handleQuery')->once()->andReturn($mockQryResult);
@@ -446,7 +446,8 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
             ->with(m::type(\Dvsa\Olcs\Email\Data\Message::class), 'inspection-request', m::on(function ($vars) use (&$captured) {
                 $captured = $vars['contactPhoneNumbers'];
                 return true;
-            }), 'blank');
+            }), 'blank')
+            ->andReturnNull();
 
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->expects('handleQuery')->andReturn($mockQryResult);
@@ -656,7 +657,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
             'inspection-request',
             $expected,
             'blank'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

@@ -64,7 +64,8 @@ final class ReviveApplicationTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $grantResult = new Result();
         $this->expectedSideEffect(Grant::class, ['id' => 123], $grantResult);
@@ -102,7 +103,8 @@ final class ReviveApplicationTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $considerationResult = new Result();
         $this->expectedSideEffect(UnderConsideration::class, ['id' => 123], $considerationResult);

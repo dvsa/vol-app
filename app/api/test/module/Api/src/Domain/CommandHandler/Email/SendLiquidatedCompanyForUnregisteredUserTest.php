@@ -43,7 +43,7 @@ final class SendLiquidatedCompanyForUnregisteredUserTest extends AbstractCommand
             'insolvent-company-notification_unregistered-user',
             [],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

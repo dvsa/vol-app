@@ -37,10 +37,12 @@ final class CabotageOnlyFieldsetPopulatorTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('setLabel')
             ->with('qanda.bilaterals.cabotage.question')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fieldset->shouldReceive('setLabelAttributes')
             ->with(['class' => 'govuk-visually-hidden'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 
@@ -71,7 +73,8 @@ final class CabotageOnlyFieldsetPopulatorTest extends MockeryTestCase
                 $yesNo,
                 'qanda.bilaterals.cabotage.not-selected-message'
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $cabotageOnlyFieldsetPopulator = new CabotageOnlyFieldsetPopulator(
             $translator,

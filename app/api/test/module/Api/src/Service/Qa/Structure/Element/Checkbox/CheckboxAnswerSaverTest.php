@@ -61,7 +61,8 @@ final class CheckboxAnswerSaverTest extends MockeryTestCase
         ];
 
         $this->genericAnswerWriter->expects('write')
-            ->with($this->qaContext, true);
+            ->with($this->qaContext, true)
+            ->andReturnNull();
 
         $this->genericAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData)
@@ -78,7 +79,8 @@ final class CheckboxAnswerSaverTest extends MockeryTestCase
         ];
 
         $this->genericAnswerWriter->expects('write')
-            ->with($this->qaContext, false);
+            ->with($this->qaContext, false)
+            ->andReturnNull();
 
         $this->genericAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData)

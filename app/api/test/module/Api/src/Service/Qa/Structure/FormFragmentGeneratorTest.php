@@ -58,11 +58,13 @@ final class FormFragmentGeneratorTest extends MockeryTestCase
         $formFragment->shouldReceive('addApplicationStep')
             ->with($applicationStep1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $formFragment->shouldReceive('addApplicationStep')
             ->with($applicationStep2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $formFragmentFactory = m::mock(FormFragmentFactory::class);
         $formFragmentFactory->expects('create')

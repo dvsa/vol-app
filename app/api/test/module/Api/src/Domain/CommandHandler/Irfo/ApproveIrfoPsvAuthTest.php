@@ -78,9 +78,11 @@ final class ApproveIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth
             ->shouldReceive('update')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('approve')
             ->once()
             ->with($this->refData[IrfoPsvAuthEntity::STATUS_APPROVED], ['FEE'])
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id);
 
@@ -89,7 +91,8 @@ final class ApproveIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')
             ->with(m::type(IrfoPsvAuthEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

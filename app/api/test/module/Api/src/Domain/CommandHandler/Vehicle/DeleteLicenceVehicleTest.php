@@ -71,7 +71,7 @@ final class DeleteLicenceVehicleTest extends AbstractCommandHandlerTestCase
             ->with(222)->once()
             ->andReturn($licenceVehicle2)
             ->shouldReceive('save')
-            ->with($licenceVehicle2)->once();
+            ->with($licenceVehicle2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

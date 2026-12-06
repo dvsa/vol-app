@@ -50,28 +50,32 @@ final class AnnualTripsAbroadFieldsetPopulatorTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('add')
             ->with($expectedWarningVisibleParameters)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $niWarningConditionalAdder = m::mock(NiWarningConditionalAdder::class);
         $niWarningConditionalAdder->shouldReceive('addIfRequired')
             ->with($fieldset, $showNiWarning)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $htmlAdder = m::mock(HtmlAdder::class);
         $htmlAdder->shouldReceive('add')
             ->with($fieldset, 'hint', $markup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $textFieldsetPopulator = m::mock(TextFieldsetPopulator::class);
         $textFieldsetPopulator->shouldReceive('populate')
             ->with($form, $fieldset, $textOptions)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $translator = m::mock(TranslationHelperService::class);
         $translator->expects('translate')

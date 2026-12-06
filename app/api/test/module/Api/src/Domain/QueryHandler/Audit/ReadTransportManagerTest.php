@@ -43,6 +43,7 @@ final class ReadTransportManagerTest extends QueryHandlerTestCase
         $this->repoMap['TransportManagerReadAudit']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchList')
             ->once()
             ->with($query, Query::HYDRATE_OBJECT)

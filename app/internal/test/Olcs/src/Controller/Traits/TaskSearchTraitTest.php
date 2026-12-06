@@ -133,15 +133,16 @@ final class TaskSearchTraitTest extends MockeryTestCase
         ];
 
         $mockShowField = m::mock(\Laminas\Form\Element::class);
-        $mockShowField->shouldReceive('setValueOptions')->once()->with(m::hasKey(FilterOptions::SHOW_ALL));
+        $mockShowField->shouldReceive('setValueOptions')->once()->with(m::hasKey(FilterOptions::SHOW_ALL))
+            ->andReturnNull();
 
         $mockTeamField = m::mock(\Laminas\Form\Element\Select::class);
-        $mockTeamField->shouldReceive('setValueOptions')->once()->with($listData['assignedToTeam']);
+        $mockTeamField->shouldReceive('setValueOptions')->once()->with($listData['assignedToTeam'])->andReturnNull();
         $mockUserField = m::mock(\Laminas\Form\Element\Select::class);
-        $mockUserField->shouldReceive('setValueOptions')->once()->with($listData['assignedToUser']);
+        $mockUserField->shouldReceive('setValueOptions')->once()->with($listData['assignedToUser'])->andReturnNull();
 
         $mockForm = m::mock(\Laminas\Form\FormInterface::class)->makePartial()
-            ->shouldReceive('setData')->once()->with($filters)
+            ->shouldReceive('setData')->once()->with($filters)->andReturnNull()
             ->shouldReceive('get')->once()->with('assignedToTeam')->andReturn($mockTeamField)
             ->shouldReceive('get')->once()->with('assignedToUser')->andReturn($mockUserField)
             ->shouldReceive('get')->once()->with('showTasks')->andReturn($mockShowField)
@@ -150,7 +151,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $mockReq = m::mock(\Laminas\Http\Request::class);
 
         $this->mockSubCategoryDataService
-            ->shouldReceive('setCategory')->once()->with($expectCategory)
+            ->shouldReceive('setCategory')->once()->with($expectCategory)->andReturnNull()
             ->getMock();
 
         $this->mockFormHelper

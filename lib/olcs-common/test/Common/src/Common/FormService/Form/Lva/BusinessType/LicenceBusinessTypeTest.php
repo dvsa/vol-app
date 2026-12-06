@@ -48,7 +48,8 @@ final class LicenceBusinessTypeTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->expects('alterForm')
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->fsm->setService('lva-licence', $mockLicence);
 

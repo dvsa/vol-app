@@ -72,7 +72,8 @@ final class SectorsFieldsetPopulatorTest extends MockeryTestCase
             ->with($form, $fieldset, $options)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $radio = m::mock(Radio::class);
         $radio->shouldReceive('getValueOptions')
@@ -85,7 +86,8 @@ final class SectorsFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedValueOptionsAfterModification)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fieldset->expects('get')
             ->with('qaElement')

@@ -34,7 +34,8 @@ final class BilateralIpaAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummary = m::mock(AnswersSummary::class);
         $answersSummary->shouldReceive('addRow')
             ->with($periodAnswersSummaryRow)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
         $irhpPermitStock->expects('getPeriodNameKey')
@@ -71,7 +72,8 @@ final class BilateralIpaAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummaryRowsAdderInterface = m::mock(AnswersSummaryRowsAdderInterface::class);
         $answersSummaryRowsAdderInterface->shouldReceive('addRows')
             ->with($answersSummary, $irhpPermitApplication, $isSnapshot)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitStockRepository = m::mock(IrhpPermitStockRepository::class);
         $irhpPermitStockRepository->shouldReceive('fetchOpenBilateralStocksByCountry')

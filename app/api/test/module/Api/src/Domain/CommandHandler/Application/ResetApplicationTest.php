@@ -134,7 +134,7 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
 
         $tasks = [
             m::mock(TaskEntity::class)->makePartial()->expects('getIsClosed')->withNoArgs()
-                ->andReturn('N')->shouldReceive('setIsClosed')->with('Y')->once()->getMock(),
+                ->andReturn('N')->shouldReceive('setIsClosed')->with('Y')->once()->andReturnNull()->getMock(),
             m::mock(TaskEntity::class)->makePartial()->expects('getIsClosed')->withNoArgs()
                 ->andReturn('Y')->getMock()
         ];
@@ -156,7 +156,8 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
 
         if (!empty($associatedOperatingCentres)) {
             $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
-                ->times(count($associatedOperatingCentres));
+                ->times(count($associatedOperatingCentres))
+                ->andReturnNull();
             $application->setOperatingCentres($associatedOperatingCentres);
         }
 
@@ -164,12 +165,13 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once()
+            ->with($application)->once()->andReturnNull()
             ->shouldReceive('delete')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $this->repoMap['Licence']->expects('delete')
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addId('application', 123);

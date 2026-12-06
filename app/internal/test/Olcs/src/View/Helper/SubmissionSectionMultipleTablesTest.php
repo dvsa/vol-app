@@ -35,9 +35,9 @@ final class SubmissionSectionMultipleTablesTest extends TestCase
         $mockViewHelper = m::mock(\Olcs\View\Helper\SubmissionSectionMultipleTables::class);
         $mockTableHelper = m::mock(\Olcs\View\Helper\SubmissionSectionTable::class);
 
-        $mockViewHelper->shouldReceive('__invoke');
+        $mockViewHelper->shouldReceive('__invoke')->andReturnNull();
         $mockView->shouldReceive('plugin')->with('SubmissionSectionTable')->andReturn($mockViewHelper);
-        $mockView->shouldReceive('render');
+        $mockView->shouldReceive('render')->andReturnNull();
 
         $sut->setView($mockView);
 

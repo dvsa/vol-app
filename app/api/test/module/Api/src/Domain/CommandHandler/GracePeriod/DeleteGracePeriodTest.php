@@ -48,7 +48,8 @@ final class DeleteGracePeriodTest extends AbstractCommandHandlerTestCase
             ->times(3)
             ->andReturn(m::mock(GracePeriod::class))
             ->shouldReceive('delete')
-            ->times(3);
+            ->times(3)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

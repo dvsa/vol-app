@@ -143,23 +143,24 @@ final class DocumentSearchTraitTest extends MockeryTestCase
         $mockRequest = m::mock(\Laminas\Http\Request::class);
 
         $mockField = m::mock(\Laminas\Form\Element::class)->makePartial()
-            ->shouldReceive('setValueOptions')->once()->with(m::hasKey(FilterOptions::SHOW_ALL))
+            ->shouldReceive('setValueOptions')->once()->with(m::hasKey(FilterOptions::SHOW_ALL))->andReturnNull()
             ->getMock();
         $mockFormatSelect = m::mock(\Laminas\Form\Element\Select::class);
-        $mockFormatSelect->shouldReceive('setValueOptions')->with(['' => 'All', 'RTF' => 'RTF', 'D' => 'D'])->once();
+        $mockFormatSelect->shouldReceive('setValueOptions')->with(['' => 'All', 'RTF' => 'RTF', 'D' => 'D'])->once()
+            ->andReturnNull();
 
         $mockForm = m::mock(\Laminas\Form\FormInterface::class)->makePartial()
-            ->shouldReceive('setData')->once()->with($filters)
+            ->shouldReceive('setData')->once()->with($filters)->andReturnNull()
             ->shouldReceive('get')->once()->with('showDocs')->andReturn($mockField)
             ->shouldReceive('get')->once()->with('format')->andReturn($mockFormatSelect)
             ->getMock();
 
         $this->mockFormHelper
             ->shouldReceive('createForm')->once()->with('DocumentsHome', false)->andReturn($mockForm)
-            ->shouldReceive('setFormActionFromRequest')->once()->with($mockForm, $mockRequest);
+            ->shouldReceive('setFormActionFromRequest')->once()->with($mockForm, $mockRequest)->andReturnNull();
 
         $this->docSubCategoryDataService
-            ->shouldReceive('setCategory')->once()->with($expectCategory)
+            ->shouldReceive('setCategory')->once()->with($expectCategory)->andReturnNull()
             ->getMock();
 
         $mockDocumentListResponse = m::mock(\Common\Service\Cqrs\Response::class);

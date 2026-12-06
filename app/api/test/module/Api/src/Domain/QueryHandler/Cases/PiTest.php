@@ -29,7 +29,8 @@ final class PiTest extends QueryHandlerTestCase
                     \Dvsa\Olcs\Api\Entity\Pi\PresidingTc::class,
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         parent::setUp();
     }

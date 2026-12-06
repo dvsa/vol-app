@@ -51,14 +51,16 @@ final class ProceedToStatusTest extends AbstractCommandHandlerTestCase
             ->andReturn($p1Id)
             ->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_AWAITING_PRINTING])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $p2 = m::mock(PermitWindowEntity::class);
         $p2->expects('getId')->withNoArgs()
             ->andReturn($p2Id)
             ->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_AWAITING_PRINTING])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermit']
             ->expects('fetchByIds')
@@ -67,15 +69,19 @@ final class ProceedToStatusTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('refresh')
             ->with($p1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($p1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('refresh')
             ->with($p2)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($p2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->refData[IrhpPermit::STATUS_AWAITING_PRINTING]->setDescription('Awaiting printing');
 

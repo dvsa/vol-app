@@ -76,7 +76,8 @@ final class ProcessDuplicateVehicleWarningTest extends AbstractCommandHandlerTes
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
             ->once()
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('GenerateAndStore');

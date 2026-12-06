@@ -62,6 +62,7 @@ final class EventHistoryTest extends QueryHandlerTestCase
         $this->repoMap['EventHistory']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
             ->with($query)
             ->once()
@@ -122,6 +123,7 @@ final class EventHistoryTest extends QueryHandlerTestCase
         $this->repoMap['EventHistory']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
             ->with($query)
             ->once()

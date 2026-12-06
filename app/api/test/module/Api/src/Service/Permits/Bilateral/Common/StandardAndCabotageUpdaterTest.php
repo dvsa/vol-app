@@ -30,7 +30,8 @@ final class StandardAndCabotageUpdaterTest extends MockeryTestCase
         $modifiedAnswerUpdater = m::mock(ModifiedAnswerUpdater::class);
         $modifiedAnswerUpdater->shouldReceive('update')
             ->with($qaContext, $oldCabotage, $newCabotage)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $permitUsageUpdater = new StandardAndCabotageUpdater($modifiedAnswerUpdater);
         $permitUsageUpdater->update($qaContext, $newCabotage);

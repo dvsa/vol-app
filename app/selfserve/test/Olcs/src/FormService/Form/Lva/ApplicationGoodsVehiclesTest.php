@@ -60,9 +60,11 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
             ->shouldReceive('populateFormTable')
             ->with($mockFieldset, $mockTable)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($mockForm, 'shareInfo')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->mockAlterButtons($mockForm, $this->fh);
@@ -75,6 +77,7 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
                 ->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();

@@ -80,17 +80,20 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setName')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setDescription')
             ->with('bar')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setTrafficArea')
-            ->with($this->references[TrafficAreaEntity::class][5])->once()
+            ->with($this->references[TrafficAreaEntity::class][5])->once()->andReturnNull()
             ->shouldReceive('getDefaultTeamPrinter')->withNoArgs()
             ->andReturn($mockDefaultPrinter)
             ->once()
             ->shouldReceive('updateDefaultPrinter')
             ->with('bar')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Team']
@@ -104,6 +107,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTeam)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Printer']

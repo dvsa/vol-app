@@ -47,7 +47,8 @@ abstract class AbstractDeleteCommandHandlerTestCase extends AbstractCommandHandl
         $this->repoMap[$this->repoServiceName]
             ->shouldReceive('delete')
             ->once()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

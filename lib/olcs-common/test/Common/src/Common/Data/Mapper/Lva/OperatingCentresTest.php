@@ -248,9 +248,9 @@ final class OperatingCentresTest extends MockeryTestCase
         ];
 
         $form = m::mock(\Laminas\Form\Form::class);
-        $form->shouldReceive('setMessages')->once()->with($expectedMessages);
+        $form->shouldReceive('setMessages')->once()->with($expectedMessages)->andReturnNull();
 
-        $this->mockFlashMsg->shouldReceive('addCurrentErrorMessage')->once()->with('unit_ERR_MSG');
+        $this->mockFlashMsg->shouldReceive('addCurrentErrorMessage')->once()->with('unit_ERR_MSG')->andReturnNull();
 
         OperatingCentres::mapFormErrors($form, $errors, $this->mockFlashMsg, $this->mockTranslator, self::LOCATION);
     }
@@ -280,12 +280,13 @@ final class OperatingCentresTest extends MockeryTestCase
         ];
 
         $this->mockFlashMsg
-            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_FLD_ERR_MSG')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_DETACH_ERR_MSG')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with('MESSAGE')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_GOODS_msg')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_PSV_msg')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_PSV_RS_msg');
+            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_FLD_ERR_MSG')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_DETACH_ERR_MSG')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with('MESSAGE')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_GOODS_msg')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_PSV_msg')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_PSV_RS_msg')
+            ->andReturnNull();
 
         OperatingCentres::mapApiErrors(self::LOCATION, $errors, $this->mockFlashMsg, $this->mockTranslator);
     }

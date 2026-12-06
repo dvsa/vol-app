@@ -70,7 +70,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('validateStockRanges')
             ->with($irhpPermitStock)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

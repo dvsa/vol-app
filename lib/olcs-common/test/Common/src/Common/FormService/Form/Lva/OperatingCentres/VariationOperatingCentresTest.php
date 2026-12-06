@@ -71,7 +71,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $lvaVariation = m::mock(VariationFormService::class);
         $lvaVariation->shouldReceive('alterForm')
             ->once()
-            ->with($this->form);
+            ->with($this->form)
+            ->andReturnNull();
 
         $fsm->setService('lva-variation', $lvaVariation);
 
@@ -108,7 +109,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
 
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
-            ->with($this->form, 'dataTrafficArea');
+            ->with($this->form, 'dataTrafficArea')
+            ->andReturnNull();
 
         $this->translator->expects('translateReplace')
             ->with('current-authorisation-hint', [10])
@@ -140,7 +142,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     ->expects('get')
                     ->with('totAuthLgvVehicles')
                     ->andReturn(
-                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-10')->getMock()
+                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-10')
+                            ->andReturnNull()->getMock()
                     )
                     ->getMock()
             )
@@ -151,7 +154,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     ->expects('get')
                     ->with('totAuthHgvVehicles')
                     ->andReturn(
-                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-11')->getMock()
+                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-11')
+                            ->andReturnNull()->getMock()
                     )
                     ->getMock()
             )
@@ -162,7 +166,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     ->expects('get')
                     ->with('totAuthTrailers')
                     ->andReturn(
-                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-12')->getMock()
+                        m::mock()->expects('setOption')->with('hint-below', 'current-authorisation-hint-12')
+                            ->andReturnNull()->getMock()
                     )
                     ->getMock()
             );
@@ -172,7 +177,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->andReturn($data);
 
         $this->mockFormHelper->expects('disableElement')
-            ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences');
+            ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences')
+            ->andReturnNull();
 
         $form = $this->sut->getForm($params);
         $this->assertSame($this->form, $form);
@@ -190,6 +196,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $table->shouldReceive('removeAction')
             ->with('schedule41')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getColumns')
             ->withNoArgs()->once()
             ->andReturn($columns)
@@ -201,7 +208,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     ]
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $tableElement = m::mock(Table::class);
         $tableElement->expects('getTable')
@@ -226,7 +234,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->andReturn($table);
 
         $this->mockFormHelper->expects('populateFormTable')
-            ->with($fieldset, $table);
+            ->with($fieldset, $table)
+            ->andReturnNull();
 
         return $tableElement;
     }

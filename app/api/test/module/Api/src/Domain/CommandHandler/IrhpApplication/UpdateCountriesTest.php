@@ -153,13 +153,15 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('resetCheckAnswersAndDeclaration')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setCountrys')
             ->withArgs(fn($arg) => $arg instanceof ArrayCollection
                 && $arg->count() == 3
                 && $arg->contains($this->references[Country::class]['DE'])
                 && $arg->contains($this->references[Country::class]['FR'])
                 && $arg->contains($this->references[Country::class]['NL']))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
             ->with($id)
@@ -168,9 +170,11 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('saveOnFlush')
             ->with($irhpApplication)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('flushAll')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByCountry')
             ->with(
@@ -246,13 +250,15 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('resetCheckAnswersAndDeclaration')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setCountrys')
             ->withArgs(fn($arg) => $arg instanceof ArrayCollection
                 && $arg->count() == 3
                 && $arg->contains($this->references[Country::class]['DE'])
                 && $arg->contains($this->references[Country::class]['FR'])
                 && $arg->contains($this->references[Country::class]['NL']))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
             ->with($id)
@@ -261,9 +267,11 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('saveOnFlush')
             ->with($irhpApplication)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('flushAll')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByCountry')
             ->with(
@@ -289,11 +297,13 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitApp3)
             ->shouldReceive('deleteOnFlush')
             ->with($irhpPermitApp3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['QaApplicationAnswersClearer']->shouldReceive('clear')
             ->with($irhpPermitApp3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = UpdateCountriesCmd::create(
             [

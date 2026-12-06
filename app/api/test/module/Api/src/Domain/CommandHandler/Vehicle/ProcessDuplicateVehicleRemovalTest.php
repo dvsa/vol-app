@@ -89,6 +89,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->shouldReceive('removeDuplicateMark')
             ->with(true)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $licenceVehicle2 = m::mock()
@@ -122,6 +123,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->shouldReceive('save')
             ->with($licenceVehicle1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchDuplicates')
             ->with($mockLicence2, 'VRM2', false)
             ->andReturn('DUPLICATES')
@@ -154,7 +156,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             'email-duplicate-vehicles-removal',
             $emailParams,
             'default'
-        );
+        )->andReturnNull();
 
         $data = [
             'to' => 'FOO',
@@ -434,7 +436,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             'email-duplicate-vehicles-removal',
             $emailParams,
             'default'
-        )->once();
+        )->once()->andReturnNull();
 
         $data = [
             'to' => 'FOO',

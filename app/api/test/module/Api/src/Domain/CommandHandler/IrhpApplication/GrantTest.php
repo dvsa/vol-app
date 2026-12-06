@@ -70,7 +70,8 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($this->refData[IrhpInterface::STATUS_AWAITING_FEE])
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
@@ -119,11 +120,13 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($irhpApplication, EventHistoryTypeEntity::IRHP_APPLICATION_GRANTED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CreateFee::class,

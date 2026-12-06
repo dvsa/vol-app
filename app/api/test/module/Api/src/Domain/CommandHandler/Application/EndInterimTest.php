@@ -52,8 +52,10 @@ final class EndInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setInterimStatus')
             ->with($this->refData[ApplicationEntity::INTERIM_STATUS_ENDED])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setInterimEnd')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Application']->shouldReceive('fetchById')
@@ -63,6 +65,7 @@ final class EndInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

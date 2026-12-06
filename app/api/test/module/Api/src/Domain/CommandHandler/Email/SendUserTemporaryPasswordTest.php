@@ -74,7 +74,8 @@ final class SendUserTemporaryPasswordTest extends AbstractCommandHandlerTestCase
                     'url' => $expectedUrl
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

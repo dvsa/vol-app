@@ -76,11 +76,13 @@ final class CacheClearControllerTest extends MockeryTestCase
 
         $placeholder
             ->expects('setPlaceholder')
-            ->with('pageTitle', 'Clear cache');
+            ->with('pageTitle', 'Clear cache')
+            ->andReturnNull();
 
         $placeholder
             ->expects('setPlaceholder')
-            ->with('contentTitle', 'Clear cache');
+            ->with('contentTitle', 'Clear cache')
+            ->andReturnNull();
 
         $this->sut
             ->shouldReceive('placeholder')->withNoArgs()->twice()
@@ -114,8 +116,8 @@ final class CacheClearControllerTest extends MockeryTestCase
             ->with('aria-label', 'Clear cache')
             ->andReturnSelf();
 
-        $formActions->expects('remove')->with('cancel');
-        $formActions->expects('remove')->with('addAnother');
+        $formActions->expects('remove')->with('cancel')->andReturnNull();
+        $formActions->expects('remove')->with('addAnother')->andReturnNull();
     }
 
     /**
@@ -158,12 +160,12 @@ final class CacheClearControllerTest extends MockeryTestCase
             )
             ->andReturn($response);
 
-        $this->flashMessenger->expects('addSuccessMessage')->with('Cache cleared');
+        $this->flashMessenger->expects('addSuccessMessage')->with('Cache cleared')->andReturnNull();
         $this->flashMessenger->shouldNotReceive('addErrorMessage');
 
         $redirect = m::mock(Redirect::class);
         $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
-        $redirect->expects('toRoute')->with(self::ROUTE);
+        $redirect->expects('toRoute')->with(self::ROUTE)->andReturnNull();
 
         $this->sut->indexAction();
 
@@ -266,12 +268,12 @@ final class CacheClearControllerTest extends MockeryTestCase
 
         $this->sut->shouldNotReceive('handleCommand');
 
-        $this->flashMessenger->expects('addErrorMessage')->with('Cache could not be cleared');
+        $this->flashMessenger->expects('addErrorMessage')->with('Cache could not be cleared')->andReturnNull();
         $this->flashMessenger->shouldNotReceive('addSuccessMessage');
 
         $redirect = m::mock(Redirect::class);
         $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
-        $redirect->expects('toRoute')->with(self::ROUTE);
+        $redirect->expects('toRoute')->with(self::ROUTE)->andReturnNull();
 
         $this->sut->indexAction();
     }
@@ -345,12 +347,12 @@ final class CacheClearControllerTest extends MockeryTestCase
 
         $this->sut->expects('handleCommand')->andReturn($response);
 
-        $this->flashMessenger->expects('addSuccessMessage')->with($expectedMessage);
+        $this->flashMessenger->expects('addSuccessMessage')->with($expectedMessage)->andReturnNull();
         $this->flashMessenger->shouldNotReceive('addErrorMessage');
 
         $redirect = m::mock(Redirect::class);
         $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
-        $redirect->expects('toRoute')->with(self::ROUTE);
+        $redirect->expects('toRoute')->with(self::ROUTE)->andReturnNull();
 
         $this->sut->indexAction();
     }
@@ -390,12 +392,12 @@ final class CacheClearControllerTest extends MockeryTestCase
 
         $this->sut->expects('handleCommand')->andReturn($response);
 
-        $this->flashMessenger->expects('addErrorMessage')->with('Cache could not be cleared');
+        $this->flashMessenger->expects('addErrorMessage')->with('Cache could not be cleared')->andReturnNull();
         $this->flashMessenger->shouldNotReceive('addSuccessMessage');
 
         $redirect = m::mock(Redirect::class);
         $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
-        $redirect->expects('toRoute')->with(self::ROUTE);
+        $redirect->expects('toRoute')->with(self::ROUTE)->andReturnNull();
 
         $this->sut->indexAction();
     }

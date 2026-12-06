@@ -50,6 +50,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setOption')
                             ->with('shouldEscapeMessages', false)
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -70,6 +71,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                         ->shouldReceive('setValueOptions')
                         ->with(['foo' => 'bar'])
                         ->once()
+                        ->andReturnNull()
                         ->shouldReceive('setValueOptions')
                         ->with([
                             'foo' => 'bar',
@@ -77,12 +79,14 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             'adSendByPost' => 'No (operator to post)'
                         ])
                         ->once()
+                        ->andReturnNull()
                         ->getMock()
                     )
                     ->twice()
                     ->shouldReceive('setLabel')
                     ->with('application_operating-centres_authorisation-sub-action.advertisements.adPlaced')
                     ->once()
+                    ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('get')
@@ -96,6 +100,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setValue')
                             ->with('lva-operating-centre-newspaper-advert')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -106,6 +111,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setLabel')
                             ->with('')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -117,12 +123,15 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('removeValidator')
             ->with($form, 'data->permission->permission', ValidatorIdentical::class)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('removeValidator')
             ->with($form, 'advertisements->uploadedFileCount', \Common\Validator\ValidateIf::class)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($form, 'advertisements->adPlacedLaterContent')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $addressInputFilter = m::mock(InputFilterInterface::class);
@@ -135,6 +144,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                         ->shouldReceive('setRequired')
                         ->with(false)
                         ->once()
+                        ->andReturnNull()
                         ->getMock()
                 )
                 ->once();

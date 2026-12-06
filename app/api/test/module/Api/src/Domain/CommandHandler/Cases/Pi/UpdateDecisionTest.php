@@ -108,7 +108,8 @@ final class UpdateDecisionTest extends AbstractCommandHandlerTestCase
             ->andReturn($pi)
             ->shouldReceive('save')
             ->with(m::type(PiEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
 
@@ -175,7 +176,8 @@ final class UpdateDecisionTest extends AbstractCommandHandlerTestCase
             ->andReturn($pi)
             ->shouldReceive('save')
             ->with(m::type(PiEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

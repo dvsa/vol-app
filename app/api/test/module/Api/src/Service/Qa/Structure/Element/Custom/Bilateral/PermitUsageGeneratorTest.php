@@ -92,10 +92,12 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
         $optionList = m::mock(OptionList::class);
         $optionList->shouldReceive('add')
             ->with(RefData::JOURNEY_MULTIPLE, 'Multiple')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $optionList->shouldReceive('add')
             ->with(RefData::JOURNEY_SINGLE, 'Single')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->optionListFactory->expects('create')
             ->with($this->optionFactory)

@@ -39,7 +39,8 @@ final class VariationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'shareInfo');
+            ->with($mockForm, 'shareInfo')
+            ->andReturnNull();
 
         $form = $this->sut->getForm();
 
@@ -51,11 +52,11 @@ final class VariationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
     {
         $formActions = m::mock(\Laminas\Form\ElementInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
@@ -68,7 +69,8 @@ final class VariationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'shareInfo');
+            ->with($mockForm, 'shareInfo')
+            ->andReturnNull();
 
         $form = $this->sut->getForm();
 

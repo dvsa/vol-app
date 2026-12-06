@@ -62,7 +62,8 @@ final class UpdatePublicationLinkTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PublicationLink']->shouldReceive('save')
             ->once()
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

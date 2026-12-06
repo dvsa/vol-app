@@ -44,7 +44,8 @@ final class DeleteRecipientTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($recipientEntity)
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

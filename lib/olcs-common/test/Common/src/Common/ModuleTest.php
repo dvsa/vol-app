@@ -110,7 +110,7 @@ final class ModuleTest extends MockeryTestCase
     public function testValidateCsrfTokenNotValid(): void
     {
         $mockFlashHlp = m::mock(\Common\Service\Helper\FlashMessengerHelperService::class);
-        $mockFlashHlp->shouldReceive('addErrorMessage')->once()->with('csrf-message');
+        $mockFlashHlp->shouldReceive('addErrorMessage')->once()->with('csrf-message')->andReturnNull();
         $this->mockSm->expects('get')->with('Helper\FlashMessenger')->andReturn($mockFlashHlp);
 
         $mockParams = m::mock(\Laminas\Stdlib\Parameters::class)
@@ -122,7 +122,7 @@ final class ModuleTest extends MockeryTestCase
             ->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('getPost')->once()->withNoArgs()->andReturn($mockParams)
             ->shouldReceive('getPost')->once()->with('security')->andReturn('NOT VALID HASH')
-            ->shouldReceive('setMethod')->once()->with(\Laminas\Http\Request::METHOD_GET);
+            ->shouldReceive('setMethod')->once()->with(\Laminas\Http\Request::METHOD_GET)->andReturnNull();
 
         $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
         $this->mockEvent

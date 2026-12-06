@@ -780,9 +780,11 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->once()
             ->with($fee1)
+            ->andReturnNull()
             ->shouldReceive('save')
             ->once()
-            ->with($fee2);
+            ->with($fee2)
+            ->andReturnNull();
 
         $savedTransaction = null;
         $this->repoMap['Transaction']
@@ -920,7 +922,8 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Fee']
             ->shouldReceive('save')
             ->once()
-            ->with($fee1);
+            ->with($fee1)
+            ->andReturnNull();
 
         $savedTransaction = null;
         $this->repoMap['Transaction']
@@ -1051,7 +1054,8 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Fee']
             ->shouldReceive('save')
             ->once()
-            ->with($fee1);
+            ->with($fee1)
+            ->andReturnNull();
 
         $savedTransaction = null;
         $this->repoMap['Transaction']
@@ -1458,6 +1462,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($fee1)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         // assertions

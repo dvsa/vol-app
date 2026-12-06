@@ -115,7 +115,7 @@ final class NysiisRestClientTest extends MockeryTestCase
     public function basicRestClient(mixed $inputJson): mixed
     {
         $restClient = m::mock(RestClient::class);
-        $restClient->shouldReceive('setEncType')->with('application/json; charset=UTF-8')->once();
+        $restClient->shouldReceive('setEncType')->with('application/json; charset=UTF-8')->once()->andReturnNull();
         $restClient->shouldReceive('getRequest->setMethod')->with(HttpRequest::METHOD_POST)->once();
         $restClient->shouldReceive('getRequest->setContent')->with($inputJson)->once();
 

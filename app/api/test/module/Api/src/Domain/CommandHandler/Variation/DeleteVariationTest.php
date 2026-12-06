@@ -151,7 +151,7 @@ final class DeleteVariationTest extends AbstractCommandHandlerTestCase
 
     private function expectDeleteApplication(Application $application): void
     {
-        $this->repoMap['Application']->shouldReceive('delete')->once()->with($application);
+        $this->repoMap['Application']->shouldReceive('delete')->once()->with($application)->andReturnNull();
     }
 
     private function assertResult(Result $result, mixed $data): void

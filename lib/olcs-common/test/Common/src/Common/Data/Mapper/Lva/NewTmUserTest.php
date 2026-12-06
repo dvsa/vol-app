@@ -55,9 +55,10 @@ final class NewTmUserTest extends MockeryTestCase
                         ]
                     ]
                 ]
-            );
+            )
+            ->andReturnNull();
 
-        $fm->shouldReceive('addCurrentErrorMessage')->once()->with('other-error');
+        $fm->shouldReceive('addCurrentErrorMessage')->once()->with('other-error')->andReturnNull();
 
         NewTmUser::mapFormErrors($form, $messages, $fm);
     }

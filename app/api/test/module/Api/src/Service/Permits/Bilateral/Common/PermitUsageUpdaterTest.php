@@ -30,7 +30,8 @@ final class PermitUsageUpdaterTest extends MockeryTestCase
         $modifiedAnswerUpdater = m::mock(ModifiedAnswerUpdater::class);
         $modifiedAnswerUpdater->shouldReceive('update')
             ->with($qaContext, $oldPermitUsage, $newPermitUsage)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $permitUsageUpdater = new PermitUsageUpdater($modifiedAnswerUpdater);
         $permitUsageUpdater->update($qaContext, $newPermitUsage);

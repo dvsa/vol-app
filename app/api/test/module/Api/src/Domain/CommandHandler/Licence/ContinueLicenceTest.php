@@ -512,7 +512,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(717)->once()
             ->andReturn([$continuationDetail]);
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CeasePsvDiscs::class,
@@ -526,7 +526,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         );
         $this->expectedSideEffect(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class, ['id' => 717], new Result());
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CreateQueueCmd::class,
@@ -588,11 +588,11 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(717)->once()
             ->andReturn([$continuationDetail]);
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class, ['id' => 717], new Result());
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CreateQueueCmd::class,
@@ -639,11 +639,11 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(717)->once()
             ->andReturn([$continuationDetail]);
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class, ['id' => 717], new Result());
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CreateQueueCmd::class,
@@ -706,11 +706,11 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(717)->once()
             ->andReturn([$continuationDetail]);
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class, ['id' => 717], new Result());
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CreateQueueCmd::class,
@@ -752,7 +752,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedNumber) {
             $this->assertSame($expectedNumber, $licence->getTotAuthVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -776,7 +776,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedNumber) {
             $this->assertSame($expectedNumber, $licence->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);

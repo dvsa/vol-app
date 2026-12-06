@@ -118,7 +118,7 @@ final class FilterSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 3)
             ->andReturn($submissionMock)
             ->shouldReceive('save')
-            ->with($submissionMock)->once();
+            ->with($submissionMock)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -171,7 +171,7 @@ final class FilterSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 3)
             ->andReturn($submissionMock)
             ->shouldReceive('save')
-            ->with($submissionMock)->once();
+            ->with($submissionMock)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

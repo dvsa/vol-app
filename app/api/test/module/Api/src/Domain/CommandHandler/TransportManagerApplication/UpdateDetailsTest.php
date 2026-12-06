@@ -79,14 +79,14 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
             ->with($command, \Doctrine\ORM\Query::HYDRATE_OBJECT, 234)->andReturn($tma);
 
-        $this->repoMap['Address']->shouldReceive('save')->once();
-        $this->repoMap['ContactDetails']->shouldReceive('save')->once();
+        $this->repoMap['Address']->shouldReceive('save')->once()->andReturnNull();
+        $this->repoMap['ContactDetails']->shouldReceive('save')->once()->andReturnNull();
 
         if ($commandData['dob'] === null) {
             $this->expectException(ValidationException::class);
             $this->sut->handleCommand($command);
         } else {
-            $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
+            $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull();
             $this->maybeDeleteAssociatedData($commandData);
             $result = $this->sut->handleCommand($command);
             $this->assertSame(['Transport Manager Application ID 863 updated'], $result->getMessages());
@@ -105,7 +105,8 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
                 ->andReturn([$otherLicence]);
             $this->repoMap['OtherLicence']
                 ->expects('delete')
-                ->with($otherLicence);
+                ->with($otherLicence)
+                ->andReturnNull();
         }
         if ($commandData['hasPreviousLicences'] === 'N') {
             $previousLicence = m::mock(OtherLicence::class);
@@ -114,7 +115,8 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
                 ->andReturn([$previousLicence]);
             $this->repoMap['OtherLicence']
                 ->expects('delete')
-                ->with($previousLicence);
+                ->with($previousLicence)
+                ->andReturnNull();
         }
         if ($commandData['hasOtherEmployment'] === 'N') {
             $otherEmployment = m::mock(TmEmployment::class);
@@ -123,7 +125,8 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
                 ->andReturn([$otherEmployment]);
             $this->repoMap['TmEmployment']
                 ->expects('delete')
-                ->with($otherEmployment);
+                ->with($otherEmployment)
+                ->andReturnNull();
         }
         if ($commandData['hasConvictions'] === 'N') {
             $previousConviction = m::mock(PreviousConviction::class);
@@ -132,7 +135,8 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
                 ->andReturn([$previousConviction]);
             $this->repoMap['PreviousConviction']
                 ->expects('delete')
-                ->with($previousConviction);
+                ->with($previousConviction)
+                ->andReturnNull();
         }
     }
 

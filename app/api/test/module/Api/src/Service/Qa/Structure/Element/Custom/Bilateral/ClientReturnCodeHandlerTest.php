@@ -73,7 +73,8 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
 
         $this->applicationCountryRemover->shouldReceive('remove')
             ->with($this->irhpPermitApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertEquals(
             ClientReturnCodeHandler::FRONTEND_DESTINATION_OVERVIEW,

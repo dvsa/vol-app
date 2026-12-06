@@ -71,7 +71,8 @@ class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[TemplateRenderer::class]
             ->shouldReceive('renderBody')
             ->with(m::type(Message::class), 'some-template', $expectedVariables, 'default')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(SendEmail::class, ['to' => 'to@test.com', 'locale' => 'en_GB', 'subject' => 'some.subject'], new Result());
 

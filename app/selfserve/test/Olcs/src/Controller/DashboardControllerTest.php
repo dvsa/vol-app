@@ -89,9 +89,9 @@ final class DashboardControllerTest extends MockeryTestCase
 
         if ($standardView) {
             $this->sut->shouldReceive('transportManagerDashboardView')->never();
-            $this->sut->shouldReceive('standardDashboardView')->withNoArgs()->once();
+            $this->sut->shouldReceive('standardDashboardView')->withNoArgs()->once()->andReturnNull();
         } else {
-            $this->sut->shouldReceive('transportManagerDashboardView')->once()->with();
+            $this->sut->shouldReceive('transportManagerDashboardView')->once()->with()->andReturnNull();
             $this->sut->shouldReceive('standardDashboardView')->never();
         }
 
@@ -173,7 +173,8 @@ final class DashboardControllerTest extends MockeryTestCase
         $placeholder = m::mock(Placeholder::class);
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'dashboard.tm.title')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $this->mockDashboardTmApplicationsDataMapper->shouldReceive('map')

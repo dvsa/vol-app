@@ -50,11 +50,13 @@ final class ValidatorListGeneratorTest extends MockeryTestCase
         $validatorList->shouldReceive('addValidator')
             ->with($validator1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $validatorList->shouldReceive('addValidator')
             ->with($validator2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $validatorListFactory = m::mock(ValidatorListFactory::class);
         $validatorListFactory->expects('create')->withNoArgs()

@@ -70,10 +70,12 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()
-            ->with($this->refData[ErruRequestEntity::SENT_CASE_TYPE]);
+            ->with($this->refData[ErruRequestEntity::SENT_CASE_TYPE])
+            ->andReturnNull();
 
         $this->repoMap['ErruRequest']->shouldReceive('fetchUsingId')->once()->with($command)->andReturn($erruRequest);
-        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class))
+            ->andReturnNull();
 
         $this->inrService
             ->expects('makeRequestReturnStatusCode')
@@ -82,7 +84,8 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
 
         $this->inrService
             ->expects('close')
-            ->withNoArgs();
+            ->withNoArgs()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -130,10 +133,12 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()
-            ->with($this->refData[ErruRequestEntity::FAILED_CASE_TYPE]);
+            ->with($this->refData[ErruRequestEntity::FAILED_CASE_TYPE])
+            ->andReturnNull();
 
         $this->repoMap['ErruRequest']->shouldReceive('fetchUsingId')->once()->with($command)->andReturn($erruRequest);
-        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class))
+            ->andReturnNull();
 
         $this->inrService
             ->expects('makeRequestReturnStatusCode')
@@ -142,7 +147,8 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
 
         $this->inrService
             ->expects('close')
-            ->withNoArgs();
+            ->withNoArgs()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -178,10 +184,12 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()
-            ->with($this->refData[ErruRequestEntity::FAILED_CASE_TYPE]);
+            ->with($this->refData[ErruRequestEntity::FAILED_CASE_TYPE])
+            ->andReturnNull();
 
         $this->repoMap['ErruRequest']->shouldReceive('fetchUsingId')->once()->with($command)->andReturn($erruRequest);
-        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class))
+            ->andReturnNull();
 
         $this->inrService
             ->expects('makeRequestReturnStatusCode')

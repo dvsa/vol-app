@@ -60,6 +60,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
             ->shouldReceive('stopPropagation')
             ->once()
             ->withNoArgs()
+            ->andReturnNull()
             ->getMock();
 
         $sut = new IsAllowedListener();

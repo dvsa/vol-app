@@ -40,7 +40,8 @@ final class FileUploadFieldsetGeneratorTest extends MockeryTestCase
         $fieldset = m::mock(ElementInterface::class);
         $fieldset->shouldReceive('setInputFilterSpecification')
             ->with($updatedInputFilter)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $formFactory = m::mock(FormFactory::class);
         $formFactory->shouldReceive('create')

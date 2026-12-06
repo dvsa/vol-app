@@ -86,13 +86,16 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
 
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($irhpCandidatePermit1)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($irhpCandidatePermit2)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($irhpCandidatePermit3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->apggCandidatePermitFactory->shouldReceive('create')
             ->with($this->irhpPermitApplication, $irhpPermitRange)

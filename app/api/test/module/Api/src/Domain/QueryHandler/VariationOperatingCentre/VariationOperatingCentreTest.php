@@ -49,7 +49,8 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
         $response = m::mock();
         $response->shouldReceive('setValue')
             ->once()
-            ->with('canUpdateAddress', false);
+            ->with('canUpdateAddress', false)
+            ->andReturnNull();
         $response->shouldReceive('serialize')->with()->once()->andReturn(['action' => 'U']);
 
         $this->queryHandler->expects('handleQuery')
@@ -75,7 +76,8 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
         $response = m::mock();
         $response->shouldReceive('setValue')
             ->once()
-            ->with('canUpdateAddress', true);
+            ->with('canUpdateAddress', true)
+            ->andReturnNull();
         $response->shouldReceive('serialize')->with()->once()->andReturn(['action' => 'A']);
 
         $this->queryHandler->expects('handleQuery')
@@ -101,7 +103,8 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
         $response = m::mock();
         $response->shouldReceive('setValue')
             ->once()
-            ->with('canUpdateAddress', false);
+            ->with('canUpdateAddress', false)
+            ->andReturnNull();
 
         $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(

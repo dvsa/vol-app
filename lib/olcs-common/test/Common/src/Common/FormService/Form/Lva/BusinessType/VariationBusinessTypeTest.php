@@ -54,7 +54,8 @@ final class VariationBusinessTypeTest extends MockeryTestCase
 
         $mockVariation = m::mock(Variation::class);
         $mockVariation->expects('alterForm')
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->fsm->setService('lva-variation', $mockVariation);
 

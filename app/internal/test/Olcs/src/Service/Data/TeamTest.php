@@ -91,7 +91,8 @@ final class TeamTest extends AbstractDataServiceTestCase
 
         $this->flashMessengerHelper->shouldReceive('addErrorMessage')
             ->with('unknown-error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->fetchTeamListData();
     }

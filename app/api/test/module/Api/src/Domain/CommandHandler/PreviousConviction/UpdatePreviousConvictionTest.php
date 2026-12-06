@@ -68,22 +68,22 @@ final class UpdatePreviousConvictionTest extends AbstractCommandHandlerTestCase
             ->with(123, \Doctrine\Orm\Query::HYDRATE_OBJECT, 2)
             ->andReturn(
                 m::mock(PrevConvictionEntity::class)
-                ->expects('setTitle')
+                ->expects('setTitle')->andReturnNull()
                 //->with('title_mr')
                 ->shouldReceive('setForename')
-                ->with('Test')->once()
+                ->with('Test')->once()->andReturnNull()
                 ->shouldReceive('setFamilyName')
-                ->with('Person')->once()
+                ->with('Person')->once()->andReturnNull()
                 ->shouldReceive('setConvictionDate')
-                ->with(m::type('DateTime'))->once()
+                ->with(m::type('DateTime'))->once()->andReturnNull()
                 ->shouldReceive('setCategoryText')
-                ->with('text')->once()
+                ->with('text')->once()->andReturnNull()
                 ->shouldReceive('setNotes')
-                ->with('notes')->once()
+                ->with('notes')->once()->andReturnNull()
                 ->shouldReceive('setCourtFpn')
-                ->with('court')->once()
+                ->with('court')->once()->andReturnNull()
                 ->shouldReceive('setPenalty')
-                ->with('penalty')->once()
+                ->with('penalty')->once()->andReturnNull()
                 ->shouldReceive('getApplication')->withNoArgs()->once()
                 ->andReturn(
                     m::mock(Application::class)
@@ -96,7 +96,8 @@ final class UpdatePreviousConvictionTest extends AbstractCommandHandlerTestCase
                 ->getMock()
             )
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletionCommand::class,

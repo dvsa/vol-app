@@ -38,13 +38,13 @@ final class LicenceTest extends MockeryTestCase
         $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $mockSave = m::mock(ElementInterface::class);
-        $mockSave->shouldReceive('setLabel')->once()->with('internal.save.button');
-        $mockSave->shouldReceive('setAttribute')->once()->with('class', 'govuk-button');
+        $mockSave->shouldReceive('setLabel')->once()->with('internal.save.button')->andReturnNull();
+        $mockSave->shouldReceive('setAttribute')->once()->with('class', 'govuk-button')->andReturnNull();
 
         $formActions->shouldReceive('has')->with('save')->twice()->andReturn(true);
         $formActions->shouldReceive('get')->with('save')->twice()->andReturn($mockSave);
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $this->sut->alterForm($form);
     }

@@ -57,7 +57,8 @@ final class GenericAnswerClearerTest extends MockeryTestCase
 
         $this->answerRepo->shouldReceive('delete')
             ->with($answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->genericAnswerClearer->clear($this->qaContext);
     }

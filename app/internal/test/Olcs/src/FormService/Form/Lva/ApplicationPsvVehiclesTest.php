@@ -43,7 +43,8 @@ final class ApplicationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'shareInfo');
+            ->with($mockForm, 'shareInfo')
+            ->andReturnNull();
 
         $form = $this->sut->getForm();
 

@@ -98,17 +98,20 @@ final class NoOfPermitsBothFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'insetAndBlurb', $expectedInsetAndBlurbMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($euro5ElementParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($euro6ElementParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $combinedTotalCheckerElementParams = [
             'name' => 'combinedTotalChecker',
@@ -120,7 +123,8 @@ final class NoOfPermitsBothFieldsetPopulatorTest extends MockeryTestCase
 
         $fieldset->shouldReceive('add')
             ->with($combinedTotalCheckerElementParams)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $translator = m::mock(TranslationHelperService::class);
         $translator->expects('translate')

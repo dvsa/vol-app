@@ -79,7 +79,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
         $licenceVehicle1 = m::mock(LicenceVehicle::class)->makePartial();
         $licenceVehicle1->setVehicle($vehicle1);
         $licenceVehicle1->setLicence($licence1);
-        $licenceVehicle1->shouldReceive('removeDuplicateMark')->withNoArgs()->once();
+        $licenceVehicle1->shouldReceive('removeDuplicateMark')->withNoArgs()->once()->andReturnNull();
 
         $results = [
             // No Duplicates
@@ -93,7 +93,8 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ->andReturn(null)
             ->shouldReceive('save')
             ->once()
-            ->with($licenceVehicle1);
+            ->with($licenceVehicle1)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->dto);
 

@@ -232,8 +232,8 @@ final class ConditionUndertakingTest extends RepositoryTestCase
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$first, $second]);
 
-        $this->sut->expects('delete')->with($first);
-        $this->sut->expects('delete')->with($second);
+        $this->sut->expects('delete')->with($first)->andReturnNull();
+        $this->sut->expects('delete')->with($second)->andReturnNull();
 
         $this->assertSame(2, $this->sut->deleteFromVariations([1, 2]));
 
