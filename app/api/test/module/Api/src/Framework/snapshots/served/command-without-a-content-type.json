@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "PUT",
+    "uri": "/api/presiding-tc/7/",
+    "headers": {
+      "Accept": "application/json",
+      "X-Correlation-Id": "framework-test-correlation-id"
+    },
+    "body": "{\"id\":7,\"version\":2,\"name\":\"Framework Test\",\"user\":3}"
+  },
+  "response": {
+    "status": 500,
+    "reason": "Internal Server Error",
+    "headers": {
+      "Content-type": [
+        "text/html; charset=UTF-8"
+      ]
+    },
+    "body": ""
+  }
+}

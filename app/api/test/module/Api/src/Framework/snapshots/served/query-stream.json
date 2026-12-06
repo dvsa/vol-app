@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "uri": "/api/licence/101/?dto=Dvsa%5COlcs%5CTransfer%5CQuery%5CLicence%5CLicence",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "X-Correlation-Id": "framework-test-correlation-id"
+    },
+    "body": ""
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "headers": {
+      "Content-Disposition": [
+        "attachment; filename=\"framework-test.pdf\""
+      ],
+      "Content-Type": [
+        "application/pdf"
+      ]
+    },
+    "body": "%PDF-framework-test"
+  }
+}
