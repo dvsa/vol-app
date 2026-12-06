@@ -134,10 +134,8 @@ final class DashboardControllerTest extends MockeryTestCase
             ->andReturn(['applications' => ['apps'], 'variations' => ['vars'], 'licences' => ['lics']]);
 
         $dashboardDataResponse = m::mock(QueryResponse::class);
-        $dashboardDataResponse->shouldIgnoreMissing();
 
         $reportToggleResponse = m::mock(QueryResponse::class);
-        $reportToggleResponse->shouldIgnoreMissing();
         $reportToggleResponse->expects('getResult')->withNoArgs()->andReturn(['isEnabled' => 1]);
 
         $this->sut->expects('handleQuery')

@@ -29,7 +29,7 @@ final class VehiclesSpecifiedTest extends MockeryTestCase
 
     public function testGetQueryCriteriaKeepsSpecifiedVehiclesNotRemovedWhenTheVehicleListIsLoaded(): void
     {
-        $licence = m::mock(Licence::class)->shouldIgnoreMissing();
+        $licence = m::mock(Licence::class);
 
         $specified = new LicenceVehicle($licence, new Vehicle());
         $specified->setSpecifiedDate('2026-01-02T03:04:05+0000');

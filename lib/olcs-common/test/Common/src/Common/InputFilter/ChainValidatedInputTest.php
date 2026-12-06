@@ -849,7 +849,7 @@ final class ChainValidatedInputTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $mockValidatorChain = m::mock(ValidatorChain::class)->shouldIgnoreMissing();
+        $mockValidatorChain = m::mock(ValidatorChain::class);
         $this->sut->setValidatorChain($mockValidatorChain);
         $this->sut->setValue(static::A_RAW_INPUT_VALUE);
         $this->sut->setFilterChain($this->filterChainThatConvertsAllValuesTo(static::A_FILTERED_INPUT_VALUE));
@@ -913,7 +913,7 @@ final class ChainValidatedInputTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $mockValidatorChain = m::mock(ValidatorChain::class)->shouldIgnoreMissing();
+        $mockValidatorChain = m::mock(ValidatorChain::class);
         $mockValidatorChain->expects('getMessages')->withNoArgs()->andReturn(static::MESSAGES_FOR_AN_INVALID_INPUT);
         $this->sut->setValidatorChain($mockValidatorChain);
 

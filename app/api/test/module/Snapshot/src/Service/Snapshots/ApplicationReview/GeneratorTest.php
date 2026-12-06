@@ -396,10 +396,10 @@ final class GeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('vehicleSectionProvider')]
     public function testGenerateApplicationBundleKeepsOnlyVehiclesNotRemovedWhenTheVehicleListIsLoaded(string $section, string $service): void
     {
-        $notRemoved = new LicenceVehicle(m::mock(Licence::class)->shouldIgnoreMissing(), new Vehicle());
+        $notRemoved = new LicenceVehicle(m::mock(Licence::class), new Vehicle());
         $notRemoved->setRemovalDate(null);
 
-        $removed = new LicenceVehicle(m::mock(Licence::class)->shouldIgnoreMissing(), new Vehicle());
+        $removed = new LicenceVehicle(m::mock(Licence::class), new Vehicle());
         $removed->setRemovalDate('2026-01-02T03:04:05+0000');
 
         $kept = null;

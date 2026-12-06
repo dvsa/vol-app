@@ -190,7 +190,6 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $licenceData = $this->setUpDefaultLicenceData();
         $licenceQueryMatcher = IsInstanceOf::anInstanceOf(Licence::class);
         $licenceQueryResponse = m::mock(QueryResponse::class);
-        $licenceQueryResponse->shouldIgnoreMissing();
         $licenceQueryResponse->expects('getResult')->withNoArgs()->andReturn($licenceData);
         $this->queryHandlerMock->expects('__invoke')->with($licenceQueryMatcher)->andReturn($licenceQueryResponse);
 
@@ -887,7 +886,6 @@ final class ListVehicleControllerTest extends MockeryTestCase
     protected function setUpQueryHandler(): void
     {
         $instance = m::mock(HandleQuery::class);
-        $this->queryHandlerMock->shouldIgnoreMissing();
         $this->queryHandlerMock->shouldReceive('__invoke')->andReturn($this->setUpQueryResponse())->byDefault();
         $this->queryHandlerMock->shouldReceive('__invoke')->with(IsInstanceOf::anInstanceOf(Licence::class))->andReturnUsing(function ($query) {
             $licenceData = $this->setUpDefaultLicenceData();
@@ -926,14 +924,12 @@ final class ListVehicleControllerTest extends MockeryTestCase
     protected function setUpTableFactory(): void
     {
         $instance = m::mock(TableFactory::class);
-        $this->tableFactoryMock->shouldIgnoreMissing();
         $this->tableFactoryMock->shouldReceive('prepareTable', 'getTableBuilder')->andReturnUsing(fn() => $this->setUpTableBuilder())->byDefault();
     }
 
     protected function setUpQueryResponse(mixed $data = ['count' => 0, 'results' => []]): QueryResponse
     {
         $response = m::mock(QueryResponse::class);
-        $response->shouldIgnoreMissing();
         $response->shouldReceive('getResult')->withNoArgs()->andReturn($data)->byDefault();
         return $response;
     }
@@ -953,7 +949,6 @@ final class ListVehicleControllerTest extends MockeryTestCase
 
     protected function setUpTranslator(): void
     {
-        $this->translatorMock->shouldIgnoreMissing('');
         $this->translatorMock->shouldReceive('translate')
             ->with('licence.vehicle.table.search.title.empty')->andReturnUsing(fn($val) => $val)->byDefault();
         $this->translatorMock->shouldReceive('translateReplace')->andReturnUsing(fn($message, $params) => $message . ':' . json_encode($params))->byDefault();
@@ -978,7 +973,6 @@ final class ListVehicleControllerTest extends MockeryTestCase
 
     protected function setUpFormHelper(): void
     {
-        $this->formHelperMock->shouldIgnoreMissing();
 
         $mockForm = $this->setUpForm();
         $this->formHelperMock->shouldReceive('createForm')->andReturn($mockForm)->byDefault();
@@ -995,7 +989,6 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $form->shouldIgnoreMissing();
         $form->shouldReceive('get')->with(ListVehicleSearch::FIELD_VEHICLE_SEARCH)->andReturnUsing(function () {
             $mockFormElement = m::mock(ElementInterface::class);
-            $mockFormElement->shouldIgnoreMissing();
             $mockFormElement->shouldReceive('setOption')
                 ->with('legend', 'licence.vehicle.table.search.list.legend')->andReturnSelf()->byDefault();
             return $mockFormElement;

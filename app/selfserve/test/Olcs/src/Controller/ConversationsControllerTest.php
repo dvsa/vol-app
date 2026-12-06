@@ -54,7 +54,7 @@ final class ConversationsControllerTest extends TestCase
         $this->mockFlashMessengerHelper = m::mock(FlashMessengerHelperService::class)->makePartial();
         $this->mockTableFactory = m::mock(TableFactory::class)->makePartial();
         $this->mockFormHelperService = m::mock(FormHelperService::class)->makePartial();
-        $this->mockNavigation = m::mock(Navigation::class)->shouldIgnoreMissing();
+        $this->mockNavigation = m::mock(Navigation::class);
         $this->mockForm = m::mock(Form::class);
         $this->mockParams = m::mock(Params::class);
         $this->mockUploadHelper = m::mock(FileUploadHelperService::class);

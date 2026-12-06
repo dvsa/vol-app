@@ -108,7 +108,6 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
 
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
         $this->logger->shouldReceive('notice')->once()->andReturnNull();
-        $this->logger->shouldIgnoreMissing();
 
         Logger::setLogger($this->logger);
 
