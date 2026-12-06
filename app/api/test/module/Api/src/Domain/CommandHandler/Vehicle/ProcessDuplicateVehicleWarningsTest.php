@@ -51,7 +51,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
     {
         $results = null;
 
-        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')->withNoArgs()
             ->andReturn($results);
 
         $result = $this->sut->handleCommand($this->dto);
@@ -79,14 +79,14 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
         $licenceVehicle1 = m::mock(LicenceVehicle::class)->makePartial();
         $licenceVehicle1->setVehicle($vehicle1);
         $licenceVehicle1->setLicence($licence1);
-        $licenceVehicle1->shouldReceive('removeDuplicateMark')->once();
+        $licenceVehicle1->shouldReceive('removeDuplicateMark')->withNoArgs()->once();
 
         $results = [
             // No Duplicates
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')->withNoArgs()
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
             ->with($licence1, 'AB123', false)->once()
@@ -129,7 +129,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')->withNoArgs()
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
             ->with($licence1, 'AB123', false)->once()
@@ -175,7 +175,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')->withNoArgs()
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
             ->with($licence1, 'AB123', false)->once()

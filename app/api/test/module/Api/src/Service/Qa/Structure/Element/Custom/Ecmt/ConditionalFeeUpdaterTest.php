@@ -36,7 +36,7 @@ final class ConditionalFeeUpdaterTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $this->irhpApplication->expects('getFirstIrhpPermitApplication')
+        $this->irhpApplication->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
 
         $this->oldTotal = 5;
@@ -48,7 +48,7 @@ final class ConditionalFeeUpdaterTest extends MockeryTestCase
     {
         $newTotal = 7;
 
-        $this->irhpPermitApplication->expects('getTotalEmissionsCategoryPermitsRequired')
+        $this->irhpPermitApplication->expects('getTotalEmissionsCategoryPermitsRequired')->withNoArgs()
             ->andReturn($newTotal);
 
         $this->feeUpdater->shouldReceive('updateFees')
@@ -60,7 +60,7 @@ final class ConditionalFeeUpdaterTest extends MockeryTestCase
 
     public function testDontCallFeeUpdater(): void
     {
-        $this->irhpPermitApplication->expects('getTotalEmissionsCategoryPermitsRequired')
+        $this->irhpPermitApplication->expects('getTotalEmissionsCategoryPermitsRequired')->withNoArgs()
             ->andReturn($this->oldTotal);
 
         $this->feeUpdater->shouldReceive('updateFees')

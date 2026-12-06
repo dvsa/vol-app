@@ -30,7 +30,8 @@ final class PendingListTest extends QueryHandlerTestCase
         $serializedResult = 'foo';
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn($serializedResult);
+        $mockResult->shouldReceive('serialize')
+            ->with(['pubStatus', 'trafficArea', 'document'])->once()->andReturn($serializedResult);
 
         $queryResult = [
             'results' => [0 => $mockResult],

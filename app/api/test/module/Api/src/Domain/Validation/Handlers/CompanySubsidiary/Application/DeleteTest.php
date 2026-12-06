@@ -56,7 +56,7 @@ final class DeleteTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->getLicenceFromApplication();
-        $licence->expects('getId')->andReturn(123);
+        $licence->expects('getId')->withNoArgs()->andReturn(123);
 
         $dto = Cmd::create($data);
 
@@ -73,7 +73,7 @@ final class DeleteTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->getLicenceFromApplication();
-        $licence->expects('getId')->andReturn(123);
+        $licence->expects('getId')->withNoArgs()->andReturn(123);
 
         $dto = Cmd::create($data);
 
@@ -93,10 +93,10 @@ final class DeleteTest extends AbstractHandlerTestCase
         $dto = Cmd::create($data);
 
         $licence = $this->getLicenceFromApplication();
-        $licence->expects('getId')->andReturn(123);
+        $licence->expects('getId')->withNoArgs()->andReturn(123);
 
         $companySubsidiary = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\CompanySubsidiary::class);
-        $companySubsidiary->expects('getLicence')->andReturn($licence);
+        $companySubsidiary->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $mockCsRepo = $this->mockRepo('CompanySubsidiary');
         $mockCsRepo->expects('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
@@ -117,12 +117,12 @@ final class DeleteTest extends AbstractHandlerTestCase
         $dto = Cmd::create($data);
 
         $lic = $this->getLicenceFromApplication();
-        $lic->expects('getId')->andReturn(123);
+        $lic->expects('getId')->withNoArgs()->andReturn(123);
 
         $licence = m::mock(Licence::class);
 
         $companySubsidiary = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\CompanySubsidiary::class);
-        $companySubsidiary->expects('getLicence')->andReturn($licence);
+        $companySubsidiary->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $mockCsRepo = $this->mockRepo('CompanySubsidiary');
         $mockCsRepo->expects('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
@@ -138,7 +138,7 @@ final class DeleteTest extends AbstractHandlerTestCase
         $licence = m::mock(Licence::class);
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence')->andReturn($licence);
+        $application->shouldReceive('getLicence')->withNoArgs()->andReturn($licence);
 
         $mockApplicationRepo = $this->mockRepo('Application');
         $mockApplicationRepo->shouldReceive('fetchById')->with(222)->andReturn($application);

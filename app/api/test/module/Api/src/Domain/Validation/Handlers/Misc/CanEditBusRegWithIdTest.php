@@ -33,7 +33,7 @@ final class CanEditBusRegWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->andReturn(111);
+        $dto->expects('getId')->withNoArgs()->andReturn(111);
 
         $this->setIsValid('canEditBusReg', [111], $canEdit);
 

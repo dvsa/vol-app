@@ -66,7 +66,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
         $mockSpecifiedDate = m::mock()
-            ->shouldReceive('getYearElement')
+            ->shouldReceive('getYearElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('setValue')
@@ -75,7 +75,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getMonthElement')
+            ->shouldReceive('getMonthElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -84,7 +84,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getDayElement')
+            ->shouldReceive('getDayElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -93,7 +93,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getHourElement')
+            ->shouldReceive('getHourElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -102,7 +102,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getMinuteElement')
+            ->shouldReceive('getMinuteElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -173,7 +173,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
         $mockSpecifiedDate = m::mock()
-            ->shouldReceive('getYearElement')
+            ->shouldReceive('getYearElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -182,7 +182,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getMonthElement')
+            ->shouldReceive('getMonthElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -191,7 +191,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getDayElement')
+            ->shouldReceive('getDayElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -200,7 +200,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getHourElement')
+            ->shouldReceive('getHourElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -209,7 +209,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getMinuteElement')
+            ->shouldReceive('getMinuteElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -283,7 +283,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
         $mockSpecifiedDate = m::mock()
-            ->shouldReceive('getYearElement')
+            ->shouldReceive('getYearElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -292,7 +292,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getMonthElement')
+            ->shouldReceive('getMonthElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -301,7 +301,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getDayElement')
+            ->shouldReceive('getDayElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -310,7 +310,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getHourElement')
+            ->shouldReceive('getHourElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
@@ -319,7 +319,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getMinuteElement')
+            ->shouldReceive('getMinuteElement')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')

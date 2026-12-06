@@ -50,7 +50,7 @@ final class InterimTest extends QueryHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->expects('getFees')
+        $application->expects('getFees')->withNoArgs()
             ->andReturn([]);
         $application->setInterimStatus($statusObj);
 

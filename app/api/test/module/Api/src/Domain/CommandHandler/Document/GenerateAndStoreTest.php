@@ -79,22 +79,22 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
 
         $command = \Dvsa\Olcs\Api\Domain\Command\Document\GenerateAndStore::create($data);
 
-        $mockUser = m::mock()->shouldReceive('getId')->andReturn(123)->once()->getMock();
+        $mockUser = m::mock()->shouldReceive('getId')->withNoArgs()->andReturn(123)->once()->getMock();
         $mockIdentity = m::mock()
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser)
             ->twice()
             ->getMock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->andReturn($mockIdentity)
             ->twice();
 
         $document = m::mock();
         $file = m::mock();
-        $file->shouldReceive('getIdentifier')->twice()
+        $file->shouldReceive('getIdentifier')->withNoArgs()->twice()
             ->andReturn(12345)
-            ->shouldReceive('getSize')->once()
+            ->shouldReceive('getSize')->withNoArgs()->once()
             ->andReturn(100);
 
         $this->mockedSmServices['DocumentGenerator']->shouldReceive('generateFromTemplate')
@@ -171,9 +171,9 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
 
         $document = m::mock();
         $file = m::mock();
-        $file->shouldReceive('getIdentifier')->twice()
+        $file->shouldReceive('getIdentifier')->withNoArgs()->twice()
             ->andReturn(12345)
-            ->shouldReceive('getSize')->once()
+            ->shouldReceive('getSize')->withNoArgs()->once()
             ->andReturn(100);
 
         $this->mockedSmServices['DocumentGenerator']->shouldReceive('generateFromTemplate')

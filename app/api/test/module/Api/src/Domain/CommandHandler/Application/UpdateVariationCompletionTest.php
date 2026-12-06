@@ -957,7 +957,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                 ->shouldReceive('validateTotalAuthLgvVehicles')
                 ->with($application, m::type(UpdateOperatingCentresCmd::class))
                 ->once()
-                ->shouldReceive('getMessages')
+                ->shouldReceive('getMessages')->withNoArgs()
                 ->andReturn(['foo'])
                 ->once();
         }
@@ -1541,7 +1541,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
         if (isset($action)) {
             $aop1 = m::mock()
-                ->expects('getAction')
+                ->expects('getAction')->withNoArgs()
                 ->andReturn($action)
                 ->getMock();
             $aop->add($aop1);
@@ -1564,7 +1564,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
         $licence->updateTotAuthHgvVehicles(5);
 
-        $licence->shouldReceive('getPsvDiscsNotCeasedCount')->andReturn(6);
+        $licence->shouldReceive('getPsvDiscsNotCeasedCount')->withNoArgs()->andReturn(6);
         $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
 
         $licence->shouldReceive('getOrganisation->getType->getId')->andReturn('bar');

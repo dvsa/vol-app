@@ -36,7 +36,7 @@ final class GetByCaseTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->expects('serialize')
+                    ->expects('serialize')->with(['rehabMeasures', 'unfitnessReasons'])
                     ->andReturn(['foo'])
                     ->getMock()
             );

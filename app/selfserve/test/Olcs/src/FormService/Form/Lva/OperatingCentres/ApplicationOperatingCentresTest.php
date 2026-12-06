@@ -124,10 +124,10 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $rowsInput = m::mock(InputInterface::class);
         $validatorChain = m::mock(ValidatorChain::class);
-        $rowsInput->shouldReceive('getValidatorChain')->twice()->andReturn($validatorChain);
+        $rowsInput->shouldReceive('getValidatorChain')->withNoArgs()->twice()->andReturn($validatorChain);
 
         // Simulate the getValidators method to return an array without the TableRequiredValidator initially
-        $validatorChain->expects('getValidators')->andReturn([]);
+        $validatorChain->expects('getValidators')->withNoArgs()->andReturn([]);
 
         // Expect the attach method to be called with TableRequiredValidator
         $validatorChain->shouldReceive('attach')->with(m::type(TableRequiredValidator::class))->twice();
@@ -141,7 +141,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $formInputFilter->shouldReceive('get')->with('table')->twice()->andReturn($tableInputFilter);
 
         // Attach this input filter to the form
-        $this->form->shouldReceive('getInputFilter')->twice()->andReturn($formInputFilter);
+        $this->form->shouldReceive('getInputFilter')->withNoArgs()->twice()->andReturn($formInputFilter);
 
         $this->mockAlterButtons($this->form, $this->mockFormHelper);
 

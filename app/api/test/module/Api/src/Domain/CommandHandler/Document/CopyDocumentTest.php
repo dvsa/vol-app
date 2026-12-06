@@ -67,10 +67,10 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockEntity = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(3)
                 ->once()
                 ->getMock()
@@ -135,10 +135,10 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockEntity = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(3)
                     ->once()
                     ->getMock()
@@ -201,7 +201,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockEntity = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(3)
             ->once()
             ->getMock();
@@ -261,10 +261,10 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockEntity = m::mock(BusRegSearchViewEntity::class)
-            ->shouldReceive('getLicId')
+            ->shouldReceive('getLicId')->withNoArgs()
             ->andReturn(3)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
@@ -323,28 +323,28 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockEntity = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(33)
                 ->once()
                 ->getMock()
             )
             ->twice()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(44)
                     ->once()
                     ->getMock()
             )
             ->twice()
-            ->shouldReceive('getTransportManager')
+            ->shouldReceive('getTransportManager')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(55)
                     ->once()
                     ->getMock()
@@ -582,7 +582,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $mockEntity = m::mock(PublicationEntity::class);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->once()->andReturn(6);
+        $mockTa->shouldReceive('getId')->withNoArgs()->once()->andReturn(6);
 
         $this->repoMap['Publication']
             ->shouldReceive('fetchById')
@@ -667,40 +667,40 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
     protected function getMockDocument(mixed $trafficArea = null, int $getIdentifierCount = 2): m\MockInterface
     {
         return m::mock()
-            ->shouldReceive('getIdentifier')
+            ->shouldReceive('getIdentifier')->withNoArgs()
             ->andReturn('identifier')
             ->times($getIdentifierCount)
-            ->shouldReceive('getTrafficArea')
+            ->shouldReceive('getTrafficArea')->withNoArgs()
             ->andReturn($trafficArea)
             ->once()
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->withNoArgs()
             ->andReturn('description')
             ->once()
-            ->shouldReceive('getCategory')
+            ->shouldReceive('getCategory')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(4)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getSubCategory')
+            ->shouldReceive('getSubCategory')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(5)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getIssuedDate')
+            ->shouldReceive('getIssuedDate')->withNoArgs()
             ->andReturn('2015-01-01')
             ->once()
-            ->shouldReceive('getIsScan')
+            ->shouldReceive('getIsScan')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getIsExternal')
+            ->shouldReceive('getIsExternal')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
@@ -710,10 +710,10 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
     {
         if (!$emptyDownload) {
             $mockDownloadedFile = m::mock()
-                ->shouldReceive('getResource')
+                ->shouldReceive('getResource')->withNoArgs()
                 ->andReturn('resource')
                 ->once()
-                ->shouldReceive('getMimeType')
+                ->shouldReceive('getMimeType')->withNoArgs()
                 ->andReturn('mimeType')
                 ->once()
                 ->getMock();

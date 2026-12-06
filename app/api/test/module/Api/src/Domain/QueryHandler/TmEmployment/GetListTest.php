@@ -32,7 +32,7 @@ final class GetListTest extends QueryHandlerTestCase
         $query = Query::create(['transportManager' => 1]);
 
         $mockTm = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();

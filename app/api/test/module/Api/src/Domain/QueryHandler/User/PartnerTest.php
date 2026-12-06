@@ -36,7 +36,7 @@ final class PartnerTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->expects('serialize')
+                    ->expects('serialize')->with(['address' => ['countryCode']])
                     ->andReturn(['foo'])
                     ->getMock()
             );

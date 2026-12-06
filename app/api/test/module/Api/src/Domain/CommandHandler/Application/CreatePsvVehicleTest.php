@@ -296,7 +296,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
             ->andReturn($application);
 
         $mockVehicle = m::mock(Entity\Vehicle\Vehicle::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(123)
             ->once()
             ->shouldReceive('setMakeModel')->with('Foo')->once()

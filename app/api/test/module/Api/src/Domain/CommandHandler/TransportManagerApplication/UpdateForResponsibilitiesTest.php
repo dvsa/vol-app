@@ -89,7 +89,7 @@ final class UpdateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
                 $this->refData['tmAppStatus']
             )
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($id)
             ->once()
             ->getMock();

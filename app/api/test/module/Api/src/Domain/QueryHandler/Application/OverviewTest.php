@@ -59,21 +59,21 @@ final class OverviewTest extends QueryHandlerTestCase
         $mockApplication->shouldReceive('getOutOfOppositionDate')->with()->once()->andReturn('OOOD');
         $mockApplication->shouldReceive('getOutOfRepresentationDate')->with()->once()
             ->andReturn(new \DateTime('2015-07-27'));
-        $mockApplication->shouldReceive('getOperatingCentresNetDelta')->once()->andReturn(9);
+        $mockApplication->shouldReceive('getOperatingCentresNetDelta')->withNoArgs()->once()->andReturn(9);
         $mockApplication
-            ->shouldReceive('getActiveVehicles')
+            ->shouldReceive('getActiveVehicles')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     m::mock()
-                        ->expects('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['vehicle1'])
                         ->getMock()
                 ]
             );
 
         $mockApplication
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once();
         $mockApplication
@@ -88,7 +88,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->andReturn($mockApplication);
 
         $licenceResult = m::mock(Result::class)
-            ->expects('serialize')
+            ->expects('serialize')->withNoArgs()
             ->andReturn(['id' => $licenceId])
             ->getMock();
         $this->sut->shouldReceive('getQueryHandler->handleQuery')
@@ -113,7 +113,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->sut->shouldReceive('getCommandHandler')
+        $this->sut->shouldReceive('getCommandHandler')->withNoArgs()
             ->andReturn($this->commandHandler)
             ->once()
             ->getMock();

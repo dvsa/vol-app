@@ -49,8 +49,9 @@ final class TaskSearchTraitTest extends MockeryTestCase
             ];
 
         $mockEl = m::mock(\Laminas\Form\Element\Select::class);
-        $mockEl->shouldReceive('getValueOptions')->once()->andReturn($options);
+        $mockEl->shouldReceive('getValueOptions')->withNoArgs()->once()->andReturn($options);
         $mockEl->shouldReceive('setValueOptions')
+            ->with(['exists2' => 'exists2_NewVal', 'new1' => 'new Val', 'new2' => '', 'exists3' => 'exists3_Val'])
             ->once()
             ->andReturnUsing(
                 function ($arg) {
@@ -79,15 +80,15 @@ final class TaskSearchTraitTest extends MockeryTestCase
         ];
 
         $mockUser = m::mock(\Laminas\Http\Request::class)
-            ->shouldReceive('getUserData')->once()->andReturn($userData)
+            ->shouldReceive('getUserData')->withNoArgs()->once()->andReturn($userData)
             ->getMock();
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
         $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn(['query' => 'unit_Query']);
 
         $this->sut
-            ->shouldReceive('getRequest')->once()->andReturn($mockRequest)
-            ->shouldReceive('currentUser')->once()->andReturn($mockUser);
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
+            ->shouldReceive('currentUser')->withNoArgs()->once()->andReturn($mockUser);
 
         $this->assertEquals($expect, $this->sut->traitMapTaskFilters($extra));
     }
@@ -159,8 +160,8 @@ final class TaskSearchTraitTest extends MockeryTestCase
         //  call
         /** @var \OlcsTest\Controller\Traits\Stub\StubTaskSearchTrait $sut */
         $this->sut
-            ->shouldReceive('getRequest')->once()->andReturn($mockReq)
-            ->shouldReceive('getListDataTeam')->once()->andReturn($listData['assignedToTeam'])
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockReq)
+            ->shouldReceive('getListDataTeam')->with('All')->once()->andReturn($listData['assignedToTeam'])
             ->shouldReceive('getListDataUser')->once()->with($expectTeam, 'All')->andReturn($listData['assignedToUser'])
             ->getMock();
 
@@ -173,7 +174,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $query = ['query' => 'unit_Query'];
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
-        $mockRequest->shouldReceive('isPost')->once()->andReturn(true);
+        $mockRequest->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true);
         $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn($query);
 
         $mockParams = m::mock();
@@ -181,7 +182,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $mockParams->shouldReceive('fromPost')->with('id')->andReturn($id);
 
         $this->sut
-            ->shouldReceive('getRequest')->twice()->andReturn($mockRequest)
+            ->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest)
             ->shouldReceive('params')->withNoArgs()->andReturn($mockParams)
             ->shouldReceive('params')->with($paramName)->andReturn(200)
             ->shouldReceive('redirect->toRoute')

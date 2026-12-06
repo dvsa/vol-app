@@ -19,7 +19,7 @@ class ControllerPluginManagerHelper
         }
 
         $mockPlugin = m::mock($class);
-        $mockPlugin->shouldReceive('__invoke')->andReturnSelf();
+        $mockPlugin->shouldReceive('__invoke')->withNoArgs()->andReturnSelf();
         return $mockPlugin;
     }
 

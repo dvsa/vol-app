@@ -60,24 +60,24 @@ final class MaxStockPermitsTest extends QueryHandlerTestCase
             ->andReturn($livePermitCounts);
 
         $irhpPermitStock1 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock1->expects('getId')
+        $irhpPermitStock1->expects('getId')->withNoArgs()
             ->andReturn(5);
 
         $irhpPermitStock2 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock2->expects('getId')
+        $irhpPermitStock2->expects('getId')->withNoArgs()
             ->andReturn(6);
 
         $irhpPermitStock3 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock3->expects('getId')
+        $irhpPermitStock3->expects('getId')->withNoArgs()
             ->andReturn(7);
 
         $irhpPermitStock4 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock4->expects('getId')
+        $irhpPermitStock4->expects('getId')->withNoArgs()
             ->andReturn(8);
 
         $irhpPermitStocks = [$irhpPermitStock1, $irhpPermitStock2, $irhpPermitStock3, $irhpPermitStock4];
 
-        $this->repoMap['IrhpPermitStock']->expects('fetchAll')
+        $this->repoMap['IrhpPermitStock']->expects('fetchAll')->withNoArgs()
             ->andReturn($irhpPermitStocks);
 
         $expectedResult = [

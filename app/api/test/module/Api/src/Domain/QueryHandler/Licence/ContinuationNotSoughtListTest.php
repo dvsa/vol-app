@@ -30,7 +30,7 @@ final class ContinuationNotSoughtListTest extends QueryHandlerTestCase
         $query = Query::create(['QUERY']);
 
         $this->repoMap['Licence']
-            ->expects('fetchForContinuationNotSought')
+            ->expects('fetchForContinuationNotSought')->with(null)
             ->andReturn([['licence']]);
 
         $result = $this->sut->handleQuery($query);

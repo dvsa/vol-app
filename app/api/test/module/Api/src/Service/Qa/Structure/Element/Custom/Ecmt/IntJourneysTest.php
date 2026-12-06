@@ -25,7 +25,7 @@ final class IntJourneysTest extends MockeryTestCase
         ];
 
         $radio = m::mock(Radio::class);
-        $radio->expects('getRepresentation')
+        $radio->expects('getRepresentation')->withNoArgs()
             ->andReturn($radioRepresentation);
 
         $intJourneys = new IntJourneys($showNiWarning, $radio);

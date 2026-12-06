@@ -75,7 +75,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     ->with(m::type(Entity\Prohibition\Prohibition::class))
 
                     // Get ID
-                    ->shouldReceive('getId')->once()
+                    ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
 
                     ->shouldReceive('setDefectType')

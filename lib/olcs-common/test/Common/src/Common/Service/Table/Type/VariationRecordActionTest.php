@@ -28,7 +28,7 @@ final class VariationRecordActionTest extends MockeryTestCase
         $this->mockTranslator = m::mock(Translator::class);
 
         $this->table = m::mock(TableBuilder::class);
-        $this->table->expects('isInternalReadOnly')->andReturnFalse();
+        $this->table->expects('isInternalReadOnly')->withNoArgs()->andReturnFalse();
         $this->table->expects('getTranslator')->withNoArgs()->andReturn($this->mockTranslator);
 
         $this->sut = new VariationRecordAction($this->table);
@@ -45,7 +45,7 @@ final class VariationRecordActionTest extends MockeryTestCase
                 ->andReturn('TRSLTD_STATUS');
         }
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn('table');
 
         $data = [

@@ -68,7 +68,7 @@ final class InterimOperatingCentresTest extends QueryHandlerTestCase
         $notInterim = $this->operatingCentre('N');
         $notInterim->shouldReceive('serialize')->never();
 
-        $entity->expects('getOperatingCentres')
+        $entity->expects('getOperatingCentres')->withNoArgs()
             ->andReturn(new ArrayCollection([$oc1, $notInterim, $oc2]));
 
         $this->repoMap['Application']->expects('fetchUsingId')

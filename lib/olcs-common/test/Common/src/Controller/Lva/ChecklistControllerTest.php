@@ -33,7 +33,8 @@ final class ChecklistControllerTest extends MockeryTestCase
             $mockFormServiceManager,
             $mockTranslationHelper,
         ]);
-        $mockTranslationHelper->shouldReceive('translateReplace')->andReturn('translated');
+        $mockTranslationHelper->shouldReceive('translateReplace')
+            ->with('continuations.step.header', [1, 3])->andReturn('translated');
         $mockTranslationHelper->shouldReceive('translate')
             ->andReturnUsing(
                 static fn($input) => $input
@@ -56,7 +57,7 @@ final class ChecklistControllerTest extends MockeryTestCase
         }
 
         $this->sut
-            ->shouldReceive('getRequest')
+            ->shouldReceive('getRequest')->withNoArgs()
             ->andReturn($this->request);
     }
 
@@ -98,8 +99,8 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $this->sut->shouldReceive('params')->with('continuationDetailId')->andReturn(99);
         $this->sut->shouldReceive('handleQuery')->andReturn(
-            m::mock()->shouldReceive('isOk')->andReturn(true)->getMock()
-                ->shouldReceive('getResult')->andReturn($this->indexData())->getMock()
+            m::mock()->shouldReceive('isOk')->withNoArgs()->andReturn(true)->getMock()
+                ->shouldReceive('getResult')->withNoArgs()->andReturn($this->indexData())->getMock()
         );
         $this->request->setMethod('POST');
         $this->request->setPost(new \Laminas\Stdlib\Parameters($post));
@@ -117,7 +118,7 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $form = m::mock(\Common\Form\Form::class);
         $form->shouldReceive('setData')->once();
-        $form->expects('isValid')->andReturn($valid);
+        $form->expects('isValid')->withNoArgs()->andReturn($valid);
         $form->shouldReceive('has')->with('smsNumber')->andReturn($hasSms);
         $form->shouldReceive('get->get->getValue')->andReturn('+447700900123');
         return $form;
@@ -130,7 +131,7 @@ final class ChecklistControllerTest extends MockeryTestCase
         $redirect = m::mock();
         $redirect->shouldReceive('toRoute')->once()
             ->with(ChecklistController::FINANCES_ROUTE, [], [], true)->andReturn('redirected');
-        $this->sut->expects('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('redirected', $this->sut->indexAction());
     }
@@ -139,13 +140,13 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $this->prepareIndex(
             ['smsNumber' => ['smsNumber' => '07700900123']],
-            m::mock()->expects('isOk')->andReturn(true)->getMock(),
+            m::mock()->expects('isOk')->withNoArgs()->andReturn(true)->getMock(),
             $this->aForm(true)
         );
         $redirect = m::mock();
         $redirect->shouldReceive('toRoute')->once()
             ->with(ChecklistController::FINANCES_ROUTE, [], [], true)->andReturn('redirected');
-        $this->sut->expects('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('redirected', $this->sut->indexAction());
     }
@@ -154,7 +155,7 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $this->prepareIndex(
             ['smsNumber' => ['smsNumber' => '07700900123']],
-            m::mock()->expects('isOk')->andReturn(false)->getMock(),
+            m::mock()->expects('isOk')->withNoArgs()->andReturn(false)->getMock(),
             $this->aForm(true)
         );
         $this->sut->shouldReceive('redirect')->never();
@@ -167,8 +168,8 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $this->sut->shouldReceive('params')->with('continuationDetailId')->twice()->andReturn(99);
         $this->sut->shouldReceive('handleQuery')->twice()->andReturn(
-            m::mock()->shouldReceive('isOk')->twice()->andReturn(true)->getMock()
-                ->shouldReceive('getResult')->twice()->andReturn($this->indexData())->getMock()
+            m::mock()->shouldReceive('isOk')->withNoArgs()->twice()->andReturn(true)->getMock()
+                ->shouldReceive('getResult')->withNoArgs()->twice()->andReturn($this->indexData())->getMock()
         );
         $this->request->setMethod('GET');
         $this->sut->expects('getForm')->andReturn(m::mock(\Common\Form\Form::class));

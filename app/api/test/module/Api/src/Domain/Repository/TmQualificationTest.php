@@ -22,7 +22,7 @@ final class TmQualificationTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $mockQuery = m::mock(QueryInterface::class);
-        $mockQuery->expects('getTransportManager')->andReturn(1);
+        $mockQuery->expects('getTransportManager')->withNoArgs()->andReturn(1);
 
         $this->sut->applyListFilters($qb, $mockQuery);
 

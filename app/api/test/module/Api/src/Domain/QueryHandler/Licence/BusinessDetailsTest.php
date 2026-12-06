@@ -59,17 +59,17 @@ final class BusinessDetailsTest extends QueryHandlerTestCase
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setOrganisation($organisation);
 
-        $licence->expects('getTradingNames')
+        $licence->expects('getTradingNames')->withNoArgs()
             ->andReturn(
                 [
-                    m::mock()->expects('serialize')->andReturn(['foo' => 'bar'])->getMock()
+                    m::mock()->expects('serialize')->with([])->andReturn(['foo' => 'bar'])->getMock()
                 ]
             );
 
-        $licence->expects('getCompanySubsidiaries')
+        $licence->expects('getCompanySubsidiaries')->withNoArgs()
             ->andReturn(
                 [
-                    m::mock()->expects('serialize')->andReturn(['bar' => 'foo'])->getMock()
+                    m::mock()->expects('serialize')->with([])->andReturn(['bar' => 'foo'])->getMock()
                 ]
             );
 

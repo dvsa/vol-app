@@ -139,7 +139,7 @@ class LetterInstanceGrabSnapshotterTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(77);
-        $licence->expects('isNi')->andReturn(false);
+        $licence->expects('isNi')->withNoArgs()->andReturn(false);
 
         $version = new LetterSectionVersion();
         $version->setDefaultContent(self::paragraph('Dear [[OP_NAME_ONLY]]'));

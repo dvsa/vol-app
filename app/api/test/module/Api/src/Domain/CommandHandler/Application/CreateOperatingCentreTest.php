@@ -63,7 +63,7 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();

@@ -52,7 +52,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockQueue = m::mock()
-            ->shouldReceive('getOptions')
+            ->shouldReceive('getOptions')->withNoArgs()
             ->andReturn($options)
             ->once()
             ->getMock();
@@ -62,9 +62,9 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->with($queueId)
             ->once()
             ->andReturn($mockQueue)
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
             ->getMock();
 
@@ -120,7 +120,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockQueue = m::mock()
-            ->shouldReceive('getOptions')
+            ->shouldReceive('getOptions')->withNoArgs()
             ->andReturn($options)
             ->once()
             ->getMock();
@@ -130,9 +130,9 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->with($queueId)
             ->once()
             ->andReturn($mockQueue)
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
             ->getMock();
 
@@ -176,7 +176,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockQueue = m::mock()
-            ->shouldReceive('getOptions')
+            ->shouldReceive('getOptions')->withNoArgs()
             ->andReturn($options)
             ->once()
             ->getMock();
@@ -186,7 +186,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->with($queueId)
             ->once()
             ->andReturn($mockQueue)
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->getMock();
 

@@ -72,7 +72,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock(TeamEntity::class)
-            ->shouldReceive('getId')->twice()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(1)
             ->shouldReceive('setTeam')
             ->with($this->references[TeamEntity::class][1])
@@ -121,7 +121,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock(TeamEntity::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(1)
             ->shouldReceive('setTeam')
             ->with($this->references[TeamEntity::class][1])
@@ -172,7 +172,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(2)
             ->getMock();
 

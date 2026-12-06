@@ -64,7 +64,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                     ->with('radio')
                     ->andReturn(
                         m::mock(ElementInterface::class)
-                        ->shouldReceive('getValueOptions')
+                        ->shouldReceive('getValueOptions')->withNoArgs()
                         ->andReturn(['foo' => 'bar', OperatingCentreMapper::VALUE_OPTION_AD_UPLOAD_LATER => 'cake'])
                         ->twice()
                         ->shouldReceive('setValueOptions')
@@ -142,7 +142,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $postcodeSearchInputFilter = $this->createMock(BaseInputFilter::class);
         $postcodeSearchInputFilter->method('getInputs')->willReturn([]);
 
-        $form->expects('getInputFilter')
+        $form->expects('getInputFilter')->withNoArgs()
             ->andReturn(
                 m::mock(InputFilterInterface::class)
                     ->expects('get')

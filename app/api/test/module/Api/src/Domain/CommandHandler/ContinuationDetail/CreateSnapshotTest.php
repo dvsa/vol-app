@@ -37,10 +37,10 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
         $command = CreateSnapshotCmd::create($data);
 
         $mockContinuationDetail = m::mock(ContinuationDetailEntity::class)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(2)
                     ->once()
                     ->getMock()

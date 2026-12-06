@@ -102,7 +102,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->expects('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(false);
@@ -125,7 +125,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->expects('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(false);
@@ -150,7 +150,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->expects('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(true);
@@ -171,7 +171,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->expects('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(true);
@@ -193,7 +193,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->expects('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(true);
@@ -217,7 +217,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->expects('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(false);

@@ -77,7 +77,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('isPsv')->andReturn(true);
+        $licence->expects('isPsv')->withNoArgs()->andReturn(true);
         $licence->setOperatingCentres($locs);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -99,7 +99,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($licence, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
 
@@ -129,7 +129,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('isPsv')->andReturn(false);
+        $licence->expects('isPsv')->withNoArgs()->andReturn(false);
         $licence->setOperatingCentres($locs);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -153,7 +153,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($licence, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
 
@@ -188,7 +188,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('isPsv')->twice()->andReturn(true);
+        $licence->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn(true);
         $licence->setOperatingCentres($locs);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -210,7 +210,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($licence, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
 
@@ -255,7 +255,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('isPsv')->twice()->andReturn(false);
+        $licence->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn(false);
         $licence->setOperatingCentres($locs);
         $licence->setTrafficArea($ta);
 
@@ -280,7 +280,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($licence, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
 
@@ -490,7 +490,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create([static::ID_COMMAND_PROPERTY => $id]);
 
         // Expect
-        $this->updateHelper()->expects('getMessages')->andReturn($expectedMessages = static::VALIDATION_MESSAGES);
+        $this->updateHelper()->expects('getMessages')
+            ->withNoArgs()->andReturn($expectedMessages = static::VALIDATION_MESSAGES);
         $this->expectException(ValidationException::class);
         $this->expectExceptionObject(new ValidationException($expectedMessages));
 

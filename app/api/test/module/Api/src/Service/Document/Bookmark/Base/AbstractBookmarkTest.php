@@ -43,7 +43,7 @@ final class AbstractBookmarkTest extends MockeryTestCase
 
         /** @var ParserInterface $mockParser */
         $mockParser = m::mock(ParserInterface::class)
-            ->shouldReceive('getFileExtension')->once()->andReturn($expectExt)
+            ->shouldReceive('getFileExtension')->withNoArgs()->once()->andReturn($expectExt)
             ->getMock();
 
         $sut = new AbstractBookmarkStub();

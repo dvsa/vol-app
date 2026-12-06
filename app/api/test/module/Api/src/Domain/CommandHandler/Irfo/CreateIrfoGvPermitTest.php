@@ -167,7 +167,7 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->references[FeeTypeEntity::class][1]->expects('getId')
+        $this->references[FeeTypeEntity::class][1]->expects('getId')->withNoArgs()
             ->andReturn(1);
 
         $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')

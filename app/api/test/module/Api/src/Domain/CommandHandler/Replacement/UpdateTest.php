@@ -47,7 +47,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->ordered()
             ->once();
 
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($cmdData['id']);
 

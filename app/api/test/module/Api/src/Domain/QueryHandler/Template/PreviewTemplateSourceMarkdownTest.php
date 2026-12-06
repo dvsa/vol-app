@@ -35,10 +35,10 @@ final class PreviewTemplateSourceMarkdownTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1, 'source' => $source]);
 
         $template = m::mock(Template::class);
-        $template->expects('getDecodedTestData')->andReturn(['Default' => ['name' => 'world']]);
-        $template->expects('getLocale')->andReturn('en_GB');
-        $template->expects('getFormat')->andReturn(PreviewTemplateSource::FORMAT_MARKDOWN);
-        $template->expects('getDescription')->andReturn('Greeting template');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => ['name' => 'world']]);
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_GB');
+        $template->expects('getFormat')->withNoArgs()->andReturn(PreviewTemplateSource::FORMAT_MARKDOWN);
+        $template->expects('getDescription')->withNoArgs()->andReturn('Greeting template');
 
         $this->mockedSmServices['TemplatePlainTextTwigRenderer']
             ->expects('renderString')->with($source, ['name' => 'world'])
@@ -67,15 +67,17 @@ final class PreviewTemplateSourceMarkdownTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1, 'source' => $source]);
 
         $template = m::mock(Template::class);
-        $template->expects('getDecodedTestData')->andReturn(['Default' => ['name' => 'Smith & Sons <b>']]);
-        $template->expects('getLocale')->andReturn('en_GB');
-        $template->expects('getFormat')->andReturn(PreviewTemplateSource::FORMAT_MARKDOWN);
-        $template->expects('getDescription')->andReturn('Greeting template');
+        $template->expects('getDecodedTestData')
+            ->withNoArgs()->andReturn(['Default' => ['name' => 'Smith & Sons <b>']]);
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_GB');
+        $template->expects('getFormat')->withNoArgs()->andReturn(PreviewTemplateSource::FORMAT_MARKDOWN);
+        $template->expects('getDescription')->withNoArgs()->andReturn('Greeting template');
 
         $container = m::mock(\Psr\Container\ContainerInterface::class);
         $container->expects('get')->with('TemplateDatabaseTwigLoader')->andReturn(new \Twig\Loader\ArrayLoader([]));
         $real = (new \Dvsa\Olcs\Api\Service\Template\PlainTextTwigRendererFactory())($container, 'x');
         $this->mockedSmServices['TemplatePlainTextTwigRenderer']->expects('renderString')
+            ->with('Hello {{ name }}', ['name' => 'Smith & Sons <b>'])
             ->andReturnUsing(fn ($src, $vars) => $real->renderString($src, $vars));
 
         $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);

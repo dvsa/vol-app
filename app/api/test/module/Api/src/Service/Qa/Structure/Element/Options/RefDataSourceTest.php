@@ -28,17 +28,17 @@ final class RefDataSourceTest extends MockeryTestCase
         $refData1Id = 'permit_app_uc';
         $refData1Description = 'Under Consideration';
         $refData1Entity = m::mock(RefData::class);
-        $refData1Entity->expects('getId')
+        $refData1Entity->expects('getId')->withNoArgs()
             ->andReturn($refData1Id);
-        $refData1Entity->expects('getDescription')
+        $refData1Entity->expects('getDescription')->withNoArgs()
             ->andReturn($refData1Description);
 
         $refData2Id = 'permit_app_nys';
         $refData2Description = 'Not Yet Submitted';
         $refData2Entity = m::mock(RefData::class);
-        $refData2Entity->expects('getId')
+        $refData2Entity->expects('getId')->withNoArgs()
             ->andReturn($refData2Id);
-        $refData2Entity->expects('getDescription')
+        $refData2Entity->expects('getDescription')->withNoArgs()
             ->andReturn($refData2Description);
 
         $refDataEntities = [

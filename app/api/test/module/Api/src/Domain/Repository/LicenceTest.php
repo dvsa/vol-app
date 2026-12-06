@@ -86,7 +86,7 @@ final class LicenceTest extends RepositoryTestCase
 
     public function testFetchSafetyDetailsByIdNotFound(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $this->expectException(NotFoundException::class);
 
@@ -101,7 +101,7 @@ final class LicenceTest extends RepositoryTestCase
     public function testFetchWithAddressesUsingId(mixed $argument): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchWithAddressesUsingId($argument));
 
@@ -173,7 +173,7 @@ final class LicenceTest extends RepositoryTestCase
     public function testFetchByLicNoWithoutAdditionalData(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchByLicNoWithoutAdditionalData('OB123'));
 
@@ -185,7 +185,7 @@ final class LicenceTest extends RepositoryTestCase
 
     public function testFetchByLicNoWithoutAdditionalDataNotFound(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('getOneOrNullResult')->andReturnNull();
+        $this->createRealQb()->stubbedQuery()->expects('getOneOrNullResult')->withNoArgs()->andReturnNull();
 
         $this->expectException(NotFoundException::class);
 
@@ -204,21 +204,21 @@ final class LicenceTest extends RepositoryTestCase
         ?string $expectedError,
     ): void {
         $address = m::mock(AddressEntity::class)->makePartial();
-        $address->expects('isEmpty')->andReturn(!$addressUsable);
+        $address->expects('isEmpty')->withNoArgs()->andReturn(!$addressUsable);
 
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
-        $contactDetails->shouldReceive('getAddress')->twice()->andReturn($address);
+        $contactDetails->shouldReceive('getAddress')->withNoArgs()->twice()->andReturn($address);
 
         $adminUsers = m::mock();
-        $adminUsers->shouldReceive('isEmpty')->andReturn(!$hasAdminUsers);
+        $adminUsers->shouldReceive('isEmpty')->withNoArgs()->andReturn(!$hasAdminUsers);
 
         $organisation = m::mock(OrganisationEntity::class)->makePartial();
-        $organisation->shouldReceive('getIsUnlicensed')->andReturn($unlicensed);
-        $organisation->shouldReceive('getAdminOrganisationUsers')->andReturn($adminUsers);
+        $organisation->shouldReceive('getIsUnlicensed')->withNoArgs()->andReturn($unlicensed);
+        $organisation->shouldReceive('getAdminOrganisationUsers')->withNoArgs()->andReturn($adminUsers);
 
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('getCorrespondenceCd')->times(3)->andReturn($contactDetails);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
+        $licence->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(3)->andReturn($contactDetails);
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->andReturn($organisation);
 
         $this->sut->expects('fetchByLicNo')->with('OB123')->andReturn($licence);
 
@@ -327,8 +327,8 @@ final class LicenceTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getOrganisation')->twice()->andReturn(723);
-        $query->shouldReceive('getExcludeStatuses')->twice()->andReturn(['status1', 'status2']);
+        $query->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn(723);
+        $query->shouldReceive('getExcludeStatuses')->withNoArgs()->twice()->andReturn(['status1', 'status2']);
 
         $this->sut->applyListFilters($qb, $query);
 

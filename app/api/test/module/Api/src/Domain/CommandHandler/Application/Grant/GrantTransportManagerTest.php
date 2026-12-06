@@ -76,7 +76,7 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
 
-        $licence->expects('isRestricted')
+        $licence->expects('isRestricted')->withNoArgs()
             ->andReturn(true);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -141,7 +141,7 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setTransportManagers($tmas);
 
-        $licence->expects('isRestricted')
+        $licence->expects('isRestricted')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -213,7 +213,7 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application->setTransportManagers($tmas);
         $application->setIsVariation(true);
 
-        $licence->expects('isRestricted')
+        $licence->expects('isRestricted')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')

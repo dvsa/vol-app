@@ -44,10 +44,10 @@ final class DocumentCategoryTest extends AbstractListDataServiceTestCase
             );
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();

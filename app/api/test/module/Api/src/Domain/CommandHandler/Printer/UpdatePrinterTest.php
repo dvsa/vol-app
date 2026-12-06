@@ -49,7 +49,7 @@ final class UpdatePrinterTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setDescription')
             ->with('bar')
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->once()
             ->getMock();

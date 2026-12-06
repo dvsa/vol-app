@@ -41,7 +41,7 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
             ->once()
             ->with([])
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('canBecomeSpecialRestricted')
+            ->shouldReceive('canBecomeSpecialRestricted')->withNoArgs()
             ->once()
             ->andReturn(true);
 

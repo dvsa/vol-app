@@ -64,7 +64,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var ContactDetailsEntity $partnerContactDetails */
         $partnerContactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
         $partnerContactDetails->setId(1000);
-        $partnerContactDetails->shouldReceive('getId')->once()->andReturn(1000);
+        $partnerContactDetails->shouldReceive('getId')->withNoArgs()->once()->andReturn(1000);
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
@@ -86,7 +86,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var LocalAuthorityEntity $localAuthority */
         $localAuthority = m::mock(LocalAuthorityEntity::class)->makePartial();
         $localAuthority->setId(1000);
-        $localAuthority->shouldReceive('getId')->once()->andReturn(1000);
+        $localAuthority->shouldReceive('getId')->withNoArgs()->once()->andReturn(1000);
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
@@ -108,7 +108,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var OrganisationEntity $organisation */
         $organisation = m::mock(OrganisationEntity::class)->makePartial();
         $organisation->setId(1000);
-        $organisation->shouldReceive('getId')->once()->andReturn(1000);
+        $organisation->shouldReceive('getId')->withNoArgs()->once()->andReturn(1000);
 
         /** @var OrganisationUserEntity $organisation */
         $organisationUser = m::mock(OrganisationUserEntity::class)->makePartial();
@@ -180,7 +180,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var ContactDetailsEntity $partnerContactDetails */
         $partnerContactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
         $partnerContactDetails->setId(1000);
-        $partnerContactDetails->shouldReceive('getId')->once()->andReturn();
+        $partnerContactDetails->shouldReceive('getId')->withNoArgs()->once()->andReturn();
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();

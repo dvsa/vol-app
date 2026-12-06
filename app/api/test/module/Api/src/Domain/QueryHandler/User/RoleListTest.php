@@ -39,11 +39,11 @@ final class RoleListTest extends QueryHandlerTestCase
             ->andReturn(
                 [
                     m::mock(BundleSerializableInterface::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with(['rolePermissions' => ['permission']])
                         ->andReturn(['role' => Role::ROLE_OPERATOR_TC])
                         ->getMock(),
                     m::mock(BundleSerializableInterface::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with(['rolePermissions' => ['permission']])
                         ->andReturn(['role' => Role::ROLE_OPERATOR_ADMIN])
                         ->getMock()
                 ]
@@ -71,11 +71,11 @@ final class RoleListTest extends QueryHandlerTestCase
             ->andReturn(
                 [
                     m::mock(BundleSerializableInterface::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with(['rolePermissions' => ['permission']])
                         ->andReturn(['role' => Role::ROLE_OPERATOR_TC])
                         ->getMock(),
                     m::mock(BundleSerializableInterface::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with(['rolePermissions' => ['permission']])
                         ->andReturn(['role' => Role::ROLE_OPERATOR_ADMIN])
                         ->getMock()
                 ]

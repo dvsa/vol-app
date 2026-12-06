@@ -31,7 +31,7 @@ final class CanAccessConversationMessagesWithConversationIdTest extends Abstract
         $conversationId = 1;
         $dto = m::mock(CommandInterface::class);
         if ($hasPermission) {
-            $dto->shouldReceive('getConversation')->once()->andReturn($conversationId);
+            $dto->shouldReceive('getConversation')->withNoArgs()->once()->andReturn($conversationId);
         }
 
         $permission = Permission::CAN_LIST_MESSAGES;

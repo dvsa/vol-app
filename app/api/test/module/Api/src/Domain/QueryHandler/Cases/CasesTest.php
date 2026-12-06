@@ -55,14 +55,14 @@ final class CasesTest extends QueryHandlerTestCase
         $caseType = CasesEntity::LICENCE_CASE_TYPE;
 
         $mockLicence = m::mock(LicenceEntity::class);
-        $mockLicence->expects('getId')->andReturn($licenceId);
+        $mockLicence->expects('getId')->withNoArgs()->andReturn($licenceId);
 
         $mockTransportManager = m::mock(TransportManagerEntity::class);
 
         $mockCase = m::mock(CasesEntity::class);
         $mockCase->expects('serialize')->andReturn(['SERIALIZED']);
-        $mockCase->expects('getCaseType')->andReturn($caseType);
-        $mockCase->expects('getLicence')->andReturn($mockLicence);
+        $mockCase->expects('getCaseType')->withNoArgs()->andReturn($caseType);
+        $mockCase->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
 
         $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
         $this->repoMap['Note']->expects('fetchForOverview')
@@ -90,17 +90,17 @@ final class CasesTest extends QueryHandlerTestCase
         $caseType = CasesEntity::APP_CASE_TYPE;
 
         $mockLicence = m::mock(LicenceEntity::class);
-        $mockLicence->expects('getId')->andReturn($licenceId);
+        $mockLicence->expects('getId')->withNoArgs()->andReturn($licenceId);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
-        $mockApplication->expects('getLicence')->andReturn($mockLicence);
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
 
         $mockTransportManager = m::mock(TransportManagerEntity::class);
 
         $mockCase = m::mock(CasesEntity::class);
         $mockCase->expects('serialize')->andReturn(['SERIALIZED']);
-        $mockCase->expects('getCaseType')->andReturn($caseType);
-        $mockCase->expects('getApplication')
+        $mockCase->expects('getCaseType')->withNoArgs()->andReturn($caseType);
+        $mockCase->expects('getApplication')->withNoArgs()
             ->andReturn($mockApplication);
 
         $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
@@ -127,12 +127,12 @@ final class CasesTest extends QueryHandlerTestCase
         $caseType = CasesEntity::TM_CASE_TYPE;
 
         $mockTransportManager = m::mock(TransportManagerEntity::class);
-        $mockTransportManager->expects('getId')->andReturn($tmId);
+        $mockTransportManager->expects('getId')->withNoArgs()->andReturn($tmId);
 
         $mockCase = m::mock(CasesEntity::class);
         $mockCase->expects('serialize')->andReturn(['SERIALIZED']);
-        $mockCase->expects('getCaseType')->andReturn($caseType);
-        $mockCase->expects('getTransportManager')->andReturn($mockTransportManager);
+        $mockCase->expects('getCaseType')->withNoArgs()->andReturn($caseType);
+        $mockCase->expects('getTransportManager')->withNoArgs()->andReturn($mockTransportManager);
 
         $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
         $this->repoMap['Note']->expects('fetchForOverview')
@@ -158,7 +158,7 @@ final class CasesTest extends QueryHandlerTestCase
 
         $mockCase = m::mock(CasesEntity::class);
         $mockCase->expects('serialize')->andReturn(['SERIALIZED']);
-        $mockCase->expects('getCaseType')->andReturn($caseType);
+        $mockCase->expects('getCaseType')->withNoArgs()->andReturn($caseType);
 
         $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
         $this->repoMap['Note']->expects('fetchForOverview')
@@ -218,7 +218,7 @@ final class CasesTest extends QueryHandlerTestCase
         $mockCase = m::mock(CasesEntity::class)->makePartial();
         $mockCase->initCollections();
         $mockCase->setApplication($mockApplication);
-        $mockCase->expects('getCaseType')->andReturn($caseType);
+        $mockCase->expects('getCaseType')->withNoArgs()->andReturn($caseType);
 
         $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
 

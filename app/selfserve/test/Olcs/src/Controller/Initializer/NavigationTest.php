@@ -29,7 +29,7 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
 
         //this could be any controller or controller interface
         $instance = m::mock(AbstractOlcsController::class);
-        $instance->expects('getEventManager')->andReturn($mockEventManager);
+        $instance->expects('getEventManager')->withNoArgs()->andReturn($mockEventManager);
 
         $initializer = new NavigationInitializer();
         $initializer($container, $instance);

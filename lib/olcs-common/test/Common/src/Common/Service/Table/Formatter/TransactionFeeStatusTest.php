@@ -62,7 +62,7 @@ final class TransactionFeeStatusTest extends MockeryTestCase
     public function testFormat($data, $route, $expectedRouteParams, $expectedOutput): void
     {
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->shouldReceive('getMatchedRouteName')->withNoArgs()
             ->andReturn($route);
 
         $this->urlHelper

@@ -45,7 +45,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('findOverlappingWindowsByType')
+            ->shouldReceive('findOverlappingWindowsByType')->with(1, $this->today, $this->tomorrow, null)
             ->once()
             ->andReturn([]);
 

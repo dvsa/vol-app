@@ -50,9 +50,9 @@ final class GenerateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
 
         /** @var IrfoGvPermitEntity $irfoGvPermit */
         $irfoGvPermit = m::mock(IrfoGvPermitEntity::class);
-        $irfoGvPermit->expects('isGeneratable')->andReturn(true);
-        $irfoGvPermit->shouldReceive('getId')->times(3)->andReturn($id);
-        $irfoGvPermit->expects('getNoOfCopies')->andReturn($noOfCopies);
+        $irfoGvPermit->expects('isGeneratable')->withNoArgs()->andReturn(true);
+        $irfoGvPermit->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($id);
+        $irfoGvPermit->expects('getNoOfCopies')->withNoArgs()->andReturn($noOfCopies);
         $irfoGvPermit->shouldReceive('getOrganisation->getId')->andReturn($orgId);
         $irfoGvPermit->shouldReceive('getIrfoGvPermitType->getIrfoCountry->getDescription')->andReturn('irfo country');
 
@@ -96,7 +96,7 @@ final class GenerateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
 
         /** @var IrfoGvPermitEntity $irfoGvPermit */
         $irfoGvPermit = m::mock(IrfoGvPermitEntity::class);
-        $irfoGvPermit->expects('isGeneratable')->andReturn(false);
+        $irfoGvPermit->expects('isGeneratable')->withNoArgs()->andReturn(false);
 
         $this->repoMap['IrfoGvPermit']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)

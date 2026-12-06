@@ -32,7 +32,7 @@ final class QueueRunScoringPermittedTest extends QueryHandlerTestCase
         $stockId = 28;
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->expects('statusAllowsQueueRunScoring')
+        $stock->expects('statusAllowsQueueRunScoring')->withNoArgs()
             ->andReturn(true);
 
         $this->repoMap['IrhpPermitStock']->expects('fetchById')
@@ -51,7 +51,7 @@ final class QueueRunScoringPermittedTest extends QueryHandlerTestCase
                 ];
             });
 
-        $this->sut->expects('getQueryHandler')
+        $this->sut->expects('getQueryHandler')->withNoArgs()
             ->andReturn($queryHandler);
 
         $result = $this->sut->handleQuery(
@@ -72,9 +72,9 @@ final class QueueRunScoringPermittedTest extends QueryHandlerTestCase
         $stockId = 28;
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->expects('statusAllowsQueueRunScoring')
+        $stock->expects('statusAllowsQueueRunScoring')->withNoArgs()
             ->andReturn(false);
-        $stock->expects('getStatusDescription')
+        $stock->expects('getStatusDescription')->withNoArgs()
             ->andReturn('stock status description');
 
         $this->repoMap['IrhpPermitStock']->expects('fetchById')

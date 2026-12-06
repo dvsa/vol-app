@@ -48,7 +48,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $this->mockDocE
             ->setId(self::DOC_ID)
             ->setDescription(self::DOC_DESC);
-        $this->mockDocE->shouldReceive('getRelatedLicence')->andReturn($mockLicE);
+        $this->mockDocE->shouldReceive('getRelatedLicence')->withNoArgs()->andReturn($mockLicE);
 
         $this->mockDocRepo = $this->mockRepo('Document', Repository\Document::class);
         $this->mockLetterInstanceRepo = $this->mockRepo('LetterInstance', Repository\LetterInstance::class);
@@ -251,7 +251,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
     public function testNulls(): void
     {
         $mockDocE = m::mock(Entity\Doc\Document::class)->makePartial();
-        $mockDocE->shouldReceive('getRelatedLicence')->twice()->andReturnNull();
+        $mockDocE->shouldReceive('getRelatedLicence')->withNoArgs()->twice()->andReturnNull();
 
         $this->mockDocRepo->expects('fetchUsingId')->andReturn($mockDocE);
 
@@ -424,7 +424,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
     public function testARequestLetterWhoseWriterHasBeenDeletedStillGetsItsTask(): void
     {
         $writer = m::mock(Entity\User\User::class);
-        $writer->expects('getTeam')->andThrow(
+        $writer->expects('getTeam')->withNoArgs()->andThrow(
             \Doctrine\ORM\EntityNotFoundException::fromClassNameAndIdentifier(Entity\User\User::class, ['id' => '291'])
         );
         $letter = $this->requestLetter('first');
@@ -469,10 +469,10 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         string $status = Entity\Letter\LetterInstance::STATUS_READY
     ): Entity\Letter\LetterInstance {
         $licence = m::mock(Entity\Licence\Licence::class);
-        $licence->shouldReceive('getId')->andReturn(66);
+        $licence->shouldReceive('getId')->withNoArgs()->andReturn(66);
         $application = m::mock(Entity\Application\Application::class);
-        $application->shouldReceive('getId')->andReturn(55);
-        $application->shouldReceive('getLicence')->andReturn($licence);
+        $application->shouldReceive('getId')->withNoArgs()->andReturn(55);
+        $application->shouldReceive('getLicence')->withNoArgs()->andReturn($licence);
         $writer = new Entity\User\User('pid', Entity\User\User::USER_TYPE_INTERNAL);
         $writer->setId(291);
 

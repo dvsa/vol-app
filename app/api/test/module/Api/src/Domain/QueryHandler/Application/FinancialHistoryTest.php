@@ -39,7 +39,7 @@ final class FinancialHistoryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockFinancialDocument = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['document' => 'document'])
             ->once()
             ->getMock();
@@ -49,7 +49,7 @@ final class FinancialHistoryTest extends QueryHandlerTestCase
             ->with('category', 'subCategory')
             ->andReturn([$mockFinancialDocument])
             ->once()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['application' => 'application'])
             ->once()
             ->getMock();

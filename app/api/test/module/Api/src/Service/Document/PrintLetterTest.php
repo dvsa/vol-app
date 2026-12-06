@@ -37,10 +37,10 @@ final class PrintLetterTest extends MockeryTestCase
         $this->mockOrgE = m::mock(Entity\Organisation\Organisation::class);
 
         $this->mockLicE = m::mock(Entity\Licence\Licence::class);
-        $this->mockLicE->shouldReceive('getOrganisation')->andReturn($this->mockOrgE);
+        $this->mockLicE->shouldReceive('getOrganisation')->withNoArgs()->andReturn($this->mockOrgE);
 
         $this->mockDocE = m::mock(Entity\Doc\Document::class);
-        $this->mockDocE->shouldReceive('getRelatedLicence')->andReturn($this->mockLicE);
+        $this->mockDocE->shouldReceive('getRelatedLicence')->withNoArgs()->andReturn($this->mockLicE);
 
         $this->mockRepoSm = m::mock(\Dvsa\Olcs\Api\Domain\RepositoryServiceManager::class);
 
@@ -52,14 +52,14 @@ final class PrintLetterTest extends MockeryTestCase
     {
         /** @var m\MockInterface | Entity\Doc\Document $mockDocE */
         $mockDocE = m::mock(Entity\Doc\Document::class);
-        $mockDocE->shouldReceive('getRelatedLicence')->once()->andReturn(null);
+        $mockDocE->shouldReceive('getRelatedLicence')->withNoArgs()->once()->andReturn(null);
 
         $this->assertFalse($this->sut->canEmail($mockDocE));
     }
 
     public function testCanEmailFalseNotAllowEmail(): void
     {
-        $this->mockOrgE->shouldReceive('getAllowEmail')->once()->andReturn(false);
+        $this->mockOrgE->shouldReceive('getAllowEmail')->withNoArgs()->once()->andReturn(false);
 
         $this->assertFalse($this->sut->canEmail($this->mockDocE));
     }
@@ -67,8 +67,8 @@ final class PrintLetterTest extends MockeryTestCase
     public function testCanEmailFalseHasntEmails(): void
     {
         $this->mockOrgE
-            ->shouldReceive('getAllowEmail')->once()->andReturn(true)
-            ->shouldReceive('hasAdminEmailAddresses')->once()->andReturn(false);
+            ->shouldReceive('getAllowEmail')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('hasAdminEmailAddresses')->withNoArgs()->once()->andReturn(false);
 
         $this->assertFalse($this->sut->canEmail($this->mockDocE));
     }
@@ -76,10 +76,10 @@ final class PrintLetterTest extends MockeryTestCase
     public function testCanEmailFalseMetadataInvalid(): void
     {
         $this->mockOrgE
-            ->shouldReceive('getAllowEmail')->once()->andReturn(true)
-            ->shouldReceive('hasAdminEmailAddresses')->once()->andReturn(true);
+            ->shouldReceive('getAllowEmail')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('hasAdminEmailAddresses')->withNoArgs()->once()->andReturn(true);
 
-        $this->mockDocE->shouldReceive('getMetadata')->once()->andReturn('{}');
+        $this->mockDocE->shouldReceive('getMetadata')->withNoArgs()->once()->andReturn('{}');
 
         $this->assertFalse($this->sut->canEmail($this->mockDocE));
     }
@@ -89,15 +89,15 @@ final class PrintLetterTest extends MockeryTestCase
     {
         // If Org has email correspondence allowed, or
         $this->mockOrgE
-            ->shouldReceive('getAllowEmail')->once()->andReturn($emailPref)
-            ->shouldReceive('hasAdminEmailAddresses')->once()->andReturn(true);
+            ->shouldReceive('getAllowEmail')->withNoArgs()->once()->andReturn($emailPref)
+            ->shouldReceive('hasAdminEmailAddresses')->withNoArgs()->once()->andReturn(true);
 
         $this->mockDocE
-            ->expects('getMetadata')
+            ->expects('getMetadata')->withNoArgs()
             ->andReturn('{"details": {"documentTemplate" : ' . self::TEMPLATE_ID . '}}');
 
         $mockDocTemplateE = m::mock(Entity\Doc\DocTemplate::class);
-        $mockDocTemplateE->expects('getSuppressFromOp')->andReturn(false);
+        $mockDocTemplateE->expects('getSuppressFromOp')->withNoArgs()->andReturn(false);
 
         $mockDocTemplateRepo = m::mock(Repository\DocTemplate::class);
         $mockDocTemplateRepo
@@ -120,7 +120,7 @@ final class PrintLetterTest extends MockeryTestCase
 
     public function testCanPrintTrue(): void
     {
-        $this->mockLicE->shouldReceive('getTranslateToWelsh')->once()->andReturn(false);
+        $this->mockLicE->shouldReceive('getTranslateToWelsh')->withNoArgs()->once()->andReturn(false);
 
         $this->assertTrue($this->sut->canPrint($this->mockDocE));
     }

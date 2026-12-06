@@ -47,12 +47,12 @@ final class ByApplicationTest extends QueryHandlerTestCase
         $mockResult = m::mock();
 
         $licence = m::mock()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn($licenceId)
             ->getMock();
 
         $application = m::mock()
-            ->expects('getLicence')
+            ->expects('getLicence')->withNoArgs()
             ->andReturn($licence)
             ->getMock();
 

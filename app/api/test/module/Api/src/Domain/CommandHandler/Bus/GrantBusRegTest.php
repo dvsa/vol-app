@@ -66,7 +66,7 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $this->mockBusReg->expects('getStatusForGrant')->andReturn(null);
+        $this->mockBusReg->expects('getStatusForGrant')->withNoArgs()->andReturn(null);
 
         $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
@@ -91,8 +91,8 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
         $status->setId(BusRegEntity::STATUS_VAR);
 
         $this->mockBusReg
-            ->shouldReceive('getStatusForGrant')->once()->andReturn(BusRegEntity::STATUS_REGISTERED)
-            ->shouldReceive('getStatus')->once()->andReturn($status);
+            ->shouldReceive('getStatusForGrant')->withNoArgs()->once()->andReturn(BusRegEntity::STATUS_REGISTERED)
+            ->shouldReceive('getStatus')->withNoArgs()->once()->andReturn($status);
 
         $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
@@ -119,9 +119,9 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
         $this->mockBusReg
             ->setId(self::BUS_REG_ID)
             ->setStatus($status)
-            ->shouldReceive('canMakeDecision')->once()->andReturn(true)
-            ->shouldReceive('isGrantable')->once()->andReturn(true)
-            ->shouldReceive('getOpenTaskIds')->once()->andReturn($taskIds);
+            ->shouldReceive('canMakeDecision')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('isGrantable')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getOpenTaskIds')->withNoArgs()->once()->andReturn($taskIds);
 
         $this->repoMap['Bus']
             ->expects('fetchUsingId')->with($command, Query::HYDRATE_OBJECT)->andReturn($this->mockBusReg)
@@ -185,18 +185,18 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
         $status->setId($oldStatus);
 
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmission->expects('getId')->andReturn($ebsrId);
+        $ebsrSubmission->expects('getId')->withNoArgs()->andReturn($ebsrId);
         $ebsrSubmissions = new ArrayCollection([$ebsrSubmission]);
 
         /** @var BusRegEntity $busReg */
         $this->mockBusReg
             ->setId(self::BUS_REG_ID)
             ->setStatus($status)
-            ->shouldReceive('canMakeDecision')->once()->andReturn(true)
-            ->shouldReceive('isGrantable')->once()->andReturn(true)
-            ->shouldReceive('getEbsrSubmissions')->once()->andReturn($ebsrSubmissions)
-            ->shouldReceive('isFromEbsr')->once()->andReturn(true)
-            ->shouldReceive('getOpenTaskIds')->once()->andReturn([]);
+            ->shouldReceive('canMakeDecision')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('isGrantable')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getEbsrSubmissions')->withNoArgs()->once()->andReturn($ebsrSubmissions)
+            ->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getOpenTaskIds')->withNoArgs()->once()->andReturn([]);
 
         $this->repoMap['Bus']
             ->shouldReceive('fetchUsingId')

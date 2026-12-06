@@ -102,7 +102,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $conditionUndertakings = new ArrayCollection();
 
         $cu1 = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->getMock();
@@ -111,19 +111,19 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $cuTypeId = 5;
         $cuNotes = 'CUNOTES';
         $cu2 = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn('LIC')
             ->once()
-            ->shouldReceive('getConditionType')
+            ->shouldReceive('getConditionType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($cuTypeId)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getNotes')
+            ->shouldReceive('getNotes')->withNoArgs()
             ->andReturn($cuNotes)
             ->once()
             ->getMock();
@@ -131,22 +131,22 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
 
         $locId = 9;
         $operatingCentre = m::mock()
-            ->shouldReceive('getConditionUndertakings')
+            ->shouldReceive('getConditionUndertakings')->withNoArgs()
             ->andReturn($conditionUndertakings)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($locId)
             ->once()
             ->getMock();
 
         $this->loc
-            ->shouldReceive('getOperatingCentre')
+            ->shouldReceive('getOperatingCentre')->withNoArgs()
             ->andReturn($operatingCentre)
             ->times(3)
             ->getMock();
 
-        $this->loc->shouldReceive('getNoOfVehiclesRequired')->andReturn(1)->once()->getMock();
-        $this->loc->shouldReceive('getNoOfTrailersRequired')->andReturn(2)->once()->getMock();
+        $this->loc->shouldReceive('getNoOfVehiclesRequired')->withNoArgs()->andReturn(1)->once()->getMock();
+        $this->loc->shouldReceive('getNoOfTrailersRequired')->withNoArgs()->andReturn(2)->once()->getMock();
         $createAocData = [
             'application' => $this->application,
             's4' => $newS4Id,
@@ -159,7 +159,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(CreateAocCmd::class, $createAocData, $result2);
 
         $this->application
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($appId)
             ->once()
             ->getMock();

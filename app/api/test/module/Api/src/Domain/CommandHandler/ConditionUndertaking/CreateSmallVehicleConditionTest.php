@@ -38,25 +38,25 @@ final class CreateSmallVehicleConditionTest extends AbstractCommandHandlerTestCa
         $licenceId = 2;
 
         $mockApplication = m::mock(ApplicationEntity::class)
-            ->shouldReceive('getPsvWhichVehicleSizes')
+            ->shouldReceive('getPsvWhichVehicleSizes')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(ApplicationEntity::PSV_VEHICLE_SIZE_SMALL)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($applicationId)
             ->once()
             ->getMock();
@@ -91,10 +91,10 @@ final class CreateSmallVehicleConditionTest extends AbstractCommandHandlerTestCa
         $applicationId = 1;
 
         $mockApplication = m::mock(ApplicationEntity::class)
-            ->shouldReceive('getPsvWhichVehicleSizes')
+            ->shouldReceive('getPsvWhichVehicleSizes')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(ApplicationEntity::PSV_VEHICLE_SIZE_MEDIUM_LARGE)
                     ->once()
                     ->getMock()
@@ -118,19 +118,19 @@ final class CreateSmallVehicleConditionTest extends AbstractCommandHandlerTestCa
         $licenceId = 2;
 
         $mockApplication = m::mock(ApplicationEntity::class)
-            ->shouldReceive('getPsvWhichVehicleSizes')
+            ->shouldReceive('getPsvWhichVehicleSizes')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(ApplicationEntity::PSV_VEHICLE_SIZE_SMALL)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
                     ->getMock()

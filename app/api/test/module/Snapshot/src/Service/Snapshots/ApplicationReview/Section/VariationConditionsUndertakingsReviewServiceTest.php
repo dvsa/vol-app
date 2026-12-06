@@ -69,7 +69,7 @@ final class VariationConditionsUndertakingsReviewServiceTest extends MockeryTest
             ->with($inputData)
             ->andReturn($data);
 
-        $this->mockTranslator->expects('translate')
+        $this->mockTranslator->expects('translate')->with('review-none-added')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );

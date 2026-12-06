@@ -36,7 +36,7 @@ final class CanListConversationsByLicenceTest extends AbstractHandlerTestCase
             $this->setIsGranted($permission, $hasPermission);
         }
 
-        $dto->shouldReceive('getOrganisation')->once()->andReturn($orgId);
+        $dto->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($orgId);
 
         $this->setIsValid('canAccessOrganisation', [$orgId], $canAccess);
 

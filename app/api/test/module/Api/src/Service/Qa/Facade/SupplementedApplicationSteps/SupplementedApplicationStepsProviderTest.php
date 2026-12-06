@@ -33,11 +33,11 @@ final class SupplementedApplicationStepsProviderTest extends MockeryTestCase
         ];
 
         $applicationPath = m::mock(ApplicationPath::class);
-        $applicationPath->expects('getApplicationSteps')
+        $applicationPath->expects('getApplicationSteps')->withNoArgs()
             ->andReturn($applicationSteps);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->expects('getActiveApplicationPath')
+        $irhpApplication->expects('getActiveApplicationPath')->withNoArgs()
             ->andReturn($applicationPath);
 
         $formControlStrategy1 = m::mock(FormControlStrategyInterface::class);

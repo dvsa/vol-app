@@ -103,7 +103,7 @@ final class LicenceFurnitureTest extends TestCase
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->getMock()
+                m::mock()->shouldReceive('set')->with(['id' => RefData::LICENCE_STATUS_VALID])->once()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')

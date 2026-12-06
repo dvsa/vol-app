@@ -84,22 +84,22 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
         $command = SendPublicationCmd::create($cmdData);
 
         $trafficArea = m::mock(TrafficAreaEntity::class);
-        $trafficArea->shouldReceive('getName')->once()->andReturn($trafficAreaName);
+        $trafficArea->shouldReceive('getName')->withNoArgs()->once()->andReturn($trafficAreaName);
         $trafficArea->shouldReceive('getPublicationRecipients')
             ->once()
             ->with($isPolice, $pubType)
             ->andReturn($recipients);
 
         $document = m::mock(DocumentEntity::class);
-        $document->shouldReceive('getFilename')->once()->andReturn($documentFilename);
-        $document->shouldReceive('getId')->once()->andReturn($documentId);
+        $document->shouldReceive('getFilename')->withNoArgs()->once()->andReturn($documentFilename);
+        $document->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('getTrafficArea')->once()->andReturn($trafficArea);
-        $publication->shouldReceive('getPubType')->once()->andReturn($pubType);
-        $publication->shouldReceive('getPublicationNo')->once()->andReturn($publicationNo);
-        $publication->shouldReceive('getPoliceDocument')->times($policeTimes)->andReturn($document);
-        $publication->shouldReceive('getDocument')->times($nonPoliceTimes)->andReturn($document);
+        $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
+        $publication->shouldReceive('getPubType')->withNoArgs()->once()->andReturn($pubType);
+        $publication->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($publicationNo);
+        $publication->shouldReceive('getPoliceDocument')->withNoArgs()->times($policeTimes)->andReturn($document);
+        $publication->shouldReceive('getDocument')->withNoArgs()->times($nonPoliceTimes)->andReturn($document);
 
         $this->repoMap['Publication']
             ->shouldReceive('fetchUsingId')
@@ -146,20 +146,20 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
         $command = SendPublicationCmd::create(['id' => $publicationId, 'isPolice' => 'N']);
 
         $trafficArea = m::mock(TrafficAreaEntity::class);
-        $trafficArea->shouldReceive('getName')->once()->andReturn('Scotland');
+        $trafficArea->shouldReceive('getName')->withNoArgs()->once()->andReturn('Scotland');
         $trafficArea->shouldReceive('getPublicationRecipients')->once()
             ->with('N', $pubType)->andReturn(['foo@bar.com' => 'Recipient 1']);
 
         $document = m::mock(DocumentEntity::class);
-        $document->shouldReceive('getFilename')->once()->andReturn('/path/to/' . $filename);
-        $document->shouldReceive('getId')->once()->andReturn($documentId);
+        $document->shouldReceive('getFilename')->withNoArgs()->once()->andReturn('/path/to/' . $filename);
+        $document->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('getTrafficArea')->once()->andReturn($trafficArea);
-        $publication->shouldReceive('getPubType')->once()->andReturn($pubType);
-        $publication->shouldReceive('getPublicationNo')->once()->andReturn(565464);
-        $publication->shouldReceive('getDocument')->once()->andReturn($document);
-        $publication->expects('getId')->andReturn($publicationId);
+        $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
+        $publication->shouldReceive('getPubType')->withNoArgs()->once()->andReturn($pubType);
+        $publication->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn(565464);
+        $publication->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($document);
+        $publication->expects('getId')->withNoArgs()->andReturn($publicationId);
 
         $this->repoMap['Publication']->shouldReceive('fetchUsingId')
             ->with(m::type(CommandInterface::class))->once()->andReturn($publication);
@@ -168,7 +168,7 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
             ->expects('isEnabled')->with(FeatureToggle::RETRIEVE_VIA_LINK)->andReturn(true);
 
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getToken')->once()->andReturn($token);
+        $link->shouldReceive('getToken')->withNoArgs()->once()->andReturn($token);
 
         $this->mockedSmServices[RetrievalLinkCreator::class]->shouldReceive('create')
             ->with([$documentId], null, 'publication', 'publication:' . $publicationId)
@@ -208,19 +208,19 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
         $recipients = ['a@police.example' => 'Force A', 'b@police.example' => 'Force B'];
 
         $trafficArea = m::mock(TrafficAreaEntity::class);
-        $trafficArea->shouldReceive('getName')->once()->andReturn('Scotland');
+        $trafficArea->shouldReceive('getName')->withNoArgs()->once()->andReturn('Scotland');
         $trafficArea->shouldReceive('getPublicationRecipients')->once()->with('Y', $pubType)->andReturn($recipients);
 
         $document = m::mock(DocumentEntity::class);
-        $document->shouldReceive('getFilename')->once()->andReturn('/path/to/' . $filename);
-        $document->shouldReceive('getId')->times(2)->andReturn($documentId);
+        $document->shouldReceive('getFilename')->withNoArgs()->once()->andReturn('/path/to/' . $filename);
+        $document->shouldReceive('getId')->withNoArgs()->times(2)->andReturn($documentId);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('getTrafficArea')->once()->andReturn($trafficArea);
-        $publication->shouldReceive('getPubType')->once()->andReturn($pubType);
-        $publication->shouldReceive('getPublicationNo')->once()->andReturn(565464);
-        $publication->shouldReceive('getPoliceDocument')->once()->andReturn($document);
-        $publication->shouldReceive('getId')->twice()->andReturn($publicationId);
+        $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
+        $publication->shouldReceive('getPubType')->withNoArgs()->once()->andReturn($pubType);
+        $publication->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn(565464);
+        $publication->shouldReceive('getPoliceDocument')->withNoArgs()->once()->andReturn($document);
+        $publication->shouldReceive('getId')->withNoArgs()->twice()->andReturn($publicationId);
 
         $this->repoMap['Publication']->shouldReceive('fetchUsingId')
             ->with(m::type(CommandInterface::class))->once()->andReturn($publication);
@@ -229,9 +229,9 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
             ->expects('isEnabled')->with(FeatureToggle::RETRIEVE_VIA_LINK)->andReturn(true);
 
         $linkA = m::mock(RetrievalLinkEntity::class);
-        $linkA->shouldReceive('getToken')->once()->andReturn('token-a');
+        $linkA->shouldReceive('getToken')->withNoArgs()->once()->andReturn('token-a');
         $linkB = m::mock(RetrievalLinkEntity::class);
-        $linkB->shouldReceive('getToken')->once()->andReturn('token-b');
+        $linkB->shouldReceive('getToken')->withNoArgs()->once()->andReturn('token-b');
 
         // Each recipient gets their OWN link, bound to their address, under the police (otp) flow.
         $this->mockedSmServices[RetrievalLinkCreator::class]->shouldReceive('create')

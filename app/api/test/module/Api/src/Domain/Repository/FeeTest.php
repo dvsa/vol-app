@@ -450,7 +450,7 @@ final class FeeTest extends RepositoryTestCase
             BusRegEntity::class => 'br',
         ]);
 
-        $busRegQb->stubbedQuery()->expects('getArrayResult')->andReturn([14, 15, 16]);
+        $busRegQb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn([14, 15, 16]);
 
         $qb->stubbedQuery()->expects('setHydrationMode')->with(Query::HYDRATE_ARRAY);
         $paginator = m::mock();

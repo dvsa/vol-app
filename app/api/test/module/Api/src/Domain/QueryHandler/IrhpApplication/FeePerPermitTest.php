@@ -42,15 +42,15 @@ final class FeePerPermitTest extends QueryHandlerTestCase
         $feePerPermit2020 = 133;
 
         $irhpPermitApplication2019 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2019->expects('getId')
+        $irhpPermitApplication2019->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplication2019Id);
-        $irhpPermitApplication2019->expects('getIssueFeeProductReference')
+        $irhpPermitApplication2019->expects('getIssueFeeProductReference')->withNoArgs()
             ->andReturn($issueFee2019ProdRef);
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2020->expects('getId')
+        $irhpPermitApplication2020->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplication2020Id);
-        $irhpPermitApplication2020->expects('getIssueFeeProductReference')
+        $irhpPermitApplication2020->expects('getIssueFeeProductReference')->withNoArgs()
             ->andReturn($issueFee2020ProdRef);
 
         $irhpPermitApplications = [$irhpPermitApplication2019, $irhpPermitApplication2020];
@@ -74,7 +74,7 @@ final class FeePerPermitTest extends QueryHandlerTestCase
         $irhpApplication = m::mock(IrhpApplication::class)->makePartial();
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn($permitTypeId);
-        $irhpApplication->expects('getApplicationFeeProductReference')
+        $irhpApplication->expects('getApplicationFeeProductReference')->withNoArgs()
             ->andReturn($applicationFeeProdRef);
         $irhpApplication->expects('getFeePerPermit')
             ->with($applicationFeeType, $issueFeeType2019)
@@ -82,7 +82,7 @@ final class FeePerPermitTest extends QueryHandlerTestCase
         $irhpApplication->expects('getFeePerPermit')
             ->with($applicationFeeType, $issueFeeType2020)
             ->andReturn($feePerPermit2020);
-        $irhpApplication->expects('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
 
         $query = m::mock(FeePerPermitQry::class);

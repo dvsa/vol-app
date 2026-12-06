@@ -78,30 +78,30 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
         );
 
         $mockApplication = m::mock()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(111)
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(3)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getStatus')->twice()
+            ->shouldReceive('getStatus')->withNoArgs()->twice()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION)
                     ->twice()
                     ->getMock()
@@ -179,10 +179,10 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
         );
 
         $mockApplication = m::mock()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(LicenceEntity::LICENCE_TYPE_RESTRICTED)
                     ->once()
                     ->getMock()
@@ -243,10 +243,10 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
         );
 
         $mockApplication = m::mock()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL)
                     ->once()
                     ->getMock()
@@ -289,19 +289,19 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
         );
 
         $mockApplication = m::mock()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getStatus')->twice()
+            ->shouldReceive('getStatus')->withNoArgs()->twice()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(ApplicationEntity::APPLICATION_STATUS_GRANTED)
                 ->twice()
                 ->getMock()

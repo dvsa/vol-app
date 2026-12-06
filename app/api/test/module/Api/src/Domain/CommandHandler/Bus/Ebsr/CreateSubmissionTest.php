@@ -68,7 +68,7 @@ final class CreateSubmissionTest extends AbstractCommandHandlerTestCase
         $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 

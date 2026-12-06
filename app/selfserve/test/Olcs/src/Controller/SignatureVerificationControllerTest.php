@@ -63,18 +63,18 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         $request->shouldReceive('getQuery')->with('state')->andReturn('a.b.c');
         $request->shouldReceive('getQuery')->with('error')->andReturnNull();
         $request->shouldReceive('getQuery')->with('errorDescription')->andReturnNull();
-        $this->sut->shouldReceive('getRequest')->andReturn($request);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->andReturn($request);
 
         $currentUser = m::mock();
-        $currentUser->shouldReceive('getUserData')->andReturn(['id' => self::USER]);
-        $this->sut->shouldReceive('currentUser')->andReturn($currentUser);
+        $currentUser->shouldReceive('getUserData')->withNoArgs()->andReturn(['id' => self::USER]);
+        $this->sut->shouldReceive('currentUser')->withNoArgs()->andReturn($currentUser);
     }
 
     private function apiReturns(array $flags): void
     {
         $response = m::mock('stdClass');
-        $response->shouldReceive('getResult')->andReturn(['flags' => $flags]);
-        $response->shouldReceive('getStatusCode')->andReturn(201);
+        $response->shouldReceive('getResult')->withNoArgs()->andReturn(['flags' => $flags]);
+        $response->shouldReceive('getStatusCode')->withNoArgs()->andReturn(201);
         $this->sut->expects('handleCommand')
             ->with(m::type(ProcessAuthResponse::class))
             ->andReturn($response);
@@ -84,7 +84,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     {
         $redirect = m::mock();
         $redirect->shouldReceive('toUrl')->once()->with($url)->andReturn(new Response());
-        $this->sut->expects('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
     }
 
     #[Test]
@@ -104,7 +104,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     #[Test]
     public function aForeignReplayIsLoggedAtErrorAndProcessedAsNormal(): void
     {
-        $this->store->shouldReceive('claim')->once()->andReturn(CallbackClaim::foreignReplay());
+        $this->store->shouldReceive('claim')
+            ->with(self::CODE, '1234')->once()->andReturn(CallbackClaim::foreignReplay());
         $this->logger->shouldReceive('error')->once()
             ->with('GOV.UK One Login authorisation code replayed by a different user', m::type('array'));
 
@@ -126,7 +127,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     #[Test]
     public function aFirstCallbackProcessesNormallyAndRecordsAgainstTheUser(): void
     {
-        $this->store->shouldReceive('claim')->once()->andReturn(CallbackClaim::claimed());
+        $this->store->shouldReceive('claim')
+            ->with(self::CODE, '1234')->once()->andReturn(CallbackClaim::claimed());
         $this->apiReturns([
             'redirect_url' => self::SUCCESS,
             'redirect_url_on_error' => self::FAILURE,
@@ -142,7 +144,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     #[Test]
     public function aGenuineFailureOnAFirstCallbackStillGoesToTheErrorPage(): void
     {
-        $this->store->shouldReceive('claim')->once()->andReturn(CallbackClaim::claimed());
+        $this->store->shouldReceive('claim')
+            ->with(self::CODE, '1234')->once()->andReturn(CallbackClaim::claimed());
         $this->apiReturns([
             'redirect_url' => self::SUCCESS,
             'redirect_url_on_error' => self::FAILURE,
@@ -160,7 +163,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     #[Test]
     public function anOwnReplayWhoseExchangeFailsGoesToTheSuccessUrlAndRecordsNothing(): void
     {
-        $this->store->shouldReceive('claim')->once()->andReturn(CallbackClaim::replayInFlight());
+        $this->store->shouldReceive('claim')
+            ->with(self::CODE, '1234')->once()->andReturn(CallbackClaim::replayInFlight());
         $this->apiReturns([
             'redirect_url' => self::SUCCESS,
             'redirect_url_on_error' => self::FAILURE,
@@ -184,25 +188,25 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         $request->expects('getQuery')->with('state')->andReturn('a.b.c');
         $request->expects('getQuery')->with('error')->andReturnNull();
         $request->expects('getQuery')->with('errorDescription')->andReturnNull();
-        $sut->shouldReceive('getRequest')->times(5)->andReturn($request);
+        $sut->shouldReceive('getRequest')->withNoArgs()->times(5)->andReturn($request);
 
         $currentUser = m::mock();
-        $currentUser->expects('getUserData')->andReturn(['id' => self::USER]);
-        $sut->expects('currentUser')->andReturn($currentUser);
+        $currentUser->expects('getUserData')->withNoArgs()->andReturn(['id' => self::USER]);
+        $sut->expects('currentUser')->withNoArgs()->andReturn($currentUser);
 
         // '' rather than the string 'Array', which would collide across requests.
         $this->store->shouldReceive('claim')->once()->with('', self::USER)
             ->andReturn(CallbackClaim::claimed());
 
         $response = m::mock('stdClass');
-        $response->expects('getResult')->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
+        $response->expects('getResult')->withNoArgs()->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
         $sut->expects('handleCommand')->andReturn($response);
 
         $this->store->shouldReceive('recordOutcome')->once()->with('', self::USER, self::SUCCESS);
 
         $redirect = m::mock();
         $redirect->shouldReceive('toUrl')->once()->with(self::SUCCESS)->andReturn(new Response());
-        $sut->expects('redirect')->andReturn($redirect);
+        $sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $sut->indexAction();
     }
@@ -210,7 +214,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     #[Test]
     public function aResponseWithNoRedirectUrlStillThrows(): void
     {
-        $this->store->shouldReceive('claim')->once()->andReturn(CallbackClaim::claimed());
+        $this->store->shouldReceive('claim')
+            ->with(self::CODE, '1234')->once()->andReturn(CallbackClaim::claimed());
         $this->apiReturns(['redirect_url' => null]);
 
         $this->expectException(\Exception::class);

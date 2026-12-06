@@ -79,7 +79,7 @@ final class ApiServiceTest extends TestCase
     private function setUpGatewayModeSut(): void
     {
         $tokenProvider = m::mock(GatewayTokenProviderInterface::class);
-        $tokenProvider->shouldReceive('getToken')->andReturn('an-entra-jwt');
+        $tokenProvider->shouldReceive('getToken')->withNoArgs()->andReturn('an-entra-jwt');
 
         $this->requestHistory = [];
 
@@ -294,8 +294,8 @@ final class ApiServiceTest extends TestCase
     public function testGetCpmsAccessTokenFailureWithNonGuzzleException(): void
     {
         $mockHttpClient = m::mock(HttpClient::class);
-        $mockHttpClient->expects('getClientOptions')->andReturn($this->getClientOptions());
-        $mockHttpClient->expects('hasGatewayTokenProvider')->andReturn(false);
+        $mockHttpClient->expects('getClientOptions')->withNoArgs()->andReturn($this->getClientOptions());
+        $mockHttpClient->expects('hasGatewayTokenProvider')->withNoArgs()->andReturn(false);
         $mockHttpClient->expects('post')->andThrow(\Exception::class, 'This is a non-guzzle exception');
 
         $sut = new ApiService(

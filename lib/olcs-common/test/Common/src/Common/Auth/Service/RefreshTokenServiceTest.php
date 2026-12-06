@@ -180,9 +180,9 @@ final class RefreshTokenServiceTest extends MockeryTestCase
     protected function response(bool $isOk, array $result)
     {
         $instance = m::mock(Response::class);
-        $instance->expects('isOk')
+        $instance->expects('isOk')->withNoArgs()
             ->andReturn($isOk);
-        $instance->shouldReceive('getResult')
+        $instance->shouldReceive('getResult')->withNoArgs()
             ->andReturn($result);
 
         return $instance;

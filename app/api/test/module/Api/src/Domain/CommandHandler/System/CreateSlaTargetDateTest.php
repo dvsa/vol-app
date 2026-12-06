@@ -86,7 +86,7 @@ final class CreateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $mockEntity = $this->getMockEntity($command->getEntityType(), $command->getEntityId());
 
         $this->repoMap['Document']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(100)
             ->once()
             ->andReturn($mockEntity);
 
@@ -131,7 +131,7 @@ final class CreateSlaTargetDateTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockUser);
 
         $this->repoMap['Document']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(100)
             ->once()
             ->andReturnNull();
 

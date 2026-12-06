@@ -43,16 +43,16 @@ final class DeletePrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockPrinter = m::mock(PrinterEntity::class)
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->once()
             ->getMock();
 
         $this->repoMap['Printer']
-            ->shouldReceive('fetchWithTeams')
+            ->shouldReceive('fetchWithTeams')->with(111)
             ->once()
             ->andReturn($mockPrinter)
             ->shouldReceive('delete')
@@ -77,13 +77,13 @@ final class DeletePrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockPrinter = m::mock(PrinterEntity::class)
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
 
         $this->repoMap['Printer']
-            ->shouldReceive('fetchWithTeams')
+            ->shouldReceive('fetchWithTeams')->with(111)
             ->once()
             ->andReturn($mockPrinter)
             ->getMock();
@@ -106,13 +106,13 @@ final class DeletePrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockPrinter = m::mock(PrinterEntity::class)
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
 
         $this->repoMap['Printer']
-            ->shouldReceive('fetchWithTeams')
+            ->shouldReceive('fetchWithTeams')->with(111)
             ->once()
             ->andReturn($mockPrinter)
             ->getMock();

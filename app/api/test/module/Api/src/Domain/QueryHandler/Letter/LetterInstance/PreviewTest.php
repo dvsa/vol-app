@@ -125,36 +125,36 @@ final class PreviewTest extends QueryHandlerTestCase
 
         // Create issues with different types
         $mockIssueType1 = m::mock(LetterIssueType::class);
-        $mockIssueType1->shouldReceive('getId')->twice()->andReturn(1);
-        $mockIssueType1->expects('getName')->andReturn('Adverts');
+        $mockIssueType1->shouldReceive('getId')->withNoArgs()->twice()->andReturn(1);
+        $mockIssueType1->expects('getName')->withNoArgs()->andReturn('Adverts');
 
         $mockIssueType2 = m::mock(LetterIssueType::class);
-        $mockIssueType2->expects('getId')->andReturn(2);
-        $mockIssueType2->expects('getName')->andReturn('Finances');
+        $mockIssueType2->expects('getId')->withNoArgs()->andReturn(2);
+        $mockIssueType2->expects('getName')->withNoArgs()->andReturn('Finances');
 
         $mockIssueVersion1 = m::mock(LetterIssueVersion::class);
-        $mockIssueVersion1->expects('getLetterIssueType')->andReturn($mockIssueType1);
+        $mockIssueVersion1->expects('getLetterIssueType')->withNoArgs()->andReturn($mockIssueType1);
 
         $mockIssueVersion2 = m::mock(LetterIssueVersion::class);
-        $mockIssueVersion2->expects('getLetterIssueType')->andReturn($mockIssueType1);
+        $mockIssueVersion2->expects('getLetterIssueType')->withNoArgs()->andReturn($mockIssueType1);
 
         $mockIssueVersion3 = m::mock(LetterIssueVersion::class);
-        $mockIssueVersion3->expects('getLetterIssueType')->andReturn($mockIssueType2);
+        $mockIssueVersion3->expects('getLetterIssueType')->withNoArgs()->andReturn($mockIssueType2);
 
         $mockIssue1 = m::mock(LetterInstanceIssue::class);
-        $mockIssue1->expects('getLetterIssueVersion')->andReturn($mockIssueVersion1);
-        $mockIssue1->expects('isInputPending')->andReturn(false);
+        $mockIssue1->expects('getLetterIssueVersion')->withNoArgs()->andReturn($mockIssueVersion1);
+        $mockIssue1->expects('isInputPending')->withNoArgs()->andReturn(false);
 
         $mockIssue2 = m::mock(LetterInstanceIssue::class);
-        $mockIssue2->expects('getLetterIssueVersion')->andReturn($mockIssueVersion2);
-        $mockIssue2->expects('isInputPending')->andReturn(false);
+        $mockIssue2->expects('getLetterIssueVersion')->withNoArgs()->andReturn($mockIssueVersion2);
+        $mockIssue2->expects('isInputPending')->withNoArgs()->andReturn(false);
 
         $mockIssue3 = m::mock(LetterInstanceIssue::class);
-        $mockIssue3->expects('getLetterIssueVersion')->andReturn($mockIssueVersion3);
-        $mockIssue3->expects('isInputPending')->andReturn(false);
+        $mockIssue3->expects('getLetterIssueVersion')->withNoArgs()->andReturn($mockIssueVersion3);
+        $mockIssue3->expects('isInputPending')->withNoArgs()->andReturn(false);
 
         $mockLetterInstance = m::mock(LetterInstanceEntity::class);
-        $mockLetterInstance->expects('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')->withNoArgs()
             ->andReturn(new ArrayCollection([$mockIssue1, $mockIssue2, $mockIssue3]));
         $mockLetterInstance->expects('serialize')
             ->andReturn(['id' => 123]);
@@ -200,7 +200,7 @@ final class PreviewTest extends QueryHandlerTestCase
             ->andReturn($mockMasterTemplate);
 
         $mockLetterInstance = m::mock(LetterInstanceEntity::class);
-        $mockLetterInstance->expects('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')->withNoArgs()
             ->andReturn(new ArrayCollection([]));
         $mockLetterInstance->expects('serialize')
             ->andReturn(['id' => 123]);
@@ -223,7 +223,7 @@ final class PreviewTest extends QueryHandlerTestCase
     private function createMockLetterInstance(m\MockInterface $letterType): m\MockInterface
     {
         $mockLetterInstance = m::mock(LetterInstanceEntity::class);
-        $mockLetterInstance->expects('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')->withNoArgs()
             ->andReturn(new ArrayCollection([]));
         $mockLetterInstance->expects('serialize')
             ->andReturn(['id' => 123, 'reference' => 'VOL/LET/123']);
@@ -238,20 +238,20 @@ final class PreviewTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 123]);
 
         $mockIssueType = m::mock(LetterIssueType::class);
-        $mockIssueType->expects('getId')->andReturn(1);
-        $mockIssueType->expects('getName')->andReturn('Finances');
+        $mockIssueType->expects('getId')->withNoArgs()->andReturn(1);
+        $mockIssueType->expects('getName')->withNoArgs()->andReturn('Finances');
 
         $mockIssueVersion = m::mock(LetterIssueVersion::class);
-        $mockIssueVersion->expects('getLetterIssueType')->andReturn($mockIssueType);
+        $mockIssueVersion->expects('getLetterIssueType')->withNoArgs()->andReturn($mockIssueType);
 
         $pendingIssue = m::mock(LetterInstanceIssue::class);
-        $pendingIssue->expects('getLetterIssueVersion')->andReturn($mockIssueVersion);
-        $pendingIssue->expects('isInputPending')->andReturn(true);
+        $pendingIssue->expects('getLetterIssueVersion')->withNoArgs()->andReturn($mockIssueVersion);
+        $pendingIssue->expects('isInputPending')->withNoArgs()->andReturn(true);
 
         $mockLetterType = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterType::class);
 
         $mockLetterInstance = m::mock(LetterInstanceEntity::class);
-        $mockLetterInstance->expects('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')->withNoArgs()
             ->andReturn(new ArrayCollection([$pendingIssue]));
         $mockLetterInstance->expects('serialize')->andReturn(['id' => 123]);
 
@@ -289,7 +289,7 @@ final class PreviewTest extends QueryHandlerTestCase
 
         $mockLetterType = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterType::class);
         $mockLetterInstance = m::mock(LetterInstanceEntity::class);
-        $mockLetterInstance->expects('getLetterInstanceIssues')->andReturn(new ArrayCollection([$issue]));
+        $mockLetterInstance->expects('getLetterInstanceIssues')->withNoArgs()->andReturn(new ArrayCollection([$issue]));
         $mockLetterInstance->expects('serialize')->andReturn(['id' => 123]);
 
         $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->with($query)->once()->andReturn($mockLetterInstance);

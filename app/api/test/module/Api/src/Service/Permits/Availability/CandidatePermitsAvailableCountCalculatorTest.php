@@ -28,9 +28,9 @@ final class CandidatePermitsAvailableCountCalculatorTest extends MockeryTestCase
         $expectedCount = 57;
 
         $irhpPermitRange = m::mock(IrhpPermitRange::class);
-        $irhpPermitRange->expects('getId')
+        $irhpPermitRange->expects('getId')->withNoArgs()
             ->andReturn($rangeId);
-        $irhpPermitRange->expects('getSize')
+        $irhpPermitRange->expects('getSize')->withNoArgs()
             ->andReturn($rangeSize);
 
         $irhpCandidatePermitRepo = m::mock(IrhpCandidatePermitRepository::class);

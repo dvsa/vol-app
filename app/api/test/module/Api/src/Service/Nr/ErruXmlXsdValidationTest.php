@@ -67,17 +67,17 @@ final class ErruXmlXsdValidationTest extends MockeryTestCase
     {
         $penalty1 = m::mock(SiPenaltyEntity::class)->makePartial();
         $penalty1->expects('getSiPenaltyType->getId')->andReturn(101);
-        $penalty1->expects('getStartDate')->andReturnNull();
-        $penalty1->expects('getEndDate')->andReturnNull();
-        $penalty1->expects('getImposed')->andReturn('N');
-        $penalty1->expects('getReasonNotImposed')->andReturn('Further sanction not required');
+        $penalty1->expects('getStartDate')->withNoArgs()->andReturnNull();
+        $penalty1->expects('getEndDate')->withNoArgs()->andReturnNull();
+        $penalty1->expects('getImposed')->withNoArgs()->andReturn('N');
+        $penalty1->expects('getReasonNotImposed')->withNoArgs()->andReturn('Further sanction not required');
         $penalty1->expects('getSiPenaltyErruRequested->getPenaltyRequestedIdentifier')->andReturn(1);
 
         $penalty2 = m::mock(SiPenaltyEntity::class);
         $penalty2->expects('getSiPenaltyType->getId')->andReturn(301);
-        $penalty2->expects('getStartDate')->andReturn('2024-02-01');
-        $penalty2->expects('getEndDate')->andReturn('2024-08-01');
-        $penalty2->expects('getImposed')->andReturn('Y');
+        $penalty2->expects('getStartDate')->withNoArgs()->andReturn('2024-02-01');
+        $penalty2->expects('getEndDate')->withNoArgs()->andReturn('2024-08-01');
+        $penalty2->expects('getImposed')->withNoArgs()->andReturn('Y');
         $penalty2->expects('getSiPenaltyErruRequested->getPenaltyRequestedIdentifier')->andReturn(2);
 
         $appliedPenalties = new PersistentCollection(
@@ -87,7 +87,7 @@ final class ErruXmlXsdValidationTest extends MockeryTestCase
         );
 
         $si = m::mock(SiEntity::class);
-        $si->expects('getAppliedPenalties')->andReturn($appliedPenalties);
+        $si->expects('getAppliedPenalties')->withNoArgs()->andReturn($appliedPenalties);
 
         $contactDetails = m::mock(ContactDetails::class);
         $contactDetails->expects('getAddress->toArray')->andReturn([
@@ -97,22 +97,22 @@ final class ErruXmlXsdValidationTest extends MockeryTestCase
         ]);
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getContactAddress')->andReturn($contactDetails);
+        $licence->expects('getContactAddress')->withNoArgs()->andReturn($contactDetails);
 
         $erruRequest = m::mock(ErruRequestEntity::class);
-        $erruRequest->expects('getWorkflowId')->andReturn('e933f62c-ceae-4833-b022-c4f69e2211ef');
-        $erruRequest->expects('getNotificationNumber')->andReturn('0ffefb6b-6344-4a60-9a53-4381c32f');
-        $erruRequest->expects('getOriginatingAuthority')->andReturn('Driver and Vehicle Agency');
-        $erruRequest->expects('getTransportUndertakingName')->andReturn('Test Transport Ltd');
-        $erruRequest->expects('getCommunityLicenceNumber')->andReturn('UKGB/OB1234567/00001');
-        $erruRequest->expects('getTotAuthVehicles')->andReturn(10);
+        $erruRequest->expects('getWorkflowId')->withNoArgs()->andReturn('e933f62c-ceae-4833-b022-c4f69e2211ef');
+        $erruRequest->expects('getNotificationNumber')->withNoArgs()->andReturn('0ffefb6b-6344-4a60-9a53-4381c32f');
+        $erruRequest->expects('getOriginatingAuthority')->withNoArgs()->andReturn('Driver and Vehicle Agency');
+        $erruRequest->expects('getTransportUndertakingName')->withNoArgs()->andReturn('Test Transport Ltd');
+        $erruRequest->expects('getCommunityLicenceNumber')->withNoArgs()->andReturn('UKGB/OB1234567/00001');
+        $erruRequest->expects('getTotAuthVehicles')->withNoArgs()->andReturn(10);
         $erruRequest->expects('getCommunityLicenceStatus->getDescription')->andReturn('Active');
 
         $cases = m::mock(CasesEntity::class);
-        $cases->expects('canSendMsiResponse')->andReturnTrue();
-        $cases->expects('getLicence')->andReturn($licence);
-        $cases->expects('getErruRequest')->andReturn($erruRequest);
-        $cases->expects('getSeriousInfringements')->andReturn(new ArrayCollection([$si]));
+        $cases->expects('canSendMsiResponse')->withNoArgs()->andReturnTrue();
+        $cases->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $cases->expects('getErruRequest')->withNoArgs()->andReturn($erruRequest);
+        $cases->expects('getSeriousInfringements')->withNoArgs()->andReturn(new ArrayCollection([$si]));
 
         return $cases;
     }
@@ -120,25 +120,25 @@ final class ErruXmlXsdValidationTest extends MockeryTestCase
     private function buildCgrMocks(): TransportManager
     {
         $person = m::mock(\Dvsa\Olcs\Api\Entity\Person\Person::class);
-        $person->expects('getFamilyName')->andReturn('Smith');
-        $person->expects('getForename')->andReturn('John');
-        $person->expects('getBirthDate')->andReturn('1980-05-15');
-        $person->expects('getBirthPlace')->andReturn('London');
+        $person->expects('getFamilyName')->withNoArgs()->andReturn('Smith');
+        $person->expects('getForename')->withNoArgs()->andReturn('John');
+        $person->expects('getBirthDate')->withNoArgs()->andReturn('1980-05-15');
+        $person->expects('getBirthPlace')->withNoArgs()->andReturn('London');
 
         $qualification = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TmQualification::class);
         $qualification->expects('getCountryCode->getId')->andReturn('GB');
-        $qualification->expects('getSerialNo')->andReturn('CPC001');
-        $qualification->expects('getIssuedDate')->andReturn('2015-06-01');
+        $qualification->expects('getSerialNo')->withNoArgs()->andReturn('CPC001');
+        $qualification->expects('getIssuedDate')->withNoArgs()->andReturn('2015-06-01');
 
         $qualifications = new ArrayCollection([$qualification]);
 
         $homeCd = m::mock(\Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails::class);
-        $homeCd->expects('getPerson')->andReturn($person);
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($person);
 
         $tm = m::mock(TransportManager::class);
-        $tm->expects('hasReputeCheckAddress')->andReturnTrue();
-        $tm->expects('getMostRecentQualification')->andReturn($qualifications);
-        $tm->expects('getHomeCd')->andReturn($homeCd);
+        $tm->expects('hasReputeCheckAddress')->withNoArgs()->andReturnTrue();
+        $tm->expects('getMostRecentQualification')->withNoArgs()->andReturn($qualifications);
+        $tm->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
 
         return $tm;
     }

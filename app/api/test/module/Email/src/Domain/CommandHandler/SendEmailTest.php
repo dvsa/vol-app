@@ -46,9 +46,10 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['FileUploader'] = m::mock(ContentStoreFileUploader::class);
 
         $this->mockedSmServices['translator'] = m::mock(Translator::class);
-        $this->mockedSmServices['translator']->shouldReceive('translate')->andReturnUsing(
-            fn($message) => 'translated-' . $message
-        );
+        $this->mockedSmServices['translator']->shouldReceive('translate')
+            ->with('Some subject', 'default', 'en_GB')->andReturnUsing(
+                fn($message) => 'translated-' . $message
+            );
 
         $this->mockedSmServices['EmailService'] = m::mock(Email::class);
 
@@ -144,17 +145,17 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
         $this->sut->setSendAllMailTo(null);
 
         $document1 = m::mock(DocumentEntity::class);
-        $document1->shouldReceive('getIdentifier')->once()->andReturn($docIdentifier1);
-        $document1->shouldReceive('getFilename')->once()->andReturn($docPath1);
+        $document1->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($docIdentifier1);
+        $document1->shouldReceive('getFilename')->withNoArgs()->once()->andReturn($docPath1);
         $document2 = m::mock(DocumentEntity::class);
-        $document2->shouldReceive('getIdentifier')->once()->andReturn($docIdentifier2);
-        $document2->shouldReceive('getFilename')->once()->andReturn($docPath2);
+        $document2->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($docIdentifier2);
+        $document2->shouldReceive('getFilename')->withNoArgs()->once()->andReturn($docPath2);
 
         $docFile1 = m::mock(File::class);
-        $docFile1->shouldReceive('getContent')->once()->andReturn($docContent1);
+        $docFile1->shouldReceive('getContent')->withNoArgs()->once()->andReturn($docContent1);
 
         $docFile2 = m::mock(File::class);
-        $docFile2->shouldReceive('getContent')->once()->andReturn($docContent2);
+        $docFile2->shouldReceive('getContent')->withNoArgs()->once()->andReturn($docContent2);
 
         $this->repoMap['Document']
             ->shouldReceive('fetchByIds')
@@ -232,7 +233,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
         $this->sut->setSendAllMailTo(null);
 
         $document1 = m::mock(DocumentEntity::class);
-        $document1->shouldReceive('getIdentifier')->once()->andReturn($docIdentifier1);
+        $document1->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($docIdentifier1);
 
         $this->repoMap['Document']
             ->shouldReceive('fetchByIds')

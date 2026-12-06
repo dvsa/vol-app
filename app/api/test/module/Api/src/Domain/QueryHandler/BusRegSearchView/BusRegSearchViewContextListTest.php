@@ -37,7 +37,7 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
     private function getCurrentUser(mixed $localAuthorityId = null, mixed $organisationId = null): m\MockInterface
     {
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
+        $mockUser->shouldReceive('getUser')->withNoArgs()
             ->andReturnSelf();
 
         if (!empty($localAuthorityId)) {
@@ -76,7 +76,7 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
             ->with(m::type('string'), null)->andReturn(true);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->expects('getIdentity')
+            ->expects('getIdentity')->withNoArgs()
             ->andReturn($currentUser);
 
         $query = Qry::create(
@@ -121,7 +121,7 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
             ->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturnTrue();
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->expects('getIdentity')
+            ->expects('getIdentity')->withNoArgs()
             ->andReturn($currentUser);
 
         $query = Qry::create(

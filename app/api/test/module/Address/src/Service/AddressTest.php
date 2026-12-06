@@ -68,7 +68,7 @@ final class AddressTest extends MockeryTestCase
         $this->client->shouldReceive('setUri')
             ->once()
             ->with('address/' . urlencode((string) $postcode))
-            ->shouldReceive('send')
+            ->shouldReceive('send')->withNoArgs()
             ->once()
             ->andReturn($response);
     }

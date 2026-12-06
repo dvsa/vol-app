@@ -89,7 +89,7 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $document->allows('getSubCategory->getId')->andReturn(1000);
         $document->allows('getDescription')->andReturn('Description');
 
-        $this->mockRepo(Repository\Document::class)->shouldReceive('fetchById')->andReturn($document);
+        $this->mockRepo(Repository\Document::class)->shouldReceive('fetchById')->with('123')->andReturn($document);
 
         return $document;
     }

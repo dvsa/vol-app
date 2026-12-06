@@ -63,7 +63,7 @@ final class InterimUnlinkedTmTest extends QueryHandlerTestCase
         $deleted = $this->transportManager('D');
         $deleted->shouldReceive('serialize')->never();
 
-        $entity->expects('getTransportManagers')
+        $entity->expects('getTransportManagers')->withNoArgs()
             ->andReturn(new ArrayCollection([$tm1, $deleted, $tm2]));
 
         $this->repoMap['Application']->expects('fetchUsingId')

@@ -42,9 +42,9 @@ final class PublicationPoliceDataEntityTest extends EntityTester
         $familyName = 'family name';
 
         $personMock = m::mock(PersonEntity::class);
-        $personMock->shouldReceive('getBirthDate')->once()->andReturn($birthDate);
-        $personMock->shouldReceive('getForename')->once()->andReturn($forename);
-        $personMock->shouldReceive('getFamilyName')->once()->andReturn($familyName);
+        $personMock->shouldReceive('getBirthDate')->withNoArgs()->once()->andReturn($birthDate);
+        $personMock->shouldReceive('getForename')->withNoArgs()->once()->andReturn($forename);
+        $personMock->shouldReceive('getFamilyName')->withNoArgs()->once()->andReturn($familyName);
 
         $sut = new Entity($publicationLinkMock, $personMock);
 

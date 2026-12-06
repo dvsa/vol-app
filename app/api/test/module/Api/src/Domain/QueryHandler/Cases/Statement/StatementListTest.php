@@ -36,7 +36,8 @@ final class StatementListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')
+            ->with(['requestorsContactDetails' => ['person']])->once()->andReturn('foo');
 
         $this->repoMap['Statement']->expects('fetchList')
             ->with($query, m::type('integer'))

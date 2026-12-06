@@ -92,13 +92,13 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $sub = m::mock(CompanySubsidiary::class);
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getCompanySubsidiaries')->andReturn([$sub]);
+        $licence->expects('getCompanySubsidiaries')->withNoArgs()->andReturn([$sub]);
 
         $person1 = m::mock(OrganisationPerson::class);
         $person2 = m::mock(OrganisationPerson::class);
 
-        $organisation->expects('getLicences')->andReturn([$licence]);
-        $organisation->expects('getOrganisationPersons')->andReturn([$person1, $person2]);
+        $organisation->expects('getLicences')->withNoArgs()->andReturn([$licence]);
+        $organisation->expects('getOrganisationPersons')->withNoArgs()->andReturn([$person1, $person2]);
 
         $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command)

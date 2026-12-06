@@ -49,7 +49,7 @@ final class SendTestEmailTest extends AbstractCommandHandlerTestCase
     public function testThrowsWhenNotifyTestMailerDisabled(): void
     {
         $this->mockedSmServices[NotifyTestMailer::class]
-            ->expects('isEnabled')->andReturn(false);
+            ->expects('isEnabled')->withNoArgs()->andReturn(false);
 
         $command = SendTestEmailCmd::create(['id' => 42, 'recipient' => 'user@example.com']);
 
@@ -62,10 +62,10 @@ final class SendTestEmailTest extends AbstractCommandHandlerTestCase
     public function testThrowsWhenTemplateIsNotMarkdown(): void
     {
         $this->mockedSmServices[NotifyTestMailer::class]
-            ->expects('isEnabled')->andReturn(true);
+            ->expects('isEnabled')->withNoArgs()->andReturn(true);
 
         $template = m::mock(TemplateEntity::class);
-        $template->expects('getFormat')->andReturn('html');
+        $template->expects('getFormat')->withNoArgs()->andReturn('html');
 
         $this->repoMap['Template']
             ->expects('fetchUsingId')->andReturn($template);
@@ -81,11 +81,11 @@ final class SendTestEmailTest extends AbstractCommandHandlerTestCase
     public function testThrowsWhenPassthroughUuidMissingForLocale(): void
     {
         $this->mockedSmServices[NotifyTestMailer::class]
-            ->expects('isEnabled')->andReturn(true);
+            ->expects('isEnabled')->withNoArgs()->andReturn(true);
 
         $template = m::mock(TemplateEntity::class);
-        $template->expects('getFormat')->andReturn('md');
-        $template->expects('getLocale')->andReturn('en_CY');  // not in passthrough map
+        $template->expects('getFormat')->withNoArgs()->andReturn('md');
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_CY');  // not in passthrough map
 
         $this->repoMap['Template']
             ->expects('fetchUsingId')->andReturn($template);
@@ -101,16 +101,16 @@ final class SendTestEmailTest extends AbstractCommandHandlerTestCase
     public function testSendsWithRenderedBodyAndStampsNotifyPayloadHeader(): void
     {
         $this->mockedSmServices[NotifyTestMailer::class]
-            ->expects('isEnabled')->andReturn(true);
+            ->expects('isEnabled')->withNoArgs()->andReturn(true);
 
         $template = m::mock(TemplateEntity::class);
-        $template->expects('getFormat')->andReturn('md');
-        $template->expects('getLocale')->andReturn('en_GB');
-        $template->expects('getDecodedTestData')->andReturn(['Default' => ['name' => 'Andy']]);
-        $template->expects('getSource')->andReturn('Hi {{ name }}');
-        $template->expects('getDescription')->andReturn('Greeting');
-        $template->expects('getId')->andReturn(99);
-        $template->expects('getName')->andReturn('greeting');
+        $template->expects('getFormat')->withNoArgs()->andReturn('md');
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_GB');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => ['name' => 'Andy']]);
+        $template->expects('getSource')->withNoArgs()->andReturn('Hi {{ name }}');
+        $template->expects('getDescription')->withNoArgs()->andReturn('Greeting');
+        $template->expects('getId')->withNoArgs()->andReturn(99);
+        $template->expects('getName')->withNoArgs()->andReturn('greeting');
 
         $this->repoMap['Template']
             ->expects('fetchUsingId')->andReturn($template);

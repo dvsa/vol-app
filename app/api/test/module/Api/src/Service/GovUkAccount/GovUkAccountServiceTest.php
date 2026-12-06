@@ -92,10 +92,10 @@ final class GovUkAccountServiceTest extends MockeryTestCase
     {
         $sut = new GovUkAccountService(self::CONFIG, $this->provider);
 
-        $this->provider->expects('setState')->andReturn('some_state');
-        $this->provider->expects('setNonce')->andReturn('some_nonce');
-        $this->provider->expects('getState')->twice()->andReturn('some_state');
-        $this->provider->expects('getNonce')->andReturn('some_nonce');
+        $this->provider->expects('setState')->with('some_state')->andReturn('some_state');
+        $this->provider->expects('setNonce')->with(null)->andReturn('some_nonce');
+        $this->provider->expects('getState')->withNoArgs()->twice()->andReturn('some_state');
+        $this->provider->expects('getNonce')->withNoArgs()->andReturn('some_nonce');
         $this->provider->expects('getAuthorizationUrl')->once()->with(
             m::on(function ($params) {
                 $this->assertArrayHasKey('scope', $params);
@@ -118,10 +118,10 @@ final class GovUkAccountServiceTest extends MockeryTestCase
     {
         $sut = new GovUkAccountService(self::CONFIG, $this->provider);
 
-        $this->provider->expects('setState')->andReturn('some_state');
-        $this->provider->expects('setNonce')->andReturn('some_nonce');
-        $this->provider->expects('getState')->twice()->andReturn('some_state');
-        $this->provider->expects('getNonce')->andReturn('some_nonce');
+        $this->provider->expects('setState')->with('some_state')->andReturn('some_state');
+        $this->provider->expects('setNonce')->with(null)->andReturn('some_nonce');
+        $this->provider->expects('getState')->withNoArgs()->twice()->andReturn('some_state');
+        $this->provider->expects('getNonce')->withNoArgs()->andReturn('some_nonce');
         $this->provider->expects('getAuthorizationUrl')->once()->with(
             m::on(function ($params) {
                 $this->assertArrayHasKey('scope', $params);

@@ -58,7 +58,7 @@ final class SendUserTemporaryPasswordTest extends AbstractCommandHandlerTestCase
         $user = m::mock(User::class)->makePartial();
         $user->setId($userId);
         $user->setContactDetails($contactDetails);
-        $user->expects('isInternal')->andReturn($isInternal);
+        $user->expects('isInternal')->withNoArgs()->andReturn($isInternal);
 
         $this->repoMap['User']->expects('fetchById')
             ->with($userId)

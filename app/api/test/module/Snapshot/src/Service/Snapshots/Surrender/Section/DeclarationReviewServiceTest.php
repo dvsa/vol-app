@@ -40,7 +40,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
 
         $mockEntity->shouldReceive('getLicence->getLicNo')->andReturn(7)->once();
 
-        $this->mockTranslator->expects('translate')
+        $this->mockTranslator->expects('translate')->with('markup-licence-surrender-declaration')
             ->andReturnUsing(
                 fn($expected) => $expected . '-translated'
             );

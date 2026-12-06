@@ -44,7 +44,7 @@ final class SubmissionActionTest extends QueryHandlerTestCase
             ->with($query)->once()
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->expects('serialize')
+                    ->expects('serialize')->with(['actionTypes', 'reasons'])
                     ->andReturn(['foo'])
                     ->getMock()
             );

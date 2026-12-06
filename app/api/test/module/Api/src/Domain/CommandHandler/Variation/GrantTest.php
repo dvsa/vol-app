@@ -99,22 +99,22 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $newLicenceVehicle->setVehicle($vehicle);
         $newLicenceVehicles->add($newLicenceVehicle);
 
-        $application->shouldReceive('getCurrentInterimStatus')
+        $application->shouldReceive('getCurrentInterimStatus')->withNoArgs()
             ->andReturn(ApplicationEntity::INTERIM_STATUS_INFORCE)
             ->twice()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(true)
             ->twice()
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isPublishable')
+            ->shouldReceive('isPublishable')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getLicenceVehicles')
+            ->shouldReceive('getLicenceVehicles')->withNoArgs()
             ->andReturn($newLicenceVehicles)
             ->once()
             ->shouldReceive('setGrantAuthority')
@@ -170,22 +170,22 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $newLicenceVehicle->setVehicle($vehicle);
         $newLicenceVehicles->add($newLicenceVehicle);
 
-        $application->shouldReceive('getCurrentInterimStatus')
+        $application->shouldReceive('getCurrentInterimStatus')->withNoArgs()
             ->andReturn(ApplicationEntity::INTERIM_STATUS_INFORCE)
             ->twice()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(true)
             ->twice()
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isPublishable')
+            ->shouldReceive('isPublishable')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getLicenceVehicles')
+            ->shouldReceive('getLicenceVehicles')->withNoArgs()
             ->andReturn($newLicenceVehicles)
             ->once()
             ->shouldReceive('setGrantAuthority')
@@ -307,14 +307,14 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')->times(3)
+        $application->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(true)
-            ->shouldReceive('isPublishable')->once()
+            ->shouldReceive('isPublishable')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getLicenceVehicles')
+            ->shouldReceive('getLicenceVehicles')->withNoArgs()
             ->andReturn([])
             ->once()
             ->getMock();
@@ -415,12 +415,12 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')->times(3)
+        $application->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(false)
-            ->shouldReceive('isPublishable')->once()
+            ->shouldReceive('isPublishable')->withNoArgs()->once()
             ->andReturn(false);
 
-        $application->shouldReceive('isPsv')
+        $application->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(true);
         $this->expectedSideEffectAsSystemUser(
@@ -519,11 +519,11 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')->times(3)
+        $application->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(false)
-            ->shouldReceive('isPublishable')->once()
+            ->shouldReceive('isPublishable')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(true);
         $this->expectedSideEffectAsSystemUser(
@@ -622,29 +622,30 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('getInterimStatus')
+        $application->shouldReceive('getInterimStatus')->withNoArgs()
             ->once()
             ->andReturn(new RefData(ApplicationEntity::INTERIM_STATUS_REQUESTED));
         $application->setId($command->getId());
-        $application->expects('isPublishable')->andReturnFalse();
+        $application->expects('isPublishable')->withNoArgs()->andReturnFalse();
         $mockLicenceType = m::mock();
-        $application->expects('getLicenceType')->andReturn($mockLicenceType);
+        $application->expects('getLicenceType')->withNoArgs()->andReturn($mockLicenceType);
         $licence = m::mock(Licence::class);
-        $licence->expects('getLicenceType')->andReturn($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
+        $licence->expects('getLicenceType')
+            ->withNoArgs()->andReturn($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
         $licence->shouldReceive('getPsvDiscsNotCeased->count')->andReturn(0);
-        $licence->expects('getTotAuthVehicles')->andReturn(1);
+        $licence->expects('getTotAuthVehicles')->withNoArgs()->andReturn(1);
         $licence->expects('copyInformationFromApplication')->with($application);
-        $application->expects('getLicence')->andReturn($licence);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $feeEntity = m::mock(Fee::class);
-        $feeEntity->expects('getFeeType')->andReturn(
-            m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')
+        $feeEntity->expects('getFeeType')->withNoArgs()->andReturn(
+            m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')->withNoArgs()
                 ->once()
                 ->andReturnTrue()
                 ->getMock()
         );
-        $feeEntity->expects('canRefund')->andReturnTrue();
-        $feeEntity->shouldReceive('getId')->times(3)->andReturn(1);
+        $feeEntity->expects('canRefund')->withNoArgs()->andReturnTrue();
+        $feeEntity->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(1);
 
         $application->setFees(new ArrayCollection([$feeEntity]));
 

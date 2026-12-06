@@ -96,20 +96,20 @@ final class ByConversationTest extends QueryHandlerTestCase
         }
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('serialize')
+        $mockLicence->shouldReceive('serialize')->withNoArgs()
                     ->once()
                     ->andReturn(['id' => 123]);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('serialize')
+        $mockApplication->shouldReceive('serialize')->withNoArgs()
                         ->once()
                         ->andReturn(['id' => 456]);
 
         $mockTask = m::mock(Task::class);
-        $mockTask->shouldReceive('getLicence')
+        $mockTask->shouldReceive('getLicence')->withNoArgs()
                  ->once()
                  ->andReturn($mockLicence);
-        $mockTask->shouldReceive('getApplication')
+        $mockTask->shouldReceive('getApplication')->withNoArgs()
                  ->once()
                  ->andReturn($mockApplication);
         $conversation->setTask($mockTask);

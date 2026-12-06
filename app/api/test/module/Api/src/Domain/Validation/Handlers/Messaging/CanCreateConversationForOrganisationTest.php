@@ -38,7 +38,7 @@ final class CanCreateConversationForOrganisationTest extends AbstractHandlerTest
             $this->assertSame($expected, $this->sut->isValid($dto));
         } else {
             $this->setIsValid('canAccessLicence', [$orgId], $canAccess);
-            $dto->shouldReceive('getLicence')->twice()->andReturn($orgId);
+            $dto->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($orgId);
 
             $this->assertSame($expected, $this->sut->isValid($dto));
         }

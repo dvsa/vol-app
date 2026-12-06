@@ -43,7 +43,7 @@ final class PsvDiscsTest extends QueryHandlerTestCase
             ->once()
             ->with([])
             ->andReturn(['foo' => 'bar', 'remainingSpacesPsv' => 10])
-            ->shouldReceive('getRemainingSpacesPsv')
+            ->shouldReceive('getRemainingSpacesPsv')->withNoArgs()
             ->andReturn(10)
             ->once();
 

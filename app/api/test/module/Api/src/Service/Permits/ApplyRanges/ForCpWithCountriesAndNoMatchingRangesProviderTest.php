@@ -46,13 +46,13 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
         $rangeEntity1 = m::mock(IrhpPermitRange::class);
 
         $rangeEntity2 = m::mock(IrhpPermitRange::class);
-        $rangeEntity2->shouldReceive('getId')
+        $rangeEntity2->shouldReceive('getId')->withNoArgs()
             ->andReturn(49);
 
         $rangeEntity3 = m::mock(IrhpPermitRange::class);
-        $rangeEntity3->shouldReceive('getId')
+        $rangeEntity3->shouldReceive('getId')->withNoArgs()
             ->andReturn(55);
-        $rangeEntity3->shouldReceive('getFromNo')
+        $rangeEntity3->shouldReceive('getFromNo')->withNoArgs()
             ->andReturn(400);
 
         $this->range1 = [

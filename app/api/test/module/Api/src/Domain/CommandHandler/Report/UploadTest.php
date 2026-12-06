@@ -102,7 +102,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $user */
         $user = m::mock(UserEntity::class)->makePartial();
-        $user->expects('getId')
+        $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
         $this->mockedSmServices[AuthorizationService::class]
@@ -177,7 +177,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $user */
         $user = m::mock(UserEntity::class)->makePartial();
-        $user->expects('getId')
+        $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
         $this->mockedSmServices[AuthorizationService::class]
@@ -253,7 +253,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $user */
         $user = m::mock(UserEntity::class)->makePartial();
-        $user->expects('getId')
+        $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
         $this->mockedSmServices[AuthorizationService::class]

@@ -58,10 +58,10 @@ final class SuggestPreviewRecordsTest extends AbstractCommandHandlerTestCase
         $section = m::mock(LetterSectionEntity::class);
 
         $typeSection = m::mock(LetterTypeSectionEntity::class);
-        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getLetterSection')->withNoArgs()->andReturn($section);
 
         $letterType = m::mock(LetterTypeEntity::class);
-        $letterType->expects('getLetterTypeSections')->andReturn(new ArrayCollection([$typeSection]));
+        $letterType->expects('getLetterTypeSections')->withNoArgs()->andReturn(new ArrayCollection([$typeSection]));
 
         $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($letterType);
         $this->repoMap['LetterSection']->shouldNotReceive('fetchById');

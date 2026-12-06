@@ -76,7 +76,7 @@ final class CompaniesHouseAlertTest extends RepositoryTestCase
     {
         $qb = $this->newRealQb();
         $qb->select('r')->from(RefData::class, 'r');
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn([
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn([
             ['id' => 'reason_1', 'description' => 'Reason 1'],
             ['id' => 'reason_2', 'description' => 'Reason 2'],
         ]);

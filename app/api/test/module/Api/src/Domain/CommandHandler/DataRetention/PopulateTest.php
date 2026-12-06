@@ -27,10 +27,10 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('DataRetentionRule', DataRetentionRule::class);
         $this->mockedSmServices[AuthorizationService::class] = m::mock(AuthorizationService::class);
         $this->mockedConnection = m::mock(Connection::class);
-        $this->mockedConnection->shouldReceive('beginTransaction')->twice();
+        $this->mockedConnection->shouldReceive('beginTransaction')->withNoArgs()->twice();
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = m::mock(EntityManager::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default']
-            ->expects('getConnection')
+            ->expects('getConnection')->withNoArgs()
             ->andReturn($this->mockedConnection);
         parent::setUp();
     }
@@ -58,7 +58,7 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         $currentUser->setId(222);
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
             ->andReturn($currentUser);
-        $this->mockedConnection->shouldReceive('commit')->twice();
+        $this->mockedConnection->shouldReceive('commit')->withNoArgs()->twice();
         $result = $this->sut->handleCommand($command);
 
         $expected = [
@@ -95,7 +95,7 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         $currentUser->setId(222);
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
             ->andReturn($currentUser);
-        $this->mockedConnection->shouldReceive('commit')->twice();
+        $this->mockedConnection->shouldReceive('commit')->withNoArgs()->twice();
         $result = $this->sut->handleCommand($command);
 
         $expected = [
@@ -133,8 +133,8 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         $currentUser->setId(222);
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
             ->andReturn($currentUser);
-        $this->mockedConnection->shouldReceive('commit')->once();
-        $this->mockedConnection->shouldReceive('rollBack')->once();
+        $this->mockedConnection->shouldReceive('commit')->withNoArgs()->once();
+        $this->mockedConnection->shouldReceive('rollBack')->withNoArgs()->once();
         $result = $this->sut->handleCommand($command);
 
         $expected = [

@@ -108,12 +108,12 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
         ]);
 
         $this->form->expects('setData')->andReturnSelf();
-        $this->form->expects('isValid')->andReturnTrue();
+        $this->form->expects('isValid')->withNoArgs()->andReturnTrue();
 
         $this->sut->expects('processFiles')->andReturnFalse();
 
         $response = m::mock(Response::class);
-        $response->expects('isOk')->andReturnTrue();
+        $response->expects('isOk')->withNoArgs()->andReturnTrue();
 
         $this->sut->expects('handleCommand')
             ->with(m::on(
@@ -160,12 +160,12 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
         ]);
 
         $this->form->expects('setData')->andReturnSelf();
-        $this->form->expects('isValid')->andReturnTrue();
+        $this->form->expects('isValid')->withNoArgs()->andReturnTrue();
 
         $this->sut->expects('processFiles')->andReturnFalse();
 
         $response = m::mock(Response::class);
-        $response->expects('isOk')->andReturnFalse();
+        $response->expects('isOk')->withNoArgs()->andReturnFalse();
         $this->sut->expects('handleCommand')->andReturn($response);
 
         $this->flashMessengerHelper->expects('addCurrentErrorMessage')->with('unknown-error');

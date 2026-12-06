@@ -52,11 +52,11 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
     {
         $command = m::mock(CommandInterface::class);
 
-        $this->repo->shouldReceive('beginTransaction')->once();
+        $this->repo->shouldReceive('beginTransaction')->withNoArgs()->once();
 
         $this->wrapped->shouldReceive('handleCommand')->once()->with($command)->andReturn(['result']);
 
-        $this->repo->shouldReceive('commit')->once();
+        $this->repo->shouldReceive('commit')->withNoArgs()->once();
 
         $this->assertEquals(['result'], $this->sut->handleCommand($command));
     }
@@ -67,13 +67,13 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $this->repo->shouldReceive('beginTransaction')->once();
+        $this->repo->shouldReceive('beginTransaction')->withNoArgs()->once();
 
         $this->wrapped->shouldReceive('handleCommand')->once()->with($command)->andReturn(['result']);
 
-        $this->repo->shouldReceive('commit')->once()->andThrow(new \Exception());
+        $this->repo->shouldReceive('commit')->withNoArgs()->once()->andThrow(new \Exception());
 
-        $this->repo->shouldReceive('rollback')->once();
+        $this->repo->shouldReceive('rollback')->withNoArgs()->once();
 
         $this->sut->handleCommand($command);
     }
@@ -100,14 +100,14 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
     public function testCheckEnabled(): void
     {
         $isEnabled = true;
-        $this->wrapped->shouldReceive('checkEnabled')->once()->andReturn($isEnabled);
+        $this->wrapped->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn($isEnabled);
         $this->assertEquals($isEnabled, $this->sut->checkEnabled());
     }
 
     public function testCheckEnabledExceptionPassedBack(): void
     {
         $this->expectException(DisabledHandlerException::class);
-        $this->wrapped->shouldReceive('checkEnabled')->once()->andThrow(DisabledHandlerException::class);
+        $this->wrapped->shouldReceive('checkEnabled')->withNoArgs()->once()->andThrow(DisabledHandlerException::class);
         $this->sut->checkEnabled();
     }
 }

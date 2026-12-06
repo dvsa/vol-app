@@ -61,7 +61,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitRanges = [$irhpPermitRange1];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->expects('getId')
+        $irhpPermitApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplicationId);
         $irhpPermitApplication->expects('generateIssueDate')
             ->withNoArgs()
@@ -132,7 +132,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitRanges = [$irhpPermitRange1, $irhpPermitRange2];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->expects('getId')
+        $irhpPermitApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplicationId);
         $irhpPermitApplication->expects('generateIssueDate')
             ->withNoArgs()
@@ -199,7 +199,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitRanges = [$irhpPermitRange1, $irhpPermitRange2];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->expects('getId')
+        $irhpPermitApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplicationId);
         $irhpPermitApplication->shouldReceive(
             'getIrhpPermitWindow->getIrhpPermitStock->getNonReservedNonReplacementRangesOrderedByFromNo'
@@ -227,13 +227,13 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
     private function createMockRange(mixed $id, mixed $fromNo, mixed $toNo, mixed $size, DateTime $stockValidTo): mixed
     {
         $irhpPermitRange = m::mock(IrhpPermitRange::class);
-        $irhpPermitRange->shouldReceive('getId')
+        $irhpPermitRange->shouldReceive('getId')->withNoArgs()
             ->andReturn($id);
-        $irhpPermitRange->shouldReceive('getFromNo')
+        $irhpPermitRange->shouldReceive('getFromNo')->withNoArgs()
             ->andReturn($fromNo);
-        $irhpPermitRange->shouldReceive('getToNo')
+        $irhpPermitRange->shouldReceive('getToNo')->withNoArgs()
             ->andReturn($toNo);
-        $irhpPermitRange->expects('getSize')
+        $irhpPermitRange->expects('getSize')->withNoArgs()
             ->andReturn($size);
 
         $irhpPermitRange->shouldReceive('getIrhpPermitStock->getValidTo')

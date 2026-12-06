@@ -30,10 +30,10 @@ final class SubmissionTest extends QueryHandlerTestCase
 
         $submission = m::mock(SubmissionEntity::class);
         $submission->shouldReceive('getSubmissionType->getId')->once()->andReturn('submission_type_o_bus_reg');
-        $submission->shouldReceive('canClose')->once()->andReturn(true);
-        $submission->shouldReceive('isClosed')->once()->andReturn(false);
-        $submission->shouldReceive('canReopen')->once()->andReturn(false);
-        $submission->shouldReceive('isNi')->once()->andReturn(true);
+        $submission->shouldReceive('canClose')->withNoArgs()->once()->andReturn(true);
+        $submission->shouldReceive('isClosed')->withNoArgs()->once()->andReturn(false);
+        $submission->shouldReceive('canReopen')->withNoArgs()->once()->andReturn(false);
+        $submission->shouldReceive('isNi')->withNoArgs()->once()->andReturn(true);
         $submission->expects('serialize')->andReturn(['foo']);
 
         $this->repoMap['Submission']

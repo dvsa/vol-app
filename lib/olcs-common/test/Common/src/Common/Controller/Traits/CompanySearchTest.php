@@ -38,8 +38,8 @@ final class CompanySearchTest extends MockeryTestCase
             'companyNumber' => 1
         ];
         $mockHelperService->expects('processCompanyNumberLookupForm')->andReturn($data);
-        $this->mockResp->expects('isOk')->andReturn(true);
-        $this->mockResp->expects('getResult')->andReturn($data);
+        $this->mockResp->expects('isOk')->withNoArgs()->andReturn(true);
+        $this->mockResp->expects('getResult')->withNoArgs()->andReturn($data);
 
         $actual = $this->sut->populateCompanyDetails(
             $mockHelperService,
@@ -65,7 +65,7 @@ final class CompanySearchTest extends MockeryTestCase
             'companyNumber' => 1234567891
         ];
 
-        $this->mockResp->expects('isOk')->andReturn(false);
+        $this->mockResp->expects('isOk')->withNoArgs()->andReturn(false);
         $mockHelperService->shouldReceive('setCompanyNotFoundError')->once()->with($form, $data['detailsFieldset']);
         $actual = $this->sut->populateCompanyDetails(
             $mockHelperService,

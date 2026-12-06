@@ -33,7 +33,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
     public function testHandleCommand(): void
     {
         $surrenderEntity = m::mock(SurrenderEntity::class);
-        $surrenderEntity->expects('getId')->andReturn(1);
+        $surrenderEntity->expects('getId')->withNoArgs()->andReturn(1);
 
         foreach ($this->surrenderProperties() as $property => $value) {
             $method = 'set' . $property;
@@ -41,7 +41,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         }
 
         $this->repoMap['Surrender']
-            ->shouldReceive('fetchOneByLicenceId')
+            ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
             ->once()
             ->andReturn($surrenderEntity);
 

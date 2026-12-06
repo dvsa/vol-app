@@ -27,7 +27,7 @@ final class ConsultantRegistrationControllerTest extends MockeryTestCase
         $viewModel = new ViewModel();
         $viewModel->setTemplate($expectedViewName);
 
-        $this->sut->expects('contactYourAdministratorAction')
+        $this->sut->expects('contactYourAdministratorAction')->withNoArgs()
             ->andReturn($viewModel);
         $result = $this->sut->contactYourAdministratorAction();
         $this->assertInstanceOf(ViewModel::class, $result);

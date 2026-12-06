@@ -204,7 +204,7 @@ final class RedisLockBackendTest extends MockeryTestCase
             ->andReturn(serialize($parentLock));
 
         $this->redis
-            ->shouldReceive('scan')
+            ->shouldReceive('scan')->with(null, 'webdav_lock:/documents/*', 100)
             ->once()
             ->andReturnUsing(function (&$cursor, $pattern, $count) {
                 $cursor = 0;

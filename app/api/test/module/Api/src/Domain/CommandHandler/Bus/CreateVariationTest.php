@@ -52,7 +52,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(RefDataEntity::class, RefDataEntity::class)
             ->andReturnSelf()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($busRegId);
 

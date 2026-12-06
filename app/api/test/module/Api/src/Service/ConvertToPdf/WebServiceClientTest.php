@@ -28,7 +28,7 @@ final class WebServiceClientTest extends MockeryTestCase
         $mockHttpClient->shouldReceive('reset')->with()->once();
         $mockHttpClient->shouldReceive('setMethod')->with('POST')->once();
         $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once();
-        $mockHttpClient->expects('send')->andReturn($mockResponse);
+        $mockHttpClient->expects('send')->withNoArgs()->andReturn($mockResponse);
 
         $this->expectException(
             \Dvsa\Olcs\Api\Domain\Exception\RestResponseException::class
@@ -48,7 +48,7 @@ final class WebServiceClientTest extends MockeryTestCase
         $mockHttpClient->shouldReceive('reset')->with()->once();
         $mockHttpClient->shouldReceive('setMethod')->with('POST')->once();
         $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once();
-        $mockHttpClient->expects('send')->andReturn($mockResponse);
+        $mockHttpClient->expects('send')->withNoArgs()->andReturn($mockResponse);
 
         $this->expectException(
             \Dvsa\Olcs\Api\Domain\Exception\RestResponseException::class
@@ -67,7 +67,7 @@ final class WebServiceClientTest extends MockeryTestCase
         $mockHttpClient->shouldReceive('reset')->with()->once();
         $mockHttpClient->shouldReceive('setMethod')->with('POST')->once();
         $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once();
-        $mockHttpClient->expects('send')->andReturn($mockResponse);
+        $mockHttpClient->expects('send')->withNoArgs()->andReturn($mockResponse);
 
         $vfs = vfsStream::setup('temp');
         $fsFilePath = vfsStream::newFile('file.pdf')->at($vfs)->url();

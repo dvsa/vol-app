@@ -147,7 +147,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['Licence']
-            ->shouldReceive('internationalGoodsReport')
+            ->shouldReceive('internationalGoodsReport')->withNoArgs()
             ->once()
             ->andReturn($this->mockDbalResult);
 
@@ -238,7 +238,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataGovUk']
-            ->shouldReceive('fetchPsvOperatorList')
+            ->shouldReceive('fetchPsvOperatorList')->withNoArgs()
             ->once()
             ->andReturn($this->mockDbalResult);
 
@@ -328,7 +328,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataGovUk']
-            ->shouldReceive('fetchOperatorLicences')
+            ->shouldReceive('fetchOperatorLicences')->with(['areaName1', 'areaName2'])
             ->once()
             ->andReturn($this->mockDbalResult);
 
@@ -380,7 +380,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataGovUk']
-            ->shouldReceive('fetchBusRegisteredOnly')
+            ->shouldReceive('fetchBusRegisteredOnly')->with(['areaId1', 'areaId2'])
             ->once()
             ->andReturn($this->mockDbalResult);
 
@@ -422,7 +422,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataGovUk']
-            ->shouldReceive('fetchBusVariation')
+            ->shouldReceive('fetchBusVariation')->with(['areaId1', 'areaId2'])
             ->once()
             ->andReturn($this->mockDbalResult);
 
@@ -445,7 +445,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
     public function testTrafficAreaNotFound(): void
     {
         $this->repoMap['TrafficArea']
-            ->shouldReceive('fetchAll')
+            ->shouldReceive('fetchAll')->withNoArgs()
             ->once()
             ->andReturn([]);
 
@@ -462,17 +462,17 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
     private function mockTrafficAreaRepo(): void
     {
         $this->repoMap['TrafficArea']
-            ->shouldReceive('fetchAll')
+            ->shouldReceive('fetchAll')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     m::mock(TrafficArea::class)
-                        ->shouldReceive('getId')->atMost()->andReturn('areaId1')
-                        ->shouldReceive('getName')->andReturn('areaName1')
+                        ->shouldReceive('getId')->withNoArgs()->atMost()->andReturn('areaId1')
+                        ->shouldReceive('getName')->withNoArgs()->andReturn('areaName1')
                         ->getMock(),
                     m::mock(TrafficArea::class)
-                        ->shouldReceive('getId')->zeroOrMoreTimes()->andReturn('areaId2')
-                        ->shouldReceive('getName')->andReturn('areaName2')
+                        ->shouldReceive('getId')->withNoArgs()->zeroOrMoreTimes()->andReturn('areaId2')
+                        ->shouldReceive('getName')->withNoArgs()->andReturn('areaName2')
                         ->getMock(),
                 ]
             );

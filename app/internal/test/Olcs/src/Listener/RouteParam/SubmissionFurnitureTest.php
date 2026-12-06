@@ -97,7 +97,7 @@ final class SubmissionFurnitureTest extends MockeryTestCase
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->getMock()
+                m::mock()->shouldReceive('set')->with(['colour' => 'orange', 'value' => 'Open'])->once()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')

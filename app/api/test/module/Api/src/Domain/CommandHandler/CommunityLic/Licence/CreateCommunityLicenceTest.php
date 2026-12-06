@@ -66,19 +66,19 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->andReturn(2)
             ->once()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(10)
             ->once()
-            ->shouldReceive('getSerialNoPrefixFromTrafficArea')
+            ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()
             ->getMock();
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1)
             ->andReturn($mockLicence)
             ->twice()
             ->getMock();
@@ -86,10 +86,10 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         $communityLic = null;
 
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchValidLicences')
+            ->shouldReceive('fetchValidLicences')->with(1)
             ->andReturn([$mockLicence])
             ->once()
-            ->shouldReceive('fetchOfficeCopy')
+            ->shouldReceive('fetchOfficeCopy')->with(1)
             ->andReturn(null)
             ->once()
             ->shouldReceive('save')
@@ -157,20 +157,20 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $mockLicence = m::mock()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
 
         $command = Cmd::create($data);
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchValidLicences')
+            ->shouldReceive('fetchValidLicences')->with(1)
             ->andReturn([$mockLicence])
             ->once()
             ->getMock();
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1)
             ->andReturn($mockLicence)
             ->once()
             ->getMock();

@@ -31,13 +31,13 @@ final class CompaniesHouseCompanyBundleTest extends QueryHandlerTestCase
 
         $licenceEntity->shouldReceive('getOrganisation->getCompanyOrLlpNo')->andReturn(12345678);
 
-        $this->repoMap['CompaniesHouseCompany']->shouldReceive('getLatestByCompanyNumber')->once()
+        $this->repoMap['CompaniesHouseCompany']->shouldReceive('getLatestByCompanyNumber')->with(12345678)->once()
             ->andReturn($companiesHouseCompanyEntity);
 
         $this->repoMap['Licence']->expects('fetchById')->with(111)
             ->andReturn($licenceEntity);
 
-        $companiesHouseCompanyEntity->shouldReceive('serialize')->once()
+        $companiesHouseCompanyEntity->shouldReceive('serialize')->with([])->once()
             ->andReturn(['SERIALIZED']);
 
         $query = Qry::create(['id' => 111, 'bundle' => []]);

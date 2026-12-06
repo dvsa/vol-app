@@ -67,7 +67,7 @@ final class PeriodGeneratorTest extends MockeryTestCase
         $periodNameKey = 'period.name.key';
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getPeriodNameKey')
+        $irhpPermitStock->expects('getPeriodNameKey')->withNoArgs()
             ->andReturn($periodNameKey);
 
         $this->irhpPermitStockRepo->expects('fetchById')

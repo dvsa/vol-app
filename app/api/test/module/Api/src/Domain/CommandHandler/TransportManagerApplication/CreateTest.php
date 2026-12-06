@@ -70,7 +70,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $user = $this->loggedInUser;
         $mockTm = m::mock()
-            ->shouldReceive('getId')->twice()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(21)
             ->getMock();
 
@@ -121,7 +121,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->once();
 
         $mockTm = m::mock()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(21)
             ->getMock();
 
@@ -218,13 +218,13 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['application' => 863, 'user' => 234, 'action' => 'D']);
 
         $mockContactDetails = m::mock()
-            ->shouldReceive('getPerson')->twice()
+            ->shouldReceive('getPerson')->withNoArgs()->twice()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getForename')
+                ->shouldReceive('getForename')->withNoArgs()
                 ->andReturn('forename')
                 ->once()
-                ->shouldReceive('getFamilyname')
+                ->shouldReceive('getFamilyname')->withNoArgs()
                 ->andReturn('familyName')
                 ->once()
                 ->getMock()
@@ -234,7 +234,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $user = m::mock(UserEntity::class)->makePartial();
         $user->setContactDetails($mockContactDetails);
         $mockTm = m::mock()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(21)
             ->getMock();
 

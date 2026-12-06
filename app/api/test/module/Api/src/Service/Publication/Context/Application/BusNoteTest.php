@@ -39,13 +39,13 @@ Test the application bus note filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $status = m::mock(RefDataEntity::class);
-        $status->expects('getId')->andReturn(LicenceEntity::LICENCE_CATEGORY_PSV);
+        $status->expects('getId')->withNoArgs()->andReturn(LicenceEntity::LICENCE_CATEGORY_PSV);
 
         $publicationSection = new PublicationSectionEntity();
         $publicationSection->setId($section);
 
         $application = m::mock(ApplicationEntity::class);
-        $application->expects('getGoodsOrPsv')->andReturn($status);
+        $application->expects('getGoodsOrPsv')->withNoArgs()->andReturn($status);
 
         $input = new PublicationLink();
         $input->setApplication($application);

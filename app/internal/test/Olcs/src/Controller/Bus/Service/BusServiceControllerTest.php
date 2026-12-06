@@ -53,7 +53,7 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->getMock();
 
         $this->sut
-            ->shouldReceive('params')
+            ->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 
@@ -85,13 +85,13 @@ final class BusServiceControllerTest extends MockeryTestCase
         )->andReturn($mockTable);
 
         $response = m::mock()
-            ->expects('isServerError')
+            ->expects('isServerError')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isClientError')->once()
+            ->shouldReceive('isClientError')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('isOk')->once()
+            ->shouldReceive('isOk')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')->once()
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn(
                 [
                     'results' => [],
@@ -130,7 +130,7 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $response = m::mock();
-        $response->shouldReceive('getResult')
+        $response->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($data);
 
@@ -145,7 +145,7 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->andReturn($response);
 
         $this->sut
-            ->shouldReceive('params')
+            ->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 

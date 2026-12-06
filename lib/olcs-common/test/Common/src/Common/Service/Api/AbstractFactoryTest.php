@@ -71,9 +71,9 @@ final class AbstractFactoryTest extends MockeryTestCase
 
         $this->mockTranslator->expects('getLocale')->withNoArgs()->andReturn('en-ts');
 
-        $this->mockRequest->expects('getCookie')->andReturn(new Cookie(['secureToken' => 'abad1dea']));
+        $this->mockRequest->expects('getCookie')->withNoArgs()->andReturn(new Cookie(['secureToken' => 'abad1dea']));
 
-        $this->mockSession->expects('read')->andReturn(['AccessToken' => 'abc123']);
+        $this->mockSession->expects('read')->withNoArgs()->andReturn(['AccessToken' => 'abc123']);
 
         $this->mockSl->expects('get')->with('Config')->andReturn($config);
         $this->mockSl->expects('get')->with('translator')->andReturn($this->mockTranslator);
@@ -114,9 +114,9 @@ final class AbstractFactoryTest extends MockeryTestCase
 
         $this->mockTranslator->expects('getLocale')->withNoArgs()->andReturn('en-ts');
 
-        $this->mockRequest->expects('getCookie')->andReturn(new Cookie(['secureToken' => 'abad1dea']));
+        $this->mockRequest->expects('getCookie')->withNoArgs()->andReturn(new Cookie(['secureToken' => 'abad1dea']));
 
-        $this->mockSession->expects('read')->andReturn(['AccessToken' => 'abc123']);
+        $this->mockSession->expects('read')->withNoArgs()->andReturn(['AccessToken' => 'abc123']);
 
         $this->mockSl->expects('get')->with('Config')->andReturn($config);
         $this->mockSl->expects('get')->with('translator')->andReturn($this->mockTranslator);

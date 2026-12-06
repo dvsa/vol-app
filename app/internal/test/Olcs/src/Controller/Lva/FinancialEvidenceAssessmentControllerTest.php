@@ -63,7 +63,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testAnalysesAreScopedToTheLvaContextAndSuccessOnly(string $class, string $expectedKey): void
     {
         $sut = $this->createSut($class);
-        $sut->expects('getIdentifier')->andReturn(42);
+        $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
 
         $sut->expects('handleQuery')
             ->with(m::on(static function ($query) use ($expectedKey): bool {
@@ -361,7 +361,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testAcceptForAnAnalysisNotOnThePageSendsNothing(): void
     {
         $flashMessenger = m::mock(FlashMessengerHelperService::class);
-        $flashMessenger->expects('addUnknownError');
+        $flashMessenger->expects('addUnknownError')->withNoArgs();
 
         $post = ['analysisId' => '9', 'review' => AbstractFinancialEvidenceAssessmentController::REVIEW_ACCEPT];
 
@@ -408,7 +408,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testRejectedPostSendsNothing(array $post, bool $formIsValid): void
     {
         $flashMessenger = m::mock(FlashMessengerHelperService::class);
-        $flashMessenger->expects('addUnknownError');
+        $flashMessenger->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flashMessenger, $this->reviewForm($post, $formIsValid));
         $sut->allows('getRequest')->andReturn($this->postRequest($post));
@@ -508,14 +508,14 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testChangeReviewForAnAnalysisNotOnThePageGoesBackToTheTabs(): void
     {
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->allows('params')->with('child_id')->andReturn('9');
         $sut->allows('getIdentifier')->andReturn(42);
         $sut->expects('handleQuery')->andReturn($this->okResponse([$this->assessedAnalysis(8, 'fail')]));
         $response = new Response();
-        $sut->expects('redirectToIndex')->andReturn($response);
+        $sut->expects('redirectToIndex')->withNoArgs()->andReturn($response);
 
         $this->assertSame($response, $sut->changeReviewAction());
     }
@@ -532,7 +532,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             ['id' => 9, 'documentId' => 12, 'documentDate' => null, 'resultNormalised' => null],
         ]));
         $response = new Response();
-        $sut->expects('redirectToIndex')->andReturn($response);
+        $sut->expects('redirectToIndex')->withNoArgs()->andReturn($response);
 
         $this->assertSame($response, $sut->changeReviewAction());
     }
@@ -569,7 +569,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut->allows('getIdentifier')->andReturn(42);
         $sut->allows('getRequest')->andReturn(new Request());
         $sut->expects('handleQuery')->andReturn($this->okResponse([$analysis]));
-        $sut->expects('url')->andReturn($url);
+        $sut->expects('url')->withNoArgs()->andReturn($url);
         $sut->expects('render')->andReturnUsing(static fn(ViewModel $view) => $view);
 
         $view = $sut->changeReviewAction();
@@ -623,7 +623,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     public function testChangeReviewPostWithNeitherButtonSendsNothing(): void
     {
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $formHelper = m::mock(FormHelperService::class);
         $formHelper->allows('createForm')->andReturn(m::mock(Form::class));
@@ -781,7 +781,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $post = ['analysisId' => 'x', 'row' => 'largeDeposit', 'changeRecommendation' => 'N'];
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->allows('getRequest')->andReturn($this->postRequest($post));
@@ -797,7 +797,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $post = ['analysisId' => '10', 'row' => 'largeDeposit', 'changeRecommendation' => 'Y', 'comment' => 'x'];
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->allows('getRequest')->andReturn($this->postRequest($post));
@@ -819,7 +819,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $post = ['analysisId' => '9', 'row' => $row, 'changeRecommendation' => 'Y', 'comment' => 'x'];
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->allows('getRequest')->andReturn($this->postRequest($post));
@@ -1011,7 +1011,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $post = ['analysisId' => '9', 'row' => $row, 'changeRecommendation' => 'Y', 'comment' => ''];
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->allows('getRequest')->andReturn($this->postRequest($post));
@@ -1035,7 +1035,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $post = ['analysisId' => '10', 'row' => 'largeDeposit', 'changeRecommendation' => 'Y', 'comment' => 'x'];
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->allows('getRequest')->andReturn($this->postRequest($post));
@@ -1144,7 +1144,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $post = ['analysisId' => '9', 'row' => $row, 'changeRecommendation' => 'Y', 'comment' => 'x'];
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         // A mix of a fail (statementDate, an issue not a pass) and passes, so only the genuine
         // flagged passes (not statementDate, bank or made-up rows) are changeable.
@@ -1184,7 +1184,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $post = ['analysisId' => 'x', 'decision' => 'APPROVED', 'saveDecision' => 'decide'];
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->allows('getRequest')->andReturn($this->postRequest($post));
@@ -1200,7 +1200,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $post = ['analysisId' => '10', 'decision' => 'APPROVED', 'saveDecision' => 'decide'];
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->expects('addUnknownError');
+        $flash->expects('addUnknownError')->withNoArgs();
 
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->allows('getRequest')->andReturn($this->postRequest($post));
@@ -1231,7 +1231,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
                 && (int)$c->getId() === 9 && $c->getStatus() === $decision))
             ->andReturn($this->commandResponse(true, $decision));
         $response = new Response();
-        $sut->expects('redirectToIndex')->andReturn($response);
+        $sut->expects('redirectToIndex')->withNoArgs()->andReturn($response);
 
         $this->assertSame(
             $response,
@@ -1435,8 +1435,8 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
     {
         $response = new Response();
         $redirect = m::mock(Redirect::class);
-        $redirect->expects('refresh')->andReturn($response);
-        $sut->expects('redirect')->andReturn($redirect);
+        $redirect->expects('refresh')->withNoArgs()->andReturn($response);
+        $sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         return $response;
     }
@@ -1452,7 +1452,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $response = new Response();
         $redirect = m::mock(Redirect::class);
         $redirect->expects('toRoute')->with(null, [], ['query' => $query], true)->andReturn($response);
-        $sut->expects('redirect')->andReturn($redirect);
+        $sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         return $response;
     }

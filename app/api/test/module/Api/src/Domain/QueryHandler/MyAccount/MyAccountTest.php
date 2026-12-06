@@ -46,7 +46,7 @@ final class MyAccountTest extends QueryHandlerTestCase
 
         /** @var User $mockUser */
         $mockUser = m::mock(User::class);
-        $mockUser->expects('getId')->andReturn($userId);
+        $mockUser->expects('getId')->withNoArgs()->andReturn($userId);
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
             ->andReturn($mockUser);
@@ -83,9 +83,9 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser->expects('getId')->withNoArgs()->andReturn($userId);
         $mockUser->expects('isInternal')->withNoArgs()->andReturnFalse();
         $mockUser->shouldReceive('serialize')->twice()->andReturn(['foo']);
-        $mockUser->expects('hasActivePsvLicence')->andReturn(false);
-        $mockUser->expects('getNumberOfVehicles')->andReturn(2);
-        $mockUser->expects('hasOrganisationSubmittedLicenceApplication')->andReturn(true);
+        $mockUser->expects('hasActivePsvLicence')->withNoArgs()->andReturn(false);
+        $mockUser->expects('getNumberOfVehicles')->withNoArgs()->andReturn(2);
+        $mockUser->expects('hasOrganisationSubmittedLicenceApplication')->withNoArgs()->andReturn(true);
         $mockUser->expects('isEligibleForPermits')->withNoArgs()->andReturn($isEligibleForPermits);
         $mockUser->expects('getTeam')->never();
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->withNoArgs()->andReturn($canDeleteAdmin);
@@ -150,7 +150,7 @@ final class MyAccountTest extends QueryHandlerTestCase
         $excludedTeamsArray = [1, 2, 3];
 
         $mockSystemParam = m::mock(SysParamEntity::class);
-        $mockSystemParam->expects('getParamValue')->andReturn($excludedTeamsString);
+        $mockSystemParam->expects('getParamValue')->withNoArgs()->andReturn($excludedTeamsString);
 
         $sysParamResult = new Result($mockSystemParam);
 
@@ -177,7 +177,7 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser->shouldReceive('getNumberOfVehicles')->never();
         $mockUser->shouldReceive('hasOrganisationSubmittedLicenceApplication')->never();
         $mockUser->expects('isEligibleForPermits')->never();
-        $mockUser->expects('getTeam')->andReturn($mockTeam);
+        $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam);
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->never();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')

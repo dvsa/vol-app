@@ -42,7 +42,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->expects('isGranted')->andReturn(false)->getMock(),
+                ->expects('isGranted')->with('selfserve-user', null)->andReturn(false)->getMock(),
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
@@ -63,8 +63,8 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $licence->expects('isPsv')->andReturn(false);
-        $licence->expects('canHaveCommunityLicences')->andReturn(true);
+        $licence->expects('isPsv')->withNoArgs()->andReturn(false);
+        $licence->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
         $licence->setId(111);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -75,7 +75,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->with(111, $query)
             ->andReturn(['a', 'b']);
 
-        $this->repoMap['TrafficArea']->expects('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')->withNoArgs()
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];
@@ -131,8 +131,8 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $licence->expects('isPsv')->andReturn(false);
-        $licence->expects('canHaveCommunityLicences')->andReturn(true);
+        $licence->expects('isPsv')->withNoArgs()->andReturn(false);
+        $licence->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
         $licence->setId(111);
         $licence->setTrafficArea($ta);
 
@@ -144,7 +144,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->with(111, $query)
             ->andReturn(['a', 'b']);
 
-        $this->repoMap['TrafficArea']->expects('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')->withNoArgs()
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];

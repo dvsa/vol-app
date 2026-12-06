@@ -55,8 +55,8 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
             );
 
         $this->mockResp
-            ->shouldReceive('isOk')->once()->andReturn(true)
-            ->shouldReceive('getResult')->once()->andReturn($results);
+            ->shouldReceive('isOk')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn($results);
 
         $this->mockHandleQuery($this->mockResp);
 
@@ -75,7 +75,7 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $this->mockResp->shouldReceive('isOk')->once()->andReturn(false);
+        $this->mockResp->shouldReceive('isOk')->withNoArgs()->once()->andReturn(false);
 
         $this->mockHandleQuery($this->mockResp);
 

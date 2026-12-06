@@ -91,7 +91,7 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
 
         $busReg = m::mock(BusRegEntity::class);
 
-        $busReg->expects('getEbsrSubmissions')->andReturn(new ArrayCollection([$submission]));
+        $busReg->expects('getEbsrSubmissions')->withNoArgs()->andReturn(new ArrayCollection([$submission]));
         $busReg->expects('isCancellation')->withNoArgs()->andReturnTrue();
 
         $this->commonAssertions($command, $busReg, $documentIdentifier, $submissionId, 1);

@@ -58,13 +58,13 @@ final class EndInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setInterimEnd')
             ->with(m::type(DateTime::class))
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
 
         $mockLicence = m::mock()
-            ->shouldReceive('getApplications')
+            ->shouldReceive('getApplications')->withNoArgs()
             ->andReturn([$mockApplication])
             ->once()
             ->getMock();

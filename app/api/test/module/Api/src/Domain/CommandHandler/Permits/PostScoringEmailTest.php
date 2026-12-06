@@ -42,7 +42,7 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
             "62";
 
         $file = m::mock(ContentStoreFile::class);
-        $file->expects('getContent')
+        $file->expects('getContent')->withNoArgs()
             ->andReturn($fileContents);
 
         $this->mockedSmServices['FileUploader']->expects('download')
@@ -124,7 +124,7 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getDocumentIdentifier')
+        $command->expects('getDocumentIdentifier')->withNoArgs()
             ->andReturn($documentIdentifier);
         $result = $this->sut->handleCommand($command);
 

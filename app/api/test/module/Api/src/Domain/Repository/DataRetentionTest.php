@@ -110,10 +110,10 @@ final class DataRetentionTest extends RepositoryTestCase
     public function testRunCleanupProc(): void
     {
         $statement = m::mock(\PDOStatement::class);
-        $statement->expects('execute')->andReturn(true)
-            ->shouldReceive('rowCount')->once()->andReturn(1)
-            ->shouldReceive('nextRowset')->once()->andReturn(false)
-            ->shouldReceive('closeCursor')->once()->andReturn(true);
+        $statement->expects('execute')->withNoArgs()->andReturn(true)
+            ->shouldReceive('rowCount')->withNoArgs()->once()->andReturn(1)
+            ->shouldReceive('nextRowset')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('closeCursor')->withNoArgs()->once()->andReturn(true);
 
         $this->em->expects('getConnection->getNativeConnection->prepare')
             ->with('CALL sp_dr_cleanup(2, 10, 0)')

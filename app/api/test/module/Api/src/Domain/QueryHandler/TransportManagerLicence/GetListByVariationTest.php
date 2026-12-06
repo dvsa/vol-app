@@ -39,10 +39,10 @@ final class GetListByVariationTest extends QueryHandlerTestCase
 
         $mockTml = m::mock();
         $mockApplication = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(2)
                 ->once()
                 ->getMock()

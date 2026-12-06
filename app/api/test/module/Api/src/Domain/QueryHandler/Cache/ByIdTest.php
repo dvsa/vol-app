@@ -26,7 +26,7 @@ final class ByIdTest extends QueryHandlerTestCase
         $this->sut = m::mock(Handler::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
         $mockUser = m::mock(User::class);
-        $mockUser->expects('isAnonymous')->andReturnTrue();
+        $mockUser->expects('isAnonymous')->withNoArgs()->andReturnTrue();
 
         $authService = m::mock(AuthorizationService::class);
         $authService->expects('getIdentity->getUser')->andReturn($mockUser);

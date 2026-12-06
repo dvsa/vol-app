@@ -99,7 +99,7 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->expects('getOperatingCentres')
+        $application->expects('getOperatingCentres')->withNoArgs()
             ->andReturn($aocs);
 
         $this->repoMap['Application']->expects('fetchById')
@@ -205,7 +205,7 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setId($applicationId);
-        $application->expects('getOperatingCentres')
+        $application->expects('getOperatingCentres')->withNoArgs()
             ->andReturn($aocs);
 
         $this->repoMap['Application']->expects('fetchById')
@@ -254,7 +254,7 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setId(111);
-        $application->expects('getOperatingCentres')
+        $application->expects('getOperatingCentres')->withNoArgs()
             ->andReturn($aocs);
 
         $this->repoMap['Application']->expects('fetchById')

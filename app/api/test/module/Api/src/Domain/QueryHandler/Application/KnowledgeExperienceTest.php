@@ -89,17 +89,17 @@ final class KnowledgeExperienceTest extends QueryHandlerTestCase
             ->andReturn('subCategory');
 
         $identity = m::mock(IdentityInterface::class)
-            ->expects('getUser')
+            ->expects('getUser')->withNoArgs()
             ->andReturn(
                 m::mock(User::class)
-                    ->expects('getRoles')
+                    ->expects('getRoles')->withNoArgs()
                     ->andReturn(new ArrayCollection([]))
                     ->getMock()
             )
             ->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 
@@ -160,24 +160,24 @@ final class KnowledgeExperienceTest extends QueryHandlerTestCase
 
         $role = m::mock(Role::class);
         $role
-            ->shouldReceive('getRole')
+            ->shouldReceive('getRole')->withNoArgs()
             ->once()
             ->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
 
         $user = m::mock(User::class);
         $user
-            ->shouldReceive('getRoles')
+            ->shouldReceive('getRoles')->withNoArgs()
             ->once()
             ->andReturn(new ArrayCollection([$role]));
 
         $identity = m::mock(IdentityInterface::class);
         $identity
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn($user);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 

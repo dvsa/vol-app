@@ -107,7 +107,7 @@ final class VirtualFileTest extends MockeryTestCase
             });
 
         $response = Mockery::mock(Response::class);
-        $response->expects('isOk')->andReturn(true);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
 
         $this->commandService
             ->shouldReceive('send')
@@ -139,7 +139,7 @@ final class VirtualFileTest extends MockeryTestCase
             ->andReturnUsing(fn($command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
 
         $response = Mockery::mock(Response::class);
-        $response->expects('isOk')->andReturn(true);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
 
         $this->commandService
             ->shouldReceive('send')
@@ -166,8 +166,8 @@ final class VirtualFileTest extends MockeryTestCase
             ->andReturnUsing(fn($command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
 
         $response = Mockery::mock(Response::class);
-        $response->expects('isOk')->andReturn(false);
-        $response->expects('getStatusCode')->andReturn(500);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getStatusCode')->withNoArgs()->andReturn(500);
 
         $this->commandService
             ->shouldReceive('send')
@@ -233,7 +233,7 @@ final class VirtualFileTest extends MockeryTestCase
             ->andReturnUsing(fn($command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
 
         $response = Mockery::mock(Response::class);
-        $response->expects('isOk')->andReturn(true);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
 
         $this->commandService
             ->shouldReceive('send')
@@ -285,8 +285,8 @@ final class VirtualFileTest extends MockeryTestCase
             ->andReturnUsing(fn($query) => Mockery::mock(\Dvsa\Olcs\Transfer\Query\QueryContainerInterface::class));
 
         $response = Mockery::mock(Response::class);
-        $response->expects('isOk')->andReturn(false);
-        $response->expects('getStatusCode')->andReturn(404);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getStatusCode')->withNoArgs()->andReturn(404);
 
         $this->queryService
             ->shouldReceive('send')

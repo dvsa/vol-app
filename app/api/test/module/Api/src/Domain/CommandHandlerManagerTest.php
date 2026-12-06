@@ -49,11 +49,11 @@ final class CommandHandlerManagerTest extends MockeryTestCase
     public function testHandleCommand(): void
     {
         $command = m::mock(CommandInterface::class)->makePartial();
-        $command->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
+        $command->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(CommandHandlerInterface::class);
         $mockService->expects('handleCommand')->with($command)->andReturn(['response']);
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
 
         $mockValidator = m::mock(HandlerInterface::class);
         $mockValidator->expects('isValid')->with($command)->andReturn(true);
@@ -67,13 +67,13 @@ final class CommandHandlerManagerTest extends MockeryTestCase
     public function testHandleCommandWithWrapped(): void
     {
         $command = m::mock(CommandInterface::class)->makePartial();
-        $command->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
+        $command->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn(['foo' => 'bar']);
 
         $wrapped = m::mock(CommandHandlerInterface::class);
-        $wrapped->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $wrapped->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
 
         $mockService = m::mock(TransactioningCommandHandler::class);
-        $mockService->expects('getWrapped')->andReturn($wrapped);
+        $mockService->expects('getWrapped')->withNoArgs()->andReturn($wrapped);
         $mockService->expects('handleCommand')->with($command)->andReturn(['response']);
 
         $mockValidator = m::mock(HandlerInterface::class);
@@ -90,11 +90,11 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $this->expectException(ForbiddenException::class);
 
         $command = m::mock(CommandInterface::class)->makePartial();
-        $command->shouldReceive('getArrayCopy')->twice()->andReturn(['foo' => 'bar']);
+        $command->shouldReceive('getArrayCopy')->withNoArgs()->twice()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(CommandHandlerInterface::class);
         $mockService->shouldReceive('handleCommand')->never();
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
 
         $mockValidator = m::mock(HandlerInterface::class);
         $mockValidator->expects('isValid')->with($command)->andReturn(false);
@@ -122,7 +122,7 @@ final class CommandHandlerManagerTest extends MockeryTestCase
 
         $mockService = m::mock(CommandHandlerInterface::class);
         $mockService->shouldReceive('handleCommand')->never();
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
 
         $mockValidator = m::mock(HandlerInterface::class);
         $mockValidator->shouldReceive('isValid')->with($command)->once()->andReturn(false);

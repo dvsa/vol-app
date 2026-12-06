@@ -29,7 +29,7 @@ final class UndertakingsTest extends AbstractLvaFormServiceTestCase
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $this->formHelper->expects('createForm')
+        $this->formHelper->expects('createForm')->with(\Lva\ApplicationUndertakings::class)
             ->andReturn($mockForm);
 
         $mockForm

@@ -27,7 +27,8 @@ final class GetListTest extends QueryHandlerTestCase
         $query = Query::create(['QUERY']);
 
         $presidingTcEntity = m::mock(PresidingTcEntity::class);
-        $presidingTcEntity->shouldReceive('serialize')->once()->andReturn('SERIALIZED');
+        $presidingTcEntity->shouldReceive('serialize')
+            ->with(['user' => ['contactDetails' => ['person']]])->once()->andReturn('SERIALIZED');
 
         $this->repoMap['PresidingTc']
             ->expects('fetchList')

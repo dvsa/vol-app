@@ -49,11 +49,11 @@ final class CreateNextPublicationTest extends AbstractCommandHandlerTestCase
         $publicationNo = 111;
 
         $publication = m::mock(PublicationEntity::class)->makePartial();
-        $publication->shouldReceive('getTrafficArea')->once()->andReturn($trafficAreaMock);
-        $publication->shouldReceive('getDocTemplate')->once()->andReturn($docTemplateMock);
-        $publication->shouldReceive('getNextPublicationDate')->once()->andReturn($nextPublicationDate);
-        $publication->shouldReceive('getPubType')->once()->andReturn($pubType);
-        $publication->shouldReceive('getPublicationNo')->once()->andReturn($publicationNo);
+        $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficAreaMock);
+        $publication->shouldReceive('getDocTemplate')->withNoArgs()->once()->andReturn($docTemplateMock);
+        $publication->shouldReceive('getNextPublicationDate')->withNoArgs()->once()->andReturn($nextPublicationDate);
+        $publication->shouldReceive('getPubType')->withNoArgs()->once()->andReturn($pubType);
+        $publication->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($publicationNo);
 
         $command = Cmd::create(['id' => $id]);
 

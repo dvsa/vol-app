@@ -72,7 +72,7 @@ final class CookieBannerListenerTest extends MockeryTestCase
     {
         $request = m::mock();
         $event = m::mock(MvcEvent::class);
-        $event->expects('getRequest')->andReturn($request);
+        $event->expects('getRequest')->withNoArgs()->andReturn($request);
         $this->sut->onRoute($event);
     }
 
@@ -83,8 +83,8 @@ final class CookieBannerListenerTest extends MockeryTestCase
         $routeParams = ['param1Name' => 'param1Value', 'param2Name' => 'param2Value'];
 
         $routeMatch = m::mock(RouteMatch::class);
-        $routeMatch->expects('getMatchedRouteName')->andReturn($routeName);
-        $routeMatch->expects('getParams')->andReturn($routeParams);
+        $routeMatch->expects('getMatchedRouteName')->withNoArgs()->andReturn($routeName);
+        $routeMatch->expects('getParams')->withNoArgs()->andReturn($routeParams);
 
         $this->urlHelper->expects('fromRoute')
             ->with($routeName, $routeParams, ['query' => ['acceptedAllCookiesConfirmation' => 'true']])
@@ -94,24 +94,24 @@ final class CookieBannerListenerTest extends MockeryTestCase
         $request->expects('getQuery')->with('acceptAllCookies')->andReturn('true');
 
         $setCookie = m::mock(SetCookie::class);
-        $this->acceptAllSetCookieGenerator->expects('generate')->andReturn($setCookie);
+        $this->acceptAllSetCookieGenerator->expects('generate')->withNoArgs()->andReturn($setCookie);
 
         $responseHeaders = m::mock(Headers::class);
         $responseHeaders->expects('addHeaderLine')->with('Location', $redirectUrl);
         $responseHeaders->expects('addHeader')->with($setCookie);
 
         $response = m::mock(Response::class);
-        $response->expects('getHeaders')
+        $response->expects('getHeaders')->withNoArgs()
             ->andReturns($responseHeaders)
             ->twice();
 
         $response->expects('setStatusCode')->with(302);
-        $response->expects('sendHeaders');
+        $response->expects('sendHeaders')->withNoArgs();
 
         $event = m::mock(MvcEvent::class);
-        $event->expects('getRequest')->andReturn($request);
-        $event->expects('getResponse')->andReturn($response);
-        $event->expects('getRouteMatch')->andReturn($routeMatch);
+        $event->expects('getRequest')->withNoArgs()->andReturn($request);
+        $event->expects('getResponse')->withNoArgs()->andReturn($response);
+        $event->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
 
         $this->sut->onRoute($event);
     }
@@ -123,8 +123,8 @@ final class CookieBannerListenerTest extends MockeryTestCase
         $routeParams = ['param1Name' => 'param1Value', 'param2Name' => 'param2Value'];
 
         $routeMatch = m::mock(RouteMatch::class);
-        $routeMatch->expects('getMatchedRouteName')->andReturn($routeName);
-        $routeMatch->expects('getParams')->andReturn($routeParams);
+        $routeMatch->expects('getMatchedRouteName')->withNoArgs()->andReturn($routeName);
+        $routeMatch->expects('getParams')->withNoArgs()->andReturn($routeParams);
 
         $this->urlHelper->expects('fromRoute')
             ->with($routeName, $routeParams, ['query' => ['rejectedAllCookiesConfirmation' => 'true']])
@@ -142,16 +142,16 @@ final class CookieBannerListenerTest extends MockeryTestCase
         $responseHeaders->expects('addHeader')->with($setCookie);
 
         $response = m::mock(Response::class);
-        $response->expects('getHeaders')
+        $response->expects('getHeaders')->withNoArgs()
             ->andReturns($responseHeaders)
             ->twice();
         $response->expects('setStatusCode')->with(302);
-        $response->expects('sendHeaders');
+        $response->expects('sendHeaders')->withNoArgs();
 
         $event = m::mock(MvcEvent::class);
-        $event->expects('getRequest')->andReturn($request);
-        $event->expects('getResponse')->andReturn($response);
-        $event->expects('getRouteMatch')->andReturn($routeMatch);
+        $event->expects('getRequest')->withNoArgs()->andReturn($request);
+        $event->expects('getResponse')->withNoArgs()->andReturn($response);
+        $event->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
 
         $this->sut->onRoute($event);
     }
@@ -164,11 +164,11 @@ final class CookieBannerListenerTest extends MockeryTestCase
         $request->expects('getQuery')->with('rejectedCookies')->andReturn(null);
 
         $routeMatch = m::mock(RouteMatch::class);
-        $routeMatch->expects('getParams')->andReturn([]);
+        $routeMatch->expects('getParams')->withNoArgs()->andReturn([]);
 
         $event = m::mock(MvcEvent::class);
-        $event->expects('getRequest')->andReturn($request);
-        $event->expects('getRouteMatch')->andReturn($routeMatch);
+        $event->expects('getRequest')->withNoArgs()->andReturn($request);
+        $event->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
 
         $container = m::mock(AbstractContainer::class);
         $container->expects('set')->with('confirmation');
@@ -188,11 +188,11 @@ final class CookieBannerListenerTest extends MockeryTestCase
         $request->expects('getQuery')->with('rejectedCookies')->andReturn(null);
 
         $routeMatch = m::mock(RouteMatch::class);
-        $routeMatch->expects('getParams')->andReturn([]);
+        $routeMatch->expects('getParams')->withNoArgs()->andReturn([]);
 
         $event = m::mock(MvcEvent::class);
-        $event->expects('getRequest')->andReturn($request);
-        $event->expects('getRouteMatch')->andReturn($routeMatch);
+        $event->expects('getRequest')->withNoArgs()->andReturn($request);
+        $event->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
 
         $this->bannerVisibilityProvider->expects('shouldDisplay')->with($event)->andReturn($bannerVisible);
 

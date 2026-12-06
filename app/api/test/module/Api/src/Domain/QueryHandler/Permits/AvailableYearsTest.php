@@ -36,31 +36,31 @@ final class AvailableYearsTest extends QueryHandlerTestCase
         $ips3Id = 60;
 
         $ips1 = m::mock(IrhpPermitStock::class);
-        $ips1->expects('getId')
+        $ips1->expects('getId')->withNoArgs()
             ->andReturn($ips1Id);
-        $ips1->expects('getValidityYear')
+        $ips1->expects('getValidityYear')->withNoArgs()
             ->andReturn(3030);
 
         $ips2 = m::mock(IrhpPermitStock::class);
-        $ips2->expects('getId')
+        $ips2->expects('getId')->withNoArgs()
             ->andReturn($ips2Id);
-        $ips2->expects('getValidityYear')
+        $ips2->expects('getValidityYear')->withNoArgs()
             ->andReturn(3031);
 
         $ips3 = m::mock(IrhpPermitStock::class);
-        $ips3->expects('getId')
+        $ips3->expects('getId')->withNoArgs()
             ->andReturn($ips3Id);
 
         $ipw1 = m::mock(IrhpPermitWindow::class);
-        $ipw1->expects('getIrhpPermitStock')
+        $ipw1->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($ips1);
 
         $ipw2 = m::mock(IrhpPermitWindow::class);
-        $ipw2->expects('getIrhpPermitStock')
+        $ipw2->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($ips2);
 
         $ipw3 = m::mock(IrhpPermitWindow::class);
-        $ipw3->expects('getIrhpPermitStock')
+        $ipw3->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($ips3);
 
         $irhpPermitWindows = [
@@ -111,23 +111,23 @@ final class AvailableYearsTest extends QueryHandlerTestCase
         $ips2Id = 40;
 
         $ips1 = m::mock(IrhpPermitStock::class);
-        $ips1->expects('getId')
+        $ips1->expects('getId')->withNoArgs()
             ->andReturn($ips1Id);
-        $ips1->expects('getValidityYear')
+        $ips1->expects('getValidityYear')->withNoArgs()
             ->andReturn(3030);
 
         $ips2 = m::mock(IrhpPermitStock::class);
-        $ips2->expects('getId')
+        $ips2->expects('getId')->withNoArgs()
             ->andReturn($ips2Id);
-        $ips2->expects('getValidityYear')
+        $ips2->expects('getValidityYear')->withNoArgs()
             ->andReturn(3031);
 
         $ipw1 = m::mock(IrhpPermitWindow::class);
-        $ipw1->expects('getIrhpPermitStock')
+        $ipw1->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($ips1);
 
         $ipw2 = m::mock(IrhpPermitWindow::class);
-        $ipw2->expects('getIrhpPermitStock')
+        $ipw2->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($ips2);
 
         $irhpPermitWindows =

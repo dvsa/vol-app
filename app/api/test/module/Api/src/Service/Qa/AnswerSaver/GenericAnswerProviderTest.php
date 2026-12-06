@@ -26,9 +26,9 @@ final class GenericAnswerProviderTest extends MockeryTestCase
         $qaEntityCamelCaseEntityName = 'EntityName';
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->expects('getId')
+        $qaEntity->expects('getId')->withNoArgs()
             ->andReturn($qaEntityId);
-        $qaEntity->expects('getCamelCaseEntityName')
+        $qaEntity->expects('getCamelCaseEntityName')->withNoArgs()
             ->andReturn($qaEntityCamelCaseEntityName);
 
         $qaContext = m::mock(QaContext::class);

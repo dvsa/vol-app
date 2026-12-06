@@ -71,18 +71,18 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $decision->setId(TmCaseDecisionEntity::DECISION_DECLARE_UNFIT);
 
         $task = m::mock(Task::class);
-        $task->expects('getActionDate')
+        $task->expects('getActionDate')->withNoArgs()
             ->andReturn('01-05-2005')
             ->shouldReceive('setActionDate')
             ->with($data['unfitnessStartDate'])->once()
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($taskId);
 
         $transportManager = m::mock(TransportManager::class)->makePartial();
         $transportManager->setId($transportManagerId);
 
         $case = m::mock(Cases::class);
-        $case->shouldReceive('getTransportManager')
+        $case->shouldReceive('getTransportManager')->withNoArgs()
             ->once()
             ->andReturn($transportManager);
 
@@ -93,7 +93,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $tmCaseDecision->shouldReceive('update')
             ->once()
             ->andReturnSelf();
-        $tmCaseDecision->shouldReceive('getCase')
+        $tmCaseDecision->shouldReceive('getCase')->withNoArgs()
             ->once()
             ->andReturn($case);
 
@@ -156,7 +156,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $transportManager->setId($transportManagerId);
 
         $case = m::mock(Cases::class);
-        $case->shouldReceive('getTransportManager')
+        $case->shouldReceive('getTransportManager')->withNoArgs()
             ->once()
             ->andReturn($transportManager);
 
@@ -164,7 +164,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $tmCaseDecision = m::mock(TmCaseDecisionEntity::class)->makePartial();
         $tmCaseDecision->setId(111);
         $tmCaseDecision->setDecision($decision);
-        $tmCaseDecision->shouldReceive('getCase')
+        $tmCaseDecision->shouldReceive('getCase')->withNoArgs()
             ->once()
             ->andReturn($case);
 

@@ -33,7 +33,7 @@ final class LogErrorTest extends TestCase
         $mockHelper = m::mock(LogException::class);
 
         $mockRequestId = m::mock(RequestId::class);
-        $mockRequestId->shouldReceive('getIdentifier')->once()->andReturn('IDENTIFIER');
+        $mockRequestId->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn('IDENTIFIER');
 
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->expects('get')->with(LogException::class)->andReturn($mockHelper);

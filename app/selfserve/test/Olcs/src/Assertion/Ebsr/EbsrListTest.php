@@ -33,10 +33,10 @@ final class EbsrListTest extends MockeryTestCase
         bool $expected
     ): void {
         $currentUser = m::mock(User::class)->makePartial();
-        $currentUser->expects('getUserType')->andReturn($userType);
-        $currentUser->shouldReceive('getUserData')->andReturn($userData);
+        $currentUser->expects('getUserType')->withNoArgs()->andReturn($userType);
+        $currentUser->shouldReceive('getUserData')->withNoArgs()->andReturn($userData);
 
-        $this->auth->expects('getIdentity')->andReturn($currentUser);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($currentUser);
 
         $this->assertEquals($expected, $this->sut->assert($this->auth));
     }

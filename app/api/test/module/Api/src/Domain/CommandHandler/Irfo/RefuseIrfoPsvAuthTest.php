@@ -89,7 +89,7 @@ final class RefuseIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('refuse')
             ->once()
             ->with($this->refData[IrfoPsvAuthEntity::STATUS_REFUSED])
-            ->shouldReceive('getId')->twice()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id);
 
         $this->repoMap['IrfoPsvAuth']

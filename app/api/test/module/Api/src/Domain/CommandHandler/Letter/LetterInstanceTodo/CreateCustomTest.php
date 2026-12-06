@@ -87,7 +87,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
 
     public function testCannotAddACustomTodoToAStandardIssue(): void
     {
-        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->andReturn($this->issueOnLetter(false));
+        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)->andReturn($this->issueOnLetter(false));
         $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->never();
 
         $this->expectException(ValidationException::class);
@@ -96,7 +96,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
 
     public function testCannotChangeASentLetter(): void
     {
-        $this->repoMap['LetterInstanceIssue']->expects('fetchById')
+        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)
             ->andReturn($this->issueOnLetter(true, LetterInstance::STATUS_SENT));
         $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->never();
 
@@ -119,7 +119,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
         $letter->addLetterInstanceIssue($later);
         $laterTodo = $this->libraryTodoOn($later, 6, 0);
 
-        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)->andReturn($issue);
         $saved = null;
         $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once()->andReturnUsing(
             function (LetterInstanceTodo $todo) use (&$saved): void {
@@ -165,7 +165,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
         $issue->addLetterInstanceTodo($edited);
         $letter->addLetterInstanceTodo($edited);
 
-        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)->andReturn($issue);
         $saved = null;
         $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once()->andReturnUsing(
             function (LetterInstanceTodo $todo) use (&$saved): void {
@@ -189,7 +189,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
     public function testAddingToAPreparedLetterTakesItBackToDraft(): void
     {
         $issue = $this->issueOnLetter(true, LetterInstance::STATUS_READY);
-        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)->andReturn($issue);
         $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once();
 
         $this->sut->handleCommand(Cmd::create(['letterInstanceIssue' => 10]));
@@ -200,7 +200,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
     public function testAddingToADraftWritesTheLetterRowToo(): void
     {
         $issue = $this->issueOnLetter(true);
-        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)->andReturn($issue);
         $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once();
 
         $this->sut->handleCommand(Cmd::create(['letterInstanceIssue' => 10]));
@@ -210,7 +210,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
 
     public function testAClashWithAnotherChangeToTheLetterSaysSo(): void
     {
-        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->andReturn($this->issueOnLetter(true));
+        $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)->andReturn($this->issueOnLetter(true));
         $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once()->andThrow(self::clash());
 
         $this->expectClashMessage();

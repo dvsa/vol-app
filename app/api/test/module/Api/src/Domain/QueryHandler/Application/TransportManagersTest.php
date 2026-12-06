@@ -36,22 +36,22 @@ final class TransportManagersTest extends QueryHandlerTestCase
         $query = Query::create(['id' => $applicationId]);
 
         $application = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($applicationId)
             ->twice()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('licType')
                     ->once()
                     ->getMock()
             )
             ->twice()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
                     ->getMock()

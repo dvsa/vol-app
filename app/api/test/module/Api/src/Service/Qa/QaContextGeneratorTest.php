@@ -66,7 +66,7 @@ final class QaContextGeneratorTest extends MockeryTestCase
         $applicationPathId = 44;
 
         $applicationPath = m::mock(ApplicationPath::class);
-        $applicationPath->expects('getId')
+        $applicationPath->expects('getId')->withNoArgs()
             ->andReturn($applicationPathId);
 
         $this->qaEntity->expects('isApplicationPathEnabled')
@@ -147,7 +147,7 @@ final class QaContextGeneratorTest extends MockeryTestCase
         $applicationPathId = 44;
 
         $applicationPath = m::mock(ApplicationPath::class);
-        $applicationPath->expects('getId')
+        $applicationPath->expects('getId')->withNoArgs()
             ->andReturn($applicationPathId);
 
         $previousApplicationStep = m::mock(ApplicationStep::class);

@@ -37,7 +37,7 @@ final class VenueBundleTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['address'])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();

@@ -36,7 +36,7 @@ trait ControllerTestTrait
         }
 
         $this->sut
-            ->shouldReceive('getRequest')
+            ->shouldReceive('getRequest')->withNoArgs()
             ->andReturn($this->request);
     }
 
@@ -147,9 +147,9 @@ trait ControllerTestTrait
         int $times = 1
     ): void {
         $response = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn($ok)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($result)
             ->getMock();
 

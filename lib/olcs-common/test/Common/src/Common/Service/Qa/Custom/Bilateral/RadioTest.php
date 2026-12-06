@@ -28,7 +28,7 @@ final class RadioTest extends MockeryTestCase
             ],
         ];
 
-        $radio->expects('callParentGetInputSpecification')
+        $radio->expects('callParentGetInputSpecification')->withNoArgs()
             ->andReturn($parentInputSpecification);
 
         $expectedInputSpecification = [

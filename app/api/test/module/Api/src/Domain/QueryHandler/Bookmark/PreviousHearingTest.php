@@ -38,7 +38,7 @@ final class PreviousHearingTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();

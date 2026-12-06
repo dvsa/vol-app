@@ -50,7 +50,7 @@ final class XmlControllerTest extends TestCase
         $result = new Result();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('xmlAccepted')->andReturn($validResponse);
+        $mockResponse->expects('xmlAccepted')->withNoArgs()->andReturn($validResponse);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($command);
@@ -76,7 +76,7 @@ final class XmlControllerTest extends TestCase
         $command = m::mock(CommandInterface::class);
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('xmlBadRequest')->andReturn($badRequestResponse);
+        $mockResponse->expects('xmlBadRequest')->withNoArgs()->andReturn($badRequestResponse);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($command);

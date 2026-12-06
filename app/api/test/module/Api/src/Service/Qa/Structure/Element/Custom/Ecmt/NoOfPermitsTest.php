@@ -31,7 +31,7 @@ final class NoOfPermitsTest extends MockeryTestCase
         ];
 
         $emissionsCategory1 = m::mock(EmissionsCategory::class);
-        $emissionsCategory1->expects('getRepresentation')
+        $emissionsCategory1->expects('getRepresentation')->withNoArgs()
             ->andReturn($emissionsCategory1Representation);
 
         $emissionsCategory2Representation = [
@@ -41,7 +41,7 @@ final class NoOfPermitsTest extends MockeryTestCase
         ];
 
         $emissionsCategory2 = m::mock(EmissionsCategory::class);
-        $emissionsCategory2->expects('getRepresentation')
+        $emissionsCategory2->expects('getRepresentation')->withNoArgs()
             ->andReturn($emissionsCategory2Representation);
 
         $noOfPermits = new NoOfPermits($maxCanApplyFor, $maxPermitted, $applicationFee, $issueFee, $skipAvailabilityValidation);

@@ -87,7 +87,7 @@ final class ResetIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth->shouldReceive('reset')
             ->once()
             ->with($this->refData[$newStatus])
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')

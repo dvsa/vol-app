@@ -65,7 +65,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $oc = $this->mapReference(OperatingCentre::class, 1);
         $application = $this->mapReference(Application::class, 11);
 
-        $application->expects('isUnderConsideration')->andReturn(false);
+        $application->expects('isUnderConsideration')->withNoArgs()->andReturn(false);
 
         $data = [
             'operatingCentre' => $oc,
@@ -89,7 +89,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $oc = $this->mapReference(OperatingCentre::class, 1);
         $application = $this->mapReference(Application::class, 11);
 
-        $application->expects('isUnderConsideration')->andReturn(true);
+        $application->expects('isUnderConsideration')->withNoArgs()->andReturn(true);
 
         $data = [
             'operatingCentre' => $oc,

@@ -55,7 +55,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
         ];
 
         $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->expects('getValidators')->andReturn($validators);
+        $validatorChain->expects('getValidators')->withNoArgs()->andReturn($validators);
         $rowsInput = m::mock(Input::class);
         $rowsInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 

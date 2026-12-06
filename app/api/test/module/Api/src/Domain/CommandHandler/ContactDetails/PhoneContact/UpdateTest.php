@@ -58,7 +58,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setPhoneContactType')->once()->with($mockPhoneContactTypeEntity)->andReturnSelf()
             ->shouldReceive('setContactDetails')->once()->with($mockContactDetailsEntity)->andReturnSelf()
             ->shouldReceive('setPhoneNumber')->once()->with('unit_PhoneNr')->andReturnSelf()
-            ->shouldReceive('getId')->once()->andReturn($id)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn($id)
             ->getMock();
 
         $this->repoMap['PhoneContact']

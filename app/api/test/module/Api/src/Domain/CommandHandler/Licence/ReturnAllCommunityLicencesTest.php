@@ -51,7 +51,7 @@ final class ReturnAllCommunityLicencesTest extends AbstractCommandHandlerTestCas
         $command = Cmd::create($data);
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getId')->andReturn(608);
+        $licence->expects('getId')->withNoArgs()->andReturn(608);
         $this->expectedLicenceCacheClear($licence);
 
         $this->repoMap['Licence']->expects('fetchById')

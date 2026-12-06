@@ -16,7 +16,7 @@ final class AbstractServiceManagerFactoryTest extends MockeryTestCase
     public function testInvoke(): void
     {
         $mockSl = m::mock(ContainerInterface::class)
-            ->expects('get')
+            ->expects('get')->with('config')
             ->andReturnUsing(
                 function ($class) {
                     $map = [

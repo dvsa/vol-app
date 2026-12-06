@@ -95,13 +95,13 @@ final class UpdateDecisionTest extends AbstractCommandHandlerTestCase
 
         $hearing1 = m::mock(PiHearingEntity::class);
         $lastHearing = m::mock(PiHearingEntity::class);
-        $lastHearing->expects('getId')->andReturn($hearingId);
+        $lastHearing->expects('getId')->withNoArgs()->andReturn($hearingId);
 
         $hearings = new ArrayCollection([$hearing1, $lastHearing]);
 
         /** @var PiEntity $pi */
         $pi = m::mock(PiEntity::class)->makePartial();
-        $pi->shouldReceive('getPiHearings')->twice()->andReturn($hearings);
+        $pi->shouldReceive('getPiHearings')->withNoArgs()->twice()->andReturn($hearings);
 
         $this->repoMap['Pi']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
@@ -168,7 +168,7 @@ final class UpdateDecisionTest extends AbstractCommandHandlerTestCase
 
         /** @var PiEntity $pi */
         $pi = m::mock(PiEntity::class)->makePartial();
-        $pi->expects('getPiHearings')->andReturn([]);
+        $pi->expects('getPiHearings')->withNoArgs()->andReturn([]);
 
         $this->repoMap['Pi']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)

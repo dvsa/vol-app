@@ -63,7 +63,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getSerialNoPrefixFromTrafficArea')
+            ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()
             ->getMock();
@@ -78,7 +78,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
         $communityLic = null;
 
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchOfficeCopy')
+            ->shouldReceive('fetchOfficeCopy')->with(1)
             ->andReturn(null)
             ->once()
             ->shouldReceive('save')
@@ -131,7 +131,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchOfficeCopy')
+            ->shouldReceive('fetchOfficeCopy')->with(1)
             ->andReturn('officeCopy')
             ->once();
 

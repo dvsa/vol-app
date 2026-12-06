@@ -127,7 +127,7 @@ final class TransportManagerLicenceTest extends RepositoryTestCase
     public function testFetchForResponsibilities(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchForResponsibilities(1));
 

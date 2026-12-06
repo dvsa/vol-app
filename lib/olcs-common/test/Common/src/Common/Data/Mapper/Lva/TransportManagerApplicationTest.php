@@ -49,7 +49,8 @@ final class TransportManagerApplicationTest extends MockeryTestCase
 
         $translationHelper->shouldReceive(
             'translateReplace'
-        )->twice()->andReturn('__TEST__');
+        )
+            ->with('markup-lva-tmverify-details-checkanswer-answer-address', ['country' => '__TEST__'])->twice()->andReturn('__TEST__');
         $translationHelper->shouldReceive(
             'translate'
         )->times(23)->andReturn('__TEST__');

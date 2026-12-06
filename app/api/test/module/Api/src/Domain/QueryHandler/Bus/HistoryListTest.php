@@ -33,10 +33,11 @@ final class HistoryListTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRecord = m::mock();
-        $mockRecord->expects('serialize')->andReturn(['foo' => 'bar']);
+        $mockRecord->expects('serialize')
+            ->with([0 => 'eventHistoryType', 'user' => ['contactDetails' => ['person']]])->andReturn(['foo' => 'bar']);
 
         $this->repoMap['BusRegHistory']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchList')
             ->once()

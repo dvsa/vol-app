@@ -62,8 +62,8 @@ final class FinancialEvidenceTest extends TestCase
         $this->applicationRepo = m::mock(ApplicationRepo::class);
         $this->analysisRepo = m::mock(DocumentAnalysisRepo::class);
 
-        $this->applicationRepo->shouldReceive('getCategoryReference')->andReturn('cat-ref');
-        $this->applicationRepo->shouldReceive('getSubCategoryReference')->andReturn('subcat-ref');
+        $this->applicationRepo->shouldReceive('getCategoryReference')->with(9)->andReturn('cat-ref');
+        $this->applicationRepo->shouldReceive('getSubCategoryReference')->with(13)->andReturn('subcat-ref');
 
         $profileBuilder = m::mock(ApplicantProfileBuilder::class);
         $profileBuilder->shouldReceive('build')->andReturn(self::PROFILE);
@@ -232,7 +232,7 @@ final class FinancialEvidenceTest extends TestCase
     public function testUsesTheDocumentNamedByTheCommandWhenSupplied(): void
     {
         $application = m::mock(Application::class);
-        $application->expects('getId')->andReturn(self::APPLICATION_ID);
+        $application->expects('getId')->withNoArgs()->andReturn(self::APPLICATION_ID);
         $application->shouldNotReceive('getApplicationDocuments');
 
         $this->applicationRepo->shouldReceive('fetchById')
@@ -265,7 +265,7 @@ final class FinancialEvidenceTest extends TestCase
         );
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getId')->andReturn(self::APPLICATION_ID);
+        $application->shouldReceive('getId')->withNoArgs()->andReturn(self::APPLICATION_ID);
         $application->shouldReceive('getApplicationDocuments')
             ->with('cat-ref', 'subcat-ref')
             ->once()
@@ -282,8 +282,8 @@ final class FinancialEvidenceTest extends TestCase
     private function mockDocument(int $id, string $identifier): m\MockInterface
     {
         $document = m::mock(Document::class);
-        $document->shouldReceive('getId')->andReturn($id);
-        $document->shouldReceive('getIdentifier')->andReturn($identifier);
+        $document->shouldReceive('getId')->withNoArgs()->andReturn($id);
+        $document->shouldReceive('getIdentifier')->withNoArgs()->andReturn($identifier);
 
         return $document;
     }
@@ -295,7 +295,7 @@ final class FinancialEvidenceTest extends TestCase
     {
         foreach ($documentIds as $documentId) {
             $analysis = m::mock(DocumentAnalysis::class);
-            $analysis->expects('getId')->andReturn($documentId * 10);
+            $analysis->expects('getId')->withNoArgs()->andReturn($documentId * 10);
 
             $this->analysisRepo->shouldReceive('createPending')
                 ->once()

@@ -15,7 +15,7 @@ final class VehiclePlatedWeightTest extends MockeryTestCase
     {
         /** @var VehiclePlatedWeight $sut */
         $sut = m::mock(VehiclePlatedWeight::class)->makePartial()
-            ->shouldReceive('getName')->once()->andReturn('unit_Name')
+            ->shouldReceive('getName')->withNoArgs()->once()->andReturn('unit_Name')
             ->getMock();
 
         $actual = $sut->getInputSpecification();

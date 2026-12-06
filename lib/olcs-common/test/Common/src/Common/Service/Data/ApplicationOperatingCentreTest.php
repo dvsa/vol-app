@@ -35,7 +35,7 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
     {
         $id = 1;
 
-        $this->applicationDataService->shouldReceive('getId')
+        $this->applicationDataService->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($id);
 
@@ -67,7 +67,7 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 
         $id = 1;
 
-        $this->applicationDataService->shouldReceive('getId')->twice()
+        $this->applicationDataService->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id)
             ->shouldReceive('fetchOperatingCentreData')
             ->with($id)->once()
@@ -103,7 +103,7 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 
         $id = 1;
 
-        $this->applicationDataService->shouldReceive('getId')->twice()
+        $this->applicationDataService->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id)
             ->shouldReceive('fetchOperatingCentreData')
             ->with($id)->once()

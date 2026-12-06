@@ -34,7 +34,7 @@ final class RadioTest extends MockeryTestCase
         $notSelectedMessageTranslateableTextRepresentation = ['notSelectedMessageTranslateableTextRepresentation'];
 
         $notSelectedMessageTranslateableText = m::mock(TranslateableText::class);
-        $notSelectedMessageTranslateableText->expects('getRepresentation')
+        $notSelectedMessageTranslateableText->expects('getRepresentation')->withNoArgs()
             ->andReturn($notSelectedMessageTranslateableTextRepresentation);
 
         $radio = new Radio(

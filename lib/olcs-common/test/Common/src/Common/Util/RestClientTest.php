@@ -340,7 +340,7 @@ final class RestClientTest extends m\Adapter\Phpunit\MockeryTestCase
         $client->expects($this->once())
             ->method('getRequest')
             ->willReturn($request);
-        $request->expects('getQuery')->andReturn($parameters);
+        $request->expects('getQuery')->withNoArgs()->andReturn($parameters);
         $parameters->expects('fromArray')
             ->with(['id' => 7]);
 

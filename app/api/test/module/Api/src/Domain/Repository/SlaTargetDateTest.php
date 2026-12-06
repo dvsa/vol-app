@@ -22,7 +22,7 @@ final class SlaTargetDateTest extends RepositoryTestCase
     public function testFetchUsingEntityIdAndType(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('foobar');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('foobar');
 
         $this->assertSame('foobar', $this->sut->fetchUsingEntityIdAndType('document', 100));
 
@@ -55,8 +55,8 @@ final class SlaTargetDateTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getEntityType')->andReturn('document');
-        $query->expects('getEntityId')->andReturn(100);
+        $query->expects('getEntityType')->withNoArgs()->andReturn('document');
+        $query->expects('getEntityId')->withNoArgs()->andReturn(100);
 
         $this->sut->applyListFilters($qb, $query);
 

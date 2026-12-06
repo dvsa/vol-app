@@ -68,7 +68,7 @@ final class GetDetailsTest extends QueryHandlerTestCase
         $tma->setTransportManager($tm);
         $tma->setOtherLicences([$tmaOl]);
 
-        $mockUser = m::mock()->expects('getTransportManager')->andReturn($tm)->getMock();
+        $mockUser = m::mock()->expects('getTransportManager')->withNoArgs()->andReturn($tm)->getMock();
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchDetails')->with(32)->once()->andReturn($tma);
 
@@ -88,7 +88,7 @@ final class GetDetailsTest extends QueryHandlerTestCase
         $this->repoMap['TmEmployment']->shouldReceive('fetchByTransportManager')->with(213)->once();
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableGdsVerifySignatures')
+            ->shouldReceive('getDisableGdsVerifySignatures')->withNoArgs()
             ->once()
             ->andReturn('disable gds verify signatures value');
 

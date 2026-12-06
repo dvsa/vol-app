@@ -45,33 +45,34 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
     public function testHandleCommand(): void
     {
         $mockTeam = m::mock(Team::class);
-        $mockTeam->expects('getId')->andReturn(123);
+        $mockTeam->expects('getId')->withNoArgs()->andReturn(123);
 
         $mockUser = m::mock(User::class);
-        $mockUser->expects('getId')->andReturn(291);
-        $mockUser->expects('getTeam')->andReturn($mockTeam)->getMock();
+        $mockUser->expects('getId')->withNoArgs()->andReturn(291);
+        $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam)->getMock();
 
-        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')->andReturn($mockUser)->getMock();
+        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')
+            ->withNoArgs()->andReturn($mockUser)->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->withNoArgs()
             ->andReturn($mockIdentity);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->expects('getEmailAddress')->andReturn('someEmail@email.com');
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn('someEmail@email.com');
 
         $organisation = m::mock(Organisation::class);
-        $organisation->expects('getAdminOrganisationUsers')->andReturn(new ArrayCollection([]));
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn(new ArrayCollection([]));
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getTranslateToWelsh')->andReturn(true);
-        $licence->expects('getOrganisation')->andReturn($organisation);
-        $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
+        $licence->expects('getTranslateToWelsh')->withNoArgs()->andReturn(true);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($contactDetails);
 
         $document = m::mock(Document::class);
-        $document->expects('getDescription')->andReturn('Test Document');
+        $document->expects('getDescription')->withNoArgs()->andReturn('Test Document');
 
-        $this->repoMap['Licence']->expects('fetchById')->andReturn($licence);
-        $this->repoMap['Document']->expects('fetchById')->andReturn($document);
+        $this->repoMap['Licence']->expects('fetchById')->with(7)->andReturn($licence);
+        $this->repoMap['Document']->expects('fetchById')->with(10)->andReturn($document);
 
         $expectedTaskData = [
             'category' => Category::CATEGORY_COMPLIANCE,
@@ -149,34 +150,35 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandWithEmails(): void
     {
         $mockTeam = m::mock(Team::class);
-        $mockTeam->expects('getId')->andReturn(123);
+        $mockTeam->expects('getId')->withNoArgs()->andReturn(123);
 
         $mockUser = m::mock(User::class);
-        $mockUser->expects('getId')->andReturn(291);
-        $mockUser->expects('getTeam')->andReturn($mockTeam)->getMock();
+        $mockUser->expects('getId')->withNoArgs()->andReturn(291);
+        $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam)->getMock();
 
-        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')->andReturn($mockUser)->getMock();
+        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')
+            ->withNoArgs()->andReturn($mockUser)->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->withNoArgs()
             ->andReturn($mockIdentity);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->expects('getEmailAddress')->andReturn('someEmail@email.com');
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn('someEmail@email.com');
 
         $mockUsers = array_map(
             static function ($emailAddress) {
                 $mockUserCD = m::Mock(ContactDetails::class)
-                    ->expects('getEmailAddress')
+                    ->expects('getEmailAddress')->withNoArgs()
                     ->andReturn($emailAddress)
                     ->getMock();
 
                 $mockUser = m::Mock(User::class)
-                    ->expects('getContactDetails')
+                    ->expects('getContactDetails')->withNoArgs()
                     ->andReturn($mockUserCD)
                     ->getMock();
 
                 return m::Mock(OrganisationUser::class)
-                    ->expects('getUser')
+                    ->expects('getUser')->withNoArgs()
                     ->andReturn($mockUser)
                     ->getMock();
             },
@@ -184,18 +186,18 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         );
 
         $organisation = m::mock(Organisation::class);
-        $organisation->expects('getAdminOrganisationUsers')->andReturn(new ArrayCollection($mockUsers));
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn(new ArrayCollection($mockUsers));
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getTranslateToWelsh')->andReturn(true);
-        $licence->expects('getOrganisation')->andReturn($organisation);
-        $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
+        $licence->expects('getTranslateToWelsh')->withNoArgs()->andReturn(true);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($contactDetails);
 
         $document = m::mock(Document::class);
-        $document->expects('getDescription')->andReturn('Test Document');
+        $document->expects('getDescription')->withNoArgs()->andReturn('Test Document');
 
-        $this->repoMap['Licence']->expects('fetchById')->andReturn($licence);
-        $this->repoMap['Document']->expects('fetchById')->andReturn($document);
+        $this->repoMap['Licence']->expects('fetchById')->with(7)->andReturn($licence);
+        $this->repoMap['Document']->expects('fetchById')->with(10)->andReturn($document);
 
         $expectedTaskData = [
             'category' => Category::CATEGORY_COMPLIANCE,
@@ -270,33 +272,34 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandNoEmails(): void
     {
         $mockTeam = m::mock(Team::class);
-        $mockTeam->expects('getId')->andReturn(123);
+        $mockTeam->expects('getId')->withNoArgs()->andReturn(123);
 
         $mockUser = m::mock(User::class);
-        $mockUser->expects('getId')->andReturn(291);
-        $mockUser->expects('getTeam')->andReturn($mockTeam)->getMock();
+        $mockUser->expects('getId')->withNoArgs()->andReturn(291);
+        $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam)->getMock();
 
-        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')->andReturn($mockUser)->getMock();
+        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')
+            ->withNoArgs()->andReturn($mockUser)->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->withNoArgs()
             ->andReturn($mockIdentity);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->expects('getEmailAddress')->andReturn(null);
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn(null);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->expects('getAdminOrganisationUsers')->andReturn(new ArrayCollection([]));
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn(new ArrayCollection([]));
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getTranslateToWelsh')->andReturn(true);
-        $licence->expects('getOrganisation')->andReturn($organisation);
-        $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
+        $licence->expects('getTranslateToWelsh')->withNoArgs()->andReturn(true);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($contactDetails);
 
         $document = m::mock(Document::class);
-        $document->expects('getDescription')->andReturn('Test Document');
+        $document->expects('getDescription')->withNoArgs()->andReturn('Test Document');
 
-        $this->repoMap['Licence']->expects('fetchById')->andReturn($licence);
-        $this->repoMap['Document']->expects('fetchById')->andReturn($document);
+        $this->repoMap['Licence']->expects('fetchById')->with(7)->andReturn($licence);
+        $this->repoMap['Document']->expects('fetchById')->with(10)->andReturn($document);
 
         $expectedTaskData = [
             'category' => Category::CATEGORY_COMPLIANCE,
@@ -369,33 +372,34 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandUnregisteredUser(): void
     {
         $mockTeam = m::mock(Team::class);
-        $mockTeam->expects('getId')->andReturn(123);
+        $mockTeam->expects('getId')->withNoArgs()->andReturn(123);
 
         $mockUser = m::mock(User::class);
-        $mockUser->expects('getId')->andReturn(291);
-        $mockUser->expects('getTeam')->andReturn($mockTeam)->getMock();
+        $mockUser->expects('getId')->withNoArgs()->andReturn(291);
+        $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam)->getMock();
 
-        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')->andReturn($mockUser)->getMock();
+        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')
+            ->withNoArgs()->andReturn($mockUser)->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->withNoArgs()
             ->andReturn($mockIdentity);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->expects('getEmailAddress')->andReturn('someEmail@email.com');
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn('someEmail@email.com');
 
         $organisation = m::mock(Organisation::class);
-        $organisation->expects('getAdminOrganisationUsers')->andReturn(new ArrayCollection([]));
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn(new ArrayCollection([]));
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getTranslateToWelsh')->andReturn(true);
-        $licence->expects('getOrganisation')->andReturn($organisation);
-        $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
+        $licence->expects('getTranslateToWelsh')->withNoArgs()->andReturn(true);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($contactDetails);
 
         $document = m::mock(Document::class);
-        $document->expects('getDescription')->andReturn('Test Document');
+        $document->expects('getDescription')->withNoArgs()->andReturn('Test Document');
 
-        $this->repoMap['Licence']->expects('fetchById')->andReturn($licence);
-        $this->repoMap['Document']->expects('fetchById')->andReturn($document);
+        $this->repoMap['Licence']->expects('fetchById')->with(7)->andReturn($licence);
+        $this->repoMap['Document']->expects('fetchById')->with(10)->andReturn($document);
 
         $expectedTaskData = [
             'category' => Category::CATEGORY_COMPLIANCE,

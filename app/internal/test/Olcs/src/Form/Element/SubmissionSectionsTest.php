@@ -45,7 +45,8 @@ final class SubmissionSectionsTest extends TestCase
 
         $mockMultiCheckbox = m::mock(\Laminas\Form\Element\MultiCheckbox::class);
         $mockMultiCheckbox->expects('setValue')->with(m::type('array'));
-        $mockMultiCheckbox->shouldReceive('getValueOptions')->andReturn(['operating-centres' => 'Operating centres']);
+        $mockMultiCheckbox->shouldReceive('getValueOptions')
+            ->withNoArgs()->andReturn(['operating-centres' => 'Operating centres']);
         $mockMultiCheckbox->shouldReceive('setValueOptions');
 
         $sut->setSections($mockMultiCheckbox);
@@ -103,14 +104,14 @@ final class SubmissionSectionsTest extends TestCase
 
         $mockTm = m::mock(\Laminas\Form\Element\Hidden::class);
         $mockTm->expects('setName')->with($name . '[transportManager]');
-        $mockTm->expects('getValue')->andReturnNull();
+        $mockTm->expects('getValue')->withNoArgs()->andReturnNull();
 
         $sut->setTransportManager($mockTm);
 
         $mockMultiCheckbox = m::mock(\Laminas\Form\Element\MultiCheckbox::class);
         $mockMultiCheckbox->expects(
             'getValueOptions'
-        )->andReturn(
+        )->withNoArgs()->andReturn(
             [
                 'case-summary' => 'Case Summary',
                 'introduction' => 'Case Introduction',
@@ -158,14 +159,14 @@ final class SubmissionSectionsTest extends TestCase
 
         $mockTm = m::mock(\Laminas\Form\Element\Hidden::class);
         $mockTm->expects('setName')->with($name . '[transportManager]');
-        $mockTm->expects('getValue')->andReturn($transportManagerId);
+        $mockTm->expects('getValue')->withNoArgs()->andReturn($transportManagerId);
 
         $sut->setTransportManager($mockTm);
 
         $mockMultiCheckbox = m::mock(\Laminas\Form\Element\MultiCheckbox::class);
         $mockMultiCheckbox->expects(
             'getValueOptions'
-        )->andReturn(
+        )->withNoArgs()->andReturn(
             [
                 'case-summary' => 'Case Summary',
                 'introduction' => 'Case Introduction',
@@ -174,7 +175,8 @@ final class SubmissionSectionsTest extends TestCase
                 'outstanding-applications' => 'Outstanding applications'
             ]
         );
-        $mockMultiCheckbox->expects('setValueOptions');
+        $mockMultiCheckbox->expects('setValueOptions')
+            ->with(['case-outline' => ['label' => 'Cases', 'selected' => 'selected', 'disabled' => true]]);
         $mockMultiCheckbox->expects('setOptions')->with(['label_position' => 'append']);
         $mockMultiCheckbox->expects('setName')->with($name . '[sections]');
 

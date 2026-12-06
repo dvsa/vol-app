@@ -52,7 +52,7 @@ final class UnrestrictedWithLowestStartNumberProviderTest extends MockeryTestCas
     private function createMockRange(mixed $countryIds, mixed $fromNo): array
     {
         $rangeEntity = m::mock(IrhpPermitRange::class);
-        $rangeEntity->shouldReceive('getFromNo')
+        $rangeEntity->shouldReceive('getFromNo')->withNoArgs()
             ->andReturn($fromNo);
 
         return [

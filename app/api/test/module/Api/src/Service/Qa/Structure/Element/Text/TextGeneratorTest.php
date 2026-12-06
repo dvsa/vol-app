@@ -65,7 +65,7 @@ final class TextGeneratorTest extends MockeryTestCase
         $this->applicationStepEntity = m::mock(ApplicationStepEntity::class);
 
         $this->elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $this->elementGeneratorContext->expects('getApplicationStepEntity')
+        $this->elementGeneratorContext->expects('getApplicationStepEntity')->withNoArgs()
             ->andReturn($this->applicationStepEntity);
         $this->elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
@@ -102,7 +102,7 @@ final class TextGeneratorTest extends MockeryTestCase
             'label' => $this->labelOption
         ];
 
-        $this->applicationStepEntity->expects('getDecodedOptionSource')
+        $this->applicationStepEntity->expects('getDecodedOptionSource')->withNoArgs()
             ->andReturn($decodedOptionSource);
 
         $this->assertSame(
@@ -121,7 +121,7 @@ final class TextGeneratorTest extends MockeryTestCase
             'label' => $this->labelOption
         ];
 
-        $this->applicationStepEntity->expects('getDecodedOptionSource')
+        $this->applicationStepEntity->expects('getDecodedOptionSource')->withNoArgs()
             ->andReturn($decodedOptionSource);
 
         $this->assertSame(
@@ -140,7 +140,7 @@ final class TextGeneratorTest extends MockeryTestCase
             'hint' => $this->hintOption
         ];
 
-        $this->applicationStepEntity->expects('getDecodedOptionSource')
+        $this->applicationStepEntity->expects('getDecodedOptionSource')->withNoArgs()
             ->andReturn($decodedOptionSource);
 
         $this->assertSame(

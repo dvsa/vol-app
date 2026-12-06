@@ -79,7 +79,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             );
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -107,7 +107,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -134,7 +134,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $openWindow1 = m::mock(IrhpPermitWindow::class);
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchLastOpenWindowByStockId')
+        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchLastOpenWindowByStockId')->with(22)
             ->once()
             ->andReturn($openWindow1);
 
@@ -227,7 +227,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $command = m::mock(CommandInterface::class);
 
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);

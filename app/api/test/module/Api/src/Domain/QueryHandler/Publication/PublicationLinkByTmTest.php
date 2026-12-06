@@ -37,7 +37,8 @@ final class PublicationLinkByTmTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')
+            ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn('foo');
 
         $this->repoMap['PublicationLink']->expects('fetchList')
             ->with($query, m::type('integer'))

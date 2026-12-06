@@ -32,12 +32,12 @@ Test the transport manager name filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $mockTitle = m::mock(RefData::class)->makePartial();
-        $mockTitle->expects('getDescription')->andReturn($title);
+        $mockTitle->expects('getDescription')->withNoArgs()->andReturn($title);
 
         $mockPerson = m::mock(PersonEntity::class);
-        $mockPerson->shouldReceive('getTitle')->once()->andReturn($mockTitle);
-        $mockPerson->shouldReceive('getForename')->once()->andReturn($forename);
-        $mockPerson->shouldReceive('getFamilyName')->once()->andReturn($familyName);
+        $mockPerson->shouldReceive('getTitle')->withNoArgs()->once()->andReturn($mockTitle);
+        $mockPerson->shouldReceive('getForename')->withNoArgs()->once()->andReturn($forename);
+        $mockPerson->shouldReceive('getFamilyName')->withNoArgs()->once()->andReturn($familyName);
 
         $publication = m::mock(PublicationLink::class);
         $publication->shouldReceive('getTransportManager->getHomeCd->getPerson')->andReturn($mockPerson);
@@ -60,9 +60,9 @@ Test the transport manager name filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $mockPerson = m::mock(PersonEntity::class);
-        $mockPerson->shouldReceive('getTitle')->once()->andReturnNull();
-        $mockPerson->shouldReceive('getForename')->once()->andReturn($forename);
-        $mockPerson->shouldReceive('getFamilyName')->once()->andReturn($familyName);
+        $mockPerson->shouldReceive('getTitle')->withNoArgs()->once()->andReturnNull();
+        $mockPerson->shouldReceive('getForename')->withNoArgs()->once()->andReturn($forename);
+        $mockPerson->shouldReceive('getFamilyName')->withNoArgs()->once()->andReturn($familyName);
 
         $publication = m::mock(PublicationLink::class);
         $publication->shouldReceive('getTransportManager->getHomeCd->getPerson')->andReturn($mockPerson);

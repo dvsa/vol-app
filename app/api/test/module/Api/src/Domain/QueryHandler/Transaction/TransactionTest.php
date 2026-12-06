@@ -43,18 +43,18 @@ final class TransactionTest extends QueryHandlerTestCase
         $mockTransaction = m::mock(TransactionEntity::class);
 
         $ft1 = m::mock(FeeTransaction::class)
-            ->expects('getFee')
+            ->expects('getFee')->withNoArgs()
             ->andReturn($this->getMockFee('1', '12.34'))
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('2.34')
             ->getMock();
 
         $ft2 = m::mock(FeeTransaction::class)
-            ->expects('getFee')
+            ->expects('getFee')->withNoArgs()
             ->andReturn($this->getMockFee('2', '23.45'))
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('3.45')
-            ->shouldReceive('getReversingFeeTransactions')->once()
+            ->shouldReceive('getReversingFeeTransactions')->withNoArgs()->once()
             ->andReturn([])
             ->getMock();
 
@@ -62,19 +62,19 @@ final class TransactionTest extends QueryHandlerTestCase
         $reversal->shouldReceive('getTransaction->getId')->andReturn(999);
         $reversal->shouldReceive('getTransaction->getType->getId')->andReturn('trt_reversal');
         $ft1
-            ->shouldReceive('getReversingFeeTransactions')->twice()
+            ->shouldReceive('getReversingFeeTransactions')->withNoArgs()->twice()
             ->andReturn(new ArrayCollection([$reversal]));
 
         $feeTransactions = new ArrayCollection([$ft1, $ft2]);
 
         $mockTransaction
-            ->expects('getFeeTransactions')
+            ->expects('getFeeTransactions')->withNoArgs()
             ->andReturn($feeTransactions)
-            ->shouldReceive('getPreviousTransaction')->once()
+            ->shouldReceive('getPreviousTransaction')->withNoArgs()->once()
             ->andReturn(null);
 
         $this->repoMap['Transaction']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchUsingId')
             ->with($query)
@@ -87,6 +87,7 @@ final class TransactionTest extends QueryHandlerTestCase
 
         $mockTransaction
             ->expects('serialize')
+            ->with(['feeTransactions' => ['fee'], 0 => 'processedByUser', 1 => 'waiveRecommenderUser'])
             ->andReturn(
                 [
                     'id' => 99,
@@ -130,37 +131,37 @@ final class TransactionTest extends QueryHandlerTestCase
         $mockFee = $this->getMockFee('1', '12.34');
 
         $ft1 = m::mock(FeeTransaction::class)
-            ->expects('getFee')
+            ->expects('getFee')->withNoArgs()
             ->andReturn($mockFee)
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('-2.34')
-            ->shouldReceive('getReversingFeeTransactions')->once()
+            ->shouldReceive('getReversingFeeTransactions')->withNoArgs()->once()
             ->andReturn([])
             ->getMock();
         $ft2 = m::mock(FeeTransaction::class)
-            ->expects('getFee')
+            ->expects('getFee')->withNoArgs()
             ->andReturn($mockFee)
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('-10.00')
-            ->shouldReceive('getReversingFeeTransactions')->once()
+            ->shouldReceive('getReversingFeeTransactions')->withNoArgs()->once()
             ->andReturn([])
             ->getMock();
 
         $feeTransactions = new ArrayCollection([$ft1, $ft2]);
 
         $mockTransaction
-            ->expects('getFeeTransactions')
+            ->expects('getFeeTransactions')->withNoArgs()
             ->andReturn($feeTransactions)
-            ->shouldReceive('getPreviousTransaction')->twice()
+            ->shouldReceive('getPreviousTransaction')->withNoArgs()->twice()
             ->andReturn(
                 m::mock(TransactionEntity::class)
-                    ->expects('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn('999')
                     ->getMock()
             );
 
         $this->repoMap['Transaction']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchUsingId')
             ->with($query)
@@ -173,6 +174,7 @@ final class TransactionTest extends QueryHandlerTestCase
 
         $mockTransaction
             ->expects('serialize')
+            ->with(['feeTransactions' => ['fee'], 0 => 'processedByUser', 1 => 'waiveRecommenderUser'])
             ->andReturn(
                 [
                     'id' => 99,
@@ -202,7 +204,7 @@ final class TransactionTest extends QueryHandlerTestCase
     {
 
         $fee = m::mock(Fee::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['feeStatus'])
             ->andReturn(
                 [
                     'id' => $id,

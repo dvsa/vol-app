@@ -60,7 +60,7 @@ final class SlaTargetDateTest extends TestCase
     public function testFormat($data, $routeMatch, $expectedRoute, $expectedRouteParams, $expectedLink): void
     {
         $this->mockRouteMatch
-            ->expects('getMatchedRouteName')
+            ->expects('getMatchedRouteName')->withNoArgs()
             ->andReturn($routeMatch);
 
         $this->urlHelper

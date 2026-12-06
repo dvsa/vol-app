@@ -48,8 +48,8 @@ final class ContactDetailsTest extends AbstractListDataServiceTestCase
             );
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(true)->once()
-            ->shouldReceive('getResult')->andReturn($results)->once()
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
+            ->shouldReceive('getResult')->withNoArgs()->andReturn($results)->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
@@ -89,7 +89,7 @@ final class ContactDetailsTest extends AbstractListDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

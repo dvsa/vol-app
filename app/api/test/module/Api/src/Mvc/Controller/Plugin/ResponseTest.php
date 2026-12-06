@@ -103,11 +103,13 @@ final class ResponseTest extends MockeryTestCase
         ];
         // QueryResult
         yield [
-            static fn () => m::mock(QueryResult::class)->expects('serialize')->andReturn(['item'])->getMock()
+            static fn () => m::mock(QueryResult::class)->expects('serialize')
+                ->withNoArgs()->andReturn(['item'])->getMock()
         ];
         // Entity
         yield [
-            static fn () => m::mock(VenueEntity::class)->expects('jsonSerialize')->andReturn(['item'])->getMock()
+            static fn () => m::mock(VenueEntity::class)->expects('jsonSerialize')
+                ->withNoArgs()->andReturn(['item'])->getMock()
         ];
     }
 
@@ -143,8 +145,8 @@ final class ResponseTest extends MockeryTestCase
         $mockHeaders->addHeaders($streamHeaders);
 
         $mockSteam = m::mock(HttpResponse\Stream::class);
-        $mockSteam->shouldReceive('getHeaders')->once()->andReturn($mockHeaders);
-        $mockSteam->shouldReceive('getStream')->times(1)->andReturn($fh);
+        $mockSteam->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($mockHeaders);
+        $mockSteam->shouldReceive('getStream')->withNoArgs()->times(1)->andReturn($fh);
 
         ob_start();
         $actual = $this->sut->streamResult($mockSteam);

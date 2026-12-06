@@ -558,9 +558,9 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isFullyOutstanding')->once()
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
@@ -827,9 +827,9 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isFullyOutstanding')->once()
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
@@ -933,9 +933,9 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isFullyOutstanding')->once()
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
@@ -1106,13 +1106,13 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $licenceVehicles = new ArrayCollection();
 
         $licenceVehicle1 = m::mock(\Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle::class)
-            ->shouldReceive('getRemovalDate')
+            ->shouldReceive('getRemovalDate')->withNoArgs()
             ->andReturn(new DateTime())
             ->once()
             ->getMock();
 
         $licenceVehicle2 = m::mock(\Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle::class)
-            ->shouldReceive('getRemovalDate')
+            ->shouldReceive('getRemovalDate')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->shouldReceive('setSpecifiedDate')
@@ -1286,13 +1286,13 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $licenceVehicles = new ArrayCollection();
 
         $licenceVehicle1 = m::mock(\Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle::class)
-            ->shouldReceive('getRemovalDate')
+            ->shouldReceive('getRemovalDate')->withNoArgs()
             ->andReturn(new DateTime())
             ->once()
             ->getMock();
 
         $licenceVehicle2 = m::mock(\Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle::class)
-            ->shouldReceive('getRemovalDate')
+            ->shouldReceive('getRemovalDate')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->shouldReceive('setSpecifiedDate')

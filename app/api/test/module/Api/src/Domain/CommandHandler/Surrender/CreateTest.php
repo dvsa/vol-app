@@ -47,7 +47,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturn($licence);
 
         $this->repoMap['Surrender']
-            ->shouldReceive('fetchOneByLicenceId')
+            ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
             ->once()
             ->andThrow(NotFoundException::class);
 
@@ -69,11 +69,11 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $surrenderEntity = m::mock(SurrenderEntity::class);
         $surrenderEntity->shouldReceive('getStatus->getId')->andReturn('surr_sts_withdrawn');
-        $surrenderEntity->expects('getID')->andReturn('1');
-        $surrenderEntity->shouldReceive('setStatus')->once();
+        $surrenderEntity->expects('getID')->withNoArgs()->andReturn('1');
+        $surrenderEntity->shouldReceive('setStatus')->with(null)->once();
 
         $this->repoMap['Surrender']
-            ->shouldReceive('fetchOneByLicenceId')
+            ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
             ->once()
             ->andReturn($surrenderEntity);
 
@@ -97,7 +97,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $surrenderEntity->shouldReceive('getStatus->getId')->andReturn('surr_sts_start');
 
         $this->repoMap['Surrender']
-            ->shouldReceive('fetchOneByLicenceId')
+            ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
             ->once()
             ->andReturn($surrenderEntity);
 

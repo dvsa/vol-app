@@ -38,11 +38,11 @@ final class RecipientListTest extends QueryHandlerTestCase
             ->andReturn(
                 [
                     m::mock(BundleSerializableInterface::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['foo'])
                         ->getMock(),
                     m::mock(BundleSerializableInterface::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['bar'])
                         ->getMock()
                 ]

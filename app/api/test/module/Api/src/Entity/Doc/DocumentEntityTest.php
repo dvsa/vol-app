@@ -56,7 +56,7 @@ final class DocumentEntityTest extends EntityTester
     {
         $organisation = m::mock(Organisation::class);
         $relation = m::mock($relationClass);
-        $relation->shouldReceive('getRelatedOrganisation')->once()->andReturn($organisation);
+        $relation->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $this->sut->$setterMethod($relation);
 
@@ -94,7 +94,7 @@ final class DocumentEntityTest extends EntityTester
 
         if ($mockRelClass !== Licence::class) {
             $mockRelClass = m::mock($mockRelClass);
-            $mockRelClass->shouldReceive('getLicence')->once()->andReturn($mockLic);
+            $mockRelClass->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLic);
         } else {
             $mockRelClass = $mockLic;
         }

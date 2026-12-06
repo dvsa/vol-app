@@ -37,11 +37,11 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $surrender->shouldReceive('getLicence->getLicenceType->getId')->andReturn('ltyp_si');
         $this->repoMap['Surrender']->expects(
             'fetchOneByLicence'
-        )->andReturn($surrender);
+        )->with(1, 1)->andReturn($surrender);
 
         $this->repoMap['SystemParameter']->expects(
             'getDisableGdsVerifySignatures'
-        )->andReturn(true);
+        )->withNoArgs()->andReturn(true);
 
         $this->repoMap['GoodsDisc']->expects('countForLicence')->with($query->getId())
             ->andReturn(9);

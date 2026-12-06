@@ -77,8 +77,8 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         $application->setId(111);
         $application->setStatus($status);
         $application->setLicence($licence);
-        $application->expects('getRemainingSpaces')->andReturn(3);
-        $application->expects('getActiveLicenceVehiclesCount')->andReturn(2);
+        $application->expects('getRemainingSpaces')->withNoArgs()->andReturn(3);
+        $application->expects('getActiveLicenceVehiclesCount')->withNoArgs()->andReturn(2);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)

@@ -70,12 +70,12 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
 
         $issueTodos = array_map(function (LetterTodoVersion $todoVersion) {
             $issueTodo = m::mock(LetterIssueTodo::class)->makePartial();
-            $issueTodo->shouldReceive('getLetterTodoVersion')->andReturn($todoVersion);
+            $issueTodo->shouldReceive('getLetterTodoVersion')->withNoArgs()->andReturn($todoVersion);
             return $issueTodo;
         }, $todoVersions);
 
         $version = m::mock(LetterIssueVersionEntity::class)->makePartial();
-        $version->shouldReceive('getLetterIssueTodos')->andReturn($issueTodos);
+        $version->shouldReceive('getLetterIssueTodos')->withNoArgs()->andReturn($issueTodos);
         $version->setLetterIssue($issue);
         $version->setHeading('Issue ' . $id);
         if ($goodsOrPsv !== null) {
@@ -95,7 +95,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         if ($goodsOrPsv !== null) {
             $licence = m::mock(LicenceEntity::class)->makePartial();
             $licence->setGoodsOrPsv(new RefData($goodsOrPsv));
-            $licence->expects('isNi')->andReturn(false);
+            $licence->expects('isNi')->withNoArgs()->andReturn(false);
             $letterInstance->setLicence($licence);
         }
 

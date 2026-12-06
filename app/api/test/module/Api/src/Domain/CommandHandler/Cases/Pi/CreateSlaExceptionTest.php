@@ -47,12 +47,12 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
 
         // Mock Case entity
         $mockCase = m::mock(CaseEntity::class);
-        $mockCase->expects('getId')->andReturn($caseId);
-        $mockCase->expects('getPublicInquiry')->andReturn($mockPi);
+        $mockCase->expects('getId')->withNoArgs()->andReturn($caseId);
+        $mockCase->expects('getPublicInquiry')->withNoArgs()->andReturn($mockPi);
 
         // Mock SLA Exception entity
         $mockSlaException = m::mock(SlaExceptionEntity::class);
-        $mockSlaException->expects('getId')->andReturn($slaExceptionId);
+        $mockSlaException->expects('getId')->withNoArgs()->andReturn($slaExceptionId);
 
         // Set up references
         $this->references = [
@@ -151,7 +151,7 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
 
         // Mock Case entity without public inquiry
         $mockCase = m::mock(CaseEntity::class);
-        $mockCase->expects('getPublicInquiry')->andReturn(null); // No PI
+        $mockCase->expects('getPublicInquiry')->withNoArgs()->andReturn(null); // No PI
 
         // Set up references
         $this->references = [
@@ -197,7 +197,7 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
 
         // Mock Case entity
         $mockCase = m::mock(CaseEntity::class);
-        $mockCase->expects('getPublicInquiry')->andReturn($mockPi);
+        $mockCase->expects('getPublicInquiry')->withNoArgs()->andReturn($mockPi);
 
         // Set up references
         $this->references = [
@@ -259,15 +259,15 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
 
         // Mock Case entity
         $mockCase = m::mock(CaseEntity::class);
-        $mockCase->shouldReceive('getId')->twice()->andReturn($caseId);
-        $mockCase->shouldReceive('getPublicInquiry')->twice()->andReturn($mockPi);
+        $mockCase->shouldReceive('getId')->withNoArgs()->twice()->andReturn($caseId);
+        $mockCase->shouldReceive('getPublicInquiry')->withNoArgs()->twice()->andReturn($mockPi);
 
         // Mock SLA Exception entities
         $mockSlaException1 = m::mock(SlaExceptionEntity::class);
-        $mockSlaException1->expects('getId')->andReturn($slaExceptionId1);
+        $mockSlaException1->expects('getId')->withNoArgs()->andReturn($slaExceptionId1);
 
         $mockSlaException2 = m::mock(SlaExceptionEntity::class);
-        $mockSlaException2->expects('getId')->andReturn($slaExceptionId2);
+        $mockSlaException2->expects('getId')->withNoArgs()->andReturn($slaExceptionId2);
 
         // Set up references
         $this->references = [

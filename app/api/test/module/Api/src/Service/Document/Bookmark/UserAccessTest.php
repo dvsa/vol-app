@@ -48,7 +48,7 @@ final class UserAccessTest extends MockeryTestCase
             ->with('UserAccess')
             ->andReturn('userAccessSnippet')
             ->once()
-            ->shouldReceive('getTranslator')->times(4)
+            ->shouldReceive('getTranslator')->withNoArgs()->times(4)
             ->andReturn($mockTranslator)
             ->getMock();
 
@@ -233,7 +233,7 @@ final class UserAccessTest extends MockeryTestCase
             ->expects('getSnippet')
             ->with('UserAccess')
             ->andReturn('snippet')
-            ->shouldReceive('generateUserTable')->once()
+            ->shouldReceive('generateUserTable')->withNoArgs()->once()
             ->andReturn('table')
             ->getMock();
 

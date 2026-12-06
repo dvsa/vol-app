@@ -206,9 +206,9 @@ final class FormCollectionTest extends MockeryTestCase
         $iterator->insert($mockElement);
 
         $mockFieldset = m::mock(\Laminas\Form\FieldsetInterface::class);
-        $mockFieldset->expects('getMessages')->andReturn([]);
-        $mockFieldset->expects('getAttributes')->andReturn([]);
-        $mockFieldset->expects('getIterator')->andReturn($iterator);
+        $mockFieldset->expects('getMessages')->withNoArgs()->andReturn([]);
+        $mockFieldset->expects('getAttributes')->withNoArgs()->andReturn([]);
+        $mockFieldset->expects('getIterator')->withNoArgs()->andReturn($iterator);
         $mockFieldset->expects('getOption')->with('readonly')->andReturn(true);
         $mockFieldset->expects('getOption')->with('hint')->andReturnNull();
         $mockFieldset->shouldReceive('getOption')->with('hintClass')->andReturnNull()->once();

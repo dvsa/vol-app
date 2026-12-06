@@ -61,10 +61,10 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $conditionUndertaking->setId($command->getId());
 
         $refData = m::mock(RefData::class);
-            $refData->expects('getId')
+            $refData->expects('getId')->withNoArgs()
             ->andReturn(ConditionUndertakingEntity::TYPE_CONDITION);
 
-        $conditionUndertaking->shouldReceive('getConditionType')->twice()
+        $conditionUndertaking->shouldReceive('getConditionType')->withNoArgs()->twice()
             ->andReturn($refData);
 
         $this->repoMap['ConditionUndertaking']->shouldReceive('fetchById')

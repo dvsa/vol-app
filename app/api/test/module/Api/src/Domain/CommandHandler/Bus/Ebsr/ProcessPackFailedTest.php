@@ -37,12 +37,12 @@ final class ProcessPackFailedTest extends ProcessPackTestCase
 
         $ebsrMock = m::mock(EbsrSubmission::class);
         $documentMock = m::mock(Document::class);
-        $documentMock->expects('getDescription')->andReturn('description');
-        $ebsrMock->expects('getDocument')->andReturn($documentMock);
+        $documentMock->expects('getDescription')->withNoArgs()->andReturn('description');
+        $ebsrMock->expects('getDocument')->withNoArgs()->andReturn($documentMock);
         $ebsrMock->expects('finishValidating')
             ->with($this->refData[EbsrSubmission::FAILED_STATUS], ['an_array'])
             ->andReturnSelf();
-        $ebsrMock->expects('getId')->andReturn(12);
+        $ebsrMock->expects('getId')->withNoArgs()->andReturn(12);
 
         $this->repoMap['EbsrSubmission']
             ->expects('fetchUsingId')

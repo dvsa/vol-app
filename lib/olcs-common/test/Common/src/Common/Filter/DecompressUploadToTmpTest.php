@@ -31,7 +31,7 @@ final class DecompressUploadToTmpTest extends MockeryTestCase
 
         $mockFilter = m::mock(\Laminas\Filter\Decompress::class);
         $mockFilter->expects('filter')->with($filename);
-        $mockFilter->expects('getAdapterOptions')->andReturn(['target' => '']);
+        $mockFilter->expects('getAdapterOptions')->withNoArgs()->andReturn(['target' => '']);
         $mockFilter->expects('setAdapterOptions')->with(['target' => $extractDir]);
 
         $mockFileSystem = m::mock(\Common\Filesystem\Filesystem::class);

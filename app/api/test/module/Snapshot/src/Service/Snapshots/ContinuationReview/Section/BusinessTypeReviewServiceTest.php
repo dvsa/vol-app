@@ -38,13 +38,13 @@ final class BusinessTypeReviewServiceTest extends MockeryTestCase
         $continuationDetail = new ContinuationDetail();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getType')
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getDescription')
+                    ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('Limited company')
                     ->once()
                     ->getMock()

@@ -132,18 +132,18 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
     public function testInsolvencyPractitioner(mixed $practitioners, mixed $expected): void
     {
         $mockCommand = m::mock(Cmd::class);
-        $mockCommand->expects('getGenerateCommandData')->andReturn(
+        $mockCommand->expects('getGenerateCommandData')->withNoArgs()->andReturn(
             [
                 'description' => ' REG 29 Standard',
                 'licence' => 1
             ]
         )->getMock()
-            ->expects('getAddressBookmark')->andReturn('licence_holder_address')
+            ->expects('getAddressBookmark')->withNoArgs()->andReturn('licence_holder_address')
             ->getMock()
-            ->expects('getBookmarkBundle')->andReturn([
+            ->expects('getBookmarkBundle')->withNoArgs()->andReturn([
                 'correspondenceCd' => ['address']
             ])->getMock()
-            ->expects('getSendToAddresses')->andReturn([
+            ->expects('getSendToAddresses')->withNoArgs()->andReturn([
                 'correspondenceAddress' => false,
                 'insolvencyPractitionerAddresses' => true
             ]);
@@ -154,16 +154,16 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
         $mockPractitioners = [];
         foreach ($practitioners as $practitioner) {
             $mockPractitioner = m::mock(CompaniesHouseInsolvencyPractitioner::class);
-            $mockPractitioner->expects('getName')->andReturn($practitioner['name']);
-            $mockPractitioner->expects('getAddressLine1')->andReturn($practitioner['addressLine1']);
-            $mockPractitioner->expects('getAddressLine2')->andReturn($practitioner['addressLine2']);
-            $mockPractitioner->expects('getLocality')->andReturn($practitioner['locality']);
-            $mockPractitioner->expects('getPostalCode')->andReturn($practitioner['postalCode']);
+            $mockPractitioner->expects('getName')->withNoArgs()->andReturn($practitioner['name']);
+            $mockPractitioner->expects('getAddressLine1')->withNoArgs()->andReturn($practitioner['addressLine1']);
+            $mockPractitioner->expects('getAddressLine2')->withNoArgs()->andReturn($practitioner['addressLine2']);
+            $mockPractitioner->expects('getLocality')->withNoArgs()->andReturn($practitioner['locality']);
+            $mockPractitioner->expects('getPostalCode')->withNoArgs()->andReturn($practitioner['postalCode']);
             $mockPractitioners[] = $mockPractitioner;
         }
 
         $mockCompany = m::mock(CompaniesHouseCompanyEntity::class);
-        $mockCompany->expects('getInsolvencyPractitioners')->andReturn(
+        $mockCompany->expects('getInsolvencyPractitioners')->withNoArgs()->andReturn(
             new ArrayCollection($mockPractitioners)
         );
 
@@ -215,8 +215,8 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
      */
     protected function setUpMockLicence(mixed $mockLicence, bool $noCorrespondanceAddress = false): void
     {
-        $this->repoMap['Licence']->expects('fetchWithAddressesUsingId')->andReturn(
-            $mockLicence->shouldReceive('getCorrespondenceCd')->andReturn(
+        $this->repoMap['Licence']->expects('fetchWithAddressesUsingId')->with(1)->andReturn(
+            $mockLicence->shouldReceive('getCorrespondenceCd')->withNoArgs()->andReturn(
                 $this->addressProvider('correspondenceAddress', $noCorrespondanceAddress)['correspondenceAddress']
             )->getMock()
         );
@@ -229,18 +229,18 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
      */
     private function setUpMockCommand(mixed $mockCommand): void
     {
-        $mockCommand->expects('getGenerateCommandData')->andReturn(
+        $mockCommand->expects('getGenerateCommandData')->withNoArgs()->andReturn(
             [
                 'description' => ' Last TM letter Licence 1',
                 'licence' => 1
             ]
         )->getMock()
-            ->expects('getAddressBookmark')->andReturn('licence_holder_address')
+            ->expects('getAddressBookmark')->withNoArgs()->andReturn('licence_holder_address')
             ->getMock()
-            ->expects('getBookmarkBundle')->andReturn([
+            ->expects('getBookmarkBundle')->withNoArgs()->andReturn([
                 'correspondenceCd' => ['address']
             ])->getMock()
-            ->expects('getSendToAddresses')->andReturn($this->getAddresses());
+            ->expects('getSendToAddresses')->withNoArgs()->andReturn($this->getAddresses());
     }
 
     public static function insolvencyPractitioners(): \Iterator

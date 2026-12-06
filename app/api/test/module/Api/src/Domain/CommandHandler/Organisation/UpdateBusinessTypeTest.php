@@ -76,7 +76,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->expects('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')->withNoArgs()
             ->andReturn(false);
 
         $command = Cmd::create($data);
@@ -107,7 +107,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->expects('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')->withNoArgs()
             ->andReturn(false);
 
         $command = Cmd::create($data);
@@ -217,7 +217,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_SOLE_TRADER]);
 
-        $organisation->expects('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')->withNoArgs()
             ->andReturn(true);
 
         $command = Cmd::create($data);
@@ -323,7 +323,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->expects('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')->withNoArgs()
             ->andReturn(true);
 
         $command = Cmd::create($data);
@@ -371,7 +371,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->expects('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')->withNoArgs()
             ->andReturn(false);
 
         $command = Cmd::create($data);

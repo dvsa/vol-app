@@ -36,7 +36,7 @@ final class SubmissionSectionCommentTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->expects('serialize')
+                    ->expects('serialize')->with([])
                     ->andReturn(['foo'])
                     ->getMock()
             );

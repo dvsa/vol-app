@@ -333,17 +333,17 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
     protected function setupAuthService(): void
     {
         $mockUser = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(static::USER_ID)
             ->once()
             ->getMock();
         $mockIdentity = m::mock()
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser)
             ->once()
             ->getMock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->andReturn($mockIdentity)
             ->once();
     }

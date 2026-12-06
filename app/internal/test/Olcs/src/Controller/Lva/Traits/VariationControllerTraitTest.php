@@ -206,8 +206,8 @@ final class VariationControllerTraitTest extends MockeryTestCase
     protected function setupGetApplicationData(mixed $applicationData): void
     {
         $mockResponse = m::mock();
-        $mockResponse->expects('isOk')->andReturn(true);
-        $mockResponse->expects('getResult')->andReturn($applicationData);
+        $mockResponse->expects('isOk')->withNoArgs()->andReturn(true);
+        $mockResponse->expects('getResult')->withNoArgs()->andReturn($applicationData);
 
         $mockPluginManager = m::mock(\Laminas\Mvc\Controller\PluginManager::class)->makePartial();
         $this->sut->setPluginManager($mockPluginManager);

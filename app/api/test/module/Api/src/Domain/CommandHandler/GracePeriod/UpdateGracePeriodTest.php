@@ -56,7 +56,7 @@ final class UpdateGracePeriodTest extends AbstractCommandHandlerTestCase
             ->andReturn($type);
 
         $this->repoMap['GracePeriod']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1, 1, null)
             ->once()
             ->andReturn(
                 m::mock(GracePeriod::class)
@@ -64,12 +64,12 @@ final class UpdateGracePeriodTest extends AbstractCommandHandlerTestCase
                     ->once()
                     ->shouldReceive('setEndDate')
                     ->once()
-                    ->shouldReceive('setDescription')
+                    ->shouldReceive('setDescription')->with('description')
                     ->once()
                     ->shouldReceive('setGracePeriodType')
                     ->once()
                     ->with($type)
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->once()
                     ->getMock()
             )

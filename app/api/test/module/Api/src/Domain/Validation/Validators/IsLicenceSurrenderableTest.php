@@ -36,7 +36,7 @@ final class IsLicenceSurrenderableTest extends AbstractValidatorsTestCase
 
         $licence = m::mock(Licence::class);
         $licence->shouldReceive('getStatus->getId')->andReturn($licenceStatus);
-        $licence->expects('hasQueuedRevocation')->andReturnFalse();
+        $licence->expects('hasQueuedRevocation')->withNoArgs()->andReturnFalse();
         $licenceRepo = $this->mockRepo('Licence');
         $licenceRepo->expects('fetchById')->with($licenceId)->andReturn($licence);
 
@@ -58,7 +58,7 @@ final class IsLicenceSurrenderableTest extends AbstractValidatorsTestCase
 
         $licence = m::mock(Licence::class);
         $licence->shouldReceive('getStatus->getId')->andReturn($licenceStatus);
-        $licence->expects('hasQueuedRevocation')->andReturnFalse();
+        $licence->expects('hasQueuedRevocation')->withNoArgs()->andReturnFalse();
         $licenceRepo = $this->mockRepo('Licence');
         $licenceRepo->expects('fetchById')->with($licenceId)->andReturn($licence);
 
@@ -79,7 +79,7 @@ final class IsLicenceSurrenderableTest extends AbstractValidatorsTestCase
 
         $licence = m::mock(Licence::class);
         $licence->shouldReceive('getStatus->getId')->andReturn($licenceStatus);
-        $licence->expects('hasQueuedRevocation')->andReturnFalse();
+        $licence->expects('hasQueuedRevocation')->withNoArgs()->andReturnFalse();
         $licenceRepo = $this->mockRepo('Licence');
         $licenceRepo->expects('fetchById')->with($licenceId)->andReturn($licence);
 
@@ -105,7 +105,7 @@ final class IsLicenceSurrenderableTest extends AbstractValidatorsTestCase
 
         $licence = m::mock(Licence::class);
         $licence->shouldReceive('getStatus->getId')->andReturn($licenceStatus);
-        $licence->expects('hasQueuedRevocation')->andReturnFalse();
+        $licence->expects('hasQueuedRevocation')->withNoArgs()->andReturnFalse();
         $licenceRepo = $this->mockRepo('Licence');
         $licenceRepo->expects('fetchById')->with($licenceId)->andReturn($licence);
 
@@ -128,7 +128,7 @@ final class IsLicenceSurrenderableTest extends AbstractValidatorsTestCase
 
         $licence = m::mock(Licence::class);
         $licence->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_VALID);
-        $licence->shouldReceive('hasQueuedRevocation')->once()->andReturnTrue();
+        $licence->shouldReceive('hasQueuedRevocation')->withNoArgs()->once()->andReturnTrue();
 
         $licenceRepo = $this->mockRepo('Licence');
         $licenceRepo->expects('fetchById')->with($licenceId)->andReturn($licence);

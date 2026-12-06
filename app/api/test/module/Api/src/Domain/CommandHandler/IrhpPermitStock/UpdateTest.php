@@ -85,7 +85,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(m::mock(IrhpPermitStock::class));
 
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);
 
@@ -149,7 +149,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(m::mock(IrhpPermitStock::class));
 
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);
 

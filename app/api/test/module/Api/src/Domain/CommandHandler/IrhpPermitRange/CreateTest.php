@@ -75,15 +75,15 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = CreateCmd::create($cmdData);
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->expects('isEcmtShortTerm')->andReturn($isEcmtShortTerm);
-        $irhpPermitType->shouldReceive('isEcmtAnnual')->andReturn($isEcmtAnnual);
-        $irhpPermitType->expects('isBilateral')->andReturn($isBilateral);
+        $irhpPermitType->expects('isEcmtShortTerm')->withNoArgs()->andReturn($isEcmtShortTerm);
+        $irhpPermitType->shouldReceive('isEcmtAnnual')->withNoArgs()->andReturn($isEcmtAnnual);
+        $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn($isBilateral);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getIrhpPermitType')->andReturn($irhpPermitType);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->expects('fetchById')
+            ->expects('fetchById')->with(1)
             ->andReturn($irhpPermitStock);
 
         $this->repoMap['IrhpPermitRange']->expects('findOverlappingRangesByType')
@@ -176,15 +176,15 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = CreateCmd::create($cmdData);
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->expects('isEcmtShortTerm')->andReturn(false);
-        $irhpPermitType->expects('isEcmtAnnual')->andReturn(false);
-        $irhpPermitType->expects('isBilateral')->andReturn(true);
+        $irhpPermitType->expects('isEcmtShortTerm')->withNoArgs()->andReturn(false);
+        $irhpPermitType->expects('isEcmtAnnual')->withNoArgs()->andReturn(false);
+        $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn(true);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getIrhpPermitType')->andReturn($irhpPermitType);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->expects('fetchById')
+            ->expects('fetchById')->with(1)
             ->andReturn($irhpPermitStock);
 
         $this->repoMap['IrhpPermitRange']->expects('findOverlappingRangesByType')
@@ -221,14 +221,14 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = CreateCmd::create($cmdData);
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->expects('isEcmtShortTerm')->andReturn($isEcmtShortTerm);
-        $irhpPermitType->shouldReceive('isEcmtAnnual')->andReturn($isEcmtAnnual);
+        $irhpPermitType->expects('isEcmtShortTerm')->withNoArgs()->andReturn($isEcmtShortTerm);
+        $irhpPermitType->shouldReceive('isEcmtAnnual')->withNoArgs()->andReturn($isEcmtAnnual);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getIrhpPermitType')->andReturn($irhpPermitType);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->expects('fetchById')
+            ->expects('fetchById')->with(1)
             ->andReturn($irhpPermitStock);
 
         $this->repoMap['IrhpPermitRange']->expects('findOverlappingRangesByType')

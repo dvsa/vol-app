@@ -69,7 +69,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         // Expectations
 
         $client = $this->client();
-        $client->expects('decodeToken')->andThrow(InvalidTokenException::class);
+        $client->expects('decodeToken')->with('dsafdsa.fdsafdas.fdafda')->andThrow(InvalidTokenException::class);
 
         // Expectations
         $this->expectException(InvalidTokenException::class);
@@ -91,7 +91,8 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $request->setHeaders($headers);
 
         $client = $this->client();
-        $client->expects('decodeToken')->andThrow(new InvalidTokenException('', 1, new ExpiredException()));
+        $client->expects('decodeToken')
+            ->with('dsafdsa.fdsafdas.fdafda')->andThrow(new InvalidTokenException('', 1, new ExpiredException()));
 
         // Execute
         $identity = $this->sut->getIdentity();
@@ -127,7 +128,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
 
         // Expectations
         $client = $this->client();
-        $client->expects('decodeToken')->andReturn(['username' => 'username']);
+        $client->expects('decodeToken')->with('dsafdsa.fdsafdas.fdafda')->andReturn(['username' => 'username']);
 
         // Execute
         $identity = $this->sut->getIdentity();
@@ -149,11 +150,11 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $request->setHeaders($headers);
 
         $client = $this->client();
-        $client->expects('decodeToken')->andReturn(['username' => 'username']);
+        $client->expects('decodeToken')->with('dsafdsa.fdsafdas.fdafda')->andReturn(['username' => 'username']);
 
         $user = UserEntity::create('', UserEntity::USER_TYPE_OPERATOR, ['loginId' => 'username']);
         $repo = $this->userRepository();
-        $repo->expects('fetchEnabledIdentityByLoginId')->andReturn($user);
+        $repo->expects('fetchEnabledIdentityByLoginId')->with('username')->andReturn($user);
 
         // Execute
         $identity = $this->sut->getIdentity();

@@ -72,7 +72,7 @@ final class LicenceVehicleTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $licenceVehicle->shouldReceive('serialize')
+        $licenceVehicle->shouldReceive('serialize')->with(['vehicle', 'goodsDiscs'])
             ->once()
             ->andReturn(['foo' => 'cake']);
 

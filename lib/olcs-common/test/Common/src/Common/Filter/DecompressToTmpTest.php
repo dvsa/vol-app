@@ -38,8 +38,9 @@ final class DecompressToTmpTest extends MockeryTestCase
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
         $mockFileSystem->expects('remove')->with($extractDir);
 
-        $mockFilter->shouldReceive('getAdapterOptions')->once()->andReturn([]);
-        $mockFilter->shouldReceive('setAdapterOptions')->once()->andReturn(Decompress::class);
+        $mockFilter->shouldReceive('getAdapterOptions')->withNoArgs()->once()->andReturn([]);
+        $mockFilter->shouldReceive('setAdapterOptions')
+            ->with(['target' => $extractDir])->once()->andReturn(Decompress::class);
 
         $sut = new DecompressToTmp();
         $sut->setDecompressFilter($mockFilter);

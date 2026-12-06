@@ -109,7 +109,7 @@ final class GetRedirectTest extends AbstractCommandHandlerTestCase
 
         $apiResponse = m::mock(Response::class);
         $this->mockHttpClient->shouldReceive('send')->once()->withNoArgs()->andReturn($apiResponse);
-        $apiResponse->shouldReceive('getContent')->once()->andReturn('{"redirectUrl": "somenewurl"}');
+        $apiResponse->shouldReceive('getContent')->withNoArgs()->once()->andReturn('{"redirectUrl": "somenewurl"}');
 
         $result = $this->sut->handleCommand($command);
 

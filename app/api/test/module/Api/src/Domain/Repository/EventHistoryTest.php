@@ -93,7 +93,7 @@ final class EventHistoryTest extends RepositoryTestCase
             'getIrhpApplication' => 7,
             ] as $getter => $value
         ) {
-            $query->shouldReceive($getter)->twice()->andReturn($value);
+            $query->shouldReceive($getter)->withNoArgs()->twice()->andReturn($value);
         }
 
         $this->sut->applyListFilters($qb, $query);
@@ -151,7 +151,7 @@ final class EventHistoryTest extends RepositoryTestCase
     public function testFetchPreviousLicenceStatus(int $eventTypeId, string $expectedStatus): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn($eventTypeId);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn($eventTypeId);
 
         $this->assertSame(['status' => $expectedStatus], $this->sut->fetchPreviousLicenceStatus(1));
 
@@ -175,7 +175,7 @@ final class EventHistoryTest extends RepositoryTestCase
     public function testFetchPreviousLicenceStatusDefaultsToValidWhenThereIsNoHistory(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andThrow(new NoResultException());
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andThrow(new NoResultException());
 
         $this->assertSame(
             ['status' => Licence::LICENCE_STATUS_VALID],
@@ -186,7 +186,7 @@ final class EventHistoryTest extends RepositoryTestCase
     public function testFetchPreviousLicenceStatusRethrowsOtherExceptions(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andThrow(new \RuntimeException('boom'));
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andThrow(new \RuntimeException('boom'));
 
         $this->expectException(\RuntimeException::class);
 
@@ -239,7 +239,7 @@ final class EventHistoryTest extends RepositoryTestCase
     private function expectHistoryQuery(string $table, int $id, int $version, array $rows): void
     {
         $statement = m::mock();
-        $statement->expects('fetchAllAssociative')->andReturn($rows);
+        $statement->expects('fetchAllAssociative')->withNoArgs()->andReturn($rows);
 
         $query = m::mock();
         $query->expects('setHistoryTable')->with($table)->andReturnSelf();

@@ -34,7 +34,7 @@ final class TemplateEntityTest extends EntityTester
         ];
 
         $templateTestData = m::mock(TemplateTestData::class);
-        $templateTestData->expects('getDecodedJson')
+        $templateTestData->expects('getDecodedJson')->withNoArgs()
             ->andReturn($decodedJson);
 
         $template = m::mock(Entity::class)->makePartial();
@@ -66,7 +66,7 @@ final class TemplateEntityTest extends EntityTester
 
         $createLinkedCategoryEntity = static function () use ($linkedCategoryName) {
             $linkedCategoryEntity = m::mock(Category::class);
-            $linkedCategoryEntity->shouldReceive('getDescription')
+            $linkedCategoryEntity->shouldReceive('getDescription')->withNoArgs()
                 ->andReturn($linkedCategoryName);
 
             return $linkedCategoryEntity;

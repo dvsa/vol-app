@@ -68,9 +68,9 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ],
             FeeType::class => [
                 999 => m::mock(FeeType::class)->makePartial()
-                    ->shouldReceive('getFixedValue')
+                    ->shouldReceive('getFixedValue')->withNoArgs()
                     ->andReturn('123.45')
-                    ->shouldReceive('getDescription')
+                    ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('Test continuation fee')
                     ->getMock(),
             ],
@@ -141,7 +141,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->setTrafficArea($this->mapReference(TrafficArea::class, 'B'))
             ->setLicNo($licNo);
 
-        $this->repoMap['SystemParameter']->expects('getDisabledDigitalContinuations')->andReturn(true);
+        $this->repoMap['SystemParameter']->expects('getDisabledDigitalContinuations')->withNoArgs()->andReturn(true);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')
             ->with($command)
@@ -260,7 +260,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->setTrafficArea($this->mapReference(TrafficArea::class, 'N'))
             ->setLicNo($licNo);
 
-        $this->repoMap['SystemParameter']->expects('getDisabledDigitalContinuations')->andReturn(true);
+        $this->repoMap['SystemParameter']->expects('getDisabledDigitalContinuations')->withNoArgs()->andReturn(true);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')
             ->with($command)
@@ -442,7 +442,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $continuationDetail = $this->setupContinuationDetail($id);
 
         $this->repoMap['SystemParameter']
-            ->expects('getDisabledDigitalContinuations')->andReturn(false);
+            ->expects('getDisabledDigitalContinuations')->withNoArgs()->andReturn(false);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($continuationDetail);
 
@@ -511,7 +511,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getAdminEmailAddresses')->with()->twice()->andReturn(['a@a.com']);
 
         $this->repoMap['SystemParameter']
-            ->expects('getDisabledDigitalContinuations')->andReturn(false);
+            ->expects('getDisabledDigitalContinuations')->withNoArgs()->andReturn(false);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($continuationDetail);
 

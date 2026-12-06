@@ -49,7 +49,7 @@ final class ProcessDuplicateVehicleWarningTest extends AbstractCommandHandlerTes
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(222);
-        $licence->expects('getNiFlag')->andReturn(false);
+        $licence->expects('getNiFlag')->withNoArgs()->andReturn(false);
 
         /** @var Vehicle $vehicle */
         $vehicle = m::mock(Vehicle::class)->makePartial();
@@ -63,12 +63,12 @@ final class ProcessDuplicateVehicleWarningTest extends AbstractCommandHandlerTes
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->expects('getAllowEmail')->andReturn(true);
+        $organisation->expects('getAllowEmail')->withNoArgs()->andReturn(true);
         $licence->setOrganisation($organisation);
 
         /** @var ContactDetails $contactDetails */
         $contactDetails = m::mock(ContactDetails::class)->makePartial();
-        $contactDetails->expects('getEmailAddress')->andReturn(null);
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn(null);
         $licence->setCorrespondenceCd($contactDetails);
 
         $this->repoMap['LicenceVehicle']->expects('fetchUsingId')

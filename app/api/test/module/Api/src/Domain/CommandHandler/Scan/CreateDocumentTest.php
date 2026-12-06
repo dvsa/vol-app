@@ -81,14 +81,14 @@ final class CreateDocumentTest extends AbstractCommandHandlerTestCase
         $scan = new \Dvsa\Olcs\Api\Entity\PrintScan\Scan();
         $scan->setDateReceived(null);
         $scan->setId(124);
-        $scan->setLicence(m::mock()->shouldReceive('getId')->twice()->andReturn(61)->getMock());
-        $scan->setBusReg(m::mock()->shouldReceive('getId')->twice()->andReturn(62)->getMock());
-        $scan->setCase(m::mock()->shouldReceive('getId')->twice()->andReturn(63)->getMock());
-        $scan->setTransportManager(m::mock()->shouldReceive('getId')->twice()->andReturn(64)->getMock());
-        $scan->setCategory(m::mock()->shouldReceive('getId')->twice()->andReturn(65)->getMock());
-        $scan->setSubCategory(m::mock()->shouldReceive('getId')->twice()->andReturn(66)->getMock());
-        $scan->setIrfoOrganisation(m::mock()->shouldReceive('getId')->twice()->andReturn(67)->getMock());
-        $scan->setIrhpApplication(m::mock()->shouldReceive('getId')->twice()->andReturn(68)->getMock());
+        $scan->setLicence(m::mock()->shouldReceive('getId')->withNoArgs()->twice()->andReturn(61)->getMock());
+        $scan->setBusReg(m::mock()->shouldReceive('getId')->withNoArgs()->twice()->andReturn(62)->getMock());
+        $scan->setCase(m::mock()->shouldReceive('getId')->withNoArgs()->twice()->andReturn(63)->getMock());
+        $scan->setTransportManager(m::mock()->shouldReceive('getId')->withNoArgs()->twice()->andReturn(64)->getMock());
+        $scan->setCategory(m::mock()->shouldReceive('getId')->withNoArgs()->twice()->andReturn(65)->getMock());
+        $scan->setSubCategory(m::mock()->shouldReceive('getId')->withNoArgs()->twice()->andReturn(66)->getMock());
+        $scan->setIrfoOrganisation(m::mock()->shouldReceive('getId')->withNoArgs()->twice()->andReturn(67)->getMock());
+        $scan->setIrhpApplication(m::mock()->shouldReceive('getId')->withNoArgs()->twice()->andReturn(68)->getMock());
         $scan->setDescription('DESCRIPTION');
 
         $this->repoMap['Scan']->shouldReceive('fetchById')
@@ -164,14 +164,14 @@ final class CreateDocumentTest extends AbstractCommandHandlerTestCase
         $scan = new \Dvsa\Olcs\Api\Entity\PrintScan\Scan();
         $scan->setDateReceived(new DateTime($dateReceived));
         $scan->setId(124);
-        $scan->setLicence(m::mock()->expects('getId')->andReturn(61)->getMock());
-        $scan->setBusReg(m::mock()->expects('getId')->andReturn(62)->getMock());
-        $scan->setCase(m::mock()->expects('getId')->andReturn(63)->getMock());
-        $scan->setTransportManager(m::mock()->expects('getId')->andReturn(64)->getMock());
-        $scan->setCategory(m::mock()->expects('getId')->andReturn(65)->getMock());
-        $scan->setSubCategory(m::mock()->expects('getId')->andReturn(66)->getMock());
-        $scan->setIrfoOrganisation(m::mock()->expects('getId')->andReturn(67)->getMock());
-        $scan->setIrhpApplication(m::mock()->expects('getId')->andReturn(68)->getMock());
+        $scan->setLicence(m::mock()->expects('getId')->withNoArgs()->andReturn(61)->getMock());
+        $scan->setBusReg(m::mock()->expects('getId')->withNoArgs()->andReturn(62)->getMock());
+        $scan->setCase(m::mock()->expects('getId')->withNoArgs()->andReturn(63)->getMock());
+        $scan->setTransportManager(m::mock()->expects('getId')->withNoArgs()->andReturn(64)->getMock());
+        $scan->setCategory(m::mock()->expects('getId')->withNoArgs()->andReturn(65)->getMock());
+        $scan->setSubCategory(m::mock()->expects('getId')->withNoArgs()->andReturn(66)->getMock());
+        $scan->setIrfoOrganisation(m::mock()->expects('getId')->withNoArgs()->andReturn(67)->getMock());
+        $scan->setIrhpApplication(m::mock()->expects('getId')->withNoArgs()->andReturn(68)->getMock());
         $scan->setDescription('DESCRIPTION');
 
         $this->repoMap['Scan']->shouldReceive('fetchById')

@@ -51,32 +51,32 @@ Test the hearing text1 filter')]
         $personName = $personForename . ' ' . $personFamilyName;
 
         $tradingName = m::mock(TradingNameEntity::class);
-        $tradingName->expects('getId')
+        $tradingName->expects('getId')->withNoArgs()
             ->andReturn(5);
-        $tradingName->expects('getName')
+        $tradingName->expects('getName')->withNoArgs()
             ->andReturn($organisationTradingName);
 
         $tradingName2 = m::mock(TradingNameEntity::class);
-        $tradingName2->expects('getId')->andReturn(6);
+        $tradingName2->expects('getId')->withNoArgs()->andReturn(6);
         $tradingNames = new ArrayCollection([$tradingName, $tradingName2]);
 
         $personMock = m::mock(PersonEntity::class);
-        $personMock->expects('getFullName')->andReturn($personForename . ' ' . $personFamilyName);
+        $personMock->expects('getFullName')->withNoArgs()->andReturn($personForename . ' ' . $personFamilyName);
 
         $organisationPerson = m::mock(OrganisationPersonEntity::class);
         $organisationPersons = new ArrayCollection([$organisationPerson]);
 
         $organisationMock = m::mock(OrganisationEntity::class);
-        $organisationMock->expects('getName')->andReturn($organisationName);
-        $organisationMock->expects('getTradingNames')->andReturn($tradingNames);
+        $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
+        $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
         $organisationMock->shouldReceive('getType->getId')->andReturn($organisationType);
-        $organisationMock->expects('isSoleTrader')->andReturn(false);
+        $organisationMock->expects('isSoleTrader')->withNoArgs()->andReturn(false);
 
         $licenceMock = m::mock(LicenceEntity::class)->makePartial();
-        $licenceMock->shouldReceive('getOrganisation')->twice()->andReturn($organisationMock);
+        $licenceMock->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisationMock);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->shouldReceive('getLicence')->twice()->andReturn($licenceMock);
+        $publicationLink->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licenceMock);
         $publicationLink->shouldReceive('getLicence->getOrganisation')->andReturn($organisationMock);
         $publicationLink->shouldReceive('getImpounding->getId')->andReturn($impoundingId);
 

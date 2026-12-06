@@ -43,22 +43,22 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
         $tmLicences = new ArrayCollection();
 
         $tmLic1 = m::mock()
-            ->shouldReceive('getTransportManager')
+            ->shouldReceive('getTransportManager')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getHomeCd')
+                    ->shouldReceive('getHomeCd')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getPerson')
+                            ->shouldReceive('getPerson')->withNoArgs()
                             ->andReturn(
                                 m::mock()
-                                    ->shouldReceive('getForename')
+                                    ->shouldReceive('getForename')->withNoArgs()
                                     ->andReturn('foo')
                                     ->once()
-                                    ->shouldReceive('getFamilyName')
+                                    ->shouldReceive('getFamilyName')->withNoArgs()
                                     ->andReturn('bar')
                                     ->once()
-                                    ->shouldReceive('getTitle')
+                                    ->shouldReceive('getTitle')->withNoArgs()
                                     ->andReturn(null)
                                     ->once()
                                     ->shouldReceive('getBirthDate')
@@ -77,25 +77,25 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
             ->getMock();
 
         $tmLic2 = m::mock()
-            ->shouldReceive('getTransportManager')
+            ->shouldReceive('getTransportManager')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getHomeCd')
+                    ->shouldReceive('getHomeCd')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getPerson')
+                            ->shouldReceive('getPerson')->withNoArgs()
                             ->andReturn(
                                 m::mock()
-                                    ->shouldReceive('getForename')
+                                    ->shouldReceive('getForename')->withNoArgs()
                                     ->andReturn('cake')
                                     ->once()
-                                    ->shouldReceive('getFamilyName')
+                                    ->shouldReceive('getFamilyName')->withNoArgs()
                                     ->andReturn('baz')
                                     ->once()
-                                    ->shouldReceive('getTitle')
+                                    ->shouldReceive('getTitle')->withNoArgs()
                                     ->andReturn(
                                         m::mock()
-                                            ->shouldReceive('getDescription')
+                                            ->shouldReceive('getDescription')->withNoArgs()
                                             ->andReturn('Mr')
                                             ->once()
                                             ->getMock()
@@ -120,7 +120,7 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
         $tmLicences->add($tmLic2);
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getTmLicences')
+            ->shouldReceive('getTmLicences')->withNoArgs()
             ->andReturn($tmLicences)
             ->once()
             ->getMock();

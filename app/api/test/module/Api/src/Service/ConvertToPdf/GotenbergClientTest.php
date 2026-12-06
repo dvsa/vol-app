@@ -21,13 +21,13 @@ final class GotenbergClientTest extends MockeryTestCase
         $tempFile = tempnam(sys_get_temp_dir(), 'gotenberg_test_') . '.pdf';
 
         $response = m::mock(Response::class);
-        $response->expects('isOk')->andReturn(true);
-        $response->expects('getBody')->andReturn('%PDF-1.4 fake');
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getBody')->withNoArgs()->andReturn('%PDF-1.4 fake');
 
         $httpClient = m::mock(HttpClient::class);
-        $httpClient->shouldReceive('reset')->once();
+        $httpClient->shouldReceive('reset')->withNoArgs()->once();
         $httpClient->shouldReceive('setUri')->once()->with('http://gotenberg/forms/chromium/convert/html');
-        $httpClient->shouldReceive('setMethod')->once();
+        $httpClient->shouldReceive('setMethod')->with('POST')->once();
         $httpClient->shouldReceive('setFileUpload')
             ->once()
             ->with('index.html', 'files', '<html></html>', 'text/html');
@@ -35,7 +35,7 @@ final class GotenbergClientTest extends MockeryTestCase
             ->once()
             ->with(m::on(fn(array $params): bool => ($params['preferCssPageSize'] ?? null) === 'true'
                 && isset($params['paperWidth'], $params['paperHeight'])));
-        $httpClient->shouldReceive('send')->once()->andReturn($response);
+        $httpClient->shouldReceive('send')->withNoArgs()->once()->andReturn($response);
 
         try {
             $sut = new GotenbergClient($httpClient, 'http://gotenberg');

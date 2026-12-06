@@ -38,8 +38,8 @@ final class CloseTest extends AbstractCommandHandlerTestCase
         $command = CloseCmd::Create(['id' => $case]);
 
         $mockPi = m::mock(PiEntity::class);
-        $mockPi->shouldReceive('close')->once()->andReturnSelf();
-        $mockPi->shouldReceive('getId')->once()->andReturn($pi);
+        $mockPi->shouldReceive('close')->withNoArgs()->once()->andReturnSelf();
+        $mockPi->shouldReceive('getId')->withNoArgs()->once()->andReturn($pi);
 
         $this->repoMap['Pi']
             ->shouldReceive('fetchUsingCase')

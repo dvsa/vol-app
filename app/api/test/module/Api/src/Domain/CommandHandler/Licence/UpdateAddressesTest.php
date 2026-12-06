@@ -92,7 +92,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123)
             ->getMock();
 

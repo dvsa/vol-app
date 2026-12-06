@@ -45,17 +45,17 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
         ];
 
         $licence71 = m::mock(Licence::class);
-        $licence71->shouldReceive('getId')->twice()
+        $licence71->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(71);
-        $licence71->shouldReceive('hasStatusRequiredForCommunityLicenceReprint')->twice()
+        $licence71->shouldReceive('hasStatusRequiredForCommunityLicenceReprint')->withNoArgs()->twice()
             ->andReturn(true);
 
         $communityLicence53 = m::mock(CommunityLic::class);
-        $communityLicence53->expects('getIssueNo')
+        $communityLicence53->expects('getIssueNo')->withNoArgs()
             ->andReturn(7);
-        $communityLicence53->expects('isActive')
+        $communityLicence53->expects('isActive')->withNoArgs()
             ->andReturn(true);
-        $communityLicence53->expects('getLicence')
+        $communityLicence53->expects('getLicence')->withNoArgs()
             ->andReturn($licence71);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -63,11 +63,11 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence53);
 
         $communityLicence87 = m::mock(CommunityLic::class);
-        $communityLicence87->expects('getIssueNo')
+        $communityLicence87->expects('getIssueNo')->withNoArgs()
             ->andReturn(9);
-        $communityLicence87->expects('isActive')
+        $communityLicence87->expects('isActive')->withNoArgs()
             ->andReturn(true);
-        $communityLicence87->expects('getLicence')
+        $communityLicence87->expects('getLicence')->withNoArgs()
             ->andReturn($licence71);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -75,11 +75,11 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence87);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getLicence')
+        $command->expects('getLicence')->withNoArgs()
             ->andReturn($licenceId);
-        $command->expects('getCommunityLicences')
+        $command->expects('getCommunityLicences')->withNoArgs()
             ->andReturn($communityLicences);
-        $command->expects('getUser')
+        $command->expects('getUser')->withNoArgs()
             ->andReturn($userId);
 
         $this->expectedSideEffect(
@@ -153,7 +153,7 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andThrow(NotFoundException::class, 'Not found');
 
         $communityLicence99 = m::mock(CommunityLic::class);
-        $communityLicence99->shouldReceive('getIssueNo')->twice()
+        $communityLicence99->shouldReceive('getIssueNo')->withNoArgs()->twice()
             ->andReturn(13);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -161,9 +161,9 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence99);
 
         $communityLicence76 = m::mock(CommunityLic::class);
-        $communityLicence76->expects('getIssueNo')
+        $communityLicence76->expects('getIssueNo')->withNoArgs()
             ->andReturn(1);
-        $communityLicence76->expects('isActive')
+        $communityLicence76->expects('isActive')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -171,15 +171,15 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence76);
 
         $licence57 = m::mock(Licence::class);
-        $licence57->expects('getId')
+        $licence57->expects('getId')->withNoArgs()
             ->andReturn(57);
 
         $communityLicence72 = m::mock(CommunityLic::class);
-        $communityLicence72->expects('getIssueNo')
+        $communityLicence72->expects('getIssueNo')->withNoArgs()
             ->andReturn(2);
-        $communityLicence72->expects('isActive')
+        $communityLicence72->expects('isActive')->withNoArgs()
             ->andReturn(true);
-        $communityLicence72->expects('getLicence')
+        $communityLicence72->expects('getLicence')->withNoArgs()
             ->andReturn($licence57);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -187,19 +187,19 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence72);
 
         $licence42IncorrectStatus = m::mock(Licence::class);
-        $licence42IncorrectStatus->expects('getId')
+        $licence42IncorrectStatus->expects('getId')->withNoArgs()
             ->andReturn(42);
-        $licence42IncorrectStatus->expects('hasStatusRequiredForCommunityLicenceReprint')
+        $licence42IncorrectStatus->expects('hasStatusRequiredForCommunityLicenceReprint')->withNoArgs()
             ->andReturn(false);
         $licence42IncorrectStatus->shouldReceive('getStatus->getId')
             ->andReturn(Licence::LICENCE_STATUS_NOT_TAKEN_UP);
 
         $communityLicence101 = m::mock(CommunityLic::class);
-        $communityLicence101->expects('getIssueNo')
+        $communityLicence101->expects('getIssueNo')->withNoArgs()
             ->andReturn(4);
-        $communityLicence101->expects('isActive')
+        $communityLicence101->expects('isActive')->withNoArgs()
             ->andReturn(true);
-        $communityLicence101->expects('getLicence')
+        $communityLicence101->expects('getLicence')->withNoArgs()
             ->andReturn($licence42IncorrectStatus);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -207,17 +207,17 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence101);
 
         $licence42CorrectStatus = m::mock(Licence::class);
-        $licence42CorrectStatus->shouldReceive('getId')->twice()
+        $licence42CorrectStatus->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(42);
-        $licence42CorrectStatus->shouldReceive('hasStatusRequiredForCommunityLicenceReprint')->twice()
+        $licence42CorrectStatus->shouldReceive('hasStatusRequiredForCommunityLicenceReprint')->withNoArgs()->twice()
             ->andReturn(true);
 
         $communityLicence109 = m::mock(CommunityLic::class);
-        $communityLicence109->expects('getIssueNo')
+        $communityLicence109->expects('getIssueNo')->withNoArgs()
             ->andReturn(7);
-        $communityLicence109->expects('isActive')
+        $communityLicence109->expects('isActive')->withNoArgs()
             ->andReturn(true);
-        $communityLicence109->expects('getLicence')
+        $communityLicence109->expects('getLicence')->withNoArgs()
             ->andReturn($licence42CorrectStatus);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -225,11 +225,11 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence109);
 
         $communityLicence131 = m::mock(CommunityLic::class);
-        $communityLicence131->expects('getIssueNo')
+        $communityLicence131->expects('getIssueNo')->withNoArgs()
             ->andReturn(9);
-        $communityLicence131->expects('isActive')
+        $communityLicence131->expects('isActive')->withNoArgs()
             ->andReturn(true);
-        $communityLicence131->expects('getLicence')
+        $communityLicence131->expects('getLicence')->withNoArgs()
             ->andReturn($licence42CorrectStatus);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -237,11 +237,11 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence131);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getLicence')
+        $command->expects('getLicence')->withNoArgs()
             ->andReturn($licenceId);
-        $command->expects('getCommunityLicences')
+        $command->expects('getCommunityLicences')->withNoArgs()
             ->andReturn($communityLicences);
-        $command->expects('getUser')
+        $command->expects('getUser')->withNoArgs()
             ->andReturn($userId);
 
         $this->expectedSideEffectThrowsException(
@@ -303,7 +303,7 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andThrow(NotFoundException::class, 'Not found');
 
         $communityLicence11 = m::mock(CommunityLic::class);
-        $communityLicence11->shouldReceive('getIssueNo')->twice()
+        $communityLicence11->shouldReceive('getIssueNo')->withNoArgs()->twice()
             ->andReturn(3);
 
         $this->repoMap['CommunityLic']->expects('fetchById')
@@ -311,11 +311,11 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence11);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getLicence')
+        $command->expects('getLicence')->withNoArgs()
             ->andReturn($licenceId);
-        $command->expects('getCommunityLicences')
+        $command->expects('getCommunityLicences')->withNoArgs()
             ->andReturn($communityLicences);
-        $command->expects('getUser')
+        $command->expects('getUser')->withNoArgs()
             ->andReturn($userId);
 
         $this->expectedSideEffect(

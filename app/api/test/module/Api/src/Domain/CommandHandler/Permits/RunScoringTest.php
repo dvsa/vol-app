@@ -65,9 +65,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($stockId);
-        $command->expects('getDeviation')
+        $command->expects('getDeviation')->withNoArgs()
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -85,7 +85,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $irhpPermitStock->expects('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(true);
 
         $this->sut->shouldReceive('handleQuery')->twice()
@@ -216,11 +216,11 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->expects('getStatusDescription')
+        $irhpPermitStock->expects('getStatusDescription')->withNoArgs()
             ->andReturn('Stock accept pending');
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
@@ -234,7 +234,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->once()
             ->ordered();
 
-        $irhpPermitStock->expects('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(false);
 
         $irhpPermitStock->shouldReceive('proceedToScoringPrerequisiteFail')
@@ -262,7 +262,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -278,7 +278,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->once()
             ->ordered();
 
-        $irhpPermitStock->expects('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(true);
 
         $this->sut->shouldReceive('handleQuery')
@@ -329,9 +329,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($stockId);
-        $command->expects('getDeviation')
+        $command->expects('getDeviation')->withNoArgs()
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -349,7 +349,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $irhpPermitStock->expects('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(true);
 
         $this->sut->shouldReceive('handleQuery')->twice()
@@ -498,9 +498,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($stockId);
-        $command->expects('getDeviation')
+        $command->expects('getDeviation')->withNoArgs()
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -518,7 +518,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $irhpPermitStock->expects('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')->withNoArgs()
             ->andReturn(true);
 
         $this->sut->shouldReceive('handleQuery')->twice()

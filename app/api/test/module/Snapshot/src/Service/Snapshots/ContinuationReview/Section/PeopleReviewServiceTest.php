@@ -27,7 +27,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
     public function setUp(): void
     {
         $mockTranslator = m::mock(TranslatorInterface::class)
-            ->shouldReceive('translate')
+            ->shouldReceive('translate')->with('continuations.people-empty-table-message.org_t_rc')
             ->andReturnUsing(
                 fn($arg) => $arg . '_translated'
             )
@@ -48,22 +48,22 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $organisationPersons = new ArrayCollection();
 
         $organisationPerson1 = m::mock()
-            ->shouldReceive('getPerson')
+            ->shouldReceive('getPerson')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getTitle')
+                    ->shouldReceive('getTitle')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getDescription')
+                            ->shouldReceive('getDescription')->withNoArgs()
                             ->andReturn('Mr')
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getForename')
+                    ->shouldReceive('getForename')->withNoArgs()
                     ->andReturn('Foo')
                     ->once()
-                    ->shouldReceive('getFamilyName')
+                    ->shouldReceive('getFamilyName')->withNoArgs()
                     ->andReturn('Bar')
                     ->once()
                     ->shouldReceive('getBirthDate')
@@ -76,22 +76,22 @@ final class PeopleReviewServiceTest extends MockeryTestCase
             ->getMock();
 
         $organisationPerson2 = m::mock()
-            ->shouldReceive('getPerson')
+            ->shouldReceive('getPerson')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getTitle')
+                    ->shouldReceive('getTitle')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getDescription')
+                            ->shouldReceive('getDescription')->withNoArgs()
                             ->andReturn('Doctor')
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getForename')
+                    ->shouldReceive('getForename')->withNoArgs()
                     ->andReturn('Baz')
                     ->once()
-                    ->shouldReceive('getFamilyName')
+                    ->shouldReceive('getFamilyName')->withNoArgs()
                     ->andReturn('Cake')
                     ->once()
                     ->shouldReceive('getBirthDate')
@@ -107,10 +107,10 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $organisationPersons->add($organisationPerson2);
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getOrganisationPersons')
+                    ->shouldReceive('getOrganisationPersons')->withNoArgs()
                     ->andReturn($organisationPersons)
                     ->once()
                     ->getMock()
@@ -145,16 +145,16 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $organisationPersons = new ArrayCollection();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getOrganisationPersons')
+                    ->shouldReceive('getOrganisationPersons')->withNoArgs()
                     ->andReturn($organisationPersons)
                     ->once()
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->andReturn('org_t_rc')
                         ->once()
                         ->getMock()

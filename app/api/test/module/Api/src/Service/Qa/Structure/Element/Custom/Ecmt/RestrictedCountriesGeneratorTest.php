@@ -38,7 +38,7 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $restrictedCountriesQuestionKey = 'restricted.countries.question.key';
 
         $yesNo = m::mock(AnswerEntity::class);
-        $yesNo->expects('getValue')
+        $yesNo->expects('getValue')->withNoArgs()
             ->andReturn($yesNoValue);
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
@@ -112,16 +112,16 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
             ->andReturn($restrictedCountries);
 
         $greeceCountry = m::mock(Country::class);
-        $greeceCountry->expects('getCountryDesc')
+        $greeceCountry->expects('getCountryDesc')->withNoArgs()
             ->andReturn('Greece');
         $hungaryCountry = m::mock(Country::class);
-        $hungaryCountry->expects('getCountryDesc')
+        $hungaryCountry->expects('getCountryDesc')->withNoArgs()
             ->andReturn('Hungary');
         $italyCountry = m::mock(Country::class);
-        $italyCountry->expects('getCountryDesc')
+        $italyCountry->expects('getCountryDesc')->withNoArgs()
             ->andReturn('Italy');
         $russiaCountry = m::mock(Country::class);
-        $russiaCountry->expects('getCountryDesc')
+        $russiaCountry->expects('getCountryDesc')->withNoArgs()
             ->andReturn('Russia');
 
         $countryRepo = m::mock(CountryRepository::class);

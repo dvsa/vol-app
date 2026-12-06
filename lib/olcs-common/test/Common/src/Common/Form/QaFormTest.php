@@ -105,7 +105,7 @@ final class QaFormTest extends MockeryTestCase
     {
         $qaForm = m::mock(QaForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $qaForm->expects('callParentIsValid')
+        $qaForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(false);
 
         $this->assertFalse($qaForm->isValid());
@@ -122,7 +122,7 @@ final class QaFormTest extends MockeryTestCase
 
         $qaForm = m::mock(QaForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $qaForm->expects('callParentIsValid')
+        $qaForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(true);
 
         $isValidHandler = m::mock(IsValidHandlerInterface::class);
@@ -161,7 +161,7 @@ final class QaFormTest extends MockeryTestCase
 
         $qaForm = m::mock(QaForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $qaForm->expects('callParentIsValid')
+        $qaForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(true);
 
         $qaForm->setApplicationStep($applicationStep);
@@ -180,7 +180,7 @@ final class QaFormTest extends MockeryTestCase
         $qaForm = m::mock(QaForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
         $qaForm->preventSuccessfulValidation();
-        $qaForm->expects('callParentIsValid')
+        $qaForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(true);
 
         $qaForm->setApplicationStep($applicationStep);

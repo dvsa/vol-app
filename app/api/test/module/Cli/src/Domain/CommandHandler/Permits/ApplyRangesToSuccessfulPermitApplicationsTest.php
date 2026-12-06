@@ -153,7 +153,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
             ->with($stockId)
             ->andReturn($irhpCandidatePermits);
 
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')
+        $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
             ->ordered();
@@ -206,11 +206,11 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
         $persistentCollection = $this->createCountriesPersistentCollection($countryCodes);
 
         $range = m::mock(IrhpPermitRange::class);
-        $range->shouldReceive('getId')
+        $range->shouldReceive('getId')->withNoArgs()
             ->andReturn($id);
-        $range->expects('getSize')
+        $range->expects('getSize')->withNoArgs()
             ->andReturn($size);
-        $range->expects('getCountrys')
+        $range->expects('getCountrys')->withNoArgs()
             ->andReturn($persistentCollection);
         $range->shouldReceive('getEmissionsCategory->getId')
             ->andReturn($emissionsCategoryId);
@@ -221,9 +221,9 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
     private function createCandidatePermit(mixed $id, mixed $randomizedScore): mixed
     {
         $candidatePermit = m::mock(IrhpCandidatePermit::class);
-        $candidatePermit->shouldReceive('getId')->twice()
+        $candidatePermit->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id);
-        $candidatePermit->expects('getRandomizedScore')
+        $candidatePermit->expects('getRandomizedScore')->withNoArgs()
             ->andReturn($randomizedScore);
 
         return $candidatePermit;
@@ -234,13 +234,13 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
         $countries = [];
         foreach ($countryCodes as $countryCode) {
             $country = m::mock(Country::class);
-            $country->expects('getId')
+            $country->expects('getId')->withNoArgs()
                 ->andReturn($countryCode);
             $countries[] = $country;
         }
 
         $persistentCollection = m::mock(AbstractLazyCollection::class);
-        $persistentCollection->expects('getValues')
+        $persistentCollection->expects('getValues')->withNoArgs()
             ->andReturn($countries);
 
         return $persistentCollection;

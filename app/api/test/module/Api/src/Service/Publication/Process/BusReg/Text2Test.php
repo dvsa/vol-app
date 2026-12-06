@@ -37,12 +37,12 @@ Test the bus reg text 2 filter')]
 
         $tradingName = m::mock(TradingNameEntity::class);
         $tradingName2 = m::mock(TradingNameEntity::class);
-        $tradingName2->expects('getName')->andReturn($organisationTradingName2);
+        $tradingName2->expects('getName')->withNoArgs()->andReturn($organisationTradingName2);
         $tradingNames = new ArrayCollection([$tradingName, $tradingName2]);
 
         $organisationMock = m::mock(OrganisationEntity::class);
-        $organisationMock->expects('getName')->andReturn($organisationName);
-        $organisationMock->expects('getTradingNames')->andReturn($tradingNames);
+        $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
+        $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
 
         $licenceMock = m::mock(LicenceEntity::class);
 

@@ -73,12 +73,12 @@ final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
         $user = m::mock(UserEntity::class);
         $user->expects('getId')->withNoArgs()->andReturn($userId);
         $user->expects('getContactDetails->getEmailAddress')->andReturn($emailAddress);
-        $user->expects('getLoginId')->andReturn($loginId);
-        $user->expects('getTranslateToWelsh')->andReturn($translateToWelsh);
+        $user->expects('getLoginId')->withNoArgs()->andReturn($loginId);
+        $user->expects('getTranslateToWelsh')->withNoArgs()->andReturn($translateToWelsh);
 
         $userPasswordReset = m::mock(UserPasswordResetEntity::class);
-        $userPasswordReset->expects('getUser')->andReturn($user);
-        $userPasswordReset->expects('getConfirmation')->andReturn($confirmation);
+        $userPasswordReset->expects('getUser')->withNoArgs()->andReturn($user);
+        $userPasswordReset->expects('getConfirmation')->withNoArgs()->andReturn($confirmation);
 
         $this->repoMap['UserPasswordReset']->expects('fetchById')
             ->with($resetId)

@@ -46,7 +46,7 @@ final class InrClientFactoryTest extends TestCase
             ->shouldReceive('getHeaders')->andReturn(['Authorization' => 'Bearer token']);
 
         $mockTokenProvider = m::mock(Provider::class)
-            ->expects('getToken')->andReturn('token')->getMock();
+            ->expects('getToken')->withNoArgs()->andReturn('token')->getMock();
 
         $mockSl = m::mock(ContainerInterface::class);
 

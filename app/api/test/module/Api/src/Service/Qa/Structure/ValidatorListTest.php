@@ -68,10 +68,10 @@ final class ValidatorListTest extends MockeryTestCase
 
         $validator2Representation = ['validator2Representation'];
 
-        $this->validator1->expects('getRepresentation')
+        $this->validator1->expects('getRepresentation')->withNoArgs()
             ->andReturn($validator1Representation);
 
-        $this->validator2->expects('getRepresentation')
+        $this->validator2->expects('getRepresentation')->withNoArgs()
             ->andReturn($validator2Representation);
 
         $expectedRepresentation = [

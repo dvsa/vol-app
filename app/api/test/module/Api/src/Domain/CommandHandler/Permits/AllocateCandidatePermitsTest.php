@@ -154,9 +154,9 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
     private function createIrhpCandidatePermitMock(mixed $irhpPermitRange, mixed $irhpPermitApplication): mixed
     {
         $irhpCandidatePermit = m::mock(IrhpCandidatePermit::class);
-        $irhpCandidatePermit->shouldReceive('getIrhpPermitRange')->twice()
+        $irhpCandidatePermit->shouldReceive('getIrhpPermitRange')->withNoArgs()->twice()
             ->andReturn($irhpPermitRange);
-        $irhpCandidatePermit->expects('getIrhpPermitApplication')
+        $irhpCandidatePermit->expects('getIrhpPermitApplication')->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         return $irhpCandidatePermit;
@@ -173,7 +173,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
 
         foreach ($existingPermitNumbers as $permitNumber) {
             $permit = m::mock(IrhpPermit::class);
-            $permit->shouldReceive('getPermitNumber')->times(3)
+            $permit->shouldReceive('getPermitNumber')->withNoArgs()->times(3)
                 ->andReturn($permitNumber);
             $irhpPermitRange->addIrhpPermits($permit);
         }

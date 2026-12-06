@@ -54,7 +54,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
-        $mockedPasswordService->shouldReceive('generatePassword')->andReturn('GENERATED_PASSWORD');
+        $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('GENERATED_PASSWORD');
 
         $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
 
@@ -231,15 +231,15 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $mockApplication = m::mock(Application::class);
         $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->shouldReceive('register')->once();
+        $this->mockedAdapter->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once();
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchByLoginId')
             ->with('Foo')->once()
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once();
 
         $this->repoMap['Application']->shouldReceive('fetchById')
@@ -413,13 +413,13 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with('Foo')
             ->andReturn(['foo'])
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once();
 
         $this->sut->handleCommand($command);
@@ -480,15 +480,16 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $mockApplication = m::mock(Application::class);
         $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->expects('register')->andThrow(ClientException::class, '', 1);
+        $this->mockedAdapter->expects('register')
+            ->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->andThrow(ClientException::class, '', 1);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchByLoginId')
             ->with('Foo')->once()
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('delete')
             ->once();

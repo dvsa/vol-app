@@ -67,7 +67,7 @@ final class OrganisationPersonTest extends RepositoryTestCase
     public function testFetchCountForOrganisation(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchCountForOrganisation(34));
 

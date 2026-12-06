@@ -93,7 +93,7 @@ XSD;
 
         $sut->setXmlMessageExclude(['message 2', 'message 3']); //message 2 and 3 are excluded
 
-        $sut->expects('getXmlErrors')->andReturn($libXmlErrors);
+        $sut->expects('getXmlErrors')->withNoArgs()->andReturn($libXmlErrors);
         $this->assertEquals(false, $sut->isValid($domDocument));
 
         $messages = $sut->getMessages();
@@ -152,7 +152,7 @@ XSD;
 
         $sut->setXmlMessageExclude(['error message']); //will exclude both messages
 
-        $sut->expects('getXmlErrors')->andReturn($libXmlErrors);
+        $sut->expects('getXmlErrors')->withNoArgs()->andReturn($libXmlErrors);
         $this->assertEquals(false, $sut->isValid($domDocument));
 
         $messages = $sut->getMessages();

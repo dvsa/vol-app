@@ -49,16 +49,16 @@ final class ModuleTest extends MockeryTestCase
         $this->mockSm->shouldReceive('get')->with('config')->andReturn(self::$cfg);
 
         $this->mockApp = m::mock(Application::class);
-        $this->mockApp->shouldReceive('getServiceManager')->andReturn($this->mockSm);
+        $this->mockApp->shouldReceive('getServiceManager')->withNoArgs()->andReturn($this->mockSm);
 
         $this->mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
         $this->mockEvent
-            ->expects('getRequest')->andReturn($this->mockReq);
+            ->expects('getRequest')->withNoArgs()->andReturn($this->mockReq);
     }
 
     public function testValidateCsrfTokenNotPost(): void
     {
-        $this->mockReq->expects('isPost')->andReturn(false);
+        $this->mockReq->expects('isPost')->withNoArgs()->andReturn(false);
 
         $this->mockEvent->shouldReceive('getApplication')->never();
 
@@ -68,18 +68,18 @@ final class ModuleTest extends MockeryTestCase
     public function testValidateCsrfTokenWitelisted(): void
     {
         $this->mockReq
-            ->expects('isPost')->andReturn(true)
+            ->expects('isPost')->withNoArgs()->andReturn(true)
             ->shouldReceive('getPost')->never();
         $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_whitelisted_path');
 
-        $this->mockEvent->shouldReceive('getApplication')->once()->andReturn($this->mockApp);
+        $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
 
         $this->assertNull($this->sut->validateCsrfToken($this->mockEvent));
     }
 
     public function testValidateCsrfTokenEmptyPost(): void
     {
-        $this->mockReq->expects('isPost')->andReturn(false);
+        $this->mockReq->expects('isPost')->withNoArgs()->andReturn(false);
         $this->mockReq->shouldReceive('getPost->count')->never();
 
         $this->mockEvent->shouldReceive('getApplication')->never();
@@ -93,16 +93,16 @@ final class ModuleTest extends MockeryTestCase
         $hash = $validator->getHash();
 
         $mockParams = m::mock(\Laminas\Stdlib\Parameters::class)
-            ->expects('count')->andReturn(1)
+            ->expects('count')->withNoArgs()->andReturn(1)
             ->getMock();
 
         $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_NOT_whitelisted_path');
         $this->mockReq
-            ->shouldReceive('isPost')->once()->andReturn(true)
+            ->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('getPost')->once()->withNoArgs()->andReturn($mockParams)
             ->shouldReceive('getPost')->once()->with('security')->andReturn($hash);
 
-        $this->mockEvent->shouldReceive('getApplication')->once()->andReturn($this->mockApp);
+        $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
 
         $this->assertNull($this->sut->validateCsrfToken($this->mockEvent));
     }
@@ -114,17 +114,17 @@ final class ModuleTest extends MockeryTestCase
         $this->mockSm->expects('get')->with('Helper\FlashMessenger')->andReturn($mockFlashHlp);
 
         $mockParams = m::mock(\Laminas\Stdlib\Parameters::class)
-            ->expects('count')->andReturn(1)
+            ->expects('count')->withNoArgs()->andReturn(1)
             ->getMock();
 
         $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_NOT_whitelisted_host');
         $this->mockReq
-            ->shouldReceive('isPost')->once()->andReturn(true)
+            ->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('getPost')->once()->withNoArgs()->andReturn($mockParams)
             ->shouldReceive('getPost')->once()->with('security')->andReturn('NOT VALID HASH')
             ->shouldReceive('setMethod')->once()->with(\Laminas\Http\Request::METHOD_GET);
 
-        $this->mockEvent->shouldReceive('getApplication')->once()->andReturn($this->mockApp);
+        $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
         $this->mockEvent
             ->shouldReceive('getResponse->getHeaders->addHeaderLine')
             ->once()

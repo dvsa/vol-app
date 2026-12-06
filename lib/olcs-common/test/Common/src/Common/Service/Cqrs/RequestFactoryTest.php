@@ -21,7 +21,7 @@ final class RequestFactoryTest extends TestCase
         $mockRequestId->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn('IDENT1');
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->expects('getCookie')->andReturn($cookies);
+        $mockRequest->expects('getCookie')->withNoArgs()->andReturn($cookies);
 
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->expects('get')->with('Request')->andReturn($mockRequest);
@@ -49,7 +49,7 @@ final class RequestFactoryTest extends TestCase
         $mockRequestId->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn('IDENT1');
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->expects('getCookie')->andReturn($cookies);
+        $mockRequest->expects('getCookie')->withNoArgs()->andReturn($cookies);
 
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->expects('get')->with('Request')->andReturn($mockRequest);

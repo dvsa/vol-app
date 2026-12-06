@@ -467,6 +467,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockedSmServices['FinancialStandingHelperService']->expects('getFinanceCalculationForOrganisation')
+            ->with(9999)
             ->andReturn(0);
 
         $this->expectedOrganisationCacheClear($licence->getOrganisation());
@@ -538,6 +539,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockedSmServices['FinancialStandingHelperService']->expects('getFinanceCalculationForOrganisation')
+            ->with(9999)
             ->andReturn(10);
 
         $this->expectedSideEffect(
@@ -654,6 +656,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockedSmServices['FinancialStandingHelperService']->expects('getFinanceCalculationForOrganisation')
+            ->with(9999)
             ->andReturn(10);
 
         $this->expectedSideEffect(

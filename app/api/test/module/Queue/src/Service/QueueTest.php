@@ -49,7 +49,7 @@ final class QueueTest extends MockeryTestCase
             'QueueUrl' => 'some_url'
         ];
 
-        $this->queue->expects('sendMessage');
+        $this->queue->expects('sendMessage')->with(['MessageBody' => 'some_message_body', 'QueueUrl' => 'some_url']);
 
         $this->sut->sendMessage($message);
 

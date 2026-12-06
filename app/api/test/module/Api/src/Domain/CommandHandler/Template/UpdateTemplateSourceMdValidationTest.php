@@ -44,8 +44,8 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
             ->andReturn("# Hello world\n\nThis is **safe** Markdown.");
 
         $template = m::mock(Template::class);
-        $template->expects('getDecodedTestData')->andReturn(['Default' => $dataset]);
-        $template->expects('getFormat')->andReturn('md');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => $dataset]);
+        $template->expects('getFormat')->withNoArgs()->andReturn('md');
         $template->shouldReceive('setSource')->once()->with($source);
 
         $this->repoMap['Template']->expects('fetchUsingId')->andReturn($template);
@@ -67,8 +67,8 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
             ->andReturn("Hello\x00world");
 
         $template = m::mock(Template::class);
-        $template->expects('getDecodedTestData')->andReturn(['Default' => $dataset]);
-        $template->expects('getFormat')->andReturn('md');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => $dataset]);
+        $template->expects('getFormat')->withNoArgs()->andReturn('md');
 
         $this->repoMap['Template']->expects('fetchUsingId')->andReturn($template);
 
@@ -93,9 +93,9 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
         $this->mockedSmServices['TemplatePlainTextTwigRenderer']->shouldNotReceive('renderString');
 
         $template = m::mock(Template::class);
-        $template->expects('getDecodedTestData')->andReturn(['Default' => $dataset]);
-        $template->expects('getFormat')->andReturn('html');
-        $template->shouldReceive('setSource')->once();
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => $dataset]);
+        $template->expects('getFormat')->withNoArgs()->andReturn('html');
+        $template->shouldReceive('setSource')->with('ok')->once();
 
         $this->repoMap['Template']->expects('fetchUsingId')->andReturn($template);
         $this->repoMap['Template']->shouldReceive('save')->once();
@@ -116,6 +116,7 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
         $real = (new \Dvsa\Olcs\Api\Service\Template\PlainTextTwigRendererFactory())($container, 'x');
         $rendered = null;
         $this->mockedSmServices['TemplatePlainTextTwigRenderer']->shouldReceive('renderString')
+            ->with('Hello {{ name }}', ['name' => 'Smith & Sons'])
             ->once()
             ->andReturnUsing(function ($src, $vars) use ($real, &$rendered) {
                 return $rendered = $real->renderString($src, $vars);
@@ -123,8 +124,8 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
         $this->mockedSmServices['TemplateTwigRenderer']->shouldNotReceive('renderString');
 
         $template = m::mock(Template::class);
-        $template->expects('getDecodedTestData')->andReturn(['Default' => $dataset]);
-        $template->expects('getFormat')->andReturn('md');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => $dataset]);
+        $template->expects('getFormat')->withNoArgs()->andReturn('md');
         $template->shouldReceive('setSource')->once()->with($source);
 
         $this->repoMap['Template']->expects('fetchUsingId')->andReturn($template);

@@ -61,10 +61,10 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
             ->andReturn(
                 [
                     m::mock(LicenceStatusRule::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(1)
-                        ->shouldReceive('getLicence')
+                        ->shouldReceive('getLicence')->withNoArgs()
                         ->once()
                         ->andReturn(
                             m::mock(LicenceEntity::class)

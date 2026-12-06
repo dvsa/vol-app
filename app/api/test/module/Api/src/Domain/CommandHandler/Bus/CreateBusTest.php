@@ -40,7 +40,8 @@ final class CreateBusTest extends AbstractCommandHandlerTestCase
 
         $this->references = [
             Licence::class => [
-                11 => m::mock(Licence::class)->shouldReceive('getLatestBusRouteNo')->once()->andReturn(0)->getMock()
+                11 => m::mock(Licence::class)->shouldReceive('getLatestBusRouteNo')
+                    ->withNoArgs()->once()->andReturn(0)->getMock()
             ],
             BusNoticePeriod::class => [
                 BusNoticePeriod::NOTICE_PERIOD_OTHER => m::mock(BusNoticePeriod::class)

@@ -147,7 +147,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -194,7 +194,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->expectException(ForbiddenException::class);
@@ -218,7 +218,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $command->expects('getId')
+        $command->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->expectException(ForbiddenException::class);

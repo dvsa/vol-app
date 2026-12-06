@@ -81,9 +81,9 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $supplementedApplicationStep1 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep1->expects('getFormControlStrategy')
+        $supplementedApplicationStep1->expects('getFormControlStrategy')->withNoArgs()
             ->andReturn($formControlStrategy1);
-        $supplementedApplicationStep1->expects('getApplicationStep')
+        $supplementedApplicationStep1->expects('getApplicationStep')->withNoArgs()
             ->andReturn($applicationStep1);
 
         $applicationStep2 = m::mock(ApplicationStep::class);
@@ -105,9 +105,9 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $supplementedApplicationStep2 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep2->expects('getFormControlStrategy')
+        $supplementedApplicationStep2->expects('getFormControlStrategy')->withNoArgs()
             ->andReturn($formControlStrategy2);
-        $supplementedApplicationStep2->expects('getApplicationStep')
+        $supplementedApplicationStep2->expects('getApplicationStep')->withNoArgs()
             ->andReturn($applicationStep2);
 
         $applicationStep3 = m::mock(ApplicationStep::class);
@@ -122,7 +122,7 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
             ->andReturn($qaContext3);
 
         $supplementedApplicationStep3 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep3->expects('getApplicationStep')
+        $supplementedApplicationStep3->expects('getApplicationStep')->withNoArgs()
             ->andReturn($applicationStep3);
 
         $supplementedApplicationSteps = [

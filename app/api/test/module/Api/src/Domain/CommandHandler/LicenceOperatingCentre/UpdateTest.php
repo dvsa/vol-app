@@ -141,10 +141,10 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $addressEntity = m::mock(Address::class);
-        $addressEntity->expects('getVersion')->andReturn(2);
+        $addressEntity->expects('getVersion')->withNoArgs()->andReturn(2);
 
         $oc = m::mock(OperatingCentre::class)->makePartial();
-        $oc->shouldReceive('getAddress')->times(3)->andReturn($addressEntity);
+        $oc->shouldReceive('getAddress')->withNoArgs()->times(3)->andReturn($addressEntity);
 
         $licence = m::mock(Licence::class)->makePartial();
 

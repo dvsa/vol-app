@@ -479,8 +479,8 @@ final class AttributeEmissionTest extends MockeryTestCase
     {
         $platform = new \Doctrine\DBAL\Platforms\MySQL80Platform();
         $connection = m::mock(\Doctrine\DBAL\Connection::class);
-        $connection->expects('getDatabasePlatform')->andReturn($platform);
-        $connection->expects('createSchemaManager')
+        $connection->expects('getDatabasePlatform')->withNoArgs()->andReturn($platform);
+        $connection->expects('createSchemaManager')->withNoArgs()
             ->andReturn(m::mock(\Doctrine\DBAL\Schema\AbstractSchemaManager::class));
 
         new Doctrine3SchemaIntrospector($connection);

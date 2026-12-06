@@ -143,15 +143,15 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $this->references[CasesEntity::class][24]->shouldReceive('getCaseType')->twice()
+        $this->references[CasesEntity::class][24]->shouldReceive('getCaseType')->withNoArgs()->twice()
             ->andReturn($this->refData[CasesEntity::LICENCE_CASE_TYPE])
-            ->shouldReceive('getLicence')->twice()
+            ->shouldReceive('getLicence')->withNoArgs()->twice()
             ->andReturn($this->references[LicenceEntity::class][7]);
 
-        $this->references[TrafficAreaEntity::class]['B']->expects('getId')
+        $this->references[TrafficAreaEntity::class]['B']->expects('getId')->withNoArgs()
             ->andReturn('B');
 
-        $this->references[LicenceEntity::class][7]->expects('getTrafficArea')
+        $this->references[LicenceEntity::class][7]->expects('getTrafficArea')->withNoArgs()
             ->andReturn($this->references[TrafficAreaEntity::class]['B']);
 
         $this->references[LicenceEntity::class][7]->shouldReceive('getGoodsOrPsv->getId')
@@ -203,20 +203,20 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $this->references[ApplicationEntity::class][1]->expects('getLicence')
+        $this->references[ApplicationEntity::class][1]->expects('getLicence')->withNoArgs()
             ->andReturn($this->references[LicenceEntity::class][7]);
 
-        $this->references[CasesEntity::class][24]->shouldReceive('getCaseType')->twice()
+        $this->references[CasesEntity::class][24]->shouldReceive('getCaseType')->withNoArgs()->twice()
             ->andReturn($this->refData[CasesEntity::APP_CASE_TYPE])
-            ->shouldReceive('getApplication')->twice()
+            ->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($this->references[ApplicationEntity::class][1])
-            ->shouldReceive('getPublicInquiry')->twice()
+            ->shouldReceive('getPublicInquiry')->withNoArgs()->twice()
             ->andReturn($this->references[PiEntity::class][77]);
 
-        $this->references[TrafficAreaEntity::class]['B']->expects('getId')
+        $this->references[TrafficAreaEntity::class]['B']->expects('getId')->withNoArgs()
             ->andReturn('B');
 
-        $this->references[LicenceEntity::class][7]->expects('getTrafficArea')
+        $this->references[LicenceEntity::class][7]->expects('getTrafficArea')->withNoArgs()
             ->andReturn($this->references[TrafficAreaEntity::class]['B']);
 
         $this->references[ApplicationEntity::class][1]->shouldReceive('getGoodsOrPsv->getId')

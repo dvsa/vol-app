@@ -43,8 +43,8 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
 
         $entity = m::mock(LetterInstanceIssueEntity::class)->makePartial();
         $entity->setId($issueId);
-        $entity->shouldReceive('getEffectiveContent')->twice()->andReturn([]);
-        $entity->shouldReceive('getHeading')->twice()->andReturn('Issue');
+        $entity->shouldReceive('getEffectiveContent')->withNoArgs()->twice()->andReturn([]);
+        $entity->shouldReceive('getHeading')->withNoArgs()->twice()->andReturn('Issue');
 
         $entity->shouldReceive('setEditedContentFromArray')
             ->with($expectedArray)

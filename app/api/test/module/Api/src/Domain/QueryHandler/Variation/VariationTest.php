@@ -39,7 +39,7 @@ final class VariationTest extends QueryHandlerTestCase
             AuthorizationService::class => m::mock(AuthorizationService::class),
             \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture::class => new \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture(
                 m::mock(\Dvsa\Olcs\Api\Service\Toggle\ToggleService::class)
-                    ->expects('isEnabled')->andReturn(false)->getMock()
+                    ->expects('isEnabled')->with('sms_number_capture')->andReturn(false)->getMock()
             ),
         ];
 
@@ -60,25 +60,25 @@ final class VariationTest extends QueryHandlerTestCase
             ->setId($applicationId)
             ->shouldReceive('getPublicationLinks')->with()->once()
                 ->andReturn(new \Doctrine\Common\Collections\ArrayCollection())
-            ->shouldReceive('getLicence')->times(3)
+            ->shouldReceive('getLicence')->withNoArgs()->times(3)
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(222)
                     ->once()
-                    ->shouldReceive('getOrganisation')->twice()->andReturn(
+                    ->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn(
                         m::mock(OrganisationEntity::class)
-                            ->shouldReceive('isMlh')
+                            ->shouldReceive('isMlh')->withNoArgs()
                             ->once()
                             ->andReturn(true)
-                            ->shouldReceive('getAllowedOperatorLocation')
+                            ->shouldReceive('getAllowedOperatorLocation')->withNoArgs()
                             ->once()
                             ->andReturn('GB')
                             ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('isSpecialRestricted')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);

@@ -50,19 +50,19 @@ final class DecisionsControllerTest extends MockeryTestCase
             ->getMock();
 
         $response = m::mock()
-            ->expects('isOk')
+            ->expects('isOk')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getResult')->once()
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn($data)
             ->getMock();
 
         $this->sut
-            ->expects('params')
+            ->expects('params')->withNoArgs()
             ->andReturn($params)
             ->shouldReceive('handleQuery')
             ->once()
             ->andReturn($response)
-            ->shouldReceive('redirect')
+            ->shouldReceive('redirect')->withNoArgs()
             ->once()
             ->andReturn($redirect);
 

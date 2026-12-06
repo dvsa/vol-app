@@ -17,7 +17,7 @@ final class VehicleVrmTest extends MockeryTestCase
     {
         /** @var VehicleVrm $sut */
         $sut = m::mock(VehicleVrm::class)->makePartial()
-            ->shouldReceive('getName')->once()->andReturn('unit_Name')
+            ->shouldReceive('getName')->withNoArgs()->once()->andReturn('unit_Name')
             ->getMock();
 
         $actual = $sut->getInputSpecification();

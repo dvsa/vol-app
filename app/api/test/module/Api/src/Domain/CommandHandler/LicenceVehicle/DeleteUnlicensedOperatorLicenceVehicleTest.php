@@ -54,7 +54,7 @@ final class DeleteUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->andReturn($licenceVehicle);
 
         $licenceVehicle
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($id);
 

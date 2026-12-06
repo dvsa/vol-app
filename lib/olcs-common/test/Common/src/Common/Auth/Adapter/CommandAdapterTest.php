@@ -116,9 +116,9 @@ final class CommandAdapterTest extends MockeryTestCase
     protected function response(bool $isOk, array $result): MockInterface|Response
     {
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('isOk')
+        $mockResponse->expects('isOk')->withNoArgs()
             ->andReturn($isOk);
-        $mockResponse->expects('getResult')
+        $mockResponse->expects('getResult')->withNoArgs()
             ->andReturn($result);
 
         return $mockResponse;

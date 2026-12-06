@@ -75,23 +75,23 @@ final class LogRequestTest extends TestCase
         $mockRequest = m::mock(Request::class);
         $mockRequest->shouldReceive('getQuery->getArrayCopy')->andReturn($query);
         $mockRequest->shouldReceive('getUri->__toString')->andReturn($path);
-        $mockRequest->expects('getMethod')->andReturn($method);
+        $mockRequest->expects('getMethod')->withNoArgs()->andReturn($method);
         $mockRequest->shouldReceive('getPost->getArrayCopy')->andReturn($post);
         $mockRequest->shouldReceive('getHeaders->toArray')->andReturn($headers);
-        $mockRequest->shouldReceive('getContent')->andReturn($content);
+        $mockRequest->shouldReceive('getContent')->withNoArgs()->andReturn($content);
 
         $mockRequest
             ->shouldReceive('getHeader')
             ->with('Content-Length')->twice()
             ->andReturn(
                 m::mock(\Laminas\Http\Header\ContentLength::class)
-                    ->expects('getFieldValue')
+                    ->expects('getFieldValue')->withNoArgs()
                     ->andReturn(strlen($content))
                     ->getMock()
             );
 
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockEvent->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
         $mockEvent->shouldReceive('getRouteMatch->getParams')->atLeast()->once()->andReturn($route);
 
         $mockLog = $this->getMockLog();
@@ -113,15 +113,15 @@ final class LogRequestTest extends TestCase
         $params = ['request' => 'http://foo.com/bar', 'code' => '200', 'status' => 'OK'];
 
         $mockResponse = m::mock(\Laminas\Http\Response::class);
-        $mockResponse->expects('getStatusCode')->andReturn('200');
-        $mockResponse->expects('getReasonPhrase')->andReturn('OK');
+        $mockResponse->expects('getStatusCode')->withNoArgs()->andReturn('200');
+        $mockResponse->expects('getReasonPhrase')->withNoArgs()->andReturn('OK');
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->expects('getUriString')->andReturn('http://foo.com/bar');
+        $mockRequest->expects('getUriString')->withNoArgs()->andReturn('http://foo.com/bar');
 
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->expects('getResponse')->andReturn($mockResponse);
-        $mockEvent->shouldReceive('getRequest')->atLeast()->once()->andReturn($mockRequest);
+        $mockEvent->expects('getResponse')->withNoArgs()->andReturn($mockResponse);
+        $mockEvent->shouldReceive('getRequest')->withNoArgs()->atLeast()->once()->andReturn($mockRequest);
 
         $mockLog = $this->getMockLog();
         $mockLog->expects('debug')->with('Request completed', ['data' => $params]);
@@ -147,12 +147,12 @@ final class LogRequestTest extends TestCase
         $routeMatch->expects('getParam')->with('action')->andReturn('foo');
 
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->shouldReceive('getRouteMatch')->twice()->andReturn($routeMatch);
+        $mockEvent->shouldReceive('getRouteMatch')->withNoArgs()->twice()->andReturn($routeMatch);
         $mockEvent->shouldReceive('getApplication->getServiceManager->get->get')
             ->with('ControllerAlias')
             ->andReturn($mockController);
 
-        $mockEvent->shouldReceive('getRequest')->atLeast()->once()->andReturn($mockRequest);
+        $mockEvent->shouldReceive('getRequest')->withNoArgs()->atLeast()->once()->andReturn($mockRequest);
 
         $mockLog = $this->getMockLog();
         $mockLog->expects('debug')->with('Request dispatched', ['data' => $params]);
@@ -165,11 +165,11 @@ final class LogRequestTest extends TestCase
     public function testConsoleOnDispatch(): void
     {
         $mockRequest = m::mock(CliLoggableInterface::class);
-        $mockRequest->expects('getScriptPath')->andReturn('file.php');
-        $mockRequest->expects('getScriptParams')->andReturn(['file.php', 'route-name', '--help']);
+        $mockRequest->expects('getScriptPath')->withNoArgs()->andReturn('file.php');
+        $mockRequest->expects('getScriptParams')->withNoArgs()->andReturn(['file.php', 'route-name', '--help']);
 
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->shouldReceive('getRequest')->atLeast()->once()->andReturn($mockRequest);
+        $mockEvent->shouldReceive('getRequest')->withNoArgs()->atLeast()->once()->andReturn($mockRequest);
 
         $mockLog = $this->getMockLog();
         $mockLog->expects('debug')->with(
@@ -195,7 +195,7 @@ final class LogRequestTest extends TestCase
 
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldNotReceive('getResponse');
-        $mockEvent->shouldReceive('getRequest')->atLeast()->once()->andReturn($mockRequest);
+        $mockEvent->shouldReceive('getRequest')->withNoArgs()->atLeast()->once()->andReturn($mockRequest);
 
         $mockLog = $this->getMockLog();
         $mockLog->shouldNotReceive('debug');

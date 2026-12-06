@@ -101,7 +101,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
                     ->with('query')
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getResult')
+                            ->shouldReceive('getResult')->withNoArgs()
                             ->once()
                             ->andReturn('foo')
                             ->getMock()
@@ -189,7 +189,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $applicationId = 1;
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(false)->once()
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(false)->once()
             ->getMock();
 
         $this->container->shouldReceive('get')
@@ -221,8 +221,8 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $applicationId = 1;
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(true)->once()
-            ->shouldReceive('getResult')->andReturn([
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
+            ->shouldReceive('getResult')->withNoArgs()->andReturn([
                 'analyses' => [
                     ['documentId' => 101, 'status' => 'SUCCESS'],
                     ['documentId' => 102, 'status' => 'PENDING'],

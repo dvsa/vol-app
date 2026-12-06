@@ -33,7 +33,7 @@ final class StatementEntityTest extends EntityTester
 
         $mockOrganisation = m::mock(OrganisationEntity::class);
 
-        $mockCase->expects('getRelatedOrganisation')->andReturn($mockOrganisation);
+        $mockCase->expects('getRelatedOrganisation')->withNoArgs()->andReturn($mockOrganisation);
 
         $sut = new Entity($mockCase, $mockStatementType);
 

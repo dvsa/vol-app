@@ -76,7 +76,7 @@ final class GrantDirectorChangeTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->expects('getVariationType')->andReturn(
+        $application->expects('getVariationType')->withNoArgs()->andReturn(
             $this->refData[ApplicationEntity::VARIATION_TYPE_DIRECTOR_CHANGE]
         );
 
@@ -108,7 +108,7 @@ final class GrantDirectorChangeTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->expects('getVariationType')->andReturn(null);
+        $application->expects('getVariationType')->withNoArgs()->andReturn(null);
 
         $this->repoMap['Application']
             ->expects('fetchUsingId')
@@ -129,11 +129,11 @@ final class GrantDirectorChangeTest extends AbstractCommandHandlerTestCase
         );
 
         $nonDirectorChangeVariationRefData = m::mock(RefData::class)->makePartial();
-        $nonDirectorChangeVariationRefData->expects('getId')->andReturn('TEST_NON_DIRECTOR_CHANGE');
+        $nonDirectorChangeVariationRefData->expects('getId')->withNoArgs()->andReturn('TEST_NON_DIRECTOR_CHANGE');
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->expects('getVariationType')->andReturn($nonDirectorChangeVariationRefData);
+        $application->expects('getVariationType')->withNoArgs()->andReturn($nonDirectorChangeVariationRefData);
 
         $this->repoMap['Application']
             ->expects('fetchUsingId')

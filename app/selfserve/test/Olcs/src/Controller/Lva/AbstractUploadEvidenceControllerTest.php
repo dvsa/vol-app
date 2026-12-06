@@ -143,7 +143,7 @@ final class AbstractUploadEvidenceControllerTest extends AbstractLvaControllerTe
         $constructorParams[] = m::mock(TranslationHelperService::class);
         $this->mockController($controllerClass, $constructorParams);
 
-        $this->sut->shouldReceive('getIdentifier')->twice()->andReturn(123);
+        $this->sut->shouldReceive('getIdentifier')->withNoArgs()->twice()->andReturn(123);
         $this->sut->shouldReceive('getApplicationData')->with(123)->once()->andReturn([
             'goodsOrPsv' => ['id' => RefData::LICENCE_CATEGORY_PSV],
             'status' => ['id' => RefData::APPLICATION_STATUS_UNDER_CONSIDERATION],

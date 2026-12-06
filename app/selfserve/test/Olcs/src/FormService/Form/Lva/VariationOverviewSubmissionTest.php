@@ -41,7 +41,7 @@ final class VariationOverviewSubmissionTest extends MockeryTestCase
         $this->mockParentCall();
 
         //  mock expected
-        $this->mockFormHlp->expects('createForm')->andReturn($this->mockForm);
+        $this->mockFormHlp->expects('createForm')->with(\Lva\PaymentSubmission::class)->andReturn($this->mockForm);
 
         $this->mockForm
             ->shouldReceive('get')

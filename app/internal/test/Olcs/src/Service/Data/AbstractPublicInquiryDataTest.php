@@ -27,7 +27,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
 
     public function testFetchListOptionsLicGoodsOrPsvIsNullAndAppIdIsNull(): void
     {
-        $this->sut->shouldReceive('getLicenceContext')
+        $this->sut->shouldReceive('getLicenceContext')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -50,7 +50,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
             ->andReturn($licData);
         $this->sut->shouldReceive('getApplicationService->getId')->once()->andReturnNull();
         $this->sut->shouldReceive('getApplicationService->setId')->once()->with(self::APP_ID);
-        $this->sut->shouldReceive('getApplicationContext')
+        $this->sut->shouldReceive('getApplicationContext')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -80,7 +80,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
             'unit_CtxKey' => 'unit_CtxValue',
         ];
 
-        $this->sut->shouldReceive('getLicenceContext')
+        $this->sut->shouldReceive('getLicenceContext')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -110,7 +110,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
     {
         $expectPubInqData = ['DATA'];
 
-        $this->sut->shouldReceive('getLicenceContext')
+        $this->sut->shouldReceive('getLicenceContext')->withNoArgs()
             ->once()
             ->andReturn(
                 [

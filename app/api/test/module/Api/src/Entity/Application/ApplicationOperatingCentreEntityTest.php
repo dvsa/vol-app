@@ -90,7 +90,7 @@ final class ApplicationOperatingCentreEntityTest extends EntityTester
         $org = m::mock();
 
         $application = m::mock(Application::class);
-        $application->expects('getRelatedOrganisation')->andReturn($org);
+        $application->expects('getRelatedOrganisation')->withNoArgs()->andReturn($org);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setApplication($application);

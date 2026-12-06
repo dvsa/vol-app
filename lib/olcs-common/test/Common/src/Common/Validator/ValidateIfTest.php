@@ -71,7 +71,7 @@ final class ValidateIfTest extends MockeryTestCase
 
         $mockValidatorChain = m::mock(\Laminas\Validator\ValidatorChain::class);
         $mockValidatorChain->shouldReceive('isValid')->with($value, $context)->andReturn($chainValid);
-        $mockValidatorChain->shouldReceive('getMessages')->andReturn($errorMessages);
+        $mockValidatorChain->shouldReceive('getMessages')->withNoArgs()->andReturn($errorMessages);
 
         $sut = new ValidateIf();
         $sut->setValidatorChain($mockValidatorChain);

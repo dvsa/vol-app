@@ -44,10 +44,10 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
         $licence->expects('serialize')
             ->with(['organisation'])
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->once()
-            ->shouldReceive('getActiveVehiclesCount')
+            ->shouldReceive('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
@@ -58,7 +58,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
             ->andReturn($licence);
 
         $mockList = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['vehicle'])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();

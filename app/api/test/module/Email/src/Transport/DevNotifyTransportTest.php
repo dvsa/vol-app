@@ -99,7 +99,7 @@ final class DevNotifyTransportTest extends MockeryTestCase
             json_encode(['markdownBody' => 'Hi', 'context' => ['licence' => 3]], JSON_THROW_ON_ERROR),
         );
 
-        $this->converter->expects('convert')->andReturn(
+        $this->converter->expects('convert')->with('Hi')->andReturn(
             new RenderedContent(new \League\CommonMark\Node\Block\Document(), '<p>Hi</p>')
         );
         $this->inner->shouldReceive('send')->once();

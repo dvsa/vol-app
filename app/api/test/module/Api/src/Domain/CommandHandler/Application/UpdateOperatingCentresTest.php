@@ -104,7 +104,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('addMessage')
             ->once()
             ->with('trafficArea', 'ERR_OC_TA_1')
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
 
@@ -139,8 +139,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation(false);
         $application->setLicence($licence);
-        $application->expects('isPsv')->andReturn(true);
-        $application->expects('canHaveCommunityLicences')->andReturn(true);
+        $application->expects('isPsv')->withNoArgs()->andReturn(true);
+        $application->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
         $application->shouldReceive('getTrafficArea->getId')->andReturn('TA');
         $application->setOperatingCentres($aocs);
 
@@ -159,7 +159,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
 
@@ -209,8 +209,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation(true);
         $application->setLicence($licence);
-        $application->expects('isPsv')->andReturn(false);
-        $application->expects('canHaveCommunityLicences')->andReturn(true);
+        $application->expects('isPsv')->withNoArgs()->andReturn(false);
+        $application->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
         $application->setOperatingCentres($aocs);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -233,7 +233,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
 
@@ -286,8 +286,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation(false);
         $application->setLicence($licence);
-        $application->shouldReceive('isPsv')->twice()->andReturn(false);
-        $application->shouldReceive('canHaveCommunityLicences')->twice()->andReturn(true);
+        $application->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn(false);
+        $application->shouldReceive('canHaveCommunityLicences')->withNoArgs()->twice()->andReturn(true);
         $application->setOperatingCentres($aocs);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -310,7 +310,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
 
@@ -391,8 +391,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation(false);
         $application->setLicence($licence);
-        $application->shouldReceive('isPsv')->twice()->andReturn(false);
-        $application->shouldReceive('canHaveCommunityLicences')->twice()->andReturn(true);
+        $application->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn(false);
+        $application->shouldReceive('canHaveCommunityLicences')->withNoArgs()->twice()->andReturn(true);
         $application->setOperatingCentres($aocs);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -418,7 +418,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('addMessage')
             ->with('trafficArea', 'ERROR_1', 'TA_NAME')
             ->once()
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
 
@@ -504,8 +504,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation(true);
         $application->setLicence($licence);
-        $application->shouldReceive('isPsv')->twice()->andReturn(true);
-        $application->expects('canHaveCommunityLicences')->andReturn(true);
+        $application->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn(true);
+        $application->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
         $application->setOperatingCentres($aocs);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -528,7 +528,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
 
@@ -609,9 +609,9 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation(true);
         $application->setLicence($licence);
-        $application->shouldReceive('isPsv')->twice()->andReturn(true);
-        $application->expects('canHaveCommunityLicences')->andReturn(true);
-        $application->expects('getTrafficArea')->andReturn('anything');
+        $application->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn(true);
+        $application->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn('anything');
         $application->setOperatingCentres($aocs);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -634,7 +634,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
 
@@ -947,7 +947,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         ]);
 
         // Expect
-        $this->updateHelper()->expects('getMessages')->andReturn($expectedMessages = static::VALIDATION_MESSAGES);
+        $this->updateHelper()->expects('getMessages')
+            ->withNoArgs()->andReturn($expectedMessages = static::VALIDATION_MESSAGES);
         $this->expectException(ValidationException::class);
         $this->expectExceptionObject(new ValidationException($expectedMessages));
 

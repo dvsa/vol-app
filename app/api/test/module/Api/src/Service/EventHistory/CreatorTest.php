@@ -184,8 +184,8 @@ final class CreatorTest extends MockeryTestCase
     {
         $licenceEntity = m::mock(LicenceEntity::class);
         $entity = m::mock(PhoneContactEntity::class);
-        $entity->expects('getId')->andReturn(10);
-        $entity->expects('getVersion')->andReturn(1);
+        $entity->expects('getId')->withNoArgs()->andReturn(10);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = EventHistoryTypeEntity::EVENT_CODE_CONDITION_CHANGED;
@@ -208,8 +208,8 @@ final class CreatorTest extends MockeryTestCase
     {
         $licenceEntity = m::mock(LicenceEntity::class);
         $entity = m::mock(ContactDetailsEntity::class);
-        $entity->expects('getId')->andReturn(10);
-        $entity->expects('getVersion')->andReturn(1);
+        $entity->expects('getId')->withNoArgs()->andReturn(10);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = EventHistoryTypeEntity::EVENT_CODE_CHANGE_CORRESPONDENCE_ADDRESS;
@@ -232,9 +232,9 @@ final class CreatorTest extends MockeryTestCase
     {
         $licenceEntity = m::mock(LicenceEntity::class);
         $entity = m::mock(WorkshopEntity::class);
-        $entity->expects('getId')->andReturn(123);
-        $entity->expects('getVersion')->andReturn(1);
-        $entity->expects('getLicence')->andReturn($licenceEntity);
+        $entity->expects('getId')->withNoArgs()->andReturn(123);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
+        $entity->expects('getLicence')->withNoArgs()->andReturn($licenceEntity);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = EventHistoryTypeEntity::EVENT_CODE_ADD_SAFETY_INSPECTOR;
@@ -257,8 +257,8 @@ final class CreatorTest extends MockeryTestCase
     {
         $licenceEntity = m::mock(LicenceEntity::class);
         $entity = m::mock(AddressEntity::class);
-        $entity->expects('getId')->andReturn(10);
-        $entity->expects('getVersion')->andReturn(1);
+        $entity->expects('getId')->withNoArgs()->andReturn(10);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = EventHistoryTypeEntity::EVENT_CODE_CHANGE_CORRESPONDENCE_ADDRESS;
@@ -284,11 +284,11 @@ final class CreatorTest extends MockeryTestCase
         $licence = m::mock(LicenceEntity::class);
 
         $entity = m::mock(ConditionUndertakingEntity::class);
-        $entity->expects('getId')->andReturn(101);
-        $entity->expects('getVersion')->andReturn(1);
-        $entity->expects('getCase')->andReturn($case);
-        $entity->expects('getApplication')->andReturn($application);
-        $entity->expects('getLicence')->andReturn($licence);
+        $entity->expects('getId')->withNoArgs()->andReturn(101);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
+        $entity->expects('getCase')->withNoArgs()->andReturn($case);
+        $entity->expects('getApplication')->withNoArgs()->andReturn($application);
+        $entity->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = 'CONDITION_EVENT';

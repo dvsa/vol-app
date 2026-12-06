@@ -109,7 +109,7 @@ final class WorkshopTest extends QueryHandlerTestCase
     private function getWorkshopEntityMockWithLicence(m\MockInterface $licence): m\MockInterface
     {
         $workshop = $this->getWorkshopEntityMock();
-        $workshop->expects('getLicence')->andReturn($licence);
+        $workshop->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         return $workshop;
     }
@@ -118,7 +118,7 @@ final class WorkshopTest extends QueryHandlerTestCase
     {
         $workshop = m::mock(WorkshopEntity::class);
         $workshop->expects('serialize')->never();
-        $workshop->expects('getLicence')->andReturn($licence);
+        $workshop->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         return $workshop;
     }

@@ -42,7 +42,7 @@ final class ImpoundingEntityTest extends EntityTester
     public function testUpdatePaperwork(): void
     {
         $impoundingType = m::mock(RefDataEntity::class);
-        $impoundingType->shouldReceive('getId')->once()->andReturn(Entity::TYPE_PAPERWORK);
+        $impoundingType->shouldReceive('getId')->withNoArgs()->once()->andReturn(Entity::TYPE_PAPERWORK);
         $impoundingLegislationTypes = m::mock(ArrayCollection::class);
         $venue = m::mock(Venue::class);
         $venueOther = 'venue other';
@@ -93,7 +93,7 @@ final class ImpoundingEntityTest extends EntityTester
         [$inputVenue, $savedVenue] = $createVenues();
 
         $impoundingType = m::mock(RefDataEntity::class);
-        $impoundingType->shouldReceive('getId')->once()->andReturn(Entity::TYPE_HEARING);
+        $impoundingType->shouldReceive('getId')->withNoArgs()->once()->andReturn(Entity::TYPE_HEARING);
         $impoundingLegislationTypes = m::mock(ArrayCollection::class);
         $applicationReceiptDate = '2015-12-25';
         $vrm = 'vrm';

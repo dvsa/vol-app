@@ -25,7 +25,7 @@ final class AuthorisedVehiclesTest extends MockeryTestCase
     public function testRender(mixed $data, mixed $expected): void
     {
         $bookmark = m::mock(AuthorisedVehicles::class)->makePartial();
-        $bookmark->shouldReceive('translate')
+        $bookmark->shouldReceive('translate')->with('light_goods_vehicle.undertakings.vehicle-bookmark')
             ->andReturnUsing(
                 fn($text) => $text . '_translated'
             );

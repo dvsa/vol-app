@@ -27,7 +27,7 @@ final class PermissionTest extends MockeryTestCase
     public function testIsSelf(): void
     {
         $user = $this->getUser('1');
-        $this->authService->expects('getIdentity')->twice()->andReturn($user);
+        $this->authService->expects('getIdentity')->withNoArgs()->twice()->andReturn($user);
 
         $this->assertTrue($this->sut->isSelf('1'));
         $this->assertFalse($this->sut->isSelf('2'));
@@ -38,7 +38,7 @@ final class PermissionTest extends MockeryTestCase
         $user = $this->createStub(User::class);
         $user->method('getUserData')->willReturn(['something-else' => 1]);
 
-        $this->authService->expects('getIdentity')->andReturn($user);
+        $this->authService->expects('getIdentity')->withNoArgs()->andReturn($user);
 
         $this->assertFalse($this->sut->isSelf('1'));
     }

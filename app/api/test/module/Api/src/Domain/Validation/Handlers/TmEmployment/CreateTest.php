@@ -42,7 +42,7 @@ final class CreateTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getTmaId')->twice()->andReturn(1);
+        $dto->shouldReceive('getTmaId')->withNoArgs()->twice()->andReturn(1);
 
         $this->auth->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)->once()
@@ -61,8 +61,8 @@ final class CreateTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getTmaId')->andReturn(null);
-        $dto->shouldReceive('getTransportManager')->twice()->andReturn(1);
+        $dto->expects('getTmaId')->withNoArgs()->andReturn(null);
+        $dto->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn(1);
 
         $this->auth->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)->once()
@@ -80,8 +80,8 @@ final class CreateTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getTmaId')->andReturn(null);
-        $dto->expects('getTransportManager')->andReturn(null);
+        $dto->expects('getTmaId')->withNoArgs()->andReturn(null);
+        $dto->expects('getTransportManager')->withNoArgs()->andReturn(null);
 
         $this->auth->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)->once()

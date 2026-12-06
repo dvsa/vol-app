@@ -20,17 +20,17 @@ final class EntityIdsExtractorTest extends MockeryTestCase
     {
         $country1Id = 4;
         $country1 = m::mock(Country::class);
-        $country1->expects('getId')
+        $country1->expects('getId')->withNoArgs()
             ->andReturn($country1Id);
 
         $country2Id = 7;
         $country2 = m::mock(Country::class);
-        $country2->expects('getId')
+        $country2->expects('getId')->withNoArgs()
             ->andReturn($country2Id);
 
         $country3Id = 15;
         $country3 = m::mock(Country::class);
-        $country3->expects('getId')
+        $country3->expects('getId')->withNoArgs()
             ->andReturn($country3Id);
 
         $countries = [

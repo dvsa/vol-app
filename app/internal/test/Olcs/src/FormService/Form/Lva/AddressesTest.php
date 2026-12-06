@@ -45,14 +45,14 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         $this->formHelper
-            ->expects('createForm')->andReturn($mockForm);
+            ->expects('createForm')->with(\Lva\Addresses::class)->andReturn($mockForm);
 
         //  check set label
         $mockElmSaveBtn = m::mock(\Laminas\Form\ElementInterface::class);
         $mockElmSaveBtn->shouldReceive('setLabel')->with('internal.save.button')->once();
 
         $mockFsActions = m::mock(\Laminas\Form\FieldsetInterface::class);
-        $mockFsActions->shouldReceive('get')->once()->andReturn($mockElmSaveBtn);
+        $mockFsActions->shouldReceive('get')->with('save')->once()->andReturn($mockElmSaveBtn);
 
         $mockForm->shouldReceive('get')->with('form-actions')->once()->andReturn($mockFsActions);
         $this->captureIs(true);
@@ -89,7 +89,7 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
             )
             ->getMock();
 
-        $mockForm->shouldReceive('getInputFilter')->once()->andReturn($mockInputFilter);
+        $mockForm->shouldReceive('getInputFilter')->withNoArgs()->once()->andReturn($mockInputFilter);
 
         //  call
         $form = $this->sut->getForm(
@@ -109,13 +109,14 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
     public function testSmsNumberOptional(): void
     {
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $this->formHelper->expects('createForm')->andReturn($mockForm);
+        $this->formHelper->expects('createForm')->with(\Lva\Addresses::class)->andReturn($mockForm);
         $this->captureIs(true);
 
         $mockForm->expects('get')->with('form-actions')->andReturn(
             m::mock(\Laminas\Form\FieldsetInterface::class)
-                ->expects('get')->andReturn(
-                    m::mock(\Laminas\Form\ElementInterface::class)->expects('setLabel')->getMock()
+                ->expects('get')->with('save')->andReturn(
+                    m::mock(\Laminas\Form\ElementInterface::class)->expects('setLabel')
+                        ->with('internal.save.button')->getMock()
                 )
                 ->getMock()
         );
@@ -133,7 +134,7 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
         $contact->shouldReceive('get')->with('phone_sms')->never();
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->expects('get')->with('contact')->andReturn($contact);
-        $mockForm->expects('getInputFilter')->andReturn($inputFilter);
+        $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $this->sut->getForm(
             ['typeOfLicence' => ['licenceType' => 'ltyp_sn'], 'corrPhoneContacts' => ['unit_PhoneContacts']]
@@ -143,13 +144,14 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
     public function testSmsNumberHiddenUntilCaptureIsOn(): void
     {
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $this->formHelper->expects('createForm')->andReturn($mockForm);
+        $this->formHelper->expects('createForm')->with(\Lva\Addresses::class)->andReturn($mockForm);
         $this->captureIs(false);
 
         $mockForm->expects('get')->with('form-actions')->andReturn(
             m::mock(\Laminas\Form\FieldsetInterface::class)
-                ->expects('get')->andReturn(
-                    m::mock(\Laminas\Form\ElementInterface::class)->expects('setLabel')->getMock()
+                ->expects('get')->with('save')->andReturn(
+                    m::mock(\Laminas\Form\ElementInterface::class)->expects('setLabel')
+                        ->with('internal.save.button')->getMock()
                 )
                 ->getMock()
         );
@@ -169,7 +171,7 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
         $contact->expects('get')->with('phone_primary')->andReturn($optional);
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->expects('get')->with('contact')->andReturn($contact);
-        $mockForm->expects('getInputFilter')->andReturn($inputFilter);
+        $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $this->sut->getForm(
             ['typeOfLicence' => ['licenceType' => 'ltyp_sn'], 'corrPhoneContacts' => ['unit_PhoneContacts']]

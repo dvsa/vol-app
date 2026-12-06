@@ -29,7 +29,7 @@ final class BusTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->expects('isAnonymous')->andReturn(true);
+        $currentUser->expects('isAnonymous')->withNoArgs()->andReturn(true);
 
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class),

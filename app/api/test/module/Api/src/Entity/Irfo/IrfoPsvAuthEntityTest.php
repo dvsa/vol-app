@@ -98,7 +98,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
 
     public function testPopulateIrfoFeeId(): void
     {
-        $this->mockOrg->shouldReceive('getId')->once()->andReturn(44);
+        $this->mockOrg->shouldReceive('getId')->withNoArgs()->once()->andReturn(44);
 
         $entity = new Entity($this->mockOrg, $this->mockType, $this->status);
         $entity->populateIrfoFeeId();

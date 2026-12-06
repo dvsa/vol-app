@@ -42,7 +42,7 @@ final class TmQualificationListTest extends QueryHandlerTestCase
         $query = Query::create(['transportManager' => 1]);
 
         $mockTransportManager = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['bar' => 'cake'])
             ->getMock();
@@ -51,13 +51,13 @@ final class TmQualificationListTest extends QueryHandlerTestCase
             ->with(1)->andReturn($mockTransportManager);
 
         $mockQualification = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['countryCode'])
             ->once()
             ->andReturn('foo')
             ->getMock();
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn('doc')
             ->getMock();

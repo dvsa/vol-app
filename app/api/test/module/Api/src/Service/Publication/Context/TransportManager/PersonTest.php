@@ -24,7 +24,7 @@ Test the transport manager name filter')]
         $id = 66;
 
         $mockPerson = m::mock(PersonEntity::class);
-        $mockPerson->shouldReceive('getId')->once()->andReturn($id);
+        $mockPerson->shouldReceive('getId')->withNoArgs()->once()->andReturn($id);
 
         $output = [
             'tmPeople' => [
@@ -38,7 +38,7 @@ Test the transport manager name filter')]
         $mockTm->shouldReceive('getHomeCd->getPerson')->once()->andReturn($mockPerson);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getTransportManager')->once()->andReturn($mockTm);
+        $publication->shouldReceive('getTransportManager')->withNoArgs()->once()->andReturn($mockTm);
 
         $sut = new Sut(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
         $this->assertEquals($expectedOutput, $sut->provide($publication, new \ArrayObject()));

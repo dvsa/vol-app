@@ -30,7 +30,7 @@ final class CanAccessIrhpApplicationWithIrhpApplicationTest extends AbstractHand
         /** @var CommandInterface $dto */
         $id = 111;
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getIrhpApplication')->andReturn($id);
+        $dto->expects('getIrhpApplication')->withNoArgs()->andReturn($id);
 
         $this->setIsValid('canAccessIrhpApplicationWithId', [$id], $canAccess);
 

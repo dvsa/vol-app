@@ -50,12 +50,12 @@ final class GrantVarText3Test extends MockeryTestCase
         ];
 
         $busRegMock = m::mock(BusRegEntity::class);
-        $busRegMock->expects('getStartPoint')->andReturn($startPoint);
-        $busRegMock->expects('getFinishPoint')->andReturn($finishPoint);
-        $busRegMock->expects('getEffectiveDate')->andReturn($effectiveDate);
+        $busRegMock->expects('getStartPoint')->withNoArgs()->andReturn($startPoint);
+        $busRegMock->expects('getFinishPoint')->withNoArgs()->andReturn($finishPoint);
+        $busRegMock->expects('getEffectiveDate')->withNoArgs()->andReturn($effectiveDate);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->expects('getBusReg')->andReturn($busRegMock);
+        $publicationLink->expects('getBusReg')->withNoArgs()->andReturn($busRegMock);
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
         $this->assertEquals($expectedString, $output->getText3());

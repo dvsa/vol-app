@@ -48,7 +48,7 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
                 return $expectedResult;
             });
 
-        $this->sut->expects('getQueryHandler')
+        $this->sut->expects('getQueryHandler')->withNoArgs()
             ->andReturn($queryHandler);
 
         $irhpApplication = m::mock(IrhpApplication::class);

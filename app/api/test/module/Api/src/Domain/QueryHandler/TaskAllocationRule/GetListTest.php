@@ -26,19 +26,19 @@ final class GetListTest extends QueryHandlerTestCase
         $query = Query::create([]);
 
         $mockUser = m::mock(Entity\User\User::class)
-            ->shouldReceive('getDeletedDate')->twice()->andReturn(new \DateTime())
+            ->shouldReceive('getDeletedDate')->withNoArgs()->twice()->andReturn(new \DateTime())
             ->getMock();
 
         $mockRule = m::mock(Entity\Task\TaskAllocationRule::class)
-            ->shouldReceive('getUser')->once()->andReturn($mockUser)
+            ->shouldReceive('getUser')->withNoArgs()->once()->andReturn($mockUser)
             ->shouldReceive('setUser')->with(null)->once()
             //
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     m::mock(Entity\Task\TaskAlphaSplit::class)
-                        ->shouldReceive('getUser')->once()->andReturn($mockUser)
+                        ->shouldReceive('getUser')->withNoArgs()->once()->andReturn($mockUser)
                         ->shouldReceive('setUser')->with(null)->once()->andReturn($mockUser)
                         ->getMock()
                 ]
@@ -67,7 +67,7 @@ final class GetListTest extends QueryHandlerTestCase
             //
             ->shouldReceive('fetchCount')->with($query)->once()->andReturn(1)
             ->shouldReceive('hasRows')->with($query)->once()->andReturn(true)
-            ->shouldReceive('disableSoftDeleteable')->once();
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()->once();
 
         $this->assertSame(
             [

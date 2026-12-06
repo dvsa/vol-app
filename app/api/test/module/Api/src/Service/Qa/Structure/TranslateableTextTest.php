@@ -40,7 +40,7 @@ final class TranslateableTextTest extends MockeryTestCase
         ];
 
         $this->parameter1 = m::mock(TranslateableTextParameter::class);
-        $this->parameter1->shouldReceive('getRepresentation')
+        $this->parameter1->shouldReceive('getRepresentation')->withNoArgs()
             ->andReturn($this->parameter1Representation);
 
         $this->parameter2Representation = [
@@ -49,7 +49,7 @@ final class TranslateableTextTest extends MockeryTestCase
         ];
 
         $this->parameter2 = m::mock(TranslateableTextParameter::class);
-        $this->parameter2->shouldReceive('getRepresentation')
+        $this->parameter2->shouldReceive('getRepresentation')->withNoArgs()
             ->andReturn($this->parameter2Representation);
 
         $this->translateableText = new TranslateableText($this->key);

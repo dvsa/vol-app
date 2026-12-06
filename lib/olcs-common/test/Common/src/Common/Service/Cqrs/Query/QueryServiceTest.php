@@ -71,19 +71,19 @@ final class QueryServiceTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $mockQuery = m::mock(LoggerOmitResponseInterface::class)
-            ->shouldReceive('getArrayCopy')->atMost(1)->andReturn(self::$queryData)
+            ->shouldReceive('getArrayCopy')->withNoArgs()->atMost(1)->andReturn(self::$queryData)
             ->getMock();
 
         $this->mockQueryCntr = m::mock(QueryContainerInterface::class)
-            ->shouldReceive('getDto')->atMost(1)->andReturn($mockQuery)
+            ->shouldReceive('getDto')->withNoArgs()->atMost(1)->andReturn($mockQuery)
             ->getMock();
     }
 
     public function testSendFailQueryIsNotValid(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(false)
-            ->shouldReceive('getMessages')->once()->andReturn(['unit_MESSAGES']);
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getMessages')->withNoArgs()->once()->andReturn(['unit_MESSAGES']);
 
         $this->sut
             ->shouldReceive('invalidResponse')
@@ -97,11 +97,11 @@ final class QueryServiceTest extends MockeryTestCase
     public function testSendFailRouteException(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(true)
-            ->shouldReceive('getRouteName')->once()->andReturn('unit_RouteName');
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('unit_RouteName');
 
         $this->mockRouter
-            ->shouldReceive('assemble')
+            ->shouldReceive('assemble')->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])
             ->once()
             ->andThrow(new \Laminas\Router\Exception\RuntimeException('unit_ExcMsg'));
 
@@ -112,18 +112,19 @@ final class QueryServiceTest extends MockeryTestCase
     public function testSendFailHttpClientException(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(true)
-            ->shouldReceive('getRouteName')->once()->andReturn('unit_RouteName');
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('unit_RouteName');
 
-        $this->mockRouter->shouldReceive('assemble')->once();
+        $this->mockRouter->shouldReceive('assemble')
+            ->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])->once();
 
         $this->mockRequest
-            ->shouldReceive('setUri')->once()->andReturn()
-            ->shouldReceive('setMethod')->once()->andReturn();
+            ->shouldReceive('setUri')->with(null)->once()->andReturn()
+            ->shouldReceive('setMethod')->with(Request::METHOD_GET)->once()->andReturn();
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->once()->andReturn()
-            ->shouldReceive('resetParameters')
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('resetParameters')->with(true)
             ->once()
             ->andThrow(new \Laminas\Http\Client\Exception\RuntimeException('unit_ExcMsg'));
 
@@ -134,20 +135,21 @@ final class QueryServiceTest extends MockeryTestCase
     public function testSendRecoverHttpClientException(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(true)
-            ->shouldReceive('getRouteName')->once()->andReturn('unit_RouteName');
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('unit_RouteName');
 
         $this->sut->setRecoverHttpClientException(true);
 
-        $this->mockRouter->shouldReceive('assemble')->once();
+        $this->mockRouter->shouldReceive('assemble')
+            ->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])->once();
 
         $this->mockRequest
-            ->shouldReceive('setUri')->once()->andReturn()
-            ->shouldReceive('setMethod')->once()->andReturn();
+            ->shouldReceive('setUri')->with(null)->once()->andReturn()
+            ->shouldReceive('setMethod')->with(Request::METHOD_GET)->once()->andReturn();
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->once()->andReturn()
-            ->shouldReceive('resetParameters')
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('resetParameters')->with(true)
             ->once()
             ->andThrow(new \Laminas\Http\Client\Exception\RuntimeException('unit_ExcMsg'));
 
@@ -159,9 +161,9 @@ final class QueryServiceTest extends MockeryTestCase
     public function testSendOk(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(true)
-            ->shouldReceive('getRouteName')->once()->andReturn('backend/unit_RouteName')
-            ->shouldReceive('isStream')->once()->andReturn('unit_IsStream');
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('backend/unit_RouteName')
+            ->shouldReceive('isStream')->withNoArgs()->once()->andReturn('unit_IsStream');
 
         $uri = 'init_Uri';
 
@@ -172,7 +174,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->andReturn($uri);
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
-            ->shouldReceive('getShouldLogData')->once()->andReturn('unit_ShouldLogData')
+            ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
             ->shouldReceive('setShouldLogData')->once()->with(false)
             ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
             ->getMock();
@@ -186,7 +188,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->andReturn(HttpResponse::STATUS_CODE_200);
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
             ->shouldReceive('resetParameters')->once()->with(true)
             ->shouldReceive('setStream')->once()->with('unit_IsStream')
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
@@ -202,9 +204,9 @@ final class QueryServiceTest extends MockeryTestCase
     public function testSend404(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(true)
-            ->shouldReceive('getRouteName')->once()->andReturn('backend/unit_RouteName')
-            ->shouldReceive('isStream')->once()->andReturn('unit_IsStream');
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('backend/unit_RouteName')
+            ->shouldReceive('isStream')->withNoArgs()->once()->andReturn('unit_IsStream');
 
         $uri = 'init_Uri';
 
@@ -215,7 +217,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->andReturn($uri);
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
-            ->shouldReceive('getShouldLogData')->once()->andReturn('unit_ShouldLogData')
+            ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
             ->shouldReceive('setShouldLogData')->once()->with(false)
             ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
             ->getMock();
@@ -229,7 +231,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->andReturn(HttpResponse::STATUS_CODE_404);
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
             ->shouldReceive('resetParameters')->once()->with(true)
             ->shouldReceive('setStream')->once()->with('unit_IsStream')
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
@@ -241,9 +243,9 @@ final class QueryServiceTest extends MockeryTestCase
     public function testSend403(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(true)
-            ->shouldReceive('getRouteName')->once()->andReturn('backend/unit_RouteName')
-            ->shouldReceive('isStream')->once()->andReturn('unit_IsStream');
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('backend/unit_RouteName')
+            ->shouldReceive('isStream')->withNoArgs()->once()->andReturn('unit_IsStream');
 
         $uri = 'init_Uri';
 
@@ -254,7 +256,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->andReturn($uri);
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
-            ->shouldReceive('getShouldLogData')->once()->andReturn('unit_ShouldLogData')
+            ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
             ->shouldReceive('setShouldLogData')->once()->with(false)
             ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
             ->getMock();
@@ -269,7 +271,7 @@ final class QueryServiceTest extends MockeryTestCase
         $mockResp->shouldReceive('getBody')->with()->times(1)->andReturn('BODY');
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
             ->shouldReceive('resetParameters')->once()->with(true)
             ->shouldReceive('setStream')->once()->with('unit_IsStream')
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
@@ -281,9 +283,9 @@ final class QueryServiceTest extends MockeryTestCase
     public function testSendGreaterThan400(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(true)
-            ->shouldReceive('getRouteName')->once()->andReturn('backend/unit_RouteName')
-            ->shouldReceive('isStream')->once()->andReturn('unit_IsStream');
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('backend/unit_RouteName')
+            ->shouldReceive('isStream')->withNoArgs()->once()->andReturn('unit_IsStream');
 
         $uri = 'init_Uri';
 
@@ -294,7 +296,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->andReturn($uri);
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
-            ->shouldReceive('getShouldLogData')->once()->andReturn('unit_ShouldLogData')
+            ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
             ->shouldReceive('setShouldLogData')->once()->with(false)
             ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
             ->getMock();
@@ -309,7 +311,7 @@ final class QueryServiceTest extends MockeryTestCase
         $mockResp->shouldReceive('getBody')->with()->times(1)->andReturn('BODY');
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
             ->shouldReceive('resetParameters')->once()->with(true)
             ->shouldReceive('setStream')->once()->with('unit_IsStream')
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
@@ -321,9 +323,9 @@ final class QueryServiceTest extends MockeryTestCase
     public function testAddAuthorizationHeader(): void
     {
         $this->mockQueryCntr
-            ->shouldReceive('isValid')->once()->andReturn(true)
-            ->shouldReceive('getRouteName')->once()->andReturn('backend/unit_RouteName')
-            ->shouldReceive('isStream')->once()->andReturn('unit_IsStream');
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('backend/unit_RouteName')
+            ->shouldReceive('isStream')->withNoArgs()->once()->andReturn('unit_IsStream');
 
         $uri = 'init_Uri';
 
@@ -334,7 +336,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->andReturn($uri);
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
-            ->shouldReceive('getShouldLogData')->once()->andReturn('unit_ShouldLogData')
+            ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
             ->shouldReceive('setShouldLogData')->once()->with(false)
             ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
             ->getMock();
@@ -348,14 +350,14 @@ final class QueryServiceTest extends MockeryTestCase
         $this->mockRequest
             ->shouldReceive('setUri')->once()->with($uri)->andReturn($mockAdapter)
             ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn()
-            ->shouldReceive('getHeaders')->once()->andReturn($headers);
+            ->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($headers);
 
         $mockResp = m::mock(Response::class);
         $mockResp->shouldReceive('getStatusCode')->with()->atLeast()->times(1)
             ->andReturn(HttpResponse::STATUS_CODE_200);
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
             ->shouldReceive('resetParameters')->once()->with(true)
             ->shouldReceive('setStream')->once()->with('unit_IsStream')
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);

@@ -49,7 +49,7 @@ final class BusShortControllerTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $response = m::mock();
-        $response->shouldReceive('getResult')
+        $response->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($data);
 
@@ -64,7 +64,7 @@ final class BusShortControllerTest extends MockeryTestCase
             ->andReturn($response);
 
         $this->sut
-            ->shouldReceive('params')
+            ->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 

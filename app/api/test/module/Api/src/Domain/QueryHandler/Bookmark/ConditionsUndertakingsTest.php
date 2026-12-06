@@ -62,7 +62,7 @@ final class ConditionsUndertakingsTest extends QueryHandlerTestCase
             ->with([])
             ->andReturn(['id' => 111]);
 
-        $entity->shouldReceive('getConditionUndertakings')
+        $entity->shouldReceive('getConditionUndertakings')->withNoArgs()
             ->once()
             ->andReturn(new ArrayCollection([$cu1, $cu2]));
 
@@ -120,7 +120,7 @@ final class ConditionsUndertakingsTest extends QueryHandlerTestCase
 
         $entity = m::mock(Entity::class)->makePartial();
         $entity->expects('serialize')->with([])->andReturn(['id' => 111]);
-        $entity->expects('getConditionUndertakings')->andReturn(new ArrayCollection($conditions));
+        $entity->expects('getConditionUndertakings')->withNoArgs()->andReturn(new ArrayCollection($conditions));
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)

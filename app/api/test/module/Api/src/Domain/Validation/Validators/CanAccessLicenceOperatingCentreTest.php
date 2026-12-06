@@ -38,7 +38,7 @@ final class CanAccessLicenceOperatingCentreTest extends AbstractValidatorsTestCa
     public function testIsValid(mixed $isOwner, mixed $expected): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
-        $this->auth->expects('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(LicenceOperatingCentre::class);
 
         $repo = $this->mockRepo('LicenceOperatingCentre');

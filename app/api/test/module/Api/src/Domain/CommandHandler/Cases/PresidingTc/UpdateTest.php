@@ -47,7 +47,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $entity->expects('update');
 
-        $entity->shouldReceive('getId')->twice()->andReturn(3);
+        $entity->shouldReceive('getId')->withNoArgs()->twice()->andReturn(3);
 
         $this->repoMap['PresidingTc']
             ->shouldReceive('save')

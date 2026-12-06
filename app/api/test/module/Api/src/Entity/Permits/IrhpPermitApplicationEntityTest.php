@@ -425,7 +425,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $candidatePermit1 = m::mock(IrhpCandidatePermit::class)->makePartial();
         $candidatePermit1->setSuccessful(true);
         $candidatePermit1->setWanted(false);
-        $candidatePermit1->shouldReceive('getAssignedEmissionsCategory')
+        $candidatePermit1->shouldReceive('getAssignedEmissionsCategory')->withNoArgs()
             ->andReturn($euro5EmissionsCategory);
 
         $candidatePermit2 = m::mock(IrhpCandidatePermit::class)->makePartial();
@@ -435,7 +435,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $candidatePermit3 = m::mock(IrhpCandidatePermit::class)->makePartial();
         $candidatePermit3->setSuccessful(true);
         $candidatePermit3->setWanted(true);
-        $candidatePermit3->shouldReceive('getAssignedEmissionsCategory')
+        $candidatePermit3->shouldReceive('getAssignedEmissionsCategory')->withNoArgs()
             ->andReturn($euro5EmissionsCategory);
 
         $candidatePermit4 = m::mock(IrhpCandidatePermit::class)->makePartial();
@@ -445,7 +445,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $candidatePermit5 = m::mock(IrhpCandidatePermit::class)->makePartial();
         $candidatePermit5->setSuccessful(true);
         $candidatePermit5->setWanted(false);
-        $candidatePermit5->shouldReceive('getAssignedEmissionsCategory')
+        $candidatePermit5->shouldReceive('getAssignedEmissionsCategory')->withNoArgs()
             ->andReturn($euro6EmissionsCategory);
 
         return [
@@ -670,41 +670,41 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
     {
         $irhpPermitRange1Id = 43;
         $irhpPermitRange1 = m::mock(IrhpPermitRange::class);
-        $irhpPermitRange1->shouldReceive('getId')->times(3)
+        $irhpPermitRange1->shouldReceive('getId')->withNoArgs()->times(3)
             ->andReturn($irhpPermitRange1Id);
 
         $irhpPermitRange2Id = 71;
         $irhpPermitRange2 = m::mock(IrhpPermitRange::class);
-        $irhpPermitRange2->shouldReceive('getId')->twice()
+        $irhpPermitRange2->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpPermitRange2Id);
 
         $irhpPermitRange3Id = 103;
         $irhpPermitRange3 = m::mock(IrhpPermitRange::class);
-        $irhpPermitRange3->expects('getId')
+        $irhpPermitRange3->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitRange3Id);
 
         $irhpCandidatePermit1 = m::mock(IrhpCandidatePermit::class);
-        $irhpCandidatePermit1->expects('getIrhpPermitRange')
+        $irhpCandidatePermit1->expects('getIrhpPermitRange')->withNoArgs()
             ->andReturn($irhpPermitRange1);
 
         $irhpCandidatePermit2 = m::mock(IrhpCandidatePermit::class);
-        $irhpCandidatePermit2->expects('getIrhpPermitRange')
+        $irhpCandidatePermit2->expects('getIrhpPermitRange')->withNoArgs()
             ->andReturn($irhpPermitRange3);
 
         $irhpCandidatePermit3 = m::mock(IrhpCandidatePermit::class);
-        $irhpCandidatePermit3->expects('getIrhpPermitRange')
+        $irhpCandidatePermit3->expects('getIrhpPermitRange')->withNoArgs()
             ->andReturn($irhpPermitRange2);
 
         $irhpCandidatePermit4 = m::mock(IrhpCandidatePermit::class);
-        $irhpCandidatePermit4->expects('getIrhpPermitRange')
+        $irhpCandidatePermit4->expects('getIrhpPermitRange')->withNoArgs()
             ->andReturn($irhpPermitRange1);
 
         $irhpCandidatePermit5 = m::mock(IrhpCandidatePermit::class);
-        $irhpCandidatePermit5->expects('getIrhpPermitRange')
+        $irhpCandidatePermit5->expects('getIrhpPermitRange')->withNoArgs()
             ->andReturn($irhpPermitRange2);
 
         $irhpCandidatePermit6 = m::mock(IrhpCandidatePermit::class);
-        $irhpCandidatePermit6->expects('getIrhpPermitRange')
+        $irhpCandidatePermit6->expects('getIrhpPermitRange')->withNoArgs()
             ->andReturn($irhpPermitRange1);
 
         $irhpCandidatePermits = [
@@ -1999,15 +1999,15 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
     public function testGetOutstandingFees(): void
     {
         $fee1 = m::mock(Fee::class);
-        $fee1->expects('isOutstanding')
+        $fee1->expects('isOutstanding')->withNoArgs()
             ->andReturnTrue();
 
         $fee2 = m::mock(Fee::class);
-        $fee2->expects('isOutstanding')
+        $fee2->expects('isOutstanding')->withNoArgs()
             ->andReturnFalse();
 
         $fee3 = m::mock(Fee::class);
-        $fee3->expects('isOutstanding')
+        $fee3->expects('isOutstanding')->withNoArgs()
             ->andReturnTrue();
 
         $fees = [$fee1, $fee2, $fee3];

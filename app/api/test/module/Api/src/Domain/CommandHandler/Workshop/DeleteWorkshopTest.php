@@ -63,11 +63,11 @@ final class DeleteWorkshopTest extends AbstractCommandHandlerTestCase
         $contactDetails1 = m::mock(ContactDetailsEntity::class);
         $address1 = m::mock(AddressEntity::class);
         $licence1 = m::mock(LicenceEntity::class);
-        $contactDetails1->shouldReceive('getAddress')->times(3)->andReturn($address1);
-        $workshopEntity1->expects('getContactDetails')->andReturn($contactDetails1);
-        $workshopEntity1->shouldReceive('getLicence')->twice()->andReturn($licence1);
+        $contactDetails1->shouldReceive('getAddress')->withNoArgs()->times(3)->andReturn($address1);
+        $workshopEntity1->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails1);
+        $workshopEntity1->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence1);
         $workshopEntity2 = m::mock(WorkshopEntity::class);
-        $workshopEntity2->expects('getContactDetails')->andReturn(null);
+        $workshopEntity2->expects('getContactDetails')->withNoArgs()->andReturn(null);
 
         $this->repoMap['Address']->shouldReceive('delete')
                                  ->once()

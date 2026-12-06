@@ -81,7 +81,7 @@ final class ApproveIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('approve')
             ->once()
             ->with($this->refData[IrfoPsvAuthEntity::STATUS_APPROVED], ['FEE'])
-            ->shouldReceive('getId')->twice()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id);
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')

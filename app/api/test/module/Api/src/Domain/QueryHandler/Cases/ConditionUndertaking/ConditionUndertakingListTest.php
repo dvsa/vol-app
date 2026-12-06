@@ -36,7 +36,7 @@ final class ConditionUndertakingListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['operatingCentre' => ['address']])->once()->andReturn('foo');
 
         $this->repoMap['ConditionUndertaking']->expects('fetchList')
             ->with($query, m::type('integer'))

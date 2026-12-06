@@ -45,9 +45,9 @@ final class ResetBusRegTest extends AbstractCommandHandlerTestCase
 
         /** @var BusEntity $busReg */
         $busReg = m::mock(BusEntity::class);
-        $busReg->shouldReceive('resetStatus')
+        $busReg->shouldReceive('resetStatus')->withNoArgs()
             ->once()
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
         $this->repoMap['Bus']->expects('fetchUsingId')

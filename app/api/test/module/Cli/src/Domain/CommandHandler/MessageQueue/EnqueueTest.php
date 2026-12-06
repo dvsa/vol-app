@@ -103,7 +103,8 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[MessageBuilder::class]->expects('buildMessages')->andReturn([
             new CompanyProfile(['companyOrLlpNo' => 123], 'queue_url'),
         ]);
-        $this->mockedSmServices[Queue::class]->shouldReceive('sendMessage')->times(1)->andThrow(\Exception::class);
+        $this->mockedSmServices[Queue::class]->shouldReceive('sendMessage')
+            ->with(['QueueUrl' => 'queue_url', 'MessageBody' => 123, 'DelaySeconds' => 1])->times(1)->andThrow(\Exception::class);
 
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
         $this->logger->shouldReceive('notice')->atLeast()->once();

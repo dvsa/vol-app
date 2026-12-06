@@ -26,7 +26,7 @@ final class FormRadioOptionTest extends TestCase
     public function testInvoke(): void
     {
         $idGenerator = m::mock(UniqidGenerator::class);
-        $idGenerator->shouldReceive('generateId')->twice()->andReturn('generated_id');
+        $idGenerator->shouldReceive('generateId')->withNoArgs()->twice()->andReturn('generated_id');
         $sut = new FormRadioOption($idGenerator);
         $radioElement = new Radio('NAME');
         $radioElement->setValueOptions(['A' => 'aaa', 'B' => 'bbb']);

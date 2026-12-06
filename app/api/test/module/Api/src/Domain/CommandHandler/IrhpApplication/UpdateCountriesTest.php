@@ -131,11 +131,11 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
         $countries = ['DE', 'FR', 'NL'];
 
         $window1 = m::mock(IrhpPermitWindow::class);
-        $window1->expects('getId')
+        $window1->expects('getId')->withNoArgs()
             ->andReturn(101);
 
         $window2 = m::mock(IrhpPermitWindow::class);
-        $window2->expects('getId')
+        $window2->expects('getId')->withNoArgs()
             ->andReturn(102);
 
         $existingIrhpPermitApplications = [];
@@ -208,27 +208,27 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
         $countries = ['DE', 'FR', 'NL'];
 
         $window1 = m::mock(IrhpPermitWindow::class);
-        $window1->expects('getId')
+        $window1->expects('getId')->withNoArgs()
             ->andReturn(101);
 
         $window2 = m::mock(IrhpPermitWindow::class);
-        $window2->shouldReceive('getId')->times(3)
+        $window2->shouldReceive('getId')->withNoArgs()->times(3)
             ->andReturn(102);
 
         $window3 = m::mock(IrhpPermitWindow::class);
-        $window3->expects('getId')
+        $window3->expects('getId')->withNoArgs()
             ->andReturn(103);
 
         $irhpPermitApp2 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApp2->expects('getId')
+        $irhpPermitApp2->expects('getId')->withNoArgs()
             ->andReturn(202)
-            ->shouldReceive('getIrhpPermitWindow')->once()
+            ->shouldReceive('getIrhpPermitWindow')->withNoArgs()->once()
             ->andReturn($window2);
 
         $irhpPermitApp3 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApp3->expects('getId')
+        $irhpPermitApp3->expects('getId')->withNoArgs()
             ->andReturn(203)
-            ->shouldReceive('getIrhpPermitWindow')->once()
+            ->shouldReceive('getIrhpPermitWindow')->withNoArgs()->once()
             ->andReturn($window3);
 
         $existingIrhpPermitApplications = [$irhpPermitApp2, $irhpPermitApp3];

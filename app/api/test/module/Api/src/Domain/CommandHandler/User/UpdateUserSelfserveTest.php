@@ -141,7 +141,7 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $contactType = m::mock(RefData::class);
-        $contactType->expects('getId')->andReturn('ct_user');
+        $contactType->expects('getId')->withNoArgs()->andReturn('ct_user');
 
         /** @var ContactDetailsEntity $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class);
@@ -153,7 +153,7 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnSelf();
 
-        $contactDetails->shouldReceive('getContactType')
+        $contactDetails->shouldReceive('getContactType')->withNoArgs()
             ->once()
             ->andReturn($contactType);
 

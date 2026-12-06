@@ -199,7 +199,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $this->validSiInput($si, $filteredSi);
 
         $licenceEntity = m::mock(LicenceEntity::class);
-        $licenceEntity->shouldReceive('getId')->times(2)->andReturn($licenceId);
+        $licenceEntity->shouldReceive('getId')->withNoArgs()->times(2)->andReturn($licenceId);
         $licenceEntity->expects('getTotAuthVehicles')->withNoArgs()->andReturn($totAuthVehicles);
 
         $this->repoMap['Licence']
@@ -628,7 +628,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $inputFilterErrors = ['message 1', 'message2'];
 
         $this->mockedSmServices['SeriousInfringementInput']
-            ->expects('getMessages')
+            ->expects('getMessages')->withNoArgs()
             ->andReturn($inputFilterErrors);
 
         $this->handleErrors();
@@ -664,7 +664,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $inputFilterErrors = ['message 1', 'message2'];
 
         $this->mockedSmServices['ComplianceXmlStructure']
-            ->expects('getMessages')
+            ->expects('getMessages')->withNoArgs()
             ->andReturn($inputFilterErrors);
 
         $this->handleErrors();
@@ -707,7 +707,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $inputFilterErrors = ['message 1', 'message2'];
 
         $this->mockedSmServices['ComplianceEpisodeInput']
-            ->expects('getMessages')
+            ->expects('getMessages')->withNoArgs()
             ->andReturn($inputFilterErrors);
 
         $this->handleErrors();
@@ -754,15 +754,15 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $docIdentifier = 'doc/identifier';
 
         $documentEntity = m::mock(DocumentEntity::class);
-        $documentEntity->shouldReceive('getIdentifier')->once()->andReturn($docIdentifier);
-        $documentEntity->shouldReceive('getId')->times($documentIdTimes)->andReturn($documentId);
+        $documentEntity->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($docIdentifier);
+        $documentEntity->shouldReceive('getId')->withNoArgs()->times($documentIdTimes)->andReturn($documentId);
 
         $this->repoMap['Document']
             ->expects('fetchUsingId')
             ->with($command)->andReturn($documentEntity);
 
         $xmlFile = m::mock(File::class);
-        $xmlFile->shouldReceive('getContent')->once()->andReturn($xmlString);
+        $xmlFile->shouldReceive('getContent')->withNoArgs()->once()->andReturn($xmlString);
 
         $this->mockedSmServices['FileUploader']
             ->expects('download')
@@ -801,7 +801,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $this->mockedSmServices['ComplianceXmlStructure']
-            ->expects('getValue')
+            ->expects('getValue')->withNoArgs()
             ->andReturn($xmlDomDocument);
     }
 
@@ -824,7 +824,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $this->mockedSmServices['ComplianceEpisodeInput']
-            ->expects('getValue')
+            ->expects('getValue')->withNoArgs()
             ->andReturn($erruData);
     }
 
@@ -845,7 +845,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $this->mockedSmServices['SeriousInfringementInput']
-            ->expects('getValue')
+            ->expects('getValue')->withNoArgs()
             ->andReturn($filteredSi);
     }
 

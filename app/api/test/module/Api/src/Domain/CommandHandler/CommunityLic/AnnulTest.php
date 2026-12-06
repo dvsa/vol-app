@@ -55,7 +55,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->twice()
             ->shouldReceive('changeStatusAndExpiryDate')
@@ -82,7 +82,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn([$mockCommunityLicence])
             ->once()
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
@@ -126,7 +126,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->twice()
             ->shouldReceive('changeStatusAndExpiryDate')
@@ -153,7 +153,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn([$mockCommunityLicence])
             ->once()
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
@@ -206,7 +206,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(11)
             ->once()
             ->getMock();

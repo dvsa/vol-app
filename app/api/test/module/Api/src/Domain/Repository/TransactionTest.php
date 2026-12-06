@@ -52,7 +52,7 @@ final class TransactionTest extends RepositoryTestCase
         $this->em->shouldReceive('getReference')->twice()->andReturnUsing(
             function ($class, $id) {
                 $reference = m::mock(RefData::class);
-                $reference->expects('getId')->andReturn($id);
+                $reference->expects('getId')->withNoArgs()->andReturn($id);
 
                 return $reference;
             }

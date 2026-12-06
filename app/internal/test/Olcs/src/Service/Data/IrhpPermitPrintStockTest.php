@@ -52,10 +52,10 @@ final class IrhpPermitPrintStockTest extends AbstractDataServiceTestCase
             );
 
         $mockResponse = m::mock(Response::class)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($results)
             ->getMock();
@@ -161,7 +161,7 @@ final class IrhpPermitPrintStockTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock(Response::class)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();

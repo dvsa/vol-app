@@ -54,11 +54,11 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
         $paymentDeadlineNumDays = 10;
 
         $issueFee = m::mock(Fee::class);
-        $issueFee->expects('getFeeTypeAmount')
+        $issueFee->expects('getFeeTypeAmount')->withNoArgs()
             ->andReturn($this->issueFeeAmount);
-        $issueFee->expects('getOutstandingAmount')
+        $issueFee->expects('getOutstandingAmount')->withNoArgs()
             ->andReturn($this->issueFeeTotal);
-        $issueFee->expects('getInvoicedDateTime')
+        $issueFee->expects('getInvoicedDateTime')->withNoArgs()
             ->andReturn(new DateTime('8 March 2019'));
 
         $templateVars = [
@@ -86,7 +86,7 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
         );
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getPeriodNameKey')
+        $irhpPermitStock->expects('getPeriodNameKey')->withNoArgs()
             ->andReturn($this->periodNameKey);
 
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
@@ -100,7 +100,7 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->ordered();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->expects('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
         $this->applicationEntity->shouldReceive('getLatestIssueFee')
             ->withNoArgs()
@@ -109,7 +109,7 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->ordered()
             ->andReturn($issueFee);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTranslateToWelshLocaleMappings')]

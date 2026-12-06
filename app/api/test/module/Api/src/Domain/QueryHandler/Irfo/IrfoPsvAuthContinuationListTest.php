@@ -33,7 +33,7 @@ final class IrfoPsvAuthContinuationListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['organisation', 'irfoPsvAuthType'])->once()->andReturn('foo');
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchList')
             ->with($query, m::type('integer'))

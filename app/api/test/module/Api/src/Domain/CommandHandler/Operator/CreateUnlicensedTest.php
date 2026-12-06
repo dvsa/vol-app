@@ -62,7 +62,7 @@ final class CreateUnlicensedTest extends AbstractCommandHandlerTestCase
         $this->references = [
             TrafficAreaEntity::class => [
                 'N' => m::mock(TrafficAreaEntity::class)->makePartial()
-                    ->expects('getIsNi')
+                    ->expects('getIsNi')->withNoArgs()
                     ->andReturn(true)
                     ->getMock(),
             ],

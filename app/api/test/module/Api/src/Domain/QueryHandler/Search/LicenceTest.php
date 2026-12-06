@@ -52,13 +52,13 @@ final class LicenceTest extends QueryHandlerTestCase
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence
-            ->expects('getAllTradingNames')
+            ->expects('getAllTradingNames')->withNoArgs()
             ->andReturn(['foo', 'bar']);
 
         /** @var TrafficAreaEntity $trafficArea */
         $trafficArea = m::mock(TrafficAreaEntity::class);
         $trafficArea
-            ->expects('serialize')
+            ->expects('serialize')->with([])
             ->andReturn(['foo' => 'bar']);
         $licence->setTrafficArea($trafficArea);
 
@@ -70,7 +70,7 @@ final class LicenceTest extends QueryHandlerTestCase
 
         /** @var PersonEntity $person */
         $person = m::mock(PersonEntity::class)->makePartial();
-        $person->expects('serialize')
+        $person->expects('serialize')->with(['person'])
             ->andReturn(['foo' => 'bar']);
 
         $organisationPersons = [
@@ -78,14 +78,14 @@ final class LicenceTest extends QueryHandlerTestCase
         ];
 
         $organisation
-            ->expects('getOrganisationPersons')
+            ->expects('getOrganisationPersons')->withNoArgs()
             ->andReturn($organisationPersons);
 
         $licence->setOrganisation($organisation);
 
         /** @var TransportManagerLicenceEntity $person */
         $tmLicence = m::mock(TransportManagerLicenceEntity::class)->makePartial();
-        $tmLicence->expects('serialize')
+        $tmLicence->expects('serialize')->with(['transportManager' => ['homeCd' => ['person']]])
             ->andReturn(['foo' => 'bar']);
 
         $tmLicences = [
@@ -96,7 +96,7 @@ final class LicenceTest extends QueryHandlerTestCase
 
         /** @var OperatingCentreEntity $operatingCentre */
         $operatingCentre = m::mock(OperatingCentreEntity::class)->makePartial();
-        $operatingCentre->expects('serialize')
+        $operatingCentre->expects('serialize')->with(['operatingCentre' => ['address' => ['countryCode']]])
             ->andReturn(['foo' => 'bar']);
 
         $operatingCentres = [
@@ -107,7 +107,7 @@ final class LicenceTest extends QueryHandlerTestCase
 
         /** @var VehicleEntity $vehicle */
         $vehicle = m::mock(VehicleEntity::class)->makePartial();
-        $vehicle->expects('serialize')
+        $vehicle->expects('serialize')->with(['vehicle', 'interimApplication'])
             ->andReturn(['foo' => 'bar']);
 
         $licenceVehicles = [
@@ -116,18 +116,18 @@ final class LicenceTest extends QueryHandlerTestCase
 
         $licence->setLicenceVehicles($licenceVehicles);
 
-        $licence->expects('getActiveVehiclesCount')
+        $licence->expects('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(count($licenceVehicles));
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true, true)
             ->andReturn($licenceVehicles);
-        $licence->expects('getPiRecordCount')
+        $licence->expects('getPiRecordCount')->withNoArgs()
             ->andReturn(2);
-        $licence->expects('getActiveCommunityLicences')
+        $licence->expects('getActiveCommunityLicences')->withNoArgs()
             ->andReturn(['foo' => 'bar']);
 
         /** @var CompanySubsidiaryEntity $companySubsidiary */
         $companySubsidiary = m::mock(CompanySubsidiaryEntity::class)->makePartial();
-        $companySubsidiary->expects('serialize')
+        $companySubsidiary->expects('serialize')->with([])
             ->andReturn(['foo' => 'bar']);
 
         $companySubsidiaries = [
@@ -138,17 +138,17 @@ final class LicenceTest extends QueryHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->expects('serialize')
+        $application->expects('serialize')->with(['interimStatus'])
             ->andReturn(['foo' => 'bar']);
-        $application->expects('getOutOfRepresentationDate')
+        $application->expects('getOutOfRepresentationDate')->withNoArgs()
             ->andReturn('OOR');
-        $application->expects('determinePublishedDate')
+        $application->expects('determinePublishedDate')->withNoArgs()
             ->andReturn('23/09/2000');
-        $application->expects('determinePublicationNo')
+        $application->expects('determinePublicationNo')->withNoArgs()
             ->andReturn('1234');
-        $application->expects('getOutOfOppositionDate')
+        $application->expects('getOutOfOppositionDate')->withNoArgs()
             ->andReturn('OOO');
-        $application->expects('hasOpposition')
+        $application->expects('hasOpposition')->withNoArgs()
             ->andReturn(true);
         $applications = [
             $application
@@ -158,7 +158,7 @@ final class LicenceTest extends QueryHandlerTestCase
 
         /** @var ConditionUndertakingEntity $conditionUndertaking */
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class)->makePartial();
-        $conditionUndertaking->expects('serialize')
+        $conditionUndertaking->expects('serialize')->with(['conditionType'])
             ->andReturn(['foo' => 'bar']);
 
         $conditionUndertakings = [
@@ -169,14 +169,14 @@ final class LicenceTest extends QueryHandlerTestCase
 
         /** @var OtherLicenceEntity $otherLicence */
         $otherLicence = m::mock(OtherLicenceEntity::class)->makePartial();
-        $otherLicence->expects('serialize')
+        $otherLicence->expects('serialize')->with([])
             ->andReturn(['foo' => 'bar']);
 
         $otherLicences = [
             $otherLicence
         ];
 
-        $licence->expects('getOtherActiveLicences')
+        $licence->expects('getOtherActiveLicences')->withNoArgs()
             ->andReturn($otherLicences);
 
         /** @var AddressEntity $address */
@@ -184,7 +184,7 @@ final class LicenceTest extends QueryHandlerTestCase
 
         /** @var PhoneContactEntity $phoneContact */
         $phoneContact = m::mock(PhoneContactEntity::class)->makePartial();
-        $phoneContact->expects('serialize')
+        $phoneContact->expects('serialize')->with(['phoneContactType'])
             ->andReturn(['foo' => 'bar']);
         $phoneContacts = [
             $phoneContact
@@ -193,13 +193,14 @@ final class LicenceTest extends QueryHandlerTestCase
         /** @var ContactDetailsEntity $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class);
         $contactDetails
-            ->expects('getPhoneContacts')
+            ->expects('getPhoneContacts')->withNoArgs()
             ->andReturn($phoneContacts)
-            ->shouldReceive('serialize')->once()
+            ->shouldReceive('serialize')
+            ->with([0 => 'person', 1 => 'phoneContacts', 'address' => ['countryCode']])->once()
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('getAddress')->once()
+            ->shouldReceive('getAddress')->withNoArgs()->once()
             ->andReturn($address)
-            ->shouldReceive('getEmailAddress')->once()
+            ->shouldReceive('getEmailAddress')->withNoArgs()->once()
             ->andReturn('emailAddressFoo');
 
         $licence->setCorrespondenceCd($contactDetails);

@@ -67,22 +67,22 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
         $organisation->setName($orgName);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getOrganisation')->twice()
+            ->shouldReceive('getOrganisation')->withNoArgs()->twice()
             ->andReturn($organisation)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->withNoArgs()
             ->andReturn('licNo')
             ->once()
             ->getMock();
 
         $mockDocument = m::mock()
-            ->shouldReceive('getContinuationDetails')
+            ->shouldReceive('getContinuationDetails')->withNoArgs()
             ->andReturn(
                 [
                     m::mock()
-                    ->shouldReceive('getChecklistDocument')
+                    ->shouldReceive('getChecklistDocument')->withNoArgs()
                     ->andReturn('foo')
                     ->once()
                     ->getMock()
@@ -92,13 +92,13 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockInboxRecord = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence)
             ->once()
             ->shouldReceive('setEmailReminderSent')
             ->with('Y')
             ->once()
-            ->shouldReceive('getDocument')
+            ->shouldReceive('getDocument')->withNoArgs()
             ->andReturn($mockDocument)
             ->once()
             ->getMock();
@@ -160,26 +160,26 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
             ->addOrganisationUsers(new ArrayCollection([$orgUser]));
 
         $mockLicence = m::mock()
-            ->shouldReceive('getId')->once()->andReturn(self::LIC_ID)
-            ->shouldReceive('getOrganisation')->twice()->andReturn($organisation)
-            ->shouldReceive('getLicNo')->once()->andReturn('licNo')
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID)
+            ->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisation)
+            ->shouldReceive('getLicNo')->withNoArgs()->once()->andReturn('licNo')
             ->getMock();
 
         $mockDocument = m::mock()
-            ->shouldReceive('getContinuationDetails')
+            ->shouldReceive('getContinuationDetails')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     m::mock()
-                        ->shouldReceive('getChecklistDocument')->andReturn('foo')->once()
+                        ->shouldReceive('getChecklistDocument')->withNoArgs()->andReturn('foo')->once()
                         ->getMock(),
                 ]
             )
             ->getMock();
 
         $mockInboxRecord = m::mock()
-            ->shouldReceive('getDocument')->once()->andReturn($mockDocument)
-            ->shouldReceive('getLicence')->once()->andReturn($mockLicence)
+            ->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($mockDocument)
+            ->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLicence)
             ->shouldReceive('setEmailReminderSent')->never()
             ->getMock();
 
@@ -209,20 +209,20 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
         $organisation = new Organisation();
 
         $mockLicence = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn($organisation)
             ->once()
             ->getMock();
 
         $mockDocument = m::mock()
-            ->shouldReceive('getContinuationDetails')
+            ->shouldReceive('getContinuationDetails')->withNoArgs()
             ->andReturn(
                 [
                     m::mock()
-                        ->shouldReceive('getChecklistDocument')
+                        ->shouldReceive('getChecklistDocument')->withNoArgs()
                         ->andReturn('foo')
                         ->once()
                         ->getMock()
@@ -232,10 +232,10 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockInboxRecord = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence)
             ->once()
-            ->shouldReceive('getDocument')
+            ->shouldReceive('getDocument')->withNoArgs()
             ->andReturn($mockDocument)
             ->once()
             ->getMock();

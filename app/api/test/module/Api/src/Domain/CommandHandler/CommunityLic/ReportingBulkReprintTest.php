@@ -55,9 +55,9 @@ final class ReportingBulkReprintTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getDocumentIdentifier')
+        $command->expects('getDocumentIdentifier')->withNoArgs()
             ->andReturn($documentIdentifier);
-        $command->expects('getUser')
+        $command->expects('getUser')->withNoArgs()
             ->andReturn($userId);
 
         $result = $this->sut->handleCommand($command);

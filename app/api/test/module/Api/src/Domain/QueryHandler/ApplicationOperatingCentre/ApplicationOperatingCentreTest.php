@@ -54,13 +54,13 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
-        $application->expects('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isNew')->once()
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isVariation')->once()
+            ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getNiFlag')->once()
+            ->shouldReceive('getNiFlag')->withNoArgs()->once()
             ->andReturn('Y')
             ->shouldReceive('getAppliedVia->getId')
             ->andReturn('foo')
@@ -108,13 +108,13 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
-        $application->expects('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isNew')->once()
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isVariation')->once()
+            ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getNiFlag')->once()
+            ->shouldReceive('getNiFlag')->withNoArgs()->once()
             ->andReturn('Y')
             ->shouldReceive('getAppliedVia->getId')
             ->andReturn('foo')
@@ -170,7 +170,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         ];
 
         $mockedRole = m::mock(Role::class);
-        $mockedRole->expects('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
+        $mockedRole->expects('getRole')->withNoArgs()->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
 
         $query = Qry::create(['id' => 111]);
 
@@ -180,13 +180,13 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
-        $application->expects('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isNew')->once()
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isVariation')->once()
+            ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getNiFlag')->once()
+            ->shouldReceive('getNiFlag')->withNoArgs()->once()
             ->andReturn('Y')
             ->shouldReceive('getAppliedVia->getId')
             ->andReturn('foo')
@@ -236,12 +236,13 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         } else {
             $role = new ArrayCollection([$role]);
         }
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
-            m::mock(User::class)->expects('getRoles')->andReturn($role)->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+            m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn($role)->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn(
-            $mockedId
-        );
+        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')
+            ->withNoArgs()->once()->andReturn(
+                $mockedId
+            );
     }
 }

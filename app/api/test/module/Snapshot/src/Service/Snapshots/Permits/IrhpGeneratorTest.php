@@ -108,7 +108,7 @@ final class IrhpGeneratorTest extends MockeryTestCase
             ->andReturn($applicationRef);
 
         $answersSummary = m::mock(AnswersSummary::class);
-        $answersSummary->expects('getRepresentation')
+        $answersSummary->expects('getRepresentation')->withNoArgs()
             ->andReturn($answersSummaryRepresentation);
 
         $this->answersSummaryGenerator->shouldReceive('generate')

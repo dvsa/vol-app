@@ -79,12 +79,12 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
                 return $deviationData;
             });
 
-        $this->repoMap['IrhpApplication']->shouldReceive('clearScope')
+        $this->repoMap['IrhpApplication']->shouldReceive('clearScope')->with(7)
             ->once()
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('applyScope')
+        $this->repoMap['IrhpApplication']->shouldReceive('applyScope')->with(7)
             ->once()
             ->globally()
             ->ordered();
@@ -97,9 +97,9 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId1)
             ->andReturn($candidatePermit1);
-        $candidatePermit1->shouldReceive('prepareForScoring')
+        $candidatePermit1->shouldReceive('prepareForScoring')->withNoArgs()
             ->once();
-        $candidatePermit1->expects('hasRandomizedScore')
+        $candidatePermit1->expects('hasRandomizedScore')->withNoArgs()
             ->andReturn(false);
         $candidatePermit1->shouldReceive('applyRandomizedScore')
             ->with($deviationData, $candidatePermit1LicNo)
@@ -117,9 +117,9 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId2)
             ->andReturn($candidatePermit2);
-        $candidatePermit2->shouldReceive('prepareForScoring')
+        $candidatePermit2->shouldReceive('prepareForScoring')->withNoArgs()
             ->once();
-        $candidatePermit2->expects('hasRandomizedScore')
+        $candidatePermit2->expects('hasRandomizedScore')->withNoArgs()
             ->andReturn(true);
 
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('saveOnFlush')
@@ -132,9 +132,9 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId3)
             ->andReturn($candidatePermit3);
-        $candidatePermit3->shouldReceive('prepareForScoring')
+        $candidatePermit3->shouldReceive('prepareForScoring')->withNoArgs()
             ->once();
-        $candidatePermit3->expects('hasRandomizedScore')
+        $candidatePermit3->expects('hasRandomizedScore')->withNoArgs()
             ->andReturn(false);
         $candidatePermit3->shouldReceive('applyRandomizedScore')
             ->with($deviationData, $candidatePermit3LicNo)
@@ -148,7 +148,7 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')
+        $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
             ->ordered();
@@ -225,12 +225,12 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
                 return $deviationData;
             });
 
-        $this->repoMap['IrhpApplication']->shouldReceive('clearScope')
+        $this->repoMap['IrhpApplication']->shouldReceive('clearScope')->with(7)
             ->once()
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('applyScope')
+        $this->repoMap['IrhpApplication']->shouldReceive('applyScope')->with(7)
             ->once()
             ->globally()
             ->ordered();
@@ -243,9 +243,9 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId1)
             ->andReturn($candidatePermit1);
-        $candidatePermit1->shouldReceive('prepareForScoring')
+        $candidatePermit1->shouldReceive('prepareForScoring')->withNoArgs()
             ->once();
-        $candidatePermit1->expects('hasRandomizedScore')
+        $candidatePermit1->expects('hasRandomizedScore')->withNoArgs()
             ->andReturn(false);
         $candidatePermit1->shouldReceive('applyRandomizedScore')
             ->with($deviationDataWithMeanDeviationOverride, $candidatePermit1LicNo)
@@ -263,9 +263,9 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId2)
             ->andReturn($candidatePermit2);
-        $candidatePermit2->shouldReceive('prepareForScoring')
+        $candidatePermit2->shouldReceive('prepareForScoring')->withNoArgs()
             ->once();
-        $candidatePermit2->expects('hasRandomizedScore')
+        $candidatePermit2->expects('hasRandomizedScore')->withNoArgs()
             ->andReturn(true);
 
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('saveOnFlush')
@@ -278,9 +278,9 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId3)
             ->andReturn($candidatePermit3);
-        $candidatePermit3->shouldReceive('prepareForScoring')
+        $candidatePermit3->shouldReceive('prepareForScoring')->withNoArgs()
             ->once();
-        $candidatePermit3->expects('hasRandomizedScore')
+        $candidatePermit3->expects('hasRandomizedScore')->withNoArgs()
             ->andReturn(false);
         $candidatePermit3->shouldReceive('applyRandomizedScore')
             ->with($deviationDataWithMeanDeviationOverride, $candidatePermit3LicNo)
@@ -294,7 +294,7 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')
+        $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
             ->ordered();

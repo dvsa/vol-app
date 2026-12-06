@@ -29,10 +29,11 @@ final class ReadIrhpApplicationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRecord = m::mock();
-        $mockRecord->expects('serialize')->andReturn(['foo' => 'bar']);
+        $mockRecord->expects('serialize')
+            ->with(['user' => ['contactDetails' => ['person']]])->andReturn(['foo' => 'bar']);
 
         $this->repoMap['IrhpApplicationReadAudit']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchList')
             ->once()

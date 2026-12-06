@@ -106,12 +106,12 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)
             ->makePartial()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123)
-            ->shouldReceive('getLicence')->once()
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
                 m::mock(LicenceEntity::class)
-                ->shouldReceive('getId')->twice()
+                ->shouldReceive('getId')->withNoArgs()->twice()
                 ->andReturn(456)
                 ->getMock()
             )
@@ -162,12 +162,12 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)
             ->makePartial()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123)
-            ->shouldReceive('getLicence')->once()
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
                 m::mock(LicenceEntity::class)
-                ->expects('getId')
+                ->expects('getId')->withNoArgs()
                 ->andReturn(456)
                 ->getMock()
             )

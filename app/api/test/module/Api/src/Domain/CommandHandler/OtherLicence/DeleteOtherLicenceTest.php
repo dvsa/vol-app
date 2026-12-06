@@ -38,10 +38,10 @@ final class DeleteOtherLicenceTest extends AbstractCommandHandlerTestCase
     {
         $command = $this->getCommand();
 
-        $otherLicence = m::mock(OtherLicenceEntity::class)->shouldReceive('getApplication')
+        $otherLicence = m::mock(OtherLicenceEntity::class)->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()
                 ->getMock()

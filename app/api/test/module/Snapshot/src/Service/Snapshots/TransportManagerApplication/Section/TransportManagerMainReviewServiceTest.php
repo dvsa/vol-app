@@ -50,7 +50,7 @@ final class TransportManagerMainReviewServiceTest extends MockeryTestCase
     {
         $tma = self::createTransportManagerApplications()[$tmaKey];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->shouldReceive('translate')->with('tm-review-main-no-files')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );

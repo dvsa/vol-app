@@ -62,7 +62,7 @@ final class FlashMessengerHelperServiceTest extends MockeryTestCase
     {
         $message = 'foo';
 
-        $this->mockFlashMessenger->shouldReceive('getNamespace')->once()->andReturn('default');
+        $this->mockFlashMessenger->shouldReceive('getNamespace')->withNoArgs()->once()->andReturn('default');
         $this->mockFlashMessenger->shouldReceive('setNamespace')->once()->with('prominent-error');
         $this->mockFlashMessenger->shouldReceive('addMessage')->once()->with('foo');
         $this->mockFlashMessenger->shouldReceive('setNamespace')->once()->with('default');

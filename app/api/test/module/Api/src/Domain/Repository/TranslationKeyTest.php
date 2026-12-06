@@ -29,7 +29,7 @@ final class TranslationKeyTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(GetList::class);
-        $query->shouldReceive('getTranslationSearch')->twice()->andReturn('searchText');
+        $query->shouldReceive('getTranslationSearch')->withNoArgs()->twice()->andReturn('searchText');
 
         $this->sut->applyListFilters($qb, $query);
 
@@ -53,7 +53,7 @@ final class TranslationKeyTest extends RepositoryTestCase
         $query = m::mock($queryClass);
 
         if ($stubSearch) {
-            $query->expects('getTranslationSearch')->andReturnNull();
+            $query->expects('getTranslationSearch')->withNoArgs()->andReturnNull();
         }
 
         $this->assertNull($this->sut->applyListFilters($qb, $query));

@@ -57,8 +57,8 @@ final class CreatePoliceDocumentTest extends AbstractCommandHandlerTestCase
         $publicationEntity->shouldReceive('getDocTemplate->getCategory->getId')->once()->andReturn($docCategory);
         $publicationEntity->shouldReceive('getDocTemplate->getSubCategory->getId')->once()->andReturn($docSubCategory);
         $publicationEntity->shouldReceive('getDocument->getId')->once()->andReturn($previousDocId);
-        $publicationEntity->shouldReceive('getPublicationNo')->once()->andReturn($publicationNo);
-        $publicationEntity->shouldReceive('getId')->once()->andReturn($id);
+        $publicationEntity->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($publicationNo);
+        $publicationEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($id);
 
         $generatedDocResult = new Result();
         $generatedDocResult->addId('document', $generatedDocId);

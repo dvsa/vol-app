@@ -67,10 +67,10 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
             );
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn(['results' => $expected])
             ->once()
             ->getMock();

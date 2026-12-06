@@ -286,7 +286,8 @@ final class DiscListTest extends m\Adapter\Phpunit\MockeryTestCase
         $data = array_fill(0, 12, $disc);
 
         $sysParamRepo = m::mock(SystemParameterRepo::class);
-        $sysParamRepo->shouldReceive('fetchIsEnabled')->twice()->andReturn(true);
+        $sysParamRepo->shouldReceive('fetchIsEnabled')
+            ->with(SystemParameter::GOODS_DISC_PINNED_LAYOUT)->twice()->andReturn(true);
         $sysParamRepo->shouldReceive('fetchNumericValue')->times(7)
             ->andReturnUsing(static fn (string $key, int $default): int => $default);
 

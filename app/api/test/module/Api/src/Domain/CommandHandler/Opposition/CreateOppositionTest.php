@@ -177,7 +177,7 @@ final class CreateOppositionTest extends AbstractCommandHandlerTestCase
         $opp = null;
 
         $this->repoMap['Opposition']
-            ->expects('generateRefdataArrayCollection')
+            ->expects('generateRefdataArrayCollection')->with(['ogf_env', 'ogf_parking'])
             ->shouldReceive('save')
             ->with(m::type(OppositionEntity::class))
             ->andReturnUsing(

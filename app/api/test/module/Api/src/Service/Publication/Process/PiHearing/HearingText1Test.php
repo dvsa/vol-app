@@ -55,30 +55,30 @@ Test the hearing text1 filter')]
 
         $tradingName = m::mock(TradingNameEntity::class);
         $tradingName2 = m::mock(TradingNameEntity::class);
-        $tradingName2->expects('getName')->andReturn($organisationTradingName2);
+        $tradingName2->expects('getName')->withNoArgs()->andReturn($organisationTradingName2);
         $tradingNames = new ArrayCollection([$tradingName, $tradingName2]);
 
         $personMock = m::mock(PersonEntity::class);
-        $personMock->expects('getForename')->andReturn($personForename);
-        $personMock->expects('getFamilyName')->andReturn($personFamilyName);
+        $personMock->expects('getForename')->withNoArgs()->andReturn($personForename);
+        $personMock->expects('getFamilyName')->withNoArgs()->andReturn($personFamilyName);
 
         $organisationPerson = m::mock(OrganisationPersonEntity::class);
-        $organisationPerson->expects('getPerson')->andReturn($personMock);
+        $organisationPerson->expects('getPerson')->withNoArgs()->andReturn($personMock);
         $organisationPersons = new ArrayCollection([$organisationPerson]);
 
         $organisationMock = m::mock(OrganisationEntity::class);
-        $organisationMock->expects('getName')->andReturn($organisationName);
-        $organisationMock->expects('getTradingNames')->andReturn($tradingNames);
-        $organisationMock->expects('getOrganisationPersons')->andReturn($organisationPersons);
+        $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
+        $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
+        $organisationMock->expects('getOrganisationPersons')->withNoArgs()->andReturn($organisationPersons);
         $organisationMock->shouldReceive('getType->getId')->andReturn($organisationType);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getOrganisation')->twice()->andReturn($organisationMock);
-        $licenceMock->expects('getLicNo')->andReturn($licNo);
-        $licenceMock->expects('getLicenceTypeShortCode')->andReturn($licenceType);
+        $licenceMock->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisationMock);
+        $licenceMock->expects('getLicNo')->withNoArgs()->andReturn($licNo);
+        $licenceMock->expects('getLicenceTypeShortCode')->withNoArgs()->andReturn($licenceType);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->shouldReceive('getLicence')->twice()->andReturn($licenceMock);
+        $publicationLink->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licenceMock);
         $publicationLink->shouldReceive('getLicence->getOrganisation')->andReturn($organisationMock);
         $publicationLink->shouldReceive('getPi->getId')->andReturn($pi);
 

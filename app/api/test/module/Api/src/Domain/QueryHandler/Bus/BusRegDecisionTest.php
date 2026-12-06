@@ -34,9 +34,9 @@ final class BusRegDecisionTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $bus = m::mock(BusReg::class);
-        $bus->shouldReceive('serialize')->once()->andReturn(['foo']);
-        $bus->shouldReceive('getDecision')->once()->andReturn(['bar']);
-        $bus->shouldReceive('isGrantable')->once()->andReturn(true);
+        $bus->shouldReceive('serialize')->with([])->once()->andReturn(['foo']);
+        $bus->shouldReceive('getDecision')->withNoArgs()->once()->andReturn(['bar']);
+        $bus->shouldReceive('isGrantable')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($query)

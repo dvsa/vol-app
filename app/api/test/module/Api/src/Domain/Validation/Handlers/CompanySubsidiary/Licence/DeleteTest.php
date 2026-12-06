@@ -55,7 +55,7 @@ final class DeleteTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->getLicenceFromLicence();
-        $licence->expects('getId')->andReturn(222);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $dto = Cmd::create($data);
 
@@ -72,7 +72,7 @@ final class DeleteTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->getLicenceFromLicence();
-        $licence->expects('getId')->andReturn(222);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $dto = Cmd::create($data);
 
@@ -92,10 +92,10 @@ final class DeleteTest extends AbstractHandlerTestCase
         $dto = Cmd::create($data);
 
         $licence = $this->getLicenceFromLicence();
-        $licence->expects('getId')->andReturn(222);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $companySubsidiary = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\CompanySubsidiary::class);
-        $companySubsidiary->expects('getLicence')->andReturn($licence);
+        $companySubsidiary->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $mockCsRepo = $this->mockRepo('CompanySubsidiary');
         $mockCsRepo->expects('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
@@ -116,12 +116,12 @@ final class DeleteTest extends AbstractHandlerTestCase
         $dto = Cmd::create($data);
 
         $lic = $this->getLicenceFromLicence();
-        $lic->expects('getId')->andReturn(222);
+        $lic->expects('getId')->withNoArgs()->andReturn(222);
 
         $licence = m::mock(Licence::class);
 
         $companySubsidiary = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\CompanySubsidiary::class);
-        $companySubsidiary->expects('getLicence')->andReturn($licence);
+        $companySubsidiary->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $mockCsRepo = $this->mockRepo('CompanySubsidiary');
         $mockCsRepo->expects('fetchByIds')->with([111])->andReturn([$companySubsidiary]);

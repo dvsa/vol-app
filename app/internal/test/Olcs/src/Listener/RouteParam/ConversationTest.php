@@ -66,7 +66,7 @@ final class ConversationTest extends TestCase
                        ->with('navigation')
                        ->willReturn($mockNavigationPlugin);
 
-        $mockRouteParam->shouldReceive('getValue')
+        $mockRouteParam->shouldReceive('getValue')->withNoArgs()
                        ->twice()
                        ->andReturn('7');
 
@@ -86,7 +86,7 @@ final class ConversationTest extends TestCase
                          ->with($mockQuery)
                          ->andReturn($mockResponse);
 
-        $mockResponse->shouldReceive('isOk')
+        $mockResponse->shouldReceive('isOk')->withNoArgs()
                      ->twice()
                      ->andReturnTrue();
 
@@ -113,7 +113,7 @@ final class ConversationTest extends TestCase
         $sut->setSideNavigationPlugin($mockSideNavigation);
 
         $e = m::mock(EventInterface::class);
-        $e->shouldReceive('getTarget')
+        $e->shouldReceive('getTarget')->withNoArgs()
           ->twice()
           ->andReturn($mockRouteParam);
 
@@ -123,7 +123,7 @@ final class ConversationTest extends TestCase
                 'isMessagingFileUploadEnabled' => true,
             ],
         ];
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->shouldReceive('getResult')->withNoArgs()
                      ->once()
                      ->andReturn($result);
         $mockNavigationPlugin->shouldReceive('findBy')
@@ -137,7 +137,7 @@ final class ConversationTest extends TestCase
                 'isMessagingDisabled' => true,
             ],
         ];
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->shouldReceive('getResult')->withNoArgs()
                      ->once()
                      ->andReturn($result);
         $mockNavigationPlugin->shouldReceive('findBy')

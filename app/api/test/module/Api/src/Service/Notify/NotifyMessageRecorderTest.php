@@ -20,7 +20,7 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
     {
         $this->conn = m::mock(\Doctrine\DBAL\Connection::class);
         $this->em = m::mock(\Doctrine\ORM\EntityManagerInterface::class);
-        $this->em->expects('getConnection')->andReturn($this->conn);
+        $this->em->expects('getConnection')->withNoArgs()->andReturn($this->conn);
         $this->em->shouldNotReceive('flush');
         $this->em->shouldNotReceive('persist');
         $container = m::mock(ContainerInterface::class);
@@ -31,7 +31,7 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
 
     public function testWritesRowWithContext(): void
     {
-        $this->conn->expects('isTransactionActive')->andReturn(false);
+        $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(false);
         $row = null;
         $this->conn->shouldReceive('insert')->once()->andReturnUsing(function ($table, $r) use (&$row) {
             $this->assertSame('notify_message', $table);
@@ -77,7 +77,7 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
 
     public function testAcceptedWithoutNotifyIdIsCreated(): void
     {
-        $this->conn->expects('isTransactionActive')->andReturn(false);
+        $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(false);
         $this->conn->shouldReceive('insert')->once()->with('notify_message', m::on(
             fn($r) => $r['status'] === 'nms_created' && $r['notify_id'] === null && $r['sent_on'] !== null
         ));
@@ -87,7 +87,7 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
 
     public function testWritesRejectedRowWithError(): void
     {
-        $this->conn->expects('isTransactionActive')->andReturn(false);
+        $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(false);
         $row = null;
         $this->conn->shouldReceive('insert')->once()->andReturnUsing(function ($t, $r) use (&$row) {
             $row = $r;
@@ -106,20 +106,20 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
 
     public function testInsertUsesSavepointInsideTransaction(): void
     {
-        $this->conn->expects('isTransactionActive')->andReturn(true);
-        $this->conn->shouldReceive('createSavepoint')->once()->ordered();
+        $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(true);
+        $this->conn->shouldReceive('createSavepoint')->with('notify_message_record')->once()->ordered();
         $this->conn->shouldReceive('insert')->once()->ordered();
-        $this->conn->shouldReceive('releaseSavepoint')->once()->ordered();
+        $this->conn->shouldReceive('releaseSavepoint')->with('notify_message_record')->once()->ordered();
 
         $this->sut->recordEmail('a@example.com', [], 'id', null, null);
     }
 
     public function testFailedInsertRollsBackSavepoint(): void
     {
-        $this->conn->expects('isTransactionActive')->andReturn(true);
-        $this->conn->shouldReceive('createSavepoint')->once();
+        $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(true);
+        $this->conn->shouldReceive('createSavepoint')->with('notify_message_record')->once();
         $this->conn->shouldReceive('insert')->once()->andThrow(new \RuntimeException('boom'));
-        $this->conn->shouldReceive('rollbackSavepoint')->once();
+        $this->conn->shouldReceive('rollbackSavepoint')->with('notify_message_record')->once();
         $this->conn->shouldNotReceive('releaseSavepoint');
 
         $this->expectException(\RuntimeException::class);

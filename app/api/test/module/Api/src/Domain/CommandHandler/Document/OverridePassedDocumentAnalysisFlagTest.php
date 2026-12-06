@@ -103,7 +103,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
 
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')
             ->andReturn($this->analysis(Entity::STATUS_SUCCESS, $this->earlierAnnotationOnName(), 4));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->expects('recordAnnotations')
             ->with(
                 5,
@@ -139,7 +140,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
     public function testRefusesAnAnalysisWithNoAssessment(): void
     {
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')->andReturn($this->analysis(Entity::STATUS_SUCCESS));
-        $this->normaliser->expects('fromStored')->andReturnNull();
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturnNull();
         $this->repoMap['DocumentAnalysis']->shouldNotReceive('recordAnnotations');
 
         $this->expectException(BadRequestException::class);
@@ -158,7 +160,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
     public function testRefusesACheckTheAnalyserDidNotPass(string $flag): void
     {
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')->andReturn($this->analysis(Entity::STATUS_SUCCESS));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult($flag));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult($flag));
         $this->repoMap['DocumentAnalysis']->shouldNotReceive('recordAnnotations');
 
         $this->expectException(BadRequestException::class);
@@ -178,7 +181,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
 
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')
             ->andReturn($this->analysis(Entity::STATUS_SUCCESS, $this->earlierFailAnnotationOnName(), 3));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->expects('recordAnnotations')
             ->with(5, m::on(static fn(array $a): bool => $a['rows']['name']['flag'] === 'fail'
                 && $a['rows']['name']['originalFlag'] === 'pass'
@@ -197,7 +201,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
 
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')
             ->andReturn($this->analysis(Entity::STATUS_SUCCESS, $this->earlierFailAnnotationOnName(), 3));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->expects('recordAnnotations')
             ->with(5, m::on(static fn(array $a): bool => $a['rows']['name']['flag'] === 'pass'
                 && $a['rows']['name']['originalFlag'] === 'pass'
@@ -224,7 +229,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
 
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')
             ->andReturn($this->analysis(Entity::STATUS_SUCCESS, $annotations, 3));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->expects('recordAnnotations')
             ->with(5, m::on(static fn(array $a): bool => array_keys($a['rows']) === ['largeDeposit']), 3, $this->user)
             ->andReturn(1);
@@ -247,7 +253,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
     {
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')
             ->andReturn($this->analysis(Entity::STATUS_SUCCESS, null, 3));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->shouldNotReceive('recordAnnotations');
 
         $result = $this->sut->handleCommand(
@@ -270,7 +277,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
 
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')
             ->andReturn($this->analysis(Entity::STATUS_SUCCESS, $annotations, 3));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->shouldNotReceive('recordAnnotations');
 
         try {
@@ -305,7 +313,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
     {
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')
             ->andReturn($this->analysis(Entity::STATUS_SUCCESS, $this->earlierAnnotationOnName()));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('fail'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('fail'));
         $this->repoMap['DocumentAnalysis']->shouldNotReceive('recordAnnotations');
 
         $this->expectException(BadRequestException::class);
@@ -317,7 +326,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
     public function testRefusesAnUnknownRow(): void
     {
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')->andReturn($this->analysis(Entity::STATUS_SUCCESS));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->shouldNotReceive('recordAnnotations');
 
         $this->expectException(BadRequestException::class);
@@ -329,7 +339,8 @@ final class OverridePassedDocumentAnalysisFlagTest extends AbstractCommandHandle
     public function testThrowsWhenTheVersionGuardedWriteMatchesNothing(): void
     {
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')->andReturn($this->analysis(Entity::STATUS_SUCCESS));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->expects('recordAnnotations')->andReturn(0);
 
         $this->expectException(BadRequestException::class);

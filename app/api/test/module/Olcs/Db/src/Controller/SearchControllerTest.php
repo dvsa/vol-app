@@ -25,9 +25,9 @@ final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
     public function testGetList(): void
     {
         $mockParams = m::mock(Params::class);
-        $mockParams->expects('__invoke')->twice()->andReturnSelf();
-        $mockParams->expects('fromRoute')->andReturn([]);
-        $mockParams->expects('fromQuery')->andReturn(
+        $mockParams->expects('__invoke')->withNoArgs()->twice()->andReturnSelf();
+        $mockParams->expects('fromRoute')->withNoArgs()->andReturn([]);
+        $mockParams->expects('fromQuery')->withNoArgs()->andReturn(
             [
                 'q' => 'test',
                 'index' => 'application',

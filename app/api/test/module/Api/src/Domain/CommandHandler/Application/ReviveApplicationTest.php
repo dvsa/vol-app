@@ -39,21 +39,21 @@ final class ReviveApplicationTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandWithNtu(): void
     {
         $status = m::mock(RefData::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(Application::APPLICATION_STATUS_NOT_TAKEN_UP);
 
         $command = Command::create(['id' => 532]);
 
         $licence = m::mock(Licence::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123);
 
         $application = m::mock(Application::class)->makePartial();
         $application->setId(1);
         $application->setLicence($licence->getMock());
 
-        $application->expects('getStatus')
+        $application->expects('getStatus')->withNoArgs()
             ->andReturn(
                 $status->getMock()
             );
@@ -77,21 +77,21 @@ final class ReviveApplicationTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandWithWithdrawn(): void
     {
         $status = m::mock(RefData::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(Application::APPLICATION_STATUS_WITHDRAWN);
 
         $command = Command::create(['id' => 532]);
 
         $licence = m::mock(Licence::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123);
 
         $application = m::mock(Application::class)->makePartial();
         $application->setId(1);
         $application->setLicence($licence->getMock());
 
-        $application->expects('getStatus')
+        $application->expects('getStatus')->withNoArgs()
             ->andReturn(
                 $status->getMock()
             );

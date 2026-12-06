@@ -80,10 +80,10 @@ final class UpdateWorkshopTest extends AbstractCommandHandlerTestCase
 
         /** @var AddressEntity $address */
         $address = m::mock(AddressEntity::class)->makePartial();
-        $address->expects('getVersion')
+        $address->expects('getVersion')->withNoArgs()
             ->andReturn(2);
 
-        $contactDetails->shouldReceive('getAddress')->twice()
+        $contactDetails->shouldReceive('getAddress')->withNoArgs()->twice()
             ->andReturn($address);
 
         $this->repoMap['Workshop']->expects('fetchUsingId')

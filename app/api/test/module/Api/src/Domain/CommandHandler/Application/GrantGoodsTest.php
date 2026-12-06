@@ -72,7 +72,8 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('getCurrentInterimStatus')->once()->andReturn(ApplicationEntity::INTERIM_STATUS_GRANTED);
+        $application->shouldReceive('getCurrentInterimStatus')
+            ->withNoArgs()->once()->andReturn(ApplicationEntity::INTERIM_STATUS_GRANTED);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
@@ -176,17 +177,18 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('getCurrentInterimStatus')->once()->andReturn(ApplicationEntity::INTERIM_STATUS_REQUESTED);
+        $application->shouldReceive('getCurrentInterimStatus')
+            ->withNoArgs()->once()->andReturn(ApplicationEntity::INTERIM_STATUS_REQUESTED);
 
         $feeEntity = m::mock(Fee::class);
-        $feeEntity->expects('getFeeType')->andReturn(
-            m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')
+        $feeEntity->expects('getFeeType')->withNoArgs()->andReturn(
+            m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')->withNoArgs()
                 ->once()
                 ->andReturnTrue()
                 ->getMock()
         );
-        $feeEntity->expects('canRefund')->andReturnTrue();
-        $feeEntity->shouldReceive('getId')->times(4)->andReturn(1);
+        $feeEntity->expects('canRefund')->withNoArgs()->andReturnTrue();
+        $feeEntity->shouldReceive('getId')->withNoArgs()->times(4)->andReturn(1);
 
         $application->setFees(new ArrayCollection([$feeEntity]));
 

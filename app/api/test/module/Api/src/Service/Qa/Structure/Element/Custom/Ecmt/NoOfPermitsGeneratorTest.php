@@ -50,7 +50,7 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->expects('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')->withNoArgs()
             ->andReturn($irhpApplication);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -94,11 +94,11 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
             ->andReturn($isOngoing);
 
         $applicationFeeType = m::mock(FeeTypeEntity::class);
-        $applicationFeeType->expects('getFixedValue')
+        $applicationFeeType->expects('getFixedValue')->withNoArgs()
             ->andReturn($applicationFeePerPermit);
 
         $issueFeeType = m::mock(FeeTypeEntity::class);
-        $issueFeeType->shouldReceive('getFixedValue')
+        $issueFeeType->shouldReceive('getFixedValue')->withNoArgs()
             ->andReturn(self::ISSUE_FEE_PER_PERMIT);
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);

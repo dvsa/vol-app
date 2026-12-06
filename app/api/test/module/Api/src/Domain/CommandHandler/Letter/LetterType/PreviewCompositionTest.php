@@ -119,13 +119,14 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $typeSections = [];
         foreach ($sections as $displayOrder => $section) {
             $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-            $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-            $typeSection->shouldReceive('getDisplayOrder')->andReturn($displayOrder);
-            $typeSection->shouldReceive('getIsRequired')->andReturn(false);
+            $typeSection->shouldReceive('getLetterSection')->withNoArgs()->andReturn($section);
+            $typeSection->shouldReceive('getDisplayOrder')->withNoArgs()->andReturn($displayOrder);
+            $typeSection->shouldReceive('getIsRequired')->withNoArgs()->andReturn(false);
             $typeSections[] = $typeSection;
         }
 
-        $letterType->shouldReceive('getLetterTypeSections')->andReturn(new ArrayCollection($typeSections));
+        $letterType->shouldReceive('getLetterTypeSections')
+            ->withNoArgs()->andReturn(new ArrayCollection($typeSections));
 
         return $letterType;
     }
@@ -187,7 +188,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $first = $this->sectionWithDefaultVariant('first');
         $second = $this->sectionWithDefaultVariant('second');
 
-        $this->repoMap['LetterType']->expects('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->repoMap['LetterSection']->expects('fetchById')->with(1)->andReturn($first);
         $this->repoMap['LetterSection']->expects('fetchById')->with(2)->andReturn($second);
 
@@ -214,7 +215,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
      */
     public function testAnUnresolvableSectionIsReportedRatherThanRendered(): void
     {
-        $this->repoMap['LetterType']->expects('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->repoMap['LetterSection']->expects('fetchById')->with(9)
             ->andReturn($this->sectionOnlyMatchingPsv('psv-only'));
 
@@ -254,11 +255,11 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(7);
-        $licence->expects('getGoodsOrPsv')->andReturn($goodsOrPsv);
-        $licence->expects('isNi')->andReturn(false);
-        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $licence->expects('isNi')->withNoArgs()->andReturn(false);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
 
-        $this->repoMap['LetterType']->expects('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->repoMap['Licence']->shouldReceive('fetchById')->with(7)->once()->andReturn($licence);
         $this->expectRender();
 
@@ -286,7 +287,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
      */
     public function testStringBooleanOverridesAreNormalisedToRealBooleans(): void
     {
-        $this->repoMap['LetterType']->expects('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->expectRender();
 
         $result = $this->sut->handleCommand(Cmd::create([
@@ -310,7 +311,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
     {
         $masterTemplate = m::mock(MasterTemplateEntity::class)->makePartial();
 
-        $this->repoMap['LetterType']->expects('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->mockMasterTemplateResolver->shouldReceive('resolve')->once()->andReturn($masterTemplate);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
             ->with(m::any(), $masterTemplate, m::any(), m::any(), m::any(), m::any())->andReturn('');
@@ -325,7 +326,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
      */
     public function testRegionOverrideReachesTheRenderer(): void
     {
-        $this->repoMap['LetterType']->expects('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
             ->with(m::any(), m::any(), m::any(), m::any(), m::any(), true)
@@ -343,10 +344,10 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
     {
         $user = m::mock(UserEntity::class);
         $identity = m::mock();
-        $identity->expects('getUser')->andReturn($user);
-        $this->mockAuthService->expects('getIdentity')->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $this->mockAuthService->expects('getIdentity')->withNoArgs()->andReturn($identity);
 
-        $this->repoMap['LetterType']->expects('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
 
         $captured = null;
         $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
@@ -367,7 +368,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
      */
     public function testNothingIsPersisted(): void
     {
-        $this->repoMap['LetterType']->expects('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->repoMap['LetterType']->shouldReceive('save')->never();
         $this->expectRender();
 

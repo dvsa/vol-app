@@ -43,7 +43,7 @@ final class IsInternalOrSystemUserTest extends AbstractHandlerTestCase
         $this->setIsGranted(Permission::INTERNAL_USER, false);
 
         $mockUser = $this->mockUser();
-        $mockUser->shouldReceive('isSystemUser')
+        $mockUser->shouldReceive('isSystemUser')->withNoArgs()
             ->andReturn(true)
             ->once();
 
@@ -58,7 +58,7 @@ final class IsInternalOrSystemUserTest extends AbstractHandlerTestCase
         $this->setIsGranted(Permission::INTERNAL_USER, false);
 
         $mockUser = $this->mockUser();
-        $mockUser->shouldReceive('isSystemUser')
+        $mockUser->shouldReceive('isSystemUser')->withNoArgs()
             ->andReturn(false)
             ->once();
 

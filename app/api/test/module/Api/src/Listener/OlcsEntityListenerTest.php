@@ -44,7 +44,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
         $this->mockUow = m::mock(\Doctrine\ORM\UnitOfWork::class);
 
         $this->mockEm = m::mock(\Doctrine\ORM\EntityManager::class);
-        $this->mockEm->shouldReceive('getUnitOfWork')->atMost(1)->andReturn($this->mockUow);
+        $this->mockEm->shouldReceive('getUnitOfWork')->withNoArgs()->atMost(1)->andReturn($this->mockUow);
 
         $this->mockAuth = m::mock(AuthorizationService::class);
 
@@ -97,7 +97,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
             ->shouldReceive('scheduleExtraUpdate')->never();
 
         $this->mockIdentityProvider
-            ->shouldReceive('getMasqueradedAsSystemUser')
+            ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -119,8 +119,8 @@ final class OlcsEntityListenerTest extends MockeryTestCase
             ->getMock();
 
         $this->mockMeta
-            ->shouldReceive('getReflectionProperty')->once()->andReturn($mockProperty)
-            ->shouldReceive('hasAssociation')->once()->andReturn(false);
+            ->shouldReceive('getReflectionProperty')->with('lastModifiedBy')->once()->andReturn($mockProperty)
+            ->shouldReceive('hasAssociation')->with('lastModifiedBy')->once()->andReturn(false);
 
         $this->mockEm
             ->shouldReceive('getClassMetadata')->once()->andReturn($this->mockMeta)
@@ -131,7 +131,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
             ->shouldReceive('scheduleExtraUpdate')->once();
 
         $this->mockIdentityProvider
-            ->shouldReceive('getMasqueradedAsSystemUser')
+            ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -174,7 +174,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
             );
 
         $this->mockIdentityProvider
-            ->shouldReceive('getMasqueradedAsSystemUser')
+            ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -244,7 +244,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
             );
 
         $this->mockIdentityProvider
-            ->shouldReceive('getMasqueradedAsSystemUser')
+            ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();

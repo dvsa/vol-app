@@ -89,7 +89,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             'financial_evidence_assessment' => [],
         ];
 
-        $this->sectionConfig->shouldReceive('getAll')
+        $this->sectionConfig->shouldReceive('getAll')->withNoArgs()
             ->andReturn($sections);
     }
 
@@ -116,7 +116,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')->withNoArgs()
             ->andReturn(false);
 
         /** @var Application $application */
@@ -196,7 +196,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')->withNoArgs()
             ->andReturn(true);
 
         /** @var Application $application */
@@ -307,7 +307,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')->withNoArgs()
             ->andReturn(false);
 
         /** @var Application $application */
@@ -365,7 +365,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')->withNoArgs()
             ->andReturn(false);
 
         /** @var Application $application */

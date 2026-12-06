@@ -64,7 +64,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         );
 
         $penaltyEntity = m::mock(SiPenaltyEntity::class)->makePartial();
-        $penaltyEntity->shouldReceive('getId')->once()->andReturn($penaltyId);
+        $penaltyEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($penaltyId);
         $penaltyEntity->shouldReceive('getSeriousInfringement->getCase->isOpenErruCase')->once()->andReturn(true);
 
         $this->repoMap['SiPenalty']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($penaltyEntity);

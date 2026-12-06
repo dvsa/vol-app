@@ -119,7 +119,7 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
 
         $docIdentifier = 'doc/identifier';
         $document = $this->basicDocument($docIdentifier, $documentDescription);
-        $document->shouldReceive('getId')->once()->andReturn($documentId);
+        $document->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $cmdData = [
             'organisation' => $organisationId,
@@ -186,9 +186,9 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
             ->once()
             ->with($this->refData[EbsrSubmissionEntity::VALIDATING_STATUS])
             ->andReturnSelf();
-        $ebsrSubmission->shouldReceive('getId')->twice()->andReturn($ebsrSubId);
-        $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
-        $ebsrSubmission->shouldReceive('getDocument')->twice()->andReturn($document);
+        $ebsrSubmission->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubId);
+        $ebsrSubmission->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($organisation);
+        $ebsrSubmission->shouldReceive('getDocument')->withNoArgs()->twice()->andReturn($document);
         $ebsrSubmission->shouldReceive('getEbsrSubmissionType->getId')->once()->andReturn($submissionTypeId);
         $ebsrSubmission->shouldReceive('setLicenceNo')->with($parsedLicenceNumber)->once()->andReturnSelf();
         $ebsrSubmission->shouldReceive('setVariationNo')->with($parsedVariationNumber)->once()->andReturnSelf();
@@ -222,9 +222,9 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
         $variationBusReg->shouldReceive('setOtherServices')->once()->with(m::type(ArrayCollection::class));
         $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber1);
         $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber2);
-        $variationBusReg->shouldReceive('getId')->times(5)->andReturn($variationBusRegId);
+        $variationBusReg->shouldReceive('getId')->withNoArgs()->times(5)->andReturn($variationBusRegId);
         $variationBusReg->shouldReceive('getLicence->getId')->times(4)->andReturn($licenceId);
-        $variationBusReg->shouldReceive('getIsShortNotice')->once()->andReturn('Y');
+        $variationBusReg->shouldReceive('getIsShortNotice')->withNoArgs()->once()->andReturn('Y');
         $variationBusReg->shouldReceive('getShortNotice->fromData')->once()->with($busShortNotice);
         $variationBusReg->shouldReceive('setEbsrSubmissions')->once()->with(m::type(ArrayCollection::class));
         $variationBusReg->shouldReceive('isEbsrRefresh')->twice()->withNoArgs()->andReturnTrue();
@@ -378,7 +378,7 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
 
         $docIdentifier = 'doc/identifier';
         $document = $this->basicDocument($docIdentifier, $documentDescription);
-        $document->shouldReceive('getId')->once()->andReturn($documentId);
+        $document->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $cmdData = [
             'organisation' => $organisationId,
@@ -447,9 +447,9 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
             ->once()
             ->with($this->refData[EbsrSubmissionEntity::VALIDATING_STATUS])
             ->andReturnSelf();
-        $ebsrSubmission->shouldReceive('getId')->twice()->andReturn($ebsrSubId);
-        $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
-        $ebsrSubmission->shouldReceive('getDocument')->twice()->andReturn($document);
+        $ebsrSubmission->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubId);
+        $ebsrSubmission->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($organisation);
+        $ebsrSubmission->shouldReceive('getDocument')->withNoArgs()->twice()->andReturn($document);
         $ebsrSubmission->shouldReceive('getEbsrSubmissionType->getId')->once()->andReturn($submissionTypeId);
         $ebsrSubmission->shouldReceive('setLicenceNo')->with($parsedLicenceNumber)->once()->andReturnSelf();
         $ebsrSubmission->shouldReceive('setVariationNo')->with($parsedVariationNumber)->once()->andReturnSelf();
@@ -479,16 +479,16 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
 
         $variationBusReg = m::mock(BusRegEntity::class)->makePartial();
         $variationBusReg->shouldReceive('fromData')->once()->with($busRegFromData);
-        $variationBusReg->shouldReceive('populateShortNotice')->once();
+        $variationBusReg->shouldReceive('populateShortNotice')->withNoArgs()->once();
         $variationBusReg->shouldReceive('setOtherServices')->once()->with(m::type(ArrayCollection::class));
         $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber1);
         $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber2);
-        $variationBusReg->shouldReceive('getId')->times(5)->andReturn($variationBusRegId);
+        $variationBusReg->shouldReceive('getId')->withNoArgs()->times(5)->andReturn($variationBusRegId);
         $variationBusReg->shouldReceive('getLicence->getId')->times(4)->withNoArgs()->andReturn($licenceId);
-        $variationBusReg->shouldReceive('getIsShortNotice')->once()->andReturn('Y');
+        $variationBusReg->shouldReceive('getIsShortNotice')->withNoArgs()->once()->andReturn('Y');
         $variationBusReg->shouldReceive('getShortNotice->fromData')->once()->with($busShortNotice);
         $variationBusReg->shouldReceive('setEbsrSubmissions')->once()->with(m::type(ArrayCollection::class));
-        $variationBusReg->shouldReceive('isEbsrRefresh')->twice()->andReturnFalse();
+        $variationBusReg->shouldReceive('isEbsrRefresh')->withNoArgs()->twice()->andReturnFalse();
         $variationBusReg->shouldReceive('getStatus->getId')->twice()->andReturn($busRegStatus);
         $variationBusReg->expects()->getRegNo()->withNoArgs()->andReturn($newRegNo);
 
@@ -589,7 +589,7 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
 
         $docIdentifier = 'doc/identifier';
         $document = $this->basicDocument($docIdentifier, $documentDescription);
-        $document->shouldReceive('getId')->once()->andReturn($documentId);
+        $document->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $cmdData = [
             'organisation' => $organisationId,
@@ -632,14 +632,14 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
             ->once()
             ->with($this->refData[EbsrSubmissionEntity::VALIDATING_STATUS])
             ->andReturnSelf();
-        $ebsrSubmission->shouldReceive('getId')->twice()->andReturn($ebsrSubId);
-        $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
-        $ebsrSubmission->shouldReceive('getDocument')->twice()->andReturn($document);
+        $ebsrSubmission->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubId);
+        $ebsrSubmission->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($organisation);
+        $ebsrSubmission->shouldReceive('getDocument')->withNoArgs()->twice()->andReturn($document);
         $ebsrSubmission->shouldReceive('getEbsrSubmissionType->getId')->once()->andReturn($submissionTypeId);
         $ebsrSubmission->shouldReceive('setLicenceNo')->with($parsedLicenceNumber)->once()->andReturnSelf();
         $ebsrSubmission->shouldReceive('setVariationNo')->with($parsedVariationNumber)->once()->andReturnSelf();
         $ebsrSubmission->shouldReceive('setRegistrationNo')->with($parsedRouteNumber)->once()->andReturnSelf();
-        $ebsrSubmission->shouldReceive('isDataRefresh')->twice()->andReturnFalse();
+        $ebsrSubmission->shouldReceive('isDataRefresh')->withNoArgs()->twice()->andReturnFalse();
         $ebsrSubmission->shouldReceive('setOrganisationEmailAddress')
             ->with($parsedOrganisationEmail)
             ->once()
@@ -678,8 +678,8 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
         $this->fileProcessor($docIdentifier, $xmlName);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getLicNo')->twice()->andReturn($parsedLicenceNumber);
-        $licence->shouldReceive('getLatestBusRouteNo')->once()->andReturn(12345);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->twice()->andReturn($parsedLicenceNumber);
+        $licence->shouldReceive('getLatestBusRouteNo')->withNoArgs()->once()->andReturn(12345);
         $licence->shouldReceive('getId')->twice()->withNoArgs()->andReturn($licenceId);
         $licence->shouldReceive('getLatestBusVariation')->once()->with($newRegNo)->andReturnNull();
         $licence->expects('getLatestBusVariation')->with($newRegNo, [])->andReturnNull();
@@ -1107,8 +1107,8 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
         $this->fileProcessor($docIdentifier, $xmlName);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getLicNo')->twice()->andReturn($parsedLicenceNumber);
-        $licence->shouldReceive('getLatestBusRouteNo')->once()->andReturn(12345);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->twice()->andReturn($parsedLicenceNumber);
+        $licence->shouldReceive('getLatestBusRouteNo')->withNoArgs()->once()->andReturn(12345);
         $licence->shouldReceive('getLatestBusVariation')->once()->with($existingRegNo)->andReturnNull();
         $licence->expects('getLatestBusVariation')->with($existingRegNo, [])->andReturnNull();
 
@@ -1158,9 +1158,9 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
     {
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
 
-        $ebsrSubmission->shouldReceive('getId')->twice()->andReturn($ebsrSubId);
-        $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
-        $ebsrSubmission->shouldReceive('getDocument')->once()->andReturn($document);
+        $ebsrSubmission->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubId);
+        $ebsrSubmission->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($organisation);
+        $ebsrSubmission->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($document);
 
         $ebsrSubmission->shouldReceive('beginValidating')
             ->once()
@@ -1205,8 +1205,8 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
     private function basicDocument(mixed $docIdentifier, mixed $documentDescription): m\MockInterface
     {
         $document = m::mock(DocumentEntity::class);
-        $document->shouldReceive('getIdentifier')->once()->andReturn($docIdentifier);
-        $document->shouldReceive('getDescription')->once()->andReturn($documentDescription);
+        $document->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($docIdentifier);
+        $document->shouldReceive('getDescription')->withNoArgs()->once()->andReturn($documentDescription);
 
         return $document;
     }
@@ -1267,9 +1267,9 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
     private function localAuthorities(mixed $parsedLocalAuthorities, mixed $firstTa, mixed $secondTa): ArrayCollection
     {
         $localAuthority1 = m::mock(LocalAuthorityEntity::class);
-        $localAuthority1->expects('getTrafficArea')->andReturn($firstTa);
+        $localAuthority1->expects('getTrafficArea')->withNoArgs()->andReturn($firstTa);
         $localAuthority2 = m::mock(LocalAuthorityEntity::class);
-        $localAuthority2->expects('getTrafficArea')->andReturn($secondTa);
+        $localAuthority2->expects('getTrafficArea')->withNoArgs()->andReturn($secondTa);
 
         $localAuthorities = [
             0 => $localAuthority1,
@@ -1357,7 +1357,7 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
             ->once()
             ->andReturn(true);
         $this->mockedSmServices[$inputName]
-            ->shouldReceive('getValue')
+            ->shouldReceive('getValue')->withNoArgs()
             ->once()
             ->andReturn($outputValue);
     }
@@ -1383,11 +1383,11 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
             ->once()
             ->andReturn(false);
         $this->mockedSmServices[$inputName]
-            ->shouldReceive('getValue')
+            ->shouldReceive('getValue')->withNoArgs()
             ->once()
             ->andReturn($inputValue);
         $this->mockedSmServices[$inputName]
-            ->shouldReceive('getMessages')
+            ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn($messages);
     }

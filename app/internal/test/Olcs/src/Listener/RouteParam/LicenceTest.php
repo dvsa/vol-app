@@ -803,7 +803,7 @@ final class LicenceTest extends TestCase
 
         if ($type === RefData::LICENCE_CATEGORY_PSV) {
             $communityLicencesPage = m::mock(AbstractPage::class);
-            $communityLicencesPage->expects('getLabel')
+            $communityLicencesPage->expects('getLabel')->withNoArgs()
                 ->andReturn('licences.page');
             $communityLicencesPage->shouldReceive('setLabel')
                 ->with('licences.page.psv')
@@ -918,8 +918,9 @@ final class LicenceTest extends TestCase
         $this->onLicenceSetup($licenceId, $licence);
 
         $mockFtQueryResult = m::mock();
-        $mockFtQueryResult->expects('getResult')->once()->andReturn(['isEnabled' => true]);
-        $this->sut->getQueryService()->shouldReceive('send')->once('FT_QUERY')->once()->andReturn($mockFtQueryResult);
+        $mockFtQueryResult->expects('getResult')->withNoArgs()->once()->andReturn(['isEnabled' => true]);
+        $this->sut->getQueryService()->shouldReceive('send')
+            ->with('FT_QUERY')->once('FT_QUERY')->once()->andReturn($mockFtQueryResult);
 
         $this->sut->getAnnotationBuilderService()
             ->shouldReceive('createQuery')
@@ -942,8 +943,8 @@ final class LicenceTest extends TestCase
             );
 
         $mockCountResult = m::mock(Response::class);
-        $mockCountResult->shouldReceive('isOk')->once()->andReturn(true);
-        $mockCountResult->shouldReceive('getResult')->once()->andReturn(['count' => $count = 1]);
+        $mockCountResult->shouldReceive('isOk')->withNoArgs()->once()->andReturn(true);
+        $mockCountResult->shouldReceive('getResult')->withNoArgs()->once()->andReturn(['count' => $count = 1]);
         $this->sut->getQueryService()->shouldReceive('send')->with('UNREAD_COUNT_QUERY')->once()->andReturn($mockCountResult);
 
         $mockSidebar = m::mock();

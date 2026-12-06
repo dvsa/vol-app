@@ -168,7 +168,7 @@ final class GetScoredPermitListTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->repoMap['Country']->expects('fetchIdsAndDescriptions')
+        $this->repoMap['Country']->expects('fetchIdsAndDescriptions')->withNoArgs()
             ->andReturn($countryIdsAndDescriptions);
 
         $expected = [
@@ -225,7 +225,7 @@ final class GetScoredPermitListTest extends QueryHandlerTestCase
         ];
 
         $query = m::mock(QryClass::class);
-        $query->expects('getStockId')
+        $query->expects('getStockId')->withNoArgs()
             ->andReturn($stockId);
 
         $this->assertEquals(

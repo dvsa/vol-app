@@ -96,11 +96,11 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getTmStatus')
+                    ->shouldReceive('getTmStatus')->withNoArgs()
                     ->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn(TransportManagerEntity::TRANSPORT_MANAGER_STATUS_CURRENT)
                             ->once()
                             ->getMock()

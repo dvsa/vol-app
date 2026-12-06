@@ -39,7 +39,7 @@ final class SelectorTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -65,7 +65,7 @@ final class SelectorTest extends MockeryTestCase
         ];
 
         $this->table
-            ->expects('getFieldset')
+            ->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset)
             ->shouldReceive('isRowDisabled')
             ->with($data)->once()
@@ -88,7 +88,7 @@ final class SelectorTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -113,7 +113,7 @@ final class SelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -141,7 +141,7 @@ final class SelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -172,7 +172,7 @@ final class SelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -194,7 +194,7 @@ final class SelectorTest extends MockeryTestCase
             'idIndex' => 'fooBarId'
         ];
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -218,7 +218,7 @@ final class SelectorTest extends MockeryTestCase
         ];
 
         $this->table
-            ->shouldReceive('getFieldset')
+            ->shouldReceive('getFieldset')->withNoArgs()
             ->andReturn($fieldset)
             ->once();
 
@@ -295,7 +295,7 @@ final class SelectorTest extends MockeryTestCase
     {
         $translatorMock = m::mock(Translator::class);
         $this->table
-            ->expects('getTranslator')
+            ->expects('getTranslator')->withNoArgs()
             ->andReturn($translatorMock);
 
         $column = [

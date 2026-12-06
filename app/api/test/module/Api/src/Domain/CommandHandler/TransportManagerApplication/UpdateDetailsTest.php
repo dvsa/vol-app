@@ -101,7 +101,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasOtherLicences'] === 'N') {
             $otherLicence = m::mock(OtherLicence::class);
             $this->repoMap['OtherLicence']
-                ->expects('fetchForTransportManagerApplication')
+                ->expects('fetchForTransportManagerApplication')->with(863)
                 ->andReturn([$otherLicence]);
             $this->repoMap['OtherLicence']
                 ->expects('delete')
@@ -110,7 +110,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasPreviousLicences'] === 'N') {
             $previousLicence = m::mock(OtherLicence::class);
             $this->repoMap['OtherLicence']
-                ->expects('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$previousLicence]);
             $this->repoMap['OtherLicence']
                 ->expects('delete')
@@ -119,7 +119,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasOtherEmployment'] === 'N') {
             $otherEmployment = m::mock(TmEmployment::class);
             $this->repoMap['TmEmployment']
-                ->expects('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$otherEmployment]);
             $this->repoMap['TmEmployment']
                 ->expects('delete')
@@ -128,7 +128,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasConvictions'] === 'N') {
             $previousConviction = m::mock(PreviousConviction::class);
             $this->repoMap['PreviousConviction']
-                ->expects('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$previousConviction]);
             $this->repoMap['PreviousConviction']
                 ->expects('delete')

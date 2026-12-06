@@ -357,7 +357,7 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
     {
         $organisationMock = m::mock(Organisation::class);
 
-        $licenceMock->expects('getOrganisation')->andReturn(
+        $licenceMock->expects('getOrganisation')->withNoArgs()->andReturn(
             $this->expectedOrganisationCacheClear($organisationMock)
         );
 
@@ -428,14 +428,14 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $this->expectedUserCacheClear([111, 222]);
 
         $user1 = m::mock(User::class);
-        $user1->expects('getId')->andReturn(111);
+        $user1->expects('getId')->withNoArgs()->andReturn(111);
 
         $user2 = m::mock(User::class);
-        $user2->expects('getId')->andReturn(222);
+        $user2->expects('getId')->withNoArgs()->andReturn(222);
 
         $users = new ArrayCollection([$user1, $user2]);
 
-        $entityMock->expects('getUsers')->andReturn($users);
+        $entityMock->expects('getUsers')->withNoArgs()->andReturn($users);
 
         return $entityMock;
     }

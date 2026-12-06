@@ -79,7 +79,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     )
 
                     // Get ID
-                    ->shouldReceive('getId')->once()
+                    ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
 
                     ->shouldReceive('setProhibitionDate')

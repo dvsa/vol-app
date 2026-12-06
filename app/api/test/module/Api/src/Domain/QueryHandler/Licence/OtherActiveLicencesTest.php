@@ -40,7 +40,7 @@ final class OtherActiveLicencesTest extends QueryHandlerTestCase
         $query = Qry::create($data);
 
         $otherLicence = m::mock(LicenceEntity::class);
-        $otherLicence->expects('serialize')
+        $otherLicence->expects('serialize')->with([])
             ->andReturn(['bar' => 'foo']);
 
         $otherLicences = [
@@ -49,7 +49,7 @@ final class OtherActiveLicencesTest extends QueryHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->expects('getOtherActiveLicences')
+        $licence->expects('getOtherActiveLicences')->withNoArgs()
             ->andReturn($otherLicences);
 
         $this->repoMap['Licence']->expects('fetchUsingId')

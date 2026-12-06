@@ -49,7 +49,7 @@ final class VenueTest extends AbstractDataServiceTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provideFetchListOptions')]
     public function testFetchListOptions($input, $expected): void
     {
-        $this->licenceDataService->shouldReceive('fetchLicenceData')
+        $this->licenceDataService->shouldReceive('fetchLicenceData')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -96,10 +96,10 @@ final class VenueTest extends AbstractDataServiceTestCase
             );
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
@@ -130,7 +130,7 @@ final class VenueTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

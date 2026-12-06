@@ -45,7 +45,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $entity = m::mock(MasterTemplateEntity::class)->makePartial();
         $entity->setId(1);
-        $entity->expects('getName')->andReturn('Default Letter Template');
+        $entity->expects('getName')->withNoArgs()->andReturn('Default Letter Template');
 
         $captured = null;
         $entity->shouldReceive('setHeaderLeftContent')

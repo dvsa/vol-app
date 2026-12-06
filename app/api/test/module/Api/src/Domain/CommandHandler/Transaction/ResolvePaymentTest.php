@@ -49,25 +49,25 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $this->refData = [
             PaymentEntity::STATUS_OUTSTANDING => m::mock(RefData::class)
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(PaymentEntity::STATUS_OUTSTANDING)
                 ->getMock(),
             PaymentEntity::STATUS_PAID => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
+                ->shouldReceive('getDescription')->withNoArgs()
                 ->andReturn('PAYMENT PAID')
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(PaymentEntity::STATUS_PAID)
                 ->getMock(),
             PaymentEntity::STATUS_FAILED => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
+                ->shouldReceive('getDescription')->withNoArgs()
                 ->andReturn('PAYMENT FAILED')
                 ->getMock(),
             PaymentEntity::STATUS_CANCELLED => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
+                ->shouldReceive('getDescription')->withNoArgs()
                 ->andReturn('PAYMENT CANCELLED')
                 ->getMock(),
             FeeEntity::STATUS_PAID => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
+                ->shouldReceive('getDescription')->withNoArgs()
                 ->andReturn('FEE PAID')
                 ->getMock(),
             FeeEntity::METHOD_CARD_ONLINE => m::mock(RefData::class),
@@ -88,12 +88,12 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(2)
                     ->getMock()
             )
@@ -122,9 +122,9 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->references[FeeEntity::class][22];
         $fee->setGrossAmount($amount);
-        $fee->expects('getOutstandingAmount')
+        $fee->expects('getOutstandingAmount')->withNoArgs()
             ->andReturn('0.00')
-            ->shouldReceive('getFeeTransactions')
+            ->shouldReceive('getFeeTransactions')->withNoArgs()
             ->andReturn($feeTransactions)
             ->once();
 
@@ -158,7 +158,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->andReturnSelf()
             ->globally()
             ->ordered()
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->andReturn(['fee1', 'fee2'])
             ->once();
 
@@ -213,13 +213,13 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         ];
 
         $feeTransaction1 = m::mock()
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getStatus')
+                ->shouldReceive('getStatus')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(Transaction::STATUS_COMPLETE)
                     ->once()
                     ->getMock()
@@ -228,19 +228,19 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()
             ->andReturn('10.12')
             ->once()
             ->getMock();
 
         $feeTransaction2 = m::mock()
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getStatus')
+                    ->shouldReceive('getStatus')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn(Transaction::STATUS_COMPLETE)
                             ->once()
                             ->getMock()
@@ -249,7 +249,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()
             ->andReturn('14.88')
             ->once()
             ->getMock();
@@ -260,9 +260,9 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->references[FeeEntity::class][22];
         $fee->setGrossAmount($amount);
-        $fee->expects('getOutstandingAmount')
+        $fee->expects('getOutstandingAmount')->withNoArgs()
             ->andReturn('0.00')
-            ->shouldReceive('getFeeTransactions')
+            ->shouldReceive('getFeeTransactions')->withNoArgs()
             ->andReturn($feeTransactions)
             ->once();
 
@@ -296,7 +296,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->andReturnSelf()
             ->globally()
             ->ordered()
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->andReturn(['fee1', 'fee2'])
             ->once();
 
@@ -352,13 +352,13 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         ];
 
         $feeTransaction1 = m::mock()
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getStatus')
+                    ->shouldReceive('getStatus')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn(Transaction::STATUS_COMPLETE)
                             ->once()
                             ->getMock()
@@ -367,19 +367,19 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()
             ->andReturn('10.12')
             ->once()
             ->getMock();
 
         $feeTransaction2 = m::mock()
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getStatus')
+                    ->shouldReceive('getStatus')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn(Transaction::STATUS_COMPLETE)
                             ->once()
                             ->getMock()
@@ -388,7 +388,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()
             ->andReturn('15.88')
             ->once()
             ->getMock();
@@ -399,45 +399,45 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->references[FeeEntity::class][22];
         $fee->setGrossAmount($amount);
-        $fee->expects('getOutstandingAmount')
+        $fee->expects('getOutstandingAmount')->withNoArgs()
             ->andReturn('0.00')
-            ->shouldReceive('getFeeTransactions')
+            ->shouldReceive('getFeeTransactions')->withNoArgs()
             ->andReturn($feeTransactions)
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(10)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(20)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getBusReg')
+            ->shouldReceive('getBusReg')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(30)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getFeeType')
+                ->shouldReceive('getFeeType')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getDescription')
+                    ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('[type]')
                     ->once()
                     ->getMock()
@@ -449,13 +449,13 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         if ($type === 'PSV') {
-            $fee->shouldReceive('getIrfoPsvAuth')
+            $fee->shouldReceive('getIrfoPsvAuth')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                        ->shouldReceive('getOrganisation')
+                        ->shouldReceive('getOrganisation')->withNoArgs()
                         ->andReturn(
                             m::mock()
-                                ->shouldReceive('getId')
+                                ->shouldReceive('getId')->withNoArgs()
                                 ->andReturn(40)
                                 ->once()
                                 ->getMock()
@@ -464,18 +464,18 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
                         ->getMock()
                 )
                 ->once()
-                ->shouldReceive('getIrfoGvPermit')
+                ->shouldReceive('getIrfoGvPermit')->withNoArgs()
                 ->andReturnNull()
                 ->once()
                 ->getMock();
         } else {
-            $fee->shouldReceive('getIrfoGvPermit')
+            $fee->shouldReceive('getIrfoGvPermit')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                        ->shouldReceive('getOrganisation')
+                        ->shouldReceive('getOrganisation')->withNoArgs()
                         ->andReturn(
                             m::mock()
-                                ->shouldReceive('getId')
+                                ->shouldReceive('getId')->withNoArgs()
                                 ->andReturn(40)
                                 ->once()
                                 ->getMock()
@@ -484,7 +484,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
                         ->getMock()
                 )
                 ->once()
-                ->shouldReceive('getIrfoPsvAuth')
+                ->shouldReceive('getIrfoPsvAuth')->withNoArgs()
                 ->andReturnNull()
                 ->once()
                ->getMock();
@@ -538,7 +538,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->andReturnSelf()
             ->globally()
             ->ordered()
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->andReturn(['fee1', 'fee2'])
             ->once();
 
@@ -616,7 +616,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         $payment->setStatus($this->refData[PaymentEntity::STATUS_OUTSTANDING]);
 
         $payment
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->andReturn(['fee1', 'fee2'])
             ->once();
 
@@ -706,7 +706,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         $payment->setReference($guid);
         $payment->setType($this->refData[PaymentEntity::TYPE_PAYMENT]);
         $payment
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->andReturn(['fee1', 'fee2'])
             ->once();
         $payment->setStatus($this->refData[PaymentEntity::STATUS_OUTSTANDING]);
@@ -790,7 +790,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->references[FeeEntity::class][22];
         $fee->setGrossAmount($amount);
-        $fee->expects('getOutstandingAmount')
+        $fee->expects('getOutstandingAmount')->withNoArgs()
             ->andReturn('10.00');
 
         $payment = m::mock(PaymentEntity::class)->makePartial();
@@ -799,7 +799,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         $payment->setFeeTransactions($this->references[FeePaymentEntity::class]);
         $payment->setType($this->refData[PaymentEntity::TYPE_PAYMENT]);
         $payment
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->andReturn(['fee1', 'fee2'])
             ->once();
         $payment->setStatus($this->refData[PaymentEntity::STATUS_OUTSTANDING]);

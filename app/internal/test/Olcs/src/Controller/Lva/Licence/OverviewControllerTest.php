@@ -273,10 +273,10 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->once()
             ->with($postData)
             ->andReturnSelf()
-            ->shouldReceive('getData')->once()
+            ->shouldReceive('getData')->withNoArgs()->once()
             ->andReturn($formData);
 
-        $form->shouldReceive('isValid')
+        $form->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(true);
 
@@ -304,8 +304,8 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ]
         );
 
-        $this->sut->shouldReceive('addSuccessMessage')->once();
-        $this->sut->expects('reload')->andReturn('REDIRECT');
+        $this->sut->shouldReceive('addSuccessMessage')->with('licence.overview.saved')->once();
+        $this->sut->expects('reload')->withNoArgs()->andReturn('REDIRECT');
 
         $this->assertEquals('REDIRECT', $this->sut->indexAction());
     }
@@ -386,10 +386,10 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->once()
             ->with($postData)
             ->andReturnSelf()
-            ->shouldReceive('getData')->once()
+            ->shouldReceive('getData')->withNoArgs()->once()
             ->andReturn($formData);
 
-        $form->shouldReceive('isValid')
+        $form->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(true);
 
@@ -410,7 +410,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             false
         );
 
-        $this->sut->shouldReceive('addErrorMessage')->once();
+        $this->sut->shouldReceive('addErrorMessage')->with('licence.overview.save.failed')->once();
 
         $this->mockLicenceOverviewHelper->shouldReceive('getViewData')
             ->with($overviewData)
@@ -479,7 +479,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->with($postData)
             ->andReturnSelf();
 
-        $form->shouldReceive('isValid')
+        $form->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false);
 

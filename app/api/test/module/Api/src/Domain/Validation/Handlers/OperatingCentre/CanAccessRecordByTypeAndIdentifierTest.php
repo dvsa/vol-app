@@ -39,8 +39,8 @@ final class CanAccessRecordByTypeAndIdentifierTest extends AbstractHandlerTestCa
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getType')->andReturn('licence');
-        $dto->expects('getIdentifier')->andReturn(111);
+        $dto->expects('getType')->withNoArgs()->andReturn('licence');
+        $dto->expects('getIdentifier')->withNoArgs()->andReturn(111);
 
         $this->setIsValid('canAccessLicence', [111], $canAccess);
 
@@ -52,8 +52,8 @@ final class CanAccessRecordByTypeAndIdentifierTest extends AbstractHandlerTestCa
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getType')->andReturn('application');
-        $dto->expects('getIdentifier')->andReturn(111);
+        $dto->expects('getType')->withNoArgs()->andReturn('application');
+        $dto->expects('getIdentifier')->withNoArgs()->andReturn(111);
 
         $this->setIsValid('canAccessApplication', [111], $canAccess);
 

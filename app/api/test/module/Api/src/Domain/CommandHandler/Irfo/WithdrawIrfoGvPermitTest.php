@@ -59,7 +59,7 @@ final class WithdrawIrfoGvPermitTest extends AbstractCommandHandlerTestCase
         $irfoGvPermit->shouldReceive('withdraw')
             ->once()
             ->with($this->refData[IrfoGvPermitEntity::STATUS_WITHDRAWN])
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
         $this->repoMap['IrfoGvPermit']->expects('fetchUsingId')

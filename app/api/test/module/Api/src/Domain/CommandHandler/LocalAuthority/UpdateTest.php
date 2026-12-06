@@ -41,7 +41,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $entity->shouldReceive('update')
             ->once()
             ->with($description, $emailAddress);
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);
 

@@ -33,7 +33,7 @@ final class CanAccessContinuationDetailWithIdTest extends AbstractHandlerTestCas
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->andReturn(76);
+        $dto->expects('getId')->withNoArgs()->andReturn(76);
 
         $this->setIsValid('canAccessContinuationDetail', [76], $canAccess);
 

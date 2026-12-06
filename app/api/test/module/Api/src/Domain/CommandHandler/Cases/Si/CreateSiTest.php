@@ -130,7 +130,7 @@ final class CreateSiTest extends AbstractCommandHandlerTestCase
             'case' => $caseId,
         ];
 
-        $this->references[CaseEntity::class][$caseId]->shouldReceive('isErru')->once()->andReturn(true);
+        $this->references[CaseEntity::class][$caseId]->shouldReceive('isErru')->withNoArgs()->once()->andReturn(true);
 
         $command = Cmd::create($data);
 

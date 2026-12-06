@@ -86,10 +86,10 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
                 $this->subCategoryReferences[SubCategoryEntity::DOC_SUB_CATEGORY_FINANCIAL_EVIDENCE_DIGITAL]
             )->once()->andReturn($documentCollection);
-        $application->shouldReceive('getLicence')
+        $application->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(20)
                 ->once()
                 ->getMock()
@@ -232,10 +232,10 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ]
         );
         $mockOperatingCentre = m::mock()
-            ->expects('getOperatingCentre')
+            ->expects('getOperatingCentre')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(222)
                     ->once()
                     ->getMock()
@@ -277,10 +277,10 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ->with(3)
             ->andReturn($mockOperatingCentre)
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(20)
                     ->once()
                     ->getMock()
@@ -342,10 +342,10 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ]
         );
         $mockOperatingCentre = m::mock()
-            ->expects('getOperatingCentre')
+            ->expects('getOperatingCentre')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(222)
                     ->once()
                     ->getMock()
@@ -471,10 +471,10 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 $this->subCategoryReferences[SubCategoryEntity::DOC_SUB_CATEGORY_SUPPORTING_EVIDENCE]
             )->once()->andReturn($documentCollection);
 
-        $application->shouldReceive('getLicence')
+        $application->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(20)
                     ->once()
                     ->getMock()

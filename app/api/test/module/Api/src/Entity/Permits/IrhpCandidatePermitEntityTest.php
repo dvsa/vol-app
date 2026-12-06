@@ -57,7 +57,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
         $emissionsCategory = m::mock(RefData::class);
 
         $irhpPermitRange = m::mock(IrhpPermitRangeEntity::class);
-        $irhpPermitRange->expects('getEmissionsCategory')
+        $irhpPermitRange->expects('getEmissionsCategory')->withNoArgs()
             ->andReturn($emissionsCategory);
 
         $candidatePermit = Entity::createForApgg($irhpPermitApplication, $irhpPermitRange);
@@ -128,7 +128,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
         $candidatePermit->setAssignedEmissionsCategory(RefData::EMISSIONS_CATEGORY_EURO6_REF);
 
         $range = m::mock(IrhpPermitRangeEntity::class);
-        $range->expects('getEmissionsCategory')
+        $range->expects('getEmissionsCategory')->withNoArgs()
             ->andReturn(RefData::EMISSIONS_CATEGORY_EURO6_REF);
 
         $candidatePermit->applyRange($range);
@@ -151,7 +151,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
         $candidatePermit->setAssignedEmissionsCategory(RefData::EMISSIONS_CATEGORY_EURO5_REF);
 
         $range = m::mock(IrhpPermitRangeEntity::class);
-        $range->expects('getEmissionsCategory')
+        $range->expects('getEmissionsCategory')->withNoArgs()
             ->andReturn(RefData::EMISSIONS_CATEGORY_EURO6_REF);
 
         $candidatePermit->applyRange($range);
@@ -221,7 +221,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
 
         $newRange = m::mock(IrhpPermitRange::class);
         $newRange
-            ->expects('getEmissionsCategory')
+            ->expects('getEmissionsCategory')->withNoArgs()
             ->andReturn($newRangeEmissionsCategory);
 
         $entity = Entity::createNew(

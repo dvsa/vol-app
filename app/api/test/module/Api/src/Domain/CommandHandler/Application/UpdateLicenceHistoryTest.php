@@ -43,7 +43,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         $otherLicences = $this->getOtherLicences();
 
         $application = $this->getApplication()
-            ->shouldReceive('getOtherLicences')->times(7)
+            ->shouldReceive('getOtherLicences')->withNoArgs()->times(7)
             ->andReturn($otherLicences)
             ->shouldReceive('updateLicenceHistory')
             ->with('Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y')
@@ -90,7 +90,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         $otherLicences = $this->getOtherLicences(true);
 
         $application = $this->getApplication()
-            ->shouldReceive('getOtherLicences')->times(7)
+            ->shouldReceive('getOtherLicences')->withNoArgs()->times(7)
             ->andReturn($otherLicences)
             ->getMock();
 
@@ -112,7 +112,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         $otherLicences = $this->getOtherLicences();
 
         $application = $this->getApplication()
-            ->shouldReceive('getOtherLicences')->times(6)
+            ->shouldReceive('getOtherLicences')->withNoArgs()->times(6)
             ->andReturn($otherLicences)
             ->getMock();
 
@@ -195,70 +195,70 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
     protected function getOtherLicences(bool $hideOne = false): mixed
     {
         $otherLicenceCurrent = m::mock()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(OtherLicence::TYPE_CURRENT)
                 ->getMock()
             )
             ->getMock();
 
         $otherLicenceApplied = m::mock()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(OtherLicence::TYPE_APPLIED)
                 ->getMock()
             )
             ->getMock();
 
         $otherLicenceRefused = m::mock()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(OtherLicence::TYPE_REFUSED)
                 ->getMock()
             )
             ->getMock();
 
         $otherLicenceRevoked = m::mock()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(OtherLicence::TYPE_REVOKED)
                 ->getMock()
             )
             ->getMock();
 
         $otherLicencePi = m::mock()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(OtherLicence::TYPE_PUBLIC_INQUIRY)
                 ->getMock()
             )
             ->getMock();
 
         $otherLicenceDisqualified = m::mock()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(OtherLicence::TYPE_DISQUALIFIED)
                 ->getMock()
             )
             ->getMock();
 
         $otherLicenceHeld = m::mock()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(OtherLicence::TYPE_HELD)
                 ->getMock()
             )

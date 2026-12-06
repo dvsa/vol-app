@@ -64,7 +64,7 @@ final class VariationPeopleReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockTranslator->expects('translate')
+        $this->mockTranslator->expects('translate')->with('variation-review-people-change')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );

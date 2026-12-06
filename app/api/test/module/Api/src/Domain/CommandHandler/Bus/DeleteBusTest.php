@@ -54,19 +54,19 @@ final class DeleteBusTest extends AbstractCommandHandlerTestCase
 
         /** @var BusEntity $busReg */
         $busReg = m::mock(BusEntity::class);
-        $busReg->shouldReceive('getRouteNo')
+        $busReg->shouldReceive('getRouteNo')->withNoArgs()
             ->once()
             ->andReturn($routeNo)
-            ->shouldReceive('getVariationNo')
+            ->shouldReceive('getVariationNo')->withNoArgs()
             ->once()
             ->andReturn($variationNo)
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getEbsrSubmissions')
+            ->shouldReceive('getEbsrSubmissions')->withNoArgs()
             ->once()
             ->andReturn($mockEbsrSubmissionList)
-            ->shouldReceive('getTxcInboxs')
+            ->shouldReceive('getTxcInboxs')->withNoArgs()
             ->once()
             ->andReturn($mockTxcInboxList)
             ->shouldReceive('getLicence->getId')
@@ -74,7 +74,7 @@ final class DeleteBusTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId);
 
         $mockPreviousBusReg = m::mock(BusEntity::class);
-        $mockPreviousBusReg->expects('getId')-> andReturn($previousId);
+        $mockPreviousBusReg->expects('getId')->withNoArgs()-> andReturn($previousId);
 
         $mockFetchList = new \ArrayIterator([0 => $mockPreviousBusReg]);
 

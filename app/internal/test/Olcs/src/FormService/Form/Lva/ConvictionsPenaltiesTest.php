@@ -38,7 +38,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $this->formHelper->expects('createForm')
+        $this->formHelper->expects('createForm')->with(\Lva\ConvictionsPenalties::class)
             ->andReturn($mockForm);
 
         $mockForm

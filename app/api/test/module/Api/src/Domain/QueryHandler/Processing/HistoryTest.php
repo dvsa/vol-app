@@ -51,7 +51,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
@@ -98,7 +98,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->expects('disableSoftDeleteable')
+            ->expects('disableSoftDeleteable')->withNoArgs()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockEventHistory])
@@ -135,7 +135,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->expects('disableSoftDeleteable')
+            ->expects('disableSoftDeleteable')->withNoArgs()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockEventHistory])
@@ -173,7 +173,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->expects('disableSoftDeleteable')
+            ->expects('disableSoftDeleteable')->withNoArgs()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockEventHistory])
@@ -212,7 +212,7 @@ final class HistoryTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->expects('disableSoftDeleteable')
+            ->expects('disableSoftDeleteable')->withNoArgs()
             ->shouldReceive('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockEventHistory])

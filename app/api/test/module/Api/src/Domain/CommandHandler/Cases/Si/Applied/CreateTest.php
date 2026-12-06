@@ -70,11 +70,11 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         );
 
         $caseEntity = m::mock(CaseEntity::class)->makePartial();
-        $caseEntity->shouldReceive('canAddSi')->once()->andReturn(true);
+        $caseEntity->shouldReceive('canAddSi')->withNoArgs()->once()->andReturn(true);
 
         $siEntity = m::mock(SiEntity::class)->makePartial();
         $siEntity->setId($siId);
-        $siEntity->shouldReceive('getCase')->once()->andReturn($caseEntity);
+        $siEntity->shouldReceive('getCase')->withNoArgs()->once()->andReturn($caseEntity);
 
         $this->repoMap['SeriousInfringement']->shouldReceive('fetchById')->with($siId)->once()->andReturn($siEntity);
 
@@ -110,10 +110,10 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $siId = 333;
 
         $caseEntity = m::mock(CaseEntity::class)->makePartial();
-        $caseEntity->shouldReceive('canAddSi')->once()->andReturn(false);
+        $caseEntity->shouldReceive('canAddSi')->withNoArgs()->once()->andReturn(false);
 
         $siEntity = m::mock(SiEntity::class)->makePartial();
-        $siEntity->shouldReceive('getCase')->once()->andReturn($caseEntity);
+        $siEntity->shouldReceive('getCase')->withNoArgs()->once()->andReturn($caseEntity);
 
         $this->repoMap['SeriousInfringement']->shouldReceive('fetchById')->with($siId)->once()->andReturn($siEntity);
 

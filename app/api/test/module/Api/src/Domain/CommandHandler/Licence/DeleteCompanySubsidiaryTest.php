@@ -68,7 +68,7 @@ final class DeleteCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         //  mock create task
         if ($expectTask === true) {
             $mockEntity = m::mock(Repository\CompanySubsidiary::class)
-                ->shouldReceive('getName')->times(3)->andReturn('Unit_EntityName')
+                ->shouldReceive('getName')->withNoArgs()->times(3)->andReturn('Unit_EntityName')
                 ->getMock();
 
             $this->repoMap['CompanySubsidiary']

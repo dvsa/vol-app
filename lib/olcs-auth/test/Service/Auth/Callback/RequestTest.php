@@ -19,9 +19,9 @@ final class RequestTest extends MockeryTestCase
     public function testRequest(): void
     {
         $callback1 = m::mock(CallbackInterface::class);
-        $callback1->expects('toArray')->andReturn(['callback1' => 'stuff']);
+        $callback1->expects('toArray')->withNoArgs()->andReturn(['callback1' => 'stuff']);
         $callback2 = m::mock(CallbackInterface::class);
-        $callback2->expects('toArray')->andReturn(['callback2' => 'stuff']);
+        $callback2->expects('toArray')->withNoArgs()->andReturn(['callback2' => 'stuff']);
 
         $callbacks = [$callback1];
 

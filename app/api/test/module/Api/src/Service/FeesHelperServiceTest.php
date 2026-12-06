@@ -120,12 +120,12 @@ final class FeesHelperServiceTest extends MockeryTestCase
             ->andReturn($application);
 
         $application
-            ->shouldReceive('getLatestOutstandingApplicationFee')
+            ->shouldReceive('getLatestOutstandingApplicationFee')->withNoArgs()
             ->once()
             ->andReturn($applicationFee);
 
         $application
-            ->shouldReceive('getLatestOutstandingInterimFee')
+            ->shouldReceive('getLatestOutstandingInterimFee')->withNoArgs()
             ->once()
             ->andReturn($interimFee);
 
@@ -185,7 +185,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
             ->andReturn($application);
 
         $application
-            ->shouldReceive('getLatestOutstandingApplicationFee')
+            ->shouldReceive('getLatestOutstandingApplicationFee')->withNoArgs()
             ->once()
             ->andReturn(null);
 
@@ -324,22 +324,22 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
     public function testGetIdsFromFee(): void
     {
-        $application  = m::mock()->expects('getId')->andReturn(2)->getMock();
-        $licence      = m::mock()->expects('getId')->andReturn(3)->getMock();
-        $busReg       = m::mock()->expects('getId')->andReturn(4)->getMock();
-        $irfoGvPermit = m::mock()->expects('getId')->andReturn(5)->getMock();
-        $irfoPsvAuth  = m::mock()->expects('getId')->andReturn(6)->getMock();
+        $application  = m::mock()->expects('getId')->withNoArgs()->andReturn(2)->getMock();
+        $licence      = m::mock()->expects('getId')->withNoArgs()->andReturn(3)->getMock();
+        $busReg       = m::mock()->expects('getId')->withNoArgs()->andReturn(4)->getMock();
+        $irfoGvPermit = m::mock()->expects('getId')->withNoArgs()->andReturn(5)->getMock();
+        $irfoPsvAuth  = m::mock()->expects('getId')->withNoArgs()->andReturn(6)->getMock();
 
         $fee = m::mock(FeeEntity::class)
-            ->shouldReceive('getApplication')->twice()
+            ->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($application)
-            ->shouldReceive('getLicence')->twice()
+            ->shouldReceive('getLicence')->withNoArgs()->twice()
             ->andReturn($licence)
-            ->shouldReceive('getBusReg')->twice()
+            ->shouldReceive('getBusReg')->withNoArgs()->twice()
             ->andReturn($busReg)
-            ->shouldReceive('getIrfoGvPermit')->twice()
+            ->shouldReceive('getIrfoGvPermit')->withNoArgs()->twice()
             ->andReturn($irfoGvPermit)
-            ->shouldReceive('getIrfoPsvAuth')->twice()
+            ->shouldReceive('getIrfoPsvAuth')->withNoArgs()->twice()
             ->andReturn($irfoPsvAuth)
             ->getMock();
 
@@ -360,13 +360,13 @@ final class FeesHelperServiceTest extends MockeryTestCase
         $sut = m::mock(FeesHelperService::class)->makePartial();
 
         $mockFee1 = m::mock()
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->andReturn(123.00)
             ->once()
             ->getMock();
 
         $mockFee2 = m::mock()
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->andReturn(0.45)
             ->once()
             ->getMock();
@@ -393,11 +393,11 @@ final class FeesHelperServiceTest extends MockeryTestCase
             ->setId($id)
             ->setGrossAmount($amount);
         $fee
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->andReturn($amount)
-            ->shouldReceive('getInvoicedDateTime')
+            ->shouldReceive('getInvoicedDateTime')->withNoArgs()
             ->andReturn(new \DateTime($invoicedDate))
-            ->shouldReceive('isCancelled')
+            ->shouldReceive('isCancelled')->withNoArgs()
             ->andReturn($isCancelled);
 
         return $fee;

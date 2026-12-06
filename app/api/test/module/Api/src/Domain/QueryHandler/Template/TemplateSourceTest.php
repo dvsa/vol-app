@@ -74,14 +74,14 @@ final class TemplateSourceTest extends AbstractQueryByIdHandlerTestCase
         $query = QryClass::create(['id' => 1]);
 
         $entity = m::mock($this->entityClass);
-        $entity->expects('getName')->andReturn('some-template');
-        $entity->expects('getId')->andReturn(1);
-        $entity->expects('serialize')->andReturn(['id' => 1]);
+        $entity->expects('getName')->withNoArgs()->andReturn('some-template');
+        $entity->expects('getId')->withNoArgs()->andReturn(1);
+        $entity->expects('serialize')->with([])->andReturn(['id' => 1]);
 
         $this->repoMap[$this->sutRepo]
             ->expects('fetchUsingId')->andReturn($entity);
         $this->repoMap[$this->sutRepo]
-            ->expects('fetchSiblings')->andReturn([]);
+            ->expects('fetchSiblings')->with('some-template', 1)->andReturn([]);
 
         $result = $this->sut->handleQuery($query)->serialize();
 
@@ -99,14 +99,14 @@ final class TemplateSourceTest extends AbstractQueryByIdHandlerTestCase
         $query = QryClass::create(['id' => 1]);
 
         $entity = m::mock($this->entityClass);
-        $entity->expects('getName')->andReturn('some-template');
-        $entity->expects('getId')->andReturn(1);
-        $entity->expects('serialize')->andReturn(['id' => 1]);
+        $entity->expects('getName')->withNoArgs()->andReturn('some-template');
+        $entity->expects('getId')->withNoArgs()->andReturn(1);
+        $entity->expects('serialize')->with([])->andReturn(['id' => 1]);
 
         $this->repoMap[$this->sutRepo]
             ->expects('fetchUsingId')->andReturn($entity);
         $this->repoMap[$this->sutRepo]
-            ->expects('fetchSiblings')->andReturn([]);
+            ->expects('fetchSiblings')->with('some-template', 1)->andReturn([]);
 
         $result = $this->sut->handleQuery($query)->serialize();
 
@@ -124,11 +124,11 @@ final class TemplateSourceTest extends AbstractQueryByIdHandlerTestCase
         parent::setUp();
 
         $entity = m::mock($this->entityClass);
-        $entity->expects('getName')->andReturn('some-template');
-        $entity->expects('getId')->andReturn(1);
-        $entity->expects('serialize')->andReturn(['id' => 1]);
+        $entity->expects('getName')->withNoArgs()->andReturn('some-template');
+        $entity->expects('getId')->withNoArgs()->andReturn(1);
+        $entity->expects('serialize')->with([])->andReturn(['id' => 1]);
         $this->repoMap[$this->sutRepo]->expects('fetchUsingId')->andReturn($entity);
-        $this->repoMap[$this->sutRepo]->expects('fetchSiblings')->andReturn([]);
+        $this->repoMap[$this->sutRepo]->expects('fetchSiblings')->with('some-template', 1)->andReturn([]);
 
         $result = $this->sut->handleQuery(QryClass::create(['id' => 1]))->serialize();
 
@@ -150,11 +150,11 @@ final class TemplateSourceTest extends AbstractQueryByIdHandlerTestCase
         parent::setUp();
 
         $entity = m::mock($this->entityClass);
-        $entity->expects('getName')->andReturn('some-template');
-        $entity->expects('getId')->andReturn(1);
-        $entity->expects('serialize')->andReturn(['id' => 1]);
+        $entity->expects('getName')->withNoArgs()->andReturn('some-template');
+        $entity->expects('getId')->withNoArgs()->andReturn(1);
+        $entity->expects('serialize')->with([])->andReturn(['id' => 1]);
         $this->repoMap[$this->sutRepo]->expects('fetchUsingId')->andReturn($entity);
-        $this->repoMap[$this->sutRepo]->expects('fetchSiblings')->andReturn([]);
+        $this->repoMap[$this->sutRepo]->expects('fetchSiblings')->with('some-template', 1)->andReturn([]);
 
         $result = $this->sut->handleQuery(QryClass::create(['id' => 1]))->serialize();
 

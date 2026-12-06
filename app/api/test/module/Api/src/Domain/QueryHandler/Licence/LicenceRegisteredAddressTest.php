@@ -36,7 +36,7 @@ final class LicenceRegisteredAddressTest extends QueryHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->expects('serialize')
+        $licence->expects('serialize')->with(['correspondenceCd' => ['address'], 0 => 'organisation'])
             ->andReturn(['foo' => 'bar']);
 
         $this->repoMap['Licence']->expects('fetchForUserRegistration')

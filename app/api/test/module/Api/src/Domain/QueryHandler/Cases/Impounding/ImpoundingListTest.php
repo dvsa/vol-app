@@ -36,7 +36,7 @@ final class ImpoundingListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['presidingTc'])->once()->andReturn('foo');
 
         $this->repoMap['Impounding']->expects('fetchList')
             ->with($query, m::type('integer'))

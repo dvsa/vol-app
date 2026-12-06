@@ -51,7 +51,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
+            ->shouldReceive('getLoginId')->withNoArgs()
             ->andReturn('bob')
             ->getMock();
 
@@ -119,31 +119,31 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee);
 
         $transaction
-            ->shouldReceive('getPaymentMethod')->twice()
+            ->shouldReceive('getPaymentMethod')->withNoArgs()->twice()
             ->andReturn($this->mapRefData($paymentMethod))
-            ->shouldReceive('getReference')->once()
+            ->shouldReceive('getReference')->withNoArgs()->once()
             ->andReturn($transactionReference)
-            ->shouldReceive('isComplete')->once()
+            ->shouldReceive('isComplete')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('canReverse')->once()
+            ->shouldReceive('canReverse')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getChequePoNumber')->once()
+            ->shouldReceive('getChequePoNumber')->withNoArgs()->once()
             ->andReturn('1234')
-            ->shouldReceive('getChequePoDate')->once()
+            ->shouldReceive('getChequePoDate')->withNoArgs()->once()
             ->andReturn(new DateTime('2015-12-01'))
-            ->shouldReceive('getPayingInSlipNumber')->once()
+            ->shouldReceive('getPayingInSlipNumber')->withNoArgs()->once()
             ->andReturn('2345')
-            ->shouldReceive('getPayerName')->once()
+            ->shouldReceive('getPayerName')->withNoArgs()->once()
             ->andReturn('Bob');
 
         $ft1 = $this->mapReference(FeeTransactionEntity::class, 101);
         $ft1
-            ->expects('getFee')
+            ->expects('getFee')->withNoArgs()
             ->andReturn($fee)
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('10.00');
         $transaction
-            ->shouldReceive('getFeeTransactionsForReversal')
+            ->shouldReceive('getFeeTransactionsForReversal')->withNoArgs()
             ->once()
             ->andReturn([$ft1]);
 
@@ -252,18 +252,18 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $fee = $this->mapReference(FeeEntity::class, 69);
 
         $transaction
-            ->expects('getPaymentMethod')
+            ->expects('getPaymentMethod')->withNoArgs()
             ->andReturn($this->mapRefData(FeeEntity::METHOD_CHEQUE));
         $transaction
             ->shouldReceive('getFeeTransactions->first->getFee')
             ->andReturn($fee);
         $transaction
-            ->expects('getReference')
+            ->expects('getReference')->withNoArgs()
             ->andReturn('MY-REFERENCE');
         $transaction
-            ->expects('isComplete')
+            ->expects('isComplete')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('canReverse')->once()
+            ->shouldReceive('canReverse')->withNoArgs()->once()
             ->andReturn(true);
         $this->repoMap['Transaction']
             ->shouldReceive('fetchUsingId')
@@ -285,7 +285,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
     public function testValidateIncompleteTransaction(): void
     {
         $transaction = m::mock(TransactionEntity::class)
-            ->expects('isComplete')
+            ->expects('isComplete')->withNoArgs()
             ->andReturn(false)
             ->getMock();
 
@@ -297,9 +297,9 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
     public function testValidateIrreversibleTransaction(): void
     {
         $transaction = m::mock(TransactionEntity::class)
-            ->expects('isComplete')
+            ->expects('isComplete')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('canReverse')->once()
+            ->shouldReceive('canReverse')->withNoArgs()->once()
             ->andReturn(false)
             ->getMock();
 

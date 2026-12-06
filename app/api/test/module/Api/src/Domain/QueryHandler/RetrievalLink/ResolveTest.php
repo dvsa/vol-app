@@ -34,20 +34,20 @@ final class ResolveTest extends QueryHandlerTestCase
     public function testResolveReturnsRedactedSummary(): void
     {
         $member = m::mock(MemberEntity::class);
-        $member->expects('getMemberRef')->andReturn('mref');
-        $member->expects('getDisplayFilename')->andReturn('pub.rtf');
+        $member->expects('getMemberRef')->withNoArgs()->andReturn('mref');
+        $member->expects('getDisplayFilename')->withNoArgs()->andReturn('pub.rtf');
 
         $link = m::mock(RetrievalLinkEntity::class);
         $link->expects('getRevokedAt')->with(true)->andReturn(null);
         $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
         $link->expects('getExpiresAt')->withNoArgs()->andReturn('2026-08-01T00:00:00+00:00');
-        $link->expects('getGateMode')->andReturn('none');
-        $link->expects('getDocuments')->andReturn(new ArrayCollection([$member]));
-        $link->expects('getSourceContext')->andReturn('publication:1');
+        $link->expects('getGateMode')->withNoArgs()->andReturn('none');
+        $link->expects('getDocuments')->withNoArgs()->andReturn(new ArrayCollection([$member]));
+        $link->expects('getSourceContext')->withNoArgs()->andReturn('publication:1');
 
         $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->with('tok')->once()->andReturn($link);
         $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
-        $this->mockedSmServices['FileUploader']->expects('supportsPresignedUrls')->andReturn(false);
+        $this->mockedSmServices['FileUploader']->expects('supportsPresignedUrls')->withNoArgs()->andReturn(false);
 
         $result = $this->sut->handleQuery(ResolveQry::create(['token' => 'tok']));
 
@@ -64,20 +64,20 @@ final class ResolveTest extends QueryHandlerTestCase
     public function testReportsPresignedStrategyWhenStoreSupportsIt(): void
     {
         $member = m::mock(MemberEntity::class);
-        $member->expects('getMemberRef')->andReturn('mref');
-        $member->expects('getDisplayFilename')->andReturn('pub.rtf');
+        $member->expects('getMemberRef')->withNoArgs()->andReturn('mref');
+        $member->expects('getDisplayFilename')->withNoArgs()->andReturn('pub.rtf');
 
         $link = m::mock(RetrievalLinkEntity::class);
         $link->expects('getRevokedAt')->with(true)->andReturn(null);
         $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
         $link->expects('getExpiresAt')->withNoArgs()->andReturn('2026-08-01T00:00:00+00:00');
-        $link->expects('getGateMode')->andReturn('none');
-        $link->expects('getDocuments')->andReturn(new ArrayCollection([$member]));
-        $link->expects('getSourceContext')->andReturn('publication:1');
+        $link->expects('getGateMode')->withNoArgs()->andReturn('none');
+        $link->expects('getDocuments')->withNoArgs()->andReturn(new ArrayCollection([$member]));
+        $link->expects('getSourceContext')->withNoArgs()->andReturn('publication:1');
 
-        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->once()->andReturn($link);
+        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->with('tok')->once()->andReturn($link);
         $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
-        $this->mockedSmServices['FileUploader']->expects('supportsPresignedUrls')->andReturn(true);
+        $this->mockedSmServices['FileUploader']->expects('supportsPresignedUrls')->withNoArgs()->andReturn(true);
 
         $result = $this->sut->handleQuery(ResolveQry::create(['token' => 'tok']));
 
@@ -86,7 +86,7 @@ final class ResolveTest extends QueryHandlerTestCase
 
     public function testUnknownTokenFailsSecure(): void
     {
-        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->once()->andReturn(null);
+        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->with('nope')->once()->andReturn(null);
 
         $this->expectException(NotFoundException::class);
         $this->sut->handleQuery(ResolveQry::create(['token' => 'nope']));
@@ -98,7 +98,7 @@ final class ResolveTest extends QueryHandlerTestCase
         $link->expects('getRevokedAt')->with(true)->andReturn(null);
         $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('-1 hour'));
 
-        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->once()->andReturn($link);
+        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->with('expired')->once()->andReturn($link);
 
         $this->expectException(NotFoundException::class);
         $this->sut->handleQuery(ResolveQry::create(['token' => 'expired']));

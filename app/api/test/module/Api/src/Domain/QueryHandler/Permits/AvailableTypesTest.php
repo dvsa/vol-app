@@ -33,15 +33,15 @@ final class AvailableTypesTest extends QueryHandlerTestCase
         ];
 
         $this->irhpPermitType1 = m::mock(IrhpPermitType::class);
-        $this->irhpPermitType1->shouldReceive('isEcmtShortTerm')
+        $this->irhpPermitType1->shouldReceive('isEcmtShortTerm')->withNoArgs()
             ->andReturn(false);
 
         $this->irhpPermitType2 = m::mock(IrhpPermitType::class);
-        $this->irhpPermitType2->shouldReceive('isEcmtShortTerm')
+        $this->irhpPermitType2->shouldReceive('isEcmtShortTerm')->withNoArgs()
             ->andReturn(true);
 
         $this->irhpPermitType3 = m::mock(IrhpPermitType::class);
-        $this->irhpPermitType3->shouldReceive('isEcmtShortTerm')
+        $this->irhpPermitType3->shouldReceive('isEcmtShortTerm')->withNoArgs()
             ->andReturn(false);
 
         $this->irhpPermitTypes = [

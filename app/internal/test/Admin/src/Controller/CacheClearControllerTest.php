@@ -60,7 +60,7 @@ final class CacheClearControllerTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $this->sut
-            ->shouldReceive('getRequest')
+            ->shouldReceive('getRequest')->withNoArgs()
             ->andReturn($this->request);
     }
 
@@ -83,7 +83,7 @@ final class CacheClearControllerTest extends MockeryTestCase
             ->with('contentTitle', 'Clear cache');
 
         $this->sut
-            ->shouldReceive('placeholder')->twice()
+            ->shouldReceive('placeholder')->withNoArgs()->twice()
             ->andReturn($placeholder);
 
         $formActions = m::mock(FieldsetInterface::class);
@@ -133,18 +133,18 @@ final class CacheClearControllerTest extends MockeryTestCase
             'security' => 'test-token',
         ];
 
-        $this->request->expects('isPost')->andReturnTrue();
-        $this->request->expects('getPost')->andReturn($postData);
+        $this->request->expects('isPost')->withNoArgs()->andReturnTrue();
+        $this->request->expects('getPost')->withNoArgs()->andReturn($postData);
 
         $this->form->expects('setData')->with($postData)->andReturnSelf();
-        $this->form->expects('isValid')->andReturnTrue();
-        $this->form->expects('getData')->andReturn(['cacheTypes' => $cacheTypes]);
+        $this->form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $this->form->expects('getData')->withNoArgs()->andReturn(['cacheTypes' => $cacheTypes]);
 
         $captured = '';
 
         $response = m::mock(Response::class);
-        $response->expects('isOk')->andReturnTrue();
-        $response->expects('getResult')->andReturn($result);
+        $response->expects('isOk')->withNoArgs()->andReturnTrue();
+        $response->expects('getResult')->withNoArgs()->andReturn($result);
 
         $this->sut
             ->expects('handleCommand')
@@ -158,11 +158,11 @@ final class CacheClearControllerTest extends MockeryTestCase
             )
             ->andReturn($response);
 
-        $this->flashMessenger->expects('addSuccessMessage');
+        $this->flashMessenger->expects('addSuccessMessage')->with('Cache cleared');
         $this->flashMessenger->shouldNotReceive('addErrorMessage');
 
         $redirect = m::mock(Redirect::class);
-        $this->sut->expects('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRoute')->with(self::ROUTE);
 
         $this->sut->indexAction();
@@ -174,7 +174,7 @@ final class CacheClearControllerTest extends MockeryTestCase
     {
         $this->expectPageScaffolding();
 
-        $this->request->expects('isPost')->andReturnFalse();
+        $this->request->expects('isPost')->withNoArgs()->andReturnFalse();
 
         $this->form->shouldNotReceive('isValid');
         $this->sut->shouldNotReceive('handleCommand');
@@ -196,11 +196,11 @@ final class CacheClearControllerTest extends MockeryTestCase
             'security' => 'test-token',
         ];
 
-        $this->request->expects('isPost')->andReturnTrue();
-        $this->request->expects('getPost')->andReturn($postData);
+        $this->request->expects('isPost')->withNoArgs()->andReturnTrue();
+        $this->request->expects('getPost')->withNoArgs()->andReturn($postData);
 
         $this->form->expects('setData')->with($postData)->andReturnSelf();
-        $this->form->expects('isValid')->andReturnFalse();
+        $this->form->expects('isValid')->withNoArgs()->andReturnFalse();
 
         $this->form->shouldNotReceive('getData');
         $this->sut->shouldNotReceive('handleCommand');
@@ -257,12 +257,12 @@ final class CacheClearControllerTest extends MockeryTestCase
             'security' => 'test-token',
         ];
 
-        $this->request->expects('isPost')->andReturnTrue();
-        $this->request->expects('getPost')->andReturn($postData);
+        $this->request->expects('isPost')->withNoArgs()->andReturnTrue();
+        $this->request->expects('getPost')->withNoArgs()->andReturn($postData);
 
         $this->form->expects('setData')->with($postData)->andReturnSelf();
-        $this->form->expects('isValid')->andReturnTrue();
-        $this->form->expects('getData')->andReturn(['cacheTypes' => ['not_a_cache_type']]);
+        $this->form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $this->form->expects('getData')->withNoArgs()->andReturn(['cacheTypes' => ['not_a_cache_type']]);
 
         $this->sut->shouldNotReceive('handleCommand');
 
@@ -270,7 +270,7 @@ final class CacheClearControllerTest extends MockeryTestCase
         $this->flashMessenger->shouldNotReceive('addSuccessMessage');
 
         $redirect = m::mock(Redirect::class);
-        $this->sut->expects('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRoute')->with(self::ROUTE);
 
         $this->sut->indexAction();
@@ -332,16 +332,16 @@ final class CacheClearControllerTest extends MockeryTestCase
             'security' => 'test-token',
         ];
 
-        $this->request->expects('isPost')->andReturnTrue();
-        $this->request->expects('getPost')->andReturn($postData);
+        $this->request->expects('isPost')->withNoArgs()->andReturnTrue();
+        $this->request->expects('getPost')->withNoArgs()->andReturn($postData);
 
         $this->form->expects('setData')->with($postData)->andReturnSelf();
-        $this->form->expects('isValid')->andReturnTrue();
-        $this->form->expects('getData')->andReturn(['cacheTypes' => ['cqrs']]);
+        $this->form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $this->form->expects('getData')->withNoArgs()->andReturn(['cacheTypes' => ['cqrs']]);
 
         $response = m::mock(Response::class);
-        $response->expects('isOk')->andReturnTrue();
-        $response->expects('getResult')->andReturn($result);
+        $response->expects('isOk')->withNoArgs()->andReturnTrue();
+        $response->expects('getResult')->withNoArgs()->andReturn($result);
 
         $this->sut->expects('handleCommand')->andReturn($response);
 
@@ -349,7 +349,7 @@ final class CacheClearControllerTest extends MockeryTestCase
         $this->flashMessenger->shouldNotReceive('addErrorMessage');
 
         $redirect = m::mock(Redirect::class);
-        $this->sut->expects('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRoute')->with(self::ROUTE);
 
         $this->sut->indexAction();
@@ -377,15 +377,15 @@ final class CacheClearControllerTest extends MockeryTestCase
             'security' => 'test-token',
         ];
 
-        $this->request->expects('isPost')->andReturnTrue();
-        $this->request->expects('getPost')->andReturn($postData);
+        $this->request->expects('isPost')->withNoArgs()->andReturnTrue();
+        $this->request->expects('getPost')->withNoArgs()->andReturn($postData);
 
         $this->form->expects('setData')->with($postData)->andReturnSelf();
-        $this->form->expects('isValid')->andReturnTrue();
-        $this->form->expects('getData')->andReturn(['cacheTypes' => ['cqrs']]);
+        $this->form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $this->form->expects('getData')->withNoArgs()->andReturn(['cacheTypes' => ['cqrs']]);
 
         $response = m::mock(Response::class);
-        $response->expects('isOk')->andReturnFalse();
+        $response->expects('isOk')->withNoArgs()->andReturnFalse();
         $response->shouldNotReceive('getResult');
 
         $this->sut->expects('handleCommand')->andReturn($response);
@@ -394,7 +394,7 @@ final class CacheClearControllerTest extends MockeryTestCase
         $this->flashMessenger->shouldNotReceive('addSuccessMessage');
 
         $redirect = m::mock(Redirect::class);
-        $this->sut->expects('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRoute')->with(self::ROUTE);
 
         $this->sut->indexAction();

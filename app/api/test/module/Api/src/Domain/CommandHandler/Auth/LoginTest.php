@@ -54,12 +54,12 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class)->shouldIgnoreMissing()->byDefault();
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(true);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -90,11 +90,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(true);
         $user->expects('setLastLoginAt')->never();
@@ -154,13 +154,13 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->andReturn($isInternal);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
-        $user->expects('getLoginId')
+        $user->expects('getLoginId')->withNoArgs()
             ->andReturn('testUsername');
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -197,18 +197,18 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(false);
-        $user->expects('hasRoles')
+        $user->expects('hasRoles')->with(['operator-tc', 'operator-admin', 'operator-user', 'operator-tm'])
             ->andReturn(true);
-        $user->expects('getRelatedOrganisation')
+        $user->expects('getRelatedOrganisation')->withNoArgs()
             ->andReturn(null);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
-        $user->expects('getLoginId')
+        $user->expects('getLoginId')->withNoArgs()
             ->andReturn('testUsername');
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -238,16 +238,16 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(false);
-        $user->expects('hasRoles')
+        $user->expects('hasRoles')->with(['operator-tc', 'operator-admin', 'operator-user', 'operator-tm'])
             ->andReturn(false);
         $user->expects('getRelatedOrganisation')
             ->never();
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -302,9 +302,9 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(new \DateTime());
-        $user->expects('getLoginId')
+        $user->expects('getLoginId')->withNoArgs()
             ->andReturn('testUsername');
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -333,11 +333,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(true);
-        $user->expects('getLoginId')
+        $user->expects('getLoginId')->withNoArgs()
             ->andReturn('testUsername');
         $this->userRepository()
             ->expects('fetchByLoginId')

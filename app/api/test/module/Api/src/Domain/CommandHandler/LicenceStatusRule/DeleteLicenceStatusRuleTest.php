@@ -53,11 +53,11 @@ final class DeleteLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceEntity::class));
 
         $this->repoMap['LicenceStatusRule']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1)
             ->once()
             ->andReturn(
                 m::mock(LicenceStatusRule::class)
-                    ->shouldReceive('getLicence')
+                    ->shouldReceive('getLicence')->withNoArgs()
                     ->once()
                     ->andReturn(
                         m::mock(LicenceEntity::class)

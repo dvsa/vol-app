@@ -46,7 +46,7 @@ final class IntJourneysAnswerSaverTest extends MockeryTestCase
         $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $qaContext->expects('getQaEntity')
+        $qaContext->expects('getQaEntity')->withNoArgs()
             ->andReturn($irhpApplication);
 
         $irhpApplicationRepo = m::mock(IrhpApplicationRepository::class);

@@ -83,7 +83,7 @@ final class ConstrainedCountriesListTest extends MockeryTestCase
         $data = [
             'constrainedCountries' => []
         ];
-        $this->translator->expects('translate')->andReturnUsing(
+        $this->translator->expects('translate')->with('no.constrained.countries')->andReturnUsing(
             static fn($key) => '_TRNSLT_' . $key
         );
         $this->assertEquals(

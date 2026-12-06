@@ -43,7 +43,7 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         $this->setUpSut();
         // Define Expectations
         $identity = m::mock(User::class);
-        $identity->expects('isAnonymous')->andReturnTrue();
+        $identity->expects('isAnonymous')->withNoArgs()->andReturnTrue();
         $this->identityProviderMock->expects('getIdentity')->withNoArgs()->andReturn($identity);
 
         // Execute

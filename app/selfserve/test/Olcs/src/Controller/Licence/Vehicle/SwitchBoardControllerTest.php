@@ -489,7 +489,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
 
     protected function formHelper(): void
     {
-        $this->formHelperMock->shouldReceive('createForm')->andReturnUsing(function () {
+        $this->formHelperMock->shouldReceive('createForm')->with(SwitchBoard::class)->andReturnUsing(function () {
             $annotationBuilder = new AttributeBuilder();
             return $annotationBuilder->createForm(SwitchBoard::class);
         })->byDefault();

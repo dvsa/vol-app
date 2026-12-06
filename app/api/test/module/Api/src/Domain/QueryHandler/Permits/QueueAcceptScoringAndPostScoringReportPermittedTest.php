@@ -33,7 +33,7 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
         $stockId = 28;
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->expects('statusAllowsQueueAcceptScoringAndPostScoringReport')
+        $stock->expects('statusAllowsQueueAcceptScoringAndPostScoringReport')->withNoArgs()
             ->andReturn(true);
 
         $this->repoMap['IrhpPermitStock']->expects('fetchById')
@@ -53,7 +53,7 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
                 ];
             });
 
-        $this->sut->expects('getQueryHandler')
+        $this->sut->expects('getQueryHandler')->withNoArgs()
             ->andReturn($queryHandler);
 
         $result = $this->sut->handleQuery(
@@ -74,9 +74,9 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
         $stockId = 28;
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->expects('statusAllowsQueueAcceptScoringAndPostScoringReport')
+        $stock->expects('statusAllowsQueueAcceptScoringAndPostScoringReport')->withNoArgs()
             ->andReturn(false);
-        $stock->expects('getStatusDescription')
+        $stock->expects('getStatusDescription')->withNoArgs()
             ->andReturn('stock status description');
 
         $this->repoMap['IrhpPermitStock']->expects('fetchById')

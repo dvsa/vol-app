@@ -37,7 +37,7 @@ final class TrailerTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $mockTrailer = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();

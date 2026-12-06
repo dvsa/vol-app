@@ -39,7 +39,7 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
         $code = '{{var1}} test {{var2}}';
 
         $template = m::mock(Template::class);
-        $template->expects('getSource')
+        $template->expects('getSource')->withNoArgs()
             ->andReturn($code);
 
         $this->databaseTemplateFetcher->expects('fetch')
@@ -107,7 +107,7 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
         $name = 'en_GB/plain/send-ecmt-successful';
 
         $lastModifiedOnDateTime = m::mock(DateTime::class);
-        $lastModifiedOnDateTime->expects('getTimestamp')
+        $lastModifiedOnDateTime->expects('getTimestamp')->withNoArgs()
             ->andReturn(12345600);
 
         $template = m::mock(Template::class);
@@ -129,7 +129,7 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
         $name = 'en_GB/plain/send-ecmt-successful';
 
         $lastModifiedOnDateTime = m::mock(DateTime::class);
-        $lastModifiedOnDateTime->expects('getTimestamp')
+        $lastModifiedOnDateTime->expects('getTimestamp')->withNoArgs()
             ->andReturn(12345678);
 
         $template = m::mock(Template::class);

@@ -46,7 +46,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
     public function checkGetForm(string $guidePath, string $guideName): void
     {
         $this->translator
-            ->shouldReceive('translate')
+            ->shouldReceive('translate')->with('convictions-and-penalties-guidance-route-param')
             ->andReturn($guideName);
 
         $this->urlHelper
@@ -123,7 +123,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
                         ->expects('setLabel')
                         ->with('')->getMock()
                 )->getMock()
-                ->expects('getLabel')
+                ->expects('getLabel')->withNoArgs()
                 ->andReturn($heading)
                 ->getMock()
                 ->expects('setLabel')->with($heading . '-' . RefData::ORG_TYPE_RC . "-dc")

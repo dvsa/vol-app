@@ -78,10 +78,10 @@ final class DataRetentionRuleTest extends RepositoryTestCase
     public function testRunProc(): void
     {
         $statement = m::mock(\PDOStatement::class);
-        $statement->expects('rowCount')->andReturn(12)
-            ->shouldReceive('nextRowset')->once()
-            ->shouldReceive('execute')->once()->andReturn(true)
-            ->shouldReceive('closeCursor')->once()->andReturn(true);
+        $statement->expects('rowCount')->withNoArgs()->andReturn(12)
+            ->shouldReceive('nextRowset')->withNoArgs()->once()
+            ->shouldReceive('execute')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('closeCursor')->withNoArgs()->once()->andReturn(true);
 
         $this->em->expects('getConnection->getNativeConnection->prepare')
             ->with('CALL proc(99)')

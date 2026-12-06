@@ -40,7 +40,7 @@ final class StandardAndCabotageYesNoRadioTest extends MockeryTestCase
             ]
         ];
 
-        $standardAndCabotageYesNoRadio->expects('callParentGetInputSpecification')
+        $standardAndCabotageYesNoRadio->expects('callParentGetInputSpecification')->withNoArgs()
             ->andReturn($parentInputSpecification);
 
         $inputSpecification = $standardAndCabotageYesNoRadio->getInputSpecification();

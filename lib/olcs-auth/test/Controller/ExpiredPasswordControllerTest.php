@@ -87,7 +87,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $inputFilter->expects('remove')
             ->with('oldPassword');
 
-        $form->expects('getInputFilter')
+        $form->expects('getInputFilter')->withNoArgs()
             ->andReturn($inputFilter);
 
         $this->formHelper->expects('createForm')
@@ -116,7 +116,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('remove')->with('oldPassword');
 
-        $form->expects('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
@@ -141,14 +141,14 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->expects('setData');
-        $form->expects('isValid')->andReturn(false);
+        $form->expects('isValid')->withNoArgs()->andReturn(false);
 
         $form->expects('remove')->with('oldPassword');
 
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('remove')->with('oldPassword');
 
-        $form->expects('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
@@ -176,34 +176,34 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->expects('setData');
-        $form->expects('isValid')->andReturn(true);
-        $form->expects('getData')->andReturn($post);
+        $form->expects('isValid')->withNoArgs()->andReturn(true);
+        $form->expects('getData')->withNoArgs()->andReturn($post);
         $form->expects('remove')->with('oldPassword');
 
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('remove')->with('oldPassword');
-        $form->expects('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
         $this->authChallengeContainer
-            ->expects('getChallengeName')
+            ->expects('getChallengeName')->withNoArgs()
             ->andReturn(AuthChallengeContainer::CHALLENEGE_NEW_PASWORD_REQUIRED);
         $this->authChallengeContainer
-            ->expects('getChallengeSession')
+            ->expects('getChallengeSession')->withNoArgs()
             ->andReturn('challenge-session');
         $this->authChallengeContainer
-            ->expects('getChallengedIdentity')
+            ->expects('getChallengedIdentity')->withNoArgs()
             ->andReturn('identity');
         $this->authChallengeContainer
-            ->expects('clear');
+            ->expects('clear')->withNoArgs();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('isOk')
+        $mockResponse->expects('isOk')->withNoArgs()
             ->andReturnTrue();
-        $mockResponse->expects('getResult')
+        $mockResponse->expects('getResult')->withNoArgs()
             ->andReturn(['flags' =>
                 ['code' => 1,
                     'identity' =>
@@ -238,20 +238,20 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->expects('setData');
-        $form->expects('isValid')->andReturn(true);
-        $form->expects('getData')->andReturn($post);
+        $form->expects('isValid')->withNoArgs()->andReturn(true);
+        $form->expects('getData')->withNoArgs()->andReturn($post);
         $form->expects('remove')->with('oldPassword');
 
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('remove')->with('oldPassword');
-        $form->expects('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
         $this->authChallengeContainer
-            ->expects('getChallengeName')
+            ->expects('getChallengeName')->withNoArgs()
             ->andReturn('challenge-name');
 
         /** @var Request $request */
@@ -274,30 +274,30 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->expects('setData');
-        $form->expects('isValid')->andReturn(true);
-        $form->expects('getData')->andReturn($post);
+        $form->expects('isValid')->withNoArgs()->andReturn(true);
+        $form->expects('getData')->withNoArgs()->andReturn($post);
         $form->expects('remove')->with('oldPassword');
 
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('remove')->with('oldPassword');
-        $form->expects('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
         $this->authChallengeContainer
-            ->expects('getChallengeName')
+            ->expects('getChallengeName')->withNoArgs()
             ->andReturn(AuthChallengeContainer::CHALLENEGE_NEW_PASWORD_REQUIRED);
         $this->authChallengeContainer
-            ->expects('getChallengeSession')
+            ->expects('getChallengeSession')->withNoArgs()
             ->andReturn('challenge-session');
         $this->authChallengeContainer
-            ->expects('getChallengedIdentity')
+            ->expects('getChallengedIdentity')->withNoArgs()
             ->andReturn('identity');
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('isOk')
+        $mockResponse->expects('isOk')->withNoArgs()
             ->andReturnFalse();
 
         $this->commandSender->expects('send')
@@ -326,14 +326,14 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->expects('setData');
-        $form->expects('isValid')->andReturn(true);
-        $form->expects('getData')->andReturn($post);
+        $form->expects('isValid')->withNoArgs()->andReturn(true);
+        $form->expects('getData')->withNoArgs()->andReturn($post);
         $form->expects('remove')->with('oldPassword');
 
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('remove')
             ->with('oldPassword');
-        $form->expects('getInputFilter')
+        $form->expects('getInputFilter')->withNoArgs()
             ->andReturn($inputFilter);
 
         $element = m::mock(ElementInterface::class);
@@ -348,19 +348,19 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
             ->andReturn($form);
 
         $this->authChallengeContainer
-            ->expects('getChallengeName')
+            ->expects('getChallengeName')->withNoArgs()
             ->andReturn(AuthChallengeContainer::CHALLENEGE_NEW_PASWORD_REQUIRED);
         $this->authChallengeContainer
-            ->expects('getChallengeSession')
+            ->expects('getChallengeSession')->withNoArgs()
             ->andReturn('challenge-session');
         $this->authChallengeContainer
-            ->expects('getChallengedIdentity')
+            ->expects('getChallengedIdentity')->withNoArgs()
             ->andReturn('identity');
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('isOk')
+        $mockResponse->expects('isOk')->withNoArgs()
             ->andReturnTrue();
-        $mockResponse->expects('getResult')
+        $mockResponse->expects('getResult')->withNoArgs()
             ->andReturn([
                 'flags' => [
                     'code' =>  $errorMessage
@@ -401,26 +401,26 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->expects('setData');
-        $form->expects('isValid')->andReturn(true);
-        $form->expects('getData')->andReturn($post);
+        $form->expects('isValid')->withNoArgs()->andReturn(true);
+        $form->expects('getData')->withNoArgs()->andReturn($post);
         $form->expects('remove')->with('oldPassword');
 
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('remove')->with('oldPassword');
-        $form->expects('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
         $this->authChallengeContainer
-            ->expects('getChallengeName')
+            ->expects('getChallengeName')->withNoArgs()
             ->andReturn(AuthChallengeContainer::CHALLENEGE_NEW_PASWORD_REQUIRED);
         $this->authChallengeContainer
-            ->expects('getChallengeSession')
+            ->expects('getChallengeSession')->withNoArgs()
             ->andReturn('challenge-session');
         $this->authChallengeContainer
-            ->expects('getChallengedIdentity')
+            ->expects('getChallengedIdentity')->withNoArgs()
             ->andReturn('identity');
 
         $this->flashMessenger
@@ -431,9 +431,9 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
             ->with('message2');
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('isOk')
+        $mockResponse->expects('isOk')->withNoArgs()
             ->andReturnTrue();
-        $mockResponse->expects('getResult')
+        $mockResponse->expects('getResult')->withNoArgs()
             ->andReturn([
                 'flags' => [
                     'code' => ChangeExpiredPasswordResult::FAILURE_NOT_AUTHORIZED,
@@ -469,36 +469,36 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(true);
-        $form->shouldReceive('getData')->once()->andReturn($post);
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
         $form->shouldReceive('remove')->once()->with('oldPassword');
 
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->shouldReceive('remove')->once()->with('oldPassword');
-        $form->shouldReceive('getInputFilter')->once()->andReturn($inputFilter);
+        $form->shouldReceive('getInputFilter')->withNoArgs()->once()->andReturn($inputFilter);
 
         $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
         $this->authChallengeContainer
-            ->shouldReceive('getChallengeName')
+            ->shouldReceive('getChallengeName')->withNoArgs()
             ->once()
             ->andReturn(AuthChallengeContainer::CHALLENEGE_NEW_PASWORD_REQUIRED);
         $this->authChallengeContainer
-            ->shouldReceive('getChallengeSession')
+            ->shouldReceive('getChallengeSession')->withNoArgs()
             ->once()
             ->andReturn('challenge-session');
         $this->authChallengeContainer
-            ->shouldReceive('getChallengedIdentity')
+            ->shouldReceive('getChallengedIdentity')->withNoArgs()
             ->once()
             ->andReturn('identity');
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('isOk')
+        $mockResponse->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturnTrue();
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn([
                 'flags' => [

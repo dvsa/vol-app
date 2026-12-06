@@ -75,12 +75,13 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->expects('getId')->andReturn(234);
+        $application->expects('getId')->withNoArgs()->andReturn(234);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
-        $tma->shouldReceive('getApplication')->times(3)
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(3)
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
@@ -138,12 +139,13 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->expects('getId')->andReturn(234);
-        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getId')->withNoArgs()->andReturn(234);
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
         $this->mockTask();
 
-        $tma->shouldReceive('getApplication')->twice()
+        $tma->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($application);
 
         $this->expectedSideEffect(
@@ -164,7 +166,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setId(1);
         $tma->setTmType(TransportManagerApplication::TYPE_EXTERNAL);
         $tma->setTransportManager(
-            m::mock(TransportManager::class)->makePartial()->shouldReceive('getId')->once()->andReturn(1)->getMock()
+            m::mock(TransportManager::class)->makePartial()->shouldReceive('getId')
+                ->withNoArgs()->once()->andReturn(1)->getMock()
         );
 
         $data = [
@@ -177,12 +180,13 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->expects('getId')->andReturn(234);
-        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getId')->withNoArgs()->andReturn(234);
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
         $this->mockTask();
 
-        $tma->shouldReceive('getApplication')->twice()
+        $tma->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
@@ -251,15 +255,16 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->applicationId = 76;
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getLicNo')->andReturn('LIC01');
-        $application->shouldReceive('getId')->times(3)->andReturn(76);
+        $application->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(76);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
         $application->shouldReceive('getIsVariation')->with()->once()->andReturn($isVariation);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
         ->andReturn($organisation);
-        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
         $this->mockTask();
 
-        $tma->shouldReceive('getApplication')->times(7)
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(7)
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
@@ -353,15 +358,16 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->applicationId = 76;
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getLicNo')->andReturn('LIC01');
-        $application->shouldReceive('getId')->times(3)->andReturn(76);
+        $application->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(76);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
         $application->shouldReceive('getIsVariation')->with()->once()->andReturn($isVariation);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
         $this->mockTask();
 
-        $tma->shouldReceive('getApplication')->times(7)
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(7)
             ->andReturn($application);
 
         $tma->shouldReceive('getTransportManager->getHomeCd->getPerson->getFullName')->with()->once()
@@ -440,9 +446,10 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getLicence->getId')->andReturn(111);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));
 
-        $tma->shouldReceive('getApplication')->twice()
+        $tma->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()

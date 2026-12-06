@@ -52,10 +52,10 @@ final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
         $irhpPermitStockId = 100;
         $this->sut->setIrhpPermitStock($irhpPermitStockId);
 
-        $this->response->shouldReceive('isOk')
+        $this->response->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($results);
 
@@ -89,7 +89,7 @@ final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
     {
         $this->expectException(DataServiceException::class);
 
-        $this->response->shouldReceive('isOk')
+        $this->response->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false);
 

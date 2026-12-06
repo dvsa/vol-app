@@ -72,7 +72,7 @@ final class IsValidBasedWarningAdderTest extends MockeryTestCase
             ->with($questionFieldset, self::WARNING_KEY, self::PRIORITY)
             ->once();
 
-        $this->qaForm->expects('getQuestionFieldset')
+        $this->qaForm->expects('getQuestionFieldset')->withNoArgs()
             ->andReturn($questionFieldset);
 
         $this->isValidBasedWarningAdder->add($this->isValidHandler, $this->qaForm, self::WARNING_KEY, self::PRIORITY);

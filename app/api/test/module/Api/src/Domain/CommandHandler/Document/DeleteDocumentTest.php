@@ -138,7 +138,7 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         /** @var Entity $document */
         $document = m::mock(Entity::class)->makePartial();
         $document->setIdentifier('ABC');
-        $document->shouldReceive('getEbsrSubmission')->twice()->andReturn($ebsrSubmission);
+        $document->shouldReceive('getEbsrSubmission')->withNoArgs()->twice()->andReturn($ebsrSubmission);
         $document->setId($documentId);
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
@@ -186,10 +186,10 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => $documentId, 'unlinkLicence' => true]);
 
         $user = m::mock(User::class);
-        $user->expects('getId')->andReturn($userId);
+        $user->expects('getId')->withNoArgs()->andReturn($userId);
 
         $createdByUser = m::mock(User::class);
-        $createdByUser->expects('getId')->andReturn($userId);
+        $createdByUser->expects('getId')->withNoArgs()->andReturn($userId);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('getIdentity->getUser')
@@ -198,7 +198,7 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $document = m::mock(Entity::class)->makePartial();
         $document->setIdentifier('ABC');
         $document->setId($documentId);
-        $document->expects('getCreatedBy')->andReturn($createdByUser);
+        $document->expects('getCreatedBy')->withNoArgs()->andReturn($createdByUser);
         $document->shouldReceive('setLicence')->with(null)->once();
         $document->shouldReceive('setApplication')->with(null)->once();
 
@@ -249,10 +249,10 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => $documentId, 'unlinkLicence' => true]);
 
         $user = m::mock(User::class);
-        $user->expects('getId')->andReturn($currentUserId);
+        $user->expects('getId')->withNoArgs()->andReturn($currentUserId);
 
         $createdByUser = m::mock(User::class);
-        $createdByUser->expects('getId')->andReturn($createdByUserId);
+        $createdByUser->expects('getId')->withNoArgs()->andReturn($createdByUserId);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('getIdentity->getUser')
@@ -261,7 +261,7 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $document = m::mock(Entity::class)->makePartial();
         $document->setIdentifier('ABC');
         $document->setId($documentId);
-        $document->expects('getCreatedBy')->andReturn($createdByUser);
+        $document->expects('getCreatedBy')->withNoArgs()->andReturn($createdByUser);
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()

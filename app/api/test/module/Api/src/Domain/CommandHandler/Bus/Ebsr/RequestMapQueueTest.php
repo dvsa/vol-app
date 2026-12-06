@@ -49,18 +49,18 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         );
 
         $busRegEntity = m::mock(BusRegEntity::class);
-        $busRegEntity->shouldReceive('getRegNo')->once()->andReturn($regNo);
+        $busRegEntity->shouldReceive('getRegNo')->withNoArgs()->once()->andReturn($regNo);
         $busRegEntity->shouldReceive('getLicence->getId')->once()->andReturn($licenceId);
         $busRegEntity->shouldReceive('getEbsrSubmissions->isEmpty')->once()->andReturn(false);
 
         $user = m::mock(UserEntity::class);
-        $user->expects('getId')->andReturn($userId);
+        $user->expects('getId')->withNoArgs()->andReturn($userId);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser')->once()->andReturn($user);
+        $identity->shouldReceive('getUser')->withNoArgs()->once()->andReturn($user);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 

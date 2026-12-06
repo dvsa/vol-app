@@ -55,7 +55,7 @@ final class CreateHearingTest extends AbstractCommandHandlerTestCase
         $this->cases = m::mock(CasesEntity::class);
 
         $piEntity = m::mock(PiEntity::class);
-        $piEntity->expects('getCase')->andReturn($this->cases);
+        $piEntity->expects('getCase')->withNoArgs()->andReturn($this->cases);
 
         $this->references = [
             PresidingTcEntity::class => [
@@ -124,16 +124,16 @@ final class CreateHearingTest extends AbstractCommandHandlerTestCase
         );
 
         $user = m::mock(UserEntity::class);
-        $user->shouldReceive('getId')->once()->andReturn($userId);
+        $user->shouldReceive('getId')->withNoArgs()->once()->andReturn($userId);
         $user->shouldReceive('getTeam->getId')->once()->andReturn($teamId);
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
             ->andReturn($user);
 
-        $this->cases->expects('getId')->andReturn($case);
+        $this->cases->expects('getId')->withNoArgs()->andReturn($case);
         $this->cases->shouldReceive('getTransportManager->getId')->andReturn($extraTaskId);
         $this->cases->shouldReceive('getLicence->getId')->andReturn($extraTaskId);
-        $this->cases->expects('isTm')->andReturn($isTm);
+        $this->cases->expects('isTm')->withNoArgs()->andReturn($isTm);
 
         $this->repoMap['PiHearing']->shouldReceive('save')
             ->with(m::type(PiHearingEntity::class))

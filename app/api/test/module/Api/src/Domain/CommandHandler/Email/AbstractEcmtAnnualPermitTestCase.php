@@ -56,7 +56,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')->andReturn($licenceTranslateToWelsh);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once()->with(
             m::type(Message::class),
@@ -127,7 +127,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')->andReturn($licenceTranslateToWelsh);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once()->with(
             m::type(Message::class),
@@ -255,8 +255,8 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
-        $this->applicationEntity->expects('calculateTotalPermitsRequired')->andReturn($permitsRequired);
-        $this->applicationEntity->expects('getFees')->andReturn($fees);
+        $this->applicationEntity->expects('calculateTotalPermitsRequired')->withNoArgs()->andReturn($permitsRequired);
+        $this->applicationEntity->expects('getFees')->withNoArgs()->andReturn($fees);
         $this->applicationEntity->shouldReceive('isAwaitingFee')->once()->withNoArgs()->andReturn(true);
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')

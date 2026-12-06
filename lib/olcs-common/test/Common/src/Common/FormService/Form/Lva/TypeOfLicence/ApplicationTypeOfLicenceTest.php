@@ -142,7 +142,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
     public function testMaybeAlterFormForNi(): void
     {
         $mockOperatorLocation = m::mock(\Laminas\Form\Element::class)
-            ->shouldReceive('getValue')
+            ->shouldReceive('getValue')->withNoArgs()
             ->andReturn('Y')
             ->once()
             ->getMock();
@@ -159,7 +159,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
                     ->andReturn($mockOperatorLocation)
                     ->getMock()
             )
-            ->shouldReceive('getInputFilter')
+            ->shouldReceive('getInputFilter')->withNoArgs()
             ->andReturn(
                 m::mock(InputFilterInterface::class)
                 ->shouldReceive('get')

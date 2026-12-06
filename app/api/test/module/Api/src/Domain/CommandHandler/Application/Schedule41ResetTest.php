@@ -97,7 +97,7 @@ final class Schedule41ResetTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getPublicationLinks')->with()->once()->andReturn(
                 new ArrayCollection([$publicationLink1, $publicationLink2])
             )
-            ->shouldReceive('getS4s')
+            ->shouldReceive('getS4s')->withNoArgs()
             ->once()
             ->andReturn($this->getS4s())
             ->getMock();
@@ -151,7 +151,7 @@ final class Schedule41ResetTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getPublicationLinks')->with()->once()->andReturn(
                 new ArrayCollection([$publicationLink1, $publicationLink2])
             )
-            ->shouldReceive('getS4s')
+            ->shouldReceive('getS4s')->withNoArgs()
             ->once()
             ->andReturn($this->getS4s())
             ->getMock();
@@ -199,7 +199,7 @@ final class Schedule41ResetTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getPublicationLinks')->with()->once()->andReturn(
                 new ArrayCollection([$publicationLink1, $publicationLink2])
             )
-            ->shouldReceive('getS4s')
+            ->shouldReceive('getS4s')->withNoArgs()
             ->once()
             ->andReturn($this->getS4s())
             ->getMock();

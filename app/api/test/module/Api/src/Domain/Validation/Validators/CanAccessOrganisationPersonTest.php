@@ -38,7 +38,7 @@ final class CanAccessOrganisationPersonTest extends AbstractValidatorsTestCase
     public function testIsValid(mixed $isOwner, mixed $expected): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
-        $this->auth->expects('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(OrganisationPerson::class);
 
         $repo = $this->mockRepo('OrganisationPerson');

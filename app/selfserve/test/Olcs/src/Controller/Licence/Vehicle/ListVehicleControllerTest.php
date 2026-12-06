@@ -191,7 +191,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $licenceQueryMatcher = IsInstanceOf::anInstanceOf(Licence::class);
         $licenceQueryResponse = m::mock(QueryResponse::class);
         $licenceQueryResponse->shouldIgnoreMissing();
-        $licenceQueryResponse->expects('getResult')->andReturn($licenceData);
+        $licenceQueryResponse->expects('getResult')->withNoArgs()->andReturn($licenceData);
         $this->queryHandlerMock->expects('__invoke')->with($licenceQueryMatcher)->andReturn($licenceQueryResponse);
 
         // Execute
@@ -794,8 +794,9 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('/');
         $routeMatch = new RouteMatch([]);
         $mockForm = $this->setUpForm();
-        $mockForm->expects('getData')->andReturn(['ocrsCheckbox' => $expected = 'Y']);
-        $this->formHelperMock->shouldReceive('createForm')->twice()->andReturn($mockForm);
+        $mockForm->expects('getData')->withNoArgs()->andReturn(['ocrsCheckbox' => $expected = 'Y']);
+        $this->formHelperMock->shouldReceive('createForm')
+            ->with(\Olcs\Form\Model\Form\Vehicle\OCRSOptIn::class, true, false)->twice()->andReturn($mockForm);
 
         // Define Expectations
         $this->commandHandlerMock
@@ -816,8 +817,9 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('/');
         $routeMatch = new RouteMatch([]);
         $mockForm = $this->setUpForm();
-        $mockForm->expects('isValid')->andReturnFalse();
-        $this->formHelperMock->shouldReceive('createForm')->twice()->andReturn($mockForm);
+        $mockForm->expects('isValid')->withNoArgs()->andReturnFalse();
+        $this->formHelperMock->shouldReceive('createForm')
+            ->with(\Olcs\Form\Model\Form\Vehicle\OCRSOptIn::class, true, false)->twice()->andReturn($mockForm);
 
         // Define Expectations
         $updateVehicleCommandMatcher = IsInstanceOf::anInstanceOf(UpdateVehicles::class);
@@ -931,7 +933,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
     {
         $response = m::mock(QueryResponse::class);
         $response->shouldIgnoreMissing();
-        $response->shouldReceive('getResult')->andReturn($data)->byDefault();
+        $response->shouldReceive('getResult')->withNoArgs()->andReturn($data)->byDefault();
         return $response;
     }
 
@@ -942,21 +944,22 @@ final class ListVehicleControllerTest extends MockeryTestCase
     {
         $tableBuilder = m::mock(TableBuilder::class);
         $tableBuilder->shouldIgnoreMissing($tableBuilder);
-        $tableBuilder->shouldReceive('getSettings')->andReturn([])->byDefault();
-        $tableBuilder->shouldReceive('getTotal')->andReturn(0)->byDefault();
-        $tableBuilder->shouldReceive('getLimit')->andReturn(9)->byDefault();
+        $tableBuilder->shouldReceive('getSettings')->withNoArgs()->andReturn([])->byDefault();
+        $tableBuilder->shouldReceive('getTotal')->withNoArgs()->andReturn(0)->byDefault();
+        $tableBuilder->shouldReceive('getLimit')->withNoArgs()->andReturn(9)->byDefault();
         return $tableBuilder;
     }
 
     protected function setUpTranslator(): void
     {
         $this->translatorMock->shouldIgnoreMissing('');
-        $this->translatorMock->shouldReceive('translate')->andReturnUsing(fn($val) => $val)->byDefault();
+        $this->translatorMock->shouldReceive('translate')
+            ->with('licence.vehicle.table.search.title.empty')->andReturnUsing(fn($val) => $val)->byDefault();
         $this->translatorMock->shouldReceive('translateReplace')->andReturnUsing(fn($message, $params) => $message . ':' . json_encode($params))->byDefault();
 
         $baseTranslator = m::mock(TranslatorInterface::class);
         $baseTranslator->shouldReceive('translate')->andReturnUsing(fn($val) => $val)->byDefault();
-        $this->translatorMock->shouldReceive('getTranslator')->andReturn($baseTranslator)->byDefault();
+        $this->translatorMock->shouldReceive('getTranslator')->withNoArgs()->andReturn($baseTranslator)->byDefault();
     }
 
 
@@ -989,10 +992,11 @@ final class ListVehicleControllerTest extends MockeryTestCase
     {
         $form = m::mock(Form::class);
         $form->shouldIgnoreMissing();
-        $form->shouldReceive('get')->andReturnUsing(function () {
+        $form->shouldReceive('get')->with(ListVehicleSearch::FIELD_VEHICLE_SEARCH)->andReturnUsing(function () {
             $mockFormElement = m::mock(ElementInterface::class);
             $mockFormElement->shouldIgnoreMissing();
-            $mockFormElement->shouldReceive('setOption')->andReturnSelf()->byDefault();
+            $mockFormElement->shouldReceive('setOption')
+                ->with('legend', 'licence.vehicle.table.search.list.legend')->andReturnSelf()->byDefault();
             return $mockFormElement;
         })->byDefault();
         $form->shouldReceive('isValid')->andReturnTrue()->byDefault();
@@ -1027,7 +1031,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
     {
         $uri = m::mock(Http::class);
         $uri->shouldIgnoreMissing($uri);
-        $uri->shouldReceive('toString')->andReturn($url ?? 'foobarbaz');
+        $uri->shouldReceive('toString')->withNoArgs()->andReturn($url ?? 'foobarbaz');
 
         $request = new Request();
         $request->setUri($uri);

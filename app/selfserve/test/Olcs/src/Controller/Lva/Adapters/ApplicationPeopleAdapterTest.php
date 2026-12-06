@@ -31,8 +31,8 @@ final class ApplicationPeopleAdapterTest extends MockeryTestCase
 
         $mockResp = m::mock(Response::class);
         $mockResp
-            ->expects('isOk')->andReturn(true)
-            ->shouldReceive('getResult')->once()->andReturn($data);
+            ->expects('isOk')->withNoArgs()->andReturn(true)
+            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn($data);
 
         /** @var ApplicationPeopleAdapter | m\MockInterface $sut */
         $sut = m::mock(ApplicationPeopleAdapter::class)

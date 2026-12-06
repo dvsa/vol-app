@@ -54,7 +54,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('setPriority')
                     ->once()
                     ->with('Y')
-                    ->shouldReceive('getId')->once()
+                    ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
                     ->getMock()
             )

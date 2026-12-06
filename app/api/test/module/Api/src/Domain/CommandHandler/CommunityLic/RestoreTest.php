@@ -59,7 +59,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
     protected function mockDeleteSuspensions(mixed $ids): void
     {
         $mockSuspension = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
@@ -86,7 +86,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
     protected function mockDeleteWithdrawals(mixed $ids): void
     {
         $mockWithdrawal = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
@@ -124,10 +124,10 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockOfficeCopy = m::mock()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_ACTIVE)
                 ->once()
                 ->getMock()
@@ -136,10 +136,10 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->once()
-            ->shouldReceive('getSpecifiedDate')
+            ->shouldReceive('getSpecifiedDate')->withNoArgs()
             ->andReturn($specifiedDate)
             ->twice()
             ->shouldReceive('changeStatusAndExpiryDate')
@@ -228,10 +228,10 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockOfficeCopy = m::mock()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_WITHDRAWN)
                 ->once()
                 ->getMock()

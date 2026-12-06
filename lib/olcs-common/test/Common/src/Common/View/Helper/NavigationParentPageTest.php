@@ -35,7 +35,7 @@ final class NavigationParentPageTest extends MockeryTestCase
         $mockContainer = m::mock();
 
         $this->mockBreadcrumbs
-            ->shouldReceive('getContainer')->once()->andReturn($mockContainer)
+            ->shouldReceive('getContainer')->withNoArgs()->once()->andReturn($mockContainer)
             ->shouldReceive('findActive')->once()->with($mockContainer)->andReturn($activePage);
 
         $sut = new NavigationParentPage()

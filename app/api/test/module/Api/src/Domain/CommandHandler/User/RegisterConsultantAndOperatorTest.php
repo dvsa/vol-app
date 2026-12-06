@@ -52,10 +52,10 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
 
         $organisationId = 200;
         $organisation = m::mock();
-        $organisation->expects('getId')->andReturn($organisationId);
+        $organisation->expects('getId')->withNoArgs()->andReturn($organisationId);
 
         $organisationUser = m::mock();
-        $organisationUser->expects('getOrganisation')->andReturn($organisation);
+        $organisationUser->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
 
         $user = m::mock(UserEntity::class)->makePartial();
         $user->shouldReceive('getOrganisationUsers->first')->andReturn($organisationUser);

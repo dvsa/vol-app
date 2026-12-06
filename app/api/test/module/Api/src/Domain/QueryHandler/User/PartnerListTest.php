@@ -38,11 +38,11 @@ final class PartnerListTest extends QueryHandlerTestCase
             ->andReturn(
                 [
                     m::mock(BundleSerializableInterface::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with(['address'])
                         ->andReturn(['foo'])
                         ->getMock(),
                     m::mock(BundleSerializableInterface::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with(['address'])
                         ->andReturn(['bar'])
                         ->getMock()
                 ]

@@ -96,17 +96,17 @@ final class StopTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->times(3)
             ->shouldReceive('setStatus')
             ->with(
                 $this->refData[CommunityLicEntity::STATUS_SUSPENDED]
             )
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_ANNUL)
                 ->once()
                 ->getMock()
@@ -133,7 +133,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn([$mockCommunityLicence])
             ->once()
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
@@ -215,7 +215,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->times(3)
             ->shouldReceive('setStatus')
@@ -223,10 +223,10 @@ final class StopTest extends AbstractCommandHandlerTestCase
                 $this->refData[CommunityLicEntity::STATUS_SUSPENDED]
             )
             ->once()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(CommunityLicEntity::STATUS_ANNUL)
                     ->once()
                     ->getMock()
@@ -253,7 +253,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn([$mockCommunityLicence])
             ->once()
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
@@ -333,7 +333,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->times(3)
             ->shouldReceive('setStatus')
@@ -358,7 +358,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
@@ -430,10 +430,10 @@ final class StopTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_PENDING)
                 ->once()
                 ->getMock()
@@ -485,16 +485,16 @@ final class StopTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_ACTIVE)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();

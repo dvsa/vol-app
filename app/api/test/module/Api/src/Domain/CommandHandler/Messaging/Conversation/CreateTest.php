@@ -46,13 +46,13 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockLicence = m::mock(Entity\Licence\Licence::class);
         $mockLicence
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->once()
             ->andReturn(2);
 
         $mockApplication = m::mock(Entity\Application\Application::class);
         $mockApplication
-            ->expects('getLicence')
+            ->expects('getLicence')->withNoArgs()
             ->once()
             ->andReturn($mockLicence);
 
@@ -64,26 +64,26 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockCategory = m::mock(Entity\System\Category::class);
         $mockCategory
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->once()
             ->andReturn(3);
 
         $mockMessagingSubject = m::mock(Entity\Messaging\MessagingSubject::class);
         $mockMessagingSubject
-            ->expects('getCategory')
+            ->expects('getCategory')->withNoArgs()
             ->once()
             ->andReturn($mockCategory);
         $mockMessagingSubject
-            ->expects('getSubCategory')
+            ->expects('getSubCategory')->withNoArgs()
             ->once()
             ->andReturn(null);
         $mockMessagingSubject
-            ->expects('getDescription')
+            ->expects('getDescription')->withNoArgs()
             ->once()
             ->andReturn('Example description');
 
         $this->repoMap[Repository\MessagingSubject::class]
-            ->expects('fetchById')
+            ->expects('fetchById')->with(null)
             ->once()
             ->andReturn($mockMessagingSubject);
 
@@ -99,7 +99,7 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockTask = m::mock(Entity\Task\Task::class);
         $this->repoMap[Repository\Task::class]
-            ->expects('fetchById')
+            ->expects('fetchById')->with(4)
             ->once()
             ->andReturn($mockTask);
 
@@ -138,26 +138,26 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockCategory = m::mock(Entity\System\Category::class);
         $mockCategory
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->once()
             ->andReturn(3);
 
         $mockMessagingSubject = m::mock(Entity\Messaging\MessagingSubject::class);
         $mockMessagingSubject
-            ->expects('getCategory')
+            ->expects('getCategory')->withNoArgs()
             ->once()
             ->andReturn($mockCategory);
         $mockMessagingSubject
-            ->expects('getSubCategory')
+            ->expects('getSubCategory')->withNoArgs()
             ->once()
             ->andReturn(null);
         $mockMessagingSubject
-            ->expects('getDescription')
+            ->expects('getDescription')->withNoArgs()
             ->once()
             ->andReturn('Example description');
 
         $this->repoMap[Repository\MessagingSubject::class]
-            ->expects('fetchById')
+            ->expects('fetchById')->with(null)
             ->once()
             ->andReturn($mockMessagingSubject);
 
@@ -172,7 +172,7 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockTask = m::mock(Entity\Task\Task::class);
         $this->repoMap[Repository\Task::class]
-            ->expects('fetchById')
+            ->expects('fetchById')->with(4)
             ->once()
             ->andReturn($mockTask);
 

@@ -49,7 +49,7 @@ final class UpdatePublicationLinkTest extends AbstractCommandHandlerTestCase
         $command = UpdatePublicationLinkCmd::create($data);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->expects('canGenerate')->andReturn(true);
+        $publication->expects('canGenerate')->withNoArgs()->andReturn(true);
 
         /** @var PublicationLinkEntity $publicationLink */
         $publicationLink = new PublicationLinkEntity();

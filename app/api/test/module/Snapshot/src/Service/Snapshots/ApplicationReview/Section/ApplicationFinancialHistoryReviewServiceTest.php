@@ -46,7 +46,7 @@ final class ApplicationFinancialHistoryReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetConfigFromData')]
     public function testGetConfigFromData(mixed $data, mixed $expected): void
     {
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->shouldReceive('translate')->with('application-review-financial-history-evidence-send')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );

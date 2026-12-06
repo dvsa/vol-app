@@ -78,7 +78,7 @@ final class CheckboxFieldsetPopulatorTest extends MockeryTestCase
             ->once();
 
         $checkboxFactory = m::mock(CheckboxFactory::class);
-        $checkboxFactory->shouldReceive('create')
+        $checkboxFactory->shouldReceive('create')->with('qaElement')
             ->once()
             ->andReturn($checkbox);
 

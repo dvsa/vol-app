@@ -29,7 +29,7 @@ final class IntJourneysGeneratorTest extends MockeryTestCase
             ->andReturn($isNi);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->expects('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')->withNoArgs()
             ->andReturn($irhpApplication);
 
         $radio = m::mock(Radio::class);

@@ -77,7 +77,7 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn('Goods');
 
-        $licenceEntity->expects('getTranslateToWelsh')->andReturn(false);
+        $licenceEntity->expects('getTranslateToWelsh')->withNoArgs()->andReturn(false);
 
         $this->repoMap['Licence']
             ->shouldReceive('fetchUsingId')
@@ -85,7 +85,7 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($licenceEntity);
 
-        $organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn(['email@org.com']);
+        $organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn(['email@org.com']);
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once()->with(
             m::type(Message::class),
@@ -146,7 +146,7 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($licenceEntity);
 
-        $organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn([]);
+        $organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn([]);
 
         $organisation->shouldReceive('getName')->once()->withNoArgs()->andReturn('SOME ORG');
 
