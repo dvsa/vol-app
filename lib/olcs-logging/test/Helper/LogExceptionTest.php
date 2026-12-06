@@ -21,7 +21,7 @@ final class LogExceptionTest extends TestCase
         $mockLog = m::mock(LoggerInterface::class);
         $mockLog->expects('info')->ordered('logcalls')->with('', ['exception' => $e3])->andReturnNull();
         $mockLog->expects('info')->ordered('logcalls')->with('', ['exception' => $e2])->andReturnNull();
-        $mockLog->shouldReceive('error')->atLeast()->once()->ordered('logcalls')->with('Exception : error', ['exception' => $e1])
+        $mockLog->shouldReceive('error')->once()->ordered('logcalls')->with('Exception : error', ['exception' => $e1])
             ->andReturnNull();
 
         $sut = new LogException();

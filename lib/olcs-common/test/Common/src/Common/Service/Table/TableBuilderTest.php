@@ -3654,7 +3654,7 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any)
+        $table->getUrl()->shouldReceive('fromRoute')->times(7)->with($any, $any, $optionsMatcher, $any)
             ->andReturnNull();
 
         // Execute
@@ -3676,7 +3676,7 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any)
+        $table->getUrl()->shouldReceive('fromRoute')->times(7)->with($any, $any, $optionsMatcher, $any)
             ->andReturnNull();
 
         // Execute
@@ -3714,7 +3714,7 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any)
+        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any)
             ->andReturnNull();
 
         // Execute
@@ -3745,7 +3745,7 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any)
+        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any)
             ->andReturnNull();
 
         // Execute

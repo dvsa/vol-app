@@ -86,11 +86,11 @@ final class ApplicationOverviewSubmissionTest extends MockeryTestCase
         $mockElm = m::mock(\Laminas\Form\Element::class)->makePartial();
 
         $this->mockForm
-            ->shouldReceive('get')->with('submitPay')->zeroOrMoreTimes()->andReturn($mockElm)
+            ->shouldReceive('get')->with('submitPay')->once()->andReturn($mockElm)
             ->shouldReceive('setAttribute')->with('action', 'unit_ActionUrl')->zeroOrMoreTimes()->andReturnNull();
 
         $this->mockFormHlp
             ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()->andReturnNull()
-            ->shouldReceive('remove')->zeroOrMoreTimes()->andReturnNull();
+            ->shouldReceive('remove')->once()->andReturnNull();
     }
 }

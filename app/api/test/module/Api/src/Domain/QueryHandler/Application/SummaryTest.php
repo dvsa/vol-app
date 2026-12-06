@@ -36,13 +36,6 @@ final class SummaryTest extends QueryHandlerTestCase
         $this->mockFeeRepo = $this->repoMap['Fee'];
         $this->mockAppRepo = $this->repoMap['Application'];
         $this->mockCaseRepo = $this->repoMap['Cases'];
-
-        $this->mockAppRepo
-            ->shouldReceive('getCategoryReference')
-            ->zeroOrMoreTimes()
-            ->andReturnUsing(
-                fn($category) => $category
-            );
     }
 
     public function testHandleQuery(): void

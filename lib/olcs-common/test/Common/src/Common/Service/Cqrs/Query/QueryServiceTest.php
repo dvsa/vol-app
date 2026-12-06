@@ -184,7 +184,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn();
 
         $mockResp = m::mock(Response::class);
-        $mockResp->shouldReceive('getStatusCode')->with()->atLeast()->times(1)
+        $mockResp->shouldReceive('getStatusCode')->with()->times(3)
             ->andReturn(HttpResponse::STATUS_CODE_200);
 
         $this->mockCli
@@ -228,7 +228,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn();
 
         $mockResp = m::mock(Response::class);
-        $mockResp->shouldReceive('getStatusCode')->with()->atLeast()->times(1)
+        $mockResp->shouldReceive('getStatusCode')->with()->once()
             ->andReturn(HttpResponse::STATUS_CODE_404);
 
         $this->mockCli
@@ -267,7 +267,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn();
 
         $mockResp = m::mock(Response::class);
-        $mockResp->shouldReceive('getStatusCode')->with()->atLeast()->times(1)
+        $mockResp->shouldReceive('getStatusCode')->with()->twice()
             ->andReturn(HttpResponse::STATUS_CODE_403);
         $mockResp->shouldReceive('getBody')->with()->times(1)->andReturn('BODY');
 
@@ -307,7 +307,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn();
 
         $mockResp = m::mock(Response::class);
-        $mockResp->shouldReceive('getStatusCode')->with()->atLeast()->times(1)
+        $mockResp->shouldReceive('getStatusCode')->with()->times(3)
             ->andReturn(HttpResponse::STATUS_CODE_401);
         $mockResp->shouldReceive('getBody')->with()->times(1)->andReturn('BODY');
 
@@ -354,7 +354,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($headers);
 
         $mockResp = m::mock(Response::class);
-        $mockResp->shouldReceive('getStatusCode')->with()->atLeast()->times(1)
+        $mockResp->shouldReceive('getStatusCode')->with()->times(3)
             ->andReturn(HttpResponse::STATUS_CODE_200);
 
         $this->mockCli

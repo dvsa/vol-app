@@ -687,7 +687,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $baseTranslator = $this->translatorMock->getTranslator();
 
         // Define Expectations
-        $baseTranslator->shouldReceive('translate')->with($expectedFlashMessage, IsAnything::anything())->atLeast()->once()->andReturn('');
+        $baseTranslator->shouldReceive('translate')->with($expectedFlashMessage, IsAnything::anything())->once()->andReturn('');
         $this->redirectHelperMock->shouldReceive('refresh')->withNoArgs()->andReturn($expectedResponse = new Response())->once();
         $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once()->andReturnNull();
         // Execute
