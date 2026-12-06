@@ -79,7 +79,7 @@ final class DataRetentionRuleTest extends RepositoryTestCase
     {
         $statement = m::mock(\PDOStatement::class);
         $statement->expects('rowCount')->withNoArgs()->andReturn(12)
-            ->shouldReceive('nextRowset')->withNoArgs()->once()
+            ->shouldReceive('nextRowset')->withNoArgs()->once()->andReturn(false)
             ->shouldReceive('execute')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('closeCursor')->withNoArgs()->once()->andReturn(true);
 

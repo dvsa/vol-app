@@ -30,7 +30,7 @@ class EnableFileUploadTest extends AbstractCommandHandlerTestCase
         $mockCommand = EnableCommand::create(['organisation' => 1]);
 
         $mockOrganisation = m::mock(Organisation::class);
-        $mockOrganisation->expects('setIsMessagingFileUploadEnabled')->with(true);
+        $mockOrganisation->expects('setIsMessagingFileUploadEnabled')->with(true)->andReturnNull();
         $mockOrganisation->expects('getId')->withNoArgs()->andReturn(1);
         $this->expectedOrganisationCacheClear($mockOrganisation);
 
@@ -40,7 +40,8 @@ class EnableFileUploadTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockOrganisation);
         $this->repoMap[OrganisationRepo::class]
             ->expects('save')
-            ->with($mockOrganisation);
+            ->with($mockOrganisation)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($mockCommand);
 

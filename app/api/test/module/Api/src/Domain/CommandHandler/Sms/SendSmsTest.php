@@ -96,7 +96,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $m = $this->message();
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(false);
         $this->transport->shouldNotReceive('send');
-        $this->messageRepo->shouldReceive('save')->once()->with($m);
+        $this->messageRepo->shouldReceive('save')->once()->with($m)->andReturnNull();
 
         $this->handle();
 
@@ -132,7 +132,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(self::NUMBER, self::TEMPLATE_ID, 'Hello Acme', self::REFERENCE)
             ->andReturn('notify-1');
-        $this->messageRepo->shouldReceive('save')->twice()->with($m);
+        $this->messageRepo->shouldReceive('save')->twice()->with($m)->andReturnNull();
 
         $this->handle();
 
@@ -169,7 +169,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
                 self::REFERENCE
             )
             ->andReturn('notify-1');
-        $this->messageRepo->shouldReceive('save')->twice()->with($m);
+        $this->messageRepo->shouldReceive('save')->twice()->with($m)->andReturnNull();
 
         $this->handle();
     }
@@ -180,7 +180,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->twig->shouldReceive('render')->once()->with('cy_GB/sms/letter-issued-sms', m::type('array'))->andReturn('Helo');
         $this->transport->shouldReceive('send')->once()->with(m::any(), m::any(), 'Helo', m::any())->andReturn(null);
-        $this->messageRepo->shouldReceive('save')->twice();
+        $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();
     }
@@ -193,7 +193,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->andThrow(new LoaderError('missing'));
         $this->twig->shouldReceive('render')->once()->with('en_GB/sms/letter-issued-sms', m::type('array'))->andReturn('Hello');
         $this->transport->shouldReceive('send')->once()->with(m::any(), m::any(), 'Hello', m::any())->andReturn(null);
-        $this->messageRepo->shouldReceive('save')->twice();
+        $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();
     }
@@ -205,7 +205,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->twig->expects('render')
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->transport->shouldReceive('send')->once()->with(self::NUMBER, m::any(), 'x', m::any())->andReturn('n');
-        $this->messageRepo->shouldReceive('save')->twice();
+        $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();
 
@@ -220,7 +220,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->transport->expects('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->andThrow(new NotifyException('Not a UK mobile', 400));
-        $this->messageRepo->shouldReceive('save')->twice()->with($m);
+        $this->messageRepo->shouldReceive('save')->twice()->with($m)->andReturnNull();
 
         $this->handle();
 
@@ -240,7 +240,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->transport->expects('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->andThrow(new NotifyException('boom', $code));
-        $this->messageRepo->shouldReceive('save')->twice()->with($m);
+        $this->messageRepo->shouldReceive('save')->twice()->with($m)->andReturnNull();
 
         try {
             $this->handle();
@@ -268,7 +268,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->transport->shouldReceive('findByReference')->with('dev-sms-555')->once()->andReturn(null);
         $this->transport->expects('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->andThrow(new NotifyException('boom', 503));
-        $this->messageRepo->shouldReceive('save')->twice()->with($m);
+        $this->messageRepo->shouldReceive('save')->twice()->with($m)->andReturnNull();
 
         $this->handle();
 
@@ -296,7 +296,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->transport->expects('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->andThrow(new NotifyException('boom', 503));
-        $this->messageRepo->shouldReceive('save')->twice();
+        $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         try {
             $this->handle();
@@ -314,7 +314,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->twig->expects('render')
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andThrow(new LoaderError('no such template'));
         $this->transport->shouldNotReceive('send');
-        $this->messageRepo->shouldReceive('save')->once()->with($m);
+        $this->messageRepo->shouldReceive('save')->once()->with($m)->andReturnNull();
 
         $this->handle();
 
@@ -331,7 +331,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->transport->shouldReceive('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->once()->andThrow(new \RuntimeException('socket closed'));
-        $this->messageRepo->shouldReceive('save')->with($m)->twice();
+        $this->messageRepo->shouldReceive('save')->with($m)->twice()->andReturnNull();
 
         $this->handle();
 
@@ -389,7 +389,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $m->setRequestedOn(new \DateTime('2026-11-05 08:59:59', new \DateTimeZone('Europe/London')));
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->transport->shouldNotReceive('send');
-        $this->messageRepo->shouldReceive('save')->once()->with($m);
+        $this->messageRepo->shouldReceive('save')->once()->with($m)->andReturnNull();
 
         $this->handle();
 
@@ -421,7 +421,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->transport->shouldNotReceive('findByReference');
         $this->transport->shouldReceive('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->once()->andReturn('notify-1');
-        $this->messageRepo->shouldReceive('save')->twice();
+        $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();
 
@@ -440,7 +440,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->transport->expects('findByReference')->with('dev-sms-555')->andReturn(null);
         $this->transport->shouldReceive('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->once()->andReturn('notify-1');
-        $this->messageRepo->shouldReceive('save')->twice();
+        $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();
 
@@ -460,7 +460,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->transport->expects('findByReference')->with('dev-sms-555')->andReturn('notify-1');
         $this->transport->shouldNotReceive('send');
-        $this->messageRepo->expects('save');
+        $this->messageRepo->expects('save')->andReturnNull();
 
         $this->handle();
 
@@ -477,7 +477,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->transport->shouldNotReceive('findByReference');
         $this->transport->shouldReceive('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->once()->andReturn('notify-1');
-        $this->messageRepo->shouldReceive('save')->twice();
+        $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();
     }
@@ -488,7 +488,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->gate->shouldReceive('isEnabled')->withNoArgs()->twice()->andReturn(true);
         $this->twig->shouldReceive('render')
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->twice()->andReturn('x');
-        $this->messageRepo->shouldReceive('save')->with($m)->times(3);
+        $this->messageRepo->shouldReceive('save')->with($m)->times(3)->andReturnNull();
         // attempt 1: Notify took it but the response was lost
         $this->transport->shouldReceive('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->once()->andThrow(new NotifyException('timed out', 0));
@@ -517,7 +517,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->twig->expects('render')
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
-        $this->messageRepo->shouldReceive('save')->with($m)->twice();
+        $this->messageRepo->shouldReceive('save')->with($m)->twice()->andReturnNull();
         $this->transport->shouldReceive('findByReference')->once()->with(self::REFERENCE)->andReturn(null)->ordered();
         $this->transport->shouldReceive('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->once()->andReturn('notify-2')->ordered();
@@ -535,7 +535,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->twig->expects('render')
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
-        $this->messageRepo->shouldReceive('save')->once()->with($m);
+        $this->messageRepo->shouldReceive('save')->once()->with($m)->andReturnNull();
         $this->transport->expects('findByReference')->with('dev-sms-555')->andThrow(new NotifyException('boom', 503));
         $this->transport->shouldNotReceive('send');
 
@@ -557,7 +557,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->twig->expects('render')
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
-        $this->messageRepo->shouldReceive('save')->once()->with($m);
+        $this->messageRepo->shouldReceive('save')->once()->with($m)->andReturnNull();
         $this->transport->expects('findByReference')->with('dev-sms-555')->andThrow(new \RuntimeException('dns'));
         $this->transport->shouldNotReceive('send');
 
@@ -587,7 +587,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             })
             ->andReturn(true);
         $this->transport->shouldReceive('send')->never();
-        $this->messageRepo->expects('save')->with($m);
+        $this->messageRepo->expects('save')->with($m)->andReturnNull();
 
         $result = $this->handle();
 
@@ -609,7 +609,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->transport->shouldReceive('findByReference')->once()->with(self::REFERENCE)->andReturnNull();
         $this->messageRepo->shouldReceive('hasOtherSmsSentToRecipientBetween')->once()->andReturn(true);
-        $this->messageRepo->expects('save')->with($m);
+        $this->messageRepo->expects('save')->with($m)->andReturnNull();
         $this->transport->shouldReceive('send')->never();
 
         $this->handle();
@@ -626,7 +626,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->twig->expects('render')
             ->with('en_GB/sms/one-time-code-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->messageRepo->shouldReceive('hasOtherSmsSentToRecipientBetween')->never();
-        $this->messageRepo->shouldReceive('save')->with($m)->twice();
+        $this->messageRepo->shouldReceive('save')->with($m)->twice()->andReturnNull();
         $this->transport->shouldReceive('send')
             ->with('+447700900123', 'tmpl-uuid', 'x', 'dev-sms-555')->once()->andReturn('notify-1');
 
@@ -644,7 +644,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
         $this->transport->shouldReceive('findByReference')->once()->with(self::REFERENCE)->andReturn('notify-1');
         $this->messageRepo->shouldReceive('hasOtherSmsSentToRecipientBetween')->never();
-        $this->messageRepo->expects('save')->with($m);
+        $this->messageRepo->expects('save')->with($m)->andReturnNull();
         $this->transport->shouldReceive('send')->never();
 
         $this->handle();

@@ -41,7 +41,7 @@ final class LetterDeleteErrorTraitTest extends MockeryTestCase
     {
         $this->flashMessenger->expects('addErrorMessage')->with(
             'Cannot delete this to-do because it is used by issue: &lt;b&gt;Tom &amp; Jerry&#039;s&lt;/b&gt;.'
-        );
+        )->andReturnNull();
 
         $this->sut->handleErrors([
             'messages' => ['letterDelete' => 'Cannot delete this to-do because it is used by issue: <b>Tom & Jerry\'s</b>.'],
@@ -52,7 +52,7 @@ final class LetterDeleteErrorTraitTest extends MockeryTestCase
     {
         $sqlError = 'SQLSTATE[23000]: Integrity constraint violation';
         $this->translator->expects('translate')->with($sqlError)->andReturn($sqlError);
-        $this->flashMessenger->expects('addErrorMessage')->with('unknown-error');
+        $this->flashMessenger->expects('addErrorMessage')->with('unknown-error')->andReturnNull();
 
         $this->sut->handleErrors(['messages' => [$sqlError]]);
     }

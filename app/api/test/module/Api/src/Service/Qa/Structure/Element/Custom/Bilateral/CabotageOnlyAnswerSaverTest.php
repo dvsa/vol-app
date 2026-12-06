@@ -30,7 +30,8 @@ final class CabotageOnlyAnswerSaverTest extends MockeryTestCase
         $countryDeletingAnswerSaver = m::mock(CountryDeletingAnswerSaver::class);
         $countryDeletingAnswerSaver->shouldReceive('save')
             ->with($qaContext, $postData, Answer::BILATERAL_CABOTAGE_ONLY)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $cabotageOnlyAnswerSaver = new CabotageOnlyAnswerSaver($countryDeletingAnswerSaver);
         $cabotageOnlyAnswerSaver->save($qaContext, $postData);

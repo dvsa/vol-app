@@ -48,7 +48,8 @@ final class CookieListenerTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onRoute';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($em);
     }
@@ -84,7 +85,7 @@ final class CookieListenerTest extends MockeryTestCase
         $this->cookieReader->shouldReceive('getState')->once()->andReturn($cookieState);
 
         $container = m::mock(Container::class);
-        $container->shouldReceive('set')->with($isActive)->once();
+        $container->shouldReceive('set')->with($isActive)->once()->andReturnNull();
 
         $this->placeholder->shouldReceive('getContainer')->with('cookieAnalytics')->once()->andReturn($container);
 

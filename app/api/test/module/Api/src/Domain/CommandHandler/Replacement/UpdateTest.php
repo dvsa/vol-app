@@ -45,7 +45,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             )
             ->globally()
             ->ordered()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
@@ -62,7 +63,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->globally()
             ->ordered()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $this->expectedCacheSideEffect(CacheEncryption::TRANSLATION_REPLACEMENT_IDENTIFIER);
 

@@ -81,7 +81,8 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($loc1);
+            ->with($loc1)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\OperatingCentre\DeleteConditionUndertakings::class,

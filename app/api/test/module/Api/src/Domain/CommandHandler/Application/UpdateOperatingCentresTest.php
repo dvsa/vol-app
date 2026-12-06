@@ -104,6 +104,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('addMessage')
             ->once()
             ->with('trafficArea', 'ERR_OC_TA_1')
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
@@ -153,12 +154,15 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validatePsv')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('addMessage')
             ->once()
             ->with('totCommunityLicences', 'ERR_OC_CL_1')
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
@@ -227,12 +231,15 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('validateTotalAuthTrailers')
             ->once()
             ->with($application, $command, $expectedTotalsMatcher)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($application, $command, $expectedTotalsMatcher)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
@@ -304,12 +311,15 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('validateTotalAuthTrailers')
             ->once()
             ->with($application, $command, $expectedTotalsMatcher)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($application, $command, $expectedTotalsMatcher)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
@@ -338,7 +348,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(UpdateTrafficArea::class, $data, $result);
 
         $this->repoMap['Application']->expects('save')
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,
@@ -409,15 +420,19 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('validateTotalAuthTrailers')
             ->once()
             ->with($application, $command, $expectedTotalsMatcher)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($application, $command, $expectedTotalsMatcher)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('addMessage')
             ->with('trafficArea', 'ERROR_1', 'TA_NAME')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
@@ -448,7 +463,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(UpdateTrafficArea::class, $data, $result);
 
         $this->repoMap['Application']->expects('save')
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,
@@ -522,12 +538,15 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('validatePsv')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($application, $command, $expectedTotalsMatcher)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
@@ -545,7 +564,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->andReturn($aocs);
 
         $this->repoMap['Application']->expects('save')
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,
@@ -628,12 +648,15 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('validatePsv')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($application, $command, $expectedTotalsMatcher)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($application, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
@@ -651,7 +674,8 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->andReturn($aocs);
 
         $this->repoMap['Application']->expects('save')
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,
@@ -705,7 +729,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->applicationRepository()->expects('save')->withArgs(function ($application) {
             $this->assertInstanceOf(Application::class, $application);
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -731,7 +755,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->applicationRepository()->expects('save')->withArgs(function (Application $application) use ($newCount) {
             $this->assertSame($newCount, $application->getTotAuthVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -757,7 +781,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->applicationRepository()->expects('save')->withArgs(function (Application $application) use ($newHgvTotal) {
             $this->assertSame($newHgvTotal, $application->getTotAuthVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -783,7 +807,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->applicationRepository()->expects('save')->withArgs(function (Application $application) use ($newHgvTotal) {
             $this->assertSame($newHgvTotal, $application->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -809,7 +833,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->applicationRepository()->expects('save')->withArgs(function (Application $application) use ($newHgvTotal) {
             $this->assertSame($newHgvTotal, $application->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -837,7 +861,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->applicationRepository()->expects('save')->withArgs(function (Application $application) use ($newLgvTotal) {
             $this->assertSame($newLgvTotal, $application->getTotAuthLgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -971,7 +995,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             $this->assertSame($arg1, $variation);
             $this->assertSame($arg2, $command);
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -997,7 +1021,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             $this->assertSame($arg2, $command);
             $this->assertIsArray($arg3);
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -1026,7 +1050,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
                 );
             }
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -1051,7 +1075,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             $this->assertSame($arg1, $variation);
             $this->assertSame($arg2, $command);
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);

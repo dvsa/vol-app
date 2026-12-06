@@ -79,17 +79,20 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $questionTranslateableText = m::mock(TranslateableText::class);
         $questionTranslateableText->shouldReceive('setKey')
             ->with($expectedQuestionKey)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionSummaryTranslateableText = m::mock(TranslateableText::class);
         $questionSummaryTranslateableText->shouldReceive('setKey')
             ->with($expectedQuestionSummaryKey)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $guidanceTranslateableText = m::mock(TranslateableText::class);
         $guidanceTranslateableText->shouldReceive('setKey')
             ->with($expectedGuidanceKey)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
         $questionText->shouldReceive('getQuestion->getTranslateableText')

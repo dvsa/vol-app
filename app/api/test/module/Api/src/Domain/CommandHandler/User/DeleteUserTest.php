@@ -167,7 +167,8 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']
             ->shouldReceive('delete')
             ->with($this->userEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
     }
 
     private function expectDeleteOrganisationUser(): void
@@ -175,6 +176,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
         $this->repoMap['OrganisationUser']
             ->shouldReceive('deleteByUserId')
             ->with('DUMMY-USER-ID')
-            ->once();
+            ->once()
+            ->andReturnNull();
     }
 }

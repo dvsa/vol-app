@@ -69,9 +69,11 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
             ->shouldReceive('setStatus')
             ->once()
             ->with($this->mapRefData(LicenceEntity::LICENCE_STATUS_CONTINUATION_NOT_SOUGHT))
+            ->andReturnNull()
             ->shouldReceive('setCnsDate')
             ->with(m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(false)
             ->twice()
@@ -84,7 +86,8 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
             ->andReturn($licence)
             ->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CeaseGoodsDiscs::class,
@@ -188,9 +191,11 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
             ->shouldReceive('setStatus')
             ->once()
             ->with($this->mapRefData(LicenceEntity::LICENCE_STATUS_CONTINUATION_NOT_SOUGHT))
+            ->andReturnNull()
             ->shouldReceive('setCnsDate')
             ->with(m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(true)
             ->twice()
@@ -203,7 +208,8 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
             ->andReturn($licence)
             ->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CeasePsvDiscs::class,

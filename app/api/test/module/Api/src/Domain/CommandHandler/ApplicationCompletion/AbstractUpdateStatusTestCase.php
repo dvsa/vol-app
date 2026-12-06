@@ -74,7 +74,8 @@ abstract class AbstractUpdateStatusTestCase extends AbstractCommandHandlerTestCa
     {
         $this->repoMap['Application']->shouldReceive('save')
             ->once()
-            ->with($this->application);
+            ->with($this->application)
+            ->andReturnNull();
 
         $this->commonExpectations($this->section . ' section status has been updated');
 

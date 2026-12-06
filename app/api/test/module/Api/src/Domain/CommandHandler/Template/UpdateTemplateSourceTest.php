@@ -65,11 +65,13 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
             ->with($source, $dataset1)
-            ->once();
+            ->once()
+            ->andReturn('');
 
         $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
             ->with($source, $dataset2)
-            ->once();
+            ->once()
+            ->andReturn('');
 
         $template = m::mock(Template::class);
         $template->expects('getDecodedTestData')->withNoArgs()
@@ -79,7 +81,8 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($source)
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['Template']->expects('fetchUsingId')
             ->with($command)
@@ -89,7 +92,8 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
             ->with($template)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -129,7 +133,8 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
             ->with($source, $dataset1)
-            ->once();
+            ->once()
+            ->andReturn('');
 
         $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
             ->with($source, $dataset2)

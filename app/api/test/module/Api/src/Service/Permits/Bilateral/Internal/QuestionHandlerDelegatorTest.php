@@ -73,7 +73,8 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
 
         $this->handler2->shouldReceive('handle')
             ->with($qaContext, self::REQUIRED_PERMITS)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->questionHandlerDelegator->delegate(
             $this->irhpPermitApplication,

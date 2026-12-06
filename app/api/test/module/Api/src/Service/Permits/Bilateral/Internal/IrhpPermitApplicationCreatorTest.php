@@ -46,7 +46,8 @@ final class IrhpPermitApplicationCreatorTest extends MockeryTestCase
         $irhpPermitApplicationRepo = m::mock(IrhpPermitApplicationRepository::class);
         $irhpPermitApplicationRepo->shouldReceive('save')
             ->with($irhpPermitApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpApplication = m::mock(IrhpApplication::class);
 

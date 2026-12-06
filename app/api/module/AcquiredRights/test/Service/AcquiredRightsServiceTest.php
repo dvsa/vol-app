@@ -156,7 +156,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
 
         $this->expectExceptionObject($exception);
 
-        $this->loggerInterfaceMock->expects('info');
+        $this->loggerInterfaceMock->expects('info')->andReturnNull();
 
         $this->sut = new AcquiredRightsService(
             $this->loggerInterfaceMock,
@@ -178,7 +178,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
 
         $this->expectExceptionObject($exception);
 
-        $this->loggerInterfaceMock->expects('error');
+        $this->loggerInterfaceMock->expects('error')->andReturnNull();
 
         $this->sut = new AcquiredRightsService(
             $this->loggerInterfaceMock,

@@ -259,6 +259,7 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[TransExchangeClient::class]
             ->shouldReceive('makeRequest')
             ->times($numRequests)
-            ->with($xmlTemplate);
+            ->with($xmlTemplate)
+            ->andReturnNull();
     }
 }

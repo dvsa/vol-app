@@ -78,8 +78,9 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')->with($op1)->once()->andReturn()
             ->shouldReceive('fetchListForPerson')->with(self::PERSON_ID)->once()->andReturn([]);
 
-        $this->repoMap['Person']->shouldReceive('delete')->with($person1)->once();
-        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('deleteForPerson')->with($person1)->once();
+        $this->repoMap['Person']->shouldReceive('delete')->with($person1)->once()->andReturnNull();
+        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('deleteForPerson')->with($person1)->once()
+            ->andReturnNull();
 
         $this->repoMap['OrganisationPerson']
             ->shouldReceive('fetchById')->with(self::ORG_PERSON_2_ID)->once()->andReturn($op2)

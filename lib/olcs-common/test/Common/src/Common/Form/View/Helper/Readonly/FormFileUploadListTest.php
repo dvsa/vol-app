@@ -32,7 +32,7 @@ final class FormFileUploadListTest extends MockeryTestCase
         /** @var Element | m\MockInterface $mockUplElmChildItem */
         $mockUplElmChildItem = m::mock(Element::class)->makePartial();
         $mockUplElmChildItem->setName("unit_elm1");
-        $mockUplElmChildItem->shouldReceive('setOption')->with('disable_html_escape', true)->times(4);
+        $mockUplElmChildItem->shouldReceive('setOption')->with('disable_html_escape', true)->times(4)->andReturnNull();
 
         $mockUplElmChildItem2 = (clone $mockUplElmChildItem);
         $mockUplElmChildItem2->setName("unit_elm2");

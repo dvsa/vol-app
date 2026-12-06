@@ -20,6 +20,7 @@ final class VariationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->shouldReceive('setValue')
             ->once()
             ->with('markup-required-finance-application')
+            ->andReturnNull()
             ->getMock();
 
         $mockFieldset = m::mock()

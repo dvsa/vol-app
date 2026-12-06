@@ -141,13 +141,13 @@ final class UpdateServiceDetailsTest extends AbstractCommandHandlerTestCase
 
         //updates of existing data
         $this->repoMap['BusRegOtherService']->expects('fetchById')->with(1)->andReturn($busRegOtherServiceEntity1);
-        $this->repoMap['BusRegOtherService']->expects('save')->with($busRegOtherServiceEntity1);
+        $this->repoMap['BusRegOtherService']->expects('save')->with($busRegOtherServiceEntity1)->andReturnNull();
         $this->repoMap['BusRegOtherService']->expects('fetchById')->with(3)->andReturn($busRegOtherServiceEntity2);
-        $this->repoMap['BusRegOtherService']->expects('save')->with($busRegOtherServiceEntity2);
+        $this->repoMap['BusRegOtherService']->expects('save')->with($busRegOtherServiceEntity2)->andReturnNull();
         $this->repoMap['BusRegOtherService']->expects('fetchById')->with(4)->andReturn($busRegOtherServiceEntity3);
-        $this->repoMap['BusRegOtherService']->expects('save')->with($busRegOtherServiceEntity3);
+        $this->repoMap['BusRegOtherService']->expects('save')->with($busRegOtherServiceEntity3)->andReturnNull();
         $this->repoMap['BusRegOtherService']->expects('fetchById')->with(5)->andReturn($busRegOtherServiceEntity4);
-        $this->repoMap['BusRegOtherService']->expects('save')->with($busRegOtherServiceEntity4);
+        $this->repoMap['BusRegOtherService']->expects('save')->with($busRegOtherServiceEntity4)->andReturnNull();
 
         //adding new data
         $this->repoMap['BusRegOtherService']->expects('save')
@@ -159,7 +159,8 @@ final class UpdateServiceDetailsTest extends AbstractCommandHandlerTestCase
 
         //deleting data
         $this->repoMap['BusRegOtherService']->expects('delete')
-            ->with($busRegOtherServiceEntityToDelete);
+            ->with($busRegOtherServiceEntityToDelete)
+            ->andReturnNull();
 
         /** @var BusRegEntity $busReg */
         $busReg = m::mock(BusRegEntity::class)->makePartial();
@@ -175,16 +176,17 @@ final class UpdateServiceDetailsTest extends AbstractCommandHandlerTestCase
                 $endDate,
                 $applicationCompleteDate,
                 $this->references[BusNoticePeriodEntity::class][$busNoticePeriod]
-            );
+            )
+            ->andReturn(true);
         $busReg->expects('getId')->withNoArgs()->andReturn($busRegId);
-        $busReg->expects('setBusServiceTypes')->with(m::type(ArrayCollection::class));
+        $busReg->expects('setBusServiceTypes')->with(m::type(ArrayCollection::class))->andReturnNull();
         $busReg->expects('getOtherServices')->withNoArgs()->andReturn($mockOtherServices);
         $busReg->expects('shouldCreateFee')->withNoArgs()->andReturn($createFee);
 
         $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($busReg);
-        $this->repoMap['Bus']->expects('save')->with($busReg);
+        $this->repoMap['Bus']->expects('save')->with($busReg)->andReturnNull();
 
         //side effect only happens when create fee is true
         $createFeeResult = new Result();

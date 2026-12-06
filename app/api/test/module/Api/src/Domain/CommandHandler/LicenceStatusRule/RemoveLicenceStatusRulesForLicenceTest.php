@@ -53,7 +53,8 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(LicenceEntity::class));
+            ->with(m::type(LicenceEntity::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceStatusRule']
             ->shouldReceive('fetchForLicence')
@@ -70,7 +71,8 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
                             m::mock(LicenceEntity::class)
                                 ->shouldReceive('setDecisions')
                                 ->once()
-                                ->with(m::type(ArrayCollection::class))->getMock()
+                                ->with(m::type(ArrayCollection::class))
+                                ->andReturnNull()->getMock()
                         )->getMock()
                 ]
             );

@@ -67,19 +67,24 @@ final class CandidatePermitsCreatorTest extends MockeryTestCase
             ->andReturn($this->euro6EmissionsCategoryRefData);
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro5CandidatePermit1)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro5CandidatePermit2)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro6CandidatePermit1)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro6CandidatePermit2)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro6CandidatePermit3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->systemParameterRepo = m::mock(SystemParameterRepository::class);
 

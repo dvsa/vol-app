@@ -57,6 +57,7 @@ abstract class AbstractLvaFormServiceTestCase extends MockeryTestCase
                             ->shouldReceive('setLabel')
                             ->with('internal.save.button')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()

@@ -29,7 +29,8 @@ final class EmissionsStandardsAnswerSaverTest extends MockeryTestCase
         $countryDeletingAnswerSaver = m::mock(CountryDeletingAnswerSaver::class);
         $countryDeletingAnswerSaver->shouldReceive('save')
             ->with($qaContext, $postData, 'qanda.bilaterals.emissions-standards.euro3-or-euro4')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $emissionsStandardsAnswerSaver = new EmissionsStandardsAnswerSaver($countryDeletingAnswerSaver);
         $emissionsStandardsAnswerSaver->save($qaContext, $postData);

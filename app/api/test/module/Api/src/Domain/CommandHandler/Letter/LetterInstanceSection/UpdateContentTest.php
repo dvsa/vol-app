@@ -68,7 +68,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_READY);
         $this->repoMap['LetterInstanceSection']->expects('fetchUsingId')->andReturn($this->sectionOn($letter));
-        $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('New wording'), 'version' => 1]));
 
@@ -84,7 +84,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_READY);
         $this->repoMap['LetterInstanceSection']->expects('fetchUsingId')->andReturn($this->sectionOn($letter, 'Edited before'));
-        $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('Edited before', 99), 'version' => 1]));
 
@@ -100,7 +100,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_DRAFT);
         $this->repoMap['LetterInstanceSection']->expects('fetchUsingId')->andReturn($this->sectionOn($letter));
-        $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('New wording'), 'version' => 1]));
 

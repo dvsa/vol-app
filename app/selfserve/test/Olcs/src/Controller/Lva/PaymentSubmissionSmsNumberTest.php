@@ -69,7 +69,7 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
 
     private function expectSentToAddresses(): void
     {
-        $this->sut->shouldReceive('addErrorMessage')->once()->with('Give an SMS number');
+        $this->sut->shouldReceive('addErrorMessage')->once()->with('Give an SMS number')->andReturnNull();
         $this->flashMessengerHelper->shouldReceive('addUnknownError')->never();
         $this->sut->shouldReceive('redirect->toRoute')
             ->once()
@@ -121,7 +121,7 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
         $response->expects('getResult')->withNoArgs()->andReturn(['messages' => ['something else']]);
         $this->sut->shouldReceive('handleCommand')->once()->andReturn($response);
 
-        $this->flashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once();
+        $this->flashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once()->andReturnNull();
         $this->sut->shouldReceive('redirect->toRoute')
             ->once()
             ->with('lva-application', ['application' => 7])

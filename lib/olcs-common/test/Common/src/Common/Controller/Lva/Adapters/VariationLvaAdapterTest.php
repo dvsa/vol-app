@@ -37,6 +37,7 @@ final class VariationLvaAdapterTest extends MockeryTestCase
 
         $applicationAdapter->expects('setController')
             ->with($this->controller)
+            ->andReturnNull()
             ->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(5);
 

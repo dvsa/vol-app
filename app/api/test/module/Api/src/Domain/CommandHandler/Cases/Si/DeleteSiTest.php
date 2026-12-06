@@ -46,7 +46,8 @@ final class DeleteSiTest extends AbstractCommandHandlerTestCase
             ->andReturn($si)
             ->shouldReceive('delete')
             ->with(m::type(SiEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [

@@ -81,7 +81,8 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitRangeRepo->shouldReceive('getCombinedRangeSize')
             ->with($irhpPermitStockId, $emissionsCategoryId)
@@ -115,7 +116,8 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertEquals(
             18,
@@ -140,7 +142,8 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitRangeRepo->shouldReceive('getCombinedRangeSize')
             ->with($irhpPermitStockId, $emissionsCategoryId)
@@ -174,7 +177,8 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertEquals(
             16,
@@ -195,7 +199,8 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitRangeRepo->expects('getCombinedRangeSize')
             ->with($irhpPermitStockId, $emissionsCategoryId)
@@ -205,7 +210,8 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertEquals(
             0,

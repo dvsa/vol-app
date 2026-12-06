@@ -40,6 +40,7 @@ final class RemoveDuplicateVehicleTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setRemovalDate')
             ->with(m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->twice()
@@ -52,7 +53,8 @@ final class RemoveDuplicateVehicleTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($licenceVehicle)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['GoodsDisc']
             ->shouldReceive('ceaseDiscsForLicenceVehicle')

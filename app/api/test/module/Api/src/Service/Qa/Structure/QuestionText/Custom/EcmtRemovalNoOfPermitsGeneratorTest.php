@@ -29,7 +29,8 @@ final class EcmtRemovalNoOfPermitsGeneratorTest extends MockeryTestCase
         $translateableTextParameter = m::mock(TranslateableTextParameter::class);
         $translateableTextParameter->shouldReceive('setValue')
             ->with($feePerPermit)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
         $questionText->shouldReceive('getGuidance->getTranslateableText->getParameter')

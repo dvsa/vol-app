@@ -45,6 +45,7 @@ final class VariationSafetyTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form = $this->sut->getForm();

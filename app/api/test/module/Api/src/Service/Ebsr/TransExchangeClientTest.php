@@ -44,13 +44,13 @@ final class TransExchangeClientTest extends TestCase
         $domDocument = new \DOMDocument();
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->expects('setContent')->with($requestBody);
+        $mockRequest->expects('setContent')->with($requestBody)->andReturnNull();
         $mockRequest->expects('getHeaders')->withNoArgs()->andReturn(
             m::mock(Headers::class)->expects('addHeaders')->with(
                 [
                     'X-Correlation-Id' => 'TEST_CORRELATION_ID'
                 ]
-            )->getMock()
+            )->andReturnNull()->getMock()
         );
         $mockResponse = m::mock(Response::class);
         $mockResponse->expects('getContent')->withNoArgs()->andReturn($responseContent);
@@ -92,13 +92,13 @@ final class TransExchangeClientTest extends TestCase
         $domDocument = new \DOMDocument();
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->expects('setContent')->with($requestBody);
+        $mockRequest->expects('setContent')->with($requestBody)->andReturnNull();
         $mockRequest->expects('getHeaders')->withNoArgs()->andReturn(
             m::mock(Headers::class)->expects('addHeaders')->with(
                 [
                     'X-Correlation-Id' => 'TEST_CORRELATION_ID'
                 ]
-            )->getMock()
+            )->andReturnNull()->getMock()
         );
         $mockResponse = m::mock(Response::class);
         $mockResponse->expects('getContent')->withNoArgs()->andReturn($responseContent);

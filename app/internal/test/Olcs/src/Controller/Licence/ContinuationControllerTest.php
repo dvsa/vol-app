@@ -62,7 +62,8 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
             ]
         ];
 
-        $this->mockFormHelper->shouldReceive('remove')->with($mockForm, 'form-actions->continueLicence')->once();
+        $this->mockFormHelper->shouldReceive('remove')->with($mockForm, 'form-actions->continueLicence')->once()
+            ->andReturnNull();
 
         $this->sut->alterFormActions($mockForm, false, $continuationDetail);
     }
@@ -110,7 +111,8 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
         if ($enabled) {
             $this->mockFormHelper->shouldReceive('disableElement')->never();
         } else {
-            $this->mockFormHelper->shouldReceive('disableElement')->with($mockForm, 'fields->received')->once();
+            $this->mockFormHelper->shouldReceive('disableElement')->with($mockForm, 'fields->received')->once()
+                ->andReturnNull();
         }
 
         $continuationDetail = ['status' => ['id' => $status], 'received' => $received];
@@ -159,7 +161,7 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
 
         if ($enabled) {
             if (!$received) {
-                $this->mockFormHelper->shouldReceive('disableElement')->once();
+                $this->mockFormHelper->shouldReceive('disableElement')->once()->andReturnNull();
             }
             $mockElement->shouldReceive('setValueOptions')->once()->with(
                 [
@@ -169,10 +171,11 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
                 ]
             )->andReturn();
         } else {
-            $this->mockFormHelper->shouldReceive('disableElement')->with($mockForm, 'fields->checklistStatus')->once();
+            $this->mockFormHelper->shouldReceive('disableElement')->with($mockForm, 'fields->checklistStatus')->once()
+                ->andReturnNull();
             $valueOptions[RefData::CONTINUATION_DETAIL_STATUS_PRINTED] = 'E (not continued)';
-            $mockElement->shouldReceive('setValueOptions')->with($valueOptions)->once();
-            $mockElement->expects('setAttribute')->with('data-always-disabled', 'true');
+            $mockElement->shouldReceive('setValueOptions')->with($valueOptions)->once()->andReturnNull();
+            $mockElement->expects('setAttribute')->with('data-always-disabled', 'true')->andReturnNull();
         }
 
         $continuationDetail = ['status' => ['id' => $status], 'received' => ($received) ? 'Y' : 'N'];
@@ -193,7 +196,8 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
         if ($displayed) {
             $this->mockFormHelper->shouldReceive('remove')->never();
         } else {
-            $this->mockFormHelper->shouldReceive('remove')->with($mockForm, 'fields->totalVehicleAuthorisation')->once();
+            $this->mockFormHelper->shouldReceive('remove')->with($mockForm, 'fields->totalVehicleAuthorisation')->once()
+                ->andReturnNull();
         }
 
         $continuationDetail = [
@@ -219,7 +223,8 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
 
         if (!$enabled) {
             $this->mockFormHelper->shouldReceive('disableElement')->with($mockForm, 'fields->totalVehicleAuthorisation')
-                ->once();
+                ->once()
+                ->andReturnNull();
         }
 
         $continuationDetail = [
@@ -256,14 +261,14 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
 
         if ($displayed) {
             $this->mockFormHelper->shouldReceive('remove')->never();
-            $this->mockLessThanValidator->expects('setMax')->with($totalVehicleAuth);
+            $this->mockLessThanValidator->expects('setMax')->with($totalVehicleAuth)->andReturnNull();
             $this->mockFormHelper->expects('attachValidator')->with(
                 $mockForm,
                 $formField,
                 $this->mockLessThanValidator
-            );
+            )->andReturnNull();
         } else {
-            $this->mockFormHelper->expects('remove')->with($mockForm, $formField);
+            $this->mockFormHelper->expects('remove')->with($mockForm, $formField)->andReturnNull();
         }
 
         $continuationDetail = [
@@ -294,14 +299,14 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
         $totalVehicleAuth = 50;
 
         if ($enabled) {
-            $this->mockLessThanValidator->expects('setMax')->with($totalVehicleAuth);
+            $this->mockLessThanValidator->expects('setMax')->with($totalVehicleAuth)->andReturnNull();
             $this->mockFormHelper->expects('attachValidator')->with(
                 $mockForm,
                 $formField,
                 $this->mockLessThanValidator
-            );
+            )->andReturnNull();
         } else {
-            $this->mockFormHelper->expects('disableElement')->with($mockForm, $formField);
+            $this->mockFormHelper->expects('disableElement')->with($mockForm, $formField)->andReturnNull();
         }
 
         $continuationDetail = [
@@ -345,14 +350,14 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
 
         if ($displayed) {
             $this->mockFormHelper->shouldReceive('remove')->never();
-            $this->mockLessThanValidator->expects('setMax')->with($maxAuth);
+            $this->mockLessThanValidator->expects('setMax')->with($maxAuth)->andReturnNull();
             $this->mockFormHelper->expects('attachValidator')->with(
                 $mockForm,
                 $formField,
                 $this->mockLessThanValidator
-            );
+            )->andReturnNull();
         } else {
-            $this->mockFormHelper->expects('remove')->with($mockForm, $formField);
+            $this->mockFormHelper->expects('remove')->with($mockForm, $formField)->andReturnNull();
         }
 
         $continuationDetail = [
@@ -385,14 +390,14 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
         $this->mockFormHelper->shouldReceive('remove')->never();
 
         if ($enabled) {
-            $this->mockLessThanValidator->expects('setMax')->with($totalVehicleAuth);
+            $this->mockLessThanValidator->expects('setMax')->with($totalVehicleAuth)->andReturnNull();
             $this->mockFormHelper->expects('attachValidator')->with(
                 $mockForm,
                 $formField,
                 $this->mockLessThanValidator
-            );
+            )->andReturnNull();
         } else {
-            $this->mockFormHelper->expects('disableElement')->with($mockForm, $formField);
+            $this->mockFormHelper->expects('disableElement')->with($mockForm, $formField)->andReturnNull();
         }
 
         $continuationDetail = [

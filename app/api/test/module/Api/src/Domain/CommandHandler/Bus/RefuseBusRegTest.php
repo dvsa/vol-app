@@ -57,7 +57,7 @@ final class RefuseBusRegTest extends AbstractCommandHandlerTestCase
 
         /** @var BusRegEntity $busReg */
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('refuse')->once();
+        $busReg->shouldReceive('refuse')->once()->andReturnNull();
         $busReg->expects('getId')->withNoArgs()->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn(true);
         $busReg->shouldReceive('getEbsrSubmissions->first->getId')->once()->andReturn($ebsrId);
@@ -68,7 +68,8 @@ final class RefuseBusRegTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -90,7 +91,7 @@ final class RefuseBusRegTest extends AbstractCommandHandlerTestCase
 
         /** @var BusRegEntity $busReg */
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('refuse')->once();
+        $busReg->shouldReceive('refuse')->once()->andReturnNull();
         $busReg->expects('getId')->withNoArgs()->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn(false);
         $busReg->shouldReceive('getEbsrSubmissions->first->getId')->never();
@@ -100,7 +101,8 @@ final class RefuseBusRegTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

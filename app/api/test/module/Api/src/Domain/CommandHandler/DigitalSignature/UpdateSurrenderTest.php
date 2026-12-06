@@ -64,12 +64,12 @@ final class UpdateSurrenderTest extends AbstractCommandHandlerTestCase
             $this->refData[SurrenderEntity::SURRENDER_STATUS_SIGNED],
             $this->refData[RefData::SIG_DIGITAL_SIGNATURE],
             $this->references[DigitalSignatureEntity::class][$digitalSignatureId]
-        );
+        )->andReturnNull();
 
         $this->repoMap['Surrender']
             ->expects('fetchOneByLicenceId')->with($licenceId)->andReturn($surrender);
 
-        $this->repoMap['Surrender']->expects('save')->with(m::type(SurrenderEntity::class));
+        $this->repoMap['Surrender']->expects('save')->with(m::type(SurrenderEntity::class))->andReturnNull();
 
         $this->expectedSideEffect(
             Snapshot::class,
@@ -92,7 +92,8 @@ final class UpdateSurrenderTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices[HistoryCreator::class]
             ->expects('create')
-            ->with($licence, EventHistoryTypeEntity::EVENT_CODE_SURRENDER_UNDER_CONSIDERATION);
+            ->with($licence, EventHistoryTypeEntity::EVENT_CODE_SURRENDER_UNDER_CONSIDERATION)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($cmd);
         $this->assertEquals($this->expectedResultMessages(), $result->getMessages());

@@ -189,11 +189,11 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc1)->once();
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc1)->once()->andReturnNull();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once()->andReturnNull();
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu1)->once();
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu1)->once()->andReturnNull();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Task\CreateTask::class,
@@ -272,9 +272,9 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once()->andReturnNull();
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Task\CreateTask::class,
@@ -352,9 +352,9 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once()->andReturnNull();
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Task\CreateTask::class,

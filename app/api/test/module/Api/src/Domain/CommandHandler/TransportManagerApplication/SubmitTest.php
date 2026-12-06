@@ -269,7 +269,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
             ->with($command)->andReturn($tma);
-        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
+        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->times(2)->andReturnUsing(
             function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
@@ -375,7 +375,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
             ->with($command)->andReturn($tma);
-        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
+        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->times(2)->andReturnUsing(
             function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {

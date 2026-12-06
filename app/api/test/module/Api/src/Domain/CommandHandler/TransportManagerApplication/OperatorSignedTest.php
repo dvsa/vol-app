@@ -63,6 +63,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setTmType')
             ->with($this->refData[TransportManagerApplication::TYPE_EXTERNAL])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getHomeCd')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -92,7 +93,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
                 );
             }
         );
-        $this->repoMap['TransportManager']->shouldReceive('save')->once();
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->andReturnNull();
 
         $data = [
             'id' => 12,
@@ -117,6 +118,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setTmType')
             ->with($this->refData[TransportManagerApplication::TYPE_EXTERNAL])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getHomeCd')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -146,7 +148,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
                 );
             }
         );
-        $this->repoMap['TransportManager']->shouldReceive('save')->once();
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->andReturnNull();
 
         $data = [
             'id' => 12,

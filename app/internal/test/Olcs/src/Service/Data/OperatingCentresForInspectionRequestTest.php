@@ -138,7 +138,8 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
         $this->flashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->with('unknown-error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->fetchListData();
     }

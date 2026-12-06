@@ -103,7 +103,8 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -171,7 +172,8 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -57,19 +57,20 @@ final class ModuleTest extends MockeryTestCase
                 \Laminas\Mvc\SendResponseListener::class,
                 SendResponseEvent::EVENT_SEND_RESPONSE,
                 m::type('callable')
-            );
+            )
+            ->andReturnNull();
 
         $mockEm = m::mock();
         $mockEm->expects('getSharedManager')->withNoArgs()->andReturn($mockShm);
 
         $mockPvl = m::mock();
-        $mockPvl->shouldReceive('attach')->with($mockEm, 1)->once();
+        $mockPvl->shouldReceive('attach')->with($mockEm, 1)->once()->andReturnNull();
 
         $mockAuth = m::mock(AuthorizationService::class);
         $mockAuth->shouldReceive('getIdentity->getUser->getLoginId')->once()->andReturn($loginId);
 
         $mockUserIdProcessor = m::mock(UserId::class);
-        $mockUserIdProcessor->shouldReceive('setUserId')->with($loginId)->once();
+        $mockUserIdProcessor->shouldReceive('setUserId')->with($loginId)->once()->andReturnNull();
 
         $mockSm = m::mock(ServiceManager::class);
         $mockSm->expects('get')->with('PayloadValidationListener')->andReturn($mockPvl);

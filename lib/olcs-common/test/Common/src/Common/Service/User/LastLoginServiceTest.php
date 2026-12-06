@@ -43,7 +43,8 @@ final class LastLoginServiceTest extends MockeryTestCase
                     $this->assertEquals(self::TOKEN, $command->getSecureToken());
                     return true;
                 })
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->updateLastLogin(self::TOKEN);
     }

@@ -31,6 +31,7 @@ final class TransportManagerApplicationTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($formMessages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $errors = TransportManagerApplication::mapFromErrors($mockForm, $messages);

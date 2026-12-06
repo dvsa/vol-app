@@ -42,6 +42,7 @@ final class FeeTest extends QueryHandlerTestCase
         $this->repoMap['Fee']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
             ->with($query)
             ->once()

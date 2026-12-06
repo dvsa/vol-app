@@ -46,6 +46,7 @@ final class AbstractControllerTest extends MockeryTestCase
                 m::mock()
                 ->expects('addHeaderLine')
                 ->with('Content-Type', 'application/problem+json')
+                ->andReturnNull()
                 ->getMock()
             );
     }

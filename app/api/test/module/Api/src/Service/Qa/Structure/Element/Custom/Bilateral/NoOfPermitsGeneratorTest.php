@@ -83,7 +83,8 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
 
         $this->noOfPermits->shouldReceive('addText')
             ->with($noOfPermitsText)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->noOfPermits,
@@ -224,11 +225,13 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
         $this->noOfPermits->shouldReceive('addText')
             ->with($noOfPermitsText1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->noOfPermits->shouldReceive('addText')
             ->with($noOfPermitsText2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->noOfPermits,

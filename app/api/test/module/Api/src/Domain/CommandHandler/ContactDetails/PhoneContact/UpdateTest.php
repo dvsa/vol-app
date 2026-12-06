@@ -63,8 +63,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PhoneContact']
             ->shouldReceive('fetchUsingId')->with($command, Query::HYDRATE_OBJECT)->once()->andReturn($mockEntity)
-            ->shouldReceive('lock')->once()->with($mockEntity, $version)
-            ->shouldReceive('save')->once()->with($mockEntity);
+            ->shouldReceive('lock')->once()->with($mockEntity, $version)->andReturnNull()
+            ->shouldReceive('save')->once()->with($mockEntity)->andReturnNull();
 
         $actual = $this->sut->handleCommand($command);
 

@@ -109,7 +109,8 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManager']->shouldReceive('save')
             ->once()
-            ->with(m::type(TransportManager::class));
+            ->with(m::type(TransportManager::class))
+            ->andReturnNull();
 
         $result = new Result();
         $this->expectedSideEffect(

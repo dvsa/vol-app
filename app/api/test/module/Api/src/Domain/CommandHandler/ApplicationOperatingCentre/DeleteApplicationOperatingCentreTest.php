@@ -68,7 +68,8 @@ final class DeleteApplicationOperatingCentreTest extends AbstractCommandHandlerT
 
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

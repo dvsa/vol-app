@@ -322,8 +322,10 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $this->identityProvider
             ->shouldReceive('setMasqueradedAsSystemUser')
             ->with(true)
+            ->andReturnNull()
             ->shouldReceive('setMasqueradedAsSystemUser')
             ->with(false)
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect($class, $data, $result, $times);

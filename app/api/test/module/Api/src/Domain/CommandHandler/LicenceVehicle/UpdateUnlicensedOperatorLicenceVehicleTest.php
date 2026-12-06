@@ -73,7 +73,8 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('save')
             ->with($licenceVehicle)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -125,7 +126,8 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('save')
             ->with($licenceVehicle)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

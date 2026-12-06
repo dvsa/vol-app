@@ -108,7 +108,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($postData);
+        $mockForm->shouldReceive('setData')->once()->with($postData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
@@ -136,7 +136,8 @@ final class UserForgotUsernameControllerTest extends TestCase
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-forgot-username.page.check-email.title')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $view = $this->sut->indexAction();
@@ -159,7 +160,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($postData);
+        $mockForm->shouldReceive('setData')->once()->with($postData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
@@ -187,7 +188,8 @@ final class UserForgotUsernameControllerTest extends TestCase
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-forgot-username.page.ask-admin.title')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $view = $this->sut->indexAction();
@@ -210,7 +212,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($postData);
+        $mockForm->shouldReceive('setData')->once()->with($postData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
         $mockForm->shouldReceive('get')->with('fields')->once()->andReturnSelf();
@@ -258,7 +260,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($postData);
+        $mockForm->shouldReceive('setData')->once()->with($postData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
@@ -281,7 +283,8 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->mockflashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->once()
-            ->with('unknown-error');
+            ->with('unknown-error')
+            ->andReturnNull();
 
         $view = $this->sut->indexAction();
 

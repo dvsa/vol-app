@@ -134,7 +134,8 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($this->references[ApplicationOperatingCentre::class][22]);
+            ->with($this->references[ApplicationOperatingCentre::class][22])
+            ->andReturnNull();
 
         $data = [
             'id' => $applicationId,
@@ -216,7 +217,8 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
             ->once()
-            ->with(m::type(ApplicationOperatingCentre::class));
+            ->with(m::type(ApplicationOperatingCentre::class))
+            ->andReturnNull();
 
         $data = [
             'id' => $applicationId,

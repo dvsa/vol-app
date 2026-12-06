@@ -91,7 +91,8 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,
@@ -139,7 +140,8 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,

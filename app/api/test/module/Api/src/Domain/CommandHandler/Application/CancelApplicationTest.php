@@ -56,6 +56,7 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[ApplicationEntity::APPLICATION_STATUS_CANCELLED])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($applicationId)
             ->shouldReceive('getIsVariation')->withNoArgs()
@@ -70,7 +71,8 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockApplication)
             ->shouldReceive('save')
             ->with($mockApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\CancelOutstandingFees::class,
@@ -101,12 +103,14 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[LicenceEntity::LICENCE_STATUS_CANCELLED])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('setStatus')
             ->with($this->refData[ApplicationEntity::APPLICATION_STATUS_CANCELLED])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($applicationId)
             ->shouldReceive('getIsVariation')->withNoArgs()
@@ -124,12 +128,14 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockApplication)
             ->shouldReceive('save')
             ->with($mockApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->with($mockLicence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\CancelOutstandingFees::class,

@@ -38,7 +38,7 @@ final class OrganisationPersonTest extends RepositoryTestCase
         $person->setId(321);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->withNoArgs();
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturnNull();
         $qb->stubbedQuery()->expects('getResult')->withNoArgs()->andReturn('Foo');
 
         $this->assertSame('Foo', $this->sut->fetchByOrgAndPerson($organisation, $person));

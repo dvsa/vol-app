@@ -74,7 +74,8 @@ final class CreateSubmissionTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['EbsrSubmission']->shouldReceive('save')
             ->with(m::type(EbsrSubmissionEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

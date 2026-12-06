@@ -93,12 +93,15 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('validatePsv')
             ->once()
             ->with($licence, $command)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($licence, $command, $expectedTotals)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($licence, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
@@ -147,12 +150,15 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateTotalAuthTrailers')
             ->once()
             ->with($licence, $command, $expectedTotals)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($licence, $command, $expectedTotals)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($licence, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
@@ -204,19 +210,23 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['UpdateOperatingCentreHelper']->shouldReceive('validatePsv')
             ->once()
             ->with($licence, $command)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($licence, $command, $expectedTotals)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($licence, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
 
         $this->repoMap['Licence']->shouldReceive('save')
             ->once()
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $this->expectedLicenceCacheClear($licence);
         $result = $this->sut->handleCommand($command);
@@ -274,19 +284,23 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('validateTotalAuthTrailers')
             ->once()
             ->with($licence, $command, $expectedTotals)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthHgvVehicles')
             ->once()
             ->with($licence, $command, $expectedTotals)
+            ->andReturnNull()
             ->shouldReceive('validateEnforcementArea')
             ->once()
             ->with($licence, $command)
+            ->andReturnNull()
             ->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn([]);
 
         $this->repoMap['Licence']->shouldReceive('save')
             ->once()
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $this->expectedLicenceCacheClear($licence);
         $result = $this->sut->handleCommand($command);
@@ -321,7 +335,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function ($licence) {
             $this->assertInstanceOf(Licence::class, $licence);
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -344,7 +358,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedVehicleCount) {
             $this->assertSame($expectedVehicleCount, $licence->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -368,7 +382,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedVehicleCount) {
             $this->assertSame($expectedVehicleCount, $licence->getTotAuthVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -391,7 +405,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedVehicleCount) {
             $this->assertSame($expectedVehicleCount, $licence->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -415,7 +429,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedVehicleCount) {
             $this->assertSame($expectedVehicleCount, $licence->getTotAuthVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -443,7 +457,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedVehicleCount) {
             $this->assertSame($expectedVehicleCount, $licence->getTotAuthLgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -473,7 +487,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedHgvCount, $expectedLgvCount) {
             $this->assertSame($expectedHgvCount + $expectedLgvCount, $licence->getTotAuthVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -514,7 +528,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             $this->assertSame($arg1, $licence);
             $this->assertSame($arg2, $command);
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -536,7 +550,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             $this->assertSame($arg2, $command);
             $this->assertIsArray($arg3);
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -565,7 +579,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
                 );
             }
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -586,7 +600,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             $this->assertSame($arg1, $licence);
             $this->assertSame($arg2, $command);
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);

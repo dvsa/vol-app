@@ -245,7 +245,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
@@ -279,7 +280,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var m\MockInterface|PersonEntity $mockPerson */
         $mockPerson = m::mock(PersonEntity::class)->makePartial();
@@ -291,7 +293,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockPerson)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
@@ -325,18 +328,21 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Person']
             ->shouldReceive('save')
             ->with(m::type(PersonEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['OrganisationPerson']
             ->shouldReceive('save')
             ->with(m::type(OrganisationPersonEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedOrganisationCacheClearSideEffect(1);
@@ -368,7 +374,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
@@ -403,7 +410,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var m\MockInterface|PersonEntity $mockPerson */
         $mockPerson = m::mock(PersonEntity::class)->makePartial();
@@ -415,7 +423,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockPerson)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = new Result();
         $data = [

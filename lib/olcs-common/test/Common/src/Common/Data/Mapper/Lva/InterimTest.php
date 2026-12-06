@@ -145,12 +145,14 @@ final class InterimTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
         $form->shouldReceive('setMessages')
             ->once()
-            ->with($expected);
+            ->with($expected)
+            ->andReturnNull();
 
         $fm = m::mock(FlashMessengerHelperService::class);
         $fm->shouldReceive('addCurrentErrorMessage')
             ->once()
-            ->with('bar6');
+            ->with('bar6')
+            ->andReturnNull();
 
         Interim::mapFormErrors($form, $messages, $fm);
     }

@@ -69,7 +69,8 @@ abstract class AbstractCreateSnapshotHandlerTestCase extends AbstractCommandHand
         $this->mockedSmServices[$this->generatorClass]
             ->shouldReceive('setData')
             ->once()
-            ->with(['entity' => $entity]);
+            ->with(['entity' => $entity])
+            ->andReturnNull();
 
         $this->mockedSmServices[$this->generatorClass]
             ->shouldReceive('generate')

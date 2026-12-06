@@ -56,7 +56,8 @@ final class LicenceTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onLicence';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -100,19 +101,22 @@ final class LicenceTest extends TestCase
             $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
             $mockResult->shouldReceive('getResult')->with()->once()->andReturn($licenceData);
 
-            $mockMarkerService->shouldReceive('addData')->with('licence', $licenceData)->once();
+            $mockMarkerService->shouldReceive('addData')->with('licence', $licenceData)->once()->andReturnNull();
             $mockMarkerService->shouldReceive('addData')->with('continuationDetail', $licenceData['continuationMarker'])
-                ->once();
-            $mockMarkerService->shouldReceive('addData')->with('organisation', $licenceData['organisation'])->once();
-            $mockMarkerService->shouldReceive('addData')->with('cases', $licenceData['cases'])->once();
+                ->once()
+                ->andReturnNull();
+            $mockMarkerService->shouldReceive('addData')->with('organisation', $licenceData['organisation'])->once()
+                ->andReturnNull();
+            $mockMarkerService->shouldReceive('addData')->with('cases', $licenceData['cases'])->once()->andReturnNull();
 
-            $mockLicenceService->expects('setId')->with($licenceId);
+            $mockLicenceService->expects('setId')->with($licenceId)->andReturnNull();
 
             $mockViewHelperManager->shouldReceive('get->getContainer')->with('licence')->andReturn(
                 m::mock(Placeholder::class)
                     ->shouldReceive('set')
                     ->with($licenceData)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
             $mockViewHelperManager->shouldReceive('get->getContainer')->with('note')->andReturn(
@@ -120,6 +124,7 @@ final class LicenceTest extends TestCase
                     ->shouldReceive('set')
                     ->with('latest note')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
             $mockViewHelperManager->shouldReceive('get->getContainer')->with('isPriorityNote')->andReturn(
@@ -127,6 +132,7 @@ final class LicenceTest extends TestCase
                     ->shouldReceive('set')
                     ->with(true)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -201,6 +207,7 @@ final class LicenceTest extends TestCase
                     ->shouldReceive('setVisible')
                     ->with(0)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -211,6 +218,7 @@ final class LicenceTest extends TestCase
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -221,6 +229,7 @@ final class LicenceTest extends TestCase
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -773,6 +782,7 @@ final class LicenceTest extends TestCase
                     ->shouldReceive('setVisible')
                     ->with(0)
                     ->times($times)
+                    ->andReturnNull()
                     ->getMock()
             );
     }
@@ -784,17 +794,17 @@ final class LicenceTest extends TestCase
         if (!$surrender) {
             if ($type === RefData::LICENCE_CATEGORY_GOODS_VEHICLE) {
                 $mainNav->expects('findOneById')->with('licence_bus')->andReturn(
-                    m::mock()->shouldReceive('setVisible')->with(0)->once()->getMock()
+                    m::mock()->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock()
                 )->getMock();
             }
 
             $mainNav->expects('findOneById')->with('licence_surrender')->andReturn(
-                m::mock()->shouldReceive('setVisible')->with(0)->once()->getMock()
+                m::mock()->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock()
             )->getMock();
         } else {
             if ($type === RefData::LICENCE_CATEGORY_GOODS_VEHICLE) {
                 $mockLicenceBusMenu = m::mock(AbstractPage::class);
-                $mockLicenceBusMenu->shouldReceive('setVisible')->with(0)->once()->getMock();
+                $mockLicenceBusMenu->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock();
                 $mainNav->expects('findOneById')->with('licence_bus')->andReturn(
                     $mockLicenceBusMenu
                 );
@@ -807,14 +817,15 @@ final class LicenceTest extends TestCase
                 ->andReturn('licences.page');
             $communityLicencesPage->shouldReceive('setLabel')
                 ->with('licences.page.psv')
-                ->once();
+                ->once()
+                ->andReturnNull();
 
             $mainNav->expects('findOneById')
                 ->with('licence_community_licences')
                 ->andReturn($communityLicencesPage);
 
             $mockIrhpPermitMenu = m::mock(AbstractPage::class);
-            $mockIrhpPermitMenu->expects('setVisible')->with(false);
+            $mockIrhpPermitMenu->expects('setVisible')->with(false)->andReturnNull();
 
             $mainNav->expects('findOneById')->with('licence_irhp_permits')->andReturn(
                 $mockIrhpPermitMenu
@@ -957,10 +968,12 @@ final class LicenceTest extends TestCase
         $mockPage = m::mock(Mvc::class);
         $mockPage->shouldReceive('setVisible')
                  ->once()
-                 ->with(true);
+                 ->with(true)
+                 ->andReturnNull();
         $mockPage->shouldReceive('set')
                  ->once()
-                 ->with('unreadLicenceConversationCount', 1);
+                 ->with('unreadLicenceConversationCount', 1)
+                 ->andReturnNull();
 
         $this->sut->getMainNavigationService()
                     ->shouldReceive('findBy')

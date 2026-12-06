@@ -56,9 +56,10 @@ final class RemoveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockTransportManager = m::mock(TransportManagerEntity::class);
-        $mockTransportManager->expects('setRemovedDate')->with(m::type(\DateTime::class));
+        $mockTransportManager->expects('setRemovedDate')->with(m::type(\DateTime::class))->andReturnNull();
         $mockTransportManager->expects('setTmStatus')
-            ->with($this->refData[TransportManagerEntity::TRANSPORT_MANAGER_STATUS_REMOVED]);
+            ->with($this->refData[TransportManagerEntity::TRANSPORT_MANAGER_STATUS_REMOVED])
+            ->andReturnNull();
         $mockTransportManager = $this->expectedCacheClearFromUserCollection($mockTransportManager);
 
         $this->repoMap['TransportManager']
@@ -66,7 +67,7 @@ final class RemoveTest extends AbstractCommandHandlerTestCase
             ->with(1)
             ->andReturn(
                 $mockTransportManager
-            )->shouldReceive('save')->once();
+            )->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

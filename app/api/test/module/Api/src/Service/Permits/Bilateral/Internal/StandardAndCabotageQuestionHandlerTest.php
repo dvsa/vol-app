@@ -47,7 +47,8 @@ final class StandardAndCabotageQuestionHandlerTest extends MockeryTestCase
         $standardAndCabotageUpdater = m::mock(StandardAndCabotageUpdater::class);
         $standardAndCabotageUpdater->shouldReceive('update')
             ->with($qaContext, $expectedAnswer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $standardAndCabotageQuestionHandler = new StandardAndCabotageQuestionHandler(
             $permitUsageSelectionGenerator,

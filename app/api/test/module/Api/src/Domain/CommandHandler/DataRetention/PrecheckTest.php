@@ -34,7 +34,7 @@ final class PrecheckTest extends AbstractCommandHandlerTestCase
             ->andReturn(10);
 
         $mockStatement = m::mock(PDOStatement::class);
-        $mockStatement->expects('execute')->withNoArgs();
+        $mockStatement->expects('execute')->withNoArgs()->andReturn(false);
 
         $this->mockedConnection->shouldReceive('prepare')
             ->with("CALL sp_dr_precheck(10);")

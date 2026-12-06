@@ -46,6 +46,7 @@ final class UndertakingsTest extends AbstractLvaFormServiceTestCase
                             ->shouldReceive('setLabel')
                             ->with('internal.save.button')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
@@ -55,7 +56,8 @@ final class UndertakingsTest extends AbstractLvaFormServiceTestCase
         $this->formHelper
             ->shouldReceive('remove')
             ->with($mockForm, 'interim')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = $this->sut->getForm();
 

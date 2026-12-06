@@ -110,7 +110,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(IrhpApplication::class), EventHistoryTypeEntity::IRHP_APPLICATION_CREATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('section updated');
@@ -134,7 +135,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsBilateralInternalApplicationUpdater']->shouldReceive('update')
             ->with(m::type(IrhpApplication::class), $command->getPermitsRequired())
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -184,7 +186,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(IrhpApplication::class), EventHistoryTypeEntity::IRHP_APPLICATION_CREATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']
             ->shouldReceive('refresh')
@@ -260,12 +263,15 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('resetSectionCompletion')
             ->withNoArgs()
             ->times(3)
+            ->andReturnNull()
             ->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('makeDeclaration')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->shouldReceive('createNewIrhpApplication')
             ->with(
@@ -289,7 +295,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(IrhpApplication::class), EventHistoryTypeEntity::IRHP_APPLICATION_CREATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']
             ->shouldReceive('refresh')

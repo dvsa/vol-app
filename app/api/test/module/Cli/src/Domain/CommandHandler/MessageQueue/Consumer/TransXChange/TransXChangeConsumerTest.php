@@ -127,7 +127,8 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices[Queue::class]
             ->shouldReceive('deleteMessage')->with('QUEUE_URI', '1234')
-            ->times(20 /* Two batches of 10 messages*/);
+            ->times(20 /* Two batches of 10 messages*/)
+            ->andReturn([]);
 
         $busRegistration = m::mock(BusRegEntity::class);
         $busRegistration->shouldReceive('getId')->withNoArgs()->times(24)->andReturn(1);
@@ -192,7 +193,8 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices[Queue::class]
             ->shouldReceive('deleteMessage')->with('QUEUE_URI', '1234')
-            ->times(20 /* Two batches of 10 messages*/);
+            ->times(20 /* Two batches of 10 messages*/)
+            ->andReturn([]);
 
         $busRegistration = m::mock(BusRegEntity::class);
         $busRegistration->shouldReceive('getId')->withNoArgs()->times(24)->andReturn(1);
@@ -246,7 +248,8 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices[Queue::class]
             ->shouldReceive('changeMessageVisibility')->with('QUEUE_URI', '1234', 0)
-            ->once();
+            ->once()
+            ->andReturn([]);
 
         $this->repoMap['EbsrSubmission']
             ->expects('fetchById')->with('ExampleTimetable')
@@ -271,7 +274,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->andReturn($messages);
 
         $this->mockedSmServices[Queue::class]
-            ->expects('changeMessageVisibility')->with('QUEUE_URI', '1234', 0);
+            ->expects('changeMessageVisibility')->with('QUEUE_URI', '1234', 0)->andReturn([]);
 
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
         $ebsrSubmission->expects('getBusReg')->withNoArgs()->andReturn(null);
@@ -298,7 +301,8 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EbsrSubmission']->expects('fetchById')
             ->with('ExampleTimetable')->andThrow(RuntimeException::class);
 
-        $this->mockedSmServices[Queue::class]->expects('changeMessageVisibility')->with('QUEUE_URI', '1234', 0);
+        $this->mockedSmServices[Queue::class]->expects('changeMessageVisibility')->with('QUEUE_URI', '1234', 0)
+            ->andReturn([]);
 
         $command = TransXChangeConsumerCmd::create([]);
 
@@ -339,7 +343,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->andReturn($messages);
 
         $this->mockedSmServices[Queue::class]
-            ->expects('deleteMessage')->with('QUEUE_URI', '1234');
+            ->expects('deleteMessage')->with('QUEUE_URI', '1234')->andReturn([]);
 
         $this->expectedSideEffect(
             CreateTaskCmd::class,

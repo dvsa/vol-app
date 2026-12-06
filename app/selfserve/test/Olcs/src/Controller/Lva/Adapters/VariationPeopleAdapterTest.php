@@ -82,7 +82,8 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
     {
         $this->mockTbl->shouldReceive('prepareTable')
             ->once()
-            ->with($expect, ['unit_TableData']);
+            ->with($expect, ['unit_TableData'])
+            ->andReturnNull();
 
         $this->sut
             ->expects('getTableData')->withNoArgs()->andReturn(['unit_TableData'])
@@ -114,7 +115,8 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
 
         $this->mockPplSrv->shouldReceive('lockOrganisationForm')
             ->once()
-            ->with($this->mockForm, $this->mockTbl);
+            ->with($this->mockForm, $this->mockTbl)
+            ->andReturnNull();
 
         $this->mockTbl->shouldReceive('getAction')->never();
 
@@ -131,9 +133,10 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
         $this->mockPplSrv->shouldReceive('lockOrganisationForm')->never();
 
         $this->mockTbl
-            ->shouldReceive('getAction')->once()->with('add')
-            ->shouldReceive('removeAction')->once()->with('add')
-            ->shouldReceive('addAction')->with('add', ['label' => 'lva.section.title.add_director'])->once();
+            ->shouldReceive('getAction')->once()->with('add')->andReturnNull()
+            ->shouldReceive('removeAction')->once()->with('add')->andReturnNull()
+            ->shouldReceive('addAction')->with('add', ['label' => 'lva.section.title.add_director'])->once()
+            ->andReturnNull();
 
         $this->sut->alterFormForOrganisation($this->mockForm, $this->mockTbl);
     }
@@ -142,7 +145,8 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
     {
         $this->mockPplSrv->shouldReceive('lockPersonForm')
             ->once()
-            ->with($this->mockForm, 'unit_OrgType');
+            ->with($this->mockForm, 'unit_OrgType')
+            ->andReturnNull();
 
         $this->sut
             ->expects('canModify')->withNoArgs()->andReturn(false)

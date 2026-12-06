@@ -645,7 +645,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('foobarbaz', $input);
         $routeMatch = new RouteMatch(['licence' => 1]);
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once();
+        $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once()->andReturnNull();
         // Define Expectations
         $this->redirectHelperMock->shouldReceive('refresh')->withNoArgs()->andReturn($expectedResponse = new Response())->once();
 
@@ -667,7 +667,8 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch(['licence' => 8]);
 
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('addErrorMessage')->with($expectedFlashMessage)->once();
+        $this->flashMessengerMock->shouldReceive('addErrorMessage')->with($expectedFlashMessage)->once()
+            ->andReturnNull();
         $this->redirectHelperMock->shouldReceive('refresh')->withNoArgs()->andReturn($expectedResponse = new Response())->once();
 
         // Execute
@@ -688,7 +689,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         // Define Expectations
         $baseTranslator->shouldReceive('translate')->with($expectedFlashMessage, IsAnything::anything())->atLeast()->once()->andReturn('');
         $this->redirectHelperMock->shouldReceive('refresh')->withNoArgs()->andReturn($expectedResponse = new Response())->once();
-        $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once();
+        $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once()->andReturnNull();
         // Execute
         $this->sut->indexAction($request, $routeMatch);
     }

@@ -118,6 +118,7 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->shouldReceive('setLabel')
             ->with($label)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $fieldsets = [$fieldset];
@@ -136,6 +137,7 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->shouldReceive('setData')
             ->with($mappedData)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         UploadEvidence::mapFromResultForm($data, $mockForm);

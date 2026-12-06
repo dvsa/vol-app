@@ -49,7 +49,7 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
 
         //  check set label
         $mockElmSaveBtn = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockElmSaveBtn->shouldReceive('setLabel')->with('internal.save.button')->once();
+        $mockElmSaveBtn->shouldReceive('setLabel')->with('internal.save.button')->once()->andReturnNull();
 
         $mockFsActions = m::mock(\Laminas\Form\FieldsetInterface::class);
         $mockFsActions->shouldReceive('get')->with('save')->once()->andReturn($mockElmSaveBtn);
@@ -116,7 +116,8 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
             m::mock(\Laminas\Form\FieldsetInterface::class)
                 ->expects('get')->with('save')->andReturn(
                     m::mock(\Laminas\Form\ElementInterface::class)->expects('setLabel')
-                        ->with('internal.save.button')->getMock()
+                        ->with('internal.save.button')
+                        ->andReturnNull()->getMock()
                 )
                 ->getMock()
         );
@@ -151,7 +152,8 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
             m::mock(\Laminas\Form\FieldsetInterface::class)
                 ->expects('get')->with('save')->andReturn(
                     m::mock(\Laminas\Form\ElementInterface::class)->expects('setLabel')
-                        ->with('internal.save.button')->getMock()
+                        ->with('internal.save.button')
+                        ->andReturnNull()->getMock()
                 )
                 ->getMock()
         );
@@ -163,7 +165,8 @@ final class AddressesTest extends AbstractLvaFormServiceTestCase
 
         $this->formHelper->shouldReceive('removeFieldList')
             ->once()
-            ->with($mockForm, 'contact', ['phone_sms', 'phone_sms_id', 'phone_sms_version']);
+            ->with($mockForm, 'contact', ['phone_sms', 'phone_sms_id', 'phone_sms_version'])
+            ->andReturnNull();
 
         $optional = m::mock(Input::class)->shouldReceive('setRequired')->with(false)->twice()->andReturnSelf()->getMock();
         $contact = m::mock(InputFilter::class);

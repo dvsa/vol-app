@@ -47,7 +47,8 @@ final class FieldsetAdderTest extends MockeryTestCase
         $qaWrapperFieldset = m::mock(Fieldset::class);
         $qaWrapperFieldset->shouldReceive('add')
             ->with($this->fieldset)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->form = m::mock(Form::class);
         $this->form->expects('get')
@@ -65,14 +66,16 @@ final class FieldsetAdderTest extends MockeryTestCase
             ->with($this->form, $this->fieldset, self::ELEMENT_OPTIONS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fieldsetModifier = m::mock(FieldsetModifier::class);
         $fieldsetModifier->shouldReceive('modify')
             ->with($this->fieldset)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fieldsetPopulatorProvider = m::mock(FieldsetPopulatorProvider::class);
         $fieldsetPopulatorProvider->shouldReceive('get')
@@ -96,7 +99,8 @@ final class FieldsetAdderTest extends MockeryTestCase
 
         $this->fieldset->shouldReceive('setAttribute')
             ->with('data-enabled', $expectedDataEnabledAttribute)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->add($this->form, $options, UsageContext::CONTEXT_SELFSERVE);
     }
@@ -114,19 +118,22 @@ final class FieldsetAdderTest extends MockeryTestCase
 
         $this->fieldset->shouldReceive('setAttribute')
             ->with('data-enabled', $expectedDataEnabledAttribute)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->fieldset->shouldReceive('setLabel')
             ->with(self::SHORT_NAME)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->fieldset->shouldReceive('setLabelAttributes')
             ->with([])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->sut->add($this->form, $options, UsageContext::CONTEXT_INTERNAL);
     }

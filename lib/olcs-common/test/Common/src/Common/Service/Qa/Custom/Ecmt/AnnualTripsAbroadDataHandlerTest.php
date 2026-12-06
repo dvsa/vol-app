@@ -27,7 +27,8 @@ final class AnnualTripsAbroadDataHandlerTest extends MockeryTestCase
         $isValidBasedWarningAdder = m::mock(IsValidBasedWarningAdder::class);
         $isValidBasedWarningAdder->shouldReceive('add')
             ->with($annualTripsAbroadIsValidHandler, $qaForm, 'permits.form.trips.warning')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $annualTripsAbroadDataHandler = new AnnualTripsAbroadDataHandler(
             $isValidBasedWarningAdder,

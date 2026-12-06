@@ -63,13 +63,16 @@ final class FeeUpdaterTest extends MockeryTestCase
         $commandHandlerManager = m::mock(CommandHandlerManager::class);
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($cancelFeeCommand1, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($cancelFeeCommand2, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($createFeeCommand, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $ecmtApplicationFeeCommandCreator = m::mock(EcmtApplicationFeeCommandCreator::class);
         $ecmtApplicationFeeCommandCreator->expects('create')

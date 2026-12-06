@@ -28,7 +28,8 @@ final class RouteParamsTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
                 20
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -55,7 +56,8 @@ final class RouteParamsTest extends TestCase
 
         $mockEventManager = m::mock(EventManagerInterface::class);
         $mockEventManager->shouldIgnoreMissing();
-        $mockEventManager->shouldReceive('trigger')->with(RouteParams::EVENT_PARAM . 'test', m::on($matcher))->once();
+        $mockEventManager->shouldReceive('trigger')->with(RouteParams::EVENT_PARAM . 'test', m::on($matcher))->once()
+            ->andReturnNull();
 
         $sut->setEventManager($mockEventManager);
 

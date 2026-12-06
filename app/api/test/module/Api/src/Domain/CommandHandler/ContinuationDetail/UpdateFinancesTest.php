@@ -43,7 +43,7 @@ final class UpdateFinancesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(3, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -78,7 +78,7 @@ final class UpdateFinancesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(3, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -112,7 +112,7 @@ final class UpdateFinancesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(3, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -145,7 +145,7 @@ final class UpdateFinancesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(3, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

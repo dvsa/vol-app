@@ -23,7 +23,7 @@ final class FileProcessorFactoryTest extends TestCase
         $mockUploader = m::mock(FileUploaderInterface::class);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setAdapter')->with('zip');
+        $mockFilter->expects('setAdapter')->with('zip')->andReturnNull();
 
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->expects('get')->with('config')->andReturn([]);

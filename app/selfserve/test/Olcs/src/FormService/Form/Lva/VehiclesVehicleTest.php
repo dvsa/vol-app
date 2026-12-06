@@ -34,12 +34,15 @@ final class VehiclesVehicleTest extends MockeryTestCase
         $this->formHelper->shouldReceive('remove')
             ->once()
             ->with($mockForm, 'licence-vehicle->specifiedDate')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->once()
             ->with($mockForm, 'licence-vehicle->removalDate')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'licence-vehicle->discNo');
+            ->with($mockForm, 'licence-vehicle->discNo')
+            ->andReturnNull();
 
         $this->sut->alterForm($mockForm);
     }

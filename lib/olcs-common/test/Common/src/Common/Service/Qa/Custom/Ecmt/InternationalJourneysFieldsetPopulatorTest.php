@@ -46,21 +46,24 @@ final class InternationalJourneysFieldsetPopulatorTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('add')
             ->with($expectedWarningVisibleParameters)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $niWarningConditionalAdder = m::mock(NiWarningConditionalAdder::class);
         $niWarningConditionalAdder->shouldReceive('addIfRequired')
             ->with($fieldset, $showNiWarning)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $radioFieldsetPopulator = m::mock(RadioFieldsetPopulator::class);
         $radioFieldsetPopulator->shouldReceive('populate')
             ->with($form, $fieldset, $radioOptions)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $internationalJourneysFieldsetPopulator = new InternationalJourneysFieldsetPopulator(
             $radioFieldsetPopulator,

@@ -105,7 +105,7 @@ final class MyDetailsControllerTest extends TestCase
         $mockFieldSet->shouldReceive('get')->with('familyName')->once()->andReturn($mockElementFamilyName);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($formattedData)->once();
+        $mockForm->shouldReceive('setData')->with($formattedData)->once()->andReturnNull();
         $mockForm->shouldReceive('get')->with('main')->andReturn($mockFieldSet)->once();
 
         $this->mockformHelper
@@ -116,16 +116,19 @@ final class MyDetailsControllerTest extends TestCase
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementForename, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementFamilyName, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockscriptFactory
             ->shouldReceive('loadFile')
             ->with('my-details')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $view = $this->sut->editAction();
 
@@ -160,21 +163,25 @@ final class MyDetailsControllerTest extends TestCase
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementForename, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementFamilyName, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockflashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->once()
-            ->with('unknown-error');
+            ->with('unknown-error')
+            ->andReturnNull();
 
         $this->mockscriptFactory
             ->shouldReceive('loadFile')
             ->with('my-details')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $view = $this->sut->editAction();
 
@@ -224,7 +231,7 @@ final class MyDetailsControllerTest extends TestCase
         $this->sut->expects('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($postData);
+        $mockForm->shouldReceive('setData')->twice()->with($postData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
@@ -247,7 +254,8 @@ final class MyDetailsControllerTest extends TestCase
         $this->mockflashMessengerHelper
             ->shouldReceive('addSuccessMessage')
             ->once()
-            ->with('generic.updated.success');
+            ->with('generic.updated.success')
+            ->andReturnNull();
 
         $this->sut->shouldReceive('redirect->toRoute')
             ->with('your-account', ['action' => 'edit'], [], false)
@@ -306,7 +314,7 @@ final class MyDetailsControllerTest extends TestCase
         $mockFieldSet->shouldReceive('get')->with('familyName')->once()->andReturn($mockElementFamilyName);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($postData);
+        $mockForm->shouldReceive('setData')->twice()->with($postData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
         $mockForm->shouldReceive('get')->with('main')->andReturn($mockFieldSet)->once();
@@ -319,18 +327,21 @@ final class MyDetailsControllerTest extends TestCase
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementForename, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementFamilyName, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
         $this->mockflashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->once()
-            ->with('unknown-error');
+            ->with('unknown-error')
+            ->andReturnNull();
 
         $mockParams = m::mock();
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
@@ -344,7 +355,8 @@ final class MyDetailsControllerTest extends TestCase
         $this->mockscriptFactory
             ->shouldReceive('loadFile')
             ->with('my-details')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $view = $this->sut->editAction();
 
@@ -394,7 +406,7 @@ final class MyDetailsControllerTest extends TestCase
         $this->sut->expects('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($responseData);
+        $mockForm->shouldReceive('setData')->once()->with($responseData)->andReturnNull();
 
         $this->mockformHelper
             ->shouldReceive('createFormWithRequest')

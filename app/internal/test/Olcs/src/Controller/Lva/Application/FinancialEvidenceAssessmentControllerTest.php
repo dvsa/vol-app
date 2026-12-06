@@ -64,7 +64,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 
         if ($enabled) {
             $view = new ViewModel();
-            $this->sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once();
+            $this->sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once()->andReturnNull();
             $this->sut->shouldReceive('indexAction')->withNoArgs()->once()->andReturn($view);
             $this->sut->shouldNotReceive('notFoundAction');
             if (!$skipPreDispatch) {

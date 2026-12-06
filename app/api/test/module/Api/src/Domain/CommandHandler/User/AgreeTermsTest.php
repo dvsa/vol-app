@@ -41,13 +41,14 @@ final class AgreeTermsTest extends AbstractCommandHandlerTestCase
             ->andReturn($loggedInUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('removeCustomItems')
-            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, [$userId]);
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, [$userId])
+            ->andReturn([]);
 
         $userFromRepo = m::mock(UserEntity::class);
         $userFromRepo->expects('agreeTermsAndConditions')->withNoArgs();
 
         $this->repoMap['User']->expects('fetchById')->with($userId)->andReturn($userFromRepo);
-        $this->repoMap['User']->expects('save')->with($userFromRepo);
+        $this->repoMap['User']->expects('save')->with($userFromRepo)->andReturnNull();
 
         $expectedResult = [
             'id' => [

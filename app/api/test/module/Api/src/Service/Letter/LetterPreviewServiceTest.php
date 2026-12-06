@@ -1143,7 +1143,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         // ContentStore::read() returns File|false — a missing file must degrade to a
         // logo-less letter, not fatal with 'getContent() on bool'.
         $spyLogger = m::mock(\Psr\Log\LoggerInterface::class);
-        $spyLogger->shouldReceive('warning')->atLeast()->once();
+        $spyLogger->shouldReceive('warning')->atLeast()->once()->andReturnNull();
         \Olcs\Logging\Log\Logger::setLogger($spyLogger);
 
         try {
@@ -1178,7 +1178,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         // A stored logo the purifier would reject (SVG/WebP/corrupt) must degrade
         // visibly here, not vanish silently downstream in cleanOutputHtml.
         $spyLogger = m::mock(\Psr\Log\LoggerInterface::class);
-        $spyLogger->shouldReceive('warning')->atLeast()->once();
+        $spyLogger->shouldReceive('warning')->atLeast()->once()->andReturnNull();
         \Olcs\Logging\Log\Logger::setLogger($spyLogger);
 
         try {
@@ -1217,7 +1217,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         // 'table' block in a seeded/imported slot must degrade to an empty slot,
         // not 500 the whole letter.
         $spyLogger = m::mock(\Psr\Log\LoggerInterface::class);
-        $spyLogger->shouldReceive('warning')->atLeast()->once();
+        $spyLogger->shouldReceive('warning')->atLeast()->once()->andReturnNull();
         \Olcs\Logging\Log\Logger::setLogger($spyLogger);
 
         try {
@@ -1248,7 +1248,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     public function testOtcLogoResolutionFailureIsLoggedNotFatal(): void
     {
         $spyLogger = m::mock(\Psr\Log\LoggerInterface::class);
-        $spyLogger->shouldReceive('warning')->atLeast()->once();
+        $spyLogger->shouldReceive('warning')->atLeast()->once()->andReturnNull();
         \Olcs\Logging\Log\Logger::setLogger($spyLogger);
 
         try {

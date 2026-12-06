@@ -58,7 +58,8 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['LetterInstanceIssue']->shouldReceive('save')
             ->with($entity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -82,7 +83,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     {
         $command = Cmd::create(['id' => 10, 'editedContent' => '{"blocks":[]}', 'version' => 1] + $data);
         $this->repoMap['LetterInstanceIssue']->expects('fetchUsingId')->with($command)->andReturn($issue);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->with($issue)->once();
+        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->with($issue)->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -171,7 +172,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
             'version' => 1,
         ]);
         $this->repoMap['LetterInstanceIssue']->expects('fetchUsingId')->andReturn($issue);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
 
@@ -186,7 +187,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
         $letter->addLetterInstanceIssue($issue);
 
         $this->repoMap['LetterInstanceIssue']->expects('fetchUsingId')->andReturn($issue);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 10, 'editedContent' => self::editorJson('New wording'), 'version' => 1]));
 

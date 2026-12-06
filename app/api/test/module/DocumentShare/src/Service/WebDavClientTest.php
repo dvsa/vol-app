@@ -106,7 +106,7 @@ final class WebDavClientTest extends MockeryTestCase
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(false);
-        $this->mockFileSystem->expects('writeStream')->with($expectPath, new IsTypeOf('resource'));
+        $this->mockFileSystem->expects('writeStream')->with($expectPath, new IsTypeOf('resource'))->andReturnNull();
 
         $actual = $this->sut->write($expectPath, $mockFile);
 
@@ -175,7 +175,7 @@ final class WebDavClientTest extends MockeryTestCase
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(true);
-        $this->mockFileSystem->expects('writeStream')->with($expectPath, new IsTypeOf('resource'));
+        $this->mockFileSystem->expects('writeStream')->with($expectPath, new IsTypeOf('resource'))->andReturnNull();
 
         $actual = $this->sut->update($expectPath, $mockFile);
 
@@ -230,7 +230,7 @@ final class WebDavClientTest extends MockeryTestCase
     public function testRemoveSuccess(): void
     {
         $this->mockFileSystem->expects('fileExists')->with('testFileToUnlink')->andReturn(true);
-        $this->mockFileSystem->expects('delete')->with('testFileToUnlink');
+        $this->mockFileSystem->expects('delete')->with('testFileToUnlink')->andReturnNull();
 
         $result = $this->sut->remove('testFileToUnlink');
 

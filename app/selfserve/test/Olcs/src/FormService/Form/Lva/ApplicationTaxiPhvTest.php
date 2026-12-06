@@ -44,7 +44,7 @@ final class ApplicationTaxiPhvTest extends MockeryTestCase
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->expects('remove')->with('cancel');
+        $formActions->expects('remove')->with('cancel')->andReturnNull();
 
         $form = m::mock(Form::class);
         $this->mockAlterButtons($form, $this->formHelper, $formActions);

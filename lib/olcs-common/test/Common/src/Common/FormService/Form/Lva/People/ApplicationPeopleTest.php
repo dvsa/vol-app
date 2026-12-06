@@ -34,7 +34,7 @@ final class ApplicationPeopleTest extends MockeryTestCase
     {
         $formActions = m::mock(\Common\Form\Form::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
         $form->expects('has')->with('form-actions')->andReturn(true);

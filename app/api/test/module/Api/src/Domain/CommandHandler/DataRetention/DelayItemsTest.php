@@ -41,7 +41,8 @@ final class DelayItemsTest extends AbstractCommandHandlerTestCase
         // Should become a record with actionConfirmation set to 1
         $dataRetentionRecordCurrent = m::mock(DataRetention::class);
         $dataRetentionRecordCurrent->shouldReceive('markForDelay')
-            ->times(3);
+            ->times(3)
+            ->andReturnNull();
 
         // Should become a record with actionConfirmation set to 1
         $this->repoMap['DataRetention']
@@ -59,7 +60,8 @@ final class DelayItemsTest extends AbstractCommandHandlerTestCase
             ->andReturn($dataRetentionRecordCurrent)
             ->shouldReceive('save')
             ->times(3)
-            ->with($dataRetentionRecordCurrent);
+            ->with($dataRetentionRecordCurrent)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -74,10 +74,10 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('fetchUsingId')->once()->andReturn($userEntity)
-            ->shouldReceive('delete')->once();
+            ->shouldReceive('delete')->once()->andReturnNull();
 
         $this->repoMap['OrganisationUser']
-            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once();
+            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once()->andReturnNull();
 
         $this->expectedUserCacheClear([self::USER_ID]);
         $result = $this->sut->handleCommand($command);
@@ -116,10 +116,10 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('fetchUsingId')->once()->andReturn($userEntity)
-            ->shouldReceive('delete')->once();
+            ->shouldReceive('delete')->once()->andReturnNull();
 
         $this->repoMap['OrganisationUser']
-            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once();
+            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once()->andReturnNull();
 
         $this->expectedOrganisationCacheClear($organisation);
         $result = $this->sut->handleCommand($command);
@@ -161,10 +161,10 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('fetchUsingId')->once()->andReturn($userEntity)
-            ->shouldReceive('delete')->once();
+            ->shouldReceive('delete')->once()->andReturnNull();
 
         $this->repoMap['OrganisationUser']
-            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once();
+            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once()->andReturnNull();
 
         $this->expectedUserCacheClear([self::USER_ID]);
         $result = $this->sut->handleCommand($command);
@@ -226,9 +226,9 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->adapter->expects('deleteUser')->with(self::LOGIN_ID)->andReturn($cognitoResult);
 
         $this->repoMap['User']->expects('fetchUsingId')->with($command)->andReturn($userEntity);
-        $this->repoMap['User']->expects('delete')->with($userEntity);
+        $this->repoMap['User']->expects('delete')->with($userEntity)->andReturnNull();
 
-        $this->repoMap['OrganisationUser']->expects('deleteByUserId')->with(self::USER_ID);
+        $this->repoMap['OrganisationUser']->expects('deleteByUserId')->with(self::USER_ID)->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

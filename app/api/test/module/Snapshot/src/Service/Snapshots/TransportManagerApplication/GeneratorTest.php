@@ -320,7 +320,7 @@ final class GeneratorTest extends MockeryTestCase
     private function setMainServicesExpectations(mixed $tma): void
     {
         $this->niTextTranslation
-            ->shouldReceive('setLocaleForNiFlag')->once()->with('N');
+            ->shouldReceive('setLocaleForNiFlag')->once()->with('N')->andReturnNull();
 
         $this->transportManagerMainReviewService
             ->shouldReceive('getConfig')->once()->with($tma)->andReturn('tmMain');

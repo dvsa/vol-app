@@ -40,7 +40,7 @@ abstract class AbstractReadAuditTestCase extends RepositoryTestCase
     protected function commonTestDeleteOlderThan(string $entityClass): void
     {
         $query = m::mock(Query::class);
-        $query->expects('setParameter')->with('oldestDate', '2015-01-01');
+        $query->expects('setParameter')->with('oldestDate', '2015-01-01')->andReturnSelf();
         $query->expects('execute')->withNoArgs()->andReturn(10);
 
         $this->em->expects('createQuery')

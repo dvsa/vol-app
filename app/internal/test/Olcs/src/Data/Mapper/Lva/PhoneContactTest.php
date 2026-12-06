@@ -81,7 +81,7 @@ final class PhoneContactTest extends MockeryTestCase
 
         $mockField = m::mock(\Laminas\Form\ElementInterface::class)
             ->shouldReceive('getName')->withNoArgs()->once()->andReturn('unit_Field')
-            ->shouldReceive('setMessages')->once()->with(['unit_Field_ErrMsg'])
+            ->shouldReceive('setMessages')->once()->with(['unit_Field_ErrMsg'])->andReturnNull()
             ->getMock();
 
         $mockField2 = m::mock(\Laminas\Form\ElementInterface::class)

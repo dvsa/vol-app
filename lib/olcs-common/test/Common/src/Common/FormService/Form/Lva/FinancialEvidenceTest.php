@@ -73,18 +73,18 @@ final class FinancialEvidenceTest extends MockeryTestCase
         $request = m::mock(\Laminas\Http\Request::class);
 
         $uploadNowRadioElement = m::mock(ElementInterface::class);
-        $uploadNowRadioElement->expects('setName')->with('uploadNow');
+        $uploadNowRadioElement->expects('setName')->with('uploadNow')->andReturnNull();
 
         $uploadLaterRadioElement = m::mock(ElementInterface::class);
-        $uploadLaterRadioElement->expects('setName')->with('uploadNow');
+        $uploadLaterRadioElement->expects('setName')->with('uploadNow')->andReturnNull();
 
         $evidenceFieldset = m::mock(FieldsetInterface::class);
         $evidenceFieldset->expects('get')->with('uploadNowRadio')->andReturn($uploadNowRadioElement);
         $evidenceFieldset->expects('get')->with('uploadLaterRadio')->andReturn($uploadLaterRadioElement);
-        $evidenceFieldset->expects('setOption')->with('hint', 'BAR');
+        $evidenceFieldset->expects('setOption')->with('hint', 'BAR')->andReturnNull();
 
         $validateIfValidator = m::mock(ValidateIf::class);
-        $validateIfValidator->expects('setOptions')->with(m::type('array'));
+        $validateIfValidator->expects('setOptions')->with(m::type('array'))->andReturnNull();
 
         $this->validatorPluginManager->expects('get')->with(ValidateIf::class)->andReturn($validateIfValidator);
 
@@ -92,10 +92,10 @@ final class FinancialEvidenceTest extends MockeryTestCase
         $fileCountInput->expects('getValidatorChain->attach')->with($validateIfValidator);
 
         $uploadNowInput = m::mock(InputInterface::class);
-        $uploadNowInput->expects('setRequired')->with(false);
+        $uploadNowInput->expects('setRequired')->with(false)->andReturnNull();
 
         $uploadLaterInput = m::mock(InputInterface::class);
-        $uploadLaterInput->expects('setRequired')->with(false);
+        $uploadLaterInput->expects('setRequired')->with(false)->andReturnNull();
 
         $evidenceInputFilter = m::mock(InputFilterInterface::class);
         $evidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($fileCountInput);
@@ -118,6 +118,7 @@ final class FinancialEvidenceTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'evidence->uploadNow')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form = $this->sut->getForm($request);

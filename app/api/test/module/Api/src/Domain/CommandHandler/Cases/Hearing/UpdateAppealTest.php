@@ -103,7 +103,8 @@ final class UpdateAppealTest extends AbstractCommandHandlerTestCase
                 $isWithdrawn,
                 $withdrawnDate,
                 $dvsaNotified
-            );
+            )
+            ->andReturnNull();
 
         $this->repoMap['Appeal']->shouldReceive('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())

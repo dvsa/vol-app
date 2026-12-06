@@ -21,9 +21,11 @@ final class LogErrorTest extends TestCase
 
         $mockEvents = m::mock(EventManagerInterface::class);
         $mockEvents->shouldReceive('attach')->atLeast()->once()
-            ->with(MvcEvent::EVENT_DISPATCH_ERROR, [$sut, 'onDispatchError'], 0);
+            ->with(MvcEvent::EVENT_DISPATCH_ERROR, [$sut, 'onDispatchError'], 0)
+            ->andReturnNull();
         $mockEvents->shouldReceive('attach')->atLeast()->once()
-            ->with(MvcEvent::EVENT_RENDER_ERROR, [$sut, 'onDispatchError'], 0);
+            ->with(MvcEvent::EVENT_RENDER_ERROR, [$sut, 'onDispatchError'], 0)
+            ->andReturnNull();
 
         $sut->attach($mockEvents);
     }
@@ -58,7 +60,7 @@ final class LogErrorTest extends TestCase
         $mockEvent->shouldReceive('getRouteMatch->getParams')->atLeast()->once()->andReturn($params);
 
         $mockHelper = m::mock(LogException::class);
-        $mockHelper->expects('logException')->with($exception, ['data' => $params]);
+        $mockHelper->expects('logException')->with($exception, ['data' => $params])->andReturnNull();
 
         $sut = new LogError();
         $sut->setLogExceptionHelper($mockHelper);

@@ -31,7 +31,8 @@ final class FixedAnswerQuestionHandlerTest extends MockeryTestCase
         $genericAnswerWriter = m::mock(GenericAnswerWriter::class);
         $genericAnswerWriter->shouldReceive('write')
             ->with($qaContext, $answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $fixedAnswerQuestionHandler = new FixedAnswerQuestionHandler($genericAnswerWriter, $answer);
 

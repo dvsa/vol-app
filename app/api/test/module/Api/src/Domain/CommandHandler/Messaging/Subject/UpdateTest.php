@@ -61,7 +61,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap[Repo::class]
             ->shouldReceive('save')
             ->once()
-            ->with($subject);
+            ->with($subject)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

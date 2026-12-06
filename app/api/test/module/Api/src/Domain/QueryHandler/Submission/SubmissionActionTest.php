@@ -40,6 +40,7 @@ final class SubmissionActionTest extends QueryHandlerTestCase
                 ]
             )
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
             ->with($query)->once()
             ->andReturn(

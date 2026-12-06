@@ -95,7 +95,8 @@ final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
                     'resetUrl' => $resetUrl,
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $emailMessage = 'Email sent';
         $emailResult = new Result();

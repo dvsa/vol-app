@@ -54,7 +54,8 @@ final class CancelS4Test extends AbstractCommandHandlerTestCase
         $licence->addOperatingCentres('OC1');
         $this->references[S4Entity::class][1]->setLicence($licence);
 
-        $this->repoMap['S4']->shouldReceive('save')->once()->with($this->references[S4Entity::class][1]);
+        $this->repoMap['S4']->shouldReceive('save')->once()->with($this->references[S4Entity::class][1])
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\LicenceOperatingCentre\DisassociateS4::class,

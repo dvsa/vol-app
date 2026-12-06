@@ -27,7 +27,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $subject = m::mock(MessagingSubject::class);
 
         $this->repoMap[Repo::class]->shouldReceive('fetchById')->once()->with(7)->andReturn($subject);
-        $this->repoMap[Repo::class]->shouldReceive('delete')->once()->with($subject);
+        $this->repoMap[Repo::class]->shouldReceive('delete')->once()->with($subject)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -42,7 +42,8 @@ final class NoOfPermitsMoroccoFieldsetPopulatorTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('add')
             ->with($expectedParams)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 

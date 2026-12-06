@@ -51,7 +51,8 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onIrhpPermitAdminFurniture';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -296,10 +297,10 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
     private function getViewHelperManager(mixed $subTitle): void
     {
         $titleContainer = m::mock(Placeholder\Container::class);
-        $titleContainer->expects('set')->with('Permits');
+        $titleContainer->expects('set')->with('Permits')->andReturnNull();
 
         $subTitleContainer = m::mock(Placeholder\Container::class);
-        $subTitleContainer->expects('set')->with($subTitle);
+        $subTitleContainer->expects('set')->with($subTitle)->andReturnNull();
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('pageTitle')->andReturn($titleContainer);
@@ -314,13 +315,13 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
     private function getMockNavigation(): void
     {
         $sectorsPage = m::mock(NavigationPage::class);
-        $sectorsPage->expects('setVisible')->with(false);
+        $sectorsPage->expects('setVisible')->with(false)->andReturnNull();
 
         $scoringPage = m::mock(NavigationPage::class);
-        $scoringPage->expects('setVisible')->with(false);
+        $scoringPage->expects('setVisible')->with(false)->andReturnNull();
 
         $jurisdictionPage = m::mock(NavigationPage::class);
-        $jurisdictionPage->expects('setVisible')->with(false);
+        $jurisdictionPage->expects('setVisible')->with(false)->andReturnNull();
 
         $mockNavigation = m::mock(Navigation::class);
         $mockNavigation->expects('findOneBy')

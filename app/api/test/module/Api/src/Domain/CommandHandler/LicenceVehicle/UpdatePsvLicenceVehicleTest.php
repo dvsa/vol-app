@@ -145,7 +145,8 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
             ->once()
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)
+            ->andReturnNull();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()
@@ -191,7 +192,8 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
             ->once()
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)
+            ->andReturnNull();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()

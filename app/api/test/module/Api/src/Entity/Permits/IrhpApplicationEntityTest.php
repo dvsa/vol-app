@@ -3068,7 +3068,8 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->andReturn(true);
         $entity->shouldReceive('proceedToIssuing')
             ->with($status)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $entity->shouldReceive('getIrhpPermitType->getId')
             ->withNoArgs()
@@ -3088,7 +3089,8 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->andReturn(true);
         $entity->shouldReceive('proceedToUnderConsideration')
             ->with($status)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $entity->shouldReceive('getIrhpPermitType->getId')
             ->withNoArgs()
@@ -3114,7 +3116,8 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->andReturn(true);
         $entity->shouldReceive('proceedToValid')
             ->with($status)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $entity->shouldReceive('getIrhpPermitType->getId')
             ->withNoArgs()
@@ -6219,7 +6222,8 @@ final class IrhpApplicationEntityTest extends EntityTester
     {
         $this->sut->shouldReceive('resetCheckAnswersAndDeclaration')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->onSubmitApplicationStep();
     }

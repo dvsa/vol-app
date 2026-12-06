@@ -56,7 +56,8 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $mockApplication = m::mock(Form::class);
         $mockApplication->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->fsm->setService('lva-application', $mockApplication);
 
@@ -75,7 +76,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $formActions->shouldReceive('get')
             ->with('save')
@@ -84,12 +85,15 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
                 ->shouldReceive('setLabel')
                 ->with('lva.external.return.link')
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('removeAttribute')
                 ->with('class')
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('setAttribute')
                 ->with('class', 'govuk-button govuk-button--secondary')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->times(3)
@@ -114,21 +118,25 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
             ->shouldReceive('lockElement')
             ->once()
             ->with($mockElement, 'business-type.locked')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
-            ->with($mockForm, 'data->type');
+            ->with($mockForm, 'data->type')
+            ->andReturnNull();
 
         $mockApplication = m::mock(Form::class);
         $mockApplication->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->fsm->setService('lva-application', $mockApplication);
 
         $this->guidanceHelper
             ->shouldReceive('append')
             ->with('business-type.locked.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = $this->sut->getForm($inForceLicences, $hasOrganisationSubmittedLicenceApplication);
 
@@ -145,7 +153,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $formActions->shouldReceive('get')
             ->with('save')
@@ -154,12 +162,15 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->times(3)
@@ -184,14 +195,17 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
             ->shouldReceive('lockElement')
             ->once()
             ->with($mockElement, 'business-type.locked')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
-            ->with($mockForm, 'data->type');
+            ->with($mockForm, 'data->type')
+            ->andReturnNull();
 
         $mockApplication = m::mock(Form::class);
         $mockApplication->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->fsm->setService('lva-application', $mockApplication);
 
@@ -199,6 +213,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
                     ->shouldReceive('append')
                     ->with('business-type.locked.message')
                     ->once()
+                    ->andReturnNull()
                     ->getMock();
 
         $form = $this->sut->getForm($inForceLicences, $hasOrganisationSubmittedLicenceApplication);

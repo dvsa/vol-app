@@ -45,6 +45,7 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $licence
             ->shouldReceive('serialize')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturn($organisation);
 

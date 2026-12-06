@@ -89,7 +89,8 @@ final class SendUserRegisteredTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->mockedSmServices[ToggleService::class]->expects('isEnabled')
             ->with(\Dvsa\Olcs\Api\Entity\System\FeatureToggle::TRANSPORT_CONSULTANT_ROLE)

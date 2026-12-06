@@ -133,7 +133,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle)->once();
+            ->with($licenceVehicle)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -183,7 +183,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle)->once();
+            ->with($licenceVehicle)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -230,7 +230,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle)->once();
+            ->with($licenceVehicle)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

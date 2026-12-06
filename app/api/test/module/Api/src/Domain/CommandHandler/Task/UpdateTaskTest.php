@@ -100,7 +100,7 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Task']
             ->expects('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
-            ->shouldReceive('save')->with($task)->once();
+            ->shouldReceive('save')->with($task)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -143,7 +143,7 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($task)
             ->shouldReceive('save')
-            ->with($task)->once();
+            ->with($task)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -180,7 +180,7 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Task']
             ->expects('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
-            ->shouldReceive('save')->with($task)->once();
+            ->shouldReceive('save')->with($task)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

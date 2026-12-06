@@ -69,12 +69,15 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
             ->shouldReceive('setLabel')
             ->with('lva.external.save_and_return.link')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('removeAttribute')
             ->with('class')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAttribute')
             ->with('class', 'govuk-button govuk-button--secondary')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockFormActions = m::mock(ElementInterface::class)
@@ -89,12 +92,14 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
                 ->shouldReceive('setLabel')
                 ->with('lva.external.save_and_continue.button')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->once()
             ->shouldReceive('remove')
             ->with('cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm = m::mock(Form::class)
@@ -113,6 +118,7 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
                             ->shouldReceive('setName')
                             ->with('uploadNow')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -123,12 +129,14 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
                             ->shouldReceive('setName')
                             ->with('uploadNow')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
                     ->shouldReceive('setOption')
                     ->with('hint', 'BAR')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -152,8 +160,8 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
 
         $mockValidateIfValidator = m::mock(ValidateIf::class);
         $this->vpm->expects('get')->with(ValidateIf::class)->andReturn($mockValidateIfValidator);
-        $mockValidateIfValidator->shouldReceive('setOptions')->once();
-        $mockValidatorChain->shouldReceive('attach')->with($mockValidateIfValidator)->once();
+        $mockValidateIfValidator->shouldReceive('setOptions')->once()->andReturnNull();
+        $mockValidatorChain->shouldReceive('attach')->with($mockValidateIfValidator)->once()->andReturnNull();
 
         $this->fh->shouldReceive('createFormWithRequest')
             ->once()
@@ -162,6 +170,7 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'evidence->uploadNow')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form = $this->sut->getForm($mockRequest);

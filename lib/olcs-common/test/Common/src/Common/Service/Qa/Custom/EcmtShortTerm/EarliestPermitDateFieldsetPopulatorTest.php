@@ -47,7 +47,8 @@ final class EarliestPermitDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'insetAndHint', $expectedMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedElementSpecification = [
             'name' => 'qaElement',
@@ -65,7 +66,8 @@ final class EarliestPermitDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedElementSpecification)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $earliestPermitDateFieldsetPopulator = new EarliestPermitDateFieldsetPopulator($translator, $htmlAdder);
 

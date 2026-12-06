@@ -43,7 +43,7 @@ final class SendPtrNotificationForRegisteredUserTest extends AbstractCommandHand
             'ptr-notification-email-registered-user',
             [],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

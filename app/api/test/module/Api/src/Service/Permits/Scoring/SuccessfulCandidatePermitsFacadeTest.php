@@ -91,7 +91,8 @@ final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
     {
         $this->successfulCandidatePermitsWriter->shouldReceive('write')
             ->with($this->candidatePermits)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->successfulCandidatePermitsFacade->write($this->candidatePermits);
     }
@@ -102,7 +103,8 @@ final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
 
         $this->successfulCandidatePermitsLogger->shouldReceive('log')
             ->with($this->candidatePermits, $result)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->successfulCandidatePermitsFacade->log($this->candidatePermits, $result);
     }

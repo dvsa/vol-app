@@ -72,7 +72,8 @@ final class HeaderSearchTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
                 20
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -87,7 +88,7 @@ final class HeaderSearchTest extends TestCase
         $mockForm = new \Laminas\Form\Form();
 
         $this->mockSearchSrv
-            ->expects('setIndex')->with($index);
+            ->expects('setIndex')->with($index)->andReturnNull();
 
         $sff = new SearchFilterFieldset();
         $sff->setName('filter');
@@ -124,7 +125,7 @@ final class HeaderSearchTest extends TestCase
 
         $mockElement = \Mockery::mock();
         $mockHsForm->shouldReceive('get')->with('index')->andReturn($mockElement);
-        $mockHsForm->shouldReceive('bind')->once();
+        $mockHsForm->shouldReceive('bind')->once()->andReturnNull();
 
         $mockElement->shouldReceive('setValueOptions')->times($setTimes)->withAnyArgs()->andReturn();
 

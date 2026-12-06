@@ -161,6 +161,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateContactDetailsWithPersonAndEmailAddress')
             ->with(m::type(PersonEntity::class), 'email@address.com')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['ContactDetails']
@@ -171,6 +172,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockContactDetails)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $transportManager = null;

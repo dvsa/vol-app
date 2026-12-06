@@ -62,13 +62,13 @@ final class ConfirmTest extends TestCase
             ->twice()
             ->andReturn('action')
             ->shouldReceive('setAttribute')
-            ->with('action', 'action?foo=bar')->once()
+            ->with('action', 'action?foo=bar')->once()->andReturnNull()
             ->shouldReceive('get')
             ->with('custom')
             ->once()
             ->andReturnSelf()
             ->shouldReceive('setValue')
-            ->with('custom')->once()
+            ->with('custom')->once()->andReturnNull()
             ->shouldReceive('get')
             ->with('form-actions')
             ->twice()
@@ -88,6 +88,7 @@ final class ConfirmTest extends TestCase
             ->shouldReceive('setLabel')
             ->with($cancelLabel)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut
@@ -176,7 +177,8 @@ final class ConfirmTest extends TestCase
             ->andReturnSelf()
             ->shouldReceive('setLabel')
             ->with('Cancel')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockParams = m::mock('\StdClass[fromPost]');
         $mockParams

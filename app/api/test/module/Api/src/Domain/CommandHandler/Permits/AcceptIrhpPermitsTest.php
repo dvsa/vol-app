@@ -45,7 +45,8 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpInterface::STATUS_ISSUING])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']
             ->expects('fetchById')
@@ -56,7 +57,8 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->expectedQueueSideEffect($irhpApplicationId, Queue::TYPE_IRHP_APPLICATION_PERMITS_ALLOCATE, []);
 

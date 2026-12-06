@@ -172,7 +172,7 @@ final class BusTest extends AbstractCommandHandlerTestCase
             ->with(m::type(UnpublishedBusRegQry::class))
             ->andReturn($publicationLinkMock)
             ->shouldReceive('delete')
-            ->with(m::type(PublicationLinkEntity::class))->once();
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -241,7 +241,7 @@ final class BusTest extends AbstractCommandHandlerTestCase
             ->with(m::type(UnpublishedBusRegQry::class))->twice()
             ->andReturn($publicationLinkMock)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class))->once();
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

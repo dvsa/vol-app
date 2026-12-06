@@ -74,7 +74,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletionCommand::class,
@@ -120,7 +121,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelAllInterimFeesCommand::class,
@@ -170,7 +172,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchInterimFeesByApplicationId')
@@ -231,7 +234,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchInterimFeesByApplicationId')
@@ -292,7 +296,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchInterimFeesByApplicationId')->with(627, true, true)->once()
             ->andReturn([]);
@@ -347,7 +352,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelAllInterimFeesCommand::class,
@@ -399,7 +405,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelAllInterimFeesCommand::class,
@@ -450,7 +457,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelAllInterimFeesCommand::class,

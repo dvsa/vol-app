@@ -106,19 +106,21 @@ final class GetDetailsTest extends QueryHandlerTestCase
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchDetails')->with(32)->once()->andReturn($tma);
 
         // loadApplicationOperatingCentres
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchByApplication')->with(53)->once();
+        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchByApplication')->with(53)->once()
+            ->andReturnNull();
 
         // loadLicenceOperatingCentres
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchByLicence')->with(653)->once();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchByLicence')->with(653)->once()->andReturnNull();
 
         // loadTransportManagerPreviousConvictions
-        $this->repoMap['PreviousConviction']->shouldReceive('fetchByTransportManager')->with(213)->once();
+        $this->repoMap['PreviousConviction']->shouldReceive('fetchByTransportManager')->with(213)->once()
+            ->andReturnNull();
 
         // loadTransportManagerOtherLicences
-        $this->repoMap['OtherLicence']->shouldReceive('fetchByTransportManager')->with(213)->once();
+        $this->repoMap['OtherLicence']->shouldReceive('fetchByTransportManager')->with(213)->once()->andReturnNull();
 
         // loadTransportManagerEmployements
-        $this->repoMap['TmEmployment']->shouldReceive('fetchByTransportManager')->with(213)->once();
+        $this->repoMap['TmEmployment']->shouldReceive('fetchByTransportManager')->with(213)->once()->andReturnNull();
 
         $this->repoMap['SystemParameter']
             ->shouldReceive('getDisableGdsVerifySignatures')->withNoArgs()

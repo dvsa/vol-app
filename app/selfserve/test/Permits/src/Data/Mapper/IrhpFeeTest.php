@@ -40,7 +40,8 @@ final class IrhpFeeTest extends TestCase
         $submit = m::mock(Submit::class);
         $submit->shouldReceive('setValue')
             ->with(IrhpFee::SUBMIT_APPLICATION_CAPTION)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $fieldset = m::mock(Fieldset::class);
         $fieldset->expects('get')

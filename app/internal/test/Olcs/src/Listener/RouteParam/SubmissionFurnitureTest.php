@@ -55,7 +55,8 @@ final class SubmissionFurnitureTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onSubmission';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -97,18 +98,20 @@ final class SubmissionFurnitureTest extends MockeryTestCase
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
-                m::mock()->shouldReceive('set')->with(['colour' => 'orange', 'value' => 'Open'])->once()->getMock()
+                m::mock()->shouldReceive('set')->with(['colour' => 'orange', 'value' => 'Open'])->once()
+                    ->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->with('case')->getMock()
+                m::mock()->shouldReceive('set')->once()->with('case')->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('pageTitle')
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('<a class="govuk-link" href="tm">Bob Smith</a> / <a class="govuk-link" href="lic">AB12345</a> / <a class="govuk-link" href="app">100</a> / Case 69')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();

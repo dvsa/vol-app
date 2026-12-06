@@ -65,6 +65,7 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[CommunityLic::STATUS_ACTIVE])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
@@ -81,18 +82,21 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicSuspension']
             ->shouldReceive('delete')
             ->with($mockCommunityLicenceSuspension)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicSuspensionReason']
             ->shouldReceive('delete')
             ->with($mockCommunityLicenceSuspensionReason)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $response = $this->sut->handleCommand(Cmd::create($params));

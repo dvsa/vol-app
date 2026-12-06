@@ -163,7 +163,7 @@ abstract class SendEbsrEmailTestAbstract extends AbstractCommandHandlerTestCase
                 'pdfType' => $this->pdfType
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

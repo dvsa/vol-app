@@ -52,7 +52,8 @@ final class GenerateCacheTest extends AbstractCommandHandlerTestCase
                 $updateCacheResult
             );
 
-            $this->translator->expects('clearCache')->with(TranslationLoader::DEFAULT_TEXT_DOMAIN, $locale);
+            $this->translator->expects('clearCache')->with(TranslationLoader::DEFAULT_TEXT_DOMAIN, $locale)
+                ->andReturnNull();
 
             $expectedMessages[] = 'updated ' . $locale;
             $expectedMessages[] = sprintf(Handler::UPDATE_MSG, $locale);

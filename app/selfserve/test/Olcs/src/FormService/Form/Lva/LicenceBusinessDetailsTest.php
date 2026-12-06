@@ -49,15 +49,18 @@ final class LicenceBusinessDetailsTest extends MockeryTestCase
         // Expectations
         $mockApplicationFormService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->formHelper->shouldReceive('remove')
             ->with($form, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->alterForm($form, $params);

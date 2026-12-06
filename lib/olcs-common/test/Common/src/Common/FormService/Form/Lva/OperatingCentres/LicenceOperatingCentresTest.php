@@ -70,7 +70,8 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
 
         $lvaLicence = m::mock(Licence::class);
         $lvaLicence->expects('alterForm')
-            ->with($this->form);
+            ->with($this->form)
+            ->andReturnNull();
 
         $fsm->setService('lva-licence', $lvaLicence);
 
@@ -107,7 +108,8 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
 
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
-            ->with($this->form, 'dataTrafficArea');
+            ->with($this->form, 'dataTrafficArea')
+            ->andReturnNull();
 
         $data = m::mock(Form::class);
         $data->shouldReceive('has')
@@ -130,14 +132,16 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
 
         $this->mockFormHelper->shouldReceive('lockElement')
             ->with($lockedElement, 'community-licence-changes-contact-office')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->form->shouldReceive('get')
             ->with('data')->twice()
             ->andReturn($data);
 
         $this->mockFormHelper->expects('disableElement')
-            ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences');
+            ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences')
+            ->andReturnNull();
 
         $form = $this->sut->getForm($params);
         $this->assertSame($this->form, $form);
@@ -155,6 +159,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
         $table->shouldReceive('removeAction')
             ->with('schedule41')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getColumns')
             ->withNoArgs()->once()
             ->andReturn($columns)
@@ -166,7 +171,8 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
                     ]
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $tableElement = m::mock(Table::class);
         $tableElement->expects('getTable')
@@ -191,7 +197,8 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
             ->andReturn($table);
 
         $this->mockFormHelper->expects('populateFormTable')
-            ->with($fieldset, $table);
+            ->with($fieldset, $table)
+            ->andReturnNull();
 
         return $tableElement;
     }

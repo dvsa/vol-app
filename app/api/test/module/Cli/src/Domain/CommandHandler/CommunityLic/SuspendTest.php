@@ -46,6 +46,7 @@ final class SuspendTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[CommunityLic::STATUS_SUSPENDED])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
@@ -59,6 +60,7 @@ final class SuspendTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $response = $this->sut->handleCommand(Cmd::create($params));

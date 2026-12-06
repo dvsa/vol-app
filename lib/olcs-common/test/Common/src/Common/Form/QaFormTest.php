@@ -39,7 +39,8 @@ final class QaFormTest extends MockeryTestCase
             ->andReturn($processedData);
         $qaForm->shouldReceive('callParentSetData')
             ->with($processedData)
-            ->once();
+            ->once()
+            ->andReturnSelf();
 
         $qaForm->setData($unprocessedData);
     }
@@ -62,14 +63,16 @@ final class QaFormTest extends MockeryTestCase
             ->with($data)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $dataHandler = m::mock(DataHandlerInterface::class);
         $dataHandler->shouldReceive('setData')
             ->with($qaForm)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $qaForm->registerDataHandler($formControlType, $dataHandler);
         $qaForm->setApplicationStep($applicationStep);
@@ -95,7 +98,8 @@ final class QaFormTest extends MockeryTestCase
             ->with($data)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $qaForm->setApplicationStep($applicationStep);
         $qaForm->setDataForRedisplay($data);

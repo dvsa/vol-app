@@ -103,7 +103,7 @@ final class DocumentControllerTest extends MockeryTestCase
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __FILE__];
         $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
-        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once();
+        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
 
         $e = new \Dvsa\Olcs\Api\Domain\Exception\ValidationException(['SCAN_INVALID_MIME' => 'foo']);
         $this->mockCommandHandlerManager->shouldReceive('handleCommand')->once()->andThrow($e);
@@ -120,7 +120,7 @@ final class DocumentControllerTest extends MockeryTestCase
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __FILE__];
         $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
-        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once();
+        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
 
         $e = new \Dvsa\Olcs\Api\Domain\Exception\ValidationException(['SCAN_NOT_FOUND' => 'foo']);
         $this->mockCommandHandlerManager->shouldReceive('handleCommand')->once()->andThrow($e);
@@ -137,8 +137,9 @@ final class DocumentControllerTest extends MockeryTestCase
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __FILE__];
         $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
-        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once();
-        $this->sut->shouldReceive('logError')->with('Error processing scan document', ['FOO' => 'foo'])->once();
+        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
+        $this->sut->shouldReceive('logError')->with('Error processing scan document', ['FOO' => 'foo'])->once()
+            ->andReturnNull();
 
         $e = new \Dvsa\Olcs\Api\Domain\Exception\ValidationException(['FOO' => 'foo']);
         $this->mockCommandHandlerManager->shouldReceive('handleCommand')->once()->andThrow($e);
@@ -155,8 +156,9 @@ final class DocumentControllerTest extends MockeryTestCase
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __FILE__];
         $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
-        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once();
-        $this->sut->shouldReceive('logError')->with('Error processing scan document', ['message' => 'FOO'])->once();
+        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
+        $this->sut->shouldReceive('logError')->with('Error processing scan document', ['message' => 'FOO'])->once()
+            ->andReturnNull();
 
         $e = new \Exception('FOO');
         $this->mockCommandHandlerManager->shouldReceive('handleCommand')->once()->andThrow($e);
@@ -173,7 +175,7 @@ final class DocumentControllerTest extends MockeryTestCase
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __DIR__  . DIRECTORY_SEPARATOR . 'test.file'];
         $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
-        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once();
+        $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
         $this->sut->shouldNotReceive('logError');
 
         $this->mockCommandHandlerManager->shouldReceive('handleCommand')->once()->andReturnUsing(

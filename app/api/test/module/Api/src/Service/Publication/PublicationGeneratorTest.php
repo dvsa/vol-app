@@ -46,7 +46,7 @@ final class PublicationGeneratorTest extends MockeryTestCase
 
         //  mock context manager
         $mockCtxClass = m::mock()
-            ->shouldReceive('provide')->times(1)->with($expectPub, m::type(ArrayObject::class))
+            ->shouldReceive('provide')->times(1)->with($expectPub, m::type(ArrayObject::class))->andReturnNull()
             ->getMock();
 
         $this->mockCtxMngr->shouldReceive('get')->times(1)->with('unit_CtxCls1')->andReturn($mockCtxClass);
@@ -54,6 +54,7 @@ final class PublicationGeneratorTest extends MockeryTestCase
         //  mock process manager
         $mockProcessClass = m::mock()
             ->shouldReceive('process')->times(1)->with($expectPub, m::type(ImmutableArrayObject::class))
+            ->andReturnNull()
             ->getMock();
 
         $this->mockProcessMngr->shouldReceive('get')->times(1)->with('unit_ProceeeCls1')->andReturn($mockProcessClass);
@@ -90,7 +91,7 @@ final class PublicationGeneratorTest extends MockeryTestCase
 
         //  mock context manager
         $mockCtxClass = m::mock();
-        $mockCtxClass->expects('provide');
+        $mockCtxClass->expects('provide')->andReturnNull();
 
         $this->mockCtxMngr->expects('get')->with('unit_CtxCls1')->andReturn($mockCtxClass);
 

@@ -64,7 +64,8 @@ final class YesNoRadioValidatorTest extends MockeryTestCase
 
         $this->yesContentElement->shouldReceive('setMessages')
             ->with(['qanda.ecmt.restricted-countries.error.select-countries'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertFalse(
             $this->yesNoRadioValidator->isValid($value, $context)

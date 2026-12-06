@@ -49,6 +49,7 @@ final class LicenceTrailersTest extends MockeryTestCase
                     ->shouldReceive('setTable')
                     ->with($mockTable)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
                 )
                 ->once()
@@ -66,6 +67,7 @@ final class LicenceTrailersTest extends MockeryTestCase
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
                 )
                 ->once()
@@ -80,9 +82,11 @@ final class LicenceTrailersTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->saveAndContinue')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form = $this->sut->getForm($mockRequest, $mockTable);

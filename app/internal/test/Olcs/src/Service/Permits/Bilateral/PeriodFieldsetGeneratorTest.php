@@ -89,7 +89,8 @@ final class PeriodFieldsetGeneratorTest extends TestCase
 
         $this->fieldsetPopulatorType2->shouldReceive('populate')
             ->with($periodFieldset, self::PERIOD_FIELDS)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $periodFieldset,

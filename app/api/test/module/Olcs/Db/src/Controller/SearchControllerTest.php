@@ -39,12 +39,12 @@ final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
         );
 
         $mockPluginManager = m::mock(PluginManager::class);
-        $mockPluginManager->expects('setController')->times(3);
+        $mockPluginManager->expects('setController')->times(3)->andReturnNull();
         $mockPluginManager->expects('get')->with('params', null)->times(2)->andReturn($mockParams);
 
         $this->mockSearchService->expects('search')->with('test', ['application'], 1, 10)->andReturn('resultSet');
-        $this->mockSearchService->expects('setSort')->with('someField');
-        $this->mockSearchService->expects('setOrder')->with('desc');
+        $this->mockSearchService->expects('setSort')->with('someField')->andReturnNull();
+        $this->mockSearchService->expects('setOrder')->with('desc')->andReturnNull();
 
         $this->sut->setPluginManager($mockPluginManager);
 

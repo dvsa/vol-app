@@ -61,6 +61,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('changeStatusAndExpiryDate')
             ->with($this->refData[CommunityLicEntity::STATUS_ANNUL], m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockLicence = m::mock()
@@ -88,6 +89,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(
@@ -132,6 +134,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('changeStatusAndExpiryDate')
             ->with($this->refData[CommunityLicEntity::STATUS_ANNUL], m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockLicence = m::mock()
@@ -159,6 +162,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(

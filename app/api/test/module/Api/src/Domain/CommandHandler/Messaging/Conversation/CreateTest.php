@@ -106,7 +106,8 @@ class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap[Repository\Conversation::class]
             ->expects('save')
             ->once()
-            ->with(m::type(Entity\Messaging\MessagingConversation::class));
+            ->with(m::type(Entity\Messaging\MessagingConversation::class))
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Messaging\Message\Create::class,
@@ -179,7 +180,8 @@ class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap[Repository\Conversation::class]
             ->expects('save')
             ->once()
-            ->with(m::type(Entity\Messaging\MessagingConversation::class));
+            ->with(m::type(Entity\Messaging\MessagingConversation::class))
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Messaging\Message\Create::class,

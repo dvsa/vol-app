@@ -49,10 +49,12 @@ final class ApplicationUpdaterTest extends MockeryTestCase
         $applicationCountryUpdater = m::mock(ApplicationCountryUpdater::class);
         $applicationCountryUpdater->shouldReceive('update')
             ->with($irhpApplication, $country1Id, $country1StockId, $country1PermitsRequired)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $applicationCountryUpdater->shouldReceive('update')
             ->with($irhpApplication, $country2Id, $country2StockId, $country2PermitsRequired)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $applicationUpdater = new ApplicationUpdater($applicationCountryUpdater);
         $applicationUpdater->update($irhpApplication, $countries);

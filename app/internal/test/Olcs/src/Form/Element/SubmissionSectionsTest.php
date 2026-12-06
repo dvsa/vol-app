@@ -40,14 +40,14 @@ final class SubmissionSectionsTest extends TestCase
         $sut = new SubmissionSections();
 
         $mockSelect = m::mock(\Laminas\Form\Element\Select::class);
-        $mockSelect->expects('setValue')->with($data['submissionType']);
+        $mockSelect->expects('setValue')->with($data['submissionType'])->andReturnNull();
         $sut->setSubmissionType($mockSelect);
 
         $mockMultiCheckbox = m::mock(\Laminas\Form\Element\MultiCheckbox::class);
-        $mockMultiCheckbox->expects('setValue')->with(m::type('array'));
+        $mockMultiCheckbox->expects('setValue')->with(m::type('array'))->andReturnNull();
         $mockMultiCheckbox->shouldReceive('getValueOptions')
             ->withNoArgs()->andReturn(['operating-centres' => 'Operating centres']);
-        $mockMultiCheckbox->shouldReceive('setValueOptions');
+        $mockMultiCheckbox->shouldReceive('setValueOptions')->andReturnNull();
 
         $sut->setSections($mockMultiCheckbox);
 
@@ -63,7 +63,7 @@ final class SubmissionSectionsTest extends TestCase
         $sut = new SubmissionSections();
 
         $mockSelect = m::mock(\Laminas\Form\Element\Select::class);
-        $mockSelect->shouldReceive('setValue')->once()->with('submission_type_o_bus_reg');
+        $mockSelect->shouldReceive('setValue')->once()->with('submission_type_o_bus_reg')->andReturnNull();
         $sut->setSubmissionType($mockSelect);
 
         $mockMultiCheckbox = m::mock(\Laminas\Form\Element\MultiCheckbox::class);
@@ -81,7 +81,7 @@ final class SubmissionSectionsTest extends TestCase
                 'bus-reg-app-details',
                 'transport-authority-comments',
             ]
-        );
+        )->andReturnNull();
         $sut->setSections($mockMultiCheckbox);
 
         $sut->setValue(['submissionType' => 'submission_type_o_bus_reg']);
@@ -98,12 +98,12 @@ final class SubmissionSectionsTest extends TestCase
         $sut = new SubmissionSections();
 
         $mockSelect = m::mock(\Laminas\Form\Element\Select::class);
-        $mockSelect->expects('setName')->with($name . '[submissionType]');
+        $mockSelect->expects('setName')->with($name . '[submissionType]')->andReturnNull();
 
         $sut->setSubmissionType($mockSelect);
 
         $mockTm = m::mock(\Laminas\Form\Element\Hidden::class);
-        $mockTm->expects('setName')->with($name . '[transportManager]');
+        $mockTm->expects('setName')->with($name . '[transportManager]')->andReturnNull();
         $mockTm->expects('getValue')->withNoArgs()->andReturnNull();
 
         $sut->setTransportManager($mockTm);
@@ -121,14 +121,14 @@ final class SubmissionSectionsTest extends TestCase
                 'outstanding-applications' => 'Outstanding applications'
             ]
         );
-        $mockMultiCheckbox->expects('setValueOptions');
-        $mockMultiCheckbox->expects('setOptions')->with(['label_position' => 'append']);
-        $mockMultiCheckbox->expects('setName')->with($name . '[sections]');
+        $mockMultiCheckbox->expects('setValueOptions')->andReturnNull();
+        $mockMultiCheckbox->expects('setOptions')->with(['label_position' => 'append'])->andReturnNull();
+        $mockMultiCheckbox->expects('setName')->with($name . '[sections]')->andReturnNull();
 
         $sut->setSections($mockMultiCheckbox);
 
         $mockSubmitButton = m::mock(\Laminas\Form\Element\Button::class);
-        $mockSubmitButton->expects('setName')->with($name . '[submissionTypeSubmit]');
+        $mockSubmitButton->expects('setName')->with($name . '[submissionTypeSubmit]')->andReturnNull();
 
         $sut->setSubmissionTypeSubmit($mockSubmitButton);
 
@@ -153,12 +153,12 @@ final class SubmissionSectionsTest extends TestCase
         $sut = new SubmissionSections();
 
         $mockSelect = m::mock(\Laminas\Form\Element\Select::class);
-        $mockSelect->expects('setName')->with($name . '[submissionType]');
+        $mockSelect->expects('setName')->with($name . '[submissionType]')->andReturnNull();
 
         $sut->setSubmissionType($mockSelect);
 
         $mockTm = m::mock(\Laminas\Form\Element\Hidden::class);
-        $mockTm->expects('setName')->with($name . '[transportManager]');
+        $mockTm->expects('setName')->with($name . '[transportManager]')->andReturnNull();
         $mockTm->expects('getValue')->withNoArgs()->andReturn($transportManagerId);
 
         $sut->setTransportManager($mockTm);
@@ -176,14 +176,15 @@ final class SubmissionSectionsTest extends TestCase
             ]
         );
         $mockMultiCheckbox->expects('setValueOptions')
-            ->with(['case-outline' => ['label' => 'Cases', 'selected' => 'selected', 'disabled' => true]]);
-        $mockMultiCheckbox->expects('setOptions')->with(['label_position' => 'append']);
-        $mockMultiCheckbox->expects('setName')->with($name . '[sections]');
+            ->with(['case-outline' => ['label' => 'Cases', 'selected' => 'selected', 'disabled' => true]])
+            ->andReturnNull();
+        $mockMultiCheckbox->expects('setOptions')->with(['label_position' => 'append'])->andReturnNull();
+        $mockMultiCheckbox->expects('setName')->with($name . '[sections]')->andReturnNull();
 
         $sut->setSections($mockMultiCheckbox);
 
         $mockSubmitButton = m::mock(\Laminas\Form\Element\Button::class);
-        $mockSubmitButton->expects('setName')->with($name . '[submissionTypeSubmit]');
+        $mockSubmitButton->expects('setName')->with($name . '[submissionTypeSubmit]')->andReturnNull();
 
         $sut->setSubmissionTypeSubmit($mockSubmitButton);
 

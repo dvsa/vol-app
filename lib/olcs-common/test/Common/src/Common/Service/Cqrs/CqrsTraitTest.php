@@ -55,7 +55,9 @@ final class CqrsTraitTest extends MockeryTestCase
 
         $this->mockFlashMsngr
             ->shouldReceive('addErrorMessage')->once()->with('DEBUG: Error decoding json response: EXPECT_BODY')
-            ->shouldReceive('addErrorMessage')->times(2)->with(m::anyOf('DEBUG: EXPECT', 'DEBUG: EXPECT2'));
+            ->andReturnNull()
+            ->shouldReceive('addErrorMessage')->times(2)->with(m::anyOf('DEBUG: EXPECT', 'DEBUG: EXPECT2'))
+            ->andReturnNull();
 
         $this->mockCqrsResp
             ->shouldReceive('getStatusCode')->withNoArgs()->once()->andReturn(200)

@@ -19,7 +19,7 @@ final class EbsrPackFactoryTest extends MockeryTestCase
     public function testInvoke(): void
     {
         $mockValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
-        $mockValidator->expects('setOptions')->with(['mimeType' => 'application/zip']);
+        $mockValidator->expects('setOptions')->with(['mimeType' => 'application/zip'])->andReturnNull();
         $mockSL = m::mock(ContainerInterface::class);
         $mockSL->shouldReceive('get->get')->andReturn($mockValidator);
 

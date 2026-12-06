@@ -42,7 +42,8 @@ final class WarningAdderTest extends MockeryTestCase
         $htmlAdder = m::mock(HtmlAdder::class);
         $htmlAdder->shouldReceive('add')
             ->with($fieldset, self::ELEMENT_NAME, $warningMarkup, self::PRIORITY)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $warningAdder = new WarningAdder($partial, $htmlAdder);
         $warningAdder->add($fieldset, self::WARNING_KEY, self::PRIORITY, self::ELEMENT_NAME);

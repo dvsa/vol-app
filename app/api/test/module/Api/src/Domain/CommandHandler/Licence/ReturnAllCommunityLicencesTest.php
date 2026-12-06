@@ -60,7 +60,8 @@ final class ReturnAllCommunityLicencesTest extends AbstractCommandHandlerTestCas
 
         $this->repoMap['CommunityLic']->shouldReceive('expireAllForLicence')
             ->with(608, CommunityLic::STATUS_RETURNDED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Licence\UpdateTotalCommunityLicences::class,

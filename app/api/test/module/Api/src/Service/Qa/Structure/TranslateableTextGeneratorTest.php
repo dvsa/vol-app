@@ -96,11 +96,13 @@ final class TranslateableTextGeneratorTest extends MockeryTestCase
         $this->translateableText->shouldReceive('addParameter')
             ->with($translateableTextParameter1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->translateableText->shouldReceive('addParameter')
             ->with($translateableTextParameter2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->translateableText,

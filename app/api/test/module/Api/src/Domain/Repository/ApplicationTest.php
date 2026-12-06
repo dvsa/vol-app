@@ -63,7 +63,7 @@ final class ApplicationTest extends RepositoryTestCase
     {
         $entity = m::mock(Entity::class);
 
-        $this->em->expects('lock')->with($entity, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($entity, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->sut->lock($entity, 1);
 
@@ -88,8 +88,8 @@ final class ApplicationTest extends RepositoryTestCase
     {
         $entity = m::mock(Entity::class);
 
-        $this->em->expects($expectedEmCall)->with($entity);
-        $this->em->expects('flush')->withNoArgs();
+        $this->em->expects($expectedEmCall)->with($entity)->andReturnNull();
+        $this->em->expects('flush')->withNoArgs()->andReturnNull();
 
         $this->sut->{$method}($entity);
 
@@ -128,7 +128,7 @@ final class ApplicationTest extends RepositoryTestCase
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->assertSame($result, $this->sut->fetchUsingId($query, Query::HYDRATE_OBJECT, 1));
 

@@ -20,7 +20,7 @@ final class PaginateTest extends QueryPartialTestCase
     public function testModifyQuery(mixed $page, mixed $limit, mixed $expect): void
     {
         foreach ($expect as $method => $value) {
-            $this->qb->shouldReceive($method)->once()->with($value);
+            $this->qb->shouldReceive($method)->once()->with($value)->andReturnSelf();
         }
 
         $this->sut->modifyQuery($this->qb, [$page, $limit]);

@@ -152,10 +152,12 @@ final class BusServiceControllerTest extends MockeryTestCase
         $mockFieldset = m::mock(\Laminas\Form\Element::class);
         $mockFieldset->shouldReceive('remove')
             ->times($opNotifiedLaPteRemoved ? 1 : 0)
-            ->with('opNotifiedLaPte');
+            ->with('opNotifiedLaPte')
+            ->andReturnNull();
         $mockFieldset->shouldReceive('remove')
             ->times($laShortNoteRemoved ? 1 : 0)
-            ->with('laShortNote');
+            ->with('laShortNote')
+            ->andReturnNull();
 
         $mockTimetableFieldset = m::mock(\Laminas\Form\Fieldset::class);
         $mockTimetableFieldset->shouldReceive('remove')
@@ -175,7 +177,8 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->andReturn($mockTimetableFieldset);
         $mockForm->shouldReceive('setOption')
             ->times($readonly ? 1 : 0)
-            ->with('readonly', true);
+            ->with('readonly', true)
+            ->andReturnNull();
 
         $result = $this->sut->alterFormForEdit($mockForm, []);
 

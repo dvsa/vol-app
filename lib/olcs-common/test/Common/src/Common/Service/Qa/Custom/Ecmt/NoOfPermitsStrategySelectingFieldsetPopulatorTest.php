@@ -58,7 +58,8 @@ final class NoOfPermitsStrategySelectingFieldsetPopulatorTest extends MockeryTes
 
         $this->singleEmissionsCategoryFieldsetPopulator->shouldReceive('populate')
             ->with($this->form, $this->fieldset, $options)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsStrategySelectingFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }
@@ -80,7 +81,8 @@ final class NoOfPermitsStrategySelectingFieldsetPopulatorTest extends MockeryTes
 
         $this->multipleEmissionsCategoryFieldsetPopulator->shouldReceive('populate')
             ->with($this->form, $this->fieldset, $options)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsStrategySelectingFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }

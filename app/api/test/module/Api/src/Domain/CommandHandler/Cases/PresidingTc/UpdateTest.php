@@ -45,7 +45,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->expects('fetchUsingId')
             ->andReturn($entity);
 
-        $entity->expects('update');
+        $entity->expects('update')->andReturnNull();
 
         $entity->shouldReceive('getId')->withNoArgs()->twice()->andReturn(3);
 

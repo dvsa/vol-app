@@ -47,11 +47,11 @@ final class LicenceBusinessTypeTest extends MockeryTestCase
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
-        $formActions->shouldReceive('add')->once()->with(m::type(BackToLicenceActionLink::class));
+        $formActions->shouldReceive('add')->once()->with(m::type(BackToLicenceActionLink::class))->andReturnNull();
 
         $mockForm = m::mock(Form::class);
         $mockForm->expects('get')->with('data')
@@ -72,23 +72,28 @@ final class LicenceBusinessTypeTest extends MockeryTestCase
             ->shouldReceive('lockElement')
             ->once()
             ->with($mockElement, 'business-type.locked')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($mockForm, 'data->type')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockLicence = m::mock(Form::class);
         $mockLicence->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->guidanceHelper
                     ->shouldReceive('append')
                     ->with('business-type.locked.message')
-                    ->once();
+                    ->once()
+                    ->andReturnNull();
 
         $this->fsm->setService('lva-licence', $mockLicence);
 

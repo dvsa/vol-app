@@ -32,7 +32,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithViewModelReturnsViewModel(): void
     {
-        $this->sut->expects('attachCurrentMessages')->withNoArgs();
+        $this->sut->expects('attachCurrentMessages')->withNoArgs()->andReturnNull();
 
         $view = new \Laminas\View\Model\ViewModel();
 
@@ -44,7 +44,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithNormalRequest(): void
     {
-        $this->sut->expects('attachCurrentMessages')->withNoArgs()
+        $this->sut->expects('attachCurrentMessages')->withNoArgs()->andReturnNull()
             ->shouldReceive('getRequest')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
@@ -98,7 +98,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithXmlHttpRequest(): void
     {
-        $this->sut->expects('attachCurrentMessages')->withNoArgs()
+        $this->sut->expects('attachCurrentMessages')->withNoArgs()->andReturnNull()
             ->shouldReceive('getRequest')->withNoArgs()->once()
             ->andReturn(
                 m::mock()

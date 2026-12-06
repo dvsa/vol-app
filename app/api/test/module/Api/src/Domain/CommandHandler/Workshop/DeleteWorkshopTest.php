@@ -71,11 +71,13 @@ final class DeleteWorkshopTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Address']->shouldReceive('delete')
                                  ->once()
-                                 ->with($address1);
+                                 ->with($address1)
+                                 ->andReturnNull();
         $this->repoMap['Address']->shouldReceive('refresh')
                                  ->once()
-                                 ->with($address1);
-        $this->repoMap['ContactDetails']->expects('delete')->with($contactDetails1);
+                                 ->with($address1)
+                                 ->andReturnNull();
+        $this->repoMap['ContactDetails']->expects('delete')->with($contactDetails1)->andReturnNull();
 
         $this->repoMap['Workshop']->shouldReceive('fetchById')
             ->with(111)
@@ -88,22 +90,28 @@ final class DeleteWorkshopTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($workshopEntity1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($workshopEntity2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($workshopEntity1, EventHistoryTypeEntity::EVENT_CODE_DELETE_SAFETY_INSPECTOR)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('create')
             ->with($workshopEntity2, EventHistoryTypeEntity::EVENT_CODE_DELETE_SAFETY_INSPECTOR)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('create')
             ->with($contactDetails1, EventHistoryTypeEntity::EVENT_CODE_DELETE_SAFETY_INSPECTOR, null, $licence1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('create')
             ->with($address1, EventHistoryTypeEntity::EVENT_CODE_DELETE_SAFETY_INSPECTOR, null, $licence1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

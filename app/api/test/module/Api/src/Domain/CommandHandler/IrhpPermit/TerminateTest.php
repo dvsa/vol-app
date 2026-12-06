@@ -89,12 +89,14 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
 
         $permit->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_TERMINATED])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermit']
             ->shouldReceive('save')
             ->with($permit)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $permit->shouldReceive('getIrhpPermitApplication->getIrhpApplication->canBeExpired')
             ->andReturn(false);
@@ -127,12 +129,14 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
 
         $permit->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_TERMINATED])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermit']
             ->shouldReceive('save')
             ->with($permit)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $appId = 1;
         $application = m::mock(IrhpApplication::class);

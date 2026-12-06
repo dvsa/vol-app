@@ -43,7 +43,8 @@ final class HtmlAdderTest extends MockeryTestCase
 
         $this->fieldset->shouldReceive('add')
             ->with(self::EXPECTED_PARAMS, $expectedFlags)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $htmlAdder = new HtmlAdder();
         $htmlAdder->add($this->fieldset, self::ELEMENT_NAME, self::MARKUP);
@@ -57,7 +58,8 @@ final class HtmlAdderTest extends MockeryTestCase
 
         $this->fieldset->shouldReceive('add')
             ->with(self::EXPECTED_PARAMS, $expectedFlags)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $htmlAdder = new HtmlAdder();
         $htmlAdder->add($this->fieldset, self::ELEMENT_NAME, self::MARKUP, $priority);

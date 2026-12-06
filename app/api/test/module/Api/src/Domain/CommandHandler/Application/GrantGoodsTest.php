@@ -80,7 +80,8 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateGrantFee');
@@ -122,7 +123,7 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setIsVariation(true);
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $this->expectedSideEffectAsSystemUser(
             \Dvsa\Olcs\Api\Domain\Command\Application\CloseTexTask::class,
@@ -197,7 +198,8 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateGrantFee');

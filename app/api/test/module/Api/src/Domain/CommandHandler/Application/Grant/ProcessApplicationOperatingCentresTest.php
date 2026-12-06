@@ -68,7 +68,8 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('addOperatingCentres')->with(m::type(LicenceOperatingCentre::class))->once();
+        $licence->shouldReceive('addOperatingCentres')->with(m::type(LicenceOperatingCentre::class))->once()
+            ->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
@@ -80,7 +81,8 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ->andReturn($application);
 
         $this->repoMap['ApplicationOperatingCentre']->expects('save')
-            ->with($aoc);
+            ->with($aoc)
+            ->andReturnNull();
 
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('save')
             ->once()
@@ -143,6 +145,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
 
         $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
+            ->andReturnNull()
             ->shouldReceive('findCorrespondingLoc')
             ->once()
             ->with($aoc, $licence)
@@ -207,6 +210,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
 
         $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
+            ->andReturnNull()
             ->shouldReceive('findCorrespondingLoc')
             ->once()
             ->with($aoc, $licence)
@@ -264,6 +268,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
 
         $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
+            ->andReturnNull()
             ->shouldReceive('findCorrespondingLoc')
             ->once()
             ->with($aoc, $licence)
@@ -271,7 +276,8 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
 
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($loc);
+            ->with($loc)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\OperatingCentre\DeleteConditionUndertakings::class,
@@ -334,6 +340,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
 
         $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
+            ->andReturnNull()
             ->shouldReceive('findCorrespondingLoc')
             ->once()
             ->with($aoc, $licence)

@@ -79,7 +79,7 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
 
         $consultant->expects('agreeTermsAndConditions')->withNoArgs();
 
-        $this->repoMap['User']->expects('save')->with($consultant);
+        $this->repoMap['User']->expects('save')->with($consultant)->andReturnNull();
 
         $mockRole = m::mock(Role::class);
         $this->repoMap['Role']->expects('fetchByRole')->with(Role::ROLE_OPERATOR_TC)->andReturn($mockRole);

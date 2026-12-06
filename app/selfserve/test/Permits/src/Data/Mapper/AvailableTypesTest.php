@@ -28,7 +28,8 @@ final class AvailableTypesTest extends TestCase
             ->andReturnSelf()
             ->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $availableTypes = new AvailableTypes();
 

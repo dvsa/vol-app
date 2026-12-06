@@ -360,7 +360,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $request->getQuery()->fromArray($query);
 
         $placeholder = m::mock(Placeholder::class);
-        $placeholder->expects('setPlaceholder')->with('contentTitle', 'Create Letter');
+        $placeholder->expects('setPlaceholder')->with('contentTitle', 'Create Letter')->andReturnNull();
 
         $viewBuilder = m::mock(ViewBuilder::class);
         $viewBuilder->expects('buildView')->andReturnUsing(fn(ViewModel $view) => $view);
@@ -1488,9 +1488,9 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     private function sutShowing(array $letter, array $query): Sut
     {
         $flash = m::mock(FlashMessengerHelperService::class);
-        $flash->shouldReceive('clearCurrentMessagesFromContainer')->withNoArgs();
+        $flash->shouldReceive('clearCurrentMessagesFromContainer')->withNoArgs()->andReturnNull();
         $navigationPage = m::mock();
-        $navigationPage->expects('setActive')->withNoArgs();
+        $navigationPage->expects('setActive')->withNoArgs()->andReturnNull();
         $navigation = m::mock(Navigation::class);
         $navigation->expects('findOneBy')->andReturn($navigationPage);
 
@@ -1505,7 +1505,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $params->shouldReceive('fromQuery')
             ->andReturnUsing(static fn (string $name, mixed $default = null): mixed => $query[$name] ?? $default);
         $placeholder = m::mock(Placeholder::class);
-        $placeholder->expects('setPlaceholder');
+        $placeholder->expects('setPlaceholder')->andReturnNull();
         $viewBuilder = m::mock(ViewBuilder::class);
         $viewBuilder->expects('buildView')->andReturnUsing(static fn (ViewModel $view): ViewModel => $view);
 

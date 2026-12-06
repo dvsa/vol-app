@@ -93,8 +93,8 @@ final class AbstractVersionedRepositoryTest extends RepositoryTestCase
     public function testSaveMakesANewVersionWhenAFieldIsClearedBackToEmpty(): void
     {
         $this->setUpSut(LetterIssue::class);
-        $this->em->shouldReceive('persist')->twice();
-        $this->em->shouldReceive('flush')->withNoArgs()->once();
+        $this->em->shouldReceive('persist')->twice()->andReturnNull();
+        $this->em->shouldReceive('flush')->withNoArgs()->once()->andReturnNull();
 
         $goodsVersion = new LetterIssueVersion();
         $goodsVersion->setHeading('Adverts');

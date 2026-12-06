@@ -62,7 +62,8 @@ final class UpdateNoFurtherActionTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TmCaseDecision']->shouldReceive('save')
             ->once()
-            ->with(m::type(TmCaseDecisionEntity::class));
+            ->with(m::type(TmCaseDecisionEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

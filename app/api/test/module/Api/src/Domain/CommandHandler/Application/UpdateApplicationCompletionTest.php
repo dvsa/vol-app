@@ -153,7 +153,8 @@ final class UpdateApplicationCompletionTest extends AbstractCommandHandlerTestCa
         );
 
         if ($expectResetSignature) {
-            $this->repoMap['DigitalSignature']->shouldReceive('delete')->with($digitalSignature)->once();
+            $this->repoMap['DigitalSignature']->shouldReceive('delete')->with($digitalSignature)->once()
+                ->andReturnNull();
         }
 
         $this->sut->handleCommand($command);

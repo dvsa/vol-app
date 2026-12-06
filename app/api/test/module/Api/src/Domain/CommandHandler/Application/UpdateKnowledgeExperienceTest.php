@@ -38,12 +38,14 @@ final class UpdateKnowledgeExperienceTest extends AbstractCommandHandlerTestCase
         $application
             ->shouldReceive('setKnowledgeExperienceEvidenceUploaded')
             ->with((string) ApplicationEntity::FINANCIAL_EVIDENCE_UPLOADED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $application
             ->shouldReceive('setKnowledgeExperienceOlat')
             ->with('N')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Application']
             ->shouldReceive('fetchById')
@@ -53,6 +55,7 @@ final class UpdateKnowledgeExperienceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $updateData = [

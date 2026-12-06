@@ -74,7 +74,8 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
             'subject' => '[ Maintenance Inspection ] REQUEST=23457,STATUS=U',
         ];
 
-        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
+        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request')
+            ->andReturnNull();
 
         $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
@@ -98,7 +99,7 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
         $this->expectedSideEffectThrowsException(UpdateInspectionRequest::class, $data, new \RuntimeException());
 
         // should only delete on success
-        $this->mockedSmServices['ImapService']->shouldReceive('removeMessage')->once()->with(4355);
+        $this->mockedSmServices['ImapService']->shouldReceive('removeMessage')->once()->with(4355)->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create([]));
     }
@@ -108,7 +109,8 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
         $emails = [1 => '4355'];
         $email1 = ['error'];
 
-        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
+        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request')
+            ->andReturnNull();
 
         $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
@@ -129,7 +131,8 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
         $emails = [1 => '4355'];
         $email1 = ['subject' => 'spam!'];
 
-        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
+        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request')
+            ->andReturnNull();
 
         $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
@@ -150,7 +153,8 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
         // stub data
         $emails = [];
 
-        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
+        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request')
+            ->andReturnNull();
 
         $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
@@ -164,7 +168,8 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
         $emails = [1 => '4355'];
         $email1 = ['subject' => '[ Maintenance Inspection ] REQUEST=23456,STATUS=S',];
 
-        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
+        $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request')
+            ->andReturnNull();
 
         $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()

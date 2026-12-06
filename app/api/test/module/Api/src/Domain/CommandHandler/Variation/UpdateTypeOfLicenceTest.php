@@ -371,7 +371,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result2 = new Result();
         $result2->addMessage('fee 222 cancelled');
@@ -516,7 +517,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result2 = new Result();
         $result2->addMessage('fee 222 cancelled');
@@ -628,22 +630,26 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('delete')
             ->with($aoc1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($aoc2)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->withArgs(function ($aoc) use ($application) {
                 $this->assertEquals(ApplicationOperatingCentreEntity::ACTION_DELETE, $aoc->getAction());
                 $this->assertSame($application, $aoc->getApplication());
                 return true;
             })
-            ->times(2);
+            ->times(2)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletion::class,

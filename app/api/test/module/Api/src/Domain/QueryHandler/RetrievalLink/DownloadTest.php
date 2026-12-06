@@ -55,7 +55,7 @@ final class DownloadTest extends QueryHandlerTestCase
         $member->expects('getDocument')->withNoArgs()->andReturn($document);
 
         $this->repoMap['RetrievalLinkDocument']->shouldReceive('fetchByMemberRef')->with('mref')->once()->andReturn($member);
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
         $this->mockedSmServices['FileUploader']->shouldReceive('presignedGetUrl')
             ->with('documents/x.rtf', 300)->once()->andReturn('https://s3.example/presigned');
 

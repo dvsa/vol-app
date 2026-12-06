@@ -74,7 +74,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $task->expects('getActionDate')->withNoArgs()
             ->andReturn('01-05-2005')
             ->shouldReceive('setActionDate')
-            ->with($data['unfitnessStartDate'])->once()
+            ->with($data['unfitnessStartDate'])->once()->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($taskId);
 
@@ -107,11 +107,12 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
             ->with($case, $transportManager, SubCategory::TM_SUB_CATEGORY_DECLARED_UNFIT)
             ->andReturn($task)
             ->shouldReceive('save')
-            ->with($task)->once();
+            ->with($task)->once()->andReturnNull();
 
         $this->repoMap['TmCaseDecision']->shouldReceive('save')
             ->once()
-            ->with(m::type(TmCaseDecisionEntity::class));
+            ->with(m::type(TmCaseDecisionEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

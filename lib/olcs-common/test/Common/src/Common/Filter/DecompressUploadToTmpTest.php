@@ -30,13 +30,13 @@ final class DecompressUploadToTmpTest extends MockeryTestCase
         }
 
         $mockFilter = m::mock(\Laminas\Filter\Decompress::class);
-        $mockFilter->expects('filter')->with($filename);
+        $mockFilter->expects('filter')->with($filename)->andReturnNull();
         $mockFilter->expects('getAdapterOptions')->withNoArgs()->andReturn(['target' => '']);
-        $mockFilter->expects('setAdapterOptions')->with(['target' => $extractDir]);
+        $mockFilter->expects('setAdapterOptions')->with(['target' => $extractDir])->andReturnNull();
 
         $mockFileSystem = m::mock(\Common\Filesystem\Filesystem::class);
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
-        $mockFileSystem->expects('remove')->with($extractDir);
+        $mockFileSystem->expects('remove')->with($extractDir)->andReturnNull();
 
         $sut = new DecompressUploadToTmp();
         $sut->setDecompressFilter($mockFilter);

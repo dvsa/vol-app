@@ -62,7 +62,8 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['LetterInstanceTodo']->shouldReceive('save')
             ->with($entity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -90,7 +91,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
         ]);
 
         $this->repoMap['LetterInstanceTodo']->shouldReceive('fetchUsingId')->once()->andReturn($entity);
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
 
@@ -138,7 +139,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     {
         $letter = $this->letterWithStatus(\Dvsa\Olcs\Api\Entity\Letter\LetterInstance::STATUS_READY);
         $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')->andReturn($this->todoOn($letter));
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 42, 'editedDescription' => self::editorJson('New wording'), 'version' => 1]));
 
@@ -150,7 +151,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     {
         $letter = $this->letterWithStatus(\Dvsa\Olcs\Api\Entity\Letter\LetterInstance::STATUS_READY);
         $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')->andReturn($this->todoOn($letter));
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 42, 'editedDescription' => self::editorJson('Standing wording', 7), 'version' => 1]));
 

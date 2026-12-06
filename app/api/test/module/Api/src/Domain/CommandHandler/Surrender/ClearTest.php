@@ -37,7 +37,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
 
         foreach ($this->surrenderProperties() as $property => $value) {
             $method = 'set' . $property;
-            $surrenderEntity->shouldReceive($method)->with($value)->once();
+            $surrenderEntity->shouldReceive($method)->with($value)->once()->andReturnNull();
         }
 
         $this->repoMap['Surrender']
@@ -48,7 +48,8 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Surrender']
             ->shouldReceive('save')
             ->with($surrenderEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = ClearCommand::create(['id' => 111]);
         $result = $this->sut->handleCommand($command);

@@ -32,7 +32,7 @@ final class QueryTest extends MockeryTestCase
         ];
 
         $uri = m::mock(HttpUri::class);
-        $uri->expects('setQuery')->with($mergedParams);
+        $uri->expects('setQuery')->with($mergedParams)->andReturnNull();
         $options = ['uri' => $uri];
 
         $sut = new Query(Request::METHOD_GET, $defaults);

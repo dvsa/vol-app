@@ -199,7 +199,8 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             )
             ->shouldReceive('delete')
             ->once()
-            ->with($orgPersonRecord);
+            ->with($orgPersonRecord)
+            ->andReturnNull();
 
         $this->expectCreatePostGrantTasks();
 
@@ -256,7 +257,8 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             ->andReturn($orgPersonRecords)
             ->shouldReceive('delete')
             ->once()
-            ->with($orgPersonRecord);
+            ->with($orgPersonRecord)
+            ->andReturnNull();
 
         $this->expectCreatePostGrantTasks();
 

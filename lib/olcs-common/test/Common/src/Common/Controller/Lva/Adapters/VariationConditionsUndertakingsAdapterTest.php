@@ -34,7 +34,8 @@ final class VariationConditionsUndertakingsAdapterTest extends MockeryTestCase
         $this->container->expects('get')->with(ScriptFactory::class)->andReturn($mockScript);
 
         $mockScript->expects('loadFile')
-            ->with('lva-crud-delta');
+            ->with('lva-crud-delta')
+            ->andReturnNull();
 
         $this->sut->attachMainScripts();
     }

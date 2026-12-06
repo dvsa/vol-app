@@ -95,7 +95,7 @@ final class ElasticSearchTest extends MockeryTestCase
     public function testProcessSearchData(): void
     {
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with(m::type('array'))->twice();
+        $mockForm->shouldReceive('setData')->with(m::type('array'))->twice()->andReturnNull();
         $mockForm->expects('getObject')->withNoArgs()->andReturn($this->getMockSearchObjectArray());
         $mockForm->expects('isValid')->withNoArgs()->andReturn(true);
         $mockForm->expects('getData')->withNoArgs()->andReturn(['index' => 'SEARCHINDEX']);
@@ -132,8 +132,8 @@ final class ElasticSearchTest extends MockeryTestCase
         $mockForm->expects('setAttribute')->with(
             'action',
             m::type('string')
-        );
-        $mockForm->expects('setData')->with(['index' => 'SEARCHINDEX', 'search' => 'foo']);
+        )->andReturnNull();
+        $mockForm->expects('setData')->with(['index' => 'SEARCHINDEX', 'search' => 'foo'])->andReturnNull();
 
         $mockContainer = m::mock(Container::class);
         $mockContainer->expects('getValue')->withNoArgs()->andReturn($mockForm);
@@ -154,8 +154,8 @@ final class ElasticSearchTest extends MockeryTestCase
         $mockForm->expects('setAttribute')->with(
             'action',
             m::type('string')
-        );
-        $mockForm->shouldReceive('setData')->times(4);
+        )->andReturnNull();
+        $mockForm->shouldReceive('setData')->times(4)->andReturnNull();
         $mockForm->expects('isValid')->withNoArgs()->andReturn(true);
         $mockForm->expects('getData')->withNoArgs()->andReturn(['index' => 'SEARCHINDEX']);
 
@@ -204,7 +204,7 @@ final class ElasticSearchTest extends MockeryTestCase
 
         $mockNavigationService = m::mock(Search::class);
         $mockNavigationService->expects('findOneBy')->with('id', 'home')->andReturnSelf();
-        $mockNavigationService->expects('setActive')->withNoArgs();
+        $mockNavigationService->expects('setActive')->withNoArgs()->andReturnNull();
         $plugin->setNavigationService($mockNavigationService);
 
         $this->assertTrue($plugin->setNavigationCurrentLocation());

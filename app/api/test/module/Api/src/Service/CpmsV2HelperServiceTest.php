@@ -1397,7 +1397,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $fee
             ->shouldReceive('getFeeTransactionsForRefund')->withNoArgs()->twice()
             ->andReturn([$ft])
-            ->shouldReceive('getOrganisation')->withNoArgs()->once()
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(101)
             ->shouldReceive('isBalancingFee')->withNoArgs()->once()
@@ -2160,9 +2160,11 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->shouldReceive('setClientId')
             ->with('client_id' . ($isNi ? '_ni' : ''))
             ->times($times)
+            ->andReturnNull()
             ->shouldReceive('setClientSecret')
             ->with('client_secret' . ($isNi ? '_ni' : ''))
             ->times($times)
+            ->andReturnNull()
             ->getMock();
 
         $this->cpmsClient

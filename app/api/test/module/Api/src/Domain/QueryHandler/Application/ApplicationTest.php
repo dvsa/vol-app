@@ -141,6 +141,7 @@ final class ApplicationTest extends QueryHandlerTestCase
             ->shouldReceive('handleCommand')
             ->with(UpdateApplicationCompletionCmd::class)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleQuery($query);

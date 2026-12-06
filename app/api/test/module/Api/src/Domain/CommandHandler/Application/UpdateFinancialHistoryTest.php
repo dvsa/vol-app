@@ -43,6 +43,7 @@ final class UpdateFinancialHistoryTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateFinancialHistory')
             ->with('Y', 'Y', 'Y', 'Y', 'Y', str_repeat('X', 200), '1')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -52,6 +53,7 @@ final class UpdateFinancialHistoryTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $data = [

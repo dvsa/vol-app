@@ -63,19 +63,24 @@ final class CheckboxFieldsetPopulatorTest extends MockeryTestCase
         $checkbox = m::mock(SingleCheckbox::class);
         $checkbox->shouldReceive('setAttributes')
             ->with($expectedCheckboxAttributes)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $checkbox->shouldReceive('setLabel')
             ->with($translatedLabel)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $checkbox->shouldReceive('setLabelAttributes')
             ->with(['class' => 'form-control form-control--checkbox form-control--advanced'])
-            ->once();
+            ->once()
+            ->andReturnNull();
         $checkbox->shouldReceive('setOptions')
             ->with($expectedCheckboxOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $checkbox->shouldReceive('setChecked')
             ->with($checked)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $checkboxFactory = m::mock(CheckboxFactory::class);
         $checkboxFactory->shouldReceive('create')->with('qaElement')
@@ -93,7 +98,8 @@ final class CheckboxFieldsetPopulatorTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('add')
             ->with($checkbox)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 

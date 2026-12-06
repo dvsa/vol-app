@@ -65,7 +65,8 @@ final class IrhpCandidatePermitsCreatorTest extends MockeryTestCase
 
         $this->scoringCandidatePermitsCreator->shouldReceive('create')
             ->with($irhpPermitApplication, $requiredEuro5, $requiredEuro6)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->irhpCandidatePermitsCreator->createIfRequired($this->irhpApplication);
     }
@@ -78,7 +79,8 @@ final class IrhpCandidatePermitsCreatorTest extends MockeryTestCase
 
         $this->apggCandidatePermitsCreator->shouldReceive('create')
             ->with($this->irhpApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->irhpCandidatePermitsCreator->createIfRequired($this->irhpApplication);
     }

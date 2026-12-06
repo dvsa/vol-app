@@ -26,7 +26,7 @@ final class DocTemplateSearchViewTest extends RepositoryTestCase
         $this->sut->expects('fetchPaginatedList')
             ->with($qb, Query::HYDRATE_ARRAY)
             ->andReturn(['foo' => 'bar']);
-        $this->sut->expects('buildDefaultListQuery');
+        $this->sut->expects('buildDefaultListQuery')->andReturnNull();
 
         $this->assertSame(['foo' => 'bar'], $this->sut->fetchList(FullDocTemplateList::create($data)));
 

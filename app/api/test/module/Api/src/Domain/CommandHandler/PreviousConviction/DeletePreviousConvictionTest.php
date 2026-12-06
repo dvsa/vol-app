@@ -46,7 +46,8 @@ final class DeletePreviousConvictionTest extends AbstractCommandHandlerTestCase
             ->times(3)
             ->andReturn(m::mock(PreviousConvictionEntity::class))
             ->shouldReceive('delete')
-            ->times(3);
+            ->times(3)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

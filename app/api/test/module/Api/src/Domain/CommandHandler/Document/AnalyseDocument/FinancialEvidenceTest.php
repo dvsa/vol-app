@@ -181,7 +181,7 @@ final class FinancialEvidenceTest extends TestCase
 
         $this->expectPendingRowCreatedFor([222]);
 
-        $this->eventBridgeClient->shouldReceive('putEvents')->once();
+        $this->eventBridgeClient->shouldReceive('putEvents')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(
             AnalyseFinancialEvidence::create(['application' => self::APPLICATION_ID])
@@ -245,7 +245,7 @@ final class FinancialEvidenceTest extends TestCase
             ->with([999], m::type(\DateTimeInterface::class))->once()->andReturn([]);
         $this->expectPendingRowCreatedFor([999]);
 
-        $this->eventBridgeClient->shouldReceive('putEvents')->once();
+        $this->eventBridgeClient->shouldReceive('putEvents')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(AnalyseFinancialEvidence::create([
             'application' => self::APPLICATION_ID,

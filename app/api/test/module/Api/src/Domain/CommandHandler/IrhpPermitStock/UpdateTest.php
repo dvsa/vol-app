@@ -98,7 +98,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitStock']
             ->shouldReceive('save')
             ->once()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -162,7 +163,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitStock']
             ->shouldReceive('save')
             ->once()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

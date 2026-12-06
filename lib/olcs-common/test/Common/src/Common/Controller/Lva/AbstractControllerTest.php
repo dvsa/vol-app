@@ -38,7 +38,7 @@ class AbstractControllerTest extends MockeryTestCase
         $allowed = !$toggleAware || $enabled;
         if ($allowed) {
             $view = new ViewModel();
-            $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once();
+            $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once()->andReturnNull();
             $sut->shouldReceive('indexAction')->withNoArgs()->once()->andReturn($view);
             $sut->shouldNotReceive('notFoundAction');
             if (!$skipPreDispatch) {
@@ -88,7 +88,7 @@ class AbstractControllerTest extends MockeryTestCase
         $redirect = new Response();
         $redirect->setStatusCode(302);
         $sut->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturnTrue();
-        $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once();
+        $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once()->andReturnNull();
         $sut->shouldReceive('preDispatch')->withNoArgs()->once()->andReturn($redirect);
         $sut->shouldNotReceive('indexAction');
 

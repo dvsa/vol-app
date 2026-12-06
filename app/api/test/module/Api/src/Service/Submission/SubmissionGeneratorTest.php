@@ -76,7 +76,7 @@ final class SubmissionGeneratorTest extends MockeryTestCase
 
         /** @var SectionGeneratorPluginManager | m\MockInterface $mockSectionGeneratorPluginManager */
         $mockSectionGeneratorPluginManager = m::mock(SectionGeneratorPluginManager::class)
-        ->shouldReceive('setRepos')->with([])->twice()
+        ->shouldReceive('setRepos')->with([])->twice()->andReturnNull()
         ->getMock();
 
         /** @var SubmissionEntity | m\MockInterface $mockSubmission */
@@ -151,7 +151,7 @@ final class SubmissionGeneratorTest extends MockeryTestCase
             ->shouldReceive('generateSection')
             ->with($mockCase)->twice()
             ->andReturn('foo')
-            ->shouldReceive('setRepos')->with([])->twice();
+            ->shouldReceive('setRepos')->with([])->twice()->andReturnNull();
 
         /** @var SubmissionEntity | m\MockInterface $mockSubmission */
         $mockSubmission = m::mock(SubmissionEntity::class)->makePartial();
@@ -160,7 +160,7 @@ final class SubmissionGeneratorTest extends MockeryTestCase
             ->shouldReceive('getCase')->withNoArgs()->times(3)->andReturn($mockCase)
             ->shouldReceive('getDataSnapshot')
             ->withNoArgs()->once()->andReturn('{"section6":"unit_FromSnapshot", "people":"unitT"}')
-            ->shouldReceive('setDataSnapshot')->once()->with(json_encode($expectSections));
+            ->shouldReceive('setDataSnapshot')->once()->with(json_encode($expectSections))->andReturnNull();
 
         $sections = [];
 
@@ -194,7 +194,7 @@ final class SubmissionGeneratorTest extends MockeryTestCase
         $mockSerctionGenPluginMngr = m::mock(SectionGeneratorPluginManager::class)
             ->shouldReceive('get')->once()->with($sectionId)->andReturnSelf()
             ->shouldReceive('generateSection')->with($mockCase)->once()->andReturn($data)
-            ->shouldReceive('setRepos')->with([])->once()
+            ->shouldReceive('setRepos')->with([])->once()->andReturnNull()
             ->getMock();
 
         $sut = new SubmissionGenerator([], $mockSerctionGenPluginMngr);

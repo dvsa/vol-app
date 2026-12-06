@@ -55,11 +55,13 @@ final class RefDataSourceTest extends MockeryTestCase
         $optionList->shouldReceive('add')
             ->with($refData1Id, $refData1Description)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $optionList->shouldReceive('add')
             ->with($refData2Id, $refData2Description)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $refDataSource = new RefDataSource($refDataRepo);
         $refDataSource->populateOptionList($optionList, $options);

@@ -37,6 +37,7 @@ final class LicenceLvaAdapterTest extends MockeryTestCase
                 m::mock(ElementInterface::class)
                 ->expects('remove')
                 ->with('saveAndContinue')
+                ->andReturnNull()
                 ->getMock()
             );
 

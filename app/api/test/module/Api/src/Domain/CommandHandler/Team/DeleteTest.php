@@ -135,12 +135,14 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $mockNewTeam = m::mock()
             ->shouldReceive('addTasks')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockTask = m::mock()
             ->shouldReceive('setAssignedToTeam')
             ->with($mockNewTeam)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $tasks = new \Doctrine\Common\Collections\ArrayCollection();
@@ -166,6 +168,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($mockTeam)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchById')
             ->with(2)
             ->andReturn($mockNewTeam)
@@ -173,9 +176,11 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTeam)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($mockNewTeam)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['User']

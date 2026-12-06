@@ -83,7 +83,8 @@ final class UpdateTxcInboxPdfTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TxcInbox']->shouldReceive('save')
             ->with(m::type(TxcInboxEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -96,7 +96,7 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
     {
         $id = 111;
         $userPasswordReset = $this->passwordReset(true);
-        $userPasswordReset->expects('setSuccess')->with(true);
+        $userPasswordReset->expects('setSuccess')->with(true)->andReturnNull();
         $user = m::mock(UserEntity::class);
 
         $this->fetchReset($userPasswordReset);
@@ -114,7 +114,8 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
             );
 
         $this->eventHistoryCreator->expects('create')
-            ->with($user, EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET);
+            ->with($user, EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
+            ->andReturnNull();
 
         $this->adapterAttempt(true);
 

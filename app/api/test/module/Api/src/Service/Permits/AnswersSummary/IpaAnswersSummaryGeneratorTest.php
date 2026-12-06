@@ -63,7 +63,8 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
 
         $this->defaultAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($this->answersSummary, $this->irhpPermitApplication, $isSnapshot)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->answersSummary,
@@ -83,7 +84,8 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
 
         $this->customRowsAdderForType2->shouldReceive('addRows')
             ->with($this->answersSummary, $this->irhpPermitApplication, $isSnapshot)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->answersSummary,

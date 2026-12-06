@@ -106,12 +106,14 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(Refuse::class, ['id' => 123], new Result());
@@ -197,11 +199,13 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(Refuse::class, ['id' => 123], new Result());
@@ -276,11 +280,13 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->setInterimStatus(new RefData(1));
 
         $this->repoMap['Application']->expects('fetchById')->with(532)->andReturn($application);
-        $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class));
+        $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(
@@ -336,11 +342,13 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
         $application->setPublicationLinks($publicationLinks);
 
         $this->repoMap['Application']->expects('fetchById')->with(532)->andReturn($application);
-        $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class));
+        $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(
@@ -408,12 +416,14 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(CeaseGoodsDiscsForApplication::class, ['application' => 1], new Result());
@@ -466,12 +476,13 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
         $application->setFees(new ArrayCollection([$feeEntity]));
 
         $this->repoMap['Application']->shouldReceive('fetchById')->with($command->getId())->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(

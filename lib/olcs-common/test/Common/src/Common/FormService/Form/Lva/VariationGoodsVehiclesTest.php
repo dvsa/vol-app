@@ -50,10 +50,11 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
             ->with('Lva\GoodsVehicles')
             ->andReturn($mockForm)
             ->shouldReceive('populateFormTable')
-            ->with($mockTableElement, $mockTable)->once()
+            ->with($mockTableElement, $mockTable)->once()->andReturnNull()
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'shareInfo');
+            ->with($mockForm, 'shareInfo')
+            ->andReturnNull();
 
         $mockForm->expects('get')
             ->with('table')
@@ -64,11 +65,11 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
 
         $formActions = m::mock(\Laminas\Form\ElementInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $mockForm->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
         $mockForm->shouldReceive('get')->with('form-actions')->times(3)->andReturn($formActions);
@@ -79,7 +80,8 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
         $this->formService->setService('lva-licence-variation-vehicles', $mockLicenceVariationVehicles);
 
         $mockLicenceVariationVehicles->expects('alterForm')
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
         // <<--- END SUT::alterForm
 
         $mockTableElement->shouldReceive('get->getValue')

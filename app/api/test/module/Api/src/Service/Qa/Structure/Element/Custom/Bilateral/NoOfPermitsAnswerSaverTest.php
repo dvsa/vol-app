@@ -83,7 +83,8 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
 
         $this->noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($this->irhpPermitApplication, $expectedUpdatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsAnswerSaver->save($this->qaContext, $this->postData);
     }
@@ -108,7 +109,8 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
 
         $this->noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($this->irhpPermitApplication, $expectedUpdatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsAnswerSaver->save($this->qaContext, $this->postData);
     }
@@ -137,7 +139,8 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
 
         $this->noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($this->irhpPermitApplication, $expectedUpdatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsAnswerSaver->save($this->qaContext, $this->postData);
     }

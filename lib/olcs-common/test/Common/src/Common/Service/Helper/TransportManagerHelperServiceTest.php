@@ -100,7 +100,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         /** @var Element $mockTmTypeField */
         $mockTmTypeField = m::mock(Element::class);
 
-        $this->formHelper->shouldReceive('removeOption')->once()->with($mockTmTypeField, 'tm_t_b');
+        $this->formHelper->shouldReceive('removeOption')->once()->with($mockTmTypeField, 'tm_t_b')->andReturnNull();
 
         $this->sut->removeTmTypeBothOption($mockTmTypeField);
     }
@@ -115,7 +115,8 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
 
         $this->formHelper->shouldReceive('populateFormTable')
             ->once()
-            ->with($mockOtherLicenceField, $otherLicencesTable);
+            ->with($mockOtherLicenceField, $otherLicencesTable)
+            ->andReturnNull();
 
         $this->sut->populateOtherLicencesTable($mockOtherLicenceField, $otherLicencesTable);
     }
@@ -170,7 +171,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
     {
         $fieldset = m::mock(\Laminas\Form\Fieldset::class);
         $hasConvictions = m::mock(\Laminas\Form\Fieldset::class);
-        $hasConvictions->expects('setOption')->with('hint', 'string');
+        $hasConvictions->expects('setOption')->with('hint', 'string')->andReturnNull();
         $convictions = m::mock(\Laminas\Form\Fieldset::class);
         $hasPreviousLicences = m::mock(\Laminas\Form\Fieldset::class);
         $previousLicences = m::mock(\Laminas\Form\Fieldset::class);
@@ -196,9 +197,11 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         $this->formHelper->shouldReceive('populateFormTable')
             ->once()
             ->with($convictions, $convictionTable, 'convictions')
+            ->andReturnNull()
             ->shouldReceive('populateFormTable')
             ->once()
-            ->with($previousLicences, $licenceTable, 'previousLicences');
+            ->with($previousLicences, $licenceTable, 'previousLicences')
+            ->andReturnNull();
 
         $this->translationHelper->expects('translate')
             ->with('convictions-and-penalties-guidance-route-param')->andReturn('string');
@@ -214,16 +217,16 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
     {
         $fieldset = m::mock(\Laminas\Form\Fieldset::class);
         $hasConvictions = m::mock(\Laminas\Form\Fieldset::class);
-        $hasConvictions->expects('unsetValueOption')->with('Y');
-        $hasConvictions->expects('unsetValueOption')->with('N');
-        $hasConvictions->expects('setOption')->with('hint', 'string');
+        $hasConvictions->expects('unsetValueOption')->with('Y')->andReturnNull();
+        $hasConvictions->expects('unsetValueOption')->with('N')->andReturnNull();
+        $hasConvictions->expects('setOption')->with('hint', 'string')->andReturnNull();
         $convictions = m::mock(\Laminas\Form\Fieldset::class);
-        $convictions->expects('removeAttribute')->with('class');
+        $convictions->expects('removeAttribute')->with('class')->andReturnNull();
         $hasPreviousLicences = m::mock(\Laminas\Form\Fieldset::class);
-        $hasPreviousLicences->expects('unsetValueOption')->with('Y');
-        $hasPreviousLicences->expects('unsetValueOption')->with('N');
+        $hasPreviousLicences->expects('unsetValueOption')->with('Y')->andReturnNull();
+        $hasPreviousLicences->expects('unsetValueOption')->with('N')->andReturnNull();
         $previousLicences = m::mock(\Laminas\Form\Fieldset::class);
-        $previousLicences->expects('removeAttribute')->with('class');
+        $previousLicences->expects('removeAttribute')->with('class')->andReturnNull();
         $fieldset->shouldReceive('get')->with('hasConvictions')->times(3)->andReturn($hasConvictions);
         $fieldset->shouldReceive('get')->with('convictions')->twice()->andReturn($convictions);
         $fieldset->shouldReceive('get')->with('previousLicences')->twice()->andReturn($previousLicences);
@@ -261,9 +264,11 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         $this->formHelper->shouldReceive('populateFormTable')
             ->once()
             ->with($convictions, $convictionTable, 'convictions')
+            ->andReturnNull()
             ->shouldReceive('populateFormTable')
             ->once()
-            ->with($previousLicences, $licenceTable, 'previousLicences');
+            ->with($previousLicences, $licenceTable, 'previousLicences')
+            ->andReturnNull();
 
         $this->translationHelper->expects('translate')
             ->with('convictions-and-penalties-guidance-route-param')->andReturn('string');

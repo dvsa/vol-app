@@ -51,6 +51,7 @@ final class CreateViExtractFilesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('clearLicencesViIndicators')
             ->with([['licId' => 3]])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['ViOcView']
@@ -60,6 +61,7 @@ final class CreateViExtractFilesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('clearOcViIndicators')
             ->with([['ocId' => 1]])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['ViTnmView']
@@ -69,6 +71,7 @@ final class CreateViExtractFilesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('clearTradingNamesViIndicators')
             ->with([['tradingNameId' => 2]])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['ViVhlView']->shouldReceive('fetchForExport')->withNoArgs()

@@ -71,12 +71,13 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $this->sut->shouldReceive('getRequest')->with()->once()->andReturn($mockRequest);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($data)->once();
+        $mockForm->shouldReceive('setData')->with($data)->once()->andReturnNull();
 
         $this->mockFormHelper->shouldReceive('createForm')->with('Disqualify')->once()->andReturn($mockForm);
-        $this->mockFormHelper->shouldReceive('setFormActionFromRequest')->with($mockForm, $mockRequest)->once();
+        $this->mockFormHelper->shouldReceive('setFormActionFromRequest')->with($mockForm, $mockRequest)->once()
+            ->andReturnNull();
         $this->mockFormHelper->shouldReceive('attachValidator')
-            ->with($mockForm, 'isDisqualified', m::type(\Laminas\Validator\Identical::class))->once();
+            ->with($mockForm, 'isDisqualified', m::type(\Laminas\Validator\Identical::class))->once()->andReturnNull();
 
         $this->sut->shouldReceive('renderView')->once()->andReturn('RENDERED');
 
@@ -106,13 +107,14 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $this->sut->shouldReceive('getRequest')->with()->once()->andReturn($mockRequest);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($postData)->once();
+        $mockForm->shouldReceive('setData')->with($postData)->once()->andReturnNull();
         $mockForm->shouldReceive('getInputFilter->get->setRequired')->with(false)->once();
         $mockForm->shouldReceive('isValid')->with()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->with()->once()->andReturn(['FORM_DATA']);
 
         $this->mockFormHelper->shouldReceive('createForm')->with('Disqualify')->once()->andReturn($mockForm);
-        $this->mockFormHelper->shouldReceive('setFormActionFromRequest')->with($mockForm, $mockRequest)->once();
+        $this->mockFormHelper->shouldReceive('setFormActionFromRequest')->with($mockForm, $mockRequest)->once()
+            ->andReturnNull();
 
         $this->sut->shouldReceive('saveDisqualification')->once()->with(
             ['FORM_DATA'],
@@ -150,12 +152,13 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $this->sut->shouldReceive('getRequest')->with()->once()->andReturn($mockRequest);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($postData)->once();
+        $mockForm->shouldReceive('setData')->with($postData)->once()->andReturnNull();
         $mockForm->shouldReceive('getInputFilter->get->setRequired')->with(false)->once();
         $mockForm->shouldReceive('isValid')->with()->once()->andReturn(false);
 
         $this->mockFormHelper->shouldReceive('createForm')->with('Disqualify')->once()->andReturn($mockForm);
-        $this->mockFormHelper->shouldReceive('setFormActionFromRequest')->with($mockForm, $mockRequest)->once();
+        $this->mockFormHelper->shouldReceive('setFormActionFromRequest')->with($mockForm, $mockRequest)->once()
+            ->andReturnNull();
 
         $this->sut->shouldReceive('renderView')->once()->andReturn('RESPONSE');
 
@@ -179,12 +182,13 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $this->sut->shouldReceive('getRequest')->with()->once()->andReturn($mockRequest);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($data)->once();
+        $mockForm->shouldReceive('setData')->with($data)->once()->andReturnNull();
 
         $this->mockFormHelper->shouldReceive('createForm')->with('Disqualify')->once()->andReturn($mockForm);
-        $this->mockFormHelper->shouldReceive('setFormActionFromRequest')->with($mockForm, $mockRequest)->once();
+        $this->mockFormHelper->shouldReceive('setFormActionFromRequest')->with($mockForm, $mockRequest)->once()
+            ->andReturnNull();
         $this->mockFormHelper->shouldReceive('attachValidator')
-            ->with($mockForm, 'isDisqualified', m::type(\Laminas\Validator\Identical::class))->once();
+            ->with($mockForm, 'isDisqualified', m::type(\Laminas\Validator\Identical::class))->once()->andReturnNull();
 
         $this->sut->shouldReceive('renderView')->once()->andReturn('RENDERED');
 
@@ -411,7 +415,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(true);
 
         $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')
-            ->with('The disqualification details have been changed')->once();
+            ->with('The disqualification details have been changed')->once()->andReturnNull();
 
         $this->sut->saveDisqualification($formData, null, 642, null);
     }
@@ -448,7 +452,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(true);
 
         $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')
-            ->with('The disqualification details have been changed')->once();
+            ->with('The disqualification details have been changed')->once()->andReturnNull();
 
         $this->sut->saveDisqualification($formData, null, null, 634);
     }
@@ -486,7 +490,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(true);
 
         $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')
-            ->with('The disqualification details have been changed')->once();
+            ->with('The disqualification details have been changed')->once()->andReturnNull();
 
         $this->sut->saveDisqualification($formData, 12, 642, null);
     }
@@ -507,7 +511,8 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(false);
 
-        $this->mockFlashMessengerHelper->shouldReceive('addErrorMessage')->with('unknown-error')->once();
+        $this->mockFlashMessengerHelper->shouldReceive('addErrorMessage')->with('unknown-error')->once()
+            ->andReturnNull();
 
         $this->sut->saveDisqualification($formData, 12, 642, null);
     }

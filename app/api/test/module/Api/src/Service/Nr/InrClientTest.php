@@ -33,16 +33,16 @@ final class InrClientTest extends MockeryTestCase
         $requestBody = 'xml';
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('setContent')->once()->with($requestBody);
-        $mockRequest->shouldReceive('setMethod')->once()->with(Request::METHOD_POST);
-        $mockRequest->shouldReceive('toString')->withNoArgs()->once();
+        $mockRequest->shouldReceive('setContent')->once()->with($requestBody)->andReturnNull();
+        $mockRequest->shouldReceive('setMethod')->once()->with(Request::METHOD_POST)->andReturnNull();
+        $mockRequest->shouldReceive('toString')->withNoArgs()->once()->andReturnNull();
 
         $mockResponse = m::mock(Response::class);
         $mockResponse->shouldReceive('getStatusCode')->withNoArgs()->twice()->andReturn($statusCode);
-        $mockResponse->shouldReceive('toString')->withNoArgs()->once();
+        $mockResponse->shouldReceive('toString')->withNoArgs()->once()->andReturnNull();
 
         $mockClient = m::mock(RestClient::class);
-        $mockClient->shouldReceive('setEncType')->once()->with('text/xml');
+        $mockClient->shouldReceive('setEncType')->once()->with('text/xml')->andReturnNull();
         $mockClient->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
         $mockClient->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResponse);
 

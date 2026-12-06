@@ -80,7 +80,8 @@ final class SendUsernameSingleTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $result = new Result();
         $data = [

@@ -51,7 +51,8 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ->andReturn($licence)
             ->shouldReceive('save')
             ->once()
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

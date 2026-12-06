@@ -315,7 +315,7 @@ final class IrhpPermitTest extends RepositoryTestCase
     public function testMarkAsExpired(): void
     {
         $query = m::mock();
-        $query->expects('execute')->with([]);
+        $query->expects('execute')->with([])->andReturnNull();
 
         $this->dbQueryService->expects('get')->with(ExpireIrhpPermitsQuery::class)->andReturn($query);
 

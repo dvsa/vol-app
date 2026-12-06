@@ -55,6 +55,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
                             ->shouldReceive('setLabel')
                             ->with('internal.save.button')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
@@ -65,7 +66,8 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
         $ConvictionsReadMoreLink
             ->expects('get')
             ->with('readMoreLink')->andReturn(
-                m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with('dummy-url')->getMock()
+                m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with('dummy-url')
+                    ->andReturnNull()->getMock()
             )->getMock();
 
         $mockForm

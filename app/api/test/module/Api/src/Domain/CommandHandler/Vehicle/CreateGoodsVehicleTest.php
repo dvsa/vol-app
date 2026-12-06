@@ -616,7 +616,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             );
 
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
-        $licenceVehicle->shouldReceive('updateDuplicateMark')->withNoArgs()->once();
+        $licenceVehicle->shouldReceive('updateDuplicateMark')->withNoArgs()->once()->andReturnNull();
 
         $licenceVehicles = new ArrayCollection();
         $licenceVehicles->add($licenceVehicle);
@@ -625,7 +625,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ->with($licence, 'ABC123', false)
             ->andReturn($licenceVehicles)
             ->shouldReceive('save')
-            ->with($licenceVehicle)->once()
+            ->with($licenceVehicle)->once()->andReturnNull()
             ->shouldReceive('save')
             ->with(m::type(LicenceVehicle::class))->once()
             ->andReturnUsing(

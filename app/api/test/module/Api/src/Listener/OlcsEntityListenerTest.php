@@ -115,7 +115,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
 
         $mockProperty = m::mock(\ReflectionProperty::class)
             ->shouldReceive('getValue')->once()->with($mockEntity)->andReturn('unit_OldVal')
-            ->shouldReceive('setValue')->once()->with($mockEntity, null)
+            ->shouldReceive('setValue')->once()->with($mockEntity, null)->andReturnNull()
             ->getMock();
 
         $this->mockMeta
@@ -128,7 +128,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
 
         $this->mockUow
             ->shouldReceive('propertyChanged')->never()
-            ->shouldReceive('scheduleExtraUpdate')->once();
+            ->shouldReceive('scheduleExtraUpdate')->once()->andReturnNull();
 
         $this->mockIdentityProvider
             ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()
@@ -153,7 +153,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
 
         $mockPropery = m::mock(\ReflectionProperty::class)
             ->shouldReceive('getValue')->once()->with($mockEntity)->andReturn($oldValue)
-            ->shouldReceive('setValue')->once()->with($mockEntity, $expect)
+            ->shouldReceive('setValue')->once()->with($mockEntity, $expect)->andReturnNull()
             ->getMock();
 
         $this->mockMeta
@@ -162,16 +162,16 @@ final class OlcsEntityListenerTest extends MockeryTestCase
 
         $this->mockEm
             ->shouldReceive('getClassMetadata')->once()->with(EntityStub::class)->andReturn($this->mockMeta)
-            ->shouldReceive('persist')->times($expect ? 1 : 0)->with($expect);
+            ->shouldReceive('persist')->times($expect ? 1 : 0)->with($expect)->andReturnNull();
 
         $this->mockUow
-            ->shouldReceive('propertyChanged')->once()->with($mockEntity, $field, $oldValue, $expect)
+            ->shouldReceive('propertyChanged')->once()->with($mockEntity, $field, $oldValue, $expect)->andReturnNull()
             ->shouldReceive('scheduleExtraUpdate')->once()->with(
                 $mockEntity,
                 [
                     $field => [$oldValue, $expect],
                 ]
-            );
+            )->andReturnNull();
 
         $this->mockIdentityProvider
             ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()
@@ -223,7 +223,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
 
         $mockPropery = m::mock(\ReflectionProperty::class)
             ->shouldReceive('getValue')->once()->with($mockEntity)->andReturn($oldValue)
-            ->shouldReceive('setValue')->once()->with($mockEntity, $user)
+            ->shouldReceive('setValue')->once()->with($mockEntity, $user)->andReturnNull()
             ->getMock();
 
         $this->mockMeta
@@ -232,16 +232,16 @@ final class OlcsEntityListenerTest extends MockeryTestCase
 
         $this->mockEm
             ->shouldReceive('getClassMetadata')->once()->with(EntityStub::class)->andReturn($this->mockMeta)
-            ->shouldReceive('persist')->times($user ? 1 : 0)->with($user);
+            ->shouldReceive('persist')->times($user ? 1 : 0)->with($user)->andReturnNull();
 
         $this->mockUow
-            ->shouldReceive('propertyChanged')->once()->with($mockEntity, $field, $oldValue, $user)
+            ->shouldReceive('propertyChanged')->once()->with($mockEntity, $field, $oldValue, $user)->andReturnNull()
             ->shouldReceive('scheduleExtraUpdate')->once()->with(
                 $mockEntity,
                 [
                     $field => [$oldValue, $user],
                 ]
-            );
+            )->andReturnNull();
 
         $this->mockIdentityProvider
             ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()

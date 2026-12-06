@@ -69,7 +69,8 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             )
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $application->shouldReceive('getAppWithdrawnEmailCommand')
             ->with($withdrawReason)
             ->once()
@@ -110,7 +111,8 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -136,7 +138,8 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             )
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $application->expects('getAppWithdrawnEmailCommand')
             ->with($withdrawReason)
             ->andReturnNull();
@@ -174,7 +177,8 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

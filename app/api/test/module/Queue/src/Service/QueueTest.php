@@ -49,7 +49,8 @@ final class QueueTest extends MockeryTestCase
             'QueueUrl' => 'some_url'
         ];
 
-        $this->queue->expects('sendMessage')->with(['MessageBody' => 'some_message_body', 'QueueUrl' => 'some_url']);
+        $this->queue->expects('sendMessage')->with(['MessageBody' => 'some_message_body', 'QueueUrl' => 'some_url'])
+            ->andReturnNull();
 
         $this->sut->sendMessage($message);
 
@@ -61,7 +62,8 @@ final class QueueTest extends MockeryTestCase
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
         $this->logger->shouldReceive('error')
             ->with('Failed to send message. Error code: contents error. Error msg: message failed', [])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         Logger::setLogger($this->logger);
 
@@ -138,7 +140,8 @@ final class QueueTest extends MockeryTestCase
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
         $this->logger->shouldReceive('error')
             ->with('Failed to fetch message. Error code: contents error. Error msg: message failed', [])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         Logger::setLogger($this->logger);
 
@@ -169,7 +172,8 @@ final class QueueTest extends MockeryTestCase
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
         $this->logger->shouldReceive('error')
             ->with('Failed to delete message. Error code: contents error. Error msg: message failed', [])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         Logger::setLogger($this->logger);
 

@@ -38,7 +38,7 @@ final class BusTest extends RepositoryTestCase
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $query = m::mock(QueryInterface::class);
         $query->expects('getId')->withNoArgs()->andReturn(15);

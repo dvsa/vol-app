@@ -61,9 +61,9 @@ final class DisassociateS4Test extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('save')
-            ->with($this->references[LicenceOperatingCentre::class][1])->once();
+            ->with($this->references[LicenceOperatingCentre::class][1])->once()->andReturnNull();
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('save')
-            ->with($this->references[LicenceOperatingCentre::class][54])->once();
+            ->with($this->references[LicenceOperatingCentre::class][54])->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

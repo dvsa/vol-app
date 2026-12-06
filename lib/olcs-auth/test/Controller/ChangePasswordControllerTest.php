@@ -96,7 +96,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $post = [];
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setData')->once();
+        $form->shouldReceive('setData')->once()->andReturnNull();
         $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(false);
 
         $this->formHelper->expects('createFormWithRequest')
@@ -144,7 +144,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         ];
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setData')->once();
+        $form->shouldReceive('setData')->once()->andReturnNull();
         $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 
@@ -171,7 +171,8 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $this->flashMessenger->shouldReceive('addSuccessMessage')
             ->with('auth.change-password.success')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->redirect->expects('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
 
@@ -186,7 +187,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         ];
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setData')->once();
+        $form->shouldReceive('setData')->once()->andReturnNull();
         $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 
@@ -228,7 +229,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         ];
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setData')->once();
+        $form->shouldReceive('setData')->once()->andReturnNull();
         $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 

@@ -26,7 +26,8 @@ final class NoOfPermitsAnswerClearerTest extends MockeryTestCase
             ->once()
             ->withNoArgs()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
         $irhpApplication->expects('getFirstIrhpPermitApplication')
@@ -43,7 +44,8 @@ final class NoOfPermitsAnswerClearerTest extends MockeryTestCase
             ->with($irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $noOfPermitsAnswerClearer = new NoOfPermitsAnswerClearer($irhpPermitApplicationRepo);
 

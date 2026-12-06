@@ -56,7 +56,8 @@ final class GetDbValueTest extends QueryHandlerTestCase
 
         $this->repoMap['GetDbValue']
             ->expects('setEntity')
-            ->with($fullEntityName);
+            ->with($fullEntityName)
+            ->andReturnNull();
 
         $this->repoMap['GetDbValue']
             ->expects('fetchOneEntityByX')

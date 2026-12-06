@@ -97,14 +97,15 @@ final class UpdateSubmissionTest extends AbstractCommandHandlerTestCase
         ];
 
         $mockSubmissionEntity = m::mock(SubmissionEntity::class);
-        $mockSubmissionEntity->shouldReceive('setSubmissionType')->once()->getMock();
+        $mockSubmissionEntity->shouldReceive('setSubmissionType')->once()->andReturnNull()->getMock();
         $this->repoMap['Submission']
             ->shouldReceive('fetchUsingId')
             ->once()
             ->andReturn($mockSubmissionEntity);
         $this->repoMap['Submission']
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = Cmd::create($data);
         $result = $this->sut->handleCommand($command);

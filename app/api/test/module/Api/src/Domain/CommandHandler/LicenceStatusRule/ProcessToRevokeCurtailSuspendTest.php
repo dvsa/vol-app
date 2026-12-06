@@ -103,7 +103,8 @@ final class ProcessToRevokeCurtailSuspendTest extends AbstractCommandHandlerTest
 
         $this->repoMap['LicenceStatusRule']->shouldReceive('fetchRevokeCurtailSuspend')->once()
             ->andReturn($licenceStatueRules);
-        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once();
+        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Licence\SuspendLicence::class,
@@ -135,7 +136,8 @@ final class ProcessToRevokeCurtailSuspendTest extends AbstractCommandHandlerTest
 
         $this->repoMap['LicenceStatusRule']->shouldReceive('fetchRevokeCurtailSuspend')->once()
             ->andReturn($licenceStatueRules);
-        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once();
+        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Licence\RevokeLicence::class,
@@ -167,7 +169,8 @@ final class ProcessToRevokeCurtailSuspendTest extends AbstractCommandHandlerTest
 
         $this->repoMap['LicenceStatusRule']->shouldReceive('fetchRevokeCurtailSuspend')->once()
             ->andReturn($licenceStatueRules);
-        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once();
+        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Licence\CurtailLicence::class,

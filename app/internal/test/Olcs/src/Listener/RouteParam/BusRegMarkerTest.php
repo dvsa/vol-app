@@ -36,7 +36,8 @@ final class BusRegMarkerTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegMarker';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -77,7 +78,7 @@ final class BusRegMarkerTest extends TestCase
 
         $this->setupBusRegMarker($busRegId, $busReg);
 
-        $mockMarkerService->expects('addData')->with('busReg', $busReg);
+        $mockMarkerService->expects('addData')->with('busReg', $busReg)->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue($busRegId);

@@ -92,7 +92,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
     private function expectTheConversationToBeShownWithTheReplyOpen(Sut $sut): void
     {
         $sut->expects('handleCommand')->never();
-        $this->placeholder->expects('setPlaceholder')->with('open-reply', true);
+        $this->placeholder->expects('setPlaceholder')->with('open-reply', true)->andReturnNull();
         $sut->expects('renderConversation')->withNoArgs()->andReturn('VIEW');
     }
 
@@ -196,7 +196,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
             }))
             ->andReturn($response);
 
-        $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully');
+        $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully')->andReturnNull();
         $redirect = new HttpResponse();
         $sut->expects('redirect->toRoute')
             ->with('licence/conversation/view', ['licence' => '7', 'conversation' => '55'])
@@ -242,7 +242,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
                 && $command->getMessageContent() === 'A valid reply'))
             ->andReturn($response);
 
-        $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully');
+        $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully')->andReturnNull();
         $redirect = new HttpResponse();
         $sut->expects('redirect->toRoute')->andReturn($redirect);
 

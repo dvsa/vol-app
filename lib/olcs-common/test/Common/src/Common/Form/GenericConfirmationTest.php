@@ -35,7 +35,7 @@ final class GenericConfirmationTest extends TestCase
 
         $this->sut->shouldReceive('get')->with('form-actions')->once()->andReturn($fieldset);
         $fieldset->shouldReceive('get')->with('submit')->once()->andReturn($element);
-        $element->shouldReceive('setLabel')->with('LABEL')->once();
+        $element->shouldReceive('setLabel')->with('LABEL')->once()->andReturnNull();
 
         $this->sut->setSubmitLabel('LABEL');
     }
@@ -45,7 +45,7 @@ final class GenericConfirmationTest extends TestCase
         $fieldset = m::mock(Fieldset::class);
 
         $this->sut->shouldReceive('get')->with('form-actions')->once()->andReturn($fieldset);
-        $fieldset->shouldReceive('remove')->with('cancel')->once();
+        $fieldset->shouldReceive('remove')->with('cancel')->once()->andReturnNull();
 
         $this->sut->removeCancel();
     }
@@ -57,7 +57,7 @@ final class GenericConfirmationTest extends TestCase
 
         $this->sut->shouldReceive('get')->with('messages')->once()->andReturn($fieldset);
         $fieldset->shouldReceive('get')->with('message')->once()->andReturn($element);
-        $element->shouldReceive('setLabel')->with('MESSAGE')->once();
+        $element->shouldReceive('setLabel')->with('MESSAGE')->once()->andReturnNull();
 
         $this->sut->setMessage('MESSAGE');
     }

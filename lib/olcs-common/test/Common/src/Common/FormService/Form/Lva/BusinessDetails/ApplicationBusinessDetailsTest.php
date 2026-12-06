@@ -46,7 +46,8 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
 
         // Expectations
         $mockLva->expects('alterForm')
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->formHelper->expects('createForm')
             ->with('Lva\BusinessDetails')

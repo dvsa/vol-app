@@ -30,14 +30,14 @@ final class QueueTest extends RepositoryTestCase
     public function testGetNextItem(array $includeTypes, array $excludeTypes, string $expectedExtra): void
     {
         $item = m::mock(Entity::class);
-        $item->expects('incrementAttempts')->withNoArgs();
-        $item->expects('setStatus')->with(m::type(RefData::class));
+        $item->expects('incrementAttempts')->withNoArgs()->andReturnNull();
+        $item->expects('setStatus')->with(m::type(RefData::class))->andReturnNull();
 
         $qb = $this->createRealQb()->willReturn([$item]);
 
         $this->em->expects('getReference')
             ->with(RefData::class, 'que_sts_processing')->andReturn(m::mock(RefData::class));
-        $this->sut->expects('save')->with($item);
+        $this->sut->expects('save')->with($item)->andReturnNull();
 
         $this->assertSame($item, $this->sut->getNextItem($includeTypes, $excludeTypes));
 
@@ -145,12 +145,12 @@ final class QueueTest extends RepositoryTestCase
         $result->expects('rowCount')->withNoArgs()->andReturn(2);
 
         $statement = m::mock(Statement::class);
-        $statement->expects('bindValue')->with('status1', Entity::STATUS_QUEUED);
-        $statement->expects('bindValue')->with('type1', Entity::TYPE_CNS);
-        $statement->expects('bindValue')->with('options1', '{"id":1,"version":2}');
-        $statement->expects('bindValue')->with('status2', Entity::STATUS_QUEUED);
-        $statement->expects('bindValue')->with('type2', Entity::TYPE_CNS);
-        $statement->expects('bindValue')->with('options2', '{"id":3,"version":4}');
+        $statement->expects('bindValue')->with('status1', Entity::STATUS_QUEUED)->andReturnNull();
+        $statement->expects('bindValue')->with('type1', Entity::TYPE_CNS)->andReturnNull();
+        $statement->expects('bindValue')->with('options1', '{"id":1,"version":2}')->andReturnNull();
+        $statement->expects('bindValue')->with('status2', Entity::STATUS_QUEUED)->andReturnNull();
+        $statement->expects('bindValue')->with('type2', Entity::TYPE_CNS)->andReturnNull();
+        $statement->expects('bindValue')->with('options2', '{"id":3,"version":4}')->andReturnNull();
         $statement->expects('executeQuery')->withNoArgs()->andReturn($result);
 
         $connection = m::mock(Connection::class);

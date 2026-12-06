@@ -65,19 +65,23 @@ final class UpdateTaAuthorityTest extends AbstractCommandHandlerTestCase
         $busReg->shouldReceive('updateTaAuthority')
         ->once()
         ->with($stoppingArrangements)
+        ->andReturnNull()
         ->shouldReceive('setLocalAuthoritys')
         ->with(m::type(ArrayCollection::class))
         ->once()
+        ->andReturnNull()
         ->shouldReceive('setTrafficAreas')
         ->with(m::type(ArrayCollection::class))
-        ->once();
+        ->once()
+        ->andReturnNull();
 
         $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

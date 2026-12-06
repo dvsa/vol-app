@@ -452,7 +452,7 @@ final class FeeTest extends RepositoryTestCase
 
         $busRegQb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn([14, 15, 16]);
 
-        $qb->stubbedQuery()->expects('setHydrationMode')->with(Query::HYDRATE_ARRAY);
+        $qb->stubbedQuery()->expects('setHydrationMode')->with(Query::HYDRATE_ARRAY)->andReturnSelf();
         $paginator = m::mock();
         $paginator->expects('getIterator')->withNoArgs()->andReturn('RESULTS');
         $this->sut->expects('getPaginator')->with($qb->stubbedQuery())->andReturn($paginator);
@@ -548,7 +548,7 @@ final class FeeTest extends RepositoryTestCase
     public function testFetchListExcludesUnsubmittedApplicationFees(?int $application, bool $expectedGuard): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('setHydrationMode')->with(Query::HYDRATE_ARRAY);
+        $qb->stubbedQuery()->expects('setHydrationMode')->with(Query::HYDRATE_ARRAY)->andReturnSelf();
 
         $paginator = m::mock();
         $paginator->expects('getIterator')->withNoArgs()->andReturn('RESULTS');

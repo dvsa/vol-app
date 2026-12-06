@@ -223,7 +223,8 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
         $mockStatement
             ->expects('execute')
             ->with(['schema' => 'DUMMY-DB-NAME'])
-            ->ordered();
+            ->ordered()
+            ->andReturn(false);
 
         $mockStatement
             ->expects('fetchAll')
@@ -236,6 +237,7 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
         $mockStatement
             ->shouldReceive('closeCursor')->withNoArgs()
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturn(false);
     }
 }

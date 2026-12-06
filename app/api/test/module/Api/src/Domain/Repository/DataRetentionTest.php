@@ -129,7 +129,7 @@ final class DataRetentionTest extends RepositoryTestCase
     public function testFetchAllProcessedForRule(): void
     {
         $filter = m::mock(SoftDeleteableFilter::class);
-        $filter->expects('disableForEntity')->with(Entity::class);
+        $filter->expects('disableForEntity')->with(Entity::class)->andReturnNull();
 
         $filters = m::mock(FilterCollection::class);
         $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();

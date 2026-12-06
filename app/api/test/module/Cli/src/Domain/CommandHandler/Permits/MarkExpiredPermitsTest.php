@@ -62,13 +62,14 @@ final class MarkExpiredPermitsTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpInterface::STATUS_EXPIRED])
             ->andReturnNull();
 
-        $this->repoMap['IrhpPermit']->shouldReceive('markAsExpired')->withNoArgs()->once();
-        $this->repoMap['IrhpApplication']->shouldReceive('markAsExpired')->withNoArgs()->once();
+        $this->repoMap['IrhpPermit']->shouldReceive('markAsExpired')->withNoArgs()->once()->andReturnNull();
+        $this->repoMap['IrhpApplication']->shouldReceive('markAsExpired')->withNoArgs()->once()->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('fetchAllValidRoadworthiness')
             ->once()
             ->withNoArgs()
             ->andReturn([$irhpApplication1, $irhpApplication2, $irhpApplication3]);
-        $this->repoMap['IrhpApplication']->shouldReceive('save')->twice()->with(m::type(IrhpApplication::class));
+        $this->repoMap['IrhpApplication']->shouldReceive('save')->twice()->with(m::type(IrhpApplication::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand(MarkExpiredPermitsCommand::create([]));
 

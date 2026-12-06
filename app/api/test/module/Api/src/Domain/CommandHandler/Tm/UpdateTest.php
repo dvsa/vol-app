@@ -140,6 +140,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setEmailAddress')
             ->with($data['emailAddress'])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getVersion')->withNoArgs()
             ->andReturn(5)
             ->once()
@@ -156,6 +157,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockContactDetails)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockTransportManager = m::mock(TransportManagerEntity::class)
@@ -166,6 +168,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 null
             )
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id)
             ->getMock();
@@ -180,6 +183,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTransportManager)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedQueueSideEffect($id, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => $id]);
@@ -276,7 +280,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         // Define Expectation
         $this->contactDetailsRepository()->shouldReceive('save')->withArgs(fn($entity) => $entity instanceof ContactDetailsEntity
             && ($address = $entity->getAddress()) instanceof Address
-            && $address->getId() === $newHomeAddressId)->once();
+            && $address->getId() === $newHomeAddressId)->once()->andReturnNull();
 
         // Execute
         $sut->handleCommand($command);

@@ -82,12 +82,14 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 $permitStockEntity,
                 $cmdData['startDate'],
                 $cmdData['endDate']
-            );
+            )
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitWindow']
             ->shouldReceive('save')
             ->once()
-            ->with($permitWindowEntity);
+            ->with($permitWindowEntity)
+            ->andReturnNull();
 
         $permitWindowEntity
             ->shouldReceive('getId')->withNoArgs()
@@ -96,7 +98,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('validateStockRanges')
             ->with($permitStockEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

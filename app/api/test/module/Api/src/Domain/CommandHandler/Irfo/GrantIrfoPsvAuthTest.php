@@ -112,7 +112,7 @@ final class GrantIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->andReturn($irfoPsvAuth)
-            ->shouldReceive('save')->once();
+            ->shouldReceive('save')->once()->andReturnNull();
 
         $this->repoMap['Fee']->expects('fetchApplicationFeeByPsvAuthId')->with(42)
             ->andReturn($fee);
@@ -211,7 +211,7 @@ final class GrantIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->andReturn($irfoPsvAuth)
-            ->shouldReceive('save')->once();
+            ->shouldReceive('save')->once()->andReturnNull();
 
         $this->repoMap['Fee']->expects('fetchApplicationFeeByPsvAuthId')->with(42)
             ->andReturn($fee);

@@ -44,6 +44,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')
             ->withNoArgs()->once()
             ->andReturn($irhpApplicationId);
@@ -53,7 +54,8 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpApplicationEntity)
             ->shouldReceive('save')
             ->with($irhpApplicationEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('fetchById')
             ->never();
@@ -104,6 +106,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')
             ->withNoArgs()->once()
             ->andReturn($irhpPermitApplicationId);
@@ -113,7 +116,8 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitApplicationEntity)
             ->shouldReceive('save')
             ->with($irhpPermitApplicationEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

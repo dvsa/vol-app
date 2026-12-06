@@ -57,6 +57,7 @@ final class AdminCancelBusRegTest extends AbstractCommandHandlerTestCase
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('cancelByAdmin')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
@@ -65,7 +66,8 @@ final class AdminCancelBusRegTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

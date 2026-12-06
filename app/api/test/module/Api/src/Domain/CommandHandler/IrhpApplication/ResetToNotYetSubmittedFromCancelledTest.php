@@ -67,12 +67,14 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
             ->with($this->refData[IrhpInterface::STATUS_NOT_YET_SUBMITTED])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)

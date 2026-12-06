@@ -29,7 +29,8 @@ final class ThirdCountryAnswerSaverTest extends MockeryTestCase
         $countryDeletingAnswerSaver = m::mock(CountryDeletingAnswerSaver::class);
         $countryDeletingAnswerSaver->shouldReceive('save')
             ->with($qaContext, $postData, 'qanda.bilaterals.third-country.yes-answer')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $thirdCountryAnswerSaver = new ThirdCountryAnswerSaver($countryDeletingAnswerSaver);
         $thirdCountryAnswerSaver->save($qaContext, $postData);

@@ -44,7 +44,8 @@ final class CeaseGoodsDiscsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['GoodsDisc']
             ->shouldReceive('ceaseDiscsForLicence')
             ->once()
-            ->with(123);
+            ->with(123)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

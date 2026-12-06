@@ -306,7 +306,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
 
         // Expectations
         $session = $this->identitySession();
-        $session->expects('offsetSet')->withSomeOfArgs('identity')->once();
+        $session->expects('offsetSet')->withSomeOfArgs('identity')->once()->andReturnNull();
 
         // Execute
         $this->sut->getIdentity();
@@ -355,7 +355,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $refreshService = $this->refreshTokenService();
         $refreshService->expects('isRefreshRequired')->with(['refreshToken' => 'abc1234'])->andReturnTrue();
 
-        $tokenSession->expects('write')->with([]);
+        $tokenSession->expects('write')->with([])->andReturnNull();
 
         // Execute
         $this->sut->getIdentity();
@@ -389,7 +389,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         // Expectations
 
         $session = $this->identitySession();
-        $session->expects('offsetGet')->with('identity')->once();
+        $session->expects('offsetGet')->with('identity')->once()->andReturnNull();
 
         // Execute
         $this->sut->getIdentity();
@@ -400,8 +400,8 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     public function clearSessionShouldClearSession(): void
     {
         $this->setupSut();
-        $this->identitySession()->expects('exchangeArray')->with([]);
-        $this->tokenSession()->expects('clear')->withNoArgs();
+        $this->identitySession()->expects('exchangeArray')->with([])->andReturnNull();
+        $this->tokenSession()->expects('clear')->withNoArgs()->andReturnNull();
         $this->sut->clearSession();
     }
 
@@ -462,9 +462,9 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $identity = m::mock(User::class);
         $identity->expects('getId')->withNoArgs()->times(3)->andReturn($this->defaultUserId);
 
-        $identity->expects('setUserType')->with($this->defaultUserType);
-        $identity->expects('setUsername')->with($this->defaultLoginId);
-        $identity->expects('setUserData')->with($this->defaultUserData);
+        $identity->expects('setUserType')->with($this->defaultUserType)->andReturnNull();
+        $identity->expects('setUsername')->with($this->defaultLoginId)->andReturnNull();
+        $identity->expects('setUserData')->with($this->defaultUserData)->andReturnNull();
 
         return $identity;
     }
@@ -472,7 +472,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     private function identitySessionWithCachedIdentity(MockInterface $identity): void
     {
         $this->identitySession()->expects('offsetGet')->with('identity')->andReturn($identity);
-        $this->identitySession()->expects('offsetSet')->with('identity', $identity);
+        $this->identitySession()->expects('offsetSet')->with('identity', $identity)->andReturnNull();
         $this->cacheService()->expects('hasCustomItem')
             ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $this->defaultUserId)
             ->andReturnTrue();

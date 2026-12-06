@@ -215,7 +215,8 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ->andReturn(false);
 
         $this->sectionConfig->expects('setVariationCompletion')
-            ->with($appCompletion);
+            ->with($appCompletion)
+            ->andReturnNull();
 
         $expectedAccess = [
             'external',

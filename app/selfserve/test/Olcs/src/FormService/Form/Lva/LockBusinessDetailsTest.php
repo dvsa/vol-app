@@ -80,12 +80,15 @@ final class LockBusinessDetailsTest extends MockeryTestCase
         $this->formHelper->shouldReceive('lockElement')
             ->once()
             ->with($companyNumber, 'business-details.company_number.locked')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($form, 'data->companyNumber->company_number')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
-            ->with($form, 'data->companyNumber->submit_lookup_company');
+            ->with($form, 'data->companyNumber->submit_lookup_company')
+            ->andReturnNull();
 
         $this->sut->alterForm($form);
     }
@@ -119,9 +122,11 @@ final class LockBusinessDetailsTest extends MockeryTestCase
         $this->formHelper->shouldReceive('lockElement')
             ->once()
             ->with($name, 'business-details.name.locked')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
-            ->with($form, 'data->name');
+            ->with($form, 'data->name')
+            ->andReturnNull();
 
         $this->sut->alterForm($form);
     }
@@ -160,18 +165,23 @@ final class LockBusinessDetailsTest extends MockeryTestCase
         $this->formHelper->shouldReceive('lockElement')
             ->once()
             ->with($companyNumber, 'business-details.company_number.locked')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($form, 'data->companyNumber->company_number')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($form, 'data->companyNumber->submit_lookup_company')
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->once()
             ->with($name, 'business-details.name.locked')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
-            ->with($form, 'data->name');
+            ->with($form, 'data->name')
+            ->andReturnNull();
 
         $this->sut->alterForm($form);
     }

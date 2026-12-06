@@ -107,7 +107,8 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
                     return true;
                 }
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Licence']->shouldReceive('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
@@ -115,7 +116,8 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
             ->andReturn($licence)
             ->shouldReceive('save')
             ->once()
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

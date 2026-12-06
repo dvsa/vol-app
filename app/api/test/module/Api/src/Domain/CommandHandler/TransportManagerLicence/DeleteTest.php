@@ -56,7 +56,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $licenceEntity2 = m::mock(LicenceEntity::class);
         $licenceEntity2->shouldReceive('getTmLicences->count')->once()->withNoArgs()->andReturn(1);
 
-        $licenceEntity2->shouldReceive('setOptOutTmLetter')->once()->with($optOutTmLetterValue);
+        $licenceEntity2->shouldReceive('setOptOutTmLetter')->once()->with($optOutTmLetterValue)->andReturnNull();
 
         $tmlEntity1 = m::mock(TmlEntity::class);
         $tmlEntity1->shouldReceive('getLicence')->once()->withNoArgs()->andReturn($licenceEntity1);
@@ -71,14 +71,14 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->with($tmlId1)
             ->once()
             ->andReturn($tmlEntity1);
-        $this->repoMap['TransportManagerLicence']->shouldReceive('delete')->with($tmlEntity1)->once();
+        $this->repoMap['TransportManagerLicence']->shouldReceive('delete')->with($tmlEntity1)->once()->andReturnNull();
 
         $this->repoMap['TransportManagerLicence']
             ->shouldReceive('fetchById')
             ->with($tmlId2)
             ->once()
             ->andReturn($tmlEntity2);
-        $this->repoMap['TransportManagerLicence']->shouldReceive('delete')->with($tmlEntity2)->once();
+        $this->repoMap['TransportManagerLicence']->shouldReceive('delete')->with($tmlEntity2)->once()->andReturnNull();
 
         //tm 1 wasn't the last on the licence
         $task1Params = $this->createTaskParams(TmlEntity::DESC_TM_REMOVED, $licenceId1, $tmId1, 'N');

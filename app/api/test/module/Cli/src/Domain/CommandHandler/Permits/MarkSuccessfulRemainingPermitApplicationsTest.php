@@ -83,11 +83,13 @@ final class MarkSuccessfulRemainingPermitApplicationsTest extends AbstractComman
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('write')
             ->with($successfulCandidatePermits)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('log')
             ->with($successfulCandidatePermits, m::type(Result::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedMessages = [
             'STEP 2d:',

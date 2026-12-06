@@ -61,6 +61,7 @@ final class DeleteOtherLicenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($otherLicence)
             ->times(3)
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

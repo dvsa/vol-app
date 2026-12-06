@@ -16,7 +16,7 @@ final class DataGovUkFactoryTest extends MockeryTestCase
     public function testInvoke(): void
     {
         $mockConn = m::mock(\Doctrine\DBAL\Connection::class)
-            ->expects('close')->withNoArgs()
+            ->expects('close')->withNoArgs()->andReturnNull()
             ->getMock();
 
         $container = m::mock(ContainerInterface::class)

@@ -78,6 +78,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $mockInspectionRequest = m::mock()
             ->shouldReceive('updateInspectionRequest')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn($id)
             ->once()
@@ -91,6 +92,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockInspectionRequest)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

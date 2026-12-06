@@ -82,7 +82,8 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummary = m::mock(AnswersSummary::class);
         $answersSummary->shouldReceive('addRow')
             ->once()
-            ->with($answersSummaryRow);
+            ->with($answersSummaryRow)
+            ->andReturnNull();
 
         $this->headerAnswersSummaryRowsAdder->addRows($answersSummary, $this->irhpApplication, true);
     }
@@ -132,11 +133,13 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummary->shouldReceive('addRow')
             ->once()
             ->with($permitTypeAnswersSummaryRow)
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $answersSummary->shouldReceive('addRow')
             ->once()
             ->with($licenceAnswersSummaryRow)
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->headerAnswersSummaryRowsAdder->addRows($answersSummary, $this->irhpApplication, false);
     }

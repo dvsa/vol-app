@@ -61,7 +61,8 @@ final class DeleteUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('delete')
             ->with($licenceVehicle)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

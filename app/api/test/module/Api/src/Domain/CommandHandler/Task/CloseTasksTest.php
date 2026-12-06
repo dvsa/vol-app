@@ -44,9 +44,9 @@ final class CloseTasksTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['ids' => [123, 321]]);
 
         $task1 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task1->shouldReceive('setIsClosed')->once()->with('Y');
+        $task1->shouldReceive('setIsClosed')->once()->with('Y')->andReturnNull();
         $task2 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task2->shouldReceive('setIsClosed')->once()->with('Y');
+        $task2->shouldReceive('setIsClosed')->once()->with('Y')->andReturnNull();
 
         $this->repoMap['Task']->expects('fetchById')
             ->with(123)
@@ -55,9 +55,9 @@ final class CloseTasksTest extends AbstractCommandHandlerTestCase
             ->with(321)->once()
             ->andReturn($task2)
             ->shouldReceive('save')
-            ->with($task1)->once()
+            ->with($task1)->once()->andReturnNull()
             ->shouldReceive('save')
-            ->with($task2)->once();
+            ->with($task2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

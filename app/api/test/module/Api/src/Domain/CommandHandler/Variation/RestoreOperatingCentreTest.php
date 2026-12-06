@@ -62,7 +62,8 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
             ->andReturn($aoc)
             ->shouldReceive('delete')
             ->once()
-            ->with($aoc);
+            ->with($aoc)
+            ->andReturnNull();
 
         $data = [
             'id' => $applicationId,
@@ -181,7 +182,8 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($aoc);
+            ->with($aoc)
+            ->andReturnNull();
 
         $data = [
             'id' => $applicationId,

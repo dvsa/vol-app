@@ -133,7 +133,8 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Publication']->shouldReceive('save')
             ->once()
-            ->with(m::type(PublicationEntity::class));
+            ->with(m::type(PublicationEntity::class))
+            ->andReturnNull();
 
         $ineligibleLinks = [$publicationLinkEntityA, $publicationLinkEntityB];
 
@@ -146,14 +147,17 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->once()
             ->with($publicationLinkEntityA)
+            ->andReturnNull()
             ->shouldReceive('save')
             ->once()
-            ->with($publicationLinkEntityB);
+            ->with($publicationLinkEntityB)
+            ->andReturnNull();
 
         $this->repoMap['Publication']
             ->shouldReceive('fetchById')
             ->once()
-            ->with($nextPublicationId);
+            ->with($nextPublicationId)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

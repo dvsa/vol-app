@@ -60,7 +60,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->andReturn($entity);
         $this->repoMap['MasterTemplate']->shouldReceive('save')
             ->with($entity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
 

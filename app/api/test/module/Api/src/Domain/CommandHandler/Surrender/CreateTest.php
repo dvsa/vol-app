@@ -54,7 +54,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Surrender']
             ->shouldReceive('save')
             ->with(m::type(SurrenderEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -70,7 +71,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $surrenderEntity = m::mock(SurrenderEntity::class);
         $surrenderEntity->shouldReceive('getStatus->getId')->andReturn('surr_sts_withdrawn');
         $surrenderEntity->expects('getID')->withNoArgs()->andReturn('1');
-        $surrenderEntity->shouldReceive('setStatus')->with(null)->once();
+        $surrenderEntity->shouldReceive('setStatus')->with(null)->once()->andReturnNull();
 
         $this->repoMap['Surrender']
             ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
@@ -80,7 +81,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Surrender']
             ->shouldReceive('save')
             ->with($surrenderEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -71,7 +71,8 @@ final class CrudTableTraitTest extends MockeryTestCase
 
         $this->mockFlashMessengerHelper
             ->expects('addSuccessMessage')
-            ->with('section.add.fake-section');
+            ->with('section.add.fake-section')
+            ->andReturnNull();
 
         $this->assertEquals(
             'redirect',
@@ -109,7 +110,8 @@ final class CrudTableTraitTest extends MockeryTestCase
 
         $this->mockFlashMessengerHelper
             ->expects('addSuccessMessage')
-            ->with('section.add.fake-section');
+            ->with('section.add.fake-section')
+            ->andReturnNull();
 
         $this->assertEquals(
             'redirect',
@@ -148,7 +150,8 @@ final class CrudTableTraitTest extends MockeryTestCase
         $route = 'unit_Route';
         $queryParams = ['unit_queryParams'];
 
-        $this->mockFlashMessengerHelper->expects('addSuccessMessage')->with('section.delete.fake-section');
+        $this->mockFlashMessengerHelper->expects('addSuccessMessage')->with('section.delete.fake-section')
+            ->andReturnNull();
 
         $redirectMock = m::mock()
             ->expects('toRouteAjax')
@@ -178,7 +181,7 @@ final class CrudTableTraitTest extends MockeryTestCase
             ->shouldReceive('params')
             ->with('action')->once()
             ->andReturn('delete')
-            ->shouldReceive('delete')->withNoArgs()->once()
+            ->shouldReceive('delete')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('redirect')->withNoArgs()->once()
             ->andReturn($redirectMock);
 

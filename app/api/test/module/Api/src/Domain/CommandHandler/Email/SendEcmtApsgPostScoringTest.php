@@ -58,7 +58,7 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication->expects('countPermitsAwarded')
@@ -72,7 +72,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->expects('getFirstIrhpPermitApplication')
@@ -103,7 +104,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($periodNameKey)
             ->once()
@@ -114,7 +116,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()
@@ -166,7 +169,7 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication->expects('countPermitsAwarded')
@@ -180,7 +183,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->expects('getFirstIrhpPermitApplication')
@@ -207,7 +211,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($periodNameKey)
             ->once()
@@ -218,7 +223,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()

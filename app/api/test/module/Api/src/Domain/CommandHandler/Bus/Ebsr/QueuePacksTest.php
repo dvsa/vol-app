@@ -61,14 +61,14 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
         $ebsrSub1->shouldReceive('submit')->once()->with(
             $this->refData[EbsrSubmission::SUBMITTED_STATUS],
             $this->refData[$submissionType]
-        );
+        )->andReturnNull();
 
         $ebsrSub2 = m::mock(EbsrSubmission::class);
         $ebsrSub2->shouldReceive('getId')->withNoArgs()->once()->andReturn($ebsrId2);
         $ebsrSub2->shouldReceive('submit')->once()->with(
             $this->refData[EbsrSubmission::SUBMITTED_STATUS],
             $this->refData[$submissionType]
-        );
+        )->andReturnNull();
 
         $ebsrSubmissions = [$ebsrSub1, $ebsrSub2];
 
@@ -94,7 +94,8 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EbsrSubmission']
             ->shouldReceive('save')
             ->times(2)
-            ->with(m::type(EbsrSubmission::class));
+            ->with(m::type(EbsrSubmission::class))
+            ->andReturnNull();
 
         $queueData1 = [
             'id' => $ebsrId1,

@@ -70,7 +70,8 @@ final class ApplicationCountryRemoverTest extends MockeryTestCase
         $commandHandlerManager = m::mock(CommandHandlerManager::class);
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($updateCountriesCommand, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $applicationCountryRemover = new ApplicationCountryRemover($commandCreator, $commandHandlerManager);
 

@@ -49,10 +49,10 @@ final class RequestOtpTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['RetrievalLink']->expects('fetchByToken')->with('tok')->andReturn($link);
         $this->repoMap['RetrievalOtp']->shouldReceive('countRequestsSince')->once()->andReturn(0);
-        $this->repoMap['RetrievalOtp']->shouldReceive('invalidateActiveForLink')->once();
-        $this->repoMap['RetrievalOtp']->shouldReceive('save')->once();
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once();
+        $this->repoMap['RetrievalOtp']->shouldReceive('invalidateActiveForLink')->once()->andReturnNull();
+        $this->repoMap['RetrievalOtp']->shouldReceive('save')->once()->andReturnNull();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
+        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once()->andReturnNull();
 
         $this->expectedSideEffect(SendEmail::class, ['to' => 'team@police.example'], new Result());
 
@@ -74,7 +74,7 @@ final class RequestOtpTest extends AbstractCommandHandlerTestCase
         $this->repoMap['RetrievalOtp']->shouldReceive('countRequestsSince')->once()->andReturn(5);
         $this->repoMap['RetrievalOtp']->shouldReceive('save')->never();
         // A 'denied' event is still recorded, but no OTP is stored and no email is sent.
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(RequestOtpCmd::create(['token' => 'tok', 'ip' => '1.2.3.4']));
 

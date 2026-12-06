@@ -43,7 +43,8 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
             ->andReturn(RefData::ECMT_PERMIT_USAGE_THREE_BOTH);
         $this->optionListOption1->shouldReceive('setLabel')
             ->with('qanda.ecmt.permit-usage.option.both.label')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->optionListOption2 = m::mock(Option::class);
         $this->optionListOption2->expects('getValue')
@@ -51,10 +52,12 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
             ->andReturn(RefData::ECMT_PERMIT_USAGE_THREE_CROSS_TRADE_ONLY);
         $this->optionListOption2->shouldReceive('setLabel')
             ->with('qanda.ecmt.permit-usage.option.cross-trade-only.label')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->optionListOption2->shouldReceive('setHint')
             ->with('qanda.ecmt.permit-usage.option.cross-trade-only.hint')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->optionListOption3 = m::mock(Option::class);
         $this->optionListOption3->expects('getValue')
@@ -62,17 +65,20 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
             ->andReturn(RefData::ECMT_PERMIT_USAGE_THREE_TRANSIT_ONLY);
         $this->optionListOption3->shouldReceive('setLabel')
             ->with('qanda.ecmt.permit-usage.option.transit-only.label')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->optionListOption3->shouldReceive('setHint')
             ->with('qanda.ecmt.permit-usage.option.transit-only.hint')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->optionList = m::mock(OptionList::class);
 
         $refDataSource = m::mock(RefDataSource::class);
         $refDataSource->shouldReceive('populateOptionList')
             ->with($this->optionList, self::OPTIONS)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $transformations = [
             RefData::ECMT_PERMIT_USAGE_THREE_BOTH => [

@@ -71,14 +71,16 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($range)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpCandidatePermit']
             ->shouldReceive('save')
             ->once()
             ->globally()
             ->ordered()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -48,11 +48,11 @@ final class VariationBusinessTypeTest extends MockeryTestCase
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
-        $formActions->shouldReceive('add')->once()->with(m::type(BackToVariationActionLink::class));
+        $formActions->shouldReceive('add')->once()->with(m::type(BackToVariationActionLink::class))->andReturnNull();
 
         $mockForm = m::mock(Form::class);
         $mockForm->expects('get')->with('data')
@@ -73,22 +73,27 @@ final class VariationBusinessTypeTest extends MockeryTestCase
             ->shouldReceive('lockElement')
             ->once()
             ->with($mockElement, 'business-type.locked')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($mockForm, 'data->type')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockVariation = m::mock(Form::class);
         $mockVariation->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->guidanceHelper
                     ->shouldReceive('append')
                     ->with('business-type.locked.message')
-                    ->once();
+                    ->once()
+                    ->andReturnNull();
 
         $this->fsm->setService('lva-variation', $mockVariation);
 

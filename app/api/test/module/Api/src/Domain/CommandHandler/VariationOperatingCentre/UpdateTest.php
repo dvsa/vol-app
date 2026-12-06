@@ -189,7 +189,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
             ->once()
-            ->with(m::type(ApplicationOperatingCentre::class));
+            ->with(m::type(ApplicationOperatingCentre::class))
+            ->andReturnNull();
 
         $data = $command->getArrayCopy();
         $data['id'] = null;

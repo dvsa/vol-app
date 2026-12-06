@@ -66,7 +66,8 @@ final class RedirectTest extends MockeryTestCase
             ->with(['Content-Type' => 'application/json']);
 
         $mockResponse->expects('setContent')
-            ->with('{"status":302,"location":"URI"}');
+            ->with('{"status":302,"location":"URI"}')
+            ->andReturnNull();
 
         $mockController = m::mock(\Laminas\Mvc\Controller\AbstractActionController::class);
         $mockController->shouldReceive('getRequest->isXmlHttpRequest')

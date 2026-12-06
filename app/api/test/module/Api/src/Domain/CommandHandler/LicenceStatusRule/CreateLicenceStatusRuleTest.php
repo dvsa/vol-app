@@ -66,7 +66,8 @@ final class CreateLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->once()
-            ->with($this->references[Licence::class][1]);
+            ->with($this->references[Licence::class][1])
+            ->andReturnNull();
 
         $this->repoMap['LicenceStatusRule']
             ->shouldReceive('save')

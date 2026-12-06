@@ -46,9 +46,11 @@ final class UpdatePrinterTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setPrinterName')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setDescription')
             ->with('bar')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->once()
@@ -61,6 +63,7 @@ final class UpdatePrinterTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockPrinter)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

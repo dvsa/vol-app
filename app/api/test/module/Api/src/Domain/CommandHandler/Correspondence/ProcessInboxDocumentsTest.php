@@ -98,6 +98,7 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setEmailReminderSent')
             ->with('Y')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getDocument')->withNoArgs()
             ->andReturn($mockDocument)
             ->once()
@@ -111,6 +112,7 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockInboxRecord)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')
@@ -120,7 +122,8 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
                 'email-inbox-reminder-continuation',
                 ['licNo' => 'licNo', 'operatorName' => $orgName, 'url' => 'http://selfserve/correspondence'],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $result = new Result();
         $data = [

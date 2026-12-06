@@ -40,8 +40,8 @@ final class GenericMethodsTest extends MockeryTestCase
 
         $this->mockHlpForm
             ->shouldReceive('createForm')->once()->with($class)->andReturn($mockForm)
-            ->shouldReceive('setFormActionFromRequest')->once()->with($mockForm, $mockReq)
-            ->shouldReceive('processAddressLookupForm')->once()->with($mockForm, $mockReq);
+            ->shouldReceive('setFormActionFromRequest')->once()->with($mockForm, $mockReq)->andReturnNull()
+            ->shouldReceive('processAddressLookupForm')->once()->with($mockForm, $mockReq)->andReturnNull();
 
         $this->assertSame($mockForm, $this->sut->getForm($class));
     }
@@ -58,7 +58,7 @@ final class GenericMethodsTest extends MockeryTestCase
         $mockReq->shouldReceive('isPost')->withNoArgs()->once()->andReturn(false);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($data);
+        $mockForm->shouldReceive('setData')->once()->with($data)->andReturnNull();
 
         $this->sut
             ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockReq)

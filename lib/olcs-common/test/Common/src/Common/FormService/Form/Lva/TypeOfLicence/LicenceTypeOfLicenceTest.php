@@ -50,17 +50,20 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
         $mockOl = m::mock(Element::class);
         $mockOl->shouldReceive('setLabel')
             ->once()
-            ->with('operator-location');
+            ->with('operator-location')
+            ->andReturnNull();
 
         $mockOt = m::mock(Element::class);
         $mockOt->shouldReceive('setLabel')
             ->once()
-            ->with('operator-type');
+            ->with('operator-type')
+            ->andReturnNull();
 
         $mockLt = m::mock(Element::class);
         $mockLt->shouldReceive('setLabel')
             ->once()
-            ->with('licence-type');
+            ->with('licence-type')
+            ->andReturnNull();
 
         $tolFieldset = m::mock(Fieldset::class);
         $tolFieldset->shouldReceive('get')
@@ -85,22 +88,27 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('lockElement')
             ->once()
             ->with($mockOl, 'operator-location-lock-message')
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->once()
             ->with($mockOt, 'operator-type-lock-message')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($mockForm, 'type-of-licence->operator-location')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
-            ->with($mockForm, 'type-of-licence->operator-type');
+            ->with($mockForm, 'type-of-licence->operator-type')
+            ->andReturnNull();
 
         $licService = m::mock(Licence::class);
         $this->fsm->setService('lva-licence', $licService);
 
         $licService->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $form = $this->sut->getForm($params);
 
@@ -117,12 +125,14 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
         $mockOl = m::mock(Element::class);
         $mockOl->shouldReceive('setLabel')
             ->once()
-            ->with('operator-location');
+            ->with('operator-location')
+            ->andReturnNull();
 
         $mockOt = m::mock(Element::class);
         $mockOt->shouldReceive('setLabel')
             ->once()
-            ->with('operator-type');
+            ->with('operator-type')
+            ->andReturnNull();
 
         $mockLt = m::mock(Element\Select::class);
 
@@ -132,7 +142,8 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->andReturn($mockLt);
         $ltFieldset->shouldReceive('setLabel')
             ->once()
-            ->with('licence-type');
+            ->with('licence-type')
+            ->andReturnNull();
 
         $tolFieldset = m::mock(Fieldset::class);
         $tolFieldset->shouldReceive('get')
@@ -152,12 +163,12 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
-        $formActions->shouldReceive('add')->once()->with(m::type(BackToLicenceActionLink::class));
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldReceive('add')->once()->with(m::type(BackToLicenceActionLink::class))->andReturnNull();
 
         $mockForm->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
         $mockForm->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
@@ -169,40 +180,50 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('lockElement')
             ->once()
             ->with($mockOl, 'operator-location-lock-message')
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->once()
             ->with($mockOt, 'operator-type-lock-message')
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->once()
             ->with($ltFieldset, 'licence-type-lock-message')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($mockForm, 'type-of-licence->operator-location')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($mockForm, 'type-of-licence->operator-type')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($mockForm, 'type-of-licence->licence-type->licence-type')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with($mockForm, 'type-of-licence->licence-type->ltyp_siContent->vehicle-type')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->once()
             ->with(
                 $mockForm,
                 'type-of-licence->licence-type->ltyp_siContent->lgv-declaration->lgv-declaration-confirmation'
             )
+            ->andReturnNull()
             ->shouldReceive('removeOption')
             ->once()
-            ->with($mockLt, RefData::LICENCE_TYPE_SPECIAL_RESTRICTED);
+            ->with($mockLt, RefData::LICENCE_TYPE_SPECIAL_RESTRICTED)
+            ->andReturnNull();
 
         $licService = m::mock(Licence::class);
         $this->fsm->setService('lva-licence', $licService);
 
         $licService->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $form = $this->sut->getForm($params);
 

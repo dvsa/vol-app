@@ -22,7 +22,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
     {
         $navListener = m::mock(NavigationListener::class);
         $mockEventManager = m::mock(LaminasEventManager::class);
-        $mockEventManager->expects('attach')->with(MvcEvent::EVENT_DISPATCH, [$navListener, 'onDispatch']);
+        $mockEventManager->expects('attach')->with(MvcEvent::EVENT_DISPATCH, [$navListener, 'onDispatch'])
+            ->andReturnNull();
 
         $container = m::mock(ContainerInterface::class);
         $container->expects('get')->with(NavigationListener::class)->andReturn($navListener);

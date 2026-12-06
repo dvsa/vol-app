@@ -71,12 +71,14 @@ final class LicenceGoodsVehiclesFiltersTest extends MockeryTestCase
                 m::mock()
                 ->expects('setValueOptions')
                 ->with($options)
+                ->andReturnNull()
                 ->getMock()
             );
 
         // <<-- START SUT::getForm
         $this->formHelper->expects('remove')
-            ->with($mockForm, 'specified');
+            ->with($mockForm, 'specified')
+            ->andReturnNull();
         // <<-- END SUT::getForm
 
         $form = $this->sut->getForm();

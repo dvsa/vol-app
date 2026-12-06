@@ -33,9 +33,9 @@ final class ApplicationCommunityLicencesTest extends MockeryTestCase
     {
         $formActions = m::mock(\Laminas\Form\ElementInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
         $form->shouldReceive('has')->with('form-actions')->twice()->andReturn(true);

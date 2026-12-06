@@ -51,7 +51,8 @@ final class CompleteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Queue']
             ->shouldReceive('save')
             ->once()
-            ->with($item);
+            ->with($item)
+            ->andReturnNull();
 
         $this->expectedSideEffect(DeleteQueueCmd::class, ['id' => $id], new Result());
 

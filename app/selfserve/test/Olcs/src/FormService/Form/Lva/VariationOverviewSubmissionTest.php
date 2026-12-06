@@ -49,13 +49,14 @@ final class VariationOverviewSubmissionTest extends MockeryTestCase
             ->once()
             ->andReturn(
                 m::mock(\Laminas\Form\ElementInterface::class)
-                    ->shouldReceive('setLabel')->once()->with($expect)
+                    ->shouldReceive('setLabel')->once()->with($expect)->andReturnNull()
                     ->getMock()
             );
 
         $this->mockFormHlp->shouldReceive('remove')
             ->with($this->mockForm, 'submitPay')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         //  call
@@ -110,7 +111,7 @@ final class VariationOverviewSubmissionTest extends MockeryTestCase
             ->shouldReceive('setAttribute')->zeroOrMoreTimes();
 
         $this->mockFormHlp
-            ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()
+            ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()->andReturnNull()
             ->shouldReceive('disableElement')->zeroOrMoreTimes();
     }
 }

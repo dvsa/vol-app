@@ -66,7 +66,8 @@ final class RoadworthinessMakeAndModelFieldsetModifierTest extends MockeryTestCa
 
         $text->shouldReceive('setAttribute')
             ->with('class', 'govuk-input govuk-input--width-50')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->roadworthinessMakeAndModelFieldsetModifier->modify($this->fieldset);
     }

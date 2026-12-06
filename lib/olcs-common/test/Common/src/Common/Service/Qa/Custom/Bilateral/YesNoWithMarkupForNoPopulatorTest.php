@@ -40,10 +40,12 @@ final class YesNoWithMarkupForNoPopulatorTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('add')
             ->with($yesNoRadio)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fieldset->shouldReceive('setOption')
             ->with('radio-element', 'qaElement')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $valueOptions = [
             'key1' => 'value1',
@@ -53,12 +55,14 @@ final class YesNoWithMarkupForNoPopulatorTest extends MockeryTestCase
         $yesNoRadioOptionsApplier = m::mock(YesNoRadioOptionsApplier::class);
         $yesNoRadioOptionsApplier->shouldReceive('applyTo')
             ->with($yesNoRadio, $valueOptions, $expectedYesNoValue, $notSelectedMessage)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $htmlAdder = m::mock(HtmlAdder::class);
         $htmlAdder->shouldReceive('add')
             ->with($fieldset, 'noContent', '<div class="govuk-hint"><p>No markup</p></div>')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $yesNoWithMarkupForNoPopulator = new YesNoWithMarkupForNoPopulator(
             $radioFactory,

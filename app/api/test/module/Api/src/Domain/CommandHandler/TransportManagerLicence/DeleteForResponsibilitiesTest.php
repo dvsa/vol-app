@@ -84,9 +84,11 @@ final class DeleteForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->once()
             ->with($tml1)
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->once()
-            ->with($tml2);
+            ->with($tml2)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('TmNominatedTask');

@@ -157,6 +157,7 @@ final class DiscPrintingTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with(['discs-numbering' => ['startNumber' => ['abc']]])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));

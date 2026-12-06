@@ -51,7 +51,7 @@ final class NoteListTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['Note']->shouldReceive('disableSoftDeleteable')
-            ->with([\Dvsa\Olcs\Api\Entity\User\User::class])->once();
+            ->with([\Dvsa\Olcs\Api\Entity\User\User::class])->once()->andReturnNull();
         $this->repoMap['Note']
             ->shouldReceive('fetchList')
             ->once()

@@ -186,7 +186,7 @@ final class UserTest extends RepositoryTestCase
     public function testFetchForRemindUsername(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->withNoArgs();
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturnNull();
         $qb->stubbedQuery()->expects('getResult')->withNoArgs()->andReturn(['RESULTS']);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchForRemindUsername('ABC123', 'test@test.me'));
@@ -208,7 +208,7 @@ final class UserTest extends RepositoryTestCase
         $user = m::mock(UserEntity::class);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->withNoArgs();
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturnNull();
         $qb->stubbedQuery()->expects('getResult')->withNoArgs()->andReturn([$user]);
 
         $this->assertSame($user, $this->sut->fetchFirstByEmailOrFalse('test@test.me'));

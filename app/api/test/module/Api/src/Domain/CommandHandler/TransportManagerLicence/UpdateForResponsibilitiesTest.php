@@ -84,6 +84,7 @@ final class UpdateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
                 1
             )
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn($id)
             ->once()
@@ -97,6 +98,7 @@ final class UpdateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTmLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

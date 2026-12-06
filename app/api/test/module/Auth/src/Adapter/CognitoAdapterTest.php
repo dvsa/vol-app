@@ -738,7 +738,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $identifier = 'user4574';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->expects('deleteUser')->with($identifier);
+        $mockClient->expects('deleteUser')->with($identifier)->andReturn(false);
 
         $sut = new CognitoAdapter($mockClient);
 

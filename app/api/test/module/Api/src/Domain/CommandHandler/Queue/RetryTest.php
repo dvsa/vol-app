@@ -52,7 +52,8 @@ final class RetryTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Queue']
             ->shouldReceive('save')
             ->once()
-            ->with($item);
+            ->with($item)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

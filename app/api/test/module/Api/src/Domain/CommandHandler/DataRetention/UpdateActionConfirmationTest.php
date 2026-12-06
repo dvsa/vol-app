@@ -33,7 +33,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
         // Should become a record with actionConfirmation set to 1
         $dataRetentionRecordCurrent = m::mock(DataRetention::class);
         $dataRetentionRecordCurrent->shouldReceive('markForReview')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         // Should become a record with actionConfirmation set to 1
         $this->repoMap['DataRetention']
@@ -43,7 +44,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ->andReturn($dataRetentionRecordCurrent)
             ->shouldReceive('save')
             ->once()
-            ->with($dataRetentionRecordCurrent);
+            ->with($dataRetentionRecordCurrent)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -65,7 +67,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
         // Should become a record with actionConfirmation set to 1
         $dataRetentionRecordCurrent = m::mock(DataRetention::class);
         $dataRetentionRecordCurrent->shouldReceive('markForDelete')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         // Should become a record with actionConfirmation set to 1
         $this->repoMap['DataRetention']
@@ -75,7 +78,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ->andReturn($dataRetentionRecordCurrent)
             ->shouldReceive('save')
             ->once()
-            ->with($dataRetentionRecordCurrent);
+            ->with($dataRetentionRecordCurrent)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -96,7 +100,7 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
         // Record with actionConfirmation set to 0
         // Should become a record with actionConfirmation set to 1
         $dataRetentionRecordCurrent = m::mock(DataRetention::class);
-        $dataRetentionRecordCurrent->expects('markForReview')->withNoArgs();
+        $dataRetentionRecordCurrent->expects('markForReview')->withNoArgs()->andReturnNull();
 
         // Should become a record with actionConfirmation set to 1
         $this->repoMap['DataRetention']
@@ -106,7 +110,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ->andReturn($dataRetentionRecordCurrent)
             ->shouldReceive('save')
             ->once()
-            ->with($dataRetentionRecordCurrent);
+            ->with($dataRetentionRecordCurrent)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -128,7 +133,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
         // Should become a record with actionConfirmation set to 1
         $dataRetentionRecordCurrent = m::mock(DataRetention::class);
         $dataRetentionRecordCurrent->shouldReceive('markForDelete')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         // Should become a record with actionConfirmation set to 1
         $this->repoMap['DataRetention']
@@ -138,7 +144,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ->andReturn($dataRetentionRecordCurrent)
             ->shouldReceive('save')
             ->once()
-            ->with($dataRetentionRecordCurrent);
+            ->with($dataRetentionRecordCurrent)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -160,7 +167,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
         // Should become a record with actionConfirmation set to 1
         $dataRetentionRecordCurrent = m::mock(DataRetention::class);
         $dataRetentionRecordCurrent->shouldReceive('markForReview')->withNoArgs()
-            ->times(3);
+            ->times(3)
+            ->andReturnNull();
 
         // Should become a record with actionConfirmation set to 1
         $this->repoMap['DataRetention']
@@ -178,7 +186,8 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ->andReturn($dataRetentionRecordCurrent)
             ->shouldReceive('save')
             ->times(3)
-            ->with($dataRetentionRecordCurrent);
+            ->with($dataRetentionRecordCurrent)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

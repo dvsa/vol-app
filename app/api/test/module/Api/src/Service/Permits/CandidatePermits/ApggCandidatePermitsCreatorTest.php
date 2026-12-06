@@ -25,10 +25,12 @@ final class ApggCandidatePermitsCreatorTest extends MockeryTestCase
         $apggEmissionsCatCandidatePermitsCreator = m::mock(ApggEmissionsCatCandidatePermitsCreator::class);
         $apggEmissionsCatCandidatePermitsCreator->shouldReceive('createIfRequired')
             ->with($irhpApplication, RefData::EMISSIONS_CATEGORY_EURO5_REF)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $apggEmissionsCatCandidatePermitsCreator->shouldReceive('createIfRequired')
             ->with($irhpApplication, RefData::EMISSIONS_CATEGORY_EURO6_REF)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $apggCandidatePermitsCreator = new ApggCandidatePermitsCreator($apggEmissionsCatCandidatePermitsCreator);
         $apggCandidatePermitsCreator->create($irhpApplication);

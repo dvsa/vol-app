@@ -63,7 +63,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify');
+        $formActions->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(Form::class);
 
@@ -97,6 +97,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('foo')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
@@ -133,12 +134,13 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('foo')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
 
         $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(
@@ -146,12 +148,15 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->times(3)
@@ -168,7 +173,8 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $this->peopleLvaService->shouldReceive('lockPersonForm')
             ->once()
-            ->with($form, 'bar');
+            ->with($form, 'bar')
+            ->andReturnNull();
 
         $this->sut->getForm($params);
     }

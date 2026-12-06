@@ -37,7 +37,8 @@ final class PermitUsageQuestionHandlerTest extends MockeryTestCase
         $permitUsageUpdater = m::mock(PermitUsageUpdater::class);
         $permitUsageUpdater->shouldReceive('update')
             ->with($qaContext, $permitUsageSelection)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $permitUsageQuestionHandler = new PermitUsageQuestionHandler(
             $permitUsageSelectionGenerator,

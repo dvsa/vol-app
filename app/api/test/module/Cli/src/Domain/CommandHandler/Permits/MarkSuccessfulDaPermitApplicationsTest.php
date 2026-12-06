@@ -83,12 +83,14 @@ final class MarkSuccessfulDaPermitApplicationsTest extends AbstractCommandHandle
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('log')
             ->with($successfulCandidatePermitsInJurisdictionId4, m::type(Result::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('write')
             ->with($successfulCandidatePermitsInJurisdictionId4)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermitsInJurisdictionId8 = [
             ['id' => 12, RefData::EMISSIONS_CATEGORY_EURO6_REF],
@@ -114,12 +116,14 @@ final class MarkSuccessfulDaPermitApplicationsTest extends AbstractCommandHandle
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('log')
             ->with($successfulCandidatePermitsInJurisdictionId8, m::type(Result::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsScoringSuccessfulCandidatePermitsFacade']->shouldReceive('write')
             ->with($successfulCandidatePermitsInJurisdictionId8)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedMessages = [
             'STEP 2c:',

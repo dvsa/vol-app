@@ -58,7 +58,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $lvaVariation = m::mock(Form::class);
         $lvaVariation->shouldReceive('alterForm')
             ->once()
-            ->with($this->form);
+            ->with($this->form)
+            ->andReturnNull();
 
         $fsm->setService('lva-variation', $lvaVariation);
 
@@ -95,11 +96,13 @@ final class VariationOperatingCentresTest extends MockeryTestCase
 
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
-            ->with($this->form, 'dataTrafficArea');
+            ->with($this->form, 'dataTrafficArea')
+            ->andReturnNull();
 
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
-            ->with($this->form, 'form-actions->cancel');
+            ->with($this->form, 'form-actions->cancel')
+            ->andReturnNull();
 
         $this->translator->expects('translateReplace')
             ->with('current-authorisation-hint', [10])
@@ -134,6 +137,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     ->andReturn(
                         m::mock()->expects('setOption')
                         ->with('hint-below', 'current-authorisation-hint-10')
+                        ->andReturnNull()
                         ->getMock()
                     )
                     ->getMock()
@@ -146,6 +150,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     ->andReturn(
                         m::mock()->expects('setOption')
                             ->with('hint-below', 'current-authorisation-hint-11')
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
@@ -159,6 +164,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                         m::mock()
                             ->expects('setOption')
                             ->with('hint-below', 'current-authorisation-hint-12')
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
@@ -177,7 +183,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->andReturn($data);
 
         $this->mockFormHelper->expects('disableElement')
-            ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences');
+            ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences')
+            ->andReturnNull();
 
         $columns = [
             'noOfVehiclesRequired' => [
@@ -194,20 +201,23 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $tableBuilder = m::mock(TableBuilder::class);
         $tableBuilder->shouldReceive('removeColumn')
             ->with('noOfComplaints')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $tableBuilder->expects('getColumns')
             ->withNoArgs()
             ->andReturn($columns);
         $tableBuilder->shouldReceive('setColumns')
             ->with($expectedModifiedColumns)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $tableElement->shouldReceive('get->getTable')
             ->withNoArgs()
             ->andReturn($tableBuilder);
 
         $this->mockFormHelper->expects('lockElement')
-            ->with($totCommunityLicences, 'community-licence-changes-contact-office');
+            ->with($totCommunityLicences, 'community-licence-changes-contact-office')
+            ->andReturnNull();
 
         $this->form->expects('has')
             ->with('dataTrafficArea')
@@ -219,6 +229,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                 m::mock(ElementInterface::class)
                     ->expects('remove')
                     ->with('enforcementArea')
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -239,7 +250,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $validatorChainMock->expects('getValidators')->withNoArgs()->andReturn([]);
 
         // Expect the attach method to be called with an instance of TableRequiredValidator
-        $validatorChainMock->expects('attach')->with(m::type(TableRequiredValidator::class));
+        $validatorChainMock->expects('attach')->with(m::type(TableRequiredValidator::class))->andReturnNull();
 
         // Mock the form to return the input filter mock
         $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilterMock);
@@ -266,7 +277,8 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->andReturn($table);
 
         $this->mockFormHelper->expects('populateFormTable')
-            ->with($tableElement, $table);
+            ->with($tableElement, $table)
+            ->andReturnNull();
 
         return $tableElement;
     }

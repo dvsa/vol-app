@@ -237,10 +237,10 @@ final class TableBuilderTest extends MockeryTestCase
     {
         $table = m::mock(TableBuilder::class)->makePartial();
 
-        $table->expects('loadConfig')->with('test');
-        $table->expects('loadData')->with([]);
-        $table->expects('loadParams')->with([]);
-        $table->expects('setupAction')->withNoArgs();
+        $table->expects('loadConfig')->with('test')->andReturnNull();
+        $table->expects('loadData')->with([])->andReturnNull();
+        $table->expects('loadParams')->with([])->andReturnNull();
+        $table->expects('setupAction')->withNoArgs()->andReturnNull();
         $table->expects('render')->withNoArgs()->andReturn('SomeHTML');
 
         $this->assertEquals('SomeHTML', $table->buildTable('test'));
@@ -253,10 +253,10 @@ final class TableBuilderTest extends MockeryTestCase
     {
         $table = m::mock(TableBuilder::class)->makePartial();
 
-        $table->expects('loadConfig')->with('test');
-        $table->expects('loadData')->with([]);
-        $table->expects('loadParams')->with([]);
-        $table->expects('setupAction')->withNoArgs();
+        $table->expects('loadConfig')->with('test')->andReturnNull();
+        $table->expects('loadData')->with([])->andReturnNull();
+        $table->expects('loadParams')->with([])->andReturnNull();
+        $table->expects('setupAction')->withNoArgs()->andReturnNull();
 
         $this->assertEquals($table, $table->buildTable('test', [], [], false));
     }
@@ -1105,7 +1105,8 @@ final class TableBuilderTest extends MockeryTestCase
                 [
                     'content' => 'action_1action_2',
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper']);
         $table
@@ -1152,7 +1153,8 @@ final class TableBuilderTest extends MockeryTestCase
                 [
                     'content' => 'action_3',
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper', 'isInternalReadOnly']);
         $table
@@ -1203,7 +1205,8 @@ final class TableBuilderTest extends MockeryTestCase
                 [
                     'content' => 'action_2action_3',
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper', 'isInternalReadOnly']);
         $table
@@ -1509,10 +1512,12 @@ final class TableBuilderTest extends MockeryTestCase
         $mockContentHelper = m::mock(ContentHelper::class);
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/actionButton]}}', ['foo1' => 'bar1']);
+            ->with('{{[elements/actionButton]}}', ['foo1' => 'bar1'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/actionButton]}}', ['foo2' => 'bar2']);
+            ->with('{{[elements/actionButton]}}', ['foo2' => 'bar2'])
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper']);
 
@@ -1559,7 +1564,8 @@ final class TableBuilderTest extends MockeryTestCase
                     'content' => 'action_3-unit_1|action_4-unit_2|',
                     'label' => self::TRANSLATED . 'table_button_more_actions',
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper']);
 
@@ -1656,21 +1662,24 @@ final class TableBuilderTest extends MockeryTestCase
             ->andReturn('10');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => PaginationHelper::CLASS_PAGINATION_ITEM_CURRENT, 'option' => '10']);
+            ->with('{{[elements/limitOption]}}', ['class' => PaginationHelper::CLASS_PAGINATION_ITEM_CURRENT, 'option' => '10'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
             ->with('{{[elements/limitLink]}}', ['option' => '20', 'link' => ''])
             ->andReturn('20');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '20']);
+            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '20'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
             ->with('{{[elements/limitLink]}}', ['option' => '30', 'link' => ''])
             ->andReturn('30');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '30']);
+            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '30'])
+            ->andReturnNull();
 
         $mockUrl = $this->createPartialMock(Url::class, ['fromRoute']);
 
@@ -1714,21 +1723,24 @@ final class TableBuilderTest extends MockeryTestCase
             ->andReturn('10');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => PaginationHelper::CLASS_PAGINATION_ITEM_CURRENT, 'option' => '10']);
+            ->with('{{[elements/limitOption]}}', ['class' => PaginationHelper::CLASS_PAGINATION_ITEM_CURRENT, 'option' => '10'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
             ->with('{{[elements/limitLink]}}', ['option' => '20', 'link' => '?foo=bar&page=1&limit=30'])
             ->andReturn('20');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '20']);
+            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '20'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
             ->with('{{[elements/limitLink]}}', ['option' => '30', 'link' => '?foo=bar&page=1&limit=30'])
             ->andReturn('30');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '30']);
+            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '30'])
+            ->andReturnNull();
 
         $mockQuery = [
             'foo' => 'bar',
@@ -3278,13 +3290,16 @@ final class TableBuilderTest extends MockeryTestCase
         $table->setSettings($tableConfig);
 
         $table->expects('removeAction')
-            ->with('foo');
+            ->with('foo')
+            ->andReturnNull();
 
         $table->expects('removeAction')
-            ->with('bar');
+            ->with('bar')
+            ->andReturnNull();
 
         $table->expects('removeColumn')
-            ->with('actionLinks');
+            ->with('actionLinks')
+            ->andReturnNull();
 
         $table->removeActions();
     }
@@ -3578,7 +3593,7 @@ final class TableBuilderTest extends MockeryTestCase
         $queryWithLimitMatcher = IsArrayContainingKey::hasKeyInArray($urlParameterName);
         $optionsMatcher = IsArrayContainingKeyValuePair::hasKeyValuePair('query', $queryWithLimitMatcher);
         $any = IsAnything::anything();
-        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any)->andReturnNull();
 
         // Execute
         $table->renderLimitOptions();
@@ -3609,7 +3624,7 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any)->andReturnNull();
 
         // Execute
         $table->renderLimitOptions();
@@ -3639,7 +3654,8 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any)
+            ->andReturnNull();
 
         // Execute
         $table->renderPageOptions();
@@ -3660,7 +3676,8 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any)
+            ->andReturnNull();
 
         // Execute
         $table->renderPageOptions();
@@ -3697,7 +3714,8 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any)
+            ->andReturnNull();
 
         // Execute
         $table->renderHeaderColumn(['sort' => 'foo']);
@@ -3727,7 +3745,8 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any)
+            ->andReturnNull();
 
         // Execute
         $table->renderHeaderColumn(['sort' => 'foo']);

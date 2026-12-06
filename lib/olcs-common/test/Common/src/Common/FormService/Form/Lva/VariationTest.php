@@ -46,11 +46,13 @@ final class VariationTest extends MockeryTestCase
                             ->shouldReceive('setAttribute')
                             ->once()
                             ->with('class', 'govuk-button')
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->shouldReceive('remove')
                     ->once()
                     ->with('saveAndContinue')
+                    ->andReturnNull()
                     ->getMock()
             );
 

@@ -46,13 +46,14 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify');
+        $formActions->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
 
         $this->mockVariationService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $form->expects('has')->with('form-actions')->andReturn(true);
         $form->expects('get')->with('form-actions')->andReturn($formActions);
@@ -83,7 +84,8 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $this->mockVariationService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $form->expects('get')->with('form-actions')->andReturn($formActions);
 
@@ -114,7 +116,8 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $this->mockVariationService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $form->expects('get')->with('form-actions')->andReturn($formActions);
 
@@ -124,7 +127,8 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $this->peopleLvaService->shouldReceive('lockPersonForm')
             ->once()
-            ->with($form, 'bar');
+            ->with($form, 'bar')
+            ->andReturnNull();
 
         $this->sut->getForm($params);
     }

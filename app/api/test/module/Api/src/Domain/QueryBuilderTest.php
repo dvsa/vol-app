@@ -41,7 +41,7 @@ final class QueryBuilderTest extends MockeryTestCase
         $mockQb = m::mock(\Doctrine\ORM\QueryBuilder::class);
 
         $mockPartial = m::mock(QueryPartialInterface::class)
-            ->shouldReceive('modifyQuery')->once()->with($mockQb, ['unit_Arg1', 'unit_Arg2'])
+            ->shouldReceive('modifyQuery')->once()->with($mockQb, ['unit_Arg1', 'unit_Arg2'])->andReturnNull()
             ->getMock();
 
         $this->mockQueryPartialSrvMngr

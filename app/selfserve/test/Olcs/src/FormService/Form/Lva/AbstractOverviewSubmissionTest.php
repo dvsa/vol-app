@@ -60,7 +60,7 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
         /** @var AbstractOverviewSubmissionStub | m\MockInterface $sut */
         $sut = m::mock(AbstractOverviewSubmissionStub::class . '[alterForm]', [$this->mockTranslationHelper, $this->mockFormHlp])
             ->shouldAllowMockingProtectedMethods()
-            ->shouldReceive('alterForm')->once()->with($this->mockForm, $data, $params)
+            ->shouldReceive('alterForm')->once()->with($this->mockForm, $data, $params)->andReturnNull()
             ->getMock();
 
         $this->assertSame($this->mockForm, $sut->getForm($data, $params));
@@ -80,16 +80,17 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
         //  expect
         $mockAmountElm = m::mock(\Laminas\Form\ElementInterface::class)
             ->shouldReceive('setValue')->once()->with('_TRLTD_application.payment-submission.amount.value[999.00]')
+            ->andReturnNull()
             ->getMock();
 
         $mocksubmitPayElm = m::mock(\Laminas\Form\ElementInterface::class)
-            ->shouldReceive('setLabel')->once()->with('submit-application.button')
+            ->shouldReceive('setLabel')->once()->with('submit-application.button')->andReturnNull()
             ->getMock();
 
         $this->mockForm
             ->shouldReceive('get')->once()->with('amount')->andReturn($mockAmountElm)
             ->shouldReceive('get')->once()->with('submitPay')->andReturn($mocksubmitPayElm)
-            ->shouldReceive('setAttribute')->once()->with('action', 'unit_ActionUrl');
+            ->shouldReceive('setAttribute')->once()->with('action', 'unit_ActionUrl')->andReturnNull();
 
         //  call
         $this->sut->alterForm($this->mockForm, $data, $params);
@@ -107,7 +108,7 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
 
         //  expect
         $mocksubmitPayElm = m::mock(\Laminas\Form\ElementInterface::class)
-            ->shouldReceive('setLabel')->once()->with('submit-application.button')
+            ->shouldReceive('setLabel')->once()->with('submit-application.button')->andReturnNull()
             ->getMock();
 
         $this->mockForm
@@ -115,8 +116,8 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
             ->shouldReceive('get')->once()->with('submitPay')->andReturn($mocksubmitPayElm);
 
         $this->mockFormHlp
-            ->shouldReceive('remove')->once()->with($this->mockForm, 'amount')
-            ->shouldReceive('remove')->once()->with($this->mockForm, 'submitPay');
+            ->shouldReceive('remove')->once()->with($this->mockForm, 'amount')->andReturnNull()
+            ->shouldReceive('remove')->once()->with($this->mockForm, 'submitPay')->andReturnNull();
 
         //  call
         $this->sut->alterForm($this->mockForm, $data, $params);

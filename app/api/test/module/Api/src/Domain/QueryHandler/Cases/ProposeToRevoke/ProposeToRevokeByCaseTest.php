@@ -41,7 +41,8 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
                     \Dvsa\Olcs\Api\Entity\Pi\Reason::class
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $proposeToRevokeEntity = m::mock(ProposeToRevoke::class);
 
@@ -96,7 +97,8 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
                     \Dvsa\Olcs\Api\Entity\Pi\Reason::class
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['ProposeToRevoke']
             ->expects('fetchProposeToRevokeUsingCase')

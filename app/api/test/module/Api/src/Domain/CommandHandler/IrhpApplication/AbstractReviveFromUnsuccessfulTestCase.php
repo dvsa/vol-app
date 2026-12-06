@@ -66,26 +66,30 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($irhpCandidatePermit1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpCandidatePermit2 = m::mock(IrhpCandidatePermit::class);
         $irhpCandidatePermit2->shouldReceive('reviveFromUnsuccessful')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($irhpCandidatePermit2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpCandidatePermits = new ArrayCollection([$irhpCandidatePermit1, $irhpCandidatePermit2]);
 
@@ -99,13 +103,15 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
             ->with($this->refData[IrhpInterface::STATUS_UNDER_CONSIDERATION])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap[$this->applicationRepoServiceName]->shouldReceive('save')
             ->with($this->application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 

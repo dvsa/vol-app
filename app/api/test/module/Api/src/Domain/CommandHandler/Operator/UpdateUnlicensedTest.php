@@ -128,7 +128,8 @@ final class UpdateUnlicensedTest extends AbstractCommandHandlerTestCase
         $licence = $this->mapReference(LicenceEntity::class, 7);
         $this->repoMap['Licence']->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedLicenceCacheClearSideEffect(7);
 

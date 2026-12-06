@@ -44,12 +44,12 @@ final class FileProcessorTest extends TestCase
         $mockFileSystem = m::mock(Filesystem::class);
         $mockFileSystem->expects('exists')->with($tmpDir . $extraPath)->andReturn(true);
         $mockFileSystem->expects('createTmpFile')->with($tmpDir . $extraPath, 'ebsr')->andReturn($tmpEbsrFile);
-        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent);
+        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent)->andReturnNull();
         $mockFileSystem->expects('createTmpDir')->with($tmpDir . $extraPath, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setTarget')->with($extractDir);
-        $mockFilter->expects('filter')->with($tmpEbsrFile);
+        $mockFilter->expects('setTarget')->with($extractDir)->andReturnNull();
+        $mockFilter->expects('filter')->with($tmpEbsrFile)->andReturnNull();
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
         $sut->setSubDirPath($extraPath);
@@ -85,12 +85,12 @@ final class FileProcessorTest extends TestCase
         $mockFileSystem = m::mock(Filesystem::class);
         $mockFileSystem->expects('exists')->with($tmpDir)->andReturn(true);
         $mockFileSystem->expects('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
-        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent);
+        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent)->andReturnNull();
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setTarget')->with($extractDir);
-        $mockFilter->expects('filter')->with($tmpEbsrFile);
+        $mockFilter->expects('setTarget')->with($extractDir)->andReturnNull();
+        $mockFilter->expects('filter')->with($tmpEbsrFile)->andReturnNull();
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
 
@@ -118,12 +118,12 @@ final class FileProcessorTest extends TestCase
         $mockFileSystem = m::mock(Filesystem::class);
         $mockFileSystem->expects('exists')->with($tmpDir)->andReturn(true);
         $mockFileSystem->expects('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
-        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent);
+        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent)->andReturnNull();
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setTarget')->with($extractDir);
-        $mockFilter->expects('filter')->with($tmpEbsrFile);
+        $mockFilter->expects('setTarget')->with($extractDir)->andReturnNull();
+        $mockFilter->expects('filter')->with($tmpEbsrFile)->andReturnNull();
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
 
@@ -152,11 +152,11 @@ final class FileProcessorTest extends TestCase
         $mockFileSystem = m::mock(Filesystem::class);
         $mockFileSystem->expects('exists')->with($tmpDir)->andReturn(true);
         $mockFileSystem->expects('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
-        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent);
+        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent)->andReturnNull();
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setTarget')->with($extractDir);
+        $mockFilter->expects('setTarget')->with($extractDir)->andReturnNull();
         $mockFilter->expects('filter')
             ->with($tmpEbsrFile)
             ->andThrow(LaminasFilterRuntimeException::class, $exceptionMessage);

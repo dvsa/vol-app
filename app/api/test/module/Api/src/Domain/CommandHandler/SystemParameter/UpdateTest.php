@@ -39,7 +39,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['SystemParameter']->shouldReceive('fetchUsingId')->with($command)->once()
             ->andReturn($systemParameter);
 
-        $this->repoMap['SystemParameter']->shouldReceive('save')->with($systemParameter)->once();
+        $this->repoMap['SystemParameter']->shouldReceive('save')->with($systemParameter)->once()->andReturnNull();
 
         $this->expectedSingleCacheClear(CacheEncryption::SYS_PARAM_IDENTIFIER, 'NAME');
         $this->expectedListCacheClear(CacheEncryption::SYS_PARAM_LIST_IDENTIFIER);

@@ -47,7 +47,8 @@ final class NoOfPermitsConditionalUpdaterTest extends MockeryTestCase
     {
         $this->noOfPermitsUpdater->shouldReceive('update')
             ->with($this->irhpPermitApplication, $updatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsConditionalUpdater->update($this->irhpPermitApplication, $updatedAnswers);
     }

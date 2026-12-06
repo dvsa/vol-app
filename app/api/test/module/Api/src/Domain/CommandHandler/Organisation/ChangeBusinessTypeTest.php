@@ -84,10 +84,11 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->shouldReceive('getType->getId')
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);
 
-        $organisation->shouldReceive('setCompanyOrLlpNo')->once()->with(null);
-        $organisation->shouldReceive('setContactDetails')->once()->with(null);
+        $organisation->shouldReceive('setCompanyOrLlpNo')->once()->with(null)->andReturnNull();
+        $organisation->shouldReceive('setContactDetails')->once()->with(null)->andReturnNull();
         $organisation->shouldReceive('setType')->once()
-            ->with($this->refData[Organisation::ORG_TYPE_SOLE_TRADER]);
+            ->with($this->refData[Organisation::ORG_TYPE_SOLE_TRADER])
+            ->andReturnNull();
 
         $sub = m::mock(CompanySubsidiary::class);
 
@@ -105,10 +106,11 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
             ->andReturn($organisation)
             ->shouldReceive('save')
             ->once()
-            ->with($organisation);
+            ->with($organisation)
+            ->andReturnNull();
 
-        $this->repoMap['CompanySubsidiary']->shouldReceive('delete')->once()->with($sub);
-        $this->repoMap['OrganisationPerson']->shouldReceive('delete')->once()->with($person2);
+        $this->repoMap['CompanySubsidiary']->shouldReceive('delete')->once()->with($sub)->andReturnNull();
+        $this->repoMap['OrganisationPerson']->shouldReceive('delete')->once()->with($person2)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

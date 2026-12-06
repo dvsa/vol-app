@@ -117,7 +117,7 @@ final class ChecklistControllerTest extends MockeryTestCase
     private function aForm(bool $valid, bool $hasSms = true)
     {
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('setData')->once();
+        $form->shouldReceive('setData')->once()->andReturnNull();
         $form->expects('isValid')->withNoArgs()->andReturn($valid);
         $form->shouldReceive('has')->with('smsNumber')->andReturn($hasSms);
         $form->shouldReceive('get->get->getValue')->andReturn('+447700900123');
@@ -159,7 +159,7 @@ final class ChecklistControllerTest extends MockeryTestCase
             $this->aForm(true)
         );
         $this->sut->shouldReceive('redirect')->never();
-        $this->sut->shouldReceive('addErrorMessage')->once()->with('unknown-error');
+        $this->sut->shouldReceive('addErrorMessage')->once()->with('unknown-error')->andReturnNull();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $this->sut->indexAction());
     }

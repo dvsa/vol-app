@@ -58,7 +58,8 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             ->with($qaContext1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep1 = m::mock(SupplementedApplicationStep::class);
         $supplementedApplicationStep1->expects('getFormControlStrategy')
@@ -81,7 +82,8 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             ->with($qaContext2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep2 = m::mock(SupplementedApplicationStep::class);
         $supplementedApplicationStep2->expects('getFormControlStrategy')
@@ -142,7 +144,8 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             ->with($qaContext3)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep3 = m::mock(SupplementedApplicationStep::class);
         $supplementedApplicationStep3->expects('getFormControlStrategy')
@@ -165,7 +168,8 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             ->with($qaContext4)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep4 = m::mock(SupplementedApplicationStep::class);
         $supplementedApplicationStep4->expects('getFormControlStrategy')

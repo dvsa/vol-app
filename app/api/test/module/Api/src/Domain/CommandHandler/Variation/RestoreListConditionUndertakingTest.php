@@ -51,13 +51,15 @@ final class RestoreListConditionUndertakingTest extends AbstractCommandHandlerTe
 
         $this->repoMap['ConditionUndertaking']->shouldReceive('fetchById')->with(73)->once()
             ->andReturn($mockConditionUndertaking1);
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($mockConditionUndertaking1)->once();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($mockConditionUndertaking1)->once()
+            ->andReturnNull();
 
         $this->repoMap['ConditionUndertaking']->shouldReceive('fetchById')->with(324)->once()
             ->andReturn($mockConditionUndertaking2);
         $this->repoMap['ConditionUndertaking']->shouldReceive('fetchListForLicConditionVariation')->with(324)->once()
             ->andReturn([$mockConditionUndertaking3]);
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($mockConditionUndertaking3)->once();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($mockConditionUndertaking3)->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

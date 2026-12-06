@@ -35,14 +35,16 @@ final class PermitUsageFieldsetPopulatorTest extends MockeryTestCase
             ->with($form, $fieldset, $options)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $infoIconAdder = m::mock(InfoIconAdder::class);
         $infoIconAdder->shouldReceive('add')
             ->with($fieldset, 'qanda.ecmt.permit-usage.footer-annotation')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $permitUsageFieldsetPopulator = new PermitUsageFieldsetPopulator($radioFieldsetPopulator, $infoIconAdder);
 

@@ -52,7 +52,7 @@ final class PostcheckTest extends QueryHandlerTestCase
         $mockStatement->expects('fetchAll')
             ->with(\PDO::FETCH_ASSOC)
             ->andReturn($expected);
-        $mockStatement->expects('closeCursor')->withNoArgs();
+        $mockStatement->expects('closeCursor')->withNoArgs()->andReturn(false);
 
         $this->mockedConnection->expects('prepare')->with("CALL sp_dr_postcheck();")->andReturn($mockStatement);
         $query = Query::create([]);

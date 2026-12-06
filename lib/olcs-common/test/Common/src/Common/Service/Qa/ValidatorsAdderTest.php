@@ -66,16 +66,19 @@ final class ValidatorsAdderTest extends MockeryTestCase
         $qaElementValidatorChain->shouldReceive('attachByName')
             ->with($betweenValidatorRule, $betweenValidatorParams)
             ->ordered()
-            ->once();
+            ->once()
+            ->andReturnNull();
         $qaElementValidatorChain->shouldReceive('attachByName')
             ->with($greaterThanValidatorRule, $greaterThanValidatorParams)
             ->ordered()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $qaElementInput = m::mock(ElementInterface::class);
         $qaElementInput->shouldReceive('setContinueIfEmpty')
             ->with(true)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $qaElementInput->expects('getValidatorChain')->withNoArgs()
             ->andReturn($qaElementValidatorChain);
 

@@ -41,19 +41,23 @@ final class YesNoRadioOptionsApplierTest extends MockeryTestCase
 
         $radio->shouldReceive('setValue')
             ->with(self::RADIO_VALUE)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $radio->shouldReceive('setValueOptions')
             ->with(self::VALUE_OPTIONS)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $radio->shouldReceive('setAttributes')
             ->with(self::STANDARD_ATTRIBUTES)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $radio->shouldReceive('setOption')
             ->with('not_selected_message', self::NOT_SELECTED_MESSAGE)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $yesNoRadioOptionsApplier = new YesNoRadioOptionsApplier();
         $yesNoRadioOptionsApplier->applyTo($radio, self::VALUE_OPTIONS, self::RADIO_VALUE, self::NOT_SELECTED_MESSAGE);

@@ -97,7 +97,8 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')
             ->once()
@@ -109,7 +110,8 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $result = new Result();
         $data = [

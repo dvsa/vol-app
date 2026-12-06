@@ -54,7 +54,7 @@ final class DeleteCustomTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 99]);
 
         $this->repoMap['LetterInstanceTodo']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($todo);
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->with($todo)->once();
+        $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->with($todo)->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
 
@@ -89,7 +89,7 @@ final class DeleteCustomTest extends AbstractCommandHandlerTestCase
         $todo = $this->todoOn(true, LetterInstance::STATUS_READY);
         $letter = $todo->getLetterInstance();
         $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')->andReturn($todo);
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->once();
+        $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 99]));
 
@@ -101,7 +101,7 @@ final class DeleteCustomTest extends AbstractCommandHandlerTestCase
         $todo = $this->todoOn(true);
         $letter = $todo->getLetterInstance();
         $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')->andReturn($todo);
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->once();
+        $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 99]));
 

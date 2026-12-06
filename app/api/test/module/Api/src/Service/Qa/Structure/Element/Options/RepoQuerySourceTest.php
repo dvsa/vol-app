@@ -63,11 +63,13 @@ final class RepoQuerySourceTest extends MockeryTestCase
         $optionList->shouldReceive('add')
             ->with($item1Value, $item1Label, $item1Hint)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $optionList->shouldReceive('add')
             ->with($item2Value, $item2Label, $item2Hint)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $refDataSource = new RepoQuerySource($repoServiceManager);
         $refDataSource->populateOptionList($optionList, $options);

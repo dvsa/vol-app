@@ -85,7 +85,8 @@ final class CeaseActiveDiscsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['GoodsDisc']->shouldReceive('save')
             ->once()
-            ->with($goodsDisc2);
+            ->with($goodsDisc2)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

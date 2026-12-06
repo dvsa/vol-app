@@ -63,9 +63,11 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
             ->shouldReceive('removeColumn')
             ->once()
             ->with('name')
+            ->andReturnNull()
             ->shouldReceive('removeColumn')
             ->once()
             ->with('link')
+            ->andReturnNull()
             ->getMock();
         $this->sut->shouldReceive('getTaskTable')->once()->with($filters)->andReturn($mockTable);
 
@@ -74,10 +76,11 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
 
         $this->sut->expects('getTaskForm')->with($filters)->andReturn($mockForm);
 
-        $this->sut->expects('setTableFilters')->with($mockForm);
+        $this->sut->expects('setTableFilters')->with($mockForm)->andReturnNull();
 
         $this->sut->expects('loadScripts')
-            ->with(['tasks', 'table-actions', 'forms/filter']);
+            ->with(['tasks', 'table-actions', 'forms/filter'])
+            ->andReturnNull();
 
         $this->sut->shouldReceive('renderView')->once()->andReturn('view');
 

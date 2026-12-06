@@ -191,7 +191,8 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
             ->andReturnTrue();
         $this->answerClearer->shouldReceive('clear')
             ->with($qaContext)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->baseFormControlStrategy->clearAnswer($qaContext);
     }

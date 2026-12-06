@@ -116,7 +116,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn('unit_RouteName');
 
         $this->mockRouter->shouldReceive('assemble')
-            ->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])->once();
+            ->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])->once()->andReturnNull();
 
         $this->mockRequest
             ->shouldReceive('setUri')->with(null)->once()->andReturn()
@@ -141,7 +141,7 @@ final class QueryServiceTest extends MockeryTestCase
         $this->sut->setRecoverHttpClientException(true);
 
         $this->mockRouter->shouldReceive('assemble')
-            ->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])->once();
+            ->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])->once()->andReturnNull();
 
         $this->mockRequest
             ->shouldReceive('setUri')->with(null)->once()->andReturn()
@@ -175,8 +175,8 @@ final class QueryServiceTest extends MockeryTestCase
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
             ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
-            ->shouldReceive('setShouldLogData')->once()->with(false)
-            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
+            ->shouldReceive('setShouldLogData')->once()->with(false)->andReturnNull()
+            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')->andReturnNull()
             ->getMock();
 
         $this->mockRequest
@@ -189,14 +189,15 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockCli
             ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
-            ->shouldReceive('resetParameters')->once()->with(true)
-            ->shouldReceive('setStream')->once()->with('unit_IsStream')
+            ->shouldReceive('resetParameters')->once()->with(true)->andReturnNull()
+            ->shouldReceive('setStream')->once()->with('unit_IsStream')->andReturnNull()
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
 
         $this->sut
             ->shouldReceive('showApiMessagesFromResponse')
             ->once()
-            ->with(m::type(CqrsResponse::class));
+            ->with(m::type(CqrsResponse::class))
+            ->andReturnNull();
 
         $this->assertInstanceOf(CqrsResponse::class, $this->sut->send($this->mockQueryCntr));
     }
@@ -218,8 +219,8 @@ final class QueryServiceTest extends MockeryTestCase
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
             ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
-            ->shouldReceive('setShouldLogData')->once()->with(false)
-            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
+            ->shouldReceive('setShouldLogData')->once()->with(false)->andReturnNull()
+            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')->andReturnNull()
             ->getMock();
 
         $this->mockRequest
@@ -232,8 +233,8 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockCli
             ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
-            ->shouldReceive('resetParameters')->once()->with(true)
-            ->shouldReceive('setStream')->once()->with('unit_IsStream')
+            ->shouldReceive('resetParameters')->once()->with(true)->andReturnNull()
+            ->shouldReceive('setStream')->once()->with('unit_IsStream')->andReturnNull()
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
 
         $this->expectException(Exception\NotFoundException::class);
@@ -257,8 +258,8 @@ final class QueryServiceTest extends MockeryTestCase
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
             ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
-            ->shouldReceive('setShouldLogData')->once()->with(false)
-            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
+            ->shouldReceive('setShouldLogData')->once()->with(false)->andReturnNull()
+            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')->andReturnNull()
             ->getMock();
 
         $this->mockRequest
@@ -272,8 +273,8 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockCli
             ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
-            ->shouldReceive('resetParameters')->once()->with(true)
-            ->shouldReceive('setStream')->once()->with('unit_IsStream')
+            ->shouldReceive('resetParameters')->once()->with(true)->andReturnNull()
+            ->shouldReceive('setStream')->once()->with('unit_IsStream')->andReturnNull()
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
 
         $this->expectException(Exception\AccessDeniedException::class);
@@ -297,8 +298,8 @@ final class QueryServiceTest extends MockeryTestCase
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
             ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
-            ->shouldReceive('setShouldLogData')->once()->with(false)
-            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
+            ->shouldReceive('setShouldLogData')->once()->with(false)->andReturnNull()
+            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')->andReturnNull()
             ->getMock();
 
         $this->mockRequest
@@ -312,8 +313,8 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockCli
             ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
-            ->shouldReceive('resetParameters')->once()->with(true)
-            ->shouldReceive('setStream')->once()->with('unit_IsStream')
+            ->shouldReceive('resetParameters')->once()->with(true)->andReturnNull()
+            ->shouldReceive('setStream')->once()->with('unit_IsStream')->andReturnNull()
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
 
         $this->expectException(Exception::class);
@@ -337,8 +338,8 @@ final class QueryServiceTest extends MockeryTestCase
 
         $mockAdapter = m::mock(ClientAdapterLoggingWrapper::class)
             ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('unit_ShouldLogData')
-            ->shouldReceive('setShouldLogData')->once()->with(false)
-            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')
+            ->shouldReceive('setShouldLogData')->once()->with(false)->andReturnNull()
+            ->shouldReceive('setShouldLogData')->once()->with('unit_ShouldLogData')->andReturnNull()
             ->getMock();
 
         $this->mockContainer
@@ -358,14 +359,15 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockCli
             ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
-            ->shouldReceive('resetParameters')->once()->with(true)
-            ->shouldReceive('setStream')->once()->with('unit_IsStream')
+            ->shouldReceive('resetParameters')->once()->with(true)->andReturnNull()
+            ->shouldReceive('setStream')->once()->with('unit_IsStream')->andReturnNull()
             ->shouldReceive('send')->once()->with($this->mockRequest)->andReturn($mockResp);
 
         $this->sut
             ->shouldReceive('showApiMessagesFromResponse')
             ->once()
-            ->with(m::type(CqrsResponse::class));
+            ->with(m::type(CqrsResponse::class))
+            ->andReturnNull();
 
         $this->sut->send($this->mockQueryCntr);
 

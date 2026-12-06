@@ -89,13 +89,15 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['translator']->shouldReceive('setLocale')
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertEquals(
             $answersSummaryRepresentation,
@@ -170,13 +172,15 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['translator']->shouldReceive('setLocale')
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertEquals(
             $answersSummaryRepresentation,

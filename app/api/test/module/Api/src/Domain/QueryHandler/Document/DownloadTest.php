@@ -63,7 +63,7 @@ final class DownloadTest extends QueryHandlerTestCase
         $download = m::mock(Stream::class);
 
         $this->sut
-            ->shouldReceive('setIsInline')->once()->with(true)
+            ->shouldReceive('setIsInline')->once()->with(true)->andReturnNull()
             ->shouldReceive('download')->once()->with($fileName, null, $chosenFilename)->andReturn($download);
 
         $actual = $this->sut->handleQuery($query);

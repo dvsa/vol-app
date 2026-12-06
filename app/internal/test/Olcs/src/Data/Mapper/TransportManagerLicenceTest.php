@@ -131,6 +131,7 @@ final class TransportManagerLicenceTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($formMessages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $errors = [

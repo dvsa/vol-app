@@ -34,7 +34,7 @@ final class GetListTest extends QueryHandlerTestCase
 
         $this->repoMap['TransportManagerLicence']->shouldReceive('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->once()->andReturn([$mockTma]);
-        $this->repoMap['TransportManagerLicence']->shouldReceive('fetchCount')->with($query)->once();
+        $this->repoMap['TransportManagerLicence']->shouldReceive('fetchCount')->with($query)->once()->andReturnNull();
 
         $mockTma->shouldReceive('serialize')->with(
             [

@@ -95,7 +95,7 @@ final class UpdatePsvVehiclesTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         /** @var Entity\Licence\LicenceVehicle $licenceVehicle1 */
         $licenceVehicle1 = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();

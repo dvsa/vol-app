@@ -112,7 +112,8 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         $this->repoMap[$repo]
             ->shouldReceive('setIsPrintingOn')
             ->with($discs)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

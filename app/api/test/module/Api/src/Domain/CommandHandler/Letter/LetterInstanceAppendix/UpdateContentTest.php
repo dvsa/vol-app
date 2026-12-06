@@ -67,7 +67,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_READY);
         $this->repoMap['LetterInstanceAppendix']->expects('fetchUsingId')->andReturn($this->appendixOn($letter));
-        $this->repoMap['LetterInstanceAppendix']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceAppendix']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('New wording'), 'version' => 1]));
 
@@ -79,7 +79,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_READY);
         $this->repoMap['LetterInstanceAppendix']->expects('fetchUsingId')->andReturn($this->appendixOn($letter));
-        $this->repoMap['LetterInstanceAppendix']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceAppendix']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('Standing wording', 5), 'version' => 1]));
 

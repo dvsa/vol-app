@@ -53,7 +53,8 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TranslationKey']
             ->shouldReceive('delete')
             ->with($entity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $cacheResult = new Result();
         $cacheResult->addMessage('Generate cache result message');

@@ -35,7 +35,8 @@ final class CabotageGeneratorTest extends MockeryTestCase
             ->andReturn('key.containing.sprintf.placeholder.%s');
         $additionalGuidanceTranslateableText->shouldReceive('setKey')
             ->with('key.containing.sprintf.placeholder.de')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
         $questionText->shouldReceive('getAdditionalGuidance->getTranslateableText')

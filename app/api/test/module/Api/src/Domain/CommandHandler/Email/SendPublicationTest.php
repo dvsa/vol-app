@@ -112,7 +112,7 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
             SendPublication::EMAIL_TEMPLATE,
             ['filename' => $filename],
             'default'
-        );
+        )->andReturnNull();
 
         // Toggle off: legacy attachment path (document is attached, no retrieval link).
         $this->mockedSmServices[ToggleService::class]
@@ -181,7 +181,7 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
             SendPublication::EMAIL_TEMPLATE,
             ['filename' => $filename, 'retrievalLink' => 'http://selfserve/retrieve/' . $token],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,
@@ -246,13 +246,13 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
             SendPublication::EMAIL_TEMPLATE,
             ['filename' => $filename, 'retrievalLink' => 'http://selfserve/retrieve/token-a'],
             'default'
-        )->once();
+        )->once()->andReturnNull();
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             SendPublication::EMAIL_TEMPLATE,
             ['filename' => $filename, 'retrievalLink' => 'http://selfserve/retrieve/token-b'],
             'default'
-        )->once();
+        )->once()->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

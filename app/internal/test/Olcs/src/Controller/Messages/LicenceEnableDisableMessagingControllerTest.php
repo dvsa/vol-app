@@ -81,7 +81,8 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
 
         $this->mockScriptFactory->shouldReceive('loadFiles')
                                 ->once()
-                                ->with(['table-actions']);
+                                ->with(['table-actions'])
+                                ->andReturnNull();
 
         $mockMvcEvent->shouldReceive('getRouteMatch')->withNoArgs()
                      ->once()
@@ -102,10 +103,12 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
                              ->andReturn($mockForm);
         $this->mockFormHelper->shouldReceive('setFormActionFromRequest')
                              ->once()
-                             ->with($mockForm, $this->request);
+                             ->with($mockForm, $this->request)
+                             ->andReturnNull();
         $this->mockFormHelper->shouldReceive('processAddressLookupForm')
                              ->once()
-                             ->with($mockForm, $this->request);
+                             ->with($mockForm, $this->request)
+                             ->andReturnNull();
 
         $this->sut
             ->shouldReceive('render')
@@ -116,7 +119,8 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
                     $this->assertEquals('Enable messaging', $title);
                     return true;
                 },
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->indexAction();
     }
@@ -192,10 +196,12 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
                              ->andReturn($mockForm);
         $this->mockFormHelper->shouldReceive('setFormActionFromRequest')
                              ->once()
-                             ->with($mockForm, $this->request);
+                             ->with($mockForm, $this->request)
+                             ->andReturnNull();
         $this->mockFormHelper->shouldReceive('processAddressLookupForm')
                              ->once()
-                             ->with($mockForm, $this->request);
+                             ->with($mockForm, $this->request)
+                             ->andReturnNull();
 
         $this->request->expects('isPost')->withNoArgs()
                       ->andReturn(true);
@@ -219,14 +225,16 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
 
         $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')
                                        ->once()
-                                       ->with('messaging-enabled-success');
+                                       ->with('messaging-enabled-success')
+                                       ->andReturnNull();
 
         $mockRouteMatch->shouldReceive('getParams')->withNoArgs()
                        ->once()
                        ->andReturn();
 
         $mockRedirectPlugin->shouldReceive('toRouteAjax')->with('licence/conversation', null)
-                           ->once();
+                           ->once()
+                           ->andReturnNull();
 
         $this->sut->popupAction();
     }

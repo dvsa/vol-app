@@ -138,13 +138,15 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
                 ->with($selectedIrhpPermitRange)
                 ->once()
                 ->globally()
-                ->ordered();
+                ->ordered()
+                ->andReturnNull();
 
             $this->repoMap['IrhpCandidatePermit']->shouldReceive('saveOnFlush')
                 ->with($irhpCandidatePermit)
                 ->once()
                 ->globally()
-                ->ordered();
+                ->ordered()
+                ->andReturnNull();
 
             $irhpCandidatePermits[] = $irhpCandidatePermit;
         }
@@ -156,7 +158,8 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedMessages = [
             '  - processing candidate permit 1 with randomised score 0.99',

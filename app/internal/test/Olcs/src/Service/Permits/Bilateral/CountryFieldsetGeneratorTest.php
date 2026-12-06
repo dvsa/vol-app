@@ -96,11 +96,13 @@ final class CountryFieldsetGeneratorTest extends TestCase
         $periodsFieldset->shouldReceive('add')
             ->with($period44Fieldset)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $periodsFieldset->shouldReceive('add')
             ->with($period45Fieldset)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $periodsFieldsetParams = [
             'type' => Fieldset::class,
@@ -111,11 +113,13 @@ final class CountryFieldsetGeneratorTest extends TestCase
         $countryFieldset->shouldReceive('add')
             ->with($periodSelectorSelect)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $countryFieldset->shouldReceive('add')
             ->with($periodsFieldset)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $countryFieldsetParams = [
             'type' => Fieldset::class,

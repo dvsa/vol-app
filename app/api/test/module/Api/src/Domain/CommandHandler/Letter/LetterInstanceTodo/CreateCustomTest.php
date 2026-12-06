@@ -190,7 +190,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
     {
         $issue = $this->issueOnLetter(true, LetterInstance::STATUS_READY);
         $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)->andReturn($issue);
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['letterInstanceIssue' => 10]));
 
@@ -201,7 +201,7 @@ final class CreateCustomTest extends AbstractCommandHandlerTestCase
     {
         $issue = $this->issueOnLetter(true);
         $this->repoMap['LetterInstanceIssue']->expects('fetchById')->with(10)->andReturn($issue);
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceTodo']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['letterInstanceIssue' => 10]));
 

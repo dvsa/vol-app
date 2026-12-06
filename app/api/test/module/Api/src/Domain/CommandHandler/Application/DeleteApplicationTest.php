@@ -92,7 +92,7 @@ final class DeleteApplicationTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application);
 
-        $this->repoMap['Application']->shouldReceive('delete')->with($application)->once();
+        $this->repoMap['Application']->shouldReceive('delete')->with($application)->once()->andReturnNull();
 
         $response = $this->sut->handleCommand($command);
 

@@ -35,7 +35,7 @@ final class DownloadGuideTest extends QueryHandlerTestCase
     {
         $this->expectException(NotFoundException::class);
 
-        $this->sut->shouldReceive('setIsInline')->once()->with(true);
+        $this->sut->shouldReceive('setIsInline')->once()->with(true)->andReturnNull();
 
         $query = TransferQry\Document\DownloadGuide::create(
             [
@@ -53,7 +53,7 @@ final class DownloadGuideTest extends QueryHandlerTestCase
         $file = m::mock(Stream::class);
 
         $this->sut
-            ->shouldReceive('setIsInline')->once()->with(false)
+            ->shouldReceive('setIsInline')->once()->with(false)->andReturnNull()
             ->shouldReceive('download')
             ->once()
             ->with($fileName, '/guides/' . $fileName)
@@ -87,7 +87,7 @@ final class DownloadGuideTest extends QueryHandlerTestCase
             ->andReturn($fileName);
 
         $this->sut
-            ->shouldReceive('setIsInline')->once()->with(false)
+            ->shouldReceive('setIsInline')->once()->with(false)->andReturnNull()
             ->shouldReceive('download')
             ->once()
             ->with($fileName, '/guides/' . $fileName)

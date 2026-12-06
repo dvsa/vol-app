@@ -78,7 +78,8 @@ final class SendContinuationNotSoughtTest extends AbstractCommandHandlerTestCase
                 ],
                 'default' // layout
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['translator']
             ->expects('translate')

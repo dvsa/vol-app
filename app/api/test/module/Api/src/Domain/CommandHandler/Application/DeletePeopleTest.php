@@ -138,9 +138,9 @@ final class DeletePeopleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchForApplicationAndPerson')
             ->with(52, 79)->once()->andReturn($appOrgPerson1);
         $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('delete')
-            ->with($appOrgPerson1)->once();
+            ->with($appOrgPerson1)->once()->andReturnNull();
         $this->repoMap['Person']->shouldReceive('delete')
-            ->with($appOrgPerson1->getPerson())->once();
+            ->with($appOrgPerson1->getPerson())->once()->andReturnNull();
 
         $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchForApplicationAndPerson')
             ->with(52, 234)->once()->andThrow(\Dvsa\Olcs\Api\Domain\Exception\NotFoundException::class);

@@ -52,15 +52,17 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->with('Lva\PsvVehiclesVehicle', $mockRequest)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'licence-vehicle->discNo')->once();
+            ->with($mockForm, 'licence-vehicle->discNo')->once()->andReturnNull();
 
         $mockPsvVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $mockGenericVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm, $params);
+            ->with($mockForm, $params)
+            ->andReturnNull();
 
         // <<-- START SUT::alterForm
 
@@ -72,6 +74,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                 ->shouldReceive('setValue')
                 ->with('')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->once()
@@ -81,6 +84,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -90,6 +94,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -99,6 +104,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -108,6 +114,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -127,8 +134,9 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         $this->formHelper->expects('disableDateElement')
             ->with($mockSpecifiedDate)
+            ->andReturnNull()
             ->shouldReceive('disableDateElement')
-            ->with($mockRemovalDate)->once();
+            ->with($mockRemovalDate)->once()->andReturnNull();
 
         // <<-- END SUT::alterForm
 
@@ -159,15 +167,17 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->with('Lva\PsvVehiclesVehicle', $mockRequest)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'licence-vehicle->discNo')->once();
+            ->with($mockForm, 'licence-vehicle->discNo')->once()->andReturnNull();
 
         $mockPsvVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $mockGenericVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm, $params);
+            ->with($mockForm, $params)
+            ->andReturnNull();
 
         // <<-- START SUT::alterForm
 
@@ -179,6 +189,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -188,6 +199,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -197,6 +209,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -206,6 +219,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -215,6 +229,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -234,13 +249,15 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         $this->formHelper->expects('disableDateElement')
             ->with($mockSpecifiedDate)
+            ->andReturnNull()
             ->shouldReceive('disableDateElement')
-            ->with($mockRemovalDate)->once();
+            ->with($mockRemovalDate)->once()->andReturnNull();
 
         // <<-- END SUT::alterForm
 
         $this->formHelper->expects('remove')
-            ->with($mockForm, 'vehicle-history-table');
+            ->with($mockForm, 'vehicle-history-table')
+            ->andReturnNull();
 
         $form = $this->sut->getForm($mockRequest, $params);
 
@@ -269,15 +286,17 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->with('Lva\PsvVehiclesVehicle', $mockRequest)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'licence-vehicle->discNo')->once();
+            ->with($mockForm, 'licence-vehicle->discNo')->once()->andReturnNull();
 
         $mockPsvVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $mockGenericVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm, $params);
+            ->with($mockForm, $params)
+            ->andReturnNull();
 
         // <<-- START SUT::alterForm
 
@@ -289,6 +308,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -298,6 +318,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -307,6 +328,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -316,6 +338,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -325,6 +348,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -348,12 +372,14 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         $this->formHelper->expects('disableDateElement')
             ->with($mockSpecifiedDate)
+            ->andReturnNull()
             ->shouldReceive('disableDateElement')
-            ->with($mockRemovalDate)->once();
+            ->with($mockRemovalDate)->once()->andReturnNull();
 
         $mockFormActions->shouldReceive('remove')
             ->with('submit')
-            ->once();
+            ->once()
+            ->andReturnNull();
         // <<-- END SUT::alterForm
 
         $mockData = m::mock(\Laminas\Form\ElementInterface::class);
@@ -368,12 +394,13 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         $this->formHelper->expects('remove')
             ->with($mockForm, 'vehicle-history-table')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
-            ->with($mockForm, 'data->vrm')->once()
+            ->with($mockForm, 'data->vrm')->once()->andReturnNull()
             ->shouldReceive('disableElement')
-            ->with($mockForm, 'data->makeModel')->once()
+            ->with($mockForm, 'data->makeModel')->once()->andReturnNull()
             ->shouldReceive('disableElements')
-            ->with($mockLicenceVehicle)->once();
+            ->with($mockLicenceVehicle)->once()->andReturnNull();
 
         $form = $this->sut->getForm($mockRequest, $params);
 

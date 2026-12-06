@@ -87,6 +87,7 @@ final class ResetIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth->shouldReceive('reset')
             ->once()
             ->with($this->refData[$newStatus])
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
@@ -95,7 +96,8 @@ final class ResetIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')
             ->with(m::type(IrfoPsvAuthEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

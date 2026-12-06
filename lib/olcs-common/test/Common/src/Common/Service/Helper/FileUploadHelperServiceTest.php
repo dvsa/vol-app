@@ -133,11 +133,12 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                 m::mock(ElementInterface::class)
                     ->expects('setFiles')
                     ->with(['array-of-files'], $this->mockUrlHelper)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
 
-        $fileCountfield = m::mock(ElementInterface::class)->expects('setValue')->with(1)->getMock();
+        $fileCountfield = m::mock(ElementInterface::class)->expects('setValue')->with(1)->andReturnNull()->getMock();
 
         $this->mockForm
             ->expects('get')
@@ -266,7 +267,8 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                     ]
 
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->setSelector('my-file');
         $this->sut->setUploadCallback(
@@ -329,7 +331,8 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                     ]
 
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->setSelector('my-file');
         $this->sut->setUploadCallback(
@@ -386,7 +389,8 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                     ]
 
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->setSelector('my-file');
         $this->sut->setUploadCallback(
@@ -419,7 +423,8 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                     ]
 
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $postData = [
             'my-file' => [
@@ -497,7 +502,8 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                         '__messages__' => [$expectErrMsg],
                     ],
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $this->mockVirusScan($file, true);
 
@@ -556,7 +562,8 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             ->andReturn([$fieldset])
             ->getMock()
             ->expects('remove')
-            ->with('file1');
+            ->with('file1')
+            ->andReturnNull();
 
         $element = m::mock(ElementInterface::class);
         $element->expects('get')
@@ -575,7 +582,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
         $fileCountfield = m::mock(ElementInterface::class)
             ->expects('getValue')->withNoArgs()->andReturn('3')
-            ->shouldReceive('setValue')->with(2)->once()
+            ->shouldReceive('setValue')->with(2)->once()->andReturnNull()
             ->getMock();
 
         $this->mockForm
@@ -668,7 +675,8 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                         '__messages__' => [FileUploadHelperService::FILE_UPLOAD_ERR_PREFIX . '1'],
                     ],
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $this->sut
             ->setSelector('my-file')

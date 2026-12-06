@@ -93,7 +93,7 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $this->repoMap['Cases']->expects('fetchById')->with($caseId)->andReturn($case);
-        $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class))->andReturnNull();
         $this->repoMap['Document']->expects('fetchById')->with($documentId)->andReturn($responseDocument);
 
         $rbacIdentity = m::mock(IdentityInterface::class);
@@ -154,7 +154,7 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['Cases']->expects('fetchById')->with($caseId)->andReturn($case);
-        $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class))->andReturnNull();
 
         //no attempt to create msi response
         $this->mockedSmServices[MsiResponseService::class]

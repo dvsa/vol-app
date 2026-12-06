@@ -53,7 +53,8 @@ final class UpdateLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(LicenceEntity::class));
+            ->with(m::type(LicenceEntity::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceStatusRule']
             ->shouldReceive('fetchById')->with(null)
@@ -62,23 +63,28 @@ final class UpdateLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
                 m::mock(LicenceStatusRule::class)
                     ->shouldReceive('setStartDate')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setEndDate')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('getId')->withNoArgs()
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('getLicence')->withNoArgs()
                     ->once()
                     ->andReturn(
                         m::mock(LicenceEntity::class)
                             ->shouldReceive('setDecisions')
                             ->once()
-                            ->with(m::type(ArrayCollection::class))->getMock()
+                            ->with(m::type(ArrayCollection::class))
+                            ->andReturnNull()->getMock()
                     )
                     ->getMock()
             )
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(LicenceStatusRule::class));
+            ->with(m::type(LicenceStatusRule::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

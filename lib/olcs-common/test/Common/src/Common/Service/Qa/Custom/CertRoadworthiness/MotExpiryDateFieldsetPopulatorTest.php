@@ -55,7 +55,8 @@ final class MotExpiryDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($this->fieldset, 'hint', $expectedMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->fileUploadFieldsetGenerator = m::mock(FileUploadFieldsetGenerator::class);
 
@@ -78,7 +79,8 @@ final class MotExpiryDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedElementSpecification)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->motExpiryDateFieldsetPopulator = new MotExpiryDateFieldsetPopulator(
             $this->translator,
@@ -126,13 +128,15 @@ final class MotExpiryDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($fileUploadFieldset, 'uploadHint', $expectedMarkup, 100)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->form->shouldReceive('add')
             ->with($fileUploadFieldset)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $options = [
             'enableFileUploads' => true,

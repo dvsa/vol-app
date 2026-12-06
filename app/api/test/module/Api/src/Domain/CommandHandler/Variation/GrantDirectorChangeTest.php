@@ -80,8 +80,9 @@ final class GrantDirectorChangeTest extends AbstractCommandHandlerTestCase
             $this->refData[ApplicationEntity::VARIATION_TYPE_DIRECTOR_CHANGE]
         );
 
-        $application->expects('setStatus')->with($this->refData[ApplicationEntity::APPLICATION_STATUS_VALID]);
-        $application->expects('setGrantedDate')->with(m::type(DateTime::class));
+        $application->expects('setStatus')->with($this->refData[ApplicationEntity::APPLICATION_STATUS_VALID])
+            ->andReturnNull();
+        $application->expects('setGrantedDate')->with(m::type(DateTime::class))->andReturnNull();
 
         $this->repoMap['Application']
             ->expects('fetchUsingId')
@@ -90,7 +91,8 @@ final class GrantDirectorChangeTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']
             ->expects('save')
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -342,7 +342,8 @@ final class RestClientTest extends m\Adapter\Phpunit\MockeryTestCase
             ->willReturn($request);
         $request->expects('getQuery')->withNoArgs()->andReturn($parameters);
         $parameters->expects('fromArray')
-            ->with(['id' => 7]);
+            ->with(['id' => 7])
+            ->andReturnNull();
 
         $mock->client = $client;
 

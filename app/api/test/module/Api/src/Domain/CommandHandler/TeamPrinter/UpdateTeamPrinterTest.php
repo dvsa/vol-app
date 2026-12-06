@@ -77,15 +77,19 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setTeam')
             ->with($this->references[TeamEntity::class][1])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setPrinter')
             ->with($this->references[PrinterEntity::class][2])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setUser')
             ->with($this->references[UserEntity::class][3])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setSubCategory')
             ->with($this->references[SubCategoryEntity::class][4])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['TeamPrinter']
@@ -98,6 +102,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTeamPrinter)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
@@ -126,15 +131,19 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setTeam')
             ->with($this->references[TeamEntity::class][1])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setPrinter')
             ->with($this->references[PrinterEntity::class][2])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setUser')
             ->with(null)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setSubCategory')
             ->with(null)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['TeamPrinter']
@@ -147,6 +156,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTeamPrinter)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

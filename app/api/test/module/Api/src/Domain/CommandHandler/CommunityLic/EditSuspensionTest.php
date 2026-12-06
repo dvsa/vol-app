@@ -76,6 +76,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[CommunityLicEntity::STATUS_SUSPENDED])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLic']
@@ -85,7 +86,8 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUpdateSuspensionAndReasons($command, $mockCommunityLicence, $startDate);
 
@@ -100,6 +102,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateCommunityLicSuspension')
             ->with($mockCommunityLicence, $startDate, '3016-01-01')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getCommunityLicSuspensionReasons')->withNoArgs()
             ->andReturn(['foo'])
             ->once()
@@ -112,9 +115,11 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with(m::type(CommunityLicSuspensionReasonEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicSuspension']
@@ -125,6 +130,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockCommunityLicSuspension)
             ->once()
+            ->andReturnNull()
             ->getMock();
     }
 
@@ -151,7 +157,8 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUpdateSuspensionAndReasons($command, $mockCommunityLicence, $startDate);
 
@@ -183,7 +190,8 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUpdateSuspensionAndReasons($command, $mockCommunityLicence, $startDate);
 
@@ -210,6 +218,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[CommunityLicEntity::STATUS_ACTIVE])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLic']
@@ -219,7 +228,8 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockCommunityLicSuspension = m::mock(CommunityLicSuspensionEntity::class)
             ->shouldReceive('getCommunityLicSuspensionReasons')->withNoArgs()
@@ -231,6 +241,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicSuspension']
@@ -241,6 +252,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($mockCommunityLicSuspension)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

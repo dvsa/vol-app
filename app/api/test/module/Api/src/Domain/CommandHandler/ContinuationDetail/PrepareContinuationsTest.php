@@ -52,6 +52,7 @@ final class PrepareContinuationsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[ContinuationDetaillEntityService::STATUS_PRINTING])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['ContinuationDetail']
@@ -62,6 +63,7 @@ final class PrepareContinuationsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockContinuationDetail)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $queueLettersResult = new Result();

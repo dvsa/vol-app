@@ -36,7 +36,7 @@ final class AddressesTest extends MockeryTestCase
         $this->formHelper
             ->shouldReceive('createForm')->once()->with('Lva\Addresses')->andReturn($form)
             ->shouldReceive('remove')->once()->with($form, 'establishment')->andReturnSelf()
-            ->shouldReceive('remove')->once()->with($form, 'establishment_address');
+            ->shouldReceive('remove')->once()->with($form, 'establishment_address')->andReturnNull();
 
         $form->expects('has')->with('establishment_address')->andReturn(false);
         $this->expectConsultantAddressUsesNamesAsIds($form);

@@ -40,7 +40,8 @@ final class NumberOfPermitsMoroccoQuestionHandlerTest extends MockeryTestCase
         $noOfPermitsConditionalUpdater = m::mock(NoOfPermitsConditionalUpdater::class);
         $noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($irhpPermitApplication, $expectedBilateralRequired)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $numberOfPermitsMoroccoQuestionHandler = new NumberOfPermitsMoroccoQuestionHandler(
             $noOfPermitsConditionalUpdater

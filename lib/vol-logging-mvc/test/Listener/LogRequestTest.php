@@ -28,13 +28,16 @@ final class LogRequestTest extends TestCase
 
         $mockEvents = m::mock(EventManagerInterface::class);
         $mockEvents->shouldReceive('attach')->atLeast()->once()
-            ->with(MvcEvent::EVENT_ROUTE, [$sut, 'onRoute'], 10000);
+            ->with(MvcEvent::EVENT_ROUTE, [$sut, 'onRoute'], 10000)
+            ->andReturnNull();
 
         $mockEvents->shouldReceive('attach')->atLeast()->once()
-            ->with(MvcEvent::EVENT_DISPATCH, [$sut, 'onDispatch'], 10000);
+            ->with(MvcEvent::EVENT_DISPATCH, [$sut, 'onDispatch'], 10000)
+            ->andReturnNull();
 
         $mockEvents->shouldReceive('attach')->atLeast()->once()
-            ->with(MvcEvent::EVENT_FINISH, [$sut, 'onDispatchEnd'], 10000);
+            ->with(MvcEvent::EVENT_FINISH, [$sut, 'onDispatchEnd'], 10000)
+            ->andReturnNull();
 
         $sut->attach($mockEvents);
     }
@@ -95,7 +98,7 @@ final class LogRequestTest extends TestCase
         $mockEvent->shouldReceive('getRouteMatch->getParams')->atLeast()->once()->andReturn($route);
 
         $mockLog = $this->getMockLog();
-        $mockLog->expects('debug')->with('Request received', ['data' => $expectedData]);
+        $mockLog->expects('debug')->with('Request received', ['data' => $expectedData])->andReturnNull();
 
         $sut = new LogRequest();
         $sut->setLogger($mockLog);
@@ -124,7 +127,7 @@ final class LogRequestTest extends TestCase
         $mockEvent->shouldReceive('getRequest')->withNoArgs()->atLeast()->once()->andReturn($mockRequest);
 
         $mockLog = $this->getMockLog();
-        $mockLog->expects('debug')->with('Request completed', ['data' => $params]);
+        $mockLog->expects('debug')->with('Request completed', ['data' => $params])->andReturnNull();
 
         $sut = new LogRequest();
         $sut->setLogger($mockLog);
@@ -155,7 +158,7 @@ final class LogRequestTest extends TestCase
         $mockEvent->shouldReceive('getRequest')->withNoArgs()->atLeast()->once()->andReturn($mockRequest);
 
         $mockLog = $this->getMockLog();
-        $mockLog->expects('debug')->with('Request dispatched', ['data' => $params]);
+        $mockLog->expects('debug')->with('Request dispatched', ['data' => $params])->andReturnNull();
 
         $sut = new LogRequest();
         $sut->setLogger($mockLog);
@@ -180,7 +183,7 @@ final class LogRequestTest extends TestCase
                     'params' => ['file.php', 'route-name', '--help'],
                 ],
             ]
-        );
+        )->andReturnNull();
 
         $mockRouteMatch = m::mock(RouteMatch::class);
 

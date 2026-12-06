@@ -88,15 +88,18 @@ final class NoOfPermitsSingleFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'insetAndBlurb', $expectedInsetAndBlurbMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($expectedSingleElementParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($expectedHiddenElementParams)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $translator = m::mock(TranslationHelperService::class);
         $translator->expects('translate')

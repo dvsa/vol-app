@@ -67,7 +67,8 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
         $ConvictionsReadMoreLink
             ->expects('get')
             ->with('readMoreLink')->andReturn(
-                m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with($guidePath)->getMock()
+                m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with($guidePath)
+                    ->andReturnNull()->getMock()
             )->getMock();
 
         $form = m::mock(Form::class);

@@ -54,11 +54,13 @@ final class ByIdTest extends QueryHandlerTestCase
         $fee1 = m::mock(Fee::class);
         $fee1->shouldReceive('setDaysToPayIssueFee')
             ->with($daysToPayIssueFee)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fee2 = m::mock(Fee::class);
         $fee2->shouldReceive('setDaysToPayIssueFee')
             ->with($daysToPayIssueFee)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fees = [$fee1, $fee2];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
@@ -95,7 +97,8 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $this->sut->shouldReceive('auditRead')
             ->once()
-            ->with($irhpApplication);
+            ->with($irhpApplication)
+            ->andReturnNull();
 
         $this->assertEquals(
             [
@@ -122,11 +125,13 @@ final class ByIdTest extends QueryHandlerTestCase
         $fee1 = m::mock(Fee::class);
         $fee1->shouldReceive('setDaysToPayIssueFee')
             ->with($daysToPayIssueFee)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fee2 = m::mock(Fee::class);
         $fee2->shouldReceive('setDaysToPayIssueFee')
             ->with($daysToPayIssueFee)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fees = [$fee1, $fee2];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
@@ -163,7 +168,8 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $this->sut->shouldReceive('auditRead')
             ->once()
-            ->with($irhpApplication);
+            ->with($irhpApplication)
+            ->andReturnNull();
 
         $this->assertEquals(
             [

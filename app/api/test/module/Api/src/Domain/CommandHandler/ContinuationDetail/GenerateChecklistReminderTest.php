@@ -44,7 +44,7 @@ final class GenerateChecklistReminderTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchById')->with(87)->once()->andReturn($continuationDetail)
-            ->shouldReceive('save')->with($continuationDetail)->once();
+            ->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             GenerateChecklistDocument::class,

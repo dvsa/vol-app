@@ -47,7 +47,7 @@ final class RefuseBusRegByShortNoticeTest extends AbstractCommandHandlerTestCase
 
         /** @var BusRegEntity $busReg */
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('refuseByShortNotice')->with(null)->once();
+        $busReg->shouldReceive('refuseByShortNotice')->with(null)->once()->andReturnNull();
         $busReg->expects('getId')->withNoArgs()->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn(true);
         $busReg->shouldReceive('getEbsrSubmissions->first->getId')->once()->andReturn($ebsrId);
@@ -58,7 +58,8 @@ final class RefuseBusRegByShortNoticeTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -80,7 +81,7 @@ final class RefuseBusRegByShortNoticeTest extends AbstractCommandHandlerTestCase
 
         /** @var BusRegEntity $busReg */
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('refuseByShortNotice')->with(null)->once();
+        $busReg->shouldReceive('refuseByShortNotice')->with(null)->once()->andReturnNull();
         $busReg->expects('getId')->withNoArgs()->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn(false);
         $busReg->shouldReceive('getEbsrSubmissions->first->getId')->never();
@@ -90,7 +91,8 @@ final class RefuseBusRegByShortNoticeTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

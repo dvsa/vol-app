@@ -105,7 +105,8 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 [],
                 false,
                 null
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -200,7 +201,8 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 $expectedDocs,
                 true,
                 null
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -303,7 +305,8 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 [],
                 false,
                 null
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -351,7 +354,8 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 [],
                 false,
                 null
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -408,7 +412,8 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 [],
                 false,
                 m::on(fn($payload): bool => is_array($payload) && $payload['markdownBody'] === $expected)
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -453,7 +458,8 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                     'templateName' => 'my-template',
                     'description' => 'translated-Some subject',
                 ])
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -494,7 +500,8 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 m::any(),
                 m::on(fn($payload): bool => $payload['context']['templateName'] === null
                     && !isset($payload['context']['redirectTo']))
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -534,7 +541,8 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 m::any(),
                 m::on(fn($payload): bool => $payload['context']['redirectTo'] === 'terry.valtech@gmail.com'
                     && $payload['context']['originalTo'] === ['foo@bar.com', 'cc@bar.com'])
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

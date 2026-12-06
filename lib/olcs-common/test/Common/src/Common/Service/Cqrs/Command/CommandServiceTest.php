@@ -226,13 +226,13 @@ final class CommandServiceTest extends MockeryTestCase
 
         $this->mockRequest->setHeaders($headers);
         $this->mockRequest
-            ->shouldReceive('setUri')->once()->with('unit_uri')
-            ->shouldReceive('setMethod')->once()->with(self::METHOD);
+            ->shouldReceive('setUri')->once()->with('unit_uri')->andReturnNull()
+            ->shouldReceive('setMethod')->once()->with(self::METHOD)->andReturnNull();
 
         $mockAdapter = m::mock(LoggerOmitContentInterface::class)
             ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('shouldLog')
-            ->shouldReceive('setShouldLogData')->once()->with(false)
-            ->shouldReceive('setShouldLogData')->once()->with('shouldLog')
+            ->shouldReceive('setShouldLogData')->once()->with(false)->andReturnNull()
+            ->shouldReceive('setShouldLogData')->once()->with('shouldLog')->andReturnNull()
             ->getMock();
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
@@ -242,7 +242,7 @@ final class CommandServiceTest extends MockeryTestCase
 
         $this->mockClient
             ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
-            ->shouldReceive('setFileUpload')->once()->with('unit_fileName', 'xfile', null, 'unit_mime')
+            ->shouldReceive('setFileUpload')->once()->with('unit_fileName', 'xfile', null, 'unit_mime')->andReturnNull()
             ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         //  call & check
@@ -277,8 +277,8 @@ final class CommandServiceTest extends MockeryTestCase
 
         $this->mockRequest->setHeaders($headers);
         $this->mockRequest
-            ->shouldReceive('setUri')->once()->with('unit_uri')
-            ->shouldReceive('setMethod')->once()->with(self::METHOD);
+            ->shouldReceive('setUri')->once()->with('unit_uri')->andReturnNull()
+            ->shouldReceive('setMethod')->once()->with(self::METHOD)->andReturnNull();
 
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
@@ -325,8 +325,8 @@ final class CommandServiceTest extends MockeryTestCase
 
         $this->mockRequest->setHeaders($headers);
         $this->mockRequest
-            ->shouldReceive('setUri')->once()->with('unit_uri')
-            ->shouldReceive('setMethod')->once()->with(self::METHOD);
+            ->shouldReceive('setUri')->once()->with('unit_uri')->andReturnNull()
+            ->shouldReceive('setMethod')->once()->with(self::METHOD)->andReturnNull();
 
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
@@ -371,8 +371,8 @@ final class CommandServiceTest extends MockeryTestCase
 
         $this->mockRequest->setHeaders($headers);
         $this->mockRequest
-            ->shouldReceive('setUri')->once()->with('unit_uri')
-            ->shouldReceive('setMethod')->once()->with(self::METHOD);
+            ->shouldReceive('setUri')->once()->with('unit_uri')->andReturnNull()
+            ->shouldReceive('setMethod')->once()->with(self::METHOD)->andReturnNull();
 
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
@@ -431,8 +431,8 @@ final class CommandServiceTest extends MockeryTestCase
         $headers = new Headers();
         $this->mockRequest->setHeaders($headers);
         $this->mockRequest
-            ->shouldReceive('setUri')->once()->with('unit_uri')
-            ->shouldReceive('setMethod')->once()->with(self::METHOD)
+            ->shouldReceive('setUri')->once()->with('unit_uri')->andReturnNull()
+            ->shouldReceive('setMethod')->once()->with(self::METHOD)->andReturnNull()
             ->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($headers);
 
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);

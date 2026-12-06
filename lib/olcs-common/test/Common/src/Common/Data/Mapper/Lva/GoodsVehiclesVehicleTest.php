@@ -103,6 +103,7 @@ final class GoodsVehiclesVehicleTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($formMessages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->assertEquals($expected, GoodsVehiclesVehicle::mapFromErrors($errors, $mockForm));

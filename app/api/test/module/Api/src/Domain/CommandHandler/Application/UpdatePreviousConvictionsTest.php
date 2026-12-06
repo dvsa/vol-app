@@ -50,9 +50,11 @@ final class UpdatePreviousConvictionsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setPrevConviction')
             ->with('N')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setConvictionsConfirmation')
             ->with('Y')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(627)
             ->once()
@@ -71,6 +73,7 @@ final class UpdatePreviousConvictionsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

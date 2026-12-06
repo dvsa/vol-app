@@ -55,7 +55,8 @@ final class CleanUpAbandonedVariationsTest extends AbstractCommandHandlerTestCas
 
         $this->commandHandler->shouldReceive('handleCommand')
             ->times(3)
-            ->with(m::type(DeleteVariation::class), false);
+            ->with(m::type(DeleteVariation::class), false)
+            ->andReturnNull();
 
         $response = $this->sut->handleCommand(Command::create([]));
 

@@ -53,7 +53,8 @@ final class DeleteChangeOfEntityTest extends AbstractCommandHandlerTestCase
             ->andReturn($changeOfEntity)
             ->shouldReceive('delete')
             ->with($changeOfEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(\Dvsa\Olcs\Api\Domain\Command\Result::class, $result);

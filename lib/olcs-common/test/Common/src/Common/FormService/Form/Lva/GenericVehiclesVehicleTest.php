@@ -54,6 +54,7 @@ final class GenericVehiclesVehicleTest extends MockeryTestCase
                 m::mock()
                 ->expects('remove')
                 ->with('addAnother')
+                ->andReturnNull()
                 ->getMock()
             );
 
@@ -70,7 +71,8 @@ final class GenericVehiclesVehicleTest extends MockeryTestCase
         ];
 
         $this->formHelper->expects('disableElement')
-            ->with($mockForm, 'data->vrm');
+            ->with($mockForm, 'data->vrm')
+            ->andReturnNull();
 
         $mockForm->expects('get')
             ->with('form-actions')
@@ -78,6 +80,7 @@ final class GenericVehiclesVehicleTest extends MockeryTestCase
                 m::mock()
                 ->expects('remove')
                 ->with('addAnother')
+                ->andReturnNull()
                 ->getMock()
             );
 

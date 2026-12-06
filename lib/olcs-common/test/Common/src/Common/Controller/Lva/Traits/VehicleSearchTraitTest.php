@@ -35,7 +35,8 @@ final class VehicleSearchTraitTest extends MockeryTestCase
 
         $mockTbl
             ->expects('addAction')
-            ->withArgs($actionParams);
+            ->withArgs($actionParams)
+            ->andReturnNull();
 
         $this->sut->callAddRemovedVehiclesActions($filters, $mockTbl);
     }

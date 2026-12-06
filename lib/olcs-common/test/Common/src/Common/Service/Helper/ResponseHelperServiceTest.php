@@ -38,9 +38,9 @@ final class ResponseHelperServiceTest extends MockeryTestCase
         /** @var TableBuilder $table */
         $table = m::mock(TableBuilder::class)
             ->shouldReceive('getColumns')->withNoArgs()->once()->andReturn($dummyColumns)
-            ->shouldReceive('removeColumn')->once()->with('action')
-            ->shouldReceive('removeColumn')->once()->with('action2')
-            ->shouldReceive('setContentType')->once()->with(TableBuilder::CONTENT_TYPE_CSV)
+            ->shouldReceive('removeColumn')->once()->with('action')->andReturnNull()
+            ->shouldReceive('removeColumn')->once()->with('action2')->andReturnNull()
+            ->shouldReceive('setContentType')->once()->with(TableBuilder::CONTENT_TYPE_CSV)->andReturnNull()
             ->shouldReceive('render')->withNoArgs()->once()->andReturn($body)
             ->getMock();
 
@@ -56,7 +56,7 @@ final class ResponseHelperServiceTest extends MockeryTestCase
         /** @var \Laminas\Http\Response|m\MockInterface $response */
         $response = m::mock(\Laminas\Http\Response::class)
             ->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($mockHeaders)
-            ->shouldReceive('setContent')->with($body)->once()
+            ->shouldReceive('setContent')->with($body)->once()->andReturnNull()
             ->getMock();
 
         $result = $this->sut->tableToCsv($response, $table, 'foo');

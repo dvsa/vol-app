@@ -47,6 +47,7 @@ final class UpdateStopsTest extends AbstractCommandHandlerTestCase
         $busReg = m::mock(BusEntity::class);
         $busReg->shouldReceive('updateStops')->with(null, null, null, null, null, null, null, null, null)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
@@ -55,7 +56,8 @@ final class UpdateStopsTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

@@ -76,6 +76,7 @@ final class TransactionTest extends QueryHandlerTestCase
         $this->repoMap['Transaction']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
             ->with($query)
             ->once()
@@ -163,6 +164,7 @@ final class TransactionTest extends QueryHandlerTestCase
         $this->repoMap['Transaction']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
             ->with($query)
             ->once()

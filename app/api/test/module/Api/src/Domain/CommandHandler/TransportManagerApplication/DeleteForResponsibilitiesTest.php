@@ -79,9 +79,11 @@ final class DeleteForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->once()
             ->with($tma1)
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->once()
-            ->with($tma2);
+            ->with($tma2)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('UpdateApplicationCompletion');

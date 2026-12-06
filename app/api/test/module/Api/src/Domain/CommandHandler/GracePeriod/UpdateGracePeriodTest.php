@@ -62,20 +62,26 @@ final class UpdateGracePeriodTest extends AbstractCommandHandlerTestCase
                 m::mock(GracePeriod::class)
                     ->shouldReceive('setStartDate')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setEndDate')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setDescription')->with('description')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setGracePeriodType')
                     ->once()
                     ->with($type)
+                    ->andReturnNull()
                     ->shouldReceive('getId')->withNoArgs()
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(GracePeriod::class));
+            ->with(m::type(GracePeriod::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

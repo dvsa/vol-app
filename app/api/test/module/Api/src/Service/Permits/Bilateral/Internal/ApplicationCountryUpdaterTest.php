@@ -48,7 +48,8 @@ final class ApplicationCountryUpdaterTest extends MockeryTestCase
         $existingIrhpPermitApplicationHandler = m::mock(ExistingIrhpPermitApplicationHandler::class);
         $existingIrhpPermitApplicationHandler->shouldReceive('handle')
             ->with($this->irhpPermitApplication, self::STOCK_ID, self::REQUIRED_PERMITS)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->applicationCountryUpdater = new ApplicationCountryUpdater(
             $this->irhpPermitApplicationCreator,

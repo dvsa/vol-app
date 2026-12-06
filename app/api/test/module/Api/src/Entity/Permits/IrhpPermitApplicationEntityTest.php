@@ -1021,7 +1021,8 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->shouldReceive('resetCheckAnswers')
             ->once()
-            ->withNoArgs();
+            ->withNoArgs()
+            ->andReturnNull();
 
         $entity->onSubmitApplicationStep();
     }

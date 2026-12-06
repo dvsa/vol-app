@@ -63,7 +63,8 @@ final class VariationLvaServiceTest extends MockeryTestCase
 
         $this->guidanceHelper->shouldReceive('append')
             ->with('translated-message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->addVariationMessage($licenceId);
     }

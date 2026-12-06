@@ -168,7 +168,7 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
         $response->expects('isOk')->withNoArgs()->andReturnFalse();
         $this->sut->expects('handleCommand')->andReturn($response);
 
-        $this->flashMessengerHelper->expects('addCurrentErrorMessage')->with('unknown-error');
+        $this->flashMessengerHelper->expects('addCurrentErrorMessage')->with('unknown-error')->andReturnNull();
         $this->sut->expects('render')->with('knowledge_experience', $this->form)->andReturn('VIEW');
 
         $this->assertSame('VIEW', $this->sut->indexAction());

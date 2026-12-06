@@ -169,7 +169,8 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']
             ->shouldReceive('save')
             ->withAnyArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')
@@ -260,7 +261,8 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']
             ->shouldReceive('save')
             ->withAnyArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')
@@ -354,12 +356,14 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']
             ->shouldReceive('save')
             ->withAnyArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('delete')
             ->with(m::type(PublicationLinkEntity::class))
-            ->times(4);
+            ->times(4)
+            ->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')
@@ -471,7 +475,8 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PublicationLink']
             ->shouldReceive('save')
             ->withAnyArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')

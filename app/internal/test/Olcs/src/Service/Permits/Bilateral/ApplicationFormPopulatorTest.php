@@ -64,11 +64,13 @@ final class ApplicationFormPopulatorTest extends TestCase
         $countriesFieldset->shouldReceive('add')
             ->with($country1Fieldset)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $countriesFieldset->shouldReceive('add')
             ->with($country2Fieldset)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $selectedCountriesCsvHiddenParams = [
             'type' => Hidden::class,
@@ -82,10 +84,12 @@ final class ApplicationFormPopulatorTest extends TestCase
         $fieldsFieldset = m::mock(Fieldset::class);
         $fieldsFieldset->shouldReceive('add')
             ->with($selectedCountriesCsvHiddenParams)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fieldsFieldset->shouldReceive('add')
             ->with($countriesFieldset)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $fieldsFieldsetParams = [
             'type' => Fieldset::class,
@@ -111,7 +115,8 @@ final class ApplicationFormPopulatorTest extends TestCase
         $form = m::mock(Form::class);
         $form->shouldReceive('add')
             ->with($fieldsFieldset)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $applicationFormPopulator = new ApplicationFormPopulator($formFactory, $countryFieldsetGenerator);
         $applicationFormPopulator->populate($form, $data);

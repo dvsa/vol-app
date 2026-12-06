@@ -92,7 +92,7 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             $templateName,
             $templateVars,
             'default'
-        );
+        )->andReturnNull();
 
         $expectedData = [
             'to' => 'email@org.com',

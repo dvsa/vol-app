@@ -43,7 +43,8 @@ final class PermitUsageAnswerSaverTest extends MockeryTestCase
         $permitUsageUpdater = m::mock(PermitUsageUpdater::class);
         $permitUsageUpdater->shouldReceive('update')
             ->with($qaContext, $answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $permitUsageAnswerSaver = new PermitUsageAnswerSaver(
             $genericAnswerFetcher,

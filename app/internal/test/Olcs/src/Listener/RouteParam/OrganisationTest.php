@@ -95,7 +95,8 @@ final class OrganisationTest extends MockeryTestCase
 
         $this->mockMarkerSrv
             ->expects('addData')
-            ->with('organisation', $orgData);
+            ->with('organisation', $orgData)
+            ->andReturnNull();
     }
 
     public function testAttach(): void
@@ -110,7 +111,8 @@ final class OrganisationTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onOrganisation';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -149,7 +151,7 @@ final class OrganisationTest extends MockeryTestCase
 
         $mockMenuItem = m::mock()
             ->shouldReceive('setVisible')
-            ->with(false)->times(6)
+            ->with(false)->times(6)->andReturnNull()
             ->getMock();
 
         $this->mocNavMenu
@@ -186,7 +188,7 @@ final class OrganisationTest extends MockeryTestCase
 
         $mockMenuItem = m::mock()
             ->shouldReceive('setVisible')
-            ->with(false)->times(5)
+            ->with(false)->times(5)->andReturnNull()
             ->getMock();
 
         $this->mocNavMenu

@@ -65,7 +65,8 @@ final class BusRegActionTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegAction';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -121,7 +122,8 @@ final class BusRegActionTest extends MockeryTestCase
         $buttonMocks['bus-registration-decisions-grant']
             ->shouldReceive('setClass')
             ->once()
-            ->with(new IsString());
+            ->with(new IsString())
+            ->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue($id);

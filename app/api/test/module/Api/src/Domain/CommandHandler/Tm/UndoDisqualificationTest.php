@@ -59,9 +59,10 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
         $tm->expects('getTmStatus->getId')
             ->withNoArgs()
             ->andReturn(TransportManagerEntity::TRANSPORT_MANAGER_STATUS_DISQUALIFIED);
-        $tm->expects('setDisqualificationTmCaseId')->with(null);
+        $tm->expects('setDisqualificationTmCaseId')->with(null)->andReturnNull();
         $tm->expects('setTmStatus')
-            ->with($this->refData[TransportManagerEntity::TRANSPORT_MANAGER_STATUS_CURRENT]);
+            ->with($this->refData[TransportManagerEntity::TRANSPORT_MANAGER_STATUS_CURRENT])
+            ->andReturnNull();
         $tm = $this->expectedCacheClearFromUserCollection($tm);
 
         $this->repoMap['TransportManager']
@@ -70,7 +71,8 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($tm)
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

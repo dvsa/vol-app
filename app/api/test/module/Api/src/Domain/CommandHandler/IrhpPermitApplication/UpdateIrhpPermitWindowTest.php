@@ -60,12 +60,14 @@ final class UpdateIrhpPermitWindowTest extends AbstractCommandHandlerTestCase
 
         $irhpPermitApplication->shouldReceive('updateIrhpPermitWindow')
             ->once()
-            ->with($irhpPermitWindow);
+            ->with($irhpPermitWindow)
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']
             ->shouldReceive('save')
             ->once()
-            ->with($irhpPermitApplication);
+            ->with($irhpPermitApplication)
+            ->andReturnNull();
 
         $irhpPermitApplication->shouldReceive('getId')
             ->once()

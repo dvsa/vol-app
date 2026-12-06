@@ -25,9 +25,9 @@ final class WebServiceClientTest extends MockeryTestCase
         $mockResponse->shouldReceive('getStatusCode')->with()->once()->andReturn(500);
 
         $mockHttpClient = m::mock(HttpClient::class);
-        $mockHttpClient->shouldReceive('reset')->with()->once();
-        $mockHttpClient->shouldReceive('setMethod')->with('POST')->once();
-        $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once();
+        $mockHttpClient->shouldReceive('reset')->with()->once()->andReturnNull();
+        $mockHttpClient->shouldReceive('setMethod')->with('POST')->once()->andReturnNull();
+        $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once()->andReturnNull();
         $mockHttpClient->expects('send')->withNoArgs()->andReturn($mockResponse);
 
         $this->expectException(
@@ -45,9 +45,9 @@ final class WebServiceClientTest extends MockeryTestCase
         $mockResponse->shouldReceive('getStatusCode')->with()->once()->andReturn(500);
 
         $mockHttpClient = m::mock(HttpClient::class);
-        $mockHttpClient->shouldReceive('reset')->with()->once();
-        $mockHttpClient->shouldReceive('setMethod')->with('POST')->once();
-        $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once();
+        $mockHttpClient->shouldReceive('reset')->with()->once()->andReturnNull();
+        $mockHttpClient->shouldReceive('setMethod')->with('POST')->once()->andReturnNull();
+        $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once()->andReturnNull();
         $mockHttpClient->expects('send')->withNoArgs()->andReturn($mockResponse);
 
         $this->expectException(
@@ -64,9 +64,9 @@ final class WebServiceClientTest extends MockeryTestCase
         $mockResponse->shouldReceive('getBody')->with()->once()->andReturn('BODY');
 
         $mockHttpClient = m::mock(HttpClient::class);
-        $mockHttpClient->shouldReceive('reset')->with()->once();
-        $mockHttpClient->shouldReceive('setMethod')->with('POST')->once();
-        $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once();
+        $mockHttpClient->shouldReceive('reset')->with()->once()->andReturnNull();
+        $mockHttpClient->shouldReceive('setMethod')->with('POST')->once()->andReturnNull();
+        $mockHttpClient->shouldReceive('setFileUpload')->with('foo.rtf', 'file')->once()->andReturnNull();
         $mockHttpClient->expects('send')->withNoArgs()->andReturn($mockResponse);
 
         $vfs = vfsStream::setup('temp');

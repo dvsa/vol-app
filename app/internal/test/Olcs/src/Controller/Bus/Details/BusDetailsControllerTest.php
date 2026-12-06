@@ -125,7 +125,8 @@ final class BusDetailsControllerTest extends MockeryTestCase
         $mockForm = m::mock(\Laminas\Form\Form::class);
         $mockForm->shouldReceive('setOption')
             ->times($readonly ? 1 : 0)
-            ->with('readonly', true);
+            ->with('readonly', true)
+            ->andReturnNull();
 
         return $mockForm;
     }

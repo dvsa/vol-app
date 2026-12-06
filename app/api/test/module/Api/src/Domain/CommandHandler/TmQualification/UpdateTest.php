@@ -71,6 +71,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 $this->references[CountryEntity::class]['GB']
             )
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn($id)
             ->once()
@@ -84,6 +85,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTmQualification)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);

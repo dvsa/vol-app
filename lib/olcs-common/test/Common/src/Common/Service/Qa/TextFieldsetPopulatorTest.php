@@ -58,10 +58,12 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
         $this->text = m::mock(Text::class);
         $this->text->shouldReceive('setValue')
             ->with($this->value)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->text->shouldReceive('setAttribute')
             ->with('class', 'govuk-input govuk-input--width-10')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $textFactory = m::mock(TextFactory::class);
         $textFactory->shouldReceive('create')
@@ -76,7 +78,8 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
         $this->fieldset = m::mock(Fieldset::class);
         $this->fieldset->shouldReceive('add')
             ->with($this->text)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->textFieldsetPopulator = new TextFieldsetPopulator(
             $textFactory,
@@ -102,7 +105,8 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
 
         $this->text->shouldReceive('setLabel')
             ->with($this->translatedLabel)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedTextOptions = [
             'hint' => $this->translatedHint,
@@ -111,7 +115,8 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
 
         $this->text->shouldReceive('setOptions')
             ->with($expectedTextOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->textFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }
@@ -129,7 +134,8 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
 
         $this->text->shouldReceive('setLabel')
             ->with($this->translatedLabel)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->textFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }
@@ -152,7 +158,8 @@ final class TextFieldsetPopulatorTest extends MockeryTestCase
 
         $this->text->shouldReceive('setOptions')
             ->with($expectedTextOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->textFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }

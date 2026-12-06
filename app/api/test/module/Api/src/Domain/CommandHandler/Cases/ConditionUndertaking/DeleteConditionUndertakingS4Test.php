@@ -70,7 +70,8 @@ final class DeleteConditionUndertakingS4Test extends AbstractCommandHandlerTestC
 
         $this->repoMap['ConditionUndertaking']
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

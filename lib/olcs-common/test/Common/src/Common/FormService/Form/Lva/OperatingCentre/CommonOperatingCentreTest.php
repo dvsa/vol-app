@@ -63,6 +63,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                 ->shouldReceive('remove')
                 ->once()
                 ->with('addAnother')
+                ->andReturnNull()
                 ->getMock()
             );
 
@@ -77,6 +78,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                     ->shouldReceive('setOption')
                     ->with('shouldEscapeMessages', false)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
                 )
                 ->once()
@@ -124,17 +126,22 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
             ->with($this->form, 'data->noOfTrailersRequired')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->once()
             ->with($this->form, 'advertisements')
+            ->andReturnNull()
             ->shouldReceive('alterElementLabel')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($this->form, 'data->guidance')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('alterElementLabel')
             ->once()
-            ->with($permission, '-psv', FormHelperService::ALTER_LABEL_APPEND);
+            ->with($permission, '-psv', FormHelperService::ALTER_LABEL_APPEND)
+            ->andReturnNull();
 
         $this->form->expects('get')
             ->with('form-actions')
@@ -143,6 +150,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                     ->shouldReceive('remove')
                     ->once()
                     ->with('addAnother')
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -160,6 +168,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setOption')
                             ->with('shouldEscapeMessages', false)
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -196,6 +205,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                     ->shouldReceive('remove')
                     ->once()
                     ->with('addAnother')
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -213,6 +223,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setOption')
                             ->with('shouldEscapeMessages', false)
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -245,6 +256,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                     ->shouldReceive('remove')
                     ->once()
                     ->with('addAnother')
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -253,12 +265,14 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('setOption')
             ->with('shouldEscapeMessages', false)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $addressElement = m::mock(ElementInterface::class);
         $addressElement->shouldReceive('remove')
             ->once()
             ->with('searchPostcode')
+            ->andReturnNull()
             ->shouldReceive('get')->times(5)
             ->andReturn($elem);
 
@@ -273,12 +287,15 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->mockFormHelper->shouldReceive('disableElements')
             ->once()
             ->with($addressElement)
+            ->andReturnNull()
             ->shouldReceive('disableValidation')
             ->once()
             ->with($addressFilter)
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->times(4)
-            ->with($elem, 'operating-centre-address-requires-variation');
+            ->with($elem, 'operating-centre-address-requires-variation')
+            ->andReturnNull();
 
         $addressFilter->shouldReceive('get->setRequired')
             ->with(false);
@@ -309,6 +326,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                     ->shouldReceive('remove')
                     ->once()
                     ->with('addAnother')
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -326,6 +344,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                 m::mock(ElementInterface::class)
                 ->expects('setAttribute')
                 ->with('data-current', 10)
+                ->andReturnNull()
                 ->getMock()
             );
 
@@ -335,6 +354,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                 m::mock(ElementInterface::class)
                     ->expects('setAttribute')
                     ->with('data-current', 11)
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -353,6 +373,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setOption')
                             ->with('shouldEscapeMessages', false)
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()

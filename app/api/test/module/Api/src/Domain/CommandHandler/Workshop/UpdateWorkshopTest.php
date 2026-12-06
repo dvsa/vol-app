@@ -90,7 +90,7 @@ final class UpdateWorkshopTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($workshop)
             ->shouldReceive('save')
-            ->with($workshop)->once();
+            ->with($workshop)->once()->andReturnNull();
 
         $expectedData = [
             'id' => 111,
@@ -110,7 +110,8 @@ final class UpdateWorkshopTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($address, EventHistoryTypeEntity::EVENT_CODE_EDIT_SAFETY_INSPECTOR, null, $workshop->getLicence())
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

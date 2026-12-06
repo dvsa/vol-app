@@ -100,7 +100,7 @@ final class CommunityLicTest extends RepositoryTestCase
     public function testExpireAllForLicence(?string $status, array $expectedParams): void
     {
         $query = m::mock();
-        $query->expects('execute')->with($expectedParams);
+        $query->expects('execute')->with($expectedParams)->andReturnNull();
 
         $this->dbQueryService->expects('get')
             ->with('CommunityLicence\ExpireAllForLicence')

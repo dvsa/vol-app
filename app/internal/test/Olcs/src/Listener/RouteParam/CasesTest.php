@@ -60,7 +60,8 @@ final class CasesTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onCase';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -91,9 +92,9 @@ final class CasesTest extends MockeryTestCase
         $routeParam->setValue($id);
         $routeParam->setTarget(
             m::mock()
-                ->shouldReceive('trigger')->once()->with('application', 100)
-                ->shouldReceive('trigger')->once()->with('licence', 101)
-                ->shouldReceive('trigger')->once()->with('transportManager', 102)
+                ->shouldReceive('trigger')->once()->with('application', 100)->andReturnNull()
+                ->shouldReceive('trigger')->once()->with('licence', 101)->andReturnNull()
+                ->shouldReceive('trigger')->once()->with('transportManager', 102)->andReturnNull()
                 ->getMock()
         );
 
@@ -103,10 +104,11 @@ final class CasesTest extends MockeryTestCase
 
         $mockPlaceholder = m::mock()
             ->shouldReceive('getContainer')->once()->with('case')->andReturn(
-                m::mock()->shouldReceive('set')->once()->with($case)->getMock()
+                m::mock()->shouldReceive('set')->once()->with($case)->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()->with('note')->andReturn(
-                m::mock()->shouldReceive('set')->once()->with($case['latestNote']['comment'])->getMock()
+                m::mock()->shouldReceive('set')->once()->with($case['latestNote']['comment'])
+                    ->andReturnNull()->getMock()
             )
             ->getMock();
 
@@ -118,28 +120,28 @@ final class CasesTest extends MockeryTestCase
 
         $mockNavigation = m::mock()
             ->shouldReceive('findOneById')->once()->with('case_opposition')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_legacy_offence')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_annual_test_history')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_prohibitions')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_statements')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_conditions_undertakings')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_impounding')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_processing_in_office_revocation')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->getMock();
 

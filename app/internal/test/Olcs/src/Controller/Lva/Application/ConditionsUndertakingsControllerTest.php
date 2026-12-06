@@ -71,7 +71,7 @@ final class ConditionsUndertakingsControllerTest extends AbstractLvaControllerTe
     {
         $mockForm = m::mock(Form::class);
 
-        $this->mockLvaAdapter->shouldReceive('attachMainScripts')->withNoArgs()->once();
+        $this->mockLvaAdapter->shouldReceive('attachMainScripts')->withNoArgs()->once()->andReturnNull();
 
         $this->sut->expects('getForm')->withNoArgs()
             ->andReturn($mockForm);

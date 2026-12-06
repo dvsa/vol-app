@@ -80,7 +80,8 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedLicenceCacheClearSideEffect($licenceId);
         $result = $this->sut->handleCommand($command);

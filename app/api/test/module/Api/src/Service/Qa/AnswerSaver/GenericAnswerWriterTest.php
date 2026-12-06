@@ -69,7 +69,8 @@ final class GenericAnswerWriterTest extends MockeryTestCase
         $this->qaEntity = m::mock(QaEntityInterface::class);
         $this->qaEntity->shouldReceive('addAnswers')
             ->with($this->answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->qaContext = m::mock(QaContext::class);
         $this->qaContext->expects('getApplicationStepEntity')
@@ -95,12 +96,14 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->with($expectedType, $this->answerValue)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->answerRepo->shouldReceive('save')
             ->with($this->answer)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->question->expects('getQuestionType')->withNoArgs()
             ->andReturn($questionType);
@@ -134,13 +137,15 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->with($expectedType, $this->answerValue)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->answerRepo->shouldReceive('save')
             ->with($this->answer)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->answerFactory->expects('create')
             ->with($questionText, $this->qaEntity)

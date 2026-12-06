@@ -94,12 +94,15 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['OperatingCentreHelper']->shouldReceive('validate')
             ->once()
             ->with($application, $command, false, $aoc)
+            ->andReturnNull()
             ->shouldReceive('saveDocuments')
             ->once()
             ->with($application, $oc, $this->repoMap['Document'])
+            ->andReturnNull()
             ->shouldReceive('updateOperatingCentreLink')
             ->once()
-            ->with($aoc, $application, $command, $this->repoMap['ApplicationOperatingCentre']);
+            ->with($aoc, $application, $command, $this->repoMap['ApplicationOperatingCentre'])
+            ->andReturnNull();
 
         $dataSideEffect = [
             'id' => null,
@@ -139,7 +142,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($oc->getAddress(), EventHistoryTypeEntity::EVENT_CODE_EDIT_OPERATING_CENTRE, null, $application->getLicence())
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

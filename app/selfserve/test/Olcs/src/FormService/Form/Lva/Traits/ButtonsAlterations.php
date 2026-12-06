@@ -27,6 +27,7 @@ trait ButtonsAlterations
                     ->shouldReceive('setLabel')
                     ->with('lva.external.save_and_continue.button')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -37,12 +38,15 @@ trait ButtonsAlterations
                     ->shouldReceive('setLabel')
                     ->with('lva.external.save_and_return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
@@ -55,6 +59,7 @@ trait ButtonsAlterations
         $formHelper->shouldReceive('remove')
             ->with($form, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
     }
 }

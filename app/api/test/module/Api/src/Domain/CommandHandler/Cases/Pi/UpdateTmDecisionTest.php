@@ -100,7 +100,8 @@ final class UpdateTmDecisionTest extends AbstractCommandHandlerTestCase
             ->andReturn($pi)
             ->shouldReceive('save')
             ->with(m::type(PiEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
 
@@ -160,7 +161,8 @@ final class UpdateTmDecisionTest extends AbstractCommandHandlerTestCase
             ->andReturn($pi)
             ->shouldReceive('save')
             ->with(m::type(PiEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

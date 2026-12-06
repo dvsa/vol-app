@@ -51,21 +51,24 @@ final class SuccessfulCandidatePermitsWriterTest extends MockeryTestCase
             ->with($euro6RefData)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermit2Entity = m::mock(IrhpCandidatePermit::class);
         $candidatePermit2Entity->shouldReceive('markAsSuccessful')
             ->with($euro5RefData)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermit3Entity = m::mock(IrhpCandidatePermit::class);
         $candidatePermit3Entity->shouldReceive('markAsSuccessful')
             ->with($euro6RefData)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpCandidatePermitRepo = m::mock(IrhpCandidatePermitRepository::class);
         $irhpCandidatePermitRepo->expects('fetchById')
@@ -86,7 +89,8 @@ final class SuccessfulCandidatePermitsWriterTest extends MockeryTestCase
         $irhpCandidatePermitRepo->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $successfulCandidatePermitsWriter = new SuccessfulCandidatePermitsWriter($irhpCandidatePermitRepo);
         $successfulCandidatePermitsWriter->write($candidatePermits);

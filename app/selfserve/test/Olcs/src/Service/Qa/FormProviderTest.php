@@ -76,12 +76,14 @@ final class FormProviderTest extends MockeryTestCase
         $form = m::mock(Form::class);
         $form->shouldReceive('setApplicationStep')
             ->with(self::OPTIONS)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $form->shouldReceive('add')
             ->with($fieldset, ['name' => 'Submit'])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->formFactory->shouldReceive('create')
             ->with('QaForm')
@@ -92,7 +94,8 @@ final class FormProviderTest extends MockeryTestCase
             ->with($form, [self::OPTIONS], UsageContext::CONTEXT_SELFSERVE)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->laminasFormFactory->shouldReceive('create')
             ->with(m::on(fn($arg) => $arg instanceof ArrayObject &&

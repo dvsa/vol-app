@@ -43,7 +43,8 @@ final class LicenceFurnitureTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onLicenceFurniture';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -103,12 +104,13 @@ final class LicenceFurnitureTest extends TestCase
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
-                m::mock()->shouldReceive('set')->with(['id' => RefData::LICENCE_STATUS_VALID])->once()->getMock()
+                m::mock()->shouldReceive('set')->with(['id' => RefData::LICENCE_STATUS_VALID])->once()
+                    ->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->with('licence')->getMock()
+                m::mock()->shouldReceive('set')->once()->with('licence')->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()->with('isMlh')
             ->andReturn(
@@ -116,6 +118,7 @@ final class LicenceFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($isMlh)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()
@@ -135,6 +138,7 @@ final class LicenceFurnitureTest extends TestCase
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('AB12345')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()
@@ -142,6 +146,7 @@ final class LicenceFurnitureTest extends TestCase
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('Foo ltd')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
@@ -166,7 +171,7 @@ final class LicenceFurnitureTest extends TestCase
         $mockQuerySender = m::mock(QuerySender::class);
         $mockCommandSender = m::mock(CommandSender::class);
         $mockEventManager = m::mock(EventManagerInterface::class);
-        $mockEventManager->shouldReceive('attach')->once();
+        $mockEventManager->shouldReceive('attach')->once()->andReturnNull();
 
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);

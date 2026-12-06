@@ -35,6 +35,7 @@ final class ReadIrhpApplicationTest extends QueryHandlerTestCase
         $this->repoMap['IrhpApplicationReadAudit']
             ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchList')
             ->once()
             ->with($query, Query::HYDRATE_OBJECT)

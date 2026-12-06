@@ -27,7 +27,8 @@ final class PermitUsageDataHandlerTest extends MockeryTestCase
         $isValidBasedWarningAdder = m::mock(IsValidBasedWarningAdder::class);
         $isValidBasedWarningAdder->shouldReceive('add')
             ->with($permitUsageIsValidHandler, $qaForm, 'qanda.bilaterals.permit-usage.warning')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $permitUsageDataHandler = new PermitUsageDataHandler(
             $isValidBasedWarningAdder,

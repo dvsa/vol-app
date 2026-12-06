@@ -76,7 +76,8 @@ final class DeleteApplicationLinksTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('delete')
             ->with($aoc1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

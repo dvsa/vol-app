@@ -28,7 +28,8 @@ final class TotAuthVehiclesGeneratorTest extends MockeryTestCase
         $validator = m::mock(Validator::class);
         $validator->shouldReceive('setParameter')
             ->with('max', $totAuthVehicles)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $validatorList = m::mock(ValidatorList::class);
         $validatorList->expects('getValidatorByRule')
@@ -44,7 +45,8 @@ final class TotAuthVehiclesGeneratorTest extends MockeryTestCase
         $hintTranslateableTextParameter = m::mock(TranslateableTextParameter::class);
         $hintTranslateableTextParameter->shouldReceive('setValue')
             ->with($totAuthVehicles)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $hintTranslateableText = m::mock(TranslateableText::class);
         $hintTranslateableText->expects('getParameter')

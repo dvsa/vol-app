@@ -162,9 +162,9 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AddressHelperService::class]->shouldReceive('fetchTrafficAreaByPostcodeOrUprn')
             ->with('S1 4QT')->once()->andReturn($trafficArea);
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')->once();
+        $this->repoMap['ContactDetails']->shouldReceive('save')->once()->andReturnNull();
 
-        $this->repoMap['PrivateHireLicence']->shouldReceive('save')->once();
+        $this->repoMap['PrivateHireLicence']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()

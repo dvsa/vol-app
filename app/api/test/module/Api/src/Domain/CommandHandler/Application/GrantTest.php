@@ -116,7 +116,8 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->andReturn('TA');
         $application->shouldReceive('setRequestInspection')
             ->with(false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $application->expects('getLicence->getId')->andReturn(222);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -124,7 +125,8 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->once()
             ->shouldReceive('save')
-            ->times(2);
+            ->times(2)
+            ->andReturnNull();
 
         $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
@@ -202,7 +204,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $this->expectedLicenceCacheClearSideEffect(222);
 
-        $this->repoMap['Application']->shouldReceive('save')->times(1);
+        $this->repoMap['Application']->shouldReceive('save')->times(1)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -269,7 +271,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $this->expectedLicenceCacheClearSideEffect(222);
 
-        $this->repoMap['Application']->shouldReceive('save')->times(1);
+        $this->repoMap['Application']->shouldReceive('save')->times(1)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -306,12 +308,15 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('setRequestInspection')
             ->with(true)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setRequestInspectionDelay')
             ->with(3)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setRequestInspectionComment')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->getMock();
         $application->expects('getLicence->getId')->andReturn(222);
 
@@ -320,7 +325,8 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->once()
             ->shouldReceive('save')
-            ->times(2);
+            ->times(2)
+            ->andReturnNull();
 
         $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);

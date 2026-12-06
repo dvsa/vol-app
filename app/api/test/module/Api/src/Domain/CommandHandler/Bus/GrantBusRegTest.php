@@ -125,7 +125,7 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Bus']
             ->expects('fetchUsingId')->with($command, Query::HYDRATE_OBJECT)->andReturn($this->mockBusReg)
-            ->shouldReceive('save')->with(m::type(BusRegEntity::class))->once();
+            ->shouldReceive('save')->with(m::type(BusRegEntity::class))->once()->andReturnNull();
 
         $this->expectedSideEffect(
             PublicationBusCmd::class,
@@ -203,7 +203,7 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($this->mockBusReg)
-            ->shouldReceive('save')->with(m::type(BusRegEntity::class))->once();
+            ->shouldReceive('save')->with(m::type(BusRegEntity::class))->once()->andReturnNull();
 
         $this->expectedSideEffect(
             PublicationBusCmd::class,

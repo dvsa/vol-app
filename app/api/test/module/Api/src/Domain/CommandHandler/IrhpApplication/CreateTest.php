@@ -157,7 +157,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(IrhpApplication::class), EventHistoryTypeEntity::IRHP_APPLICATION_CREATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $sideEffectMessage = 'Message from CreateDefaultIrhpPermitApplications';
 

@@ -82,7 +82,7 @@ final class GenerateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         /** @var IrfoPsvAuthEntity $irfoPsvAuth */
         $irfoPsvAuth = m::mock(IrfoPsvAuthEntity::class)->makePartial();
         $irfoPsvAuth->setIrfoPsvAuthNumbers([]);
-        $irfoPsvAuth->shouldReceive('update')->once();
+        $irfoPsvAuth->shouldReceive('update')->once()->andReturnNull();
         $irfoPsvAuth->shouldReceive('generate')->once()->with(['FEE'])->shouldReceive('getId')->andReturn($id);
         $irfoPsvAuth->shouldReceive('getIrfoPsvAuthType->getIrfoFeeType->getId')->andReturn($irfoFeeTypeId);
         $irfoPsvAuth->shouldReceive('getOrganisation->getId')->andReturn($orgId);
@@ -92,7 +92,8 @@ final class GenerateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')
             ->with(m::type(IrfoPsvAuthEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         if (!empty($expectedDocs)) {
             foreach ($expectedDocs as $expectedTemplate) {

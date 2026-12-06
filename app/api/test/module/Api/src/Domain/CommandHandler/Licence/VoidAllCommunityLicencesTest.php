@@ -37,7 +37,8 @@ final class VoidAllCommunityLicencesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['CommunityLic']
             ->shouldReceive('expireAllForLicence')
             ->with(717, CommunityLicEntity::STATUS_ANNUL)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateTotalCommunityLicencesCommand::class,

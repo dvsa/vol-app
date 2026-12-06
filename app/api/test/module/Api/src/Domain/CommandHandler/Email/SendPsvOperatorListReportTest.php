@@ -53,7 +53,7 @@ final class SendPsvOperatorListReportTest extends AbstractCommandHandlerTestCase
             SendPsvOperatorListReport::EMAIL_TEMPLATE,
             [],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

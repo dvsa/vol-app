@@ -33,35 +33,43 @@ final class RestrictedCountriesFieldsetPopulatorTest extends MockeryTestCase
         $yesNoRadio = m::mock(YesNoRadio::class);
         $yesNoRadio->shouldReceive('setStandardValueOptions')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
         $yesNoRadio->shouldReceive('setValue')
             ->with($expectedSetValue)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $restrictedCountriesMultiCheckbox = m::mock(RestrictedCountriesMultiCheckbox::class);
         $restrictedCountriesMultiCheckbox->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('setOption')
             ->with('radio-element', 'restrictedCountries')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($yesNoRadio)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($restrictedCountriesMultiCheckbox)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fieldset->shouldReceive('setLabel')
             ->with('question.key')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fieldset->shouldReceive('setLabelAttributes')
             ->with(['class' => 'govuk-visually-hidden'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $yesNoRadioFactory = m::mock(YesNoRadioFactory::class);
         $yesNoRadioFactory->shouldReceive('create')
@@ -77,7 +85,8 @@ final class RestrictedCountriesFieldsetPopulatorTest extends MockeryTestCase
 
         $yesNoRadio->shouldReceive('setOption')
             ->with('yesContentElement', $restrictedCountriesMultiCheckbox)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $restrictedCountriesFieldsetPopulator = new RestrictedCountriesFieldsetPopulator(
             $yesNoRadioFactory,

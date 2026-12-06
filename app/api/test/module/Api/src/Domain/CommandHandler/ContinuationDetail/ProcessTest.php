@@ -160,7 +160,8 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('save')
             ->with($continuationDetail)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
@@ -279,7 +280,8 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('save')
             ->with($continuationDetail)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
@@ -449,9 +451,9 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $this->assertDocumentCreated($id, $userId);
 
         $this->repoMap['Document']
-            ->shouldReceive('fetchById')->with($documentId)->once();
+            ->shouldReceive('fetchById')->with($documentId)->once()->andReturnNull();
         $this->repoMap['ContinuationDetail']
-            ->shouldReceive('save')->with($continuationDetail)->once();
+            ->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
         $this->repoMap['Fee']
             ->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')->once()->andReturn([]);
 
@@ -516,7 +518,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($continuationDetail);
 
         $this->repoMap['ContinuationDetail']
-            ->shouldReceive('save')->with($continuationDetail)->once();
+            ->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
         $this->repoMap['Fee']
             ->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')->once()->andReturn([]);
 
@@ -535,7 +537,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
                 'continueLicenceUrl' => sprintf('http://selfserve/continuation/%d', $id),
             ],
             'default'
-        );
+        )->andReturnNull();
         $this->expectedSideEffect(SendEmail::class, [], new Result());
 
         $this->sut->handleCommand($command);

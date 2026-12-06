@@ -120,7 +120,8 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
 
         $mockForm->shouldReceive('setData')
             ->with(['data' => ['receivedDate' => '2014-01-02']])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame($mockForm, $this->sut->getForm($mockRequest));
     }
@@ -146,7 +147,8 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
 
         $mockForm->shouldReceive('setData')
             ->with($postData)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame($mockForm, $this->sut->getForm($mockRequest));
     }

@@ -46,7 +46,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
             ->with('Lva\TypeOfLicence')
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, $removeElement)->once()
+            ->with($mockForm, $removeElement)->once()->andReturnNull()
             ->getMock();
 
         $this->fsm->shouldReceive('get')
@@ -57,6 +57,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
                 ->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -113,12 +114,14 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('setLabel')
             ->with('operator-location')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockOperatorType = m::mock(Element::class)
             ->shouldReceive('setLabel')
             ->with('operator-type')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockVehicleType = m::mock(Element::class);
@@ -139,7 +142,8 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
             ->andReturn($mockLtypSiContentFieldset);
         $ltFieldset->shouldReceive('setLabel')
             ->with('licence-type')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockTolFieldset = m::mock(ElementInterface::class)
             ->shouldReceive('get')
@@ -165,27 +169,34 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
         $this->fh->shouldReceive('lockElement')
             ->with($mockOperatorLocation, 'operator-location-lock-message')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->with($mockOperatorType, 'operator-type-lock-message')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->with($mockForm, 'type-of-licence->operator-location')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->with($mockForm, 'type-of-licence->operator-type')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setCurrentOption')
             ->with($mockLicenceType, $params['currentLicenceType'])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setCurrentOption')
             ->with($mockVehicleType, $params['currentVehicleType'])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         if (!$params['canBecomeSpecialRestricted']) {
             $this->fh->shouldReceive('removeOption')
                 ->with($mockLicenceType, RefData::LICENCE_TYPE_SPECIAL_RESTRICTED)
                 ->once()
+                ->andReturnNull()
                 ->getMock();
         }
 
@@ -193,18 +204,22 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
             $this->fh->shouldReceive('disableElement')
                 ->with($mockForm, 'type-of-licence->licence-type->licence-type')
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('disableElement')
                 ->with($mockForm, 'type-of-licence->licence-type->ltyp_siContent->vehicle-type')
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('disableElement')
                 ->with(
                     $mockForm,
                     'type-of-licence->licence-type->ltyp_siContent->lgv-declaration->lgv-declaration-confirmation'
                 )
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('lockElement')
                 ->with($ltFieldset, 'licence-type-lock-message')
                 ->once()
+                ->andReturnNull()
                 ->getMock();
 
             $mockForm->shouldReceive('has')
@@ -230,12 +245,15 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
                     ->shouldReceive('remove')
                     ->with('save')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('remove')
                     ->with('saveAndContinue')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('remove')
                     ->with('cancel')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
                 )
                 ->times(3)
@@ -248,6 +266,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
                     ->shouldReceive('add')
                     ->with(m::type(BackToVariationActionLink::class))
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
                 )
                 ->once()

@@ -67,7 +67,8 @@ class CloseTest extends AbstractCommandHandlerTestCase
                         return true;
                     },
                 ),
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

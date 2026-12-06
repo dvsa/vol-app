@@ -61,17 +61,21 @@ final class PeopleLvaServiceTest extends MockeryTestCase
             ->andReturn($fieldset);
         $form->shouldReceive('setAttribute')
             ->with('locked', true)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->formHelper->shouldReceive('lockElement')
             ->with($mockTitleElement, 'people.org_t_rc.title.locked')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->with($form, 'data->title')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($form, 'form-actions->submit')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->lockPersonForm($form, 'org_t_rc');
     }
@@ -83,10 +87,12 @@ final class PeopleLvaServiceTest extends MockeryTestCase
 
         $table = m::mock(TableBuilder::class);
         $table->shouldReceive('removeActions')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
         $table->shouldReceive('removeColumn')
             ->with('select')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->lockPartnershipForm($form, $table);
     }
@@ -98,12 +104,14 @@ final class PeopleLvaServiceTest extends MockeryTestCase
 
         $table = m::mock();
         $table->shouldReceive('removeActions')->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
         $table->shouldReceive('removeColumn')
-            ->with('select')->once();
+            ->with('select')->once()->andReturnNull();
         $table->shouldReceive('removeColumn')
             ->with('actionLinks')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->lockOrganisationForm($form, $table);
     }

@@ -444,7 +444,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $fees = [];
 
@@ -554,7 +554,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
@@ -622,7 +622,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -728,7 +728,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $this->repoMap['GoodsDisc']->shouldReceive('save')->twice()
             ->andReturnUsing(
@@ -740,7 +740,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('save')->once();
+        $this->repoMap['LicenceVehicle']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -823,7 +823,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
@@ -929,7 +929,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
@@ -1046,7 +1046,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $this->repoMap['GoodsDisc']->expects('save')
             ->andReturnUsing(
@@ -1118,6 +1118,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setSpecifiedDate')
             ->with(m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $licenceVehicles->add($licenceVehicle1);
@@ -1129,19 +1130,21 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licenceVehicle2)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['GoodsDisc']
             ->shouldReceive('save')
             ->with(m::type(GoodsDisc::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -1180,7 +1183,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -1298,6 +1301,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setSpecifiedDate')
             ->with(m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $licenceVehicles->add($licenceVehicle1);
@@ -1309,19 +1313,21 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licenceVehicle2)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['GoodsDisc']
             ->shouldReceive('save')
             ->with(m::type(GoodsDisc::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)->once();
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

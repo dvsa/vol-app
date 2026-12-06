@@ -65,7 +65,8 @@ final class QueueRunScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_SCORING_PENDING])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with($stockId)
@@ -75,7 +76,8 @@ final class QueueRunScoringTest extends AbstractCommandHandlerTestCase
             ->with($stock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

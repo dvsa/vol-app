@@ -104,7 +104,7 @@ final class UpdateImpoundingTest extends AbstractCommandHandlerTestCase
             $this->refData['impo_returned'],
             $outcomeSentDate,
             $notes
-        );
+        )->andReturnNull();
 
         /** @var ImpoundingEntity $imp */
         $imp = null;

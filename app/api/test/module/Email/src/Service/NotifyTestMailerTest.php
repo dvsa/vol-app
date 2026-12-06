@@ -28,7 +28,7 @@ final class NotifyTestMailerTest extends MockeryTestCase
         $inner = m::mock(MailerInterface::class);
         $email = new SymfonyEmail();
 
-        $inner->shouldReceive('send')->once()->with($email);
+        $inner->shouldReceive('send')->once()->with($email)->andReturnNull();
 
         $sut = new NotifyTestMailer($inner);
 

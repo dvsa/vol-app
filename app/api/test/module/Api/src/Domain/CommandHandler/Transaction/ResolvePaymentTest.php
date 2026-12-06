@@ -167,12 +167,14 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($fee)
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['Transaction']
             ->shouldReceive('save')
             ->once()
-            ->with($payment);
+            ->with($payment)
+            ->andReturnNull();
 
         $updateData = ['id' => 22];
         $result2 = new Result();
@@ -305,12 +307,14 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($fee)
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['Transaction']
             ->shouldReceive('save')
             ->once()
-            ->with($payment);
+            ->with($payment)
+            ->andReturnNull();
 
         $updateData = ['id' => 22];
         $result2 = new Result();
@@ -547,12 +551,14 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($fee)
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['Transaction']
             ->shouldReceive('save')
             ->once()
-            ->with($payment);
+            ->with($payment)
+            ->andReturnNull();
 
         $updateData = ['id' => 22];
         $result2 = new Result();
@@ -638,7 +644,8 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Transaction']
             ->shouldReceive('save')
             ->once()
-            ->with($payment);
+            ->with($payment)
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('save')
@@ -832,12 +839,14 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($fee)
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['Transaction']
             ->shouldReceive('save')
             ->once()
-            ->with($payment);
+            ->with($payment)
+            ->andReturnNull();
 
         $taskId = 987;
         $taskResult = new Result();

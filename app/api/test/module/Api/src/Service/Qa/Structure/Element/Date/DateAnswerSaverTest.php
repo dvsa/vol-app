@@ -45,7 +45,8 @@ final class DateAnswerSaverTest extends MockeryTestCase
         $genericAnswerWriter = m::mock(GenericAnswerWriter::class);
         $genericAnswerWriter->shouldReceive('write')
             ->with($qaContext, $dateString, QuestionEntity::QUESTION_TYPE_DATE)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $dateAnswerSaver = new DateAnswerSaver($genericAnswerWriter, $genericAnswerFetcher);
         $dateAnswerSaver->save($qaContext, $postData);

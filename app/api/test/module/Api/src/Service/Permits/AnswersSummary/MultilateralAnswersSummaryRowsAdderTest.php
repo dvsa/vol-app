@@ -30,7 +30,8 @@ final class MultilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummary = m::mock(AnswersSummary::class);
         $answersSummary->shouldReceive('addRow')
             ->with($answersSummaryRow)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitApplication1ValidityYear = 2019;
         $irhpPermitApplication1PermitsRequired = 8;

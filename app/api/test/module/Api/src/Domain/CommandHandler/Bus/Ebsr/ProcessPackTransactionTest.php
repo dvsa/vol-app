@@ -216,17 +216,19 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
         ];
 
         $variationBusReg = m::mock(BusRegEntity::class)->makePartial();
-        $variationBusReg->shouldReceive('fromData')->once()->with($busRegFromData);
+        $variationBusReg->shouldReceive('fromData')->once()->with($busRegFromData)->andReturnNull();
         $variationBusReg->shouldReceive('populateShortNotice')->never();
-        $variationBusReg->shouldReceive('setIsShortNotice')->with('Y')->times($shortNoticeSetTimes);
-        $variationBusReg->shouldReceive('setOtherServices')->once()->with(m::type(ArrayCollection::class));
-        $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber1);
-        $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber2);
+        $variationBusReg->shouldReceive('setIsShortNotice')->with('Y')->times($shortNoticeSetTimes)->andReturnNull();
+        $variationBusReg->shouldReceive('setOtherServices')->once()->with(m::type(ArrayCollection::class))
+            ->andReturnNull();
+        $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber1)->andReturnNull();
+        $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber2)->andReturnNull();
         $variationBusReg->shouldReceive('getId')->withNoArgs()->times(5)->andReturn($variationBusRegId);
         $variationBusReg->shouldReceive('getLicence->getId')->times(4)->andReturn($licenceId);
         $variationBusReg->shouldReceive('getIsShortNotice')->withNoArgs()->once()->andReturn('Y');
         $variationBusReg->shouldReceive('getShortNotice->fromData')->once()->with($busShortNotice);
-        $variationBusReg->shouldReceive('setEbsrSubmissions')->once()->with(m::type(ArrayCollection::class));
+        $variationBusReg->shouldReceive('setEbsrSubmissions')->once()->with(m::type(ArrayCollection::class))
+            ->andReturnNull();
         $variationBusReg->shouldReceive('isEbsrRefresh')->twice()->withNoArgs()->andReturnTrue();
         $variationBusReg->shouldReceive('getStatus->getId')->once()->andReturn($busRegStatus);
         $variationBusReg->expects('getRegNo')->withNoArgs()->andReturn($newRegNo);
@@ -478,16 +480,18 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
         ];
 
         $variationBusReg = m::mock(BusRegEntity::class)->makePartial();
-        $variationBusReg->shouldReceive('fromData')->once()->with($busRegFromData);
-        $variationBusReg->shouldReceive('populateShortNotice')->withNoArgs()->once();
-        $variationBusReg->shouldReceive('setOtherServices')->once()->with(m::type(ArrayCollection::class));
-        $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber1);
-        $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber2);
+        $variationBusReg->shouldReceive('fromData')->once()->with($busRegFromData)->andReturnNull();
+        $variationBusReg->shouldReceive('populateShortNotice')->withNoArgs()->once()->andReturnNull();
+        $variationBusReg->shouldReceive('setOtherServices')->once()->with(m::type(ArrayCollection::class))
+            ->andReturnNull();
+        $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber1)->andReturnNull();
+        $variationBusReg->shouldReceive('addOtherServiceNumber')->once()->with($otherServiceNumber2)->andReturnNull();
         $variationBusReg->shouldReceive('getId')->withNoArgs()->times(5)->andReturn($variationBusRegId);
         $variationBusReg->shouldReceive('getLicence->getId')->times(4)->withNoArgs()->andReturn($licenceId);
         $variationBusReg->shouldReceive('getIsShortNotice')->withNoArgs()->once()->andReturn('Y');
         $variationBusReg->shouldReceive('getShortNotice->fromData')->once()->with($busShortNotice);
-        $variationBusReg->shouldReceive('setEbsrSubmissions')->once()->with(m::type(ArrayCollection::class));
+        $variationBusReg->shouldReceive('setEbsrSubmissions')->once()->with(m::type(ArrayCollection::class))
+            ->andReturnNull();
         $variationBusReg->shouldReceive('isEbsrRefresh')->withNoArgs()->twice()->andReturnFalse();
         $variationBusReg->shouldReceive('getStatus->getId')->twice()->andReturn($busRegStatus);
         $variationBusReg->expects()->getRegNo()->withNoArgs()->andReturn($newRegNo);
@@ -792,7 +796,8 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
         $this->mockedSmServices[FileProcessorInterface::class]
             ->shouldReceive('setSubDirPath')
             ->with('root')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockedSmServices[FileProcessorInterface::class]
             ->shouldReceive('fetchXmlFileNameFromDocumentStore')
             ->with($docIdentifier)
@@ -1191,7 +1196,8 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
 
         $this->repoMap['EbsrSubmission']->shouldReceive('save')
             ->times($timesSaved)
-            ->with(m::type(EbsrSubmissionEntity::class));
+            ->with(m::type(EbsrSubmissionEntity::class))
+            ->andReturnNull();
     }
 
     /**
@@ -1222,7 +1228,8 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
         $this->mockedSmServices[FileProcessorInterface::class]
             ->shouldReceive('setSubDirPath')
             ->with('root')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockedSmServices[FileProcessorInterface::class]
             ->shouldReceive('fetchXmlFileNameFromDocumentStore')
             ->with($docIdentifier)

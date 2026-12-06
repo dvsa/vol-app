@@ -62,6 +62,7 @@ final class PrinterTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($formErrors)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
