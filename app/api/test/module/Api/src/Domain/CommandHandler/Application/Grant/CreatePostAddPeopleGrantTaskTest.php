@@ -53,7 +53,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application = $this->createMockApplication(Application::VARIATION_TYPE_DIRECTOR_CHANGE);
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons();
         $application
-            ->shouldReceive('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')
             ->andReturn($applicationOrganisationPersons);
 
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
@@ -66,10 +66,10 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
 
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->shouldReceive('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')
             ->andReturn($applicationOrganisationPersons);
 
-        $this->commandHandler->shouldReceive('handleCommand');
+        $this->commandHandler->expects('handleCommand');
 
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
         $this->assertEquals(
@@ -84,7 +84,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
 
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->shouldReceive('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->shouldReceive('handleCommand')
@@ -112,7 +112,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application->getLicence()->getOrganisation()->setType(new RefData($organisationType));
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->shouldReceive('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->shouldReceive('handleCommand')
@@ -145,7 +145,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application = $this->createMockApplication(Application::VARIATION_TYPE_DIRECTOR_CHANGE);
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->shouldReceive('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->shouldReceive('handleCommand')
@@ -174,7 +174,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application->getLicence()->getOrganisation()->setType(new RefData($organisationType));
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->shouldReceive('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->shouldReceive('handleCommand')
@@ -216,7 +216,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application->setPrevConviction($previousConvictionAnswer);
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->shouldReceive('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')
             ->andReturn($applicationOrganisationPersons);
 
         foreach ($financialAnswers as $financialQuestion => $financialAnswer) {
@@ -274,7 +274,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application->setLicence($licence);
         $application->setVariationType(is_null($variationType) ? null : new RefData($variationType));
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($application);
 

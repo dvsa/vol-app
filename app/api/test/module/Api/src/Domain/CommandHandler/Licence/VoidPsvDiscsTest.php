@@ -59,11 +59,11 @@ final class VoidPsvDiscsTest extends AbstractCommandHandlerTestCase
         $psvDisc2 = m::mock(PsvDiscEntity::class)->makePartial();
         $psvDisc2->shouldReceive('cease')->once();
 
-        $this->repoMap['PsvDisc']->shouldReceive('fetchById')
+        $this->repoMap['PsvDisc']->expects('fetchById')
             ->with(111)
             ->andReturn($psvDisc1)
             ->shouldReceive('fetchById')
-            ->with(222)
+            ->with(222)->once()
             ->andReturn($psvDisc2)
             ->shouldReceive('save')
             ->once()

@@ -59,7 +59,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once();
 
         $entity->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn(232);
 
         $result = $this->sut->handleCommand($command);

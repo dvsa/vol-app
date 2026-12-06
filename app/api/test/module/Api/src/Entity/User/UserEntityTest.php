@@ -920,7 +920,7 @@ final class UserEntityTest extends EntityTester
         $this->assertEquals(false, $user->hasActivePsvLicence());
 
         $org = m::mock(OrganisationEntity::class)->makePartial();
-        $org->shouldReceive('hasActiveLicences')->with(LicenceEntity::LICENCE_CATEGORY_PSV)->andReturn(true);
+        $org->expects('hasActiveLicences')->with(LicenceEntity::LICENCE_CATEGORY_PSV)->andReturn(true);
 
         $orgUser = new OrganisationUserEntity();
         $orgUser->setUser($user);
@@ -949,8 +949,8 @@ final class UserEntityTest extends EntityTester
         $outstandingApplications->add($mockApplication);
 
         $org = m::mock(OrganisationEntity::class)->makePartial();
-        $org->shouldReceive('getActiveLicences')->andReturn($activeLicences);
-        $org->shouldReceive('getOutstandingApplications')->andReturn($outstandingApplications);
+        $org->expects('getActiveLicences')->andReturn($activeLicences);
+        $org->expects('getOutstandingApplications')->andReturn($outstandingApplications);
 
         $orgUser = new OrganisationUserEntity();
         $orgUser->setUser($user);
@@ -1104,7 +1104,7 @@ final class UserEntityTest extends EntityTester
 
         if (isset($isOrgEligibleForPermits)) {
             $org = m::mock(OrganisationEntity::class)->makePartial();
-            $org->shouldReceive('isEligibleForPermits')->andReturn($isOrgEligibleForPermits);
+            $org->expects('isEligibleForPermits')->andReturn($isOrgEligibleForPermits);
 
             $orgUser = new OrganisationUserEntity();
             $orgUser->setUser($user);

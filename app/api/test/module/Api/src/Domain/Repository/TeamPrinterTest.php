@@ -36,7 +36,7 @@ final class TeamPrinterTest extends RepositoryTestCase
         $query = m::mock(QueryInterface::class);
         $query->shouldReceive('getSubCategory')->andReturn($subCategory);
         $query->shouldReceive('getUser')->andReturn($user);
-        $query->shouldReceive('getTeam')->andReturn(3);
+        $query->expects('getTeam')->andReturn(3);
 
         $this->assertSame(['result'], $this->sut->fetchByDetails($query));
 

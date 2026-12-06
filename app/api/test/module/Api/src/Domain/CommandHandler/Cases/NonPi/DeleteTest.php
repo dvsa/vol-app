@@ -52,7 +52,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         /** @var $e NonPiEntity */
         $e = null;
 
-        $this->repoMap['NonPi']->shouldReceive('fetchById')
+        $this->repoMap['NonPi']->expects('fetchById')
             ->with($id)
             ->andReturn($noteEntity)
             ->shouldReceive('delete')

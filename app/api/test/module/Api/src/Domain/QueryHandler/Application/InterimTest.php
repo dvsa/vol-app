@@ -50,11 +50,11 @@ final class InterimTest extends QueryHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('getFees')
+        $application->expects('getFees')
             ->andReturn([]);
         $application->setInterimStatus($statusObj);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
@@ -100,7 +100,7 @@ final class InterimTest extends QueryHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 

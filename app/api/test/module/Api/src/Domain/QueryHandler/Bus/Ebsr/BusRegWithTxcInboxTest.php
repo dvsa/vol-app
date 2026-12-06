@@ -96,7 +96,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         );
 
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->twice()
             ->andReturn($this->getCurrentUser(null, $organisationId));
 
         $status = m::mock(RefData::class)->makePartial();
@@ -117,7 +117,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         $mockResult->setLicence($licence);
         $mockResult->setStatus($status);
 
-        $this->repoMap['Bus']->shouldReceive('fetchWithTxcInboxListForOrganisation')
+        $this->repoMap['Bus']->expects('fetchWithTxcInboxListForOrganisation')
             ->with($query, $organisationId)
             ->andReturn($mockResult);
 
@@ -138,7 +138,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         );
 
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->twice()
             ->andReturn($this->getCurrentUser($localAuthorityId));
 
         $status = m::mock(RefData::class)->makePartial();
@@ -165,7 +165,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
 
         $mockResult->setLicence($licence);
 
-        $this->repoMap['Bus']->shouldReceive('fetchWithTxcInboxListForLocalAuthority')
+        $this->repoMap['Bus']->expects('fetchWithTxcInboxListForLocalAuthority')
             ->with($query, $localAuthorityId)
             ->andReturn($mockResult);
 
@@ -186,7 +186,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         );
 
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->twice()
             ->andReturn($this->getCurrentUser());
 
         $status = m::mock(RefData::class)->makePartial();
@@ -213,7 +213,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
 
         $mockResult->setLicence($licence);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockResult);
 
@@ -235,10 +235,10 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         );
 
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->twice()
             ->andReturn($this->getCurrentUser(4));
 
-        $this->repoMap['Bus']->shouldReceive('fetchWithTxcInboxListForLocalAuthority')
+        $this->repoMap['Bus']->expects('fetchWithTxcInboxListForLocalAuthority')
             ->with($query, 4)
             ->andReturnNull();
 
@@ -264,7 +264,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         );
 
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->twice()
             ->andReturn($this->getCurrentUser());
 
         $this->repoMap['Bus']->shouldReceive('fetchWithTxcInboxListForLocalAuthority')
@@ -275,7 +275,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
             ->with($query, 4)
             ->andReturnNull();
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($query)
             ->andReturnNull();
 

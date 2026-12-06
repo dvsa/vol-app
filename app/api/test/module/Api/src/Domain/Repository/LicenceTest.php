@@ -204,10 +204,10 @@ final class LicenceTest extends RepositoryTestCase
         ?string $expectedError,
     ): void {
         $address = m::mock(AddressEntity::class)->makePartial();
-        $address->shouldReceive('isEmpty')->andReturn(!$addressUsable);
+        $address->expects('isEmpty')->andReturn(!$addressUsable);
 
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
-        $contactDetails->shouldReceive('getAddress')->andReturn($address);
+        $contactDetails->shouldReceive('getAddress')->twice()->andReturn($address);
 
         $adminUsers = m::mock();
         $adminUsers->shouldReceive('isEmpty')->andReturn(!$hasAdminUsers);
@@ -217,7 +217,7 @@ final class LicenceTest extends RepositoryTestCase
         $organisation->shouldReceive('getAdminOrganisationUsers')->andReturn($adminUsers);
 
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($contactDetails);
+        $licence->shouldReceive('getCorrespondenceCd')->times(3)->andReturn($contactDetails);
         $licence->shouldReceive('getOrganisation')->andReturn($organisation);
 
         $this->sut->expects('fetchByLicNo')->with('OB123')->andReturn($licence);
@@ -327,8 +327,8 @@ final class LicenceTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getOrganisation')->andReturn(723);
-        $query->shouldReceive('getExcludeStatuses')->andReturn(['status1', 'status2']);
+        $query->shouldReceive('getOrganisation')->twice()->andReturn(723);
+        $query->shouldReceive('getExcludeStatuses')->twice()->andReturn(['status1', 'status2']);
 
         $this->sut->applyListFilters($qb, $query);
 
@@ -569,12 +569,12 @@ final class LicenceTest extends RepositoryTestCase
     private function expectSoftDeleteableDisabledFor(string $entityClass): void
     {
         $filter = m::mock(SoftDeleteableFilter::class);
-        $filter->shouldReceive('disableForEntity')->with($entityClass);
+        $filter->expects('disableForEntity')->with($entityClass);
 
         $filters = m::mock(FilterCollection::class);
-        $filters->shouldReceive('isEnabled')->with('soft-deleteable')->andReturnTrue();
-        $filters->shouldReceive('getFilter')->with('soft-deleteable')->andReturn($filter);
+        $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
+        $filters->expects('getFilter')->with('soft-deleteable')->andReturn($filter);
 
-        $this->em->shouldReceive('getFilters')->withNoArgs()->andReturn($filters);
+        $this->em->shouldReceive('getFilters')->withNoArgs()->twice()->andReturn($filters);
     }
 }

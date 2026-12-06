@@ -35,7 +35,7 @@ final class OrganisationTest extends RepositoryTestCase
     public function testFetchBusinessDetailsById(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(111);
+        $command->expects('getId')->andReturn(111);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([['foo' => 'bar']]);
@@ -55,7 +55,7 @@ final class OrganisationTest extends RepositoryTestCase
     public function testFetchBusinessDetailsByIdNotFound(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(111);
+        $command->expects('getId')->andReturn(111);
 
         $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn(null);
 
@@ -98,7 +98,7 @@ final class OrganisationTest extends RepositoryTestCase
         $licence->shouldReceive('getStatus->getId')->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
 
         $organisation = m::mock(Entity::class);
-        $organisation->shouldReceive('getLicences')->andReturn([$licence]);
+        $organisation->expects('getLicences')->andReturn([$licence]);
 
         $qb = $this->createRealQb()->willReturn([$organisation]);
 
@@ -118,7 +118,7 @@ final class OrganisationTest extends RepositoryTestCase
         $licence->shouldReceive('getStatus->getId')->andReturn(LicenceEntity::LICENCE_STATUS_REVOKED);
 
         $organisation = m::mock(Entity::class);
-        $organisation->shouldReceive('getLicences')->andReturn([$licence]);
+        $organisation->expects('getLicences')->andReturn([$licence]);
 
         $this->createRealQb()->willReturn([$organisation]);
 
@@ -137,8 +137,8 @@ final class OrganisationTest extends RepositoryTestCase
 
         $query = m::mock(CpidOrganisation::class)->makePartial();
         $query->shouldReceive('getCpid')->andReturn($cpid);
-        $query->shouldReceive('getPage')->andReturn(1);
-        $query->shouldReceive('getLimit')->andReturn(10);
+        $query->expects('getPage')->andReturn(1);
+        $query->expects('getLimit')->andReturn(10);
 
         $this->sut->expects('fetchPaginatedList')->with($qb, Query::HYDRATE_OBJECT)->andReturn(['foo']);
         $this->sut->expects('fetchPaginatedCount')->with($qb)->andReturn(1);

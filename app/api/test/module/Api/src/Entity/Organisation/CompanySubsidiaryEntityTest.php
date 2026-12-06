@@ -41,7 +41,7 @@ final class CompanySubsidiaryEntityTest extends EntityTester
         $org = m::mock();
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getOrganisation')->andReturn($org);
+        $licence->expects('getOrganisation')->andReturn($org);
 
         $entity = new Entity('Foo', '123456789', $licence);
 

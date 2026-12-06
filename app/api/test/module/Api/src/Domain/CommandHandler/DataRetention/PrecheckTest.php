@@ -29,7 +29,7 @@ final class PrecheckTest extends AbstractCommandHandlerTestCase
     public function testHandleCommand(): void
     {
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getLimit')
+        $command->expects('getLimit')
             ->withNoArgs()
             ->andReturn(10);
 

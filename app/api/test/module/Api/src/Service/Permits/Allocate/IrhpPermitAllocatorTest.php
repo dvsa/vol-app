@@ -42,7 +42,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $criteria = $hasCriteria ? m::mock(RangeMatchingCriteriaInterface::class) : null;
 
         $pendingStatus = m::mock(RefData::class);
-        $this->irhpPermitRepo->shouldReceive('getRefdataReference')
+        $this->irhpPermitRepo->expects('getRefdataReference')
             ->with(IrhpPermit::STATUS_PENDING)
             ->andReturn($pendingStatus);
 
@@ -54,16 +54,16 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitRange1StockValidTo = m::mock(DateTime::class);
         $irhpPermitRange1 = $this->createMockRange($irhpPermitRange1Id, 500, 504, 5, $irhpPermitRange1StockValidTo);
 
-        $this->irhpPermitRepo->shouldReceive('getAssignedPermitNumbersByRange')
+        $this->irhpPermitRepo->expects('getAssignedPermitNumbersByRange')
             ->with($irhpPermitRange1Id)
             ->andReturn($irhpPermitRange1AssignedNumbers);
 
         $irhpPermitRanges = [$irhpPermitRange1];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getId')
+        $irhpPermitApplication->expects('getId')
             ->andReturn($irhpPermitApplicationId);
-        $irhpPermitApplication->shouldReceive('generateIssueDate')
+        $irhpPermitApplication->expects('generateIssueDate')
             ->withNoArgs()
             ->andReturn($issueDate);
         $irhpPermitApplication->shouldReceive(
@@ -105,7 +105,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $criteria = m::mock(RangeMatchingCriteriaInterface::class);
 
         $pendingStatus = m::mock(RefData::class);
-        $this->irhpPermitRepo->shouldReceive('getRefdataReference')
+        $this->irhpPermitRepo->expects('getRefdataReference')
             ->with(IrhpPermit::STATUS_PENDING)
             ->andReturn($pendingStatus);
 
@@ -116,7 +116,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitRange1AssignedNumbers = [504, 502, 500, 501, 503];
         $irhpPermitRange1 = $this->createMockRange($irhpPermitRange1Id, 500, 504, 5, m::mock(DateTime::class));
 
-        $this->irhpPermitRepo->shouldReceive('getAssignedPermitNumbersByRange')
+        $this->irhpPermitRepo->expects('getAssignedPermitNumbersByRange')
             ->with($irhpPermitRange1Id)
             ->andReturn($irhpPermitRange1AssignedNumbers);
 
@@ -125,16 +125,16 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitRange2StockValidTo = m::mock(DateTime::class);
         $irhpPermitRange2 = $this->createMockRange($irhpPermitRange2Id, 750, 758, 9, $irhpPermitRange2StockValidTo);
 
-        $this->irhpPermitRepo->shouldReceive('getAssignedPermitNumbersByRange')
+        $this->irhpPermitRepo->expects('getAssignedPermitNumbersByRange')
             ->with($irhpPermitRange2Id)
             ->andReturn($irhpPermitRange2AssignedNumbers);
 
         $irhpPermitRanges = [$irhpPermitRange1, $irhpPermitRange2];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getId')
+        $irhpPermitApplication->expects('getId')
             ->andReturn($irhpPermitApplicationId);
-        $irhpPermitApplication->shouldReceive('generateIssueDate')
+        $irhpPermitApplication->expects('generateIssueDate')
             ->withNoArgs()
             ->andReturn($issueDate);
         $irhpPermitApplication->shouldReceive(
@@ -184,7 +184,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitRange1AssignedNumbers = [504, 502, 500, 501, 503];
         $irhpPermitRange1 = $this->createMockRange($irhpPermitRange1Id, 500, 504, 5, m::mock(DateTime::class));
 
-        $this->irhpPermitRepo->shouldReceive('getAssignedPermitNumbersByRange')
+        $this->irhpPermitRepo->expects('getAssignedPermitNumbersByRange')
             ->with($irhpPermitRange1Id)
             ->andReturn($irhpPermitRange1AssignedNumbers);
 
@@ -192,14 +192,14 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitRange2AssignedNumbers = [758, 757, 750, 751, 755, 752, 753, 754, 756];
         $irhpPermitRange2 = $this->createMockRange($irhpPermitRange2Id, 750, 758, 9, m::mock(DateTime::class));
 
-        $this->irhpPermitRepo->shouldReceive('getAssignedPermitNumbersByRange')
+        $this->irhpPermitRepo->expects('getAssignedPermitNumbersByRange')
             ->with($irhpPermitRange2Id)
             ->andReturn($irhpPermitRange2AssignedNumbers);
 
         $irhpPermitRanges = [$irhpPermitRange1, $irhpPermitRange2];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getId')
+        $irhpPermitApplication->expects('getId')
             ->andReturn($irhpPermitApplicationId);
         $irhpPermitApplication->shouldReceive(
             'getIrhpPermitWindow->getIrhpPermitStock->getNonReservedNonReplacementRangesOrderedByFromNo'
@@ -233,7 +233,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
             ->andReturn($fromNo);
         $irhpPermitRange->shouldReceive('getToNo')
             ->andReturn($toNo);
-        $irhpPermitRange->shouldReceive('getSize')
+        $irhpPermitRange->expects('getSize')
             ->andReturn($size);
 
         $irhpPermitRange->shouldReceive('getIrhpPermitStock->getValidTo')

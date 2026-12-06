@@ -41,11 +41,11 @@ final class GrantTest extends QueryHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('serialize')->with([])->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('isVariation')->with()->andReturn(false);
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $application->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
+        $application->expects('isVariation')->with()->andReturn(false);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result = $this->sut->handleQuery($query)->serialize();
@@ -67,11 +67,11 @@ final class GrantTest extends QueryHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('serialize')->with([])->andReturn(['foo' => 'bar']);
+        $application->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
         $application->shouldReceive('isVariation')->with()->andReturn(true);
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn(['FAILED']);
 
         $result = $this->sut->handleQuery($query)->serialize();

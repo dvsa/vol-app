@@ -32,9 +32,9 @@ final class GetListTest extends QueryHandlerTestCase
         $licence = m::mock(\Dvsa\Olcs\Api\Entity\Licence\Licence::class);
         $licence->shouldReceive('serialize')->with([])->once()->andReturn('SERIALIZED');
 
-        $this->repoMap['Licence']->shouldReceive('fetchList')
+        $this->repoMap['Licence']->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->andReturn([$licence]);
-        $this->repoMap['Licence']->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+        $this->repoMap['Licence']->expects('fetchCount')->with($query)->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

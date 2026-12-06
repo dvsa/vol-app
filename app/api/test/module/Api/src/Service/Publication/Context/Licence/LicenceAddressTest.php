@@ -58,7 +58,7 @@ Test the licence address filter')]
         $licenceEntityMock->shouldReceive('getCorrespondenceCd')->once()->andReturn(null);
 
         $publicationLink = m::mock(PublicationLink::class);
-        $publicationLink->shouldReceive('getLicence')->andReturn($licenceEntityMock);
+        $publicationLink->expects('getLicence')->andReturn($licenceEntityMock);
 
         $sut = new LicenceAddress(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
 
@@ -76,7 +76,7 @@ Test the licence address filter')]
     public function testProvideWithNoLicence(): void
     {
         $publicationLink = m::mock(PublicationLink::class);
-        $publicationLink->shouldReceive('getLicence')->andReturn(null);
+        $publicationLink->expects('getLicence')->andReturn(null);
 
         $sut = new LicenceAddress(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
 

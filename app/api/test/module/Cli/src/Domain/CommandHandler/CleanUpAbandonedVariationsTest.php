@@ -42,13 +42,13 @@ final class CleanUpAbandonedVariationsTest extends AbstractCommandHandlerTestCas
     {
 
         $mockVariation1 = m::mock(ApplicationEntity::class);
-        $mockVariation1->shouldReceive('getId')->andReturn(1);
+        $mockVariation1->shouldReceive('getId')->times(3)->andReturn(1);
 
         $mockVariation2 = m::mock(ApplicationEntity::class);
-        $mockVariation2->shouldReceive('getId')->andReturn(2);
+        $mockVariation2->shouldReceive('getId')->times(3)->andReturn(2);
 
         $mockVariation3 = m::mock(ApplicationEntity::class);
-        $mockVariation3->shouldReceive('getId')->andReturn(3);
+        $mockVariation3->shouldReceive('getId')->times(3)->andReturn(3);
 
         $this->repoMap['Application']->shouldReceive('fetchAbandonedVariations')
             ->once()->andReturn([$mockVariation1, $mockVariation2, $mockVariation3]);

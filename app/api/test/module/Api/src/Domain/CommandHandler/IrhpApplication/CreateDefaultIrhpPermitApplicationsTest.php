@@ -36,7 +36,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn($irhpPermitTypeId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -79,7 +79,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             );
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -102,12 +102,12 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn($irhpPermitTypeId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -128,7 +128,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn($irhpPermitTypeId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -185,7 +185,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn($irhpPermitTypeId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -227,7 +227,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $command->shouldReceive('getIrhpPermitStock')

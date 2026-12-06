@@ -41,7 +41,7 @@ final class MarkSuccessfulDaPermitApplicationsTest extends AbstractCommandHandle
     {
         $stockId = 8;
 
-        $this->repoMap['IrhpPermitJurisdictionQuota']->shouldReceive('fetchByNonZeroQuota')
+        $this->repoMap['IrhpPermitJurisdictionQuota']->expects('fetchByNonZeroQuota')
             ->with($stockId)
             ->andReturn(
                 [
@@ -51,13 +51,13 @@ final class MarkSuccessfulDaPermitApplicationsTest extends AbstractCommandHandle
                 ]
             );
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getSuccessfulDaCountInScope')
+        $this->repoMap['IrhpApplication']->expects('getSuccessfulDaCountInScope')
             ->with($stockId, 4)
             ->andReturn(9);
-        $this->repoMap['IrhpApplication']->shouldReceive('getSuccessfulDaCountInScope')
+        $this->repoMap['IrhpApplication']->expects('getSuccessfulDaCountInScope')
             ->with($stockId, 6)
             ->andReturn(6);
-        $this->repoMap['IrhpApplication']->shouldReceive('getSuccessfulDaCountInScope')
+        $this->repoMap['IrhpApplication']->expects('getSuccessfulDaCountInScope')
             ->with($stockId, 8)
             ->andReturn(13);
 
@@ -71,7 +71,7 @@ final class MarkSuccessfulDaPermitApplicationsTest extends AbstractCommandHandle
             ['id' => 4, RefData::EMISSIONS_CATEGORY_EURO6_REF]
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getUnsuccessfulScoreOrderedInScope')
+        $this->repoMap['IrhpApplication']->expects('getUnsuccessfulScoreOrderedInScope')
             ->with($stockId, 4)
             ->andReturn($candidatePermitsInJurisdictionId4);
 
@@ -102,7 +102,7 @@ final class MarkSuccessfulDaPermitApplicationsTest extends AbstractCommandHandle
             ['id' => 20, RefData::EMISSIONS_CATEGORY_EURO5_REF]
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getUnsuccessfulScoreOrderedInScope')
+        $this->repoMap['IrhpApplication']->expects('getUnsuccessfulScoreOrderedInScope')
             ->with($stockId, 8)
             ->andReturn($candidatePermitsInJurisdictionId8);
 

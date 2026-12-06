@@ -25,8 +25,8 @@ final class ProcessedDataInputFactoryTest extends TestCase
         $mockValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
-        $mockSl->shouldReceive('get')->with('ValidatorManager')->andReturnSelf();
+        $mockSl->expects('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('ValidatorManager')->andReturnSelf();
 
         $mockSl->shouldReceive('get')->with(BusRegNotFound::class)->once()->andReturn($mockValidator);
         $mockSl->shouldReceive('get')->with(VariationNumber::class)->once()->andReturn($mockValidator);
@@ -55,7 +55,7 @@ final class ProcessedDataInputFactoryTest extends TestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('config')->andReturn($config);
 
         $sut = new ProcessedDataInputFactory();
         $service = $sut->__invoke($mockSl, Input::class);

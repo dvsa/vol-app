@@ -17,7 +17,7 @@ class XsdFactoryTest extends TestCase
         $config = ['xsd_mappings' => ['test' => 'test.path']];
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('Config')->andReturn($config);
+        $container->expects('get')->with('Config')->andReturn($config);
 
         $xsdFactory = new XsdFactory();
 

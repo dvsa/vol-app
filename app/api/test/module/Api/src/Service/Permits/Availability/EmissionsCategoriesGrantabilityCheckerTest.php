@@ -27,17 +27,17 @@ final class EmissionsCategoriesGrantabilityCheckerTest extends MockeryTestCase
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getId')
             ->andReturn($irhpPermitStockId);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')
             ->andReturn($requiredEuro5);
         $irhpPermitApplication->shouldReceive('getRequiredEuro6')
             ->andReturn($requiredEuro6);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $irhpApplication->expects('getFirstIrhpPermitApplication')
             ->andReturn($irhpPermitApplication);
 
         $emissionsCategoryAvailabilityCounter = m::mock(EmissionsCategoryAvailabilityCounter::class);
-        $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with($irhpPermitStockId, RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($availableEuro5);
         $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')

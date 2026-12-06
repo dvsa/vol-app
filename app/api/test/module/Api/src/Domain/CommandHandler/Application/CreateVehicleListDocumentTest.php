@@ -66,7 +66,7 @@ final class CreateVehicleListDocumentTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

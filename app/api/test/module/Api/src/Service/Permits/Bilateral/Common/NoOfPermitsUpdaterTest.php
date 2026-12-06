@@ -34,7 +34,7 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
 
         $currentDateTimeString = '2020-04-25';
         $currentDateTime = m::mock(DateTime::class);
-        $currentDateTime->shouldReceive('format')
+        $currentDateTime->expects('format')
             ->with('Y-m-d')
             ->andReturn($currentDateTimeString);
 
@@ -42,7 +42,7 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         $productReference1Quantity = 14;
         $productReference1FeeTypeId = 100;
         $productReference1FeeType = m::mock(FeeType::class);
-        $productReference1FeeType->shouldReceive('getId')
+        $productReference1FeeType->expects('getId')
             ->withNoArgs()
             ->andReturn($productReference1FeeTypeId);
 
@@ -60,7 +60,7 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         $productReference2Quantity = 8;
         $productReference2FeeTypeId = 200;
         $productReference2FeeType = m::mock(FeeType::class);
-        $productReference2FeeType->shouldReceive('getId')
+        $productReference2FeeType->expects('getId')
             ->withNoArgs()
             ->andReturn($productReference2FeeTypeId);
 
@@ -85,7 +85,7 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getLicence->getId')
@@ -93,13 +93,13 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
             ->andReturn($licenceId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getId')
+        $irhpPermitApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitApplicationId);
-        $irhpPermitApplication->shouldReceive('getIrhpApplication')
+        $irhpPermitApplication->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($irhpApplication);
-        $irhpPermitApplication->shouldReceive('getBilateralFeeProductRefsAndQuantities')
+        $irhpPermitApplication->expects('getBilateralFeeProductRefsAndQuantities')
             ->withNoArgs()
             ->andReturn($productRefsAndQuantities);
         $irhpPermitApplication->shouldReceive('updateBilateralRequired')
@@ -116,10 +116,10 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
             ->ordered();
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference1)
             ->andReturn($productReference1FeeType);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference2)
             ->andReturn($productReference2FeeType);
 
@@ -127,10 +127,10 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         $createFeeCommand2 = CreateFee::create([]);
 
         $commandCreator = m::mock(CommandCreator::class);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CreateFee::class, $expectedProductReference1FeeParams)
             ->andReturn($createFeeCommand1);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CreateFee::class, $expectedProductReference2FeeParams)
             ->andReturn($createFeeCommand2);
 
@@ -148,7 +148,7 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
             ->once();
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
-        $currentDateTimeFactory->shouldReceive('create')
+        $currentDateTimeFactory->expects('create')
             ->withNoArgs()
             ->andReturn($currentDateTime);
 

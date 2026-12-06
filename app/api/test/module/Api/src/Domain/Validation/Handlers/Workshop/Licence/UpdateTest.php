@@ -115,7 +115,7 @@ final class UpdateTest extends AbstractHandlerTestCase
         $workshop = m::mock(Workshop::class);
 
         $mockWorkshopRepo = $this->mockRepo('Workshop');
-        $mockWorkshopRepo->shouldReceive('fetchById')->with(111)->andReturn($workshop);
+        $mockWorkshopRepo->expects('fetchById')->with(111)->andReturn($workshop);
 
         return [$workshop];
     }
@@ -135,7 +135,7 @@ final class UpdateTest extends AbstractHandlerTestCase
             ->getMock();
 
         $mockApplicationRepo = $this->mockRepo('Application');
-        $mockApplicationRepo->shouldReceive('fetchById')
+        $mockApplicationRepo->expects('fetchById')
             ->with($application)
             ->andReturn($mockApplication)
             ->getMock();

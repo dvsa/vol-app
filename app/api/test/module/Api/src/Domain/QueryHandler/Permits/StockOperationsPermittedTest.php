@@ -54,27 +54,27 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchDeviationSourceValues')
+        $this->repoMap['IrhpApplication']->expects('fetchDeviationSourceValues')
             ->with($stockId)
             ->andReturn($deviationSourceValues);
 
         $stockStatus = m::mock(RefData::class);
-        $stockStatus->shouldReceive('getId')
+        $stockStatus->expects('getId')
             ->andReturn($stockStatusId);
-        $stockStatus->shouldReceive('getDescription')
+        $stockStatus->expects('getDescription')
             ->andReturn($stockStatusDescription);
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->shouldReceive('getStatus')
+        $stock->expects('getStatus')
             ->andReturn($stockStatus);
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with($stockId)
             ->andReturn($stock);
 
         $queryHandler = m::mock(AbstractQueryHandler::class);
 
-        $queryHandler->shouldReceive('handleQuery')
+        $queryHandler->expects('handleQuery')
             ->with(m::type(QueueRunScoringPermittedQry::class))
             ->andReturnUsing(function ($query) use ($stockId) {
                 $this->assertEquals($stockId, $query->getId());
@@ -85,7 +85,7 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
                 ];
             });
 
-        $queryHandler->shouldReceive('handleQuery')
+        $queryHandler->expects('handleQuery')
             ->with(m::type(QueueAcceptScoringAndPostScoringReportPermittedQry::class))
             ->andReturnUsing(function ($query) use ($stockId) {
                 $this->assertEquals($stockId, $query->getId());
@@ -96,7 +96,7 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
                 ];
             });
 
-        $queryHandler->shouldReceive('handleQuery')
+        $queryHandler->expects('handleQuery')
             ->with(m::type(DeviationDataQry::class))
             ->andReturnUsing(function ($query) use ($deviationSourceValues) {
                 $this->assertEquals($deviationSourceValues, $query->getSourceValues());
@@ -107,7 +107,7 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
                 ];
             });
 
-        $this->sut->shouldReceive('getQueryHandler')
+        $this->sut->shouldReceive('getQueryHandler')->twice()
             ->andReturn($queryHandler);
 
         $expectedResult = [

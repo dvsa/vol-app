@@ -34,12 +34,12 @@ final class ReviewTest extends QueryHandlerTestCase
         $continuationDetail = m::mock(ApplicationEntity::class)->makePartial();
 
         $this->repoMap['ContinuationDetail']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($continuationDetail);
 
         $this->mockedSmServices['ContinuationReview']
-            ->shouldReceive('generate')
+            ->expects('generate')
             ->with($continuationDetail)
             ->andReturn('<foo>');
 

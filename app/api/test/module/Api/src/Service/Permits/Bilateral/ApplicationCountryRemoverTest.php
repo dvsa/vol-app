@@ -27,28 +27,28 @@ final class ApplicationCountryRemoverTest extends MockeryTestCase
         $countryCodeForDeletion = 'DE';
 
         $country1 = m::mock(Country::class);
-        $country1->shouldReceive('getId')
+        $country1->expects('getId')
             ->withNoArgs()
             ->andReturn('FR');
         $country2 = m::mock(Country::class);
-        $country2->shouldReceive('getId')
+        $country2->expects('getId')
             ->withNoArgs()
             ->andReturn('DE');
         $country3 = m::mock(Country::class);
-        $country3->shouldReceive('getId')
+        $country3->expects('getId')
             ->withNoArgs()
             ->andReturn('ES');
 
         $irhpApplication = m::mock(IrhpPermitApplication::class);
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getCountrys')
+        $irhpApplication->expects('getCountrys')
             ->withNoArgs()
             ->andReturn(new ArrayCollection([$country1, $country2, $country3]));
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpApplication')
+        $irhpPermitApplication->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($irhpApplication);
         $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
@@ -63,7 +63,7 @@ final class ApplicationCountryRemoverTest extends MockeryTestCase
         ];
 
         $commandCreator = m::mock(CommandCreator::class);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(UpdateCountries::class, $expectedCommandParams)
             ->andReturn($updateCountriesCommand);
 

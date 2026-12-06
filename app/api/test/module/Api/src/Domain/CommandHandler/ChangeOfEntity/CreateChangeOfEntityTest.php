@@ -69,7 +69,7 @@ final class CreateChangeOfEntityTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($mockApplication);
         $mockApplication
-            ->shouldReceive('getLicence')
+            ->expects('getLicence')
             ->andReturn($mockLicence);
 
         $result = $this->sut->handleCommand($command);

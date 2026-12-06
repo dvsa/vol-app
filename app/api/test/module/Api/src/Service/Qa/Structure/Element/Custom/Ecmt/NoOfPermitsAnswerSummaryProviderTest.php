@@ -55,10 +55,10 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
         $requiredEuro6 = 7;
 
         $irhpPermitStockEntity = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStockEntity->shouldReceive('getPeriodNameKey')
+        $irhpPermitStockEntity->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($periodNameKey);
-        $irhpPermitStockEntity->shouldReceive('getValidityYear')
+        $irhpPermitStockEntity->expects('getValidityYear')
             ->withNoArgs()
             ->andReturn($validityYear);
 
@@ -66,20 +66,20 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
         $irhpPermitApplicationEntity->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStockEntity);
-        $irhpPermitApplicationEntity->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplicationEntity->expects('getRequiredEuro5')
             ->withNoArgs()
             ->andReturn($requiredEuro5);
-        $irhpPermitApplicationEntity->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplicationEntity->expects('getRequiredEuro6')
             ->withNoArgs()
             ->andReturn($requiredEuro6);
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $irhpApplicationEntity->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplicationEntity);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplicationEntity);
 

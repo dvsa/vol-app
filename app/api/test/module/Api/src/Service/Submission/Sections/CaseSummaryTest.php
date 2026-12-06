@@ -87,7 +87,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
         $preLgvLicenceCase = static function () {
             $case = static::getCase();
             $case->setApplication(null);
-            $case->getLicence()->shouldReceive('getApplicableAuthProperties')
+            $case->getLicence()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthVehicles', 'totAuthTrailers']);
 
@@ -99,7 +99,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
         $mixedFleetLicenceCase = static function () {
             $case = static::getCase();
             $case->setApplication(null);
-            $case->getLicence()->shouldReceive('getApplicableAuthProperties')
+            $case->getLicence()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthHgvVehicles', 'totAuthLgvVehicles', 'totAuthTrailers']);
             $case->getLicence()->updateTotAuthHgvVehicles(7);
@@ -113,7 +113,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
         $lgvOnlyLicenceCase = static function () {
             $case = static::getCase();
             $case->setApplication(null);
-            $case->getLicence()->shouldReceive('getApplicableAuthProperties')
+            $case->getLicence()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthLgvVehicles']);
             $case->getLicence()->updateTotAuthLgvVehicles(4);
@@ -125,7 +125,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
 
         $preLgvApplicationCase = static function () {
             $case = static::getCase();
-            $case->getApplication()->shouldReceive('getApplicableAuthProperties')
+            $case->getApplication()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthVehicles', 'totAuthTrailers']);
             $case->getLicence()->shouldReceive('getApplicableAuthProperties')
@@ -138,7 +138,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
 
         $mixedFleetApplicationCase = static function () {
             $case = static::getCase();
-            $case->getApplication()->shouldReceive('getApplicableAuthProperties')
+            $case->getApplication()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthHgvVehicles', 'totAuthLgvVehicles', 'totAuthTrailers']);
             $case->getLicence()->shouldReceive('getApplicableAuthProperties')
@@ -153,7 +153,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
 
         $lgvOnlyApplicationCase = static function () {
             $case = static::getCase();
-            $case->getApplication()->shouldReceive('getApplicableAuthProperties')
+            $case->getApplication()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthLgvVehicles']);
             $case->getLicence()->shouldReceive('getApplicableAuthProperties')
@@ -170,7 +170,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
             $case->getApplication()->setIsVariation(true);
             $case->getApplication()->shouldReceive('getApplicableAuthProperties')
                 ->never();
-            $case->getLicence()->shouldReceive('getApplicableAuthProperties')
+            $case->getLicence()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthVehicles', 'totAuthTrailers']);
 
@@ -184,7 +184,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
             $case->getApplication()->setIsVariation(true);
             $case->getApplication()->shouldReceive('getApplicableAuthProperties')
                 ->never();
-            $case->getLicence()->shouldReceive('getApplicableAuthProperties')
+            $case->getLicence()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthHgvVehicles', 'totAuthLgvVehicles', 'totAuthTrailers']);
             $case->getLicence()->updateTotAuthHgvVehicles(7);
@@ -200,7 +200,7 @@ final class CaseSummaryTest extends AbstractSubmissionSectionTestCase
             $case->getApplication()->setIsVariation(true);
             $case->getApplication()->shouldReceive('getApplicableAuthProperties')
                 ->never();
-            $case->getLicence()->shouldReceive('getApplicableAuthProperties')
+            $case->getLicence()->expects('getApplicableAuthProperties')
                 ->withNoArgs()
                 ->andReturn(['totAuthLgvVehicles']);
             $case->getLicence()->updateTotAuthLgvVehicles(4);

@@ -86,11 +86,11 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getOpenWindow')
+        $irhpPermitStock->expects('getOpenWindow')
             ->withNoArgs()
             ->andReturn($irhpPermitWindow);
 
-        $this->irhpPermitStockRepo->shouldReceive('fetchById')
+        $this->irhpPermitStockRepo->expects('fetchById')
             ->with($newStockId)
             ->andReturn($irhpPermitStock);
 

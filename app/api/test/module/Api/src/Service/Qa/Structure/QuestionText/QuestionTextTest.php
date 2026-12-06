@@ -92,7 +92,7 @@ final class QuestionTextTest extends MockeryTestCase
         }
 
         $filteredTranslateableText = m::mock(FilteredTranslateableText::class);
-        $filteredTranslateableText->shouldReceive('getRepresentation')
+        $filteredTranslateableText->expects('getRepresentation')
             ->andReturn($representation);
 
         return $filteredTranslateableText;

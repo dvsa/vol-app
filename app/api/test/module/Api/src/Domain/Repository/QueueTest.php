@@ -35,7 +35,7 @@ final class QueueTest extends RepositoryTestCase
 
         $qb = $this->createRealQb()->willReturn([$item]);
 
-        $this->em->shouldReceive('getReference')->andReturn(m::mock(RefData::class));
+        $this->em->expects('getReference')->andReturn(m::mock(RefData::class));
         $this->sut->expects('save')->with($item);
 
         $this->assertSame($item, $this->sut->getNextItem($includeTypes, $excludeTypes));

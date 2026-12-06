@@ -51,7 +51,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
         $this->setUpSut();
 
         $adapter = $this->adapter();
-        $adapter->shouldReceive('refreshToken')
+        $adapter->expects('refreshToken')
             ->with($this->token, $this->username)
             ->andReturn(new Result(1, $this->identity(), [], []));
 

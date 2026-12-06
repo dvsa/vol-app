@@ -74,7 +74,7 @@ final class SendUserRegisteredTest extends AbstractCommandHandlerTestCase
         $user->setContactDetails($contactDetails);
         $user->getOrganisationUsers()->add($organisationUser);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 
@@ -91,7 +91,7 @@ final class SendUserRegisteredTest extends AbstractCommandHandlerTestCase
                 'default'
             );
 
-        $this->mockedSmServices[ToggleService::class]->shouldReceive('isEnabled')
+        $this->mockedSmServices[ToggleService::class]->expects('isEnabled')
             ->with(\Dvsa\Olcs\Api\Entity\System\FeatureToggle::TRANSPORT_CONSULTANT_ROLE)
             ->andReturn(false);
 

@@ -65,9 +65,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($stockId);
-        $command->shouldReceive('getDeviation')
+        $command->expects('getDeviation')
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -85,10 +85,10 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $irhpPermitStock->shouldReceive('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')
             ->andReturn(true);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldReceive('handleQuery')->twice()
             ->andReturnUsing(function ($command) use ($stockId, $scoringResults) {
                 if ($command instanceof CheckRunScoringPrerequisites) {
                     $this->assertEquals($stockId, $command->getId());
@@ -216,11 +216,11 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('getStatusDescription')
+        $irhpPermitStock->expects('getStatusDescription')
             ->andReturn('Stock accept pending');
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
@@ -234,7 +234,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->once()
             ->ordered();
 
-        $irhpPermitStock->shouldReceive('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')
             ->andReturn(false);
 
         $irhpPermitStock->shouldReceive('proceedToScoringPrerequisiteFail')
@@ -262,7 +262,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -278,7 +278,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->once()
             ->ordered();
 
-        $irhpPermitStock->shouldReceive('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')
             ->andReturn(true);
 
         $this->sut->shouldReceive('handleQuery')
@@ -329,9 +329,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($stockId);
-        $command->shouldReceive('getDeviation')
+        $command->expects('getDeviation')
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -349,10 +349,10 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $irhpPermitStock->shouldReceive('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')
             ->andReturn(true);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldReceive('handleQuery')->twice()
             ->andReturnUsing(function ($command) use ($stockId, $scoringResults) {
                 if ($command instanceof CheckRunScoringPrerequisites) {
                     $this->assertEquals($stockId, $command->getId());
@@ -498,9 +498,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($stockId);
-        $command->shouldReceive('getDeviation')
+        $command->expects('getDeviation')
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -518,10 +518,10 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $irhpPermitStock->shouldReceive('statusAllowsRunScoring')
+        $irhpPermitStock->expects('statusAllowsRunScoring')
             ->andReturn(true);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldReceive('handleQuery')->twice()
             ->andReturnUsing(function ($command) use ($stockId, $scoringResults) {
                 if ($command instanceof CheckRunScoringPrerequisites) {
                     $this->assertEquals($stockId, $command->getId());

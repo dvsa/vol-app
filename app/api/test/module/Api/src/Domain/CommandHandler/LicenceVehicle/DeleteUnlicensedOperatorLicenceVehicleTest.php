@@ -49,7 +49,7 @@ final class DeleteUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licenceVehicle = m::mock(LicenceVehicleEntity::class);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licenceVehicle);
 

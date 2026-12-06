@@ -52,26 +52,26 @@ final class CheckboxGeneratorTest extends MockeryTestCase
         $checkbox = m::mock(Checkbox::class);
 
         $checkboxFactory = m::mock(CheckboxFactory::class);
-        $checkboxFactory->shouldReceive('create')
+        $checkboxFactory->expects('create')
             ->with($labelTranslateableText, $notCheckedMessageTranslateableText, $expectedChecked)
             ->andReturn($checkbox);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getDecodedOptionSource')
+        $applicationStepEntity->expects('getDecodedOptionSource')
             ->andReturn($options);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getApplicationStepEntity')
+        $elementGeneratorContext->expects('getApplicationStepEntity')
             ->andReturn($applicationStepEntity);
-        $elementGeneratorContext->shouldReceive('getAnswerValue')
+        $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
 
         $translateableTextGenerator = m::mock(TranslateableTextGenerator::class);
-        $translateableTextGenerator->shouldReceive('generate')
+        $translateableTextGenerator->expects('generate')
             ->with($labelOptions)
             ->andReturn($labelTranslateableText);
-        $translateableTextGenerator->shouldReceive('generate')
+        $translateableTextGenerator->expects('generate')
             ->with($notCheckedMessageOptions)
             ->andReturn($notCheckedMessageTranslateableText);
 

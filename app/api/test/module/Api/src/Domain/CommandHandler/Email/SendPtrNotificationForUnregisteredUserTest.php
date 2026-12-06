@@ -38,7 +38,7 @@ final class SendPtrNotificationForUnregisteredUserTest extends AbstractCommandHa
             'translateToWelsh' => 'N'
         ]);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             'ptr-notification_unregistered-user',
             [],

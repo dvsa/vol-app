@@ -51,7 +51,7 @@ final class EmissionsCategoryConditionalAdderTest extends MockeryTestCase
     {
         $permitsRemaining = 3;
 
-        $this->emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $this->emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with(self::STOCK_ID, self::EMISSIONS_CATEGORY_ID)
             ->andReturn($permitsRemaining);
 
@@ -77,7 +77,7 @@ final class EmissionsCategoryConditionalAdderTest extends MockeryTestCase
 
     public function testNoAddWhenNoFreePermitsInRanges(): void
     {
-        $this->emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $this->emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with(self::STOCK_ID, self::EMISSIONS_CATEGORY_ID)
             ->andReturn(0);
 

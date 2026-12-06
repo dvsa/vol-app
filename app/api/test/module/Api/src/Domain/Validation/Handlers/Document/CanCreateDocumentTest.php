@@ -34,25 +34,25 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
     public function testIsValid(): void
     {
         $this->auth->shouldReceive('isGranted')
-            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)
+            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)->twice()
             ->andReturn(false);
-        $this->mockUser()->shouldReceive('isSystemUser')
+        $this->mockUser()->shouldReceive('isSystemUser')->twice()
             ->andReturn(false)
             ->getMock();
 
         /** @var CommandInterface|m\MockInterface $dto */
         $dto = m::mock(CommandInterface::class);
         $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
-        $dto->shouldReceive('getLicence')->andReturn(176);
-        $dto->shouldReceive('getApplication')->andReturn(276);
-        $dto->shouldReceive('getCase')->andReturn(376);
-        $dto->shouldReceive('getTransportManager')->andReturn(476);
-        $dto->shouldReceive('getOperatingCentre')->andReturn(576);
-        $dto->shouldReceive('getBusReg')->andReturn(676);
-        $dto->shouldReceive('getIrfoOrganisation')->andReturn(776);
-        $dto->shouldReceive('getSubmission')->andReturn(876);
-        $dto->shouldReceive('getContinuationDetail')->andReturn(943);
-        $dto->shouldReceive('getMessagingConversation')->andReturn(1);
+        $dto->shouldReceive('getLicence')->twice()->andReturn(176);
+        $dto->shouldReceive('getApplication')->twice()->andReturn(276);
+        $dto->shouldReceive('getCase')->twice()->andReturn(376);
+        $dto->shouldReceive('getTransportManager')->twice()->andReturn(476);
+        $dto->shouldReceive('getOperatingCentre')->twice()->andReturn(576);
+        $dto->shouldReceive('getBusReg')->twice()->andReturn(676);
+        $dto->shouldReceive('getIrfoOrganisation')->twice()->andReturn(776);
+        $dto->shouldReceive('getSubmission')->twice()->andReturn(876);
+        $dto->shouldReceive('getContinuationDetail')->twice()->andReturn(943);
+        $dto->shouldReceive('getMessagingConversation')->times(3)->andReturn(1);
 
         $this->setIsValid('canAccessLicence', [176], true);
         $this->setIsValid('canAccessApplication', [276], true);
@@ -71,12 +71,12 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
     public function testIsValidEbsr(): void
     {
         $this->auth->shouldReceive('isGranted')
-            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)
+            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)->twice()
             ->andReturn(false);
         $organisation = new \Dvsa\Olcs\Api\Entity\Organisation\Organisation();
         $organisation->setId(876);
         $mockUser = $this->mockUser();
-        $mockUser->shouldReceive('isSystemUser')->andReturn(false);
+        $mockUser->shouldReceive('isSystemUser')->twice()->andReturn(false);
         $mockUser->shouldReceive('getOrganisationUsers->isEmpty')->with()->once()->andReturn(false);
         $mockUser->shouldReceive('getRelatedOrganisation')->with()->once()->andReturn($organisation);
 
@@ -95,25 +95,25 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
     public function testIsValidOnFalse(): void
     {
         $this->auth->shouldReceive('isGranted')
-            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)
+            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)->twice()
             ->andReturn(false);
-        $this->mockUser()->shouldReceive('isSystemUser')
+        $this->mockUser()->shouldReceive('isSystemUser')->twice()
             ->andReturn(false)
             ->getMock();
 
         /** @var CommandInterface|m\MockInterface $dto */
         $dto = m::mock(CommandInterface::class);
         $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
-        $dto->shouldReceive('getLicence')->andReturn(176);
-        $dto->shouldReceive('getApplication')->andReturn(276);
-        $dto->shouldReceive('getCase')->andReturn(376);
-        $dto->shouldReceive('getTransportManager')->andReturn(476);
-        $dto->shouldReceive('getOperatingCentre')->andReturn(576);
-        $dto->shouldReceive('getBusReg')->andReturn(676);
-        $dto->shouldReceive('getIrfoOrganisation')->andReturn(776);
-        $dto->shouldReceive('getSubmission')->andReturn(876);
-        $dto->shouldReceive('getContinuationDetail')->andReturn(943);
-        $dto->shouldReceive('getMessagingConversation')->andReturn(1);
+        $dto->shouldReceive('getLicence')->twice()->andReturn(176);
+        $dto->shouldReceive('getApplication')->twice()->andReturn(276);
+        $dto->shouldReceive('getCase')->twice()->andReturn(376);
+        $dto->shouldReceive('getTransportManager')->twice()->andReturn(476);
+        $dto->shouldReceive('getOperatingCentre')->twice()->andReturn(576);
+        $dto->shouldReceive('getBusReg')->twice()->andReturn(676);
+        $dto->shouldReceive('getIrfoOrganisation')->twice()->andReturn(776);
+        $dto->shouldReceive('getSubmission')->twice()->andReturn(876);
+        $dto->shouldReceive('getContinuationDetail')->twice()->andReturn(943);
+        $dto->shouldReceive('getMessagingConversation')->times(3)->andReturn(1);
 
         $this->setIsValid('canAccessLicence', [176], true);
         $this->setIsValid('canAccessApplication', [276], true);
@@ -132,24 +132,24 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
     public function testIsValidNoChecks(): void
     {
         $this->auth->shouldReceive('isGranted')
-            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)
+            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)->twice()
             ->andReturn(false);
-        $this->mockUser()->shouldReceive('isSystemUser')->andReturn(false);
+        $this->mockUser()->shouldReceive('isSystemUser')->twice()->andReturn(false);
 
         /** @var CommandInterface|m\MockInterface $dto */
         $dto = m::mock(CommandInterface::class);
         $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
-        $dto->shouldReceive('getLicence')->andReturn(null);
-        $dto->shouldReceive('getApplication')->andReturn(null);
-        $dto->shouldReceive('getCase')->andReturn(null);
-        $dto->shouldReceive('getTransportManager')->andReturn(null);
-        $dto->shouldReceive('getOperatingCentre')->andReturn(null);
-        $dto->shouldReceive('getBusReg')->andReturn(null);
-        $dto->shouldReceive('getIrfoOrganisation')->andReturn(null);
-        $dto->shouldReceive('getSubmission')->andReturn(null);
-        $dto->shouldReceive('getContinuationDetail')->andReturn(null);
-        $dto->shouldReceive('getMessagingConversation')->andReturn(null);
-        $dto->shouldReceive('getCorrelationId')->andReturn(null);
+        $dto->expects('getLicence')->andReturn(null);
+        $dto->expects('getApplication')->andReturn(null);
+        $dto->expects('getCase')->andReturn(null);
+        $dto->expects('getTransportManager')->andReturn(null);
+        $dto->expects('getOperatingCentre')->andReturn(null);
+        $dto->expects('getBusReg')->andReturn(null);
+        $dto->expects('getIrfoOrganisation')->andReturn(null);
+        $dto->expects('getSubmission')->andReturn(null);
+        $dto->expects('getContinuationDetail')->andReturn(null);
+        $dto->shouldReceive('getMessagingConversation')->twice()->andReturn(null);
+        $dto->expects('getCorrelationId')->andReturn(null);
 
         $this->assertFalse($this->sut->isValid($dto));
     }
@@ -157,7 +157,7 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
     public function testIsInternalUser(): void
     {
         $this->auth->shouldReceive('isGranted')
-            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)
+            ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)->twice()
             ->andReturn(true);
         $dto = m::mock(CommandInterface::class);
         $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');

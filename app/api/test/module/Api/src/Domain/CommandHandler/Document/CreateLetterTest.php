@@ -276,7 +276,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         $template->shouldReceive('getDocument->getIdentifier')
             ->andReturn('Foo-Bar_Cake Cheese.rtf');
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchById')
+        $this->repoMap['DocTemplate']->expects('fetchById')
             ->with(111)
             ->andReturn($template);
 
@@ -325,7 +325,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         $template->shouldReceive('getDocument->getIdentifier')
             ->andReturn($templateIdentifier);
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchById')
+        $this->repoMap['DocTemplate']->expects('fetchById')
             ->with(111)
             ->andReturn($template);
     }

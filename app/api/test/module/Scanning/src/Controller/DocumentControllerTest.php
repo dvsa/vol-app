@@ -39,7 +39,7 @@ final class DocumentControllerTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $this->sut
-            ->shouldReceive('getRequest')
+            ->expects('getRequest')
             ->andReturn($this->request);
 
         $this->mockCommandHandlerManager = m::mock(CommandHandlerManager::class);

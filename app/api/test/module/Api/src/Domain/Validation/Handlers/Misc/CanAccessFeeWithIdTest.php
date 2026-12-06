@@ -43,7 +43,7 @@ final class CanAccessFeeWithIdTest extends AbstractHandlerTestCase
     {
         $id = 1;
         $dto = m::mock(FeeQuery::class);
-        $dto->shouldReceive('getId')->andReturn($id);
+        $dto->expects('getId')->andReturn($id);
         $dto->shouldReceive('getLicence')->once()->andReturn(null);
         $dto->shouldReceive('getApplication')->once()->andReturn(null);
         $this->setIsValid('canAccessFee', [$id], true);
@@ -57,7 +57,7 @@ final class CanAccessFeeWithIdTest extends AbstractHandlerTestCase
     {
         $id = 1;
         $dto = m::mock(FeeQuery::class);
-        $dto->shouldReceive('getId')->andReturn($id);
+        $dto->expects('getId')->andReturn($id);
         $dto->shouldReceive('getLicence')->once()->andReturn(null);
         $dto->shouldReceive('getApplication')->once()->andReturn(null);
         $this->setIsValid('canAccessFee', [$id], false);
@@ -71,7 +71,7 @@ final class CanAccessFeeWithIdTest extends AbstractHandlerTestCase
     {
         $id = 1;
         $dto = m::mock(FeeQuery::class);
-        $dto->shouldReceive('getId')->andReturn($id);
+        $dto->expects('getId')->andReturn($id);
         $dto->shouldReceive('getLicence')->once()->andReturn(212);
         $dto->shouldReceive('getApplication')->once()->andReturn(null);
 
@@ -85,7 +85,7 @@ final class CanAccessFeeWithIdTest extends AbstractHandlerTestCase
     {
         $id = 1;
         $dto = m::mock(FeeQuery::class);
-        $dto->shouldReceive('getId')->andReturn($id);
+        $dto->expects('getId')->andReturn($id);
         $dto->shouldReceive('getLicence')->once()->andReturn(212);
         $dto->shouldReceive('getApplication')->never();
 

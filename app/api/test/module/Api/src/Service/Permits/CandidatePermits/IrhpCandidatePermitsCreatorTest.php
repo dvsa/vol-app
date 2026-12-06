@@ -49,17 +49,17 @@ final class IrhpCandidatePermitsCreatorTest extends MockeryTestCase
         $requiredEuro6 = 10;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')
             ->withNoArgs()
             ->andReturn($requiredEuro5);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')
             ->withNoArgs()
             ->andReturn($requiredEuro6);
 
-        $this->irhpApplication->shouldReceive('getCandidatePermitCreationMode')
+        $this->irhpApplication->expects('getCandidatePermitCreationMode')
             ->withNoArgs()
             ->andReturn(IrhpPermitStock::CANDIDATE_MODE_APSG);
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $this->irhpApplication->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
@@ -72,7 +72,7 @@ final class IrhpCandidatePermitsCreatorTest extends MockeryTestCase
 
     public function testCreateIfRequiredApgg(): void
     {
-        $this->irhpApplication->shouldReceive('getCandidatePermitCreationMode')
+        $this->irhpApplication->expects('getCandidatePermitCreationMode')
             ->withNoArgs()
             ->andReturn(IrhpPermitStock::CANDIDATE_MODE_APGG);
 

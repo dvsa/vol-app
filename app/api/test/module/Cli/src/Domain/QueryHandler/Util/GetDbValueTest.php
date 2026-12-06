@@ -55,11 +55,11 @@ final class GetDbValueTest extends QueryHandlerTestCase
         $fullEntityName = $this->sut::ENTITIES_NAMESPACE . $parameters['entityName'];
 
         $this->repoMap['GetDbValue']
-            ->shouldReceive('setEntity')
+            ->expects('setEntity')
             ->with($fullEntityName);
 
         $this->repoMap['GetDbValue']
-            ->shouldReceive('fetchOneEntityByX')
+            ->expects('fetchOneEntityByX')
             ->with($parameters['filterProperty'], $parameters['filterValue'])
             ->andReturn($application);
 

@@ -38,11 +38,11 @@ final class StatementListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['Statement']->shouldReceive('fetchList')
+        $this->repoMap['Statement']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Statement']->shouldReceive('fetchCount')
+        $this->repoMap['Statement']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 

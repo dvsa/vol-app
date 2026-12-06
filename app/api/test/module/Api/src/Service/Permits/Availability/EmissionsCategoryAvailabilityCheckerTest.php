@@ -21,7 +21,7 @@ final class EmissionsCategoryAvailabilityCheckerTest extends MockeryTestCase
     public function testHasAvailability(mixed $irhpPermitStockId, mixed $emissionsCategoryId, mixed $availableCount, mixed $expectedReturn): void
     {
         $emissionsCategoryAvailabilityCounter = m::mock(EmissionsCategoryAvailabilityCounter::class);
-        $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with($irhpPermitStockId, $emissionsCategoryId)
             ->andReturn($availableCount);
 

@@ -62,8 +62,8 @@ final class TrafficAreaTest extends RepositoryTestCase
     private function trafficArea(string $id, string $name): m\MockInterface
     {
         $ta = m::mock(Entity::class);
-        $ta->shouldReceive('getId')->andReturn($id);
-        $ta->shouldReceive('getName')->andReturn($name);
+        $ta->expects('getId')->andReturn($id);
+        $ta->expects('getName')->andReturn($name);
 
         return $ta;
     }

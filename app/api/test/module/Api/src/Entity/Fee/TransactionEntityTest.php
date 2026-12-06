@@ -299,7 +299,7 @@ final class TransactionEntityTest extends EntityTester
         yield 'one refunded fee transaction' => [
             static fn () => [
                 m::mock(FeeTransaction::class)
-                    ->shouldReceive('isRefundedOrReversed')
+                    ->expects('isRefundedOrReversed')
                     ->andReturn(true)
                     ->getMock(),
             ],
@@ -308,7 +308,7 @@ final class TransactionEntityTest extends EntityTester
         yield 'one other fee transaction' => [
             static fn () => [
                 m::mock(FeeTransaction::class)
-                    ->shouldReceive('isRefundedOrReversed')
+                    ->expects('isRefundedOrReversed')
                     ->andReturn(false)
                     ->getMock(),
             ],
@@ -317,11 +317,11 @@ final class TransactionEntityTest extends EntityTester
         yield 'mix of fee transactions' => [
             static fn () => [
                 m::mock(FeeTransaction::class)
-                    ->shouldReceive('isRefundedOrReversed')
+                    ->expects('isRefundedOrReversed')
                     ->andReturn(false)
                     ->getMock(),
                 m::mock(FeeTransaction::class)
-                    ->shouldReceive('isRefundedOrReversed')
+                    ->expects('isRefundedOrReversed')
                     ->andReturn(true)
                     ->getMock(),
             ],

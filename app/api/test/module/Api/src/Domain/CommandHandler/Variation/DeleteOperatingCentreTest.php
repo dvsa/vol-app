@@ -65,7 +65,7 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -99,10 +99,10 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('getOperatingCentres')
+        $application->expects('getOperatingCentres')
             ->andReturn($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -126,7 +126,7 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
         $application = m::mock(Application::class)->makePartial();
         $application->setId($applicationId);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with($applicationId)
             ->andReturn($application);
 
@@ -171,7 +171,7 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
         $application = m::mock(Application::class)->makePartial();
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -205,10 +205,10 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setId($applicationId);
-        $application->shouldReceive('getOperatingCentres')
+        $application->expects('getOperatingCentres')
             ->andReturn($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with($applicationId)
             ->andReturn($application);
 
@@ -254,10 +254,10 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('getOperatingCentres')
+        $application->expects('getOperatingCentres')
             ->andReturn($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 

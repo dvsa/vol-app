@@ -53,10 +53,10 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
         $this->irhpApplication = m::mock(IrhpApplicationEntity::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpApplication);
 
@@ -67,7 +67,7 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
         $countryRepo = m::mock(CountryRepository::class);
 
         $arrayCollectionFactory = m::mock(ArrayCollectionFactory::class);
-        $arrayCollectionFactory->shouldReceive('create')
+        $arrayCollectionFactory->expects('create')
             ->withNoArgs()
             ->andReturn($this->arrayCollection);
 
@@ -109,17 +109,17 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ]
         ];
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData, 'restrictedCountries')
             ->andReturn($restrictedCountries);
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData, 'yesContent')
             ->andReturn($selectedRestrictedCountries);
 
-        $this->irhpApplicationRepo->shouldReceive('getReference')
+        $this->irhpApplicationRepo->expects('getReference')
             ->with(Country::class, $selectedCountry1Code)
             ->andReturn($selectedCountry1Reference);
-        $this->irhpApplicationRepo->shouldReceive('getReference')
+        $this->irhpApplicationRepo->expects('getReference')
             ->with(Country::class, $selectedCountry2Code)
             ->andReturn($selectedCountry2Reference);
 
@@ -157,7 +157,7 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             )
             ->once();
 
-        $this->stockBasedRestrictedCountryIdsProvider->shouldReceive('getIds')
+        $this->stockBasedRestrictedCountryIdsProvider->expects('getIds')
             ->with($stockId)
             ->andReturn(['GR', 'HU', 'IT', 'RU']);
 
@@ -178,7 +178,7 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ]
         ];
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData, 'restrictedCountries')
             ->andReturn($restrictedCountries);
         $this->namedAnswerFetcher->shouldReceive('fetch')

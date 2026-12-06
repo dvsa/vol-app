@@ -43,7 +43,7 @@ final class ReviewTest extends QueryHandlerTestCase
 
         $tma = m::mock(TransportManagerApplication::class);
 
-        $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['TransportManagerApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($tma);
 

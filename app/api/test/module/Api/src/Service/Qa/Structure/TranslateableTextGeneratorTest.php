@@ -35,7 +35,7 @@ final class TranslateableTextGeneratorTest extends MockeryTestCase
         $this->translateableText = m::mock(TranslateableText::class);
 
         $translateableTextFactory = m::mock(TranslateableTextFactory::class);
-        $translateableTextFactory->shouldReceive('create')
+        $translateableTextFactory->expects('create')
             ->with($this->optionsKey)
             ->andReturn($this->translateableText);
 

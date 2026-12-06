@@ -237,17 +237,17 @@ final class DiscListTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $sysParamRepo = m::mock(SystemParameterRepo::class);
         $sysParamRepo->shouldReceive('fetchIsEnabled')
-            ->with(SystemParameter::GOODS_DISC_PINNED_LAYOUT)->andReturn(true);
+            ->with(SystemParameter::GOODS_DISC_PINNED_LAYOUT)->twice()->andReturn(true);
         $values = [
             SystemParameter::GOODS_DISC_LINE_SPACING => 260,
             SystemParameter::GOODS_DISC_LAST_ROW_HEIGHT => 400,
             SystemParameter::GOODS_DISC_ROW_HEIGHT => 2600,
         ];
-        $sysParamRepo->shouldReceive('fetchNumericValue')
+        $sysParamRepo->shouldReceive('fetchNumericValue')->times(4)
             ->andReturnUsing(static fn (string $key, int $default): int => $values[$key] ?? $default);
 
         $repoManager = m::mock(RepositoryServiceManager::class);
-        $repoManager->shouldReceive('get')->with('SystemParameter')->andReturn($sysParamRepo);
+        $repoManager->shouldReceive('get')->with('SystemParameter')->times(6)->andReturn($sysParamRepo);
 
         $parser = m::mock(RtfParser::class);
         $parser->shouldReceive('replace')
@@ -286,12 +286,12 @@ final class DiscListTest extends m\Adapter\Phpunit\MockeryTestCase
         $data = array_fill(0, 12, $disc);
 
         $sysParamRepo = m::mock(SystemParameterRepo::class);
-        $sysParamRepo->shouldReceive('fetchIsEnabled')->andReturn(true);
-        $sysParamRepo->shouldReceive('fetchNumericValue')
+        $sysParamRepo->shouldReceive('fetchIsEnabled')->twice()->andReturn(true);
+        $sysParamRepo->shouldReceive('fetchNumericValue')->times(7)
             ->andReturnUsing(static fn (string $key, int $default): int => $default);
 
         $repoManager = m::mock(RepositoryServiceManager::class);
-        $repoManager->shouldReceive('get')->with('SystemParameter')->andReturn($sysParamRepo);
+        $repoManager->shouldReceive('get')->with('SystemParameter')->times(9)->andReturn($sysParamRepo);
 
         $parser = m::mock(RtfParser::class);
         $parser->shouldReceive('replace')->times(6)->andReturn('[ROW]');
@@ -327,10 +327,10 @@ final class DiscListTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $sysParamRepo = m::mock(SystemParameterRepo::class);
         $sysParamRepo->shouldReceive('fetchIsEnabled')
-            ->with(SystemParameter::GOODS_DISC_PINNED_LAYOUT)->andReturn(false);
+            ->with(SystemParameter::GOODS_DISC_PINNED_LAYOUT)->twice()->andReturn(false);
 
         $repoManager = m::mock(RepositoryServiceManager::class);
-        $repoManager->shouldReceive('get')->with('SystemParameter')->andReturn($sysParamRepo);
+        $repoManager->shouldReceive('get')->with('SystemParameter')->twice()->andReturn($sysParamRepo);
 
         // Render with 1 real disc gets padded to 6 placeholders, so the
         // parser is invoked once per (PER_ROW = 2) chunk i.e. 3 times. Each

@@ -90,7 +90,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($requestFailureEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             SendErruErrors::EMAIL_TEMPLATE,
             [
@@ -151,7 +151,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($requestFailureEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             SendErruErrors::EMAIL_TEMPLATE,
             [

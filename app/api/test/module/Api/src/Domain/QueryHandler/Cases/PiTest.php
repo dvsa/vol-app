@@ -42,7 +42,7 @@ final class PiTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingCase')
+            ->expects('fetchUsingCase')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn(null);
 
@@ -57,7 +57,7 @@ final class PiTest extends QueryHandlerTestCase
         $pi->shouldReceive('flattenSlaTargetDates')->once()->andReturn([]);
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingCase')
+            ->expects('fetchUsingCase')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($pi);
 

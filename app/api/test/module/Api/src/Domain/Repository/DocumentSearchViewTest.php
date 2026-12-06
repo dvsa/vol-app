@@ -33,7 +33,7 @@ final class DocumentSearchViewTest extends RepositoryTestCase
         $this->sut->expects('fetchPaginatedList')
             ->with($qb, Query::HYDRATE_ARRAY)
             ->andReturn(['foo' => 'bar']);
-        $this->sut->shouldReceive('buildDefaultListQuery');
+        $this->sut->expects('buildDefaultListQuery');
 
         $this->assertSame(['foo' => 'bar'], $this->sut->fetchList(DocumentList::create($data)));
 
@@ -100,7 +100,7 @@ final class DocumentSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $this->sut->expects('fetchPaginatedList')->andReturn([]);
-        $this->sut->shouldReceive('buildDefaultListQuery');
+        $this->sut->expects('buildDefaultListQuery');
 
         $this->sut->fetchList(DocumentList::create(['hideUnsubmittedApplicationDocs' => 'Y']));
 
@@ -115,7 +115,7 @@ final class DocumentSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $this->sut->expects('fetchPaginatedList')->andReturn([]);
-        $this->sut->shouldReceive('buildDefaultListQuery');
+        $this->sut->expects('buildDefaultListQuery');
 
         $this->sut->fetchList(DocumentList::create(['onlyUnlinked' => 'Y', 'isExternal' => 'Y']));
 
@@ -135,7 +135,7 @@ final class DocumentSearchViewTest extends RepositoryTestCase
             ['extension' => 'doc'],
         ]);
 
-        $this->sut->shouldReceive('buildDefaultListQuery');
+        $this->sut->expects('buildDefaultListQuery');
 
         $this->assertSame(
             ['pdf', 'doc'],

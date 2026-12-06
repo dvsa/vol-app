@@ -21,8 +21,8 @@ final class GotenbergClientTest extends MockeryTestCase
         $tempFile = tempnam(sys_get_temp_dir(), 'gotenberg_test_') . '.pdf';
 
         $response = m::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getBody')->andReturn('%PDF-1.4 fake');
+        $response->expects('isOk')->andReturn(true);
+        $response->expects('getBody')->andReturn('%PDF-1.4 fake');
 
         $httpClient = m::mock(HttpClient::class);
         $httpClient->shouldReceive('reset')->once();

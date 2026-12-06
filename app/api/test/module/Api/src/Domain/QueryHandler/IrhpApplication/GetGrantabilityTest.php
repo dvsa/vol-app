@@ -38,7 +38,7 @@ final class GetGrantabilityTest extends QueryHandlerTestCase
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($query->getId())
             ->andReturn($irhpApplication);
 

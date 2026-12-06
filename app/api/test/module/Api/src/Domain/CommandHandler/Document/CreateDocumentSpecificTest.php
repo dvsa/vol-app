@@ -79,7 +79,7 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Document']->shouldReceive('save')
+        $this->repoMap['Document']->expects('save')
             ->with(m::type(Entity::class))
             ->andReturnUsing(
                 function (Entity $document) {
@@ -134,7 +134,7 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Document']->shouldReceive('save')
+        $this->repoMap['Document']->expects('save')
             ->with(m::type(Entity::class))
             ->andReturnUsing(
                 function (Entity $document) {
@@ -187,7 +187,7 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Document']->shouldReceive('save')
+        $this->repoMap['Document']->expects('save')
             ->with(m::type(Entity::class))
             ->andReturnUsing(
                 function (Entity $document) {
@@ -236,7 +236,7 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Document']->shouldReceive('save')
+        $this->repoMap['Document']->expects('save')
             ->with(m::type(Entity::class))
             ->andReturnUsing(
                 function (Entity $document) {

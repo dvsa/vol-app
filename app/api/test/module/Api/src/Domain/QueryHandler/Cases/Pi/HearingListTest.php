@@ -39,11 +39,11 @@ final class HearingListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchList')
+        $this->repoMap['PiHearing']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchCount')
+        $this->repoMap['PiHearing']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 

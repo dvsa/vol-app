@@ -37,7 +37,7 @@ final class OppositionTest extends QueryHandlerTestCase
 
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
 
-        $this->repoMap['Opposition']->shouldReceive('fetchUsingId')
+        $this->repoMap['Opposition']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockResult);
 

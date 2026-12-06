@@ -58,12 +58,12 @@ final class RefuseBusRegTest extends AbstractCommandHandlerTestCase
         /** @var BusRegEntity $busReg */
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('refuse')->once();
-        $busReg->shouldReceive('getId')->andReturn($id);
+        $busReg->expects('getId')->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->once()->andReturn(true);
         $busReg->shouldReceive('getEbsrSubmissions->first->getId')->once()->andReturn($ebsrId);
         $this->expectedEmailQueueSideEffect(SendEbsrRefused::class, ['id' => $ebsrId], $ebsrId, new Result());
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg)
             ->shouldReceive('save')
@@ -91,11 +91,11 @@ final class RefuseBusRegTest extends AbstractCommandHandlerTestCase
         /** @var BusRegEntity $busReg */
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('refuse')->once();
-        $busReg->shouldReceive('getId')->andReturn($id);
+        $busReg->expects('getId')->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->once()->andReturn(false);
         $busReg->shouldReceive('getEbsrSubmissions->first->getId')->never();
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg)
             ->shouldReceive('save')

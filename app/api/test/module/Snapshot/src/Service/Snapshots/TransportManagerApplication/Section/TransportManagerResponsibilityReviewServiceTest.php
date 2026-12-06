@@ -28,7 +28,7 @@ final class TransportManagerResponsibilityReviewServiceTest extends MockeryTestC
         $abstractReviewServiceServices = m::mock(
             TransportManagerApplication\Section\AbstractReviewServiceServices::class
         );
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 

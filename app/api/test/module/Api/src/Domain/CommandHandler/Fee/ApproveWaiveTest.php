@@ -96,7 +96,7 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->with($user)
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->once()
             ->andReturn($transactionId)
             ->getMock();
 

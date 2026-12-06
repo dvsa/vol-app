@@ -271,8 +271,8 @@ final class UserTest extends RepositoryTestCase
     {
         $this->expectSoftDeleteableToggled();
 
-        $this->sut->shouldReceive('fetchByLoginId')->with('unitLogin3')->andReturn([])
-            ->shouldReceive('fetchByLoginId')->andReturn([m::mock(UserEntity::class)]);
+        $this->sut->expects('fetchByLoginId')->with('unitLogin3')->andReturn([])
+            ->shouldReceive('fetchByLoginId')->times(3)->andReturn([m::mock(UserEntity::class)]);
 
         $this->assertSame('unitLogin3', $this->sut->findUserNameAvailable('unitLogin'));
     }
@@ -281,7 +281,7 @@ final class UserTest extends RepositoryTestCase
     {
         $this->expectSoftDeleteableToggled();
 
-        $this->sut->shouldReceive('fetchByLoginId')->andReturn([m::mock(UserEntity::class)]);
+        $this->sut->shouldReceive('fetchByLoginId')->times(10)->andReturn([m::mock(UserEntity::class)]);
 
         $this->assertNull($this->sut->findUserNameAvailable('unitLogin', null, 10));
     }
@@ -291,7 +291,7 @@ final class UserTest extends RepositoryTestCase
         $this->expectSoftDeleteableToggled();
 
         $this->sut->shouldReceive('fetchByLoginId')->times(3)->andReturn([m::mock(UserEntity::class)])
-            ->shouldReceive('fetchByLoginId')->andReturn([]);
+            ->shouldReceive('fetchByLoginId')->once()->andReturn([]);
 
         $suffix = fn($base, $idx) => $base . '-' . chr(65 + $idx);
 
@@ -303,13 +303,13 @@ final class UserTest extends RepositoryTestCase
         $team = m::mock(Entity\User\Team::class);
         $role = m::mock(RoleEntity::class);
 
-        $this->em->shouldReceive('getReference')->andReturn($team);
+        $this->em->expects('getReference')->andReturn($team);
 
         $roleRepo = m::mock();
-        $roleRepo->shouldReceive('fetchOneByRole')->andReturn($role);
+        $roleRepo->expects('fetchOneByRole')->andReturn($role);
 
         $serviceManager = m::mock(\Dvsa\Olcs\Api\Domain\RepositoryServiceManager::class);
-        $serviceManager->shouldReceive('get')->with('Role')->andReturn($roleRepo);
+        $serviceManager->expects('get')->with('Role')->andReturn($roleRepo);
         $this->sut->initService($serviceManager);
 
         $this->assertSame(
@@ -321,10 +321,10 @@ final class UserTest extends RepositoryTestCase
     private function expectSoftDeleteableToggled(): void
     {
         $filters = m::mock(\Doctrine\ORM\Query\FilterCollection::class);
-        $filters->shouldReceive('isEnabled')->with('soft-deleteable')->andReturnTrue();
-        $filters->shouldReceive('disable')->with('soft-deleteable');
-        $filters->shouldReceive('enable')->with('soft-deleteable');
+        $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
+        $filters->expects('disable')->with('soft-deleteable');
+        $filters->expects('enable')->with('soft-deleteable');
 
-        $this->em->shouldReceive('getFilters')->withNoArgs()->andReturn($filters);
+        $this->em->shouldReceive('getFilters')->withNoArgs()->times(3)->andReturn($filters);
     }
 }

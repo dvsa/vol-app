@@ -33,21 +33,21 @@ final class SupplementedApplicationStepsProviderTest extends MockeryTestCase
         ];
 
         $applicationPath = m::mock(ApplicationPath::class);
-        $applicationPath->shouldReceive('getApplicationSteps')
+        $applicationPath->expects('getApplicationSteps')
             ->andReturn($applicationSteps);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getActiveApplicationPath')
+        $irhpApplication->expects('getActiveApplicationPath')
             ->andReturn($applicationPath);
 
         $formControlStrategy1 = m::mock(FormControlStrategyInterface::class);
         $formControlStrategy2 = m::mock(FormControlStrategyInterface::class);
 
         $formControlServiceManager = m::mock(FormControlServiceManager::class);
-        $formControlServiceManager->shouldReceive('getByApplicationStep')
+        $formControlServiceManager->expects('getByApplicationStep')
             ->with($applicationStep1)
             ->andReturn($formControlStrategy1);
-        $formControlServiceManager->shouldReceive('getByApplicationStep')
+        $formControlServiceManager->expects('getByApplicationStep')
             ->with($applicationStep2)
             ->andReturn($formControlStrategy2);
 
@@ -55,10 +55,10 @@ final class SupplementedApplicationStepsProviderTest extends MockeryTestCase
         $supplementedApplicationStep2 = m::mock(SupplementedApplicationStep::class);
 
         $supplementedApplicationStepFactory = m::mock(SupplementedApplicationStepFactory::class);
-        $supplementedApplicationStepFactory->shouldReceive('create')
+        $supplementedApplicationStepFactory->expects('create')
             ->with($applicationStep1, $formControlStrategy1)
             ->andReturn($supplementedApplicationStep1);
-        $supplementedApplicationStepFactory->shouldReceive('create')
+        $supplementedApplicationStepFactory->expects('create')
             ->with($applicationStep2, $formControlStrategy2)
             ->andReturn($supplementedApplicationStep2);
 

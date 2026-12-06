@@ -51,12 +51,12 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupMockCHRepo();
 
         $this->repoMap['Organisation']
-            ->shouldReceive('getByCompanyOrLlpNo')
+            ->expects('getByCompanyOrLlpNo')
             ->with('1234')
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->shouldReceive('getActiveLicences')
+                        ->expects('getActiveLicences')
                         ->andReturn(new ArrayCollection([]))
                         ->getMock()
                 ]
@@ -81,23 +81,23 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupMockCHRepo();
 
         $this->repoMap['Organisation']
-            ->shouldReceive('getByCompanyOrLlpNo')
+            ->expects('getByCompanyOrLlpNo')
             ->with('1234')
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->shouldReceive('getActiveLicences')
+                        ->expects('getActiveLicences')
                         ->andReturn(new ArrayCollection([$licence]))
                         ->getMock()
                 ]
             )->getMock();
 
         $this->repoMap['Team']
-            ->shouldReceive('fetchOneByName')
+            ->expects('fetchOneByName')
             ->with($team)
             ->andReturn(
                 m::mock(TeamEntity::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn(1)
                     ->getMock()
             );
@@ -123,22 +123,22 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupMockCHRepo();
 
         $this->repoMap['Organisation']
-            ->shouldReceive('getByCompanyOrLlpNo')
+            ->expects('getByCompanyOrLlpNo')
             ->with('1234')
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->shouldReceive('getActiveLicences')
+                        ->expects('getActiveLicences')
                         ->andReturn(new ArrayCollection([$licence]))
                         ->getMock()
                 ]
             )->getMock();
 
         $this->repoMap['Team']
-            ->shouldReceive('fetchOneByName')
+            ->expects('fetchOneByName')
             ->andReturn(
                 m::mock(TeamEntity::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn(1)
                     ->getMock()
             );
@@ -163,22 +163,22 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $licence = self::getMockLicences()[2];
 
         $this->repoMap['Organisation']
-            ->shouldReceive('getByCompanyOrLlpNo')
+            ->expects('getByCompanyOrLlpNo')
             ->with('1234')
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->shouldReceive('getActiveLicences')
+                        ->expects('getActiveLicences')
                         ->andReturn(new ArrayCollection([$licence]))
                         ->getMock()
                 ]
             )->getMock();
 
         $this->repoMap['Team']
-            ->shouldReceive('fetchOneByName')
+            ->expects('fetchOneByName')
             ->andReturn(
                 m::mock(TeamEntity::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn(1)
                     ->getMock()
             );
@@ -203,22 +203,22 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $licence = self::getMockLicences()[3];
 
         $this->repoMap['Organisation']
-            ->shouldReceive('getByCompanyOrLlpNo')
+            ->expects('getByCompanyOrLlpNo')
             ->with('1234')
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->shouldReceive('getActiveLicences')
+                        ->expects('getActiveLicences')
                         ->andReturn(new ArrayCollection([$licence]))
                         ->getMock()
                 ]
             )->getMock();
 
         $this->repoMap['Team']
-            ->shouldReceive('fetchOneByName')
+            ->expects('fetchOneByName')
             ->andReturn(
                 m::mock(TeamEntity::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn(1)
                     ->getMock()
             );
@@ -753,13 +753,13 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->shouldReceive('getId')
             ->andReturn(123);
         $mockCompany
-            ->shouldReceive('getCompanyNumber')
+            ->shouldReceive('getCompanyNumber')->times(3)
             ->andReturn('1234');
         $mockCompany
             ->shouldReceive('getCompanyStatus')
             ->andReturn('TEST');
         $mockCompany
-            ->shouldReceive('setInsolvencyProcessed')
+            ->expects('setInsolvencyProcessed')
             ->with(true);
         $mockCompany->shouldReceive('setInsolvencyPractitioners')
             ->once();

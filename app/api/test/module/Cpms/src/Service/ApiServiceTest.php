@@ -294,9 +294,9 @@ final class ApiServiceTest extends TestCase
     public function testGetCpmsAccessTokenFailureWithNonGuzzleException(): void
     {
         $mockHttpClient = m::mock(HttpClient::class);
-        $mockHttpClient->shouldReceive('getClientOptions')->andReturn($this->getClientOptions());
-        $mockHttpClient->shouldReceive('hasGatewayTokenProvider')->andReturn(false);
-        $mockHttpClient->shouldReceive('post')->andThrow(\Exception::class, 'This is a non-guzzle exception');
+        $mockHttpClient->expects('getClientOptions')->andReturn($this->getClientOptions());
+        $mockHttpClient->expects('hasGatewayTokenProvider')->andReturn(false);
+        $mockHttpClient->expects('post')->andThrow(\Exception::class, 'This is a non-guzzle exception');
 
         $sut = new ApiService(
             $mockHttpClient,

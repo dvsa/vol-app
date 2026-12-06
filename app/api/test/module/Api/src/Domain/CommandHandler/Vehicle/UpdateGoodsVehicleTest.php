@@ -54,7 +54,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(false);
 
@@ -74,11 +74,11 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         /** @var LicenceVehicle $licenceVehicle */
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle);
 
@@ -103,7 +103,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle);
 
@@ -129,15 +129,15 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle->setVehicle($vehicle);
         $licenceVehicle->setWarningLetterSeedDate(new DateTime());
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)->once();
 
         $result = $this->sut->handleCommand($command);
 
@@ -179,15 +179,15 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle->setVehicle($vehicle);
         $licenceVehicle->setWarningLetterSeedDate(new DateTime());
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)->once();
 
         $result = $this->sut->handleCommand($command);
 
@@ -227,14 +227,14 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle->setRemovalDate(new \DateTime());
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->twice()
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)->once();
 
         $result = $this->sut->handleCommand($command);
 

@@ -67,7 +67,7 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn(self::HANDLER_2_QUESTION_ID);
 
-        $this->qaContextFactory->shouldReceive('create')
+        $this->qaContextFactory->expects('create')
             ->with($this->applicationStep, $this->irhpPermitApplication)
             ->andReturn($qaContext);
 

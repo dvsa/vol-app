@@ -232,8 +232,8 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
         $org = m::mock(OrganisationEntity::class);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getId')->andReturn($licId);
-        $licence->shouldReceive('getOrganisation')->andReturn($org);
+        $licence->expects('getId')->andReturn($licId);
+        $licence->expects('getOrganisation')->andReturn($org);
 
         $this->repoMap['Licence']->shouldReceive('fetchForUserRegistration')
             ->once()

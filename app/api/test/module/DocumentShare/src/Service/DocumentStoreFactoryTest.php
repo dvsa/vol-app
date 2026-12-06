@@ -38,7 +38,7 @@ final class DocumentStoreFactoryTest extends MockeryTestCase
         $container = m::mock(ContainerInterface::class);
         $container->shouldReceive('get')->with('config')->andReturn($config);
         $container->shouldReceive('get')->with('Configuration')->andReturn($config);
-        $container->shouldReceive('get')->with('Logger')->andReturn(m::mock(LoggerInterface::class));
+        $container->expects('get')->with('Logger')->andReturn(m::mock(LoggerInterface::class));
         $container->shouldReceive('get')->with(S3Client::class)->andReturn(m::mock(S3Client::class));
 
         return $container;

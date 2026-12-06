@@ -40,7 +40,7 @@ final class SendTest extends AbstractConsumerTestCase
     {
         $item = $this->item();
         $e = (new NotReadyException('later'))->setRetryAfter(900);
-        $this->chm->shouldReceive('handleCommand')->with(SendSms::class)->andThrow($e);
+        $this->chm->expects('handleCommand')->with(SendSms::class)->andThrow($e);
         $this->expectCommand(
             Retry::class,
             ['item' => $item, 'retryAfter' => 900, 'lastError' => 'later'],

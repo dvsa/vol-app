@@ -78,7 +78,7 @@ final class FeeTest extends QueryHandlerTestCase
             ->shouldReceive('getCustomerReference')
             ->once()
             ->andReturn(111)
-            ->shouldReceive('getOutstandingWaiveTransaction')
+            ->shouldReceive('getOutstandingWaiveTransaction')->once()
             ->andReturn(null)
             ->shouldReceive('canRefund')
             ->once()
@@ -111,14 +111,14 @@ final class FeeTest extends QueryHandlerTestCase
             $ft3->getTransaction()
         );
         $ft5 = m::mock(FeeTransactionEntity::class)
-            ->shouldReceive('getTransaction')
+            ->expects('getTransaction')
             ->andReturn(
                 m::mock(TransactionEntity::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn(9)
-                    ->shouldReceive('isOutstanding')
+                    ->shouldReceive('isOutstanding')->once()
                     ->andReturn(true)
-                    ->shouldReceive('isWaive')
+                    ->shouldReceive('isWaive')->once()
                     ->andReturn(true)
                     ->shouldReceive('isMigrated')
                     ->andReturn(true)
@@ -127,16 +127,16 @@ final class FeeTest extends QueryHandlerTestCase
             ->getMock();
 
         $mockFee
-            ->shouldReceive('getFeeTransactions')
+            ->expects('getFeeTransactions')
             ->andReturn(new ArrayCollection([$ft1, $ft2, $ft3, $ft4, $ft5]));
 
         $mockFee
-            ->shouldReceive('getFeeType')
+            ->expects('getFeeType')
             ->andReturn(
                 m::mock(FeeTypeEntity::class)
-                    ->shouldReceive('getVatRate')
+                    ->shouldReceive('getVatRate')->twice()
                     ->andReturn('20.00')
-                    ->shouldReceive('getVatCode')
+                    ->shouldReceive('getVatCode')->once()
                     ->andReturn('S')
                     ->getMock()
             );
@@ -234,7 +234,7 @@ final class FeeTest extends QueryHandlerTestCase
         if (is_null($transaction)) {
             $transaction = m::mock(TransactionEntity::class);
             $transaction
-                ->shouldReceive('isMigrated')
+                ->expects('isMigrated')
                 ->andReturn(false)
                 ->shouldReceive('getId')
                 ->andReturn($id)
@@ -242,11 +242,11 @@ final class FeeTest extends QueryHandlerTestCase
                 ->andReturn(false)
                 ->shouldReceive('isWaive')
                 ->andReturn(false)
-                ->shouldReceive('getCreatedOn')
+                ->shouldReceive('getCreatedOn')->once()
                 ->andReturn($created)
-                ->shouldReceive('getCompletedDate')
+                ->shouldReceive('getCompletedDate')->once()
                 ->andReturn($completed)
-                ->shouldReceive('getStatus')
+                ->shouldReceive('getStatus')->once()
                 ->andReturn($status);
             $transaction
                 ->shouldReceive('getType->getDescription')
@@ -255,10 +255,10 @@ final class FeeTest extends QueryHandlerTestCase
                 ->shouldReceive('getPaymentMethod->getDescription')
                 ->andReturn($method);
             $transaction
-                ->shouldReceive('getProcessedByFullName')
+                ->expects('getProcessedByFullName')
                 ->andReturn('someuser');
             $transaction
-                ->shouldReceive('getDisplayAmount')
+                ->expects('getDisplayAmount')
                 ->andReturn('DISPLAY_AMOUNT');
             $transaction
                 ->shouldReceive('isAdjustment')
@@ -268,7 +268,7 @@ final class FeeTest extends QueryHandlerTestCase
         $feeTransaction = m::mock(FeeTransactionEntity::class)
             ->shouldReceive('getTransaction')
             ->andReturn($transaction)
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn($amount)
             ->getMock();
 

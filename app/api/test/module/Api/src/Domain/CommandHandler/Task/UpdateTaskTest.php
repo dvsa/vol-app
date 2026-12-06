@@ -99,8 +99,8 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
         $task = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class)->makePartial();
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
-            ->shouldReceive('save')->with($task);
+            ->expects('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
+            ->shouldReceive('save')->with($task)->once();
 
         $result = $this->sut->handleCommand($command);
 
@@ -139,11 +139,11 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
         /** @var \Dvsa\Olcs\Api\Entity\Task\Task $task */
         $task = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class)->makePartial();
 
-        $this->repoMap['Task']->shouldReceive('fetchUsingId')
+        $this->repoMap['Task']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($task)
             ->shouldReceive('save')
-            ->with($task);
+            ->with($task)->once();
 
         $result = $this->sut->handleCommand($command);
 
@@ -179,8 +179,8 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
         $task = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class)->makePartial();
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
-            ->shouldReceive('save')->with($task);
+            ->expects('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
+            ->shouldReceive('save')->with($task)->once();
 
         $result = $this->sut->handleCommand($command);
 

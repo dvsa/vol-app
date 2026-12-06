@@ -111,9 +111,9 @@ final class GenerateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $entity->shouldReceive('getCase->isTm')->once()->andReturn(false);
         $entity->shouldReceive('getCase->getLicence->getTrafficArea')->once()
             ->andReturn($this->references[TrafficAreaEntity::class][TrafficAreaEntity::SE_MET_TRAFFIC_AREA_CODE]);
-        $entity->shouldReceive('getField1')->andReturn($v1);
-        $entity->shouldReceive('getField2')->andReturn($v2);
-        $entity->shouldReceive('getField3')->andReturn(null);
+        $entity->shouldReceive('getField1')->times(3)->andReturn($v1);
+        $entity->shouldReceive('getField2')->times(3)->andReturn($v2);
+        $entity->expects('getField3')->andReturn(null);
 
         $this->repoMap[$repoName]->shouldReceive('fetchById')
             ->once()

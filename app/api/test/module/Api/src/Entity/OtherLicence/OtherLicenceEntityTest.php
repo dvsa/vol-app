@@ -38,10 +38,10 @@ final class OtherLicenceEntityTest extends EntityTester
     ): void {
         /** @var m\Mock|Entity $sut */
         $sut = m::mock(Entity::class)->makePartial()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->twice()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->twice()
                 ->andReturn($previousLicenceType)
                 ->getMock()
             )
@@ -94,12 +94,12 @@ final class OtherLicenceEntityTest extends EntityTester
             $mockPreviousLicenceType = null;
         } else {
             $mockPreviousLicenceType = m::mock()
-                ->shouldReceive('getId')
+                ->expects('getId')
                 ->andReturn($previousLicenceType)
                 ->getMock();
         }
         $sut = m::mock(Entity::class)->makePartial()
-            ->shouldReceive('getPreviousLicenceType')
+            ->expects('getPreviousLicenceType')
             ->andReturn($mockPreviousLicenceType)
             ->getMock();
 

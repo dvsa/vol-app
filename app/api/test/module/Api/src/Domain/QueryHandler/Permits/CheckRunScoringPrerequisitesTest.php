@@ -42,11 +42,11 @@ final class CheckRunScoringPrerequisitesTest extends QueryHandlerTestCase
         $lastOpenWindow = $hasOpenWindow ? m::mock(IrhpPermitWindow::class) : null;
 
         if (is_null($lastOpenWindow)) {
-            $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchLastOpenWindowByStockId')
+            $this->repoMap['IrhpPermitWindow']->expects('fetchLastOpenWindowByStockId')
                 ->with($stockId)
                 ->andThrow(NotFoundException::class);
         } else {
-            $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchLastOpenWindowByStockId')
+            $this->repoMap['IrhpPermitWindow']->expects('fetchLastOpenWindowByStockId')
                 ->with($stockId)
                 ->andReturn($lastOpenWindow);
         }

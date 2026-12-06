@@ -85,7 +85,7 @@ final class ReadTransportManagerTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['TransportManager']->shouldReceive('fetchById')
+        $this->repoMap['TransportManager']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 

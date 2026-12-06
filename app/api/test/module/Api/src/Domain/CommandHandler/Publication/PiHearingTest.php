@@ -118,44 +118,44 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
 
         $this->mockedSmServices[PublicationGenerator::class]
-            ->shouldReceive('createPublication')
+            ->expects('createPublication')
             ->andReturn($publicationLinkMock);
 
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
+        $mockTa->expects('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getTrafficArea')->andReturn($mockTa);
+        $licenceMock->expects('getTrafficArea')->andReturn($mockTa);
         $licenceMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
 
         $casesMock = m::mock(CasesEntity::class);
-        $casesMock->shouldReceive('isTm')->andReturn($isTm);
-        $casesMock->shouldReceive('getLicence')->andReturn($licenceMock);
+        $casesMock->expects('isTm')->andReturn($isTm);
+        $casesMock->expects('getLicence')->andReturn($licenceMock);
         $casesMock->shouldReceive('getApplication->getGoodsOrPsv->getId')->andReturn($licType);
         $casesMock->shouldReceive('getCaseType->getId')->andReturn($caseType);
 
         $piMock = m::mock(PiEntity::class);
-        $piMock->shouldReceive('getCase')->andReturn($casesMock);
-        $piMock->shouldReceive('getId')->andReturn($pi);
+        $piMock->expects('getCase')->andReturn($casesMock);
+        $piMock->expects('getId')->andReturn($pi);
 
         $piHearingMock = m::mock(PiHearingEntity::class);
-        $piHearingMock->shouldReceive('getPi')->andReturn($piMock);
+        $piHearingMock->expects('getPi')->andReturn($piMock);
         $piHearingMock->shouldReceive('getVenue->getId')->andReturn($venueId);
-        $piHearingMock->shouldReceive('getVenueOther')->andReturn($venueOther);
-        $piHearingMock->shouldReceive('getHearingDate')->andReturn($hearingDate);
-        $piHearingMock->shouldReceive('getId')->andReturn($id);
+        $piHearingMock->expects('getVenueOther')->andReturn($venueOther);
+        $piHearingMock->expects('getHearingDate')->andReturn($hearingDate);
+        $piHearingMock->expects('getId')->andReturn($id);
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchUsingId')->andReturn($piHearingMock);
+        $this->repoMap['PiHearing']->expects('fetchUsingId')->andReturn($piHearingMock);
 
-        $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
+        $this->repoMap['Publication']->expects('fetchLatestForTrafficAreaAndType')
             ->andReturn($publicationMock);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchSingleUnpublished')
+        $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLinkMock)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))->once();
 
         $result = $this->sut->handleCommand($command);
 
@@ -197,7 +197,7 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
 
         $this->mockedSmServices[PublicationGenerator::class]
-            ->shouldReceive('createPublication')
+            ->shouldReceive('createPublication')->times(3)
             ->andReturn($publicationLinkMock);
 
         $publicationMock = $this->getPublicationMock($publicationId);
@@ -205,23 +205,23 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
         $transportManagerMock = m::mock(TransportManagerEntity::class);
 
         $casesMock = m::mock(CasesEntity::class);
-        $casesMock->shouldReceive('isTm')->andReturn($isTm);
-        $casesMock->shouldReceive('getTransportManager')->andReturn($transportManagerMock);
+        $casesMock->expects('isTm')->andReturn($isTm);
+        $casesMock->expects('getTransportManager')->andReturn($transportManagerMock);
 
         $piMock = m::mock(PiEntity::class);
-        $piMock->shouldReceive('getCase')->andReturn($casesMock);
-        $piMock->shouldReceive('getId')->andReturn($pi);
+        $piMock->expects('getCase')->andReturn($casesMock);
+        $piMock->shouldReceive('getId')->times(5)->andReturn($pi);
 
         $piHearingMock = m::mock(PiHearingEntity::class);
-        $piHearingMock->shouldReceive('getPi')->andReturn($piMock);
+        $piHearingMock->expects('getPi')->andReturn($piMock);
         $piHearingMock->shouldReceive('getVenue->getId')->andReturn($venueId);
-        $piHearingMock->shouldReceive('getVenueOther')->andReturn($venueOther);
-        $piHearingMock->shouldReceive('getHearingDate')->andReturn($hearingDate);
-        $piHearingMock->shouldReceive('getId')->andReturn($id);
+        $piHearingMock->shouldReceive('getVenueOther')->times(3)->andReturn($venueOther);
+        $piHearingMock->shouldReceive('getHearingDate')->times(3)->andReturn($hearingDate);
+        $piHearingMock->shouldReceive('getId')->times(3)->andReturn($id);
 
-        $this->repoMap['TrafficArea']->shouldReceive('fetchAll')->andReturn($allTrafficAreas);
+        $this->repoMap['TrafficArea']->expects('fetchAll')->andReturn($allTrafficAreas);
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchUsingId')->andReturn($piHearingMock);
+        $this->repoMap['PiHearing']->expects('fetchUsingId')->andReturn($piHearingMock);
 
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
             ->with('M', 'A&D')
@@ -246,10 +246,10 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchSingleUnpublished')
-            ->with(m::type(UnpublishedPiQry::class))
+            ->with(m::type(UnpublishedPiQry::class))->times(5)
             ->andReturn($publicationLinkMock)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class))
+            ->with(m::type(PublicationLinkEntity::class))->times(3)
             ->shouldReceive('delete')
             ->with(m::type(PublicationLinkEntity::class));
 
@@ -289,7 +289,7 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
         );
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
-        $publicationLinkMock->shouldReceive('getId')->andReturn(1);
+        $publicationLinkMock->expects('getId')->andReturn(1);
         $publicationLinkMock->shouldReceive('getPoliceDatas->clear')->once()->andReturnSelf();
 
         $this->mockedSmServices[PublicationGenerator::class]
@@ -301,23 +301,23 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
         $transportManagerMock = m::mock(TransportManagerEntity::class);
 
         $casesMock = m::mock(CasesEntity::class);
-        $casesMock->shouldReceive('isTm')->andReturn($isTm);
-        $casesMock->shouldReceive('getTransportManager')->andReturn($transportManagerMock);
+        $casesMock->expects('isTm')->andReturn($isTm);
+        $casesMock->expects('getTransportManager')->andReturn($transportManagerMock);
 
         $piMock = m::mock(PiEntity::class);
-        $piMock->shouldReceive('getCase')->andReturn($casesMock);
-        $piMock->shouldReceive('getId')->andReturn($pi);
+        $piMock->expects('getCase')->andReturn($casesMock);
+        $piMock->expects('getId')->andReturn($pi);
 
         $piHearingMock = m::mock(PiHearingEntity::class);
-        $piHearingMock->shouldReceive('getPi')->andReturn($piMock);
+        $piHearingMock->expects('getPi')->andReturn($piMock);
         $piHearingMock->shouldReceive('getVenue->getId')->andReturn($venueId);
         $piHearingMock->shouldReceive('getVenueOther')->andReturn($venueOther);
         $piHearingMock->shouldReceive('getHearingDate')->andReturn($hearingDate);
         $piHearingMock->shouldReceive('getId')->andReturn($id);
 
-        $this->repoMap['TrafficArea']->shouldReceive('fetchAll')->andReturn($allTrafficAreas);
+        $this->repoMap['TrafficArea']->expects('fetchAll')->andReturn($allTrafficAreas);
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchUsingId')->andReturn($piHearingMock);
+        $this->repoMap['PiHearing']->expects('fetchUsingId')->andReturn($piHearingMock);
 
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
             ->with('N', 'A&D')
@@ -325,11 +325,11 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
             ->andReturn($publicationMock);
 
         $this->repoMap['PublicationLink']
-            ->shouldReceive('fetchSingleUnpublished')
+            ->expects('fetchSingleUnpublished')
             ->with(m::type(UnpublishedPiQry::class))
             ->andReturn($publicationLinkMock)
             ->shouldReceive('delete')
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))->once();
 
         $result = $this->sut->handleCommand($command);
 

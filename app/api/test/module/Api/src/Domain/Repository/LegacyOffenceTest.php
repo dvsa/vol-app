@@ -25,8 +25,8 @@ final class LegacyOffenceTest extends RepositoryTestCase
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(['result']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(99);
-        $query->shouldReceive('getCase')->andReturn(24);
+        $query->expects('getId')->andReturn(99);
+        $query->expects('getCase')->andReturn(24);
 
         $this->assertSame(
             'result',

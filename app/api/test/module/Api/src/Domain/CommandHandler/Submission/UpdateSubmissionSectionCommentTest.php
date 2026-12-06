@@ -65,7 +65,7 @@ final class UpdateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
         $submissionSectionComment->setId(1);
 
         $submissionSection = $this->refData['case-summary'];
-        $submissionSectionComment->shouldReceive('getSubmissionSection')->andReturn($submissionSection);
+        $submissionSectionComment->expects('getSubmissionSection')->andReturn($submissionSection);
 
         $this->repoMap['SubmissionSectionComment']->shouldReceive('fetchUsingId')
             ->once()

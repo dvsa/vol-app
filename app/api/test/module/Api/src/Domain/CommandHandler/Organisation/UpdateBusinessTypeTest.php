@@ -76,12 +76,12 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->shouldReceive('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')
             ->andReturn(false);
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 
@@ -107,12 +107,12 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->shouldReceive('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')
             ->andReturn(false);
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 
@@ -159,7 +159,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 
@@ -189,7 +189,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 
@@ -217,12 +217,12 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_SOLE_TRADER]);
 
-        $organisation->shouldReceive('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')
             ->andReturn(true);
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 
@@ -250,7 +250,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 
@@ -287,7 +287,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 
@@ -323,12 +323,12 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->shouldReceive('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')
             ->andReturn(true);
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 
@@ -371,12 +371,12 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->shouldReceive('hasInforceLicences')
+        $organisation->expects('hasInforceLicences')
             ->andReturn(false);
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation)
             ->shouldReceive('save')
@@ -410,7 +410,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandWhenCanChangeWithChangeLicence(): void
     {
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->twice()
             ->andReturn(true);
 
         $data = [
@@ -430,7 +430,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($organisation);
 

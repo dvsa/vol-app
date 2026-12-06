@@ -57,7 +57,7 @@ final class UpdateFeeStatusTest extends AbstractCommandHandlerTestCase
             ->with($command->getId())
             ->andReturn($mockFee);
 
-        $this->repoMap['Fee']->shouldReceive('save')->with($mockFee);
+        $this->repoMap['Fee']->expects('save')->with($mockFee);
 
         $result = $this->sut->handleCommand($command);
 

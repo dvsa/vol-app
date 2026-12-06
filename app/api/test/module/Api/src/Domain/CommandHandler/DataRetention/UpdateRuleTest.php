@@ -69,7 +69,7 @@ final class UpdateRuleTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($repo->getRefdataReference($command->getActionType()))
             ->andReturnSelf()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->once()
             ->andReturn($id);
 
         $repo

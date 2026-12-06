@@ -47,7 +47,7 @@ final class ViOcViewTest extends RepositoryTestCase
     /** Any failure is reported as one message; the individual cause is not surfaced. */
     public function testclearOcViIndicatorsException(): void
     {
-        $this->dbQueryService->shouldReceive('get')
+        $this->dbQueryService->expects('get')
             ->with(self::PROCEDURE)
             ->andThrow(new RuntimeException('foo'));
 

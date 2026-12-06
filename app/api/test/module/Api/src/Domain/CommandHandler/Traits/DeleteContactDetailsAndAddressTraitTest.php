@@ -49,8 +49,8 @@ final class DeleteContactDetailsAndAddressTraitTest extends AbstractCommandHandl
     public function testMaybeDeleteContactDetailsAndAddressWithAddressNull(): void
     {
         $contactDetails = m::mock(ContactDetailsEntity::class);
-        $contactDetails->shouldReceive('getAddress')->andReturn(null);
-        $this->repoMap['ContactDetails']->shouldReceive('delete')->with($contactDetails);
+        $contactDetails->expects('getAddress')->andReturn(null);
+        $this->repoMap['ContactDetails']->expects('delete')->with($contactDetails);
 
         $this->sut->maybeDeleteContactDetailsAndAddressStub($contactDetails);
     }
@@ -71,8 +71,8 @@ final class DeleteContactDetailsAndAddressTraitTest extends AbstractCommandHandl
                                  ->once()
                                  ->with($address);
         $contactDetails = m::mock(ContactDetailsEntity::class);
-        $contactDetails->shouldReceive('getAddress')->andReturn($address);
-        $this->repoMap['ContactDetails']->shouldReceive('delete')->with($contactDetails);
+        $contactDetails->shouldReceive('getAddress')->twice()->andReturn($address);
+        $this->repoMap['ContactDetails']->expects('delete')->with($contactDetails);
 
         $this->sut->maybeDeleteContactDetailsAndAddressStub($contactDetails);
     }

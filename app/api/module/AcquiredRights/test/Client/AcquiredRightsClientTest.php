@@ -30,7 +30,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function fetchByReferenceValidDataReturnsApplicationReferenceModel()
     {
-        $this->httpClient->shouldReceive('get')->andReturn($this->generateResponse(200, [
+        $this->httpClient->expects('get')->andReturn($this->generateResponse(200, [
             'id' => '6fcf9551-ade4-4b48-b078-6db59559a182',
             'reference' => 'ABC1234',
             'status' => ApplicationReference::APPLICATION_STATUS_SUBMITTED,
@@ -53,7 +53,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
             new Response(404)
         );
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->andThrow($exception);
 
         $this->sut->fetchByReference('ABC1234');
     }
@@ -68,7 +68,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
             new Request('get', '')
         );
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->andThrow($exception);
 
         $this->sut->fetchByReference('ABC1234');
     }
@@ -82,7 +82,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
             new Request('get', '')
         );
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->andThrow($exception);
 
         $this->sut->fetchByReference('ABC1234');
     }
@@ -94,7 +94,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
 
         $exception = new \InvalidArgumentException();
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->andThrow($exception);
 
         $this->sut->fetchByReference('ABC1234');
     }
@@ -106,7 +106,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
 
         $exception = new MapperParseException();
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->andThrow($exception);
 
         $this->sut->fetchByReference('ABC1234');
     }

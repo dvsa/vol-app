@@ -74,7 +74,7 @@ final class LetterTest extends AbstractCommandHandlerTestCase
             ->times(4)
             ->andReturn('SOME-DOC');
 
-        $template->shouldReceive('getDescription')->andReturn('SOME-DESC');
+        $template->shouldReceive('getDescription')->times(6)->andReturn('SOME-DESC');
 
         $processResult = new Result();
         $processResult->addMessage('Generating Doc');

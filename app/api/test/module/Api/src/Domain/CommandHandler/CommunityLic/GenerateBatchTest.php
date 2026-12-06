@@ -75,7 +75,7 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
             ->andReturn($isLgv)
             ->shouldReceive('getNiFlag')
             ->andReturn($niFlag)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->once()
             ->andReturn(1)
             ->getMock();
 
@@ -86,7 +86,7 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
             ->andReturn($ukLicenceDisabled);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($licenceId)
             ->andReturn($mockLicence);
 
@@ -160,7 +160,7 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(1)
             ->getMock();
 
@@ -172,9 +172,9 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
             ->andReturn($isLgv)
             ->shouldReceive('getNiFlag')
             ->andReturn($niFlag)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->once()
             ->andReturn(2)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->once()
             ->andReturn($mockLicence)
             ->getMock();
 
@@ -185,7 +185,7 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
             ->andReturn($ukLicenceDisabled);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($identifier)
             ->andReturn($mockApplication);
 

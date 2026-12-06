@@ -77,10 +77,10 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('isPsv')->andReturn(true);
+        $licence->expects('isPsv')->andReturn(true);
         $licence->setOperatingCentres($locs);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licence);
 
@@ -129,10 +129,10 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('isPsv')->andReturn(false);
+        $licence->expects('isPsv')->andReturn(false);
         $licence->setOperatingCentres($locs);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licence);
 
@@ -188,11 +188,11 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('isPsv')->andReturn(true);
+        $licence->shouldReceive('isPsv')->twice()->andReturn(true);
         $licence->shouldReceive('canHaveLargeVehicles')->andReturn(true);
         $licence->setOperatingCentres($locs);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licence);
 
@@ -256,11 +256,11 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('isPsv')->andReturn(false);
+        $licence->shouldReceive('isPsv')->twice()->andReturn(false);
         $licence->setOperatingCentres($locs);
         $licence->setTrafficArea($ta);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licence);
 

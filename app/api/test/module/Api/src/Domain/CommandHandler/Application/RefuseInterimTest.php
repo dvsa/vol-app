@@ -53,11 +53,11 @@ final class RefuseInterimTest extends AbstractCommandHandlerTestCase
         $application->setIsVariation(false);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once();
 
         $result = $this->sut->handleCommand($command);
 

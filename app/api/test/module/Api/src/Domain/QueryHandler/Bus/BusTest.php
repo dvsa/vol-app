@@ -29,7 +29,7 @@ final class BusTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(true);
+        $currentUser->expects('isAnonymous')->andReturn(true);
 
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class),
@@ -46,10 +46,10 @@ final class BusTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $bus = m::mock(BusReg::class)->makePartial();
-        $bus->shouldReceive('serialize')
+        $bus->expects('serialize')
             ->andReturn(['foo']);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($bus);
 

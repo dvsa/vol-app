@@ -74,7 +74,7 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->shouldReceive('getCurrentInterimStatus')->once()->andReturn(ApplicationEntity::INTERIM_STATUS_GRANTED);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -179,18 +179,18 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getCurrentInterimStatus')->once()->andReturn(ApplicationEntity::INTERIM_STATUS_REQUESTED);
 
         $feeEntity = m::mock(Fee::class);
-        $feeEntity->shouldReceive('getFeeType')->andReturn(
+        $feeEntity->expects('getFeeType')->andReturn(
             m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')
                 ->once()
                 ->andReturnTrue()
                 ->getMock()
         );
-        $feeEntity->shouldReceive('canRefund')->andReturnTrue();
-        $feeEntity->shouldReceive('getId')->andReturn(1);
+        $feeEntity->expects('canRefund')->andReturnTrue();
+        $feeEntity->shouldReceive('getId')->times(4)->andReturn(1);
 
         $application->setFees(new ArrayCollection([$feeEntity]));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')

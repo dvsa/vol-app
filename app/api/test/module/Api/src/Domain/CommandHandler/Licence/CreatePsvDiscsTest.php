@@ -88,7 +88,7 @@ final class CreatePsvDiscsTest extends AbstractCommandHandlerTestCase
         $licence->shouldReceive('getPsvDiscs->matching->count')
             ->andReturn(5);
 
-        $this->repoMap['PsvDisc']->shouldReceive('createPsvDiscs')->with(111, 2, false);
+        $this->repoMap['PsvDisc']->expects('createPsvDiscs')->with(111, 2, false);
 
         $result = $this->sut->handleCommand($command);
 

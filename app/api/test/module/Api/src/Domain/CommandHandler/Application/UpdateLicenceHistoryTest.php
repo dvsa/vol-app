@@ -43,7 +43,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         $otherLicences = $this->getOtherLicences();
 
         $application = $this->getApplication()
-            ->shouldReceive('getOtherLicences')
+            ->shouldReceive('getOtherLicences')->times(7)
             ->andReturn($otherLicences)
             ->shouldReceive('updateLicenceHistory')
             ->with('Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y')
@@ -90,7 +90,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         $otherLicences = $this->getOtherLicences(true);
 
         $application = $this->getApplication()
-            ->shouldReceive('getOtherLicences')
+            ->shouldReceive('getOtherLicences')->times(7)
             ->andReturn($otherLicences)
             ->getMock();
 
@@ -112,7 +112,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         $otherLicences = $this->getOtherLicences();
 
         $application = $this->getApplication()
-            ->shouldReceive('getOtherLicences')
+            ->shouldReceive('getOtherLicences')->times(6)
             ->andReturn($otherLicences)
             ->getMock();
 

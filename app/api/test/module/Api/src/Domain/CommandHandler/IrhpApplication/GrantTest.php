@@ -57,7 +57,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $irhpApplication = m::mock(IrhpApplication::class);
         $feeType = m::mock(FeeType::class);
 
-        $this->mockedSmServices['PermitsGrantabilityChecker']->shouldReceive('isGrantable')
+        $this->mockedSmServices['PermitsGrantabilityChecker']->expects('isGrantable')
             ->with($irhpApplication)
             ->andReturn(true);
 
@@ -72,7 +72,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -101,7 +101,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($isEcmtShortTerm);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($issueFeeProductReference)
             ->andReturn($feeType);
 
@@ -147,7 +147,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -179,11 +179,11 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 66;
         $irhpApplication = m::mock(IrhpApplication::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
-        $this->mockedSmServices['PermitsGrantabilityChecker']->shouldReceive('isGrantable')
+        $this->mockedSmServices['PermitsGrantabilityChecker']->expects('isGrantable')
             ->with($irhpApplication)
             ->andReturn(true);
 
@@ -194,7 +194,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $this->expectException(ForbiddenException::class);
@@ -208,17 +208,17 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 66;
         $irhpApplication = m::mock(IrhpApplication::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
-        $this->mockedSmServices['PermitsGrantabilityChecker']->shouldReceive('isGrantable')
+        $this->mockedSmServices['PermitsGrantabilityChecker']->expects('isGrantable')
             ->with($irhpApplication)
             ->andReturn(false);
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $this->expectException(ForbiddenException::class);

@@ -205,8 +205,8 @@ final class SearchTest extends MockeryTestCase
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(false);
 
         $this->mockSPRepo->shouldReceive('fetchValue')->with(\Dvsa\Olcs\Api\Entity\System\SystemParameter::DATA_SEPARATION_TEAMS_EXEMPT)->once()->andReturn($excludedTeamIds);
         $this->mockUser->shouldReceive('getTeam->getId')->once()->andReturn($teamId);
@@ -248,8 +248,8 @@ final class SearchTest extends MockeryTestCase
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(false);
 
         $this->mockSPRepo->shouldReceive('fetchValue')->with(\Dvsa\Olcs\Api\Entity\System\SystemParameter::DATA_SEPARATION_TEAMS_EXEMPT)->once()->andReturn('1');
         $this->mockUser->shouldReceive('getTeam->getId')->once()->andReturn(17);
@@ -275,8 +275,8 @@ final class SearchTest extends MockeryTestCase
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturnUsing(
             function (array $params) {
@@ -352,7 +352,7 @@ final class SearchTest extends MockeryTestCase
 
         $this->mockAuthSrv
             ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->expectException(
             \RuntimeException::class
@@ -451,8 +451,8 @@ final class SearchTest extends MockeryTestCase
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturn(
             ['hits' => ['total' => ['value' => SearchService::MAX_NUMBER_OF_RESULTS - 1, 'relation' => 'eq'], 'hits' => []]]
@@ -468,8 +468,8 @@ final class SearchTest extends MockeryTestCase
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturn(
             ['hits' => ['total' => ['value' => SearchService::MAX_NUMBER_OF_RESULTS + 1, 'relation' => 'gte'], 'hits' => []]]
@@ -484,8 +484,8 @@ final class SearchTest extends MockeryTestCase
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturn(
             [

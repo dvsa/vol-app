@@ -27,7 +27,7 @@ final class CanOverwriteDocumentWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(76);
+        $dto->shouldReceive('getId')->twice()->andReturn(76);
 
         $this->setIsValid('canAccessDocument', [76], true);
         $this->setIsValid('isDocumentCreator', [76], true);
@@ -39,7 +39,7 @@ final class CanOverwriteDocumentWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(76);
+        $dto->expects('getId')->andReturn(76);
 
         $this->setIsValid('canAccessDocument', [76], false);
 
@@ -50,7 +50,7 @@ final class CanOverwriteDocumentWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(76);
+        $dto->shouldReceive('getId')->twice()->andReturn(76);
 
         $this->setIsValid('canAccessDocument', [76], true);
         $this->setIsValid('isDocumentCreator', [76], false);

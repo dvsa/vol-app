@@ -438,7 +438,7 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
 
         $eligibleLicences = $licence === null ? [] : [$licence];
 
-        $licenceRepo->shouldReceive('fetchForLastTmAutoLetter')->andReturn($eligibleLicences);
+        $licenceRepo->expects('fetchForLastTmAutoLetter')->andReturn($eligibleLicences);
 
         if (!empty($eligibleLicences) && empty($dataProvider['activeVariationHasUpdatedTm'])) {
             $this->mockCorrespondenceCd($licence, $dataProvider);
@@ -462,14 +462,14 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
         $mockCorrespondenceCd = $correspondenceCd;
         if ($correspondenceCd !== null && $correspondenceCd['emailAddress'] === null) {
             $mockCorrespondenceCd = m::mock(ContactDetails::class);
-            $mockCorrespondenceCd->shouldReceive('getEmailAddress')->andReturn(null);
+            $mockCorrespondenceCd->expects('getEmailAddress')->andReturn(null);
         } elseif ($correspondenceCd !== null && $correspondenceCd['emailAddress'] !== null) {
             $mockCorrespondenceCd = m::mock(ContactDetails::class);
-            $mockCorrespondenceCd->shouldReceive('getEmailAddress')->andReturn($correspondenceCd['emailAddress']);
-            $licence->shouldReceive('getTranslateToWelsh')->andReturn('N');
+            $mockCorrespondenceCd->expects('getEmailAddress')->andReturn($correspondenceCd['emailAddress']);
+            $licence->expects('getTranslateToWelsh')->andReturn('N');
         }
 
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($mockCorrespondenceCd);
+        $licence->expects('getCorrespondenceCd')->andReturn($mockCorrespondenceCd);
     }
 
     private function getGenerateAndStoreResult(mixed $documents): mixed
@@ -573,12 +573,12 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
         foreach ($eligibleLicences as $eligibleLicence) {
             if (!empty($dataProvider['multipleRemovedTms'])) {
                 $tmlEntity1 = m::mock(TransportManagerLicence::class);
-                $tmlEntity1->shouldReceive('getId')->andReturn(5);
+                $tmlEntity1->expects('getId')->andReturn(5);
                 $tmlEntity1->shouldReceive('setLastTmLetterDate')->once();
 
                 $tm1 = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-                $tm1->shouldReceive('getId')->andReturn(1);
-                $tmlEntity1->shouldReceive('getTransportManager')->andReturn($tm1);
+                $tm1->expects('getId')->andReturn(1);
+                $tmlEntity1->expects('getTransportManager')->andReturn($tm1);
 
                 $tmlEntity2 = m::mock(TransportManagerLicence::class);
                 $tmlEntity2->shouldReceive('getId')->andReturn(6);
@@ -598,17 +598,17 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
                 $tmlRepo->shouldReceive('save')->with($tmlEntity2)->once();
             } else {
                 $tmlEntity = m::mock(TransportManagerLicence::class);
-                $tmlEntity->shouldReceive('getId')->andReturn(5);
-                $tmlEntity->shouldReceive('setLastTmLetterDate');
+                $tmlEntity->expects('getId')->andReturn(5);
+                $tmlEntity->expects('setLastTmLetterDate');
                 $tm = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-                $tm->shouldReceive('getId')->andReturn(1);
+                $tm->expects('getId')->andReturn(1);
 
-                $tmlEntity->shouldReceive('getTransportManager')->andReturn($tm);
+                $tmlEntity->expects('getTransportManager')->andReturn($tm);
                 $tmlRepo
-                    ->shouldReceive('fetchRemovedTmForLicence')
+                    ->expects('fetchRemovedTmForLicence')
                     ->with($eligibleLicence->getId(), true)
                     ->andReturn([$tmlEntity]);
-                $tmlRepo->shouldReceive('save');
+                $tmlRepo->expects('save');
             }
         }
 
@@ -641,7 +641,7 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
             }
 
             $documents[$id] = m::mock(DocumentEntity::class);
-            $documents[$id]->shouldReceive('getMetadata')->andReturn($data['metadata']);
+            $documents[$id]->expects('getMetadata')->andReturn($data['metadata']);
 
             $documentRepo->shouldReceive('fetchById')->with($id)->once()->andReturn($documents[$id]);
         }
@@ -730,12 +730,12 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
             ->andReturn([$licence]);
 
         $tmlEntity = m::mock(TransportManagerLicence::class);
-        $tmlEntity->shouldReceive('getId')->andReturn(5);
+        $tmlEntity->expects('getId')->andReturn(5);
         $tmlEntity->shouldReceive('setLastTmLetterDate')->once();
 
         $tm = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-        $tm->shouldReceive('getId')->andReturn(1);
-        $tmlEntity->shouldReceive('getTransportManager')->andReturn($tm);
+        $tm->expects('getId')->andReturn(1);
+        $tmlEntity->expects('getTransportManager')->andReturn($tm);
 
         $tmlRepo->shouldReceive('fetchRemovedTmForLicence')
             ->with(1, true)

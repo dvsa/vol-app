@@ -63,7 +63,7 @@ final class UpdateRecipientTest extends AbstractCommandHandlerTestCase
         $recipient = m::mock(RecipientEntity::class)->makePartial();
         $recipient->setId(111);
 
-        $this->repoMap['Recipient']->shouldReceive('fetchUsingId')
+        $this->repoMap['Recipient']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($recipient);
 

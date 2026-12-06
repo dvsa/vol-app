@@ -63,7 +63,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
 
         $sm = m::mock(ContainerInterface::class)
             ->shouldReceive('get')
-            ->with('RepositoryServiceManager')
+            ->with('RepositoryServiceManager')->times(3)
             ->andReturn($mockRepoServiceManager)
             ->getMock();
 
@@ -350,16 +350,16 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $application1 = m::mock(Entity\Application\Application::class)->makePartial()->setId(1);
         $application1->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $application1->shouldReceive('getLicenceType->getId')->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $application1->shouldReceive('getTotAuthVehicles')->andReturn(4);
-        $application1->shouldReceive('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(4);
-        $application1->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
+        $application1->expects('getTotAuthVehicles')->andReturn(4);
+        $application1->expects('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(4);
+        $application1->expects('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
 
         $application2 = m::mock(Entity\Application\Application::class)->makePartial()->setId(2);
         $application2->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $application2->shouldReceive('getLicenceType->getId')->andReturn(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL);
-        $application2->shouldReceive('getTotAuthVehicles')->andReturn(5);
-        $application2->shouldReceive('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(5);
-        $application2->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
+        $application2->expects('getTotAuthVehicles')->andReturn(5);
+        $application2->expects('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(5);
+        $application2->expects('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
 
         $application3 = m::mock(Entity\Application\Application::class)->makePartial()->setId(2)->setIsVariation(true);
         $application3->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
@@ -371,19 +371,19 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $licence1 = m::mock(Entity\Licence\Licence::class)->makePartial()->setId(1);
         $licence1->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_PSV);
         $licence1->shouldReceive('getLicenceType->getId')->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $licence1->shouldReceive('getTotAuthVehicles')->andReturn(6);
-        $licence1->shouldReceive('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(6);
-        $licence1->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
+        $licence1->expects('getTotAuthVehicles')->andReturn(6);
+        $licence1->expects('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(6);
+        $licence1->expects('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
 
         $licence2 = m::mock(Entity\Licence\Licence::class)->makePartial()->setId(2);
         $licence2->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_PSV);
         $licence2->shouldReceive('getLicenceType->getId')->andReturn(Licence::LICENCE_TYPE_RESTRICTED);
-        $licence2->shouldReceive('getTotAuthVehicles')->andReturn(7);
-        $licence2->shouldReceive('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(7);
-        $licence2->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
+        $licence2->expects('getTotAuthVehicles')->andReturn(7);
+        $licence2->expects('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(7);
+        $licence2->expects('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchActiveForOrganisation')
+            ->expects('fetchActiveForOrganisation')
             ->with(69)
             ->andReturn([$application1, $application2, $application3]);
 
@@ -458,7 +458,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
             $applicationCategory
         );
 
-        $application->shouldReceive('getOtherActiveLicencesForOrganisation')
+        $application->expects('getOtherActiveLicencesForOrganisation')
             ->withNoArgs()
             ->andReturn($otherActiveLicencesForOrganisation);
 
@@ -520,10 +520,10 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         ];
 
         $financialStandingHelperService = m::mock(FinancialStandingHelperService::class)->makePartial();
-        $financialStandingHelperService->shouldReceive('getOtherNewApplications')
+        $financialStandingHelperService->expects('getOtherNewApplications')
             ->with($application)
             ->andReturn($otherNewApplications);
-        $financialStandingHelperService->shouldReceive('getFinanceCalculation')
+        $financialStandingHelperService->expects('getFinanceCalculation')
             ->with($expectedAuths)
             ->andReturn($financeCalculation);
 
@@ -590,7 +590,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
             Licence::LICENCE_CATEGORY_GOODS_VEHICLE
         );
 
-        $application->shouldReceive('getActiveLicencesForOrganisation')
+        $application->expects('getActiveLicencesForOrganisation')
             ->withNoArgs()
             ->andReturn($activeLicencesForOrganisation);
 
@@ -645,10 +645,10 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         ];
 
         $financialStandingHelperService = m::mock(FinancialStandingHelperService::class)->makePartial();
-        $financialStandingHelperService->shouldReceive('getOtherNewApplications')
+        $financialStandingHelperService->expects('getOtherNewApplications')
             ->with($application)
             ->andReturn($otherNewApplications);
-        $financialStandingHelperService->shouldReceive('getFinanceCalculation')
+        $financialStandingHelperService->expects('getFinanceCalculation')
             ->with($expectedAuths)
             ->andReturn($financeCalculation);
 
@@ -686,23 +686,23 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $applicationId = 42;
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getId')
+        $organisation->expects('getId')
             ->withNoArgs()
             ->andReturn($organisationId);
 
         $application = m::mock(Application::class);
         $application->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn($applicationId);
         $application->shouldReceive('getLicence->getOrganisation')
             ->withNoArgs()
             ->andReturn($organisation);
 
         $activeApplication1 = m::mock(Application::class);
-        $activeApplication1->shouldReceive('getId')
+        $activeApplication1->expects('getId')
             ->withNoArgs()
             ->andReturn(50);
-        $activeApplication1->shouldReceive('isVariation')
+        $activeApplication1->expects('isVariation')
             ->withNoArgs()
             ->andReturnFalse();
 
@@ -710,29 +710,29 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $activeApplication2->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn(78);
-        $activeApplication2->shouldReceive('isVariation')
+        $activeApplication2->expects('isVariation')
             ->withNoArgs()
             ->andReturnTrue();
 
         $activeApplication3 = m::mock(Application::class);
-        $activeApplication3->shouldReceive('getId')
+        $activeApplication3->expects('getId')
             ->withNoArgs()
             ->andReturn($applicationId);
-        $activeApplication3->shouldReceive('isVariation')
+        $activeApplication3->expects('isVariation')
             ->withNoArgs()
             ->andReturnFalse();
 
         $activeApplication4 = m::mock(Application::class);
-        $activeApplication4->shouldReceive('getId')
+        $activeApplication4->expects('getId')
             ->withNoArgs()
             ->andReturn(60);
-        $activeApplication4->shouldReceive('isVariation')
+        $activeApplication4->expects('isVariation')
             ->withNoArgs()
             ->andReturnFalse();
 
         $activeApplications = [$activeApplication1, $activeApplication2, $activeApplication3, $activeApplication4];
 
-        $this->repoMap['Application']->shouldReceive('fetchActiveForOrganisation')
+        $this->repoMap['Application']->expects('fetchActiveForOrganisation')
             ->with($organisationId)
             ->andReturn($activeApplications);
 

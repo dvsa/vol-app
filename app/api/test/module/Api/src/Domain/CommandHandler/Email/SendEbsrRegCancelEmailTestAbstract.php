@@ -89,11 +89,11 @@ abstract class SendEbsrRegCancelEmailTestAbstract extends AbstractCommandHandler
         $busRegEntity->shouldReceive('getPublicationLinksForGrantEmail')->once()->andReturn($publicationInfo);
 
         $ebsrSubmissionEntity = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmissionEntity->shouldReceive('getId')->andReturn($ebsrSubmissionId);
-        $ebsrSubmissionEntity->shouldReceive('getSubmittedDate')->andReturn($submittedDate);
+        $ebsrSubmissionEntity->shouldReceive('getId')->twice()->andReturn($ebsrSubmissionId);
+        $ebsrSubmissionEntity->expects('getSubmittedDate')->andReturn($submittedDate);
         $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->once()->andReturn($orgEmail);
         $ebsrSubmissionEntity->shouldReceive('getBusReg')->once()->andReturn($busRegEntity);
-        $ebsrSubmissionEntity->shouldReceive('getDecodedSubmissionResult')->andReturn($submissionResult);
+        $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->andReturn($submissionResult);
         $ebsrSubmissionEntity->shouldReceive('getOrganisation->getAdminEmailAddresses')->andReturn($orgAdminEmails);
 
         $this->repoMap['EbsrSubmission']
@@ -102,7 +102,7 @@ abstract class SendEbsrRegCancelEmailTestAbstract extends AbstractCommandHandler
             ->once()
             ->andReturn($ebsrSubmissionEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             $this->template,
             [

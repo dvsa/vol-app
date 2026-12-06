@@ -41,11 +41,11 @@ final class SubmissionListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['Submission']->shouldReceive('fetchList')
+        $this->repoMap['Submission']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Submission']->shouldReceive('fetchCount')
+        $this->repoMap['Submission']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 

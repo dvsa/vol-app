@@ -48,16 +48,16 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
         $irhpPermitType->shouldReceive('isBilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(6)
             ->andReturn(false)
             ->shouldReceive('isMultilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(false)
             ->shouldReceive('isEcmtShortTerm')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(false)
             ->shouldReceive('isEcmtRemoval')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(false);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
@@ -76,25 +76,25 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitType);
 
         $irhpPermit1 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit1->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
-        $irhpPermit1->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId1);
+        $irhpPermit1->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
+        $irhpPermit1->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId1);
 
         $irhpPermit2 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit2->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
-        $irhpPermit2->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId2);
+        $irhpPermit2->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
+        $irhpPermit2->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId2);
 
         $irhpPermit3 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit3->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
-        $irhpPermit3->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId3);
+        $irhpPermit3->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
+        $irhpPermit3->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId3);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId1, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermit1)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit2)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit3);
 
         $this->expectedSideEffect(
@@ -187,7 +187,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
         $irhpPermitType->shouldReceive('isBilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(6)
             ->andReturn(true)
             ->shouldReceive('isMultilateral')
             ->withNoArgs()
@@ -201,7 +201,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
         $irhpPermitStock->shouldReceive('getIrhpPermitType')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn($irhpPermitType)
             ->shouldReceive('getCountry->getId')
             ->withNoArgs()
@@ -232,25 +232,25 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId2);
 
         $irhpPermit1 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit1->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
-        $irhpPermit1->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId1);
+        $irhpPermit1->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
+        $irhpPermit1->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId1);
 
         $irhpPermit2 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit2->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
-        $irhpPermit2->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId2);
+        $irhpPermit2->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
+        $irhpPermit2->expects('getId')->withNoArgs()->andReturn($irhpPermitId2);
 
         $irhpPermit3 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit3->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
-        $irhpPermit3->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId3);
+        $irhpPermit3->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
+        $irhpPermit3->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId3);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId1, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermit1)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit2)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit3);
 
         $this->expectedSideEffect(
@@ -342,12 +342,12 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
         $irhpPermitType->shouldReceive('isBilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(true);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
         $irhpPermitStock->shouldReceive('getIrhpPermitType')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn($irhpPermitType)
             ->shouldReceive('getCountry->getId')
             ->withNoArgs()
@@ -369,25 +369,25 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitStock);
 
         $irhpPermit1 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit1->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
-        $irhpPermit1->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId1);
+        $irhpPermit1->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
+        $irhpPermit1->expects('getId')->withNoArgs()->andReturn($irhpPermitId1);
 
         $irhpPermit2 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit2->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
-        $irhpPermit2->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId2);
+        $irhpPermit2->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
+        $irhpPermit2->expects('getId')->withNoArgs()->andReturn($irhpPermitId2);
 
         $irhpPermit3 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit3->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
-        $irhpPermit3->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId3);
+        $irhpPermit3->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
+        $irhpPermit3->expects('getId')->withNoArgs()->andReturn($irhpPermitId3);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId1, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermit1)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit2)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit3);
 
         $this->expectedSideEffect(
@@ -450,10 +450,10 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
         $irhpPermitType->shouldReceive('isBilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(6)
             ->andReturn(false)
             ->shouldReceive('isMultilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(true)
             ->shouldReceive('isEcmtShortTerm')
             ->withNoArgs()
@@ -487,25 +487,25 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId2);
 
         $irhpPermit1 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit1->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
-        $irhpPermit1->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId1);
+        $irhpPermit1->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
+        $irhpPermit1->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId1);
 
         $irhpPermit2 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit2->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
-        $irhpPermit2->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId2);
+        $irhpPermit2->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
+        $irhpPermit2->expects('getId')->withNoArgs()->andReturn($irhpPermitId2);
 
         $irhpPermit3 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit3->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
-        $irhpPermit3->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId3);
+        $irhpPermit3->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
+        $irhpPermit3->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId3);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId1, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermit1)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit2)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit3);
 
         $this->expectedSideEffect(
@@ -587,13 +587,13 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
         $irhpPermitType->shouldReceive('isBilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(6)
             ->andReturn(false)
             ->shouldReceive('isMultilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(false)
             ->shouldReceive('isEcmtShortTerm')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(true)
             ->shouldReceive('isEcmtRemoval')
             ->withNoArgs()
@@ -624,25 +624,25 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId2);
 
         $irhpPermit1 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit1->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
-        $irhpPermit1->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId1);
+        $irhpPermit1->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
+        $irhpPermit1->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId1);
 
         $irhpPermit2 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit2->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
-        $irhpPermit2->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId2);
+        $irhpPermit2->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
+        $irhpPermit2->expects('getId')->withNoArgs()->andReturn($irhpPermitId2);
 
         $irhpPermit3 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit3->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
-        $irhpPermit3->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId3);
+        $irhpPermit3->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
+        $irhpPermit3->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId3);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId1, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermit1)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit2)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit3);
 
         $this->expectedSideEffect(
@@ -724,16 +724,16 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
         $irhpPermitType->shouldReceive('isBilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(6)
             ->andReturn(false)
             ->shouldReceive('isMultilateral')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(false)
             ->shouldReceive('isEcmtShortTerm')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(false)
             ->shouldReceive('isEcmtRemoval')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(true);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
@@ -761,25 +761,25 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId2);
 
         $irhpPermit1 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit1->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
-        $irhpPermit1->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId1);
+        $irhpPermit1->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication1);
+        $irhpPermit1->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId1);
 
         $irhpPermit2 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit2->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
-        $irhpPermit2->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId2);
+        $irhpPermit2->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication2);
+        $irhpPermit2->expects('getId')->withNoArgs()->andReturn($irhpPermitId2);
 
         $irhpPermit3 = m::mock(IrhpPermitEntity::class);
-        $irhpPermit3->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
-        $irhpPermit3->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId3);
+        $irhpPermit3->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication3);
+        $irhpPermit3->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId3);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId1, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermit1)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId2, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit2)
             ->shouldReceive('fetchById')
-            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)
+            ->with($irhpPermitId3, Query::HYDRATE_OBJECT)->once()
             ->andReturn($irhpPermit3);
 
         $this->expectedSideEffect(

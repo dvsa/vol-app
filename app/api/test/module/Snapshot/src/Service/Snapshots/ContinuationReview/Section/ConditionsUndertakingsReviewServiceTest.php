@@ -28,7 +28,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -50,7 +50,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
             ->andReturn($isPsv)
             ->once();
         $mockLicence
-            ->shouldReceive('isRestricted')
+            ->expects('isRestricted')
             ->andReturn($isRestricted);
 
         $continuationDetail->setLicence($mockLicence);

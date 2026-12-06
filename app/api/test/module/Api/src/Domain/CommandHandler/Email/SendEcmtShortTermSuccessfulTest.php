@@ -54,11 +54,11 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
         $paymentDeadlineNumDays = 10;
 
         $issueFee = m::mock(Fee::class);
-        $issueFee->shouldReceive('getFeeTypeAmount')
+        $issueFee->expects('getFeeTypeAmount')
             ->andReturn($this->issueFeeAmount);
-        $issueFee->shouldReceive('getOutstandingAmount')
+        $issueFee->expects('getOutstandingAmount')
             ->andReturn($this->issueFeeTotal);
-        $issueFee->shouldReceive('getInvoicedDateTime')
+        $issueFee->expects('getInvoicedDateTime')
             ->andReturn(new DateTime('8 March 2019'));
 
         $templateVars = [
@@ -86,7 +86,7 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
         );
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getPeriodNameKey')
+        $irhpPermitStock->expects('getPeriodNameKey')
             ->andReturn($this->periodNameKey);
 
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
@@ -100,7 +100,7 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->ordered();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')
             ->andReturn($this->irhpPermitApplication);
         $this->applicationEntity->shouldReceive('getLatestIssueFee')
             ->withNoArgs()
@@ -141,10 +141,10 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()
             ->andReturn($translateToWelsh);
-        $this->irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $this->irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($this->euro5PermitsGranted);
-        $this->irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $this->irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($this->euro6PermitsGranted);
 
@@ -201,10 +201,10 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()
             ->andReturn($translateToWelsh);
-        $this->irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $this->irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($this->euro5PermitsGranted);
-        $this->irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $this->irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($this->euro6PermitsGranted);
 

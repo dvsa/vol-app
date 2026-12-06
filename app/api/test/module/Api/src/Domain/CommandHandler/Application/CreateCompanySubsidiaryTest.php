@@ -53,7 +53,7 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         ];
         $command = TransferCmd\Application\CreateCompanySubsidiary::create($data);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(self::APP_ID)
             ->andReturn($mockAppEntity);
 

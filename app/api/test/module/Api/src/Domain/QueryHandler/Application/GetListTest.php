@@ -32,9 +32,9 @@ final class GetListTest extends QueryHandlerTestCase
         $application = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
         $application->shouldReceive('serialize')->with(['licence'])->once()->andReturn('SERIALIZED');
 
-        $this->repoMap['Application']->shouldReceive('fetchList')
+        $this->repoMap['Application']->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->andReturn([$application]);
-        $this->repoMap['Application']->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+        $this->repoMap['Application']->expects('fetchCount')->with($query)->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

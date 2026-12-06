@@ -46,7 +46,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->andReturn($existingFeeType);
 
-        $existingFeeType->shouldReceive('updateNewFeeType')
+        $existingFeeType->expects('updateNewFeeType')
             ->with(
                 $command->getEffectiveFrom(),
                 $command->getFixedValue(),

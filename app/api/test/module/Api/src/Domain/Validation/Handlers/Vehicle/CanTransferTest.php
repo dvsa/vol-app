@@ -39,7 +39,7 @@ final class CanTransferTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(111);
+        $dto->expects('getId')->andReturn(111);
         $dto->shouldReceive('getTarget')->andReturn(222);
         $dto->shouldReceive('getLicenceVehicles')->andReturn([11, 22]);
 

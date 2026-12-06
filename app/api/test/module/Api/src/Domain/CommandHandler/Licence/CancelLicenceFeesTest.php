@@ -68,7 +68,7 @@ final class CancelLicenceFeesTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setFees($fees);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($licence);
 
@@ -116,7 +116,7 @@ final class CancelLicenceFeesTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setFees($fees);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($licence);
 

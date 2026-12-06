@@ -21,7 +21,7 @@ final class PayloadValidationListenerFactoryTest extends MockeryTestCase
         $mockAb = m::mock(AnnotationBuilder::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockAb);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockAb);
 
         $sut = new PayloadValidationListenerFactory();
 

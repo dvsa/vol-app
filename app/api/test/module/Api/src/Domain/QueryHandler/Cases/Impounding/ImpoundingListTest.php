@@ -38,11 +38,11 @@ final class ImpoundingListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['Impounding']->shouldReceive('fetchList')
+        $this->repoMap['Impounding']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Impounding']->shouldReceive('fetchCount')
+        $this->repoMap['Impounding']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 

@@ -64,7 +64,7 @@ final class DeleteTransportManagerLicenceTest extends AbstractCommandHandlerTest
                 ]
             )
             ->shouldReceive('delete')
-            ->with($tmLicence);
+            ->with($tmLicence)->once();
 
         $result = $this->sut->handleCommand($command);
 

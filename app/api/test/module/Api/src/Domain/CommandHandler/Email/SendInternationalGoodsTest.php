@@ -46,16 +46,16 @@ final class SendInternationalGoodsTest extends AbstractCommandHandlerTestCase
         $ccList = 'ccemail1@email.com, ccemail2@email.com';
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchValue')
+            ->expects('fetchValue')
             ->with(SystemParameter::INTERNATIONAL_GV_REPORT_EMAIL_TO)
             ->andReturn($email);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchValue')
+            ->expects('fetchValue')
             ->with(SystemParameter::INTERNATIONAL_GV_REPORT_EMAIL_CC)
             ->andReturn($ccList);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             SendInternationalGoods::EMAIL_TEMPLATE,
             [],
@@ -91,7 +91,7 @@ final class SendInternationalGoodsTest extends AbstractCommandHandlerTestCase
 
         // expectations
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchValue')
+            ->expects('fetchValue')
             ->with(SystemParameter::INTERNATIONAL_GV_REPORT_EMAIL_TO)
             ->andReturnNull();
 

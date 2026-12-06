@@ -55,7 +55,7 @@ final class GeneratorTest extends MockeryTestCase
             'ViewRenderer' => m::mock()
         ];
 
-        $sm->shouldReceive('get')->andReturnUsing(
+        $sm->shouldReceive('get')->twice()->andReturnUsing(
             fn($key) => $this->services[$key]
         );
         $sm->shouldReceive('has')->andReturnUsing(
@@ -65,7 +65,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -125,7 +125,7 @@ final class GeneratorTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->expects('getNiFlag')->withNoArgs()->andReturn('N');
-        $mockLicence->shouldReceive('getLicenceType')->withNoArgs()
+        $mockLicence->expects('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('getId')

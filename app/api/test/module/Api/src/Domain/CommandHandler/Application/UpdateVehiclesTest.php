@@ -63,7 +63,7 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getActiveVehicles->count')
             ->andReturn(0);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
@@ -86,7 +86,7 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getActiveVehicles->count')
             ->andReturn(1);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -134,7 +134,7 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getActiveVehicles->count')
             ->andReturn(0);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')

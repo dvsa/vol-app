@@ -33,12 +33,12 @@ final class ApplicationPathEntityTest extends EntityTester
         $applicationStep = m::mock(ApplicationStep::class);
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getAnswer')
+        $qaEntity->expects('getAnswer')
             ->with($applicationStep)
             ->andReturn($answerValue);
 
         $applicationPath = m::mock(Entity::class)->makePartial();
-        $applicationPath->shouldReceive('getApplicationStepByQuestionId')
+        $applicationPath->expects('getApplicationStepByQuestionId')
             ->with($questionId)
             ->andReturn($applicationStep);
 
@@ -55,7 +55,7 @@ final class ApplicationPathEntityTest extends EntityTester
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $applicationPath = m::mock(Entity::class)->makePartial();
-        $applicationPath->shouldReceive('getApplicationStepByQuestionId')
+        $applicationPath->expects('getApplicationStepByQuestionId')
             ->with($questionId)
             ->andReturnNull();
 

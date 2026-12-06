@@ -94,7 +94,7 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         $pi = m::mock(PiEntity::class)->makePartial();
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')
@@ -152,7 +152,7 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         $pi = m::mock(PiEntity::class)->makePartial();
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')
@@ -212,7 +212,7 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         $pi = m::mock(PiEntity::class)->makePartial();
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')
@@ -272,7 +272,7 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         $pi = m::mock(PiEntity::class)->makePartial();
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')
@@ -335,7 +335,7 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         $pi = m::mock(PiEntity::class)->makePartial();
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')

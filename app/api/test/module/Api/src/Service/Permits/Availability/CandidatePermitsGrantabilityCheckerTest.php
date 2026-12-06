@@ -47,20 +47,20 @@ final class CandidatePermitsGrantabilityCheckerTest extends MockeryTestCase
         ];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getRangesWithCandidatePermitCounts')
+        $irhpPermitApplication->expects('getRangesWithCandidatePermitCounts')
             ->withNoArgs()
             ->andReturn($rangesWithCandidatePermitCounts);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $irhpApplication->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $candidatePermitsAvailableCountCalculator = m::mock(CandidatePermitsAvailableCountCalculator::class);
-        $candidatePermitsAvailableCountCalculator->shouldReceive('getCount')
+        $candidatePermitsAvailableCountCalculator->expects('getCount')
             ->with($irhpPermitRange1, $irhpPermitRange1RequestedPermits)
             ->andReturn($range1Count);
-        $candidatePermitsAvailableCountCalculator->shouldReceive('getCount')
+        $candidatePermitsAvailableCountCalculator->expects('getCount')
             ->with($irhpPermitRange2, $irhpPermitRange2RequestedPermits)
             ->andReturn($range2Count);
         $candidatePermitsAvailableCountCalculator->shouldReceive('getCount')

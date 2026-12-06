@@ -48,7 +48,7 @@ final class CheckboxAnswerSummaryProviderTest extends MockeryTestCase
         $qaContext = m::mock(QaContext::class);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('getRepresentation')
+        $element->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($representation);
 

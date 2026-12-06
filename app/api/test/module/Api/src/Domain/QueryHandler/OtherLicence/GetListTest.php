@@ -31,9 +31,9 @@ final class GetListTest extends QueryHandlerTestCase
         $otherLicence = new \Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence();
         $otherLicence->setId(74);
 
-        $this->repoMap['OtherLicence']->shouldReceive('fetchList')->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
+        $this->repoMap['OtherLicence']->expects('fetchList')->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
             ->andReturn([$otherLicence]);
-        $this->repoMap['OtherLicence']->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+        $this->repoMap['OtherLicence']->expects('fetchCount')->with($query)->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

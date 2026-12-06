@@ -127,7 +127,7 @@ final class EventHistoryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($mockEventHistory)
             ->shouldReceive('fetchEventHistoryDetails')
-            ->with(1, 2, 'application_hist')
+            ->with(1, 2, 'application_hist')->once()
             ->andThrow(\Exception::class);
 
         $result = $this->sut->handleQuery($query);

@@ -89,7 +89,7 @@ final class LicenceOperatingCentreEntityTest extends EntityTester
         $org = m::mock();
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getRelatedOrganisation')->andReturn($org);
+        $licence->expects('getRelatedOrganisation')->andReturn($org);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setLicence($licence);

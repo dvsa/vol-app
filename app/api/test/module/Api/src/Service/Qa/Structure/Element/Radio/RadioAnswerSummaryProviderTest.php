@@ -97,11 +97,11 @@ final class RadioAnswerSummaryProviderTest extends MockeryTestCase
         $qaAnswer = 'item2Value';
         $item2Label = 'item2Label';
 
-        $this->radioOption2->shouldReceive('getLabel')
+        $this->radioOption2->expects('getLabel')
             ->withNoArgs()
             ->andReturn($item2Label);
 
-        $this->qaContext->shouldReceive('getAnswerValue')
+        $this->qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($qaAnswer);
 
@@ -125,7 +125,7 @@ final class RadioAnswerSummaryProviderTest extends MockeryTestCase
 
         $qaAnswer = 'item4Value';
 
-        $this->qaContext->shouldReceive('getAnswerValue')
+        $this->qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($qaAnswer);
 

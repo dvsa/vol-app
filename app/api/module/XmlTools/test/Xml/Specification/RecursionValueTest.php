@@ -24,7 +24,7 @@ class RecursionValueTest extends TestCase
         $element->nodeValue = $nodeValue;
 
         $recursion = m::mock(SpecificationInterface::class);
-        $recursion->shouldReceive('apply')->with($element)->andReturn([$nodeValue]);
+        $recursion->shouldReceive('apply')->with($element)->twice()->andReturn([$nodeValue]);
 
         $recursionValue = new RecursionValue('testprop', $recursion);
         $recursionValue->apply($element);

@@ -85,7 +85,7 @@ final class ReadOrganisationTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Organisation']->shouldReceive('fetchById')
+        $this->repoMap['Organisation']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 

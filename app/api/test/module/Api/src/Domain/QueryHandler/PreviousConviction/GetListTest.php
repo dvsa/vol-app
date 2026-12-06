@@ -32,15 +32,15 @@ final class GetListTest extends QueryHandlerTestCase
 
         $tm = new TransportManager();
 
-        $this->repoMap['TransportManager']->shouldReceive('fetchById')
+        $this->repoMap['TransportManager']->expects('fetchById')
             ->with(1)->andReturn($tm);
 
         $previousConviction = new \Dvsa\Olcs\Api\Entity\Application\PreviousConviction();
         $previousConviction->setId(74);
 
-        $this->repoMap['PreviousConviction']->shouldReceive('fetchList')
+        $this->repoMap['PreviousConviction']->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->andReturn([$previousConviction]);
-        $this->repoMap['PreviousConviction']->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+        $this->repoMap['PreviousConviction']->expects('fetchCount')->with($query)->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

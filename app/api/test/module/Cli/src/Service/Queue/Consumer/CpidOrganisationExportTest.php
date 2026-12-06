@@ -36,7 +36,7 @@ final class CpidOrganisationExportTest extends AbstractConsumerTestCase
         $row = ['A1', 'B1', 'C1'];
 
         $this->organisationRepo = m::mock(Repository\Organisation::class);
-        $this->organisationRepo->shouldReceive('fetchAllByStatusForCpidExport')
+        $this->organisationRepo->expects('fetchAllByStatusForCpidExport')
             ->with('unit_Status')
             ->andReturn(
                 // Query::toIterable() yields each row directly (no [0 => ...] wrapper)

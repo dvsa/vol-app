@@ -57,7 +57,7 @@ final class SnapshotTest extends AbstractCommandHandlerTestCase
         $tma->shouldReceive('getTmApplicationStatus->getId')
             ->andReturn($tmaStatus);
 
-        $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['TransportManagerApplication']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($tma);
 

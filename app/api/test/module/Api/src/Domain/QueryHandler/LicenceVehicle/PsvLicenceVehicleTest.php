@@ -37,7 +37,7 @@ final class PsvLicenceVehicleTest extends QueryHandlerTestCase
 
     public function testHandleQuery(): void
     {
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -52,7 +52,7 @@ final class PsvLicenceVehicleTest extends QueryHandlerTestCase
         $licenceVehicle->shouldReceive('serialize')
             ->once()
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('getVehicle')
+            ->shouldReceive('getVehicle')->once()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('getId')
@@ -62,7 +62,7 @@ final class PsvLicenceVehicleTest extends QueryHandlerTestCase
             )
             ->getMock();
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licenceVehicle)
             ->shouldReceive('fetchByVehicleId')

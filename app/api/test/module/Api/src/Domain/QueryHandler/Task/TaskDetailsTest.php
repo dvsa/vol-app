@@ -43,7 +43,7 @@ final class TaskDetailsTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['TaskSearchView']->shouldReceive('fetchUsingId')
+        $this->repoMap['TaskSearchView']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockTask);
 

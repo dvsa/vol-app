@@ -62,11 +62,11 @@ final class PeopleTest extends QueryHandlerTestCase
             ->shouldReceive('serialize')->with(['person', 'originalPerson'])->once()->andReturn(['AOP'])
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
         $this->repoMap['OrganisationPerson']
-            ->shouldReceive('fetchListForOrganisation')->with($orgId)->andReturn([$mockOp]);
+            ->expects('fetchListForOrganisation')->with($orgId)->andReturn([$mockOp]);
         $this->repoMap['ApplicationOrganisationPerson']
-            ->shouldReceive('fetchListForApplication')->with($appId)->andReturn([$mockAop]);
+            ->expects('fetchListForApplication')->with($appId)->andReturn([$mockAop]);
 
         $this->repoMap['Licence']
             ->shouldReceive('fetchByOrganisationIdAndStatuses')

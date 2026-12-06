@@ -52,11 +52,11 @@ final class SearchViewListTest extends QueryHandlerTestCase
 
         $listQuery = SearchViewListQuery::create($queryParams);
 
-        $this->repoMap['BusRegSearchView']->shouldReceive('fetchList')
+        $this->repoMap['BusRegSearchView']->expects('fetchList')
             ->with($listQuery, DoctrineQuery::HYDRATE_OBJECT)
             ->andReturn($result);
 
-        $this->repoMap['BusRegSearchView']->shouldReceive('fetchCount')
+        $this->repoMap['BusRegSearchView']->expects('fetchCount')
             ->with($listQuery)
             ->andReturn(count($result));
 

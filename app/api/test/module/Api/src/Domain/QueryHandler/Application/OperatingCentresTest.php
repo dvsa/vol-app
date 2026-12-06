@@ -65,39 +65,39 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('isPsv')->andReturn(false);
-        $application->shouldReceive('canHaveCommunityLicences')->andReturn(true);
+        $application->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
+        $application->expects('isPsv')->andReturn(false);
+        $application->expects('canHaveCommunityLicences')->andReturn(true);
         $application->setIsVariation(false);
         $application->setId(111);
         $application->setTotCommunityLicences(12);
         $application->setLicence($licence);
         $application->setNiFlag('N');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchByApplicationIdForOperatingCentres')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchByApplicationIdForOperatingCentres')
             ->with(111, $query)
             ->andReturn(['a', 'b']);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(true)->getMock();
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn($mockedId);
 
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')
             ->with('DUMMY_ALLOWED_OPERATOR_LOCATION')
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];
 
-        $this->repoMap['Document']->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $this->repoMap['Document']->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($application)
             ->andReturn($documents);
 
@@ -154,40 +154,40 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('isPsv')->andReturn(true);
-        $application->shouldReceive('canHaveCommunityLicences')->andReturn(true);
+        $application->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
+        $application->shouldReceive('isPsv')->twice()->andReturn(true);
+        $application->expects('canHaveCommunityLicences')->andReturn(true);
         $application->setIsVariation(true);
         $application->setId(111);
         $application->setLicence($licence);
         $application->setNiFlag('N');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
         $this->mockedSmServices['VariationOperatingCentreHelper']
-            ->shouldReceive('getListDataForApplication')
+            ->expects('getListDataForApplication')
             ->with($application, $query)
             ->andReturn(['a', 'b']);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn($mockedId);
 
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')
             ->with('DUMMY_ALLOWED_OPERATOR_LOCATION')
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];
 
-        $this->repoMap['Document']->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $this->repoMap['Document']->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($application)
             ->andReturn($documents);
 
@@ -248,41 +248,41 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('isPsv')->andReturn(false);
-        $application->shouldReceive('canHaveCommunityLicences')->andReturn(true);
+        $application->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
+        $application->shouldReceive('isPsv')->twice()->andReturn(false);
+        $application->expects('canHaveCommunityLicences')->andReturn(true);
         $application->setIsVariation(true);
         $application->setId(111);
         $application->setLicence($licence);
         $application->setNiFlag('N');
         $application->setStatus($status);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
         $this->mockedSmServices['VariationOperatingCentreHelper']
-            ->shouldReceive('getListDataForApplication')
+            ->expects('getListDataForApplication')
             ->with($application, $query)
             ->andReturn(['a', 'b']);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn($mockedId);
 
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')
             ->with('DUMMY_ALLOWED_OPERATOR_LOCATION')
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];
 
-        $this->repoMap['Document']->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $this->repoMap['Document']->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($application)
             ->andReturn($documents);
 
@@ -343,42 +343,42 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('isPsv')->andReturn(false);
-        $application->shouldReceive('canHaveCommunityLicences')->andReturn(true);
-        $application->shouldReceive('getActiveS4s')->andReturn(['foo']);
+        $application->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
+        $application->shouldReceive('isPsv')->twice()->andReturn(false);
+        $application->expects('canHaveCommunityLicences')->andReturn(true);
+        $application->expects('getActiveS4s')->andReturn(['foo']);
         $application->setIsVariation(true);
         $application->setId(111);
         $application->setLicence($licence);
         $application->setNiFlag('N');
         $application->setStatus($status);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
         $this->mockedSmServices['VariationOperatingCentreHelper']
-            ->shouldReceive('getListDataForApplication')
+            ->expects('getListDataForApplication')
             ->with($application, $query)
             ->andReturn(['a', 'b']);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn($mockedId);
 
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')
             ->with('DUMMY_ALLOWED_OPERATOR_LOCATION')
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];
 
-        $this->repoMap['Document']->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $this->repoMap['Document']->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($application)
             ->andReturn($documents);
 
@@ -440,32 +440,32 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         /** @var Application $application */
         $application = $this->makeMockApplication($bundle, $licence, $status);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
         $this->mockedSmServices['VariationOperatingCentreHelper']
-            ->shouldReceive('getListDataForApplication')
+            ->expects('getListDataForApplication')
             ->with($application, $query)
             ->andReturn(['a', 'b']);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn($mockedId);
 
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')
             ->with('DUMMY_ALLOWED_OPERATOR_LOCATION')
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];
 
-        $this->repoMap['Document']->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $this->repoMap['Document']->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($application)
             ->andReturn($documents);
 
@@ -493,13 +493,13 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         $query = Qry::create(['id' => 111]);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedRole = m::mock(Role::class)->shouldReceive('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY)->getMock();
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([$mockedRole]))->getMock()
+        $mockedRole = m::mock(Role::class)->expects('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY)->getMock();
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([$mockedRole]))->getMock()
         )->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn($mockedId);
@@ -536,15 +536,15 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         $status->setId(Application::APPLICATION_STATUS_UNDER_CONSIDERATION);
         $application = $this->makeMockApplication($bundle, $licence, $status);
         $this->mockedSmServices['VariationOperatingCentreHelper']
-            ->shouldReceive('getListDataForApplication')
+            ->expects('getListDataForApplication')
             ->with($application, $query)
             ->andReturn(['a', 'b']);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')
             ->with('DUMMY_ALLOWED_OPERATOR_LOCATION')
             ->andReturn(['foo' => 'bar']);
 
@@ -564,7 +564,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         /** @var m\MockInterface|Organisation $organisation */
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getAllowedOperatorLocation')->andReturn('DUMMY_ALLOWED_OPERATOR_LOCATION');
+        $organisation->expects('getAllowedOperatorLocation')->andReturn('DUMMY_ALLOWED_OPERATOR_LOCATION');
 
         $licence->setOrganisation($organisation);
 
@@ -583,10 +583,10 @@ final class OperatingCentresTest extends QueryHandlerTestCase
     protected function makeMockApplication(mixed $bundle, mixed $licence, mixed $status): mixed
     {
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('isPsv')->andReturn(false);
-        $application->shouldReceive('canHaveCommunityLicences')->andReturn(true);
-        $application->shouldReceive('getActiveS4s')->andReturn([]);
+        $application->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
+        $application->shouldReceive('isPsv')->twice()->andReturn(false);
+        $application->expects('canHaveCommunityLicences')->andReturn(true);
+        $application->expects('getActiveS4s')->andReturn([]);
         $application->setIsVariation(true);
         $application->setId(111);
         $application->setLicence($licence);

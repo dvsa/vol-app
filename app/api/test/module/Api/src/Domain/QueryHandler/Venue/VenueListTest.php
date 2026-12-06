@@ -39,11 +39,11 @@ final class VenueListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['Venue']->shouldReceive('fetchList')
+        $this->repoMap['Venue']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Venue']->shouldReceive('fetchCount')
+        $this->repoMap['Venue']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 

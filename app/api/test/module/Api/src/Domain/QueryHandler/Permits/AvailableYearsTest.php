@@ -36,31 +36,31 @@ final class AvailableYearsTest extends QueryHandlerTestCase
         $ips3Id = 60;
 
         $ips1 = m::mock(IrhpPermitStock::class);
-        $ips1->shouldReceive('getId')
+        $ips1->expects('getId')
             ->andReturn($ips1Id);
-        $ips1->shouldReceive('getValidityYear')
+        $ips1->expects('getValidityYear')
             ->andReturn(3030);
 
         $ips2 = m::mock(IrhpPermitStock::class);
-        $ips2->shouldReceive('getId')
+        $ips2->expects('getId')
             ->andReturn($ips2Id);
-        $ips2->shouldReceive('getValidityYear')
+        $ips2->expects('getValidityYear')
             ->andReturn(3031);
 
         $ips3 = m::mock(IrhpPermitStock::class);
-        $ips3->shouldReceive('getId')
+        $ips3->expects('getId')
             ->andReturn($ips3Id);
 
         $ipw1 = m::mock(IrhpPermitWindow::class);
-        $ipw1->shouldReceive('getIrhpPermitStock')
+        $ipw1->expects('getIrhpPermitStock')
             ->andReturn($ips1);
 
         $ipw2 = m::mock(IrhpPermitWindow::class);
-        $ipw2->shouldReceive('getIrhpPermitStock')
+        $ipw2->expects('getIrhpPermitStock')
             ->andReturn($ips2);
 
         $ipw3 = m::mock(IrhpPermitWindow::class);
-        $ipw3->shouldReceive('getIrhpPermitStock')
+        $ipw3->expects('getIrhpPermitStock')
             ->andReturn($ips3);
 
         $irhpPermitWindows = [
@@ -75,7 +75,7 @@ final class AvailableYearsTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByType')
             ->with(
                 $query->getType(),
                 m::type(DateTime::class),
@@ -83,13 +83,13 @@ final class AvailableYearsTest extends QueryHandlerTestCase
             )
             ->andReturn($irhpPermitWindows);
 
-        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->shouldReceive('hasAvailability')
+        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->expects('hasAvailability')
             ->with($ips1Id)
             ->andReturn(true);
-        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->shouldReceive('hasAvailability')
+        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->expects('hasAvailability')
             ->with($ips2Id)
             ->andReturn(true);
-        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->shouldReceive('hasAvailability')
+        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->expects('hasAvailability')
             ->with($ips3Id)
             ->andReturn(false);
 
@@ -111,23 +111,23 @@ final class AvailableYearsTest extends QueryHandlerTestCase
         $ips2Id = 40;
 
         $ips1 = m::mock(IrhpPermitStock::class);
-        $ips1->shouldReceive('getId')
+        $ips1->expects('getId')
             ->andReturn($ips1Id);
-        $ips1->shouldReceive('getValidityYear')
+        $ips1->expects('getValidityYear')
             ->andReturn(3030);
 
         $ips2 = m::mock(IrhpPermitStock::class);
-        $ips2->shouldReceive('getId')
+        $ips2->expects('getId')
             ->andReturn($ips2Id);
-        $ips2->shouldReceive('getValidityYear')
+        $ips2->expects('getValidityYear')
             ->andReturn(3031);
 
         $ipw1 = m::mock(IrhpPermitWindow::class);
-        $ipw1->shouldReceive('getIrhpPermitStock')
+        $ipw1->expects('getIrhpPermitStock')
             ->andReturn($ips1);
 
         $ipw2 = m::mock(IrhpPermitWindow::class);
-        $ipw2->shouldReceive('getIrhpPermitStock')
+        $ipw2->expects('getIrhpPermitStock')
             ->andReturn($ips2);
 
         $irhpPermitWindows =
@@ -142,7 +142,7 @@ final class AvailableYearsTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByType')
             ->with(
                 $query->getType(),
                 m::type(DateTime::class),
@@ -196,7 +196,7 @@ final class AvailableYearsTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByType')
             ->with(
                 $query->getType(),
                 m::type(DateTime::class),

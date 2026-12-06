@@ -28,17 +28,17 @@ final class EcmtPermitFeesTest extends QueryHandlerTestCase
         $feeType1 = m::mock(FeeType::class);
         $feeType2 = m::mock(FeeType::class);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($feeProductReference1)
             ->andReturn($feeType1);
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($feeProductReference2)
             ->andReturn($feeType2);
 
         $queryProductReferences = [$feeProductReference1, $feeProductReference2];
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getProductReferences')
+        $query->expects('getProductReferences')
             ->andReturn($queryProductReferences);
 
         $result = $this->sut->handleQuery($query);

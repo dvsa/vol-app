@@ -52,16 +52,16 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $mockTrafficArea = m::mock(TrafficArea::class);
 
         $this->repoMap['FeeType']
-            ->shouldReceive('getReference')
+            ->expects('getReference')
             ->with(Licence::class, null)
             ->andReturn(null)
             //
             ->shouldReceive('getReference')
-            ->with(Application::class, null)
+            ->with(Application::class, null)->once()
             ->andReturn(
-                m::mock()->shouldReceive('getLicence')
+                m::mock()->expects('getLicence')
                     ->andReturn(
-                        m::mock()->shouldReceive('getTrafficArea')
+                        m::mock()->expects('getTrafficArea')
                             ->andReturn($mockTrafficArea)
                             ->getMock()
                     )
@@ -96,12 +96,12 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $mockOrganisation = m::mock(Organisation::class);
 
         $this->repoMap['FeeType']
-            ->shouldReceive('getReference')
+            ->expects('getReference')
             ->with(Licence::class, null)
             ->andReturn(null)
             //
             ->shouldReceive('getReference')
-            ->with(Application::class, null)
+            ->with(Application::class, null)->once()
             ->andReturn(null)
             //
             ->shouldReceive('getReference')
@@ -202,10 +202,10 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         }
 
         $repo = $this->repoMap['FeeType'];
-        $repo->shouldReceive('getReference')
+        $repo->expects('getReference')
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getTrafficArea')
+                    ->expects('getTrafficArea')
                     ->andReturn($mockTrafficArea)
                     ->getMock()
             );
@@ -356,7 +356,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $irfoFeeTypeRefData = null;
         if ($irfoFeeRefId) {
             $irfoFeeTypeRefData = m::mock(RefData::class)
-                ->shouldReceive('getId')
+                ->expects('getId')
                 ->andReturn($irfoFeeRefId)
                 ->getMock();
         }
@@ -364,7 +364,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $feeTypeRefData = null;
         if ($feeRefId) {
             $feeTypeRefData = m::mock(RefData::class)
-                ->shouldReceive('getId')
+                ->expects('getId')
                 ->andReturn($feeRefId)
                 ->getMock();
         }
@@ -391,11 +391,11 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             ->andReturn($trafficArea)
             //
             ->shouldReceive('getIrfoFeeType')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($irfoFeeTypeRefData)
             //
             ->shouldReceive('getFeeType')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($feeTypeRefData)
             //
             ->shouldReceive('getVatRate')

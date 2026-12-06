@@ -41,7 +41,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
         $mockQb = m::mock(\Doctrine\ORM\QueryBuilder::class);
         /** @var Entity\Application\Application|m\MockInterface $application */
         $application = m::mock(Entity\Application\Application::class);
-        $application->shouldReceive('serialize')
+        $application->expects('serialize')
             ->with([])
             ->andReturn(['foo' => 'bar'])
             ->shouldReceive('getId')
@@ -64,7 +64,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 

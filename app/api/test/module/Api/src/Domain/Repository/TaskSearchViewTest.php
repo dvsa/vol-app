@@ -33,7 +33,7 @@ final class TaskSearchViewTest extends RepositoryTestCase
         $this->sut->expects('fetchPaginatedList')
             ->with($qb, Query::HYDRATE_ARRAY)
             ->andReturn(['foo' => 'bar']);
-        $this->sut->shouldReceive('buildDefaultListQuery');
+        $this->sut->expects('buildDefaultListQuery');
 
         $this->assertSame(['foo' => 'bar'], $this->sut->fetchList(TaskList::create($data)));
 
@@ -112,7 +112,7 @@ final class TaskSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $this->sut->expects('fetchPaginatedList')->andReturn([]);
-        $this->sut->shouldReceive('buildDefaultListQuery');
+        $this->sut->expects('buildDefaultListQuery');
 
         $this->sut->fetchList(TaskList::create(['date' => 'tdt_today']));
 

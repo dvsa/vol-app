@@ -49,7 +49,7 @@ final class DevNotifyTransportTest extends MockeryTestCase
 
         // The body is rendered via NotifyChrome (Notify-style Markdown emulation + inline styles).
         $rendered = new RenderedContent(new \League\CommonMark\Node\Block\Document(), '<p>A short message</p>');
-        $this->converter->shouldReceive('convert')->with('A short message')->andReturn($rendered);
+        $this->converter->expects('convert')->with('A short message')->andReturn($rendered);
 
         $this->inner->shouldReceive('send')->once()->withArgs(function (SymfonyEmail $msg) {
             $this->assertStringContainsString('<p style=', (string) $msg->getHtmlBody()); // Notify inline styles applied
@@ -99,7 +99,7 @@ final class DevNotifyTransportTest extends MockeryTestCase
             json_encode(['markdownBody' => 'Hi', 'context' => ['licence' => 3]], JSON_THROW_ON_ERROR),
         );
 
-        $this->converter->shouldReceive('convert')->andReturn(
+        $this->converter->expects('convert')->andReturn(
             new RenderedContent(new \League\CommonMark\Node\Block\Document(), '<p>Hi</p>')
         );
         $this->inner->shouldReceive('send')->once();

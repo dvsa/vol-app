@@ -50,12 +50,12 @@ final class XmlControllerTest extends TestCase
         $result = new Result();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('xmlAccepted')->andReturn($validResponse);
+        $mockResponse->expects('xmlAccepted')->andReturn($validResponse);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($command);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($command);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')->with($command)->andReturn($result);
+        $this->commandHandlerManager->expects('handleCommand')->with($command)->andReturn($result);
 
         $mockSl = $this->getMockSl($mockResponse, $mockParams);
 
@@ -76,12 +76,12 @@ final class XmlControllerTest extends TestCase
         $command = m::mock(CommandInterface::class);
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('xmlBadRequest')->andReturn($badRequestResponse);
+        $mockResponse->expects('xmlBadRequest')->andReturn($badRequestResponse);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($command);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($command);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($command)
             ->andThrow(\Dvsa\Olcs\Api\Domain\Exception\Exception::class);
 
@@ -104,9 +104,9 @@ final class XmlControllerTest extends TestCase
     protected function getMockSl(mixed $mockResponse, mixed $mockParams): m\MockInterface
     {
         $mockSl = m::mock(PluginManager::class);
-        $mockSl->shouldReceive('get')->with('response', null)->andReturn($mockResponse);
-        $mockSl->shouldReceive('get')->with('params', null)->andReturn($mockParams);
-        $mockSl->shouldReceive('setController');
+        $mockSl->expects('get')->with('response', null)->andReturn($mockResponse);
+        $mockSl->expects('get')->with('params', null)->andReturn($mockParams);
+        $mockSl->shouldReceive('setController')->times(3);
 
         return $mockSl;
     }

@@ -53,7 +53,7 @@ final class DocumentsTest extends QueryHandlerTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getDocumentsByCategoryAndSubCategory')
+        $irhpApplication->expects('getDocumentsByCategoryAndSubCategory')
             ->with($categoryId, $subCategoryId)
             ->andReturn($documents);
 
@@ -65,11 +65,11 @@ final class DocumentsTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->sut->shouldReceive('resultList')
+        $this->sut->expects('resultList')
             ->with($documents)
             ->andReturn($bundledDocuments);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplication);
 

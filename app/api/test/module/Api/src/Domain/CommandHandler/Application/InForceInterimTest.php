@@ -89,11 +89,11 @@ final class InForceInterimTest extends AbstractCommandHandlerTestCase
 
         $lv->setInterimApplication($application);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once();
 
         $this->repoMap['GoodsDisc']->shouldReceive('save')
             ->once()

@@ -38,7 +38,7 @@ final class EmailTest extends MockeryTestCase
         $config = [];
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('config')->andReturn($config);
+        $sm->expects('get')->with('config')->andReturn($config);
 
         $this->sut->__invoke($sm, Email::class);
     }
@@ -62,8 +62,8 @@ final class EmailTest extends MockeryTestCase
         ];
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('config')->andReturn($config);
-        $sm->shouldReceive('get')
+        $sm->expects('get')->with('config')->andReturn($config);
+        $sm->expects('get')
             ->with(GovUkNotifyTransportFactory::class)
             ->andReturn(new GovUkNotifyTransportFactory(
                 [],
@@ -84,8 +84,8 @@ final class EmailTest extends MockeryTestCase
     private function invokeWithDsn(string $dsn): void
     {
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('config')->andReturn(['mail' => ['dsn' => $dsn]]);
-        $sm->shouldReceive('get')
+        $sm->expects('get')->with('config')->andReturn(['mail' => ['dsn' => $dsn]]);
+        $sm->expects('get')
             ->with(GovUkNotifyTransportFactory::class)
             ->andReturn(new GovUkNotifyTransportFactory(
                 [],

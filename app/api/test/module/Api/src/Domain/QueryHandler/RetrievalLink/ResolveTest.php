@@ -34,20 +34,20 @@ final class ResolveTest extends QueryHandlerTestCase
     public function testResolveReturnsRedactedSummary(): void
     {
         $member = m::mock(MemberEntity::class);
-        $member->shouldReceive('getMemberRef')->andReturn('mref');
-        $member->shouldReceive('getDisplayFilename')->andReturn('pub.rtf');
+        $member->expects('getMemberRef')->andReturn('mref');
+        $member->expects('getDisplayFilename')->andReturn('pub.rtf');
 
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
-        $link->shouldReceive('getExpiresAt')->withNoArgs()->andReturn('2026-08-01T00:00:00+00:00');
-        $link->shouldReceive('getGateMode')->andReturn('none');
-        $link->shouldReceive('getDocuments')->andReturn(new ArrayCollection([$member]));
-        $link->shouldReceive('getSourceContext')->andReturn('publication:1');
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
+        $link->expects('getExpiresAt')->withNoArgs()->andReturn('2026-08-01T00:00:00+00:00');
+        $link->expects('getGateMode')->andReturn('none');
+        $link->expects('getDocuments')->andReturn(new ArrayCollection([$member]));
+        $link->expects('getSourceContext')->andReturn('publication:1');
 
         $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->with('tok')->once()->andReturn($link);
         $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
-        $this->mockedSmServices['FileUploader']->shouldReceive('supportsPresignedUrls')->andReturn(false);
+        $this->mockedSmServices['FileUploader']->expects('supportsPresignedUrls')->andReturn(false);
 
         $result = $this->sut->handleQuery(ResolveQry::create(['token' => 'tok']));
 
@@ -64,20 +64,20 @@ final class ResolveTest extends QueryHandlerTestCase
     public function testReportsPresignedStrategyWhenStoreSupportsIt(): void
     {
         $member = m::mock(MemberEntity::class);
-        $member->shouldReceive('getMemberRef')->andReturn('mref');
-        $member->shouldReceive('getDisplayFilename')->andReturn('pub.rtf');
+        $member->expects('getMemberRef')->andReturn('mref');
+        $member->expects('getDisplayFilename')->andReturn('pub.rtf');
 
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
-        $link->shouldReceive('getExpiresAt')->withNoArgs()->andReturn('2026-08-01T00:00:00+00:00');
-        $link->shouldReceive('getGateMode')->andReturn('none');
-        $link->shouldReceive('getDocuments')->andReturn(new ArrayCollection([$member]));
-        $link->shouldReceive('getSourceContext')->andReturn('publication:1');
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
+        $link->expects('getExpiresAt')->withNoArgs()->andReturn('2026-08-01T00:00:00+00:00');
+        $link->expects('getGateMode')->andReturn('none');
+        $link->expects('getDocuments')->andReturn(new ArrayCollection([$member]));
+        $link->expects('getSourceContext')->andReturn('publication:1');
 
         $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->once()->andReturn($link);
         $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
-        $this->mockedSmServices['FileUploader']->shouldReceive('supportsPresignedUrls')->andReturn(true);
+        $this->mockedSmServices['FileUploader']->expects('supportsPresignedUrls')->andReturn(true);
 
         $result = $this->sut->handleQuery(ResolveQry::create(['token' => 'tok']));
 
@@ -95,8 +95,8 @@ final class ResolveTest extends QueryHandlerTestCase
     public function testExpiredLinkFailsSecure(): void
     {
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('-1 hour'));
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('-1 hour'));
 
         $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->once()->andReturn($link);
 

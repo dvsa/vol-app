@@ -30,7 +30,7 @@ final class SelfserveIssuedPermitsSummaryTest extends QueryHandlerTestCase
             'row3',
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchSelfserveIssuedPermitsSummary')
+        $this->repoMap['IrhpApplication']->expects('fetchSelfserveIssuedPermitsSummary')
             ->with($organisationId)
             ->andReturn($rows);
 

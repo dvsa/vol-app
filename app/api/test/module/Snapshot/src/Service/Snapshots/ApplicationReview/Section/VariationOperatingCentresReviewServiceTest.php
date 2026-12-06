@@ -49,7 +49,7 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -94,7 +94,7 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
         ];
 
         // Expectations
-        $expectedTaService->shouldReceive('getConfigFromData')
+        $expectedTaService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('TOTAL_AUTH_CONFIG');
 
@@ -161,21 +161,21 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
         ];
 
         // Expectations
-        $expectedTaService->shouldReceive('getConfigFromData')
+        $expectedTaService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('TOTAL_AUTH_CONFIG');
 
-        $expectedOcService->shouldReceive('getConfigFromData')
+        $expectedOcService->expects('getConfigFromData')
             ->with(['action' => 'A', 'foo' => 'bar'])
             ->andReturn('foobar')
             ->shouldReceive('getConfigFromData')
-            ->with(['action' => 'A', 'foo' => 'bar1'])
+            ->with(['action' => 'A', 'foo' => 'bar1'])->once()
             ->andReturn('foobar1')
             ->shouldReceive('getConfigFromData')
-            ->with(['action' => 'U', 'foo' => 'cake'])
+            ->with(['action' => 'U', 'foo' => 'cake'])->once()
             ->andReturn('foocake')
             ->shouldReceive('getConfigFromData')
-            ->with(['action' => 'D', 'foo' => 'blah'])
+            ->with(['action' => 'D', 'foo' => 'blah'])->once()
             ->andReturn('fooblah');
 
         $this->assertEquals($expected, $this->sut->getConfigFromData($data));

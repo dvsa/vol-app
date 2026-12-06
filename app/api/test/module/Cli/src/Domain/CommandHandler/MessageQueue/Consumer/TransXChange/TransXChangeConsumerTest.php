@@ -93,7 +93,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
     {
         $this->setupMocks();
 
-        $this->mockedSmServices[Queue::class]->shouldReceive('fetchMessages')->andReturn([]);
+        $this->mockedSmServices[Queue::class]->expects('fetchMessages')->andReturn([]);
 
         $command = TransXChangeConsumerCmd::create([]);
         $response = $this->sut->handleCommand($command);
@@ -130,22 +130,22 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->times(20 /* Two batches of 10 messages*/);
 
         $busRegistration = m::mock(BusRegEntity::class);
-        $busRegistration->shouldReceive('getId')->andReturn(1);
+        $busRegistration->shouldReceive('getId')->times(24)->andReturn(1);
         $busRegistration->shouldReceive('getRegNo')->andReturn(1);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getId')->andReturn(1);
-        $busRegistration->shouldReceive('getLicence')->andReturn($licence);
+        $licence->shouldReceive('getId')->times(20)->andReturn(1);
+        $busRegistration->shouldReceive('getLicence')->times(20)->andReturn($licence);
 
         $createdBy = m::mock(UserEntity::class);
         $createdBy->expects('getId')->times(20)->andReturn(1);
         $busRegistration->expects('getCreatedBy')->times(20)->andReturn($createdBy);
 
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmission->shouldReceive('getBusReg')->andReturn($busRegistration);
+        $ebsrSubmission->shouldReceive('getBusReg')->times(20)->andReturn($busRegistration);
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->times(20)
             ->andReturn($ebsrSubmission);
 
         $this->expectedSideEffect(
@@ -196,22 +196,22 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->times(20 /* Two batches of 10 messages*/);
 
         $busRegistration = m::mock(BusRegEntity::class);
-        $busRegistration->shouldReceive('getId')->andReturn(1);
+        $busRegistration->shouldReceive('getId')->times(24)->andReturn(1);
         $busRegistration->shouldReceive('getRegNo')->andReturn(1);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getId')->andReturn(1);
-        $busRegistration->shouldReceive('getLicence')->andReturn($licence);
+        $licence->shouldReceive('getId')->times(20)->andReturn(1);
+        $busRegistration->shouldReceive('getLicence')->times(20)->andReturn($licence);
 
         $createdBy = m::mock(UserEntity::class);
-        $createdBy->shouldReceive('getId')->andReturn(1);
-        $busRegistration->shouldReceive('getCreatedBy')->andReturn($createdBy);
+        $createdBy->shouldReceive('getId')->times(20)->andReturn(1);
+        $busRegistration->shouldReceive('getCreatedBy')->times(20)->andReturn($createdBy);
 
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmission->shouldReceive('getBusReg')->andReturn($busRegistration);
+        $ebsrSubmission->shouldReceive('getBusReg')->times(20)->andReturn($busRegistration);
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->times(20)
             ->andReturn($ebsrSubmission);
 
         $this->expectedSideEffect(
@@ -251,7 +251,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->once();
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->andThrow(NotFoundException::class);
 
         $command = TransXChangeConsumerCmd::create([]);
@@ -276,10 +276,10 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->expects('changeMessageVisibility');
 
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmission->shouldReceive('getBusReg')->andReturn(null);
+        $ebsrSubmission->expects('getBusReg')->andReturn(null);
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->andReturn($ebsrSubmission);
 
         $command = TransXChangeConsumerCmd::create([]);
@@ -388,15 +388,15 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         ]);
 
         $this->xmlValidator = m::mock(Xsd::class);
-        $this->xmlValidator->shouldReceive('setXsd')->andReturnSelf();
+        $this->xmlValidator->expects('setXsd')->andReturnSelf();
         $this->xmlValidator->shouldReceive('isValid')->andReturn(true);
 
         $filterPluginManager = m::mock(FilterPluginManager::class);
-        $filterPluginManager->shouldReceive('get')->with(ParseXmlString::class)->andReturn($this->xmlParser);
-        $filterPluginManager->shouldReceive('get')->with(MapXmlFile::class)->andReturn($this->xmlFilter);
+        $filterPluginManager->expects('get')->with(ParseXmlString::class)->andReturn($this->xmlParser);
+        $filterPluginManager->expects('get')->with(MapXmlFile::class)->andReturn($this->xmlFilter);
 
         $validatorManager = m::mock(ValidatorPluginManager::class);
-        $validatorManager->shouldReceive('get')->with(Xsd::class)->andReturn($this->xmlValidator);
+        $validatorManager->expects('get')->with(Xsd::class)->andReturn($this->xmlValidator);
 
         $this->config['ebsr']['max_messages_per_run'] = $maxMessages;
 
@@ -416,7 +416,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 
         foreach ($this->repoMap as $alias => $service) {
             $this->repoManager
-                ->shouldReceive('get')
+                ->expects('get')
                 ->with($alias)
                 ->andReturn($service);
         }
@@ -440,7 +440,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             'SessionToken' => 'session_token',
         ];
 
-        m::mock('overload:\Aws\Sts\StsClient')->shouldReceive('AssumeRole')->andReturn($stsAssumeRoleResult);
+        m::mock('overload:\Aws\Sts\StsClient')->expects('AssumeRole')->andReturn($stsAssumeRoleResult);
         m::mock('overload:\Aws\Sqs\SqsClient');
         $this->s3Client = m::mock('overload:\Aws\S3\S3Client');
         $this->s3Client->shouldReceive('getObject')->andReturn(new \Aws\Result(['Body' => '']));

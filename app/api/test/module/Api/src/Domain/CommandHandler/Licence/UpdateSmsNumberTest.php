@@ -33,7 +33,7 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
     private function licenceWith(ContactDetails $cd): Licence
     {
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($cd);
+        $licence->expects('getCorrespondenceCd')->andReturn($cd);
         return $licence;
     }
 
@@ -44,7 +44,7 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
         $cd = new ContactDetails(new RefData(ContactDetails::CONTACT_TYPE_CORRESPONDENCE_ADDRESS));
         $licence = $this->licenceWith($cd);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturn($licence);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturn($licence);
         $this->repoMap['PhoneContact']->shouldReceive('save')->once()
             ->with(m::on(function (PhoneContact $pc) use ($cd) {
                 return $pc->getPhoneNumber() === '+447700900123'
@@ -70,7 +70,7 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
         $cd->getPhoneContacts()->add($existing);
         $licence = $this->licenceWith($cd);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturn($licence);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturn($licence);
         $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($existing);
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->once()
@@ -98,7 +98,7 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
         $cd->getPhoneContacts()->add($older);
         $cd->getPhoneContacts()->add($newer);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturn($this->licenceWith($cd));
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturn($this->licenceWith($cd));
         $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($newer);
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')->once();
 
@@ -118,7 +118,7 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
         $existing->setContactDetails($cd);
         $cd->getPhoneContacts()->add($existing);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturn($this->licenceWith($cd));
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturn($this->licenceWith($cd));
         $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($existing);
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')->never();
 
@@ -129,7 +129,7 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
     {
         $command = Cmd::create(['id' => 7, 'smsNumber' => '01632 960001']);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)
             ->andReturn(m::mock(Licence::class));
         $this->repoMap['PhoneContact']->shouldReceive('save')->never();
 
@@ -147,9 +147,9 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 7, 'smsNumber' => '07700900123']);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getCorrespondenceCd')->andReturnNull();
-        $licence->shouldReceive('getId')->andReturn(7);
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturn($licence);
+        $licence->expects('getCorrespondenceCd')->andReturnNull();
+        $licence->expects('getId')->andReturn(7);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturn($licence);
         $this->repoMap['PhoneContact']->shouldReceive('save')->never();
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')->never();
 

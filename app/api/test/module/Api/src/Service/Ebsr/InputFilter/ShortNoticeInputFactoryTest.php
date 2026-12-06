@@ -19,8 +19,8 @@ final class ShortNoticeInputFactoryTest extends TestCase
         $mockValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
-        $mockSl->shouldReceive('get')->with('ValidatorManager')->andReturnSelf();
+        $mockSl->expects('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('ValidatorManager')->andReturnSelf();
 
         $mockSl->shouldReceive('get')->with(MissingSection::class)->once()->andReturn($mockValidator);
         $mockSl->shouldReceive('get')->with(MissingReason::class)->once()->andReturn($mockValidator);
@@ -46,7 +46,7 @@ final class ShortNoticeInputFactoryTest extends TestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('config')->andReturn($config);
 
         $sut = new ShortNoticeInputFactory();
         $service = $sut->__invoke($mockSl, Input::class);

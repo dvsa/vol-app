@@ -29,7 +29,7 @@ final class NoOfPermitsAnswerClearerTest extends MockeryTestCase
             ->ordered();
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 

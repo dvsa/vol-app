@@ -69,7 +69,7 @@ final class UpdateTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->getLicenceFromApplication();
-        $licence->shouldReceive('getId')->andReturn(123);
+        $licence->expects('getId')->andReturn(123);
 
         $dto = Cmd::create($data);
 
@@ -102,10 +102,10 @@ final class UpdateTest extends AbstractHandlerTestCase
         $licence = m::mock(Licence::class);
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence')->andReturn($licence)->getMock();
+        $application->expects('getLicence')->andReturn($licence)->getMock();
 
         $mockApplicationRepo = $this->mockRepo('Application');
-        $mockApplicationRepo->shouldReceive('fetchById')->with(222)->andReturn($application)->getMock();
+        $mockApplicationRepo->expects('fetchById')->with(222)->andReturn($application)->getMock();
 
         return $licence;
     }
@@ -115,7 +115,7 @@ final class UpdateTest extends AbstractHandlerTestCase
         $workshop = m::mock(Workshop::class);
 
         $mockWorkshopRepo = $this->mockRepo('Workshop');
-        $mockWorkshopRepo->shouldReceive('fetchById')->with(111)->andReturn($workshop);
+        $mockWorkshopRepo->expects('fetchById')->with(111)->andReturn($workshop);
 
         return [$workshop];
     }

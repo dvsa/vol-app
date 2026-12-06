@@ -56,7 +56,7 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
         $this->formControlStrategy = m::mock(FormControlStrategyInterface::class);
 
         $this->supplementedApplicationStep = m::mock(SupplementedApplicationStep::class);
-        $this->supplementedApplicationStep->shouldReceive('getFormControlStrategy')
+        $this->supplementedApplicationStep->expects('getFormControlStrategy')
             ->withNoArgs()
             ->andReturn($this->formControlStrategy);
 
@@ -91,11 +91,11 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Answer summary provider does not support entity type entityType');
 
-        $this->qaEntity->shouldReceive('getCamelCaseEntityName')
+        $this->qaEntity->expects('getCamelCaseEntityName')
             ->withNoArgs()
             ->andReturn('entityType');
 
-        $this->answerSummaryProvider->shouldReceive('supports')
+        $this->answerSummaryProvider->expects('supports')
             ->with($this->qaEntity)
             ->andReturn(false);
 
@@ -132,7 +132,7 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
             ->andReturn($questionSlug);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getQuestion')
+        $applicationStepEntity->expects('getQuestion')
             ->withNoArgs()
             ->andReturn($questionEntity);
 
@@ -145,13 +145,13 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
             ->once()
             ->andReturn($qaContext);
 
-        $this->answerSummaryProvider->shouldReceive('getTemplateName')
+        $this->answerSummaryProvider->expects('getTemplateName')
             ->withNoArgs()
             ->andReturn($templateName);
-        $this->answerSummaryProvider->shouldReceive('getTemplateVariables')
+        $this->answerSummaryProvider->expects('getTemplateVariables')
             ->with($qaContext, $element, $isSnapshot)
             ->andReturn($templateVariables);
-        $this->answerSummaryProvider->shouldReceive('supports')
+        $this->answerSummaryProvider->expects('supports')
             ->with($this->qaEntity)
             ->andReturn(true);
         $this->answerSummaryProvider->shouldReceive('shouldIncludeSlug')
@@ -165,18 +165,18 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
 
-        $this->formControlStrategy->shouldReceive('getQuestionText')
+        $this->formControlStrategy->expects('getQuestionText')
             ->with($qaContext)
             ->andReturn($questionText);
-        $this->formControlStrategy->shouldReceive('getElement')
+        $this->formControlStrategy->expects('getElement')
             ->with($elementGeneratorContext)
             ->andReturn($element);
 
-        $this->elementGeneratorContextGenerator->shouldReceive('generate')
+        $this->elementGeneratorContextGenerator->expects('generate')
             ->with($qaContext, ElementContainer::ANSWERS_SUMMARY)
             ->andReturn($elementGeneratorContext);
 
-        $this->supplementedApplicationStep->shouldReceive('getApplicationStep')
+        $this->supplementedApplicationStep->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStepEntity);
 

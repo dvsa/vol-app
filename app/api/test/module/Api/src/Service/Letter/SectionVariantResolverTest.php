@@ -279,7 +279,7 @@ class SectionVariantResolverTest extends TestCase
         $second = $this->section([$this->variant()], 'second');
 
         $letterType = m::mock(LetterType::class)->makePartial();
-        $letterType->shouldReceive('getLetterTypeSections')->andReturn(new ArrayCollection([
+        $letterType->expects('getLetterTypeSections')->andReturn(new ArrayCollection([
             $this->typeSection($first, 0, true),
             $this->typeSection($second, 1, false),
         ]));
@@ -296,7 +296,7 @@ class SectionVariantResolverTest extends TestCase
     public function testALetterTypeWithNoSectionsYieldsNoCandidates(): void
     {
         $letterType = m::mock(LetterType::class)->makePartial();
-        $letterType->shouldReceive('getLetterTypeSections')->andReturn(new ArrayCollection([]));
+        $letterType->expects('getLetterTypeSections')->andReturn(new ArrayCollection([]));
 
         $this->assertSame([], SectionCandidate::listFromLetterType($letterType));
     }
@@ -304,9 +304,9 @@ class SectionVariantResolverTest extends TestCase
     private function typeSection(LetterSection $section, int $displayOrder, bool $isRequired): LetterTypeSection
     {
         $typeSection = m::mock(LetterTypeSection::class)->makePartial();
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-        $typeSection->shouldReceive('getDisplayOrder')->andReturn($displayOrder);
-        $typeSection->shouldReceive('getIsRequired')->andReturn($isRequired);
+        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getDisplayOrder')->andReturn($displayOrder);
+        $typeSection->expects('getIsRequired')->andReturn($isRequired);
 
         return $typeSection;
     }

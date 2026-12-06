@@ -38,7 +38,7 @@ final class AnnualTestHistoryTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')
+        $this->repoMap['Cases']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockCase);
 

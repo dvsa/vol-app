@@ -67,7 +67,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchIsEnabled')
+            ->expects('fetchIsEnabled')
             ->with($toggle)
             ->andReturn($toggleValue === '1');
 

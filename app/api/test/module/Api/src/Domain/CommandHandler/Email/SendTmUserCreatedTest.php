@@ -71,7 +71,7 @@ final class SendTmUserCreatedTest extends AbstractCommandHandlerTestCase
         $user->setLoginId($loginId);
         $user->setContactDetails($contactDetails);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 

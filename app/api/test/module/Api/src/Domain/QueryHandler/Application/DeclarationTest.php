@@ -81,7 +81,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication);
 
@@ -152,7 +152,7 @@ final class DeclarationTest extends QueryHandlerTestCase
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
         $mockApplication->shouldReceive('getId')->twice()->andReturn(111);
         $mockApplication->shouldReceive('getVariationCompletion')->once()->andReturn('foo');
-        $mockApplication->shouldReceive('getDigitalSignature')->with()->atLeast(1)->andReturn($mockDigitalSignature);
+        $mockApplication->shouldReceive('getDigitalSignature')->with()->times(4)->atLeast(1)->andReturn($mockDigitalSignature);
 
         $mockFee = m::mock()
             ->shouldReceive('getGrossAmount')
@@ -160,7 +160,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication);
 
@@ -259,7 +259,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication)
             ->shouldReceive('getRefdataReference')
@@ -393,7 +393,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication)
             ->shouldReceive('getRefdataReference')
@@ -506,7 +506,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication)
             ->shouldReceive('getRefdataReference')
@@ -590,33 +590,33 @@ final class DeclarationTest extends QueryHandlerTestCase
     {
         // Addresses completed before sms_number_capture went on, no SMS number yet
         $this->isExternal = true;
-        $this->toggleService->shouldReceive('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn(true);
+        $this->toggleService->expects('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn(true);
 
         $query = Qry::create(['id' => 7]);
 
         $correspondenceCd = m::mock(ContactDetails::class);
-        $correspondenceCd->shouldReceive('getPhoneContacts')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
+        $correspondenceCd->expects('getPhoneContacts')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($correspondenceCd);
+        $licence->expects('getCorrespondenceCd')->andReturn($correspondenceCd);
         $completion = m::mock(ApplicationCompletion::class);
-        $completion->shouldReceive('getAddressesStatus')->andReturn(ApplicationCompletion::STATUS_COMPLETE);
+        $completion->expects('getAddressesStatus')->andReturn(ApplicationCompletion::STATUS_COMPLETE);
 
         $application = m::mock(ApplicationEntity::class)->shouldIgnoreMissing();
-        $application->shouldReceive('isVariation')->andReturn(false);
-        $application->shouldReceive('getStatus')
+        $application->expects('isVariation')->andReturn(false);
+        $application->expects('getStatus')
             ->andReturn(new RefDataEntity(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED));
-        $application->shouldReceive('getApplicationCompletion')->andReturn($completion);
-        $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('canHaveInterimLicence')->andReturn(false);
-        $application->shouldReceive('serialize')->andReturn([
+        $application->expects('getApplicationCompletion')->andReturn($completion);
+        $application->expects('getLicence')->andReturn($licence);
+        $application->expects('canHaveInterimLicence')->andReturn(false);
+        $application->shouldReceive('serialize')->twice()->andReturn([
             'applicationCompletion' => ['addressesStatus' => ApplicationCompletion::STATUS_COMPLETE, 'peopleStatus' => 2],
         ]);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
-        $this->repoMap['SystemParameter']->shouldReceive('fetchValue')->andReturn(false);
-        $this->mockedSmServices['FeesHelperService']->shouldReceive('getTotalOutstandingFeeAmountForApplication')->andReturn(0);
-        $this->mockedSmServices['SectionAccessService']->shouldReceive('getAccessibleSections')->andReturn([]);
-        $this->mockedSmServices['Review\ApplicationUndertakings']->shouldReceive('getMarkup')->andReturn('markup');
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['SystemParameter']->expects('fetchValue')->andReturn(false);
+        $this->mockedSmServices['FeesHelperService']->expects('getTotalOutstandingFeeAmountForApplication')->andReturn(0);
+        $this->mockedSmServices['SectionAccessService']->expects('getAccessibleSections')->andReturn([]);
+        $this->mockedSmServices['Review\ApplicationUndertakings']->expects('getMarkup')->andReturn('markup');
 
         $data = $this->sut->handleQuery($query)->serialize();
 

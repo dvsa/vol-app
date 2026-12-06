@@ -30,7 +30,7 @@ final class SelfserveApplicationsSummaryTest extends QueryHandlerTestCase
             'row3',
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchSelfserveApplicationsSummary')
+        $this->repoMap['IrhpApplication']->expects('fetchSelfserveApplicationsSummary')
             ->with($organisationId)
             ->andReturn($rows);
 

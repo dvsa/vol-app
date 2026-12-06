@@ -34,38 +34,38 @@ final class EcmtApplicationFeeCommandCreatorTest extends MockeryTestCase
         $feeTypeId = 1003;
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getLicence->getId')
             ->withNoArgs()
             ->andReturn($licenceId);
-        $irhpApplication->shouldReceive('getApplicationFeeProductReference')
+        $irhpApplication->expects('getApplicationFeeProductReference')
             ->withNoArgs()
             ->andReturn(FeeTypeEntity::FEE_TYPE_ECMT_APP_PRODUCT_REF);
 
         $currentDateTime = m::mock(DateTime::class);
-        $currentDateTime->shouldReceive('format')
+        $currentDateTime->expects('format')
             ->with('Y-m-d')
             ->andReturn($currentDateFormatted);
 
         $feeType = m::mock(FeeTypeEntity::class);
-        $feeType->shouldReceive('getId')
+        $feeType->expects('getId')
             ->withNoArgs()
             ->andReturn($feeTypeId);
-        $feeType->shouldReceive('getDescription')
+        $feeType->expects('getDescription')
             ->withNoArgs()
             ->andReturn($feeTypeDescription);
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with(FeeTypeEntity::FEE_TYPE_ECMT_APP_PRODUCT_REF)
             ->andReturn($feeType);
 
         $createFeeCommand = CreateFeeCmd::create([]);
 
         $commandCreator = m::mock(CommandCreator::class);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(
                 CreateFeeCmd::class,
                 [
@@ -81,7 +81,7 @@ final class EcmtApplicationFeeCommandCreatorTest extends MockeryTestCase
             ->andReturn($createFeeCommand);
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
-        $currentDateTimeFactory->shouldReceive('create')
+        $currentDateTimeFactory->expects('create')
             ->withNoArgs()
             ->andReturn($currentDateTime);
 

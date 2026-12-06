@@ -34,7 +34,7 @@ final class OppositionListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->times(2)->andReturn('foo');
 
-        $this->repoMap['Opposition']->shouldReceive('fetchList')
+        $this->repoMap['Opposition']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult, clone $mockResult]);
 

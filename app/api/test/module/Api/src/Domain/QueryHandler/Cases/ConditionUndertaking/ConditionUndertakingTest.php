@@ -36,7 +36,7 @@ final class ConditionUndertakingTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('fetchUsingCaseId')
+        $this->repoMap['ConditionUndertaking']->expects('fetchUsingCaseId')
             ->with($query)
             ->andReturn($mockResult);
 

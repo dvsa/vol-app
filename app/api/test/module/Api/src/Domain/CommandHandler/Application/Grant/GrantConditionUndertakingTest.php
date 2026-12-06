@@ -62,7 +62,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setConditionUndertakings(new ArrayCollection());
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -107,7 +107,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
         $application->setConditionUndertakings($cuRecords);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -174,7 +174,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
         $application->setConditionUndertakings($cuRecords);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -237,7 +237,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
         $application->setConditionUndertakings($cuRecords);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

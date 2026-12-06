@@ -65,11 +65,11 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
         $applicationStep1 = m::mock(ApplicationStep::class);
 
         $qaContext1 = m::mock(QaContext::class);
-        $qaContext1->shouldReceive('isApplicationStepEnabled')
+        $qaContext1->expects('isApplicationStepEnabled')
             ->withNoArgs()
             ->andReturnTrue();
 
-        $this->mockedSmServices['QaContextFactory']->shouldReceive('create')
+        $this->mockedSmServices['QaContextFactory']->expects('create')
             ->with($applicationStep1, $irhpApplication)
             ->andReturn($qaContext1);
 
@@ -81,19 +81,19 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $supplementedApplicationStep1 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep1->shouldReceive('getFormControlStrategy')
+        $supplementedApplicationStep1->expects('getFormControlStrategy')
             ->andReturn($formControlStrategy1);
-        $supplementedApplicationStep1->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep1->expects('getApplicationStep')
             ->andReturn($applicationStep1);
 
         $applicationStep2 = m::mock(ApplicationStep::class);
 
         $qaContext2 = m::mock(QaContext::class);
-        $qaContext2->shouldReceive('isApplicationStepEnabled')
+        $qaContext2->expects('isApplicationStepEnabled')
             ->withNoArgs()
             ->andReturnTrue();
 
-        $this->mockedSmServices['QaContextFactory']->shouldReceive('create')
+        $this->mockedSmServices['QaContextFactory']->expects('create')
             ->with($applicationStep2, $irhpApplication)
             ->andReturn($qaContext2);
 
@@ -105,24 +105,24 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $supplementedApplicationStep2 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep2->shouldReceive('getFormControlStrategy')
+        $supplementedApplicationStep2->expects('getFormControlStrategy')
             ->andReturn($formControlStrategy2);
-        $supplementedApplicationStep2->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep2->expects('getApplicationStep')
             ->andReturn($applicationStep2);
 
         $applicationStep3 = m::mock(ApplicationStep::class);
 
         $qaContext3 = m::mock(QaContext::class);
-        $qaContext3->shouldReceive('isApplicationStepEnabled')
+        $qaContext3->expects('isApplicationStepEnabled')
             ->withNoArgs()
             ->andReturnFalse();
 
-        $this->mockedSmServices['QaContextFactory']->shouldReceive('create')
+        $this->mockedSmServices['QaContextFactory']->expects('create')
             ->with($applicationStep3, $irhpApplication)
             ->andReturn($qaContext3);
 
         $supplementedApplicationStep3 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep3->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep3->expects('getApplicationStep')
             ->andReturn($applicationStep3);
 
         $supplementedApplicationSteps = [
@@ -132,10 +132,10 @@ final class SubmitApplicationPathTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
-            ->with($command)
+            ->with($command)->twice()
             ->andReturn($irhpApplication);
 
-        $this->mockedSmServices['QaSupplementedApplicationStepsProvider']->shouldReceive('get')
+        $this->mockedSmServices['QaSupplementedApplicationStepsProvider']->expects('get')
             ->with($irhpApplication)
             ->andReturn($supplementedApplicationSteps);
 

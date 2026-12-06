@@ -41,12 +41,12 @@ final class FilteredTranslateableTextGeneratorTest extends MockeryTestCase
         $filteredTranslateableText = m::mock(FilteredTranslateableText::class);
 
         $filteredTranslateableTextFactory = m::mock(FilteredTranslateableTextFactory::class);
-        $filteredTranslateableTextFactory->shouldReceive('create')
+        $filteredTranslateableTextFactory->expects('create')
             ->with($optionFilter, $translateableText)
             ->andReturn($filteredTranslateableText);
 
         $translateableTextGenerator = m::mock(TranslateableTextGenerator::class);
-        $translateableTextGenerator->shouldReceive('generate')
+        $translateableTextGenerator->expects('generate')
             ->with($optionTranslateableText)
             ->andReturn($translateableText);
 

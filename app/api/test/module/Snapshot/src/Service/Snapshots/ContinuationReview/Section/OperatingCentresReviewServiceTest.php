@@ -29,7 +29,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -161,17 +161,17 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
     private function createLicenceOperatingCentre(string $addressLine1, string $town, int $vehicles, int $trailers): m\MockInterface
     {
         return m::mock()
-            ->shouldReceive('getOperatingCentre')
+            ->expects('getOperatingCentre')
             ->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getAddress')
+                    ->expects('getAddress')
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getAddressLine1')
+                            ->expects('getAddressLine1')
                             ->andReturn($addressLine1)
                             ->withNoArgs()
-                            ->shouldReceive('getTown')
+                            ->shouldReceive('getTown')->once()
                             ->andReturn($town)
                             ->withNoArgs()
                             ->getMock()
@@ -179,7 +179,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
                     ->withNoArgs()
                     ->getMock()
             )
-            ->shouldReceive('getNoOfVehiclesRequired')
+            ->shouldReceive('getNoOfVehiclesRequired')->once()
             ->andReturn($vehicles)
             ->withNoArgs()
             ->shouldReceive('getNoOfTrailersRequired')
@@ -194,20 +194,20 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
         $continuationDetail = new ContinuationDetail();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getTotAuthVehicles')
+            ->expects('getTotAuthVehicles')
             ->withNoArgs()
             ->andReturn(8)
             ->shouldReceive('getTotAuthHgvVehicles')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn(5)
             ->shouldReceive('getTotAuthLgvVehicles')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn(3)
             ->shouldReceive('getTotAuthTrailers')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn(2)
             ->shouldReceive('getApplicableAuthProperties')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($applicableAuthProperties)
             ->getMock();
 

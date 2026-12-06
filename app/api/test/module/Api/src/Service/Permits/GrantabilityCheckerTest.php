@@ -47,10 +47,10 @@ final class GrantabilityCheckerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTrueFalse')]
     public function testIsGrantableEmissionsCategories(mixed $isGrantable): void
     {
-        $this->irhpApplication->shouldReceive('getAllocationMode')
+        $this->irhpApplication->expects('getAllocationMode')
             ->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_EMISSIONS_CATEGORIES);
-        $this->irhpApplication->shouldReceive('getBusinessProcess')
+        $this->irhpApplication->expects('getBusinessProcess')
             ->withNoArgs()
             ->andReturn(new RefData(RefData::BUSINESS_PROCESS_APGG));
 
@@ -68,10 +68,10 @@ final class GrantabilityCheckerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTrueFalse')]
     public function testIsGrantableCandidatePermits(mixed $isGrantable): void
     {
-        $this->irhpApplication->shouldReceive('getAllocationMode')
+        $this->irhpApplication->expects('getAllocationMode')
             ->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_CANDIDATE_PERMITS);
-        $this->irhpApplication->shouldReceive('getBusinessProcess')
+        $this->irhpApplication->expects('getBusinessProcess')
             ->withNoArgs()
             ->andReturn(new RefData(RefData::BUSINESS_PROCESS_APGG));
 
@@ -95,7 +95,7 @@ final class GrantabilityCheckerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpExceptionUnsupportedBusinessProcess')]
     public function testExceptionUnsupportedBusinessProcess(mixed $businessProcess): void
     {
-        $this->irhpApplication->shouldReceive('getBusinessProcess')
+        $this->irhpApplication->expects('getBusinessProcess')
             ->withNoArgs()
             ->andReturn(new RefData($businessProcess));
 
@@ -118,10 +118,10 @@ final class GrantabilityCheckerTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Unable to grant application due to unsupported allocation mode');
 
-        $this->irhpApplication->shouldReceive('getAllocationMode')
+        $this->irhpApplication->expects('getAllocationMode')
             ->withNoArgs()
             ->andReturn($allocationMode);
-        $this->irhpApplication->shouldReceive('getBusinessProcess')
+        $this->irhpApplication->expects('getBusinessProcess')
             ->withNoArgs()
             ->andReturn(new RefData(RefData::BUSINESS_PROCESS_APGG));
 

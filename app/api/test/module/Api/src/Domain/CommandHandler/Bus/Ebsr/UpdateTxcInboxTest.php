@@ -43,10 +43,10 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
         $user = m::mock();
         $mockLocalAuthority = m::mock(\Dvsa\Olcs\Api\Entity\Bus\LocalAuthority::class)->makePartial();
 
-        $mockLocalAuthority->shouldReceive('getId')
+        $mockLocalAuthority->expects('getId')
             ->andReturn($localAuthorityId);
 
-        $user->shouldReceive('getLocalAuthority')
+        $user->expects('getLocalAuthority')
             ->andReturn($mockLocalAuthority);
 
         $this->mockedSmServices[AuthorizationService::class]
@@ -67,7 +67,7 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getId')
             ->andReturn($id);
 
-        $this->repoMap['TxcInbox']->shouldReceive('fetchByIdsForLocalAuthority')
+        $this->repoMap['TxcInbox']->expects('fetchByIdsForLocalAuthority')
             ->with($command->getIds(), $localAuthorityId, Query::HYDRATE_OBJECT)
             ->andReturn([$txcInbox])
             ->shouldReceive('save')
@@ -88,7 +88,7 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock();
 
-        $user->shouldReceive('getLocalAuthority')
+        $user->expects('getLocalAuthority')
             ->andReturnNull();
 
         $this->mockedSmServices[AuthorizationService::class]

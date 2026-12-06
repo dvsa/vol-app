@@ -163,7 +163,7 @@ final class PublicationLinkTest extends RepositoryTestCase
     public function testFetchIneligiblePublicationLinks(): void
     {
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('getId')->andReturn(1);
+        $publication->expects('getId')->andReturn(1);
 
         $qb = $this->createRealQb()->willReturn(['RESULT']);
 

@@ -34,7 +34,7 @@ final class VariationBusinessDetailsReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -45,7 +45,7 @@ final class VariationBusinessDetailsReviewServiceTest extends MockeryTestCase
     {
         $data = [];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-review-business-details-change')
             ->andReturn('variation-review-business-details-change-translated');
 

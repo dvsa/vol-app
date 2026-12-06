@@ -35,7 +35,7 @@ final class GetTest extends QueryHandlerTestCase
             ['trafficAreaEnforcementAreas' => ['enforcementArea']]
         )->once()->andReturn(['SERIALIZED']);
 
-        $this->repoMap['TrafficArea']->shouldReceive('fetchUsingId')->with($query)->andReturn($trafficArea);
+        $this->repoMap['TrafficArea']->expects('fetchUsingId')->with($query)->andReturn($trafficArea);
 
         $result = $this->sut->handleQuery($query);
 

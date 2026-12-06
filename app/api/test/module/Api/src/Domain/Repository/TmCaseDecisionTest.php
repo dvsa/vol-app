@@ -29,7 +29,7 @@ final class TmCaseDecisionTest extends RepositoryTestCase
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn($results);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getCase')->andReturn(24);
+        $query->expects('getCase')->andReturn(24);
 
         $this->assertSame($expected, $this->sut->fetchLatestUsingCase($query, Query::HYDRATE_OBJECT));
 

@@ -197,7 +197,7 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
     protected function expectConstraintsQuery(mixed $constraints): void
     {
         $mockStatement = m::mock(PDOStatement::class);
-        $this->mockPdo->shouldReceive('prepare')
+        $this->mockPdo->expects('prepare')
             ->with(
                 "
             SELECT
@@ -221,12 +221,12 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
             ->andReturn($mockStatement);
 
         $mockStatement
-            ->shouldReceive('execute')
+            ->expects('execute')
             ->with(['schema' => 'DUMMY-DB-NAME'])
             ->ordered();
 
         $mockStatement
-            ->shouldReceive('fetchAll')
+            ->expects('fetchAll')
             ->with(PDO::FETCH_ASSOC)
             ->andReturn(
                 $constraints

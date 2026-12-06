@@ -38,11 +38,11 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
         $this->application = m::mock($this->entityClass);
 
         $this->command = m::mock(CommandInterface::class);
-        $this->command->shouldReceive('getId')
+        $this->command->expects('getId')
             ->withNoArgs()
             ->andReturn($this->applicationId);
 
-        $this->repoMap[$this->applicationRepoServiceName]->shouldReceive('fetchById')
+        $this->repoMap[$this->applicationRepoServiceName]->expects('fetchById')
             ->with($this->applicationId)
             ->andReturn($this->application);
 
@@ -89,7 +89,7 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
 
         $irhpCandidatePermits = new ArrayCollection([$irhpCandidatePermit1, $irhpCandidatePermit2]);
 
-        $this->application->shouldReceive('canBeRevivedFromUnsuccessful')
+        $this->application->expects('canBeRevivedFromUnsuccessful')
             ->withNoArgs()
             ->andReturnTrue();
         $this->application->shouldReceive('getFirstIrhpPermitApplication->getIrhpCandidatePermits')
@@ -125,7 +125,7 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
         $this->expectException(ForbiddenException::class);
         $this->expectExceptionMessage('Application cannot be revived from unsuccessful');
 
-        $this->application->shouldReceive('canBeRevivedFromUnsuccessful')
+        $this->application->expects('canBeRevivedFromUnsuccessful')
             ->withNoArgs()
             ->andReturnFalse();
 

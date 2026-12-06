@@ -65,7 +65,7 @@ final class BusRegSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULTS']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getContext')->andReturn($context);
+        $query->expects('getContext')->andReturn($context);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchDistinctList($query));
 
@@ -78,7 +78,7 @@ final class BusRegSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULTS']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getContext')->andReturn($context);
+        $query->expects('getContext')->andReturn($context);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchDistinctList($query, 1));
 
@@ -98,7 +98,7 @@ final class BusRegSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULTS']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getContext')->andReturn($context);
+        $query->expects('getContext')->andReturn($context);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchDistinctList($query, null, 1));
 

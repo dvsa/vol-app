@@ -37,13 +37,13 @@ final class BilateralIpaAnswersSummaryRowsAdderTest extends MockeryTestCase
             ->once();
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('getPeriodNameKey')
+        $irhpPermitStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($periodNameKey)
             ->shouldReceive('getCountry->getId')
             ->withNoArgs()
             ->andReturn($countryId);
-        $irhpPermitStock->shouldReceive('getBilateralAnswerSummaryLabelKey')
+        $irhpPermitStock->expects('getBilateralAnswerSummaryLabelKey')
             ->with($isMultiStock)
             ->andReturn($answerSummaryLabelKey);
 

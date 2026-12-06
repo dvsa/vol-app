@@ -72,7 +72,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock(TeamEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn(1)
             ->shouldReceive('setTeam')
             ->with($this->references[TeamEntity::class][1])
@@ -93,7 +93,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn([$mockTeamPrinter])
             ->shouldReceive('fetchById')
-            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT, 2)
+            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT, 2)->once()
             ->andReturn($mockTeamPrinter)
             ->shouldReceive('save')
             ->with($mockTeamPrinter)
@@ -121,7 +121,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock(TeamEntity::class)
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(1)
             ->shouldReceive('setTeam')
             ->with($this->references[TeamEntity::class][1])
@@ -142,7 +142,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn([])
             ->shouldReceive('fetchById')
-            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT, 2)
+            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT, 2)->once()
             ->andReturn($mockTeamPrinter)
             ->shouldReceive('save')
             ->with($mockTeamPrinter)
@@ -172,7 +172,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(2)
             ->getMock();
 

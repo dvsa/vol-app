@@ -47,9 +47,9 @@ final class PublishTest extends AbstractCommandHandlerTestCase
         $application->setId(2409);
         $application->setIsVariation(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($command)->andReturn($application);
 
-        $this->mockedSmServices['ApplicationPublishValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationPublishValidationService']->expects('validate')->with($application)
             ->andReturn([]);
         $application->shouldReceive('getTrafficArea->getId')->with()->once()->andReturn('TA');
 
@@ -81,9 +81,9 @@ final class PublishTest extends AbstractCommandHandlerTestCase
         $application->setId(2409);
         $application->setIsVariation(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($command)->andReturn($application);
 
-        $this->mockedSmServices['ApplicationPublishValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationPublishValidationService']->expects('validate')->with($application)
             ->andReturn(['ERROR']);
 
         try {

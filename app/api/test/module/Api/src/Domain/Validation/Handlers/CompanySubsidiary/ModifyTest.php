@@ -59,7 +59,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->$provider();
-        $licence->shouldReceive('getId')->andReturn(123);
+        $licence->expects('getId')->andReturn(123);
 
         $dto = Qry::create($data);
 
@@ -78,7 +78,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->$provider();
-        $licence->shouldReceive('getId')->andReturn(123);
+        $licence->expects('getId')->andReturn(123);
 
         $dto = Qry::create($data);
 
@@ -100,13 +100,13 @@ final class ModifyTest extends AbstractHandlerTestCase
         $dto = Qry::create($data);
 
         $licence = $this->$provider();
-        $licence->shouldReceive('getId')->andReturn(123);
+        $licence->expects('getId')->andReturn(123);
 
         $companySubsidiary = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\CompanySubsidiary::class);
-        $companySubsidiary->shouldReceive('getLicence')->andReturn($licence);
+        $companySubsidiary->expects('getLicence')->andReturn($licence);
 
         $mockCsRepo = $this->mockRepo('CompanySubsidiary');
-        $mockCsRepo->shouldReceive('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
+        $mockCsRepo->expects('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
 
         $this->setIsValid('canAccessCompanySubsidiary', [111], true);
         $this->setIsValid('canAccessLicence', [123], true);
@@ -126,15 +126,15 @@ final class ModifyTest extends AbstractHandlerTestCase
         $dto = Qry::create($data);
 
         $lic = $this->$provider();
-        $lic->shouldReceive('getId')->andReturn(123);
+        $lic->expects('getId')->andReturn(123);
 
         $licence = m::mock(Licence::class);
 
         $companySubsidiary = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\CompanySubsidiary::class);
-        $companySubsidiary->shouldReceive('getLicence')->andReturn($licence);
+        $companySubsidiary->expects('getLicence')->andReturn($licence);
 
         $mockCsRepo = $this->mockRepo('CompanySubsidiary');
-        $mockCsRepo->shouldReceive('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
+        $mockCsRepo->expects('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
 
         $this->setIsValid('canAccessCompanySubsidiary', [111], true);
         $this->setIsValid('canAccessLicence', [123], true);

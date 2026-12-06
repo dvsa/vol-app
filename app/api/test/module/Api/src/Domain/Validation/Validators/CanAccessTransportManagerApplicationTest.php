@@ -34,7 +34,7 @@ final class CanAccessTransportManagerApplicationTest extends AbstractValidatorsT
         $entity->shouldReceive('getTransportManager')->with()->once()->andReturn('TM');
 
         $repo = $this->mockRepo('TransportManagerApplication');
-        $repo->shouldReceive('fetchById')->with(212)->andReturn($entity);
+        $repo->expects('fetchById')->with(212)->andReturn($entity);
 
         $user = $this->mockUser();
         $user->shouldReceive('getTransportManager')->with()->once()->andReturn('TM');
@@ -48,7 +48,7 @@ final class CanAccessTransportManagerApplicationTest extends AbstractValidatorsT
         $entity->shouldReceive('getTransportManager')->with()->once()->andReturn('TM');
 
         $repo = $this->mockRepo('TransportManagerApplication');
-        $repo->shouldReceive('fetchById')->with(212)->andReturn($entity);
+        $repo->expects('fetchById')->with(212)->andReturn($entity);
 
         $user = $this->mockUser();
         $user->shouldReceive('getTransportManager')->with()->once()->andReturn('TM DIFFERENT');

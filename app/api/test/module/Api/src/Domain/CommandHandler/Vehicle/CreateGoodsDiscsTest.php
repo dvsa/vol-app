@@ -62,7 +62,7 @@ final class CreateGoodsDiscsTest extends AbstractCommandHandlerTestCase
         $saved = [];
 
         $this->repoMap['GoodsDisc']->shouldReceive('save')
-            ->with(m::type(GoodsDisc::class))
+            ->with(m::type(GoodsDisc::class))->times(3)
             ->andReturnUsing(
                 function (GoodsDisc $gd) use (&$saved) {
                     $saved[] = $gd;

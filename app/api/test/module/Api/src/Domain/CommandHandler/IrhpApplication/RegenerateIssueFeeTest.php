@@ -36,12 +36,12 @@ final class RegenerateIssueFeeTest extends AbstractCommandHandlerTestCase
 
         $existingFee1Id = 78;
         $existingFee1 = m::mock(Fee::class);
-        $existingFee1->shouldReceive('getId')
+        $existingFee1->expects('getId')
             ->andReturn($existingFee1Id);
 
         $existingFee2Id = 79;
         $existingFee2 = m::mock(Fee::class);
-        $existingFee2->shouldReceive('getId')
+        $existingFee2->expects('getId')
             ->andReturn($existingFee2Id);
 
         $existingFees = [$existingFee1, $existingFee2];
@@ -53,14 +53,14 @@ final class RegenerateIssueFeeTest extends AbstractCommandHandlerTestCase
         $product1FeeTypeFixedValue = 23;
 
         $product1FeeType = m::mock(FeeType::class);
-        $product1FeeType->shouldReceive('getId')
+        $product1FeeType->expects('getId')
             ->andReturn($product1FeeTypeId);
-        $product1FeeType->shouldReceive('getDescription')
+        $product1FeeType->expects('getDescription')
             ->andReturn($product1FeeTypeDescription);
-        $product1FeeType->shouldReceive('getFixedValue')
+        $product1FeeType->expects('getFixedValue')
             ->andReturn($product1FeeTypeFixedValue);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($product1Reference)
             ->andReturn($product1FeeType);
 
@@ -71,14 +71,14 @@ final class RegenerateIssueFeeTest extends AbstractCommandHandlerTestCase
         $product2FeeTypeFixedValue = 35;
 
         $product2FeeType = m::mock(FeeType::class);
-        $product2FeeType->shouldReceive('getId')
+        $product2FeeType->expects('getId')
             ->andReturn($product2FeeTypeId);
-        $product2FeeType->shouldReceive('getDescription')
+        $product2FeeType->expects('getDescription')
             ->andReturn($product2FeeTypeDescription);
-        $product2FeeType->shouldReceive('getFixedValue')
+        $product2FeeType->expects('getFixedValue')
             ->andReturn($product2FeeTypeFixedValue);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($product2Reference)
             ->andReturn($product2FeeType);
 
@@ -90,21 +90,21 @@ final class RegenerateIssueFeeTest extends AbstractCommandHandlerTestCase
         $irhpApplication = m::mock(IrhpApplication::class);
         $irhpApplication->shouldReceive('getId')
             ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('canCreateOrReplaceIssueFee')
+        $irhpApplication->expects('canCreateOrReplaceIssueFee')
             ->andReturn(true);
-        $irhpApplication->shouldReceive('getOutstandingIssueFees')
+        $irhpApplication->expects('getOutstandingIssueFees')
             ->andReturn($existingFees);
         $irhpApplication->shouldReceive('getLicence->getId')
             ->andReturn($licenceId);
-        $irhpApplication->shouldReceive('getIssueFeeProductRefsAndQuantities')
+        $irhpApplication->expects('getIssueFeeProductRefsAndQuantities')
             ->andReturn($productRefsAndQuantities);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $this->expectedSideEffect(
@@ -168,15 +168,15 @@ final class RegenerateIssueFeeTest extends AbstractCommandHandlerTestCase
         $irhpApplication = m::mock(IrhpApplication::class);
         $irhpApplication->shouldReceive('getId')
             ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('canCreateOrReplaceIssueFee')
+        $irhpApplication->expects('canCreateOrReplaceIssueFee')
             ->andReturn(false);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $this->sut->handleCommand($command);

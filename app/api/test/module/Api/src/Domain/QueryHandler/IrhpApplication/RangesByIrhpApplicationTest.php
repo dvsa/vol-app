@@ -59,7 +59,7 @@ final class RangesByIrhpApplicationTest extends QueryHandlerTestCase
             ->with($range2, 0)
             ->andReturn(22);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($query->getIrhpApplication())
             ->andReturn($irhpApplication);
 
@@ -112,7 +112,7 @@ final class RangesByIrhpApplicationTest extends QueryHandlerTestCase
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($query->getIrhpApplication())
             ->andReturn($irhpApplication);
 

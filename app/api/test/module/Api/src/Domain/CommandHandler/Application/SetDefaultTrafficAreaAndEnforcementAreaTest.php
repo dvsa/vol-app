@@ -80,7 +80,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -108,7 +108,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $application->setLicence($licence);
         $application->setNiFlag('Y');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -162,7 +162,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $application->setNiFlag('N');
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -196,14 +196,14 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $operatingCentre->shouldReceive('getAddress->getPostcode')
             ->andReturn('AB1 1BA');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
             ->with($application);
 
-        $this->repoMap['OperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['OperatingCentre']->expects('fetchById')
             ->with(222)
             ->andReturn($operatingCentre);
 
@@ -259,7 +259,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $application->setLicence($licence);
         $application->setNiFlag('N');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -325,11 +325,11 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $operatingCentre->shouldReceive('getAddress->getPostcode')
             ->andReturn('SW1A 1AA');
 
-        $this->repoMap['OperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['OperatingCentre']->expects('fetchById')
             ->with(222)
             ->andReturn($operatingCentre);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -368,11 +368,11 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $operatingCentre->shouldReceive('getAddress->getPostcode')
             ->andReturn('SW1A 1AA');
 
-        $this->repoMap['OperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['OperatingCentre']->expects('fetchById')
             ->with(222)
             ->andReturn($operatingCentre);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

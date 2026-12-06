@@ -81,20 +81,20 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
 
         $licenceEntity = m::mock(Licence::class);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')->andReturn($licenceEntity);
+        $this->repoMap['Licence']->expects('fetchById')->andReturn($licenceEntity);
 
         $licenceEntity->shouldReceive('getCreatedBy->getId')->andReturn(5);
         $licenceEntity->shouldReceive('getGoodsOrPsv->getId')->andReturn($data['goodsOrPsv']);
         $licenceEntity->shouldReceive('getLicenceType->getId')->andReturn($data['licType']);
-        $licenceEntity->shouldReceive('isNi')->andReturn($data['isNi']);
+        $licenceEntity->expects('isNi')->andReturn($data['isNi']);
 
         $surrenderEntity = m::mock(Surrender::class);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')->andReturn($licenceEntity);
-        $this->repoMap['Surrender']->shouldReceive('fetchOneByLicenceId')->andReturn($surrenderEntity);
+        $this->repoMap['Surrender']->expects('fetchOneByLicenceId')->andReturn($surrenderEntity);
 
-        $surrenderEntity->shouldReceive('getEcmsChecked')->andReturn(true);
-        $surrenderEntity->shouldReceive('getSignatureChecked')->andReturn(true);
+        $surrenderEntity->expects('getEcmsChecked')->andReturn(true);
+        $surrenderEntity->expects('getSignatureChecked')->andReturn(true);
 
         $this->expectedSideEffect(
             GenerateAndStore::class,
@@ -251,19 +251,19 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
 
         $licenceEntity = m::mock(Licence::class);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')->andReturn($licenceEntity);
+        $this->repoMap['Licence']->expects('fetchById')->andReturn($licenceEntity);
 
         $surrenderEntity = m::mock(Surrender::class);
 
-        $this->repoMap['Surrender']->shouldReceive('fetchOneByLicenceId')->andReturn($surrenderEntity);
+        $this->repoMap['Surrender']->expects('fetchOneByLicenceId')->andReturn($surrenderEntity);
 
-        $surrenderEntity->shouldReceive('getEcmsChecked')->andReturn(true);
-        $surrenderEntity->shouldReceive('getSignatureChecked')->andReturn(true);
+        $surrenderEntity->expects('getEcmsChecked')->andReturn(true);
+        $surrenderEntity->expects('getSignatureChecked')->andReturn(true);
 
         $licenceEntity->shouldReceive('getCreatedBy->getId')->andReturn(5);
         $licenceEntity->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_PSV);
         $licenceEntity->shouldReceive('getLicenceType->getId')->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $licenceEntity->shouldReceive('isNi')->andReturn(true);
+        $licenceEntity->expects('isNi')->andReturn(true);
 
         $this->expectException(ForbiddenException::class);
         $this->expectExceptionMessage('Licence type not surrenderable');
@@ -324,13 +324,13 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
 
         $licenceEntity = m::mock(Licence::class);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')->andReturn($licenceEntity);
+        $this->repoMap['Licence']->expects('fetchById')->andReturn($licenceEntity);
 
         $surrenderEntity = m::mock(Surrender::class);
 
-        $this->repoMap['Surrender']->shouldReceive('fetchOneByLicenceId')->andReturn($surrenderEntity);
+        $this->repoMap['Surrender']->expects('fetchOneByLicenceId')->andReturn($surrenderEntity);
 
-        $surrenderEntity->shouldReceive('getEcmsChecked')->andReturn($data['ecmsChecked']);
+        $surrenderEntity->expects('getEcmsChecked')->andReturn($data['ecmsChecked']);
         $surrenderEntity->shouldReceive('getSignatureChecked')->andReturn($data['signatureChecked']);
 
         $licenceEntity->shouldReceive('getCreatedBy->getId')->andReturn(5);

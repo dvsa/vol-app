@@ -41,10 +41,10 @@ final class NoOfPermitsMoroccoAnswerSaverTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStep::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
 
@@ -64,7 +64,7 @@ final class NoOfPermitsMoroccoAnswerSaverTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($bilateralRequired);
 
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData)
             ->andReturn($newPermitsRequired);
 

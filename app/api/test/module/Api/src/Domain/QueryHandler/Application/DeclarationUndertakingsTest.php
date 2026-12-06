@@ -38,7 +38,7 @@ final class DeclarationUndertakingsTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
-        $mockApplication->shouldReceive('isGoods')->andReturn(true);
+        $mockApplication->expects('isGoods')->andReturn(true);
 
         $data = [
             'foo' => 'bar',
@@ -49,11 +49,11 @@ final class DeclarationUndertakingsTest extends QueryHandlerTestCase
         $this->mockedSmServices['Review\ApplicationUndertakings']->shouldReceive('getMarkup')
             ->once()->with($data)->andReturn('markup');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication);
 
-        $mockApplication->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $mockApplication->shouldReceive('serialize')->twice()->andReturn(['foo' => 'bar']);
 
         $expected = [
             'foo' => 'bar',

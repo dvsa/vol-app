@@ -26,7 +26,7 @@ final class LicenceStatusRuleTest extends QueryHandlerTestCase
         $query = Query\LicenceStatusRule\LicenceStatusRule::create([]);
 
         $mockEntity = m::mock(QueryHandler\BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->with(
                 [
                     'licence' => [

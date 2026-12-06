@@ -58,7 +58,7 @@ final class ApplicationCountryUpdaterTest extends MockeryTestCase
 
     public function testUpdateIrhpPermitApplicationExists(): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitApplicationByStockCountryId')
+        $this->irhpApplication->expects('getIrhpPermitApplicationByStockCountryId')
             ->with(self::COUNTRY_ID)
             ->andReturn($this->irhpPermitApplication);
 
@@ -72,7 +72,7 @@ final class ApplicationCountryUpdaterTest extends MockeryTestCase
 
     public function testUpdateIrhpPermitApplicationNotFound(): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitApplicationByStockCountryId')
+        $this->irhpApplication->expects('getIrhpPermitApplicationByStockCountryId')
             ->with(self::COUNTRY_ID)
             ->andReturnNull();
 

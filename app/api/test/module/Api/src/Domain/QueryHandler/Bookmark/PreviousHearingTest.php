@@ -43,7 +43,7 @@ final class PreviousHearingTest extends QueryHandlerTestCase
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchPreviousHearing')
+        $this->repoMap['PiHearing']->expects('fetchPreviousHearing')
             ->with($pi, m::type(\DateTime::class))
             ->andReturn($entity);
 
@@ -58,7 +58,7 @@ final class PreviousHearingTest extends QueryHandlerTestCase
 
         $query = Qry::create(['pi' => $pi, 'hearingDate' => $hearingDate, 'bundle' => $bundle]);
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchPreviousHearing')
+        $this->repoMap['PiHearing']->expects('fetchPreviousHearing')
             ->with($pi, m::type(\DateTime::class))
             ->andReturn(null);
 

@@ -30,7 +30,7 @@ abstract class AbstractCallEntityMethodTestCase extends AbstractCommandHandlerTe
         $entityId = 43;
 
         $entity = m::mock($this->entityClass);
-        $entity->shouldReceive('getId')
+        $entity->expects('getId')
             ->withNoArgs()
             ->andReturn($entityId);
 

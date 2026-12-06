@@ -103,7 +103,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getTransaction->getReference')
             ->andReturn('payment_ref_1');
         $ft1
-            ->shouldReceive('getAmount')
+            ->expects('getAmount')
             ->andReturn('10.00');
 
         $ft2 = $this->mapReference(FeeTransactionEntity::class, 102);
@@ -111,7 +111,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getTransaction->getReference')
             ->andReturn('payment_ref_2');
         $ft2
-            ->shouldReceive('getAmount')
+            ->expects('getAmount')
             ->andReturn('5.00');
 
         $ft3 = $this->mapReference(FeeTransactionEntity::class, 103);
@@ -124,7 +124,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->mapReference(FeeEntity::class, $feeId);
         $fee->setFeeTransactions(new ArrayCollection([$ft1, $ft2, $ft3]));
-        $fee->shouldReceive('getFeeTransactionsForRefund')
+        $fee->expects('getFeeTransactionsForRefund')
             ->andReturn(new ArrayCollection([$ft1, $ft2, $ft3]));
         $fee->shouldReceive('getFeeType->getFeeType')->andReturn(new RefData(FeeType::FEE_TYPE_GRANT));
 

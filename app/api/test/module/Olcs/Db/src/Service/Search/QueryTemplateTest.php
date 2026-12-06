@@ -34,7 +34,7 @@ final class QueryTemplateTest extends m\Adapter\Phpunit\MockeryTestCase
             );
 
             $personSearchType = m::mock(Person::class);
-            $personSearchType->shouldReceive('getFilters')->andReturn([$transportManagerLicenceStatus]);
+            $personSearchType->expects('getFilters')->andReturn([$transportManagerLicenceStatus]);
 
             $searchTypes = [$personSearchType];
         }

@@ -75,11 +75,11 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with('ABC');
 
-        $this->repoMap['Document']->shouldReceive('fetchUsingId')
+        $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($document)
             ->shouldReceive('delete')
-            ->with($document);
+            ->with($document)->once();
 
         $correspondenceInbox1 = m::mock(CorrespondenceInboxEntity::class);
         $correspondenceInbox2 = m::mock(CorrespondenceInboxEntity::class);
@@ -138,18 +138,18 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         /** @var Entity $document */
         $document = m::mock(Entity::class)->makePartial();
         $document->setIdentifier('ABC');
-        $document->shouldReceive('getEbsrSubmission')->andReturn($ebsrSubmission);
+        $document->shouldReceive('getEbsrSubmission')->twice()->andReturn($ebsrSubmission);
         $document->setId($documentId);
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()
             ->with('ABC');
 
-        $this->repoMap['Document']->shouldReceive('fetchUsingId')
+        $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($document)
             ->shouldReceive('delete')
-            ->with($document);
+            ->with($document)->once();
 
         $this->repoMap['CorrespondenceInbox']->shouldReceive('fetchByDocumentId')
             ->with($documentId)
@@ -186,10 +186,10 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => $documentId, 'unlinkLicence' => true]);
 
         $user = m::mock(User::class);
-        $user->shouldReceive('getId')->andReturn($userId);
+        $user->expects('getId')->andReturn($userId);
 
         $createdByUser = m::mock(User::class);
-        $createdByUser->shouldReceive('getId')->andReturn($userId);
+        $createdByUser->expects('getId')->andReturn($userId);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('getIdentity->getUser')
@@ -198,7 +198,7 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $document = m::mock(Entity::class)->makePartial();
         $document->setIdentifier('ABC');
         $document->setId($documentId);
-        $document->shouldReceive('getCreatedBy')->andReturn($createdByUser);
+        $document->expects('getCreatedBy')->andReturn($createdByUser);
         $document->shouldReceive('setLicence')->with(null)->once();
         $document->shouldReceive('setApplication')->with(null)->once();
 
@@ -206,14 +206,14 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with('ABC');
 
-        $this->repoMap['Document']->shouldReceive('fetchUsingId')
+        $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($document)
             ->shouldReceive('save')
             ->with($document)
             ->once()
             ->shouldReceive('delete')
-            ->with($document);
+            ->with($document)->once();
 
         $this->repoMap['CorrespondenceInbox']->shouldReceive('fetchByDocumentId')
             ->with($documentId)
@@ -249,10 +249,10 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => $documentId, 'unlinkLicence' => true]);
 
         $user = m::mock(User::class);
-        $user->shouldReceive('getId')->andReturn($currentUserId);
+        $user->expects('getId')->andReturn($currentUserId);
 
         $createdByUser = m::mock(User::class);
-        $createdByUser->shouldReceive('getId')->andReturn($createdByUserId);
+        $createdByUser->expects('getId')->andReturn($createdByUserId);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('getIdentity->getUser')
@@ -261,17 +261,17 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $document = m::mock(Entity::class)->makePartial();
         $document->setIdentifier('ABC');
         $document->setId($documentId);
-        $document->shouldReceive('getCreatedBy')->andReturn($createdByUser);
+        $document->expects('getCreatedBy')->andReturn($createdByUser);
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()
             ->with('ABC');
 
-        $this->repoMap['Document']->shouldReceive('fetchUsingId')
+        $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($document)
             ->shouldReceive('delete')
-            ->with($document);
+            ->with($document)->once();
 
         $this->repoMap['CorrespondenceInbox']->shouldReceive('fetchByDocumentId')
             ->with($documentId)

@@ -28,7 +28,7 @@ final class VrmTest extends MockeryTestCase
         $expected = ['vrm' => $expectedResult];
 
         $mockTransferFilter = m::mock(TransferVrmFilter::class);
-        $mockTransferFilter->shouldReceive('filter')->with($initialValue)->andReturn($expectedResult);
+        $mockTransferFilter->expects('filter')->with($initialValue)->andReturn($expectedResult);
 
         $sut = new Vrm();
         $sut->setVrmFilter($mockTransferFilter);

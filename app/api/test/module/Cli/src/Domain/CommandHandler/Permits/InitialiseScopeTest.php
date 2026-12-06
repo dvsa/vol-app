@@ -72,7 +72,7 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             'meanDeviation' => 1.5
         ];
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->expects('handleQuery')
             ->with(m::type(DeviationDataQuery::class))
             ->andReturnUsing(function ($query) use ($deviationSourceValues, $deviationData) {
                 $this->assertEquals($deviationSourceValues, $query->getSourceValues());
@@ -89,17 +89,17 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchDeviationSourceValues')
+        $this->repoMap['IrhpApplication']->expects('fetchDeviationSourceValues')
             ->with($stockId)
             ->andReturn($deviationSourceValues);
 
         $candidatePermit1 = m::mock(IrhpCandidatePermit::class);
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId1)
             ->andReturn($candidatePermit1);
         $candidatePermit1->shouldReceive('prepareForScoring')
             ->once();
-        $candidatePermit1->shouldReceive('hasRandomizedScore')
+        $candidatePermit1->expects('hasRandomizedScore')
             ->andReturn(false);
         $candidatePermit1->shouldReceive('applyRandomizedScore')
             ->with($deviationData, $candidatePermit1LicNo)
@@ -114,12 +114,12 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $candidatePermit2 = m::mock(IrhpCandidatePermit::class);
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId2)
             ->andReturn($candidatePermit2);
         $candidatePermit2->shouldReceive('prepareForScoring')
             ->once();
-        $candidatePermit2->shouldReceive('hasRandomizedScore')
+        $candidatePermit2->expects('hasRandomizedScore')
             ->andReturn(true);
 
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('saveOnFlush')
@@ -129,12 +129,12 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $candidatePermit3 = m::mock(IrhpCandidatePermit::class);
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId3)
             ->andReturn($candidatePermit3);
         $candidatePermit3->shouldReceive('prepareForScoring')
             ->once();
-        $candidatePermit3->shouldReceive('hasRandomizedScore')
+        $candidatePermit3->expects('hasRandomizedScore')
             ->andReturn(false);
         $candidatePermit3->shouldReceive('applyRandomizedScore')
             ->with($deviationData, $candidatePermit3LicNo)
@@ -218,7 +218,7 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             'meanDeviation' => 2.5
         ];
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->expects('handleQuery')
             ->with(m::type(DeviationDataQuery::class))
             ->andReturnUsing(function ($query) use ($deviationSourceValues, $deviationData) {
                 $this->assertEquals($deviationSourceValues, $query->getSourceValues());
@@ -235,17 +235,17 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchDeviationSourceValues')
+        $this->repoMap['IrhpApplication']->expects('fetchDeviationSourceValues')
             ->with($stockId)
             ->andReturn($deviationSourceValues);
 
         $candidatePermit1 = m::mock(IrhpCandidatePermit::class);
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId1)
             ->andReturn($candidatePermit1);
         $candidatePermit1->shouldReceive('prepareForScoring')
             ->once();
-        $candidatePermit1->shouldReceive('hasRandomizedScore')
+        $candidatePermit1->expects('hasRandomizedScore')
             ->andReturn(false);
         $candidatePermit1->shouldReceive('applyRandomizedScore')
             ->with($deviationDataWithMeanDeviationOverride, $candidatePermit1LicNo)
@@ -260,12 +260,12 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $candidatePermit2 = m::mock(IrhpCandidatePermit::class);
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId2)
             ->andReturn($candidatePermit2);
         $candidatePermit2->shouldReceive('prepareForScoring')
             ->once();
-        $candidatePermit2->shouldReceive('hasRandomizedScore')
+        $candidatePermit2->expects('hasRandomizedScore')
             ->andReturn(true);
 
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('saveOnFlush')
@@ -275,12 +275,12 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $candidatePermit3 = m::mock(IrhpCandidatePermit::class);
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchById')
             ->with($candidatePermitId3)
             ->andReturn($candidatePermit3);
         $candidatePermit3->shouldReceive('prepareForScoring')
             ->once();
-        $candidatePermit3->shouldReceive('hasRandomizedScore')
+        $candidatePermit3->expects('hasRandomizedScore')
             ->andReturn(false);
         $candidatePermit3->shouldReceive('applyRandomizedScore')
             ->with($deviationDataWithMeanDeviationOverride, $candidatePermit3LicNo)

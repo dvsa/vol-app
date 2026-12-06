@@ -28,7 +28,7 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
 
         $this->mockRepo('IrhpApplication', IrhpApplicationRepo::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($this->query)
             ->andReturn($this->irhpApplication);
 

@@ -41,7 +41,7 @@ final class VariationTest extends QueryHandlerTestCase
                 ->shouldReceive('isGranted')->andReturn(false)->getMock(),
             \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture::class => new \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture(
                 m::mock(\Dvsa\Olcs\Api\Service\Toggle\ToggleService::class)
-                    ->shouldReceive('isEnabled')->andReturn(false)->getMock()
+                    ->expects('isEnabled')->andReturn(false)->getMock()
             ),
         ];
 
@@ -62,13 +62,13 @@ final class VariationTest extends QueryHandlerTestCase
             ->setId($applicationId)
             ->shouldReceive('getPublicationLinks')->with()->once()
                 ->andReturn(new \Doctrine\Common\Collections\ArrayCollection())
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->times(3)
             ->andReturn(
                 m::mock()
                     ->shouldReceive('getId')
                     ->andReturn(222)
                     ->once()
-                    ->shouldReceive('getOrganisation')->andReturn(
+                    ->shouldReceive('getOrganisation')->twice()->andReturn(
                         m::mock(OrganisationEntity::class)
                             ->shouldReceive('isMlh')
                             ->once()
@@ -83,17 +83,17 @@ final class VariationTest extends QueryHandlerTestCase
             ->shouldReceive('isSpecialRestricted')
             ->andReturn(false)
             ->once()
-            ->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+            ->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
         $application->setStatus(new \Dvsa\Olcs\Api\Entity\System\RefData()->setId('apsts_not_submitted'));
 
         $this->repoMap['SystemParameter']->shouldReceive('getDisableSelfServeCardPayments')->with()->once()
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
-        $this->repoMap['Note']->shouldReceive('fetchForOverview')
+        $this->repoMap['Note']->expects('fetchForOverview')
             ->with(222)
             ->andReturn('latest note');
 

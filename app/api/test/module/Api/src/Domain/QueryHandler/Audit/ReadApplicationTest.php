@@ -37,7 +37,7 @@ final class ReadApplicationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRecord = m::mock();
-        $mockRecord->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $mockRecord->expects('serialize')->andReturn(['foo' => 'bar']);
 
         $this->repoMap['ApplicationReadAudit']
             ->shouldReceive('disableSoftDeleteable')

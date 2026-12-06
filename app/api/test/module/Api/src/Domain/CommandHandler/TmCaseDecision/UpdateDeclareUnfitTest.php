@@ -71,11 +71,11 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $decision->setId(TmCaseDecisionEntity::DECISION_DECLARE_UNFIT);
 
         $task = m::mock(Task::class);
-        $task->shouldReceive('getActionDate')
+        $task->expects('getActionDate')
             ->andReturn('01-05-2005')
             ->shouldReceive('setActionDate')
-            ->with($data['unfitnessStartDate'])
-            ->shouldReceive('getId')
+            ->with($data['unfitnessStartDate'])->once()
+            ->shouldReceive('getId')->once()
             ->andReturn($taskId);
 
         $transportManager = m::mock(TransportManager::class)->makePartial();
@@ -107,7 +107,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
             ->with($case, $transportManager, SubCategory::TM_SUB_CATEGORY_DECLARED_UNFIT)
             ->andReturn($task)
             ->shouldReceive('save')
-            ->with($task);
+            ->with($task)->once();
 
         $this->repoMap['TmCaseDecision']->shouldReceive('save')
             ->once()

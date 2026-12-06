@@ -42,16 +42,16 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
         ];
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getDecodedOptionSource')
+        $applicationStepEntity->expects('getDecodedOptionSource')
             ->andReturn($this->options);
 
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $this->elementGeneratorContext->shouldReceive('getApplicationStepEntity')
+        $this->elementGeneratorContext->expects('getApplicationStepEntity')
             ->andReturn($applicationStepEntity);
 
-        $this->elementGeneratorContext->shouldReceive('getQaEntity')
+        $this->elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
 
@@ -97,7 +97,7 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
             ->with(RefData::JOURNEY_SINGLE, 'Single')
             ->once();
 
-        $this->optionListFactory->shouldReceive('create')
+        $this->optionListFactory->expects('create')
             ->with($this->optionFactory)
             ->andReturn($optionList);
 
@@ -105,11 +105,11 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
 
         $radio = m::mock(Radio::class);
 
-        $this->radioFactory->shouldReceive('create')
+        $this->radioFactory->expects('create')
             ->with($optionList, $notSelectedMessageTranslateableText, $this->answerValue)
             ->andReturn($radio);
 
-        $this->translateableTextGenerator->shouldReceive('generate')
+        $this->translateableTextGenerator->expects('generate')
             ->with($this->options['notSelectedMessage'])
             ->andReturn($notSelectedMessageTranslateableText);
 

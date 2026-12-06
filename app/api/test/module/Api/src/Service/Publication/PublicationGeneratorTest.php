@@ -90,9 +90,9 @@ final class PublicationGeneratorTest extends MockeryTestCase
 
         //  mock context manager
         $mockCtxClass = m::mock();
-        $mockCtxClass->shouldReceive('provide');
+        $mockCtxClass->expects('provide');
 
-        $this->mockCtxMngr->shouldReceive('get')->andReturn($mockCtxClass);
+        $this->mockCtxMngr->expects('get')->andReturn($mockCtxClass);
 
         //  expect
         $this->expectException(\Exception::class);

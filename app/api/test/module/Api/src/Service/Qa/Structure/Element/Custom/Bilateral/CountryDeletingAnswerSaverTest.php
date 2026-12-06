@@ -45,7 +45,7 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
         $this->applicationStep = m::mock(ApplicationStep::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
 
@@ -64,7 +64,7 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
 
     public function testSaveAnswerIsYes(): void
     {
-        $this->genericAnswerFetcher->shouldReceive('fetch')
+        $this->genericAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, self::POST_DATA)
             ->andReturn('Y');
 
@@ -81,7 +81,7 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
     {
         $clientReturnCode = 'RETURN_CODE';
 
-        $this->genericAnswerFetcher->shouldReceive('fetch')
+        $this->genericAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, self::POST_DATA)
             ->andReturn('N');
 

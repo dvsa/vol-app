@@ -77,19 +77,19 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $lic1 = m::mock(Licence::class);
         $lic1->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_VALID);
         $lic1->shouldReceive('getTrafficArea->getId')->andReturn('TA');
-        $lic1->shouldReceive('hasQueuedRevocation')->andReturn(false);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection());
-        $lic1->shouldReceive('isGoods')->andReturn(false);
+        $lic1->expects('hasQueuedRevocation')->andReturn(false);
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection());
+        $lic1->expects('isGoods')->andReturn(false);
         $organisation->addLicences($lic1);
 
         $ta = new TrafficArea();
         $ta->setId('TA')->setName('TA_NAME');
         $lic2 = m::mock(Licence::class);
         $lic2->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_VALID);
-        $lic2->shouldReceive('getTrafficArea')->andReturn($ta);
-        $lic2->shouldReceive('hasQueuedRevocation')->andReturn(false);
+        $lic2->shouldReceive('getTrafficArea')->twice()->andReturn($ta);
+        $lic2->expects('hasQueuedRevocation')->andReturn(false);
         $lic2->shouldReceive('getApplications')->andReturn(new ArrayCollection());
-        $lic2->shouldReceive('isGoods')->andReturn(true);
+        $lic2->expects('isGoods')->andReturn(true);
         $organisation->addLicences($lic2);
 
         $result = $this->sut->validateForSameTrafficAreas($application, 'TA');
@@ -111,13 +111,13 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $ta->setId('TA')->setName('TA_NAME');
         $lic2 = m::mock(Licence::class);
         $lic2->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_VALID);
-        $lic2->shouldReceive('getTrafficArea')->andReturn($ta);
-        $lic2->shouldReceive('hasQueuedRevocation')->andReturn(false);
+        $lic2->shouldReceive('getTrafficArea')->twice()->andReturn($ta);
+        $lic2->expects('hasQueuedRevocation')->andReturn(false);
         $lic2->shouldReceive('getApplications')->andReturn(new ArrayCollection());
         $lic2->shouldReceive('isGoods')->andReturn(false);
-        $lic2->shouldReceive('isPsv')->andReturn(true);
-        $lic2->shouldReceive('isSpecialRestricted')->andReturn(false);
-        $lic2->shouldReceive('isRestricted')->andReturn(false);
+        $lic2->expects('isPsv')->andReturn(true);
+        $lic2->expects('isSpecialRestricted')->andReturn(false);
+        $lic2->expects('isRestricted')->andReturn(false);
         $organisation->addLicences($lic2);
 
         $result = $this->sut->validateForSameTrafficAreas($application, 'TA');
@@ -139,13 +139,13 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $ta->setId('TA')->setName('TA_NAME');
         $lic2 = m::mock(Licence::class);
         $lic2->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_VALID);
-        $lic2->shouldReceive('getTrafficArea')->andReturn($ta);
-        $lic2->shouldReceive('hasQueuedRevocation')->andReturn(false);
+        $lic2->shouldReceive('getTrafficArea')->twice()->andReturn($ta);
+        $lic2->expects('hasQueuedRevocation')->andReturn(false);
         $lic2->shouldReceive('getApplications')->andReturn(new ArrayCollection());
         $lic2->shouldReceive('isGoods')->andReturn(false);
-        $lic2->shouldReceive('isPsv')->andReturn(true);
+        $lic2->expects('isPsv')->andReturn(true);
         $lic2->shouldReceive('isSpecialRestricted')->andReturn(false);
-        $lic2->shouldReceive('isRestricted')->andReturn(true);
+        $lic2->expects('isRestricted')->andReturn(true);
         $organisation->addLicences($lic2);
 
         $result = $this->sut->validateForSameTrafficAreas($application, 'TA');
@@ -168,12 +168,12 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $ta->setId('TA')->setName('TA_NAME');
         $lic2 = m::mock(Licence::class);
         $lic2->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_VALID);
-        $lic2->shouldReceive('getTrafficArea')->andReturn($ta);
-        $lic2->shouldReceive('hasQueuedRevocation')->andReturn(false);
+        $lic2->shouldReceive('getTrafficArea')->twice()->andReturn($ta);
+        $lic2->expects('hasQueuedRevocation')->andReturn(false);
         $lic2->shouldReceive('getApplications')->andReturn(new ArrayCollection());
         $lic2->shouldReceive('isGoods')->andReturn(false);
-        $lic2->shouldReceive('isPsv')->andReturn(true);
-        $lic2->shouldReceive('isSpecialRestricted')->andReturn(true);
+        $lic2->expects('isPsv')->andReturn(true);
+        $lic2->expects('isSpecialRestricted')->andReturn(true);
         $organisation->addLicences($lic2);
 
         $result = $this->sut->validateForSameTrafficAreas($application, 'TA');
@@ -197,15 +197,15 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
 
         $app1 = m::mock(Application::class);
         $app1->shouldReceive('getStatus->getId')->andReturn(Application::APPLICATION_STATUS_GRANTED);
-        $app1->shouldReceive('isNew')->andReturn(true);
-        $app1->shouldReceive('getTrafficArea')->andReturn($trafficArea);
+        $app1->expects('isNew')->andReturn(true);
+        $app1->shouldReceive('getTrafficArea')->times(3)->andReturn($trafficArea);
         $app1->shouldReceive('isGoods')->andReturn(false);
-        $app1->shouldReceive('isPsv')->andReturn(true);
-        $app1->shouldReceive('isSpecialRestricted')->andReturn(false);
+        $app1->expects('isPsv')->andReturn(true);
+        $app1->expects('isSpecialRestricted')->andReturn(false);
 
         $lic1 = m::mock(Licence::class);
         $lic1->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_REVOKED);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection([$app1]));
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection([$app1]));
         $organisation->addLicences($lic1);
 
         $result = $this->sut->validateForSameTrafficAreas($application, 'TA');
@@ -230,15 +230,15 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
 
         $app1 = m::mock(Application::class);
         $app1->shouldReceive('getStatus->getId')->andReturn(Application::APPLICATION_STATUS_GRANTED);
-        $app1->shouldReceive('isNew')->andReturn(true);
-        $app1->shouldReceive('getTrafficArea')->andReturn($trafficArea);
+        $app1->expects('isNew')->andReturn(true);
+        $app1->shouldReceive('getTrafficArea')->times(3)->andReturn($trafficArea);
         $app1->shouldReceive('isGoods')->andReturn(false);
-        $app1->shouldReceive('isPsv')->andReturn(true);
-        $app1->shouldReceive('isSpecialRestricted')->andReturn(true);
+        $app1->expects('isPsv')->andReturn(true);
+        $app1->expects('isSpecialRestricted')->andReturn(true);
 
         $lic1 = m::mock(Licence::class);
         $lic1->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_REVOKED);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection([$app1]));
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection([$app1]));
         $organisation->addLicences($lic1);
 
         $result = $this->sut->validateForSameTrafficAreas($application, 'TA');
@@ -261,9 +261,9 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $lic1->shouldReceive('getTrafficArea->getId')->andReturn('TA');
         $lic1->shouldReceive('getTrafficArea->getName')->andReturn('TA_NAME');
         $lic1->shouldReceive('hasQueuedRevocation')->andReturn(false);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection());
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection());
         $lic1->shouldReceive('isGoods')->andReturn(true);
-        $lic1->shouldReceive('getOrganisation')->andReturn($organisation);
+        $lic1->expects('getOrganisation')->andReturn($organisation);
         $organisation->addLicences($lic1);
 
         $application->setLicence($lic1);
@@ -319,8 +319,8 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $lic1->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_VALID);
         $lic1->shouldReceive('getTrafficArea->getId')->andReturn('TA');
         $lic1->shouldReceive('getTrafficArea->getName')->andReturn('TA_NAME');
-        $lic1->shouldReceive('hasQueuedRevocation')->andReturn(true);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection());
+        $lic1->expects('hasQueuedRevocation')->andReturn(true);
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection());
         $lic1->shouldReceive('isGoods')->andReturn(true);
         $lic1->shouldReceive('getOrganisation')->andReturn($organisation);
         $organisation->addLicences($lic1);
@@ -344,8 +344,8 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $lic1->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_VALID);
         $lic1->shouldReceive('getTrafficArea->getId')->andReturn('TA');
         $lic1->shouldReceive('getTrafficArea->getName')->andReturn('TA_NAME');
-        $lic1->shouldReceive('hasQueuedRevocation')->andReturn(false);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection());
+        $lic1->expects('hasQueuedRevocation')->andReturn(false);
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection());
         $lic1->shouldReceive('isGoods')->andReturn(true);
         $lic1->shouldReceive('getOrganisation')->andReturn($organisation);
         $organisation->addLicences($lic1);
@@ -371,19 +371,19 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
 
         $app1 = m::mock(Application::class);
         $app1->shouldReceive('getStatus->getId')->andReturn(Application::APPLICATION_STATUS_GRANTED);
-        $app1->shouldReceive('isNew')->andReturn(true);
-        $app1->shouldReceive('getTrafficArea')->andReturn($trafficArea);
-        $app1->shouldReceive('isGoods')->andReturn(false);
+        $app1->expects('isNew')->andReturn(true);
+        $app1->shouldReceive('getTrafficArea')->twice()->andReturn($trafficArea);
+        $app1->expects('isGoods')->andReturn(false);
 
         $app2 = m::mock(Application::class);
         $app2->shouldReceive('getStatus->getId')->andReturn(Application::APPLICATION_STATUS_GRANTED);
-        $app2->shouldReceive('isNew')->andReturn(true);
-        $app2->shouldReceive('getTrafficArea')->andReturn($trafficArea);
-        $app2->shouldReceive('isGoods')->andReturn(true);
+        $app2->expects('isNew')->andReturn(true);
+        $app2->shouldReceive('getTrafficArea')->times(3)->andReturn($trafficArea);
+        $app2->expects('isGoods')->andReturn(true);
 
         $lic1 = m::mock(Licence::class);
         $lic1->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_REVOKED);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection([$app1, $app2]));
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection([$app1, $app2]));
         $organisation->addLicences($lic1);
 
         $result = $this->sut->validateForSameTrafficAreas($application, 'TA');
@@ -410,11 +410,11 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $app1->shouldReceive('isNew')->andReturn(true);
         $app1->shouldReceive('getTrafficArea')->andReturn($trafficArea);
         $app1->shouldReceive('isGoods')->andReturn(true);
-        $app1->shouldReceive('getLicence')->andReturn($licence);
+        $app1->shouldReceive('getLicence')->times(3)->andReturn($licence);
 
         $lic1 = m::mock(Licence::class);
         $lic1->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_REVOKED);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection([$app1]));
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection([$app1]));
         $organisation->addLicences($lic1);
 
         $result = $this->sut->validateForSameTrafficAreas($app1, 'TA');
@@ -445,7 +445,7 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
 
         $lic1 = m::mock(Licence::class);
         $lic1->shouldReceive('getStatus->getId')->andReturn(Licence::LICENCE_STATUS_REVOKED);
-        $lic1->shouldReceive('getApplications')->andReturn(new ArrayCollection([$app1]));
+        $lic1->expects('getApplications')->andReturn(new ArrayCollection([$app1]));
         $organisation->addLicences($lic1);
         $organisation->addLicences($licence);
 

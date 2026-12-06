@@ -54,7 +54,7 @@ final class ReturnAllCommunityLicencesTest extends AbstractCommandHandlerTestCas
         $licence->expects('getId')->andReturn(608);
         $this->expectedLicenceCacheClear($licence);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(608)
             ->andReturn($licence);
 

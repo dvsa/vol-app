@@ -102,7 +102,7 @@ final class GrantIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')
+        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')->twice()
             ->andReturn($this->references[FeeTypeEntity::class][1]);
 
         $irfoPsvAuth = $this->generatePsvAuth($data);
@@ -110,11 +110,11 @@ final class GrantIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $feeType = new FeeTypeEntity();
         $fee = new FeeEntity($feeType, 0, $this->refData[FeeEntity::STATUS_PAID]);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->andReturn($irfoPsvAuth)
-            ->shouldReceive('save');
+            ->shouldReceive('save')->once();
 
-        $this->repoMap['Fee']->shouldReceive('fetchApplicationFeeByPsvAuthId')
+        $this->repoMap['Fee']->expects('fetchApplicationFeeByPsvAuthId')
             ->andReturn($fee);
 
         $result1 = new Result();
@@ -200,7 +200,7 @@ final class GrantIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')
+        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')->twice()
             ->andReturn($this->references[FeeTypeEntity::class][1]);
 
         $irfoPsvAuth = $this->generatePsvAuth($data);
@@ -209,11 +209,11 @@ final class GrantIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $fee = new FeeEntity($feeType, 100, $this->refData[FeeEntity::STATUS_PAID]);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->andReturn($irfoPsvAuth)
-            ->shouldReceive('save');
+            ->shouldReceive('save')->once();
 
-        $this->repoMap['Fee']->shouldReceive('fetchApplicationFeeByPsvAuthId')
+        $this->repoMap['Fee']->expects('fetchApplicationFeeByPsvAuthId')
             ->andReturn($fee);
 
         $result1 = new Result();
@@ -309,11 +309,11 @@ final class GrantIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $feeType = new FeeTypeEntity();
         $fee = new FeeEntity($feeType, 0, $this->refData[FeeEntity::STATUS_OUTSTANDING]);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save');
 
-        $this->repoMap['Fee']->shouldReceive('fetchApplicationFeeByPsvAuthId')
+        $this->repoMap['Fee']->expects('fetchApplicationFeeByPsvAuthId')
             ->andReturn($fee);
 
         $this->sut->handleCommand($command);

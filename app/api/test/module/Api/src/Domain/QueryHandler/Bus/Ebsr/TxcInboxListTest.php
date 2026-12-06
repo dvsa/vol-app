@@ -85,9 +85,9 @@ final class TxcInboxListTest extends QueryHandlerTestCase
 
         $mockResult = m::mock(TxcInboxEntity::class)->makePartial();
 
-        $this->repoMap['TxcInbox']->shouldReceive('fetchList')
+        $this->repoMap['TxcInbox']->expects('fetchList')
             ->andReturn([$mockResult])
-            ->shouldReceive('fetchCount')
+            ->shouldReceive('fetchCount')->once()
             ->andReturn(1);
 
         $result = $this->sut->handleQuery($query);

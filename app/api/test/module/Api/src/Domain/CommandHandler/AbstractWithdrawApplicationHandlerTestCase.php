@@ -76,8 +76,8 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             ->andReturn($emailCommand);
 
         $command = m::mock(WithdrawApplicationInterface::class);
-        $command->shouldReceive('getId')->andReturn($id);
-        $command->shouldReceive('getReason')->withNoArgs()->andReturn($withdrawReason);
+        $command->shouldReceive('getId')->twice()->andReturn($id);
+        $command->expects('getReason')->withNoArgs()->andReturn($withdrawReason);
 
         $fee1 = m::mock(Fee::class);
         $fee1->shouldReceive('getId')->once()->withNoArgs()->andReturn($feeId1);
@@ -137,13 +137,13 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             ->once()
             ->globally()
             ->ordered();
-        $application->shouldReceive('getAppWithdrawnEmailCommand')
+        $application->expects('getAppWithdrawnEmailCommand')
             ->with($withdrawReason)
             ->andReturnNull();
 
         $command = m::mock(WithdrawApplicationInterface::class);
-        $command->shouldReceive('getId')->andReturn($id);
-        $command->shouldReceive('getReason')->withNoArgs()->andReturn($withdrawReason);
+        $command->shouldReceive('getId')->twice()->andReturn($id);
+        $command->expects('getReason')->withNoArgs()->andReturn($withdrawReason);
 
         $fee1 = m::mock(Fee::class);
         $fee1->shouldReceive('getId')->once()->withNoArgs()->andReturn($feeId1);

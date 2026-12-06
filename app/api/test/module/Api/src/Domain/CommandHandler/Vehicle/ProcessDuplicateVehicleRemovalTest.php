@@ -149,7 +149,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
                 ]
             ]
         ];
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             'email-duplicate-vehicles-removal',
             $emailParams,
@@ -521,7 +521,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
                 ]
             ]
         ];
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             'email-duplicate-vehicles-removal',
             $emailParams,

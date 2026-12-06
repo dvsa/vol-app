@@ -70,7 +70,7 @@ final class DeleteApplicationLinksTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getApplication->isUnderConsideration')
             ->andReturn(false);
 
-        $oc->shouldReceive('getApplications')
+        $oc->shouldReceive('getApplications')->twice()
             ->andReturn([$aoc1, $aoc2]);
 
         $this->repoMap['ApplicationOperatingCentre']

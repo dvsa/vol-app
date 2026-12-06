@@ -47,7 +47,7 @@ final class ApiServiceFactoryTest extends TestCase
         ];
 
         $mockSl = $this->mockContainer($config, toggleEnabled: true);
-        $mockSl->shouldReceive('build')
+        $mockSl->expects('build')
             ->with(Provider::class, $config['cpms_api']['gateway']['oauth2'])
             ->andReturn(m::mock(Provider::class));
 
@@ -150,15 +150,15 @@ final class ApiServiceFactoryTest extends TestCase
         $mockAuth->shouldReceive('getIdentity->getUser->getId')->andReturn('2');
 
         $mockToggle = m::mock(ToggleService::class);
-        $mockToggle->shouldReceive('isEnabled')
+        $mockToggle->expects('isEnabled')
             ->with(FeatureToggle::CPMS_HYBRID_GATEWAY)
             ->andReturn($toggleEnabled);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config)
-            ->shouldReceive('get')->with(AuthorizationService::class)->andReturn($mockAuth)
-            ->shouldReceive('get')->with('Logger')->andReturn(new NullLogger())
-            ->shouldReceive('get')->with(ToggleService::class)->andReturn($mockToggle);
+        $mockSl->expects('get')->with('config')->andReturn($config)
+            ->shouldReceive('get')->with(AuthorizationService::class)->once()->andReturn($mockAuth)
+            ->shouldReceive('get')->with('Logger')->once()->andReturn(new NullLogger())
+            ->shouldReceive('get')->with(ToggleService::class)->once()->andReturn($mockToggle);
 
         return $mockSl;
     }

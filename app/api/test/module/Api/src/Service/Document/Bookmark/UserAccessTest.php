@@ -33,7 +33,7 @@ final class UserAccessTest extends MockeryTestCase
     public function testRenderWithUsers(): void
     {
         $mockTranslator = m::mock()
-            ->shouldReceive('translate')
+            ->shouldReceive('translate')->times(4)
             ->andReturnUsing(fn($text) => $text . '_translated')
             ->getMock();
 
@@ -48,7 +48,7 @@ final class UserAccessTest extends MockeryTestCase
             ->with('UserAccess')
             ->andReturn('userAccessSnippet')
             ->once()
-            ->shouldReceive('getTranslator')
+            ->shouldReceive('getTranslator')->times(4)
             ->andReturn($mockTranslator)
             ->getMock();
 
@@ -207,7 +207,7 @@ final class UserAccessTest extends MockeryTestCase
                     'SELF_SERVE_MESSAGE' => "You can log in and select 'Manage users' to amend the current users.",
                     'USERS_TABLE' => 'header|row1|row2|row3|row4|' . str_repeat('emptyrow|', 11)
                 ]
-            )
+            )->once()
             ->andReturn('UserAccessPageContent')
             ->getMock();
 
@@ -230,10 +230,10 @@ final class UserAccessTest extends MockeryTestCase
         $bookmark = m::mock(UserAccess::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods()
-            ->shouldReceive('getSnippet')
+            ->expects('getSnippet')
             ->with('UserAccess')
             ->andReturn('snippet')
-            ->shouldReceive('generateUserTable')
+            ->shouldReceive('generateUserTable')->once()
             ->andReturn('table')
             ->getMock();
 

@@ -61,7 +61,7 @@ final class AvailableBilateralTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchOpenBilateralStocksByCountry')
+        $this->repoMap['IrhpPermitStock']->expects('fetchOpenBilateralStocksByCountry')
             ->with($countryId, m::type(DateTime::class))
             ->andReturn($stocks);
 
@@ -75,10 +75,10 @@ final class AvailableBilateralTest extends QueryHandlerTestCase
             ->shouldReceive('getActiveApplicationPath->getApplicationSteps->first->getQuestion->getSlug')
             ->andReturn($stock2FirstStepSlug);
 
-        $this->repoMap['ApplicationPathGroup']->shouldReceive('fetchById')
+        $this->repoMap['ApplicationPathGroup']->expects('fetchById')
             ->with($stock1ApplicationPathGroupId)
             ->andReturn($stock1ApplicationPathGroup);
-        $this->repoMap['ApplicationPathGroup']->shouldReceive('fetchById')
+        $this->repoMap['ApplicationPathGroup']->expects('fetchById')
             ->with($stock2ApplicationPathGroupId)
             ->andReturn($stock2ApplicationPathGroup);
 

@@ -62,11 +62,11 @@ final class RemoveTest extends AbstractCommandHandlerTestCase
         $mockTransportManager = $this->expectedCacheClearFromUserCollection($mockTransportManager);
 
         $this->repoMap['TransportManager']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(1)
             ->andReturn(
                 $mockTransportManager
-            )->shouldReceive('save');
+            )->shouldReceive('save')->once();
 
         $result = $this->sut->handleCommand($command);
 

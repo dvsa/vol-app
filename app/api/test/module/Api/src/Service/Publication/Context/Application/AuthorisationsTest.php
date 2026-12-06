@@ -39,7 +39,7 @@ final class AuthorisationsTest extends MockeryTestCase
         $this->application = m::mock(Application::class);
 
         $this->publicationLink = m::mock(PublicationLink::class);
-        $this->publicationLink->shouldReceive('getApplication')
+        $this->publicationLink->expects('getApplication')
             ->withNoArgs()
             ->andReturn($this->application);
 
@@ -52,7 +52,7 @@ final class AuthorisationsTest extends MockeryTestCase
     public function testSetContextWhenTotAuthLgvVehiclesNumeric(mixed $totAuthLgvVehicles, mixed $expectedAuthorisationText): void
     {
         $this->application->shouldReceive('getTotAuthLgvVehicles')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($totAuthLgvVehicles);
 
         $this->assertSame(
@@ -72,7 +72,7 @@ final class AuthorisationsTest extends MockeryTestCase
 
     public function testDoNothingWhenTotAuthLgvVehiclesNull(): void
     {
-        $this->application->shouldReceive('getTotAuthLgvVehicles')
+        $this->application->expects('getTotAuthLgvVehicles')
             ->withNoArgs()
             ->andReturnNull();
 

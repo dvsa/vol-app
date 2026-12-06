@@ -34,7 +34,7 @@ final class BusinessDetailsTest extends QueryHandlerTestCase
     {
         $query = Qry::create(['id' => 111]);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchBusinessDetailsUsingId')
+        $this->repoMap['Organisation']->expects('fetchBusinessDetailsUsingId')
             ->with($query)
             ->andReturn(['id' => 111]);
 

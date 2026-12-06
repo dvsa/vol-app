@@ -40,7 +40,7 @@ final class ModifyListTest extends AbstractHandlerTestCase
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
         $dto->shouldReceive('getIds')->andReturn([111, 222]);
-        $dto->shouldReceive('getApplication')->andReturn(123);
+        $dto->expects('getApplication')->andReturn(123);
 
         $this->setIsValid('canAccessApplication', [123], $canAccessApplication);
         $this->setIsValid('canAccessLicenceVehicle', [111], $canAccess1);

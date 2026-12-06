@@ -63,15 +63,15 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
         $loc = m::mock(LicenceOperatingCentreEntity::class)->makePartial();
         $loc->setLicence($licence);
 
-        $loc->shouldReceive('serialize')
+        $loc->expects('serialize')
             ->with($this->expectedBundle)
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($loc);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -111,20 +111,20 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
         $loc = m::mock(LicenceOperatingCentreEntity::class)->makePartial();
         $loc->setLicence($licence);
 
-        $loc->shouldReceive('serialize')
+        $loc->expects('serialize')
             ->with($this->expectedBundle)
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($loc);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
         $mockedRole = m::mock(Role::class);
-        $mockedRole->shouldReceive('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
+        $mockedRole->expects('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
 
         $this->setAuthUser($mockedRole);
         $result = $this->sut->handleQuery($query);
@@ -148,8 +148,8 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
         } else {
             $role = new ArrayCollection([$role]);
         }
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn($role)->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn($role)->getMock()
         )->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn(

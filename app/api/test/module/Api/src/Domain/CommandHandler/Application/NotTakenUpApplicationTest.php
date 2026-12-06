@@ -70,7 +70,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $trafficArea->setId('TA');
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->times(3)
             ->andReturn(123)
             ->shouldReceive('getTrafficArea')->with()->once()->andReturn($trafficArea)
             ->getMock();
@@ -99,7 +99,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getCurrentInterimStatus')
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->once()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->times(3)
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
@@ -113,7 +113,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
                 ]
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -191,7 +191,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $trafficArea->setId('TA');
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->times(3)
             ->andReturn(123)
             ->shouldReceive('getTrafficArea')->with()->once()->andReturn($trafficArea)
             ->getMock();
@@ -220,7 +220,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getCurrentInterimStatus')
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->once()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->times(3)
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
@@ -234,7 +234,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
                 ]
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application)
             ->shouldReceive('save')

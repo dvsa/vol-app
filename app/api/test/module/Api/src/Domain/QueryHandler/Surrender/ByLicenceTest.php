@@ -35,18 +35,18 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $surrender = m::mock(Surrender::class);
         $surrender->shouldReceive('getLicence->getCorrespondenceCd->getAddress->getLastModifiedOn')->andReturn(new DateTime());
         $surrender->shouldReceive('getLicence->getLicenceType->getId')->andReturn('ltyp_si');
-        $this->repoMap['Surrender']->shouldReceive(
+        $this->repoMap['Surrender']->expects(
             'fetchOneByLicence'
         )->andReturn($surrender);
 
-        $this->repoMap['SystemParameter']->shouldReceive(
+        $this->repoMap['SystemParameter']->expects(
             'getDisableGdsVerifySignatures'
         )->andReturn(true);
 
-        $this->repoMap['GoodsDisc']->shouldReceive('countForLicence')->with($query->getId())
+        $this->repoMap['GoodsDisc']->expects('countForLicence')->with($query->getId())
             ->andReturn(9);
 
-        $this->repoMap['PsvDisc']->shouldReceive('countForLicence')->with($query->getId())
+        $this->repoMap['PsvDisc']->expects('countForLicence')->with($query->getId())
             ->andReturn(7);
 
         $expected = new Result(

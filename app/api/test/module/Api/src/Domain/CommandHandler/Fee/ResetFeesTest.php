@@ -62,11 +62,11 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
 
         $this->refData = [
             FeeEntity::STATUS_OUTSTANDING => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
+                ->expects('getDescription')
                 ->andReturn('Outstanding')
                 ->getMock(),
             FeeEntity::STATUS_CANCELLED => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
+                ->expects('getDescription')
                 ->andReturn('Cancelled')
                 ->getMock(),
         ];
@@ -82,8 +82,8 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
             'fees' => [$fee1, $fee2],
         ];
 
-        $fee1->shouldReceive('isBalancingFee')->andReturn(false);
-        $fee2->shouldReceive('isBalancingFee')->andReturn(true);
+        $fee1->expects('isBalancingFee')->andReturn(false);
+        $fee2->expects('isBalancingFee')->andReturn(true);
 
         $command = Cmd::create($data);
 

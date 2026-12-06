@@ -40,11 +40,11 @@ final class ApplicationBundleTest extends QueryHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('serialize')
+        $application->expects('serialize')
             ->with(['foo' => ['bar']])
             ->andReturn(['id' => 111]);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
@@ -67,7 +67,7 @@ final class ApplicationBundleTest extends QueryHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('serialize')
+        $application->expects('serialize')
             ->with(['foo' => ['bar']])
             ->andReturn(['id' => 111]);
 

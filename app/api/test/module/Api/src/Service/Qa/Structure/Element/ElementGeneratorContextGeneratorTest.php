@@ -28,7 +28,7 @@ final class ElementGeneratorContextGeneratorTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStep::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
 

@@ -40,14 +40,14 @@ final class LetterTest extends QueryHandlerTestCase
 
         /** @var Entity\Doc\DocTemplate $docTemplate */
         $docTemplate = m::mock(Entity\Doc\DocTemplate::class)->makePartial();
-        $docTemplate->shouldReceive('serialize')
+        $docTemplate->expects('serialize')
             ->with([])
             ->andReturn(['foo' => 'bar']);
 
         /** @var Entity\Doc\Document $document */
         $document = m::mock(Entity\Doc\Document::class)->makePartial();
         $document->setMetadata('{"details":{"documentTemplate":"1"}}');
-        $document->shouldReceive('serialize')
+        $document->expects('serialize')
             ->with(
                 [
                     'category',
@@ -56,11 +56,11 @@ final class LetterTest extends QueryHandlerTestCase
             )
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['Document']->shouldReceive('fetchUsingId')
+        $this->repoMap['Document']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($document);
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchById')
+        $this->repoMap['DocTemplate']->expects('fetchById')
             ->with(1)
             ->andReturn($docTemplate);
 

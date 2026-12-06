@@ -51,7 +51,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with('DocIdentifier');
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchUsingId')
+        $this->repoMap['DocTemplate']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($docTemplate)
             ->shouldReceive('delete')
@@ -91,7 +91,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $docTemplate->setDocument($document);
         $docTemplate->setId($docTemplateId);
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchUsingId')
+        $this->repoMap['DocTemplate']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($docTemplate)
             ->shouldReceive('delete')

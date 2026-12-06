@@ -43,14 +43,14 @@ final class ReadUserSelfserveTest extends MockeryTestCase
 
         $currentUser = m::mock(User::class)->makePartial();
         $currentUser->shouldReceive('getUserType')->andReturn($currentUserType);
-        $currentUser->shouldReceive('getOrganisationUsers')->andReturn(new ArrayCollection([$currentUserOrgUser]));
+        $currentUser->shouldReceive('getOrganisationUsers')->twice()->andReturn(new ArrayCollection([$currentUserOrgUser]));
 
         $userOrgUser = m::mock(OrganisationUser::class);
         $userOrgUser->shouldReceive('getOrganisation->getId')->andReturn($userEntityId);
 
         $user = m::mock(User::class)->makePartial();
         $user->shouldReceive('getUserType')->andReturn($userType);
-        $user->shouldReceive('getOrganisationUsers')->andReturn(new ArrayCollection([$userOrgUser]));
+        $user->shouldReceive('getOrganisationUsers')->twice()->andReturn(new ArrayCollection([$userOrgUser]));
 
         $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
 

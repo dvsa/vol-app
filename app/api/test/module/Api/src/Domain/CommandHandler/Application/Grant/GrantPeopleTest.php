@@ -63,7 +63,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setApplicationOrganisationPersons(new ArrayCollection());
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -97,7 +97,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
 
         $application = $this->createMockApplication($aops);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -166,7 +166,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
 
         $application = $this->createMockApplication($aops);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -187,7 +187,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             $orgPersonRecord
         ];
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchByOrgAndPerson')
+        $this->repoMap['OrganisationPerson']->expects('fetchByOrgAndPerson')
             ->with($org1, $person2)
             ->andReturn($orgPersonRecords)
             ->shouldReceive('save')
@@ -241,7 +241,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
         $aops->add($aop1);
         $application = $this->createMockApplication($aops);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -251,7 +251,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             $orgPersonRecord
         ];
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchByOrgAndPerson')
+        $this->repoMap['OrganisationPerson']->expects('fetchByOrgAndPerson')
             ->with($org1, $person2)
             ->andReturn($orgPersonRecords)
             ->shouldReceive('delete')

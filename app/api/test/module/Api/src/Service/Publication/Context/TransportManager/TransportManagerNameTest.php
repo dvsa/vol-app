@@ -32,7 +32,7 @@ Test the transport manager name filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $mockTitle = m::mock(RefData::class)->makePartial();
-        $mockTitle->shouldReceive('getDescription')->andReturn($title);
+        $mockTitle->expects('getDescription')->andReturn($title);
 
         $mockPerson = m::mock(PersonEntity::class);
         $mockPerson->shouldReceive('getTitle')->once()->andReturn($mockTitle);

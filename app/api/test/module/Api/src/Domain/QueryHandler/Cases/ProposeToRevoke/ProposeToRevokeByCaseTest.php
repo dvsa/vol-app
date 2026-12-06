@@ -46,12 +46,12 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
         $proposeToRevokeEntity = m::mock(ProposeToRevoke::class);
 
         $this->repoMap['ProposeToRevoke']
-            ->shouldReceive('fetchProposeToRevokeUsingCase')
+            ->expects('fetchProposeToRevokeUsingCase')
             ->with($query)
             ->andReturn($proposeToRevokeEntity);
 
         $proposeToRevokeEntity
-            ->shouldReceive('getSlaTargetDates')
+            ->expects('getSlaTargetDates')
             ->andReturn(
                 [
                     $this->createSlaTargetDate('dummySlaProperty1', 'DUMMY-SLA-VAL-1'),
@@ -60,7 +60,7 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
             );
 
         $proposeToRevokeEntity
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->with(
                 [
                     'presidingTc',
@@ -99,7 +99,7 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
             ->once();
 
         $this->repoMap['ProposeToRevoke']
-            ->shouldReceive('fetchProposeToRevokeUsingCase')
+            ->expects('fetchProposeToRevokeUsingCase')
             ->with($query)
             ->andReturn(null);
 
@@ -122,7 +122,7 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
     {
         $mock = m::mock(SlaTargetDate::class);
         $mock->shouldReceive('getSla->getField')->andReturn($name);
-        $mock->shouldReceive('getTargetDate')->andReturn($targetDate);
+        $mock->expects('getTargetDate')->andReturn($targetDate);
         return $mock;
     }
 }

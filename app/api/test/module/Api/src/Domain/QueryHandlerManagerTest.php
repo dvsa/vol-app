@@ -45,10 +45,10 @@ final class QueryHandlerManagerTest extends MockeryTestCase
 
         $mockService = m::mock(QueryHandlerInterface::class);
         $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
-        $mockService->shouldReceive('handleQuery')->with($query)->andReturn(['response']);
+        $mockService->expects('handleQuery')->with($query)->andReturn(['response']);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($query)->andReturn(true);
+        $mockValidator->expects('isValid')->with($query)->andReturn(true);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($query::class, $mockService);
@@ -66,10 +66,10 @@ final class QueryHandlerManagerTest extends MockeryTestCase
 
         $mockService = m::mock(QueryHandlerInterface::class);
         $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
-        $mockService->shouldReceive('handleQuery')->with($query)->andReturn($response);
+        $mockService->expects('handleQuery')->with($query)->andReturn($response);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($query)->andReturn(true);
+        $mockValidator->expects('isValid')->with($query)->andReturn(true);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($query::class, $mockService);
@@ -89,7 +89,7 @@ final class QueryHandlerManagerTest extends MockeryTestCase
         $mockService->shouldReceive('handleQuery')->never();
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($query)->andReturn(false);
+        $mockValidator->expects('isValid')->with($query)->andReturn(false);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($query::class, $mockService);

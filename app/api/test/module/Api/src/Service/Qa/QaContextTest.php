@@ -51,7 +51,7 @@ final class QaContextTest extends MockeryTestCase
     {
         $answerValue = 'foo';
 
-        $this->qaEntity->shouldReceive('getAnswer')
+        $this->qaEntity->expects('getAnswer')
             ->with($this->applicationStep)
             ->andReturn($answerValue);
 
@@ -68,7 +68,7 @@ final class QaContextTest extends MockeryTestCase
         mixed $enabledAfterSubmission,
         mixed $expected
     ): void {
-        $this->qaEntity->shouldReceive('isNotYetSubmitted')
+        $this->qaEntity->expects('isNotYetSubmitted')
             ->withNoArgs()
             ->andReturn($isNotYetSubmitted);
 

@@ -40,7 +40,7 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
         ];
 
         $queryHandler = m::mock(AbstractQueryHandler::class);
-        $queryHandler->shouldReceive('handleQuery')
+        $queryHandler->expects('handleQuery')
             ->with(m::type(MaxStockPermitsQry::class))
             ->andReturnUsing(function ($query) use ($licenceId, $expectedResult) {
                 $this->assertEquals($licenceId, $query->getLicence());
@@ -48,14 +48,14 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
                 return $expectedResult;
             });
 
-        $this->sut->shouldReceive('getQueryHandler')
+        $this->sut->expects('getQueryHandler')
             ->andReturn($queryHandler);
 
         $irhpApplication = m::mock(IrhpApplication::class);
         $irhpApplication->shouldReceive('getLicence->getId')
             ->andReturn($licenceId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 

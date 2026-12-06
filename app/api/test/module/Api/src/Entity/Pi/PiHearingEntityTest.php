@@ -44,7 +44,7 @@ final class PiHearingEntityTest extends EntityTester
     public function testCreateValidationHearingBeforeAgreedDate(mixed $expectException, mixed $hearingDate, mixed $piAgreedDate): void
     {
         $piEntity = m::mock(PiEntity::class);
-        $piEntity->shouldReceive('isClosed')->andReturn(false);
+        $piEntity->expects('isClosed')->andReturn(false);
         $piEntity->shouldReceive('getAgreedDate')->with(true)->atLeast(1)->andReturn($piAgreedDate);
         $presidingTc = m::mock(PresidingTcEntity::class);
         $presidedByRole = m::mock(RefData::class);
@@ -90,7 +90,7 @@ final class PiHearingEntityTest extends EntityTester
     {
         $sut = $this->instantiate($this->entityClass);
         $piEntity = m::mock(PiEntity::class);
-        $piEntity->shouldReceive('isClosed')->andReturn(false);
+        $piEntity->expects('isClosed')->andReturn(false);
         $piEntity->shouldReceive('getAgreedDate')->with(true)->atLeast(1)->andReturn($piAgreedDate);
         $sut->setPi($piEntity);
         $presidingTc = m::mock(PresidingTcEntity::class);
@@ -138,8 +138,8 @@ final class PiHearingEntityTest extends EntityTester
     public function testCreateNotAdjournedOrCancelled(): void
     {
         $piEntity = m::mock(PiEntity::class);
-        $piEntity->shouldReceive('isClosed')->andReturn(false);
-        $piEntity->shouldReceive('getAgreedDate')->andReturn(null);
+        $piEntity->expects('isClosed')->andReturn(false);
+        $piEntity->expects('getAgreedDate')->andReturn(null);
         $presidingTc = m::mock(PresidingTcEntity::class);
         $presidedByRole = m::mock(RefData::class);
         $hearingDate = new \DateTime();
@@ -198,8 +198,8 @@ final class PiHearingEntityTest extends EntityTester
     public function testUpdateWithAdjournedOrCancelled(mixed $adjournedDate): void
     {
         $piEntity = m::mock(PiEntity::class);
-        $piEntity->shouldReceive('isClosed')->andReturn(false);
-        $piEntity->shouldReceive('getAgreedDate')->andReturn(null);
+        $piEntity->expects('isClosed')->andReturn(false);
+        $piEntity->expects('getAgreedDate')->andReturn(null);
         $this->entity->setPi($piEntity);
         $presidingTc = m::mock(PresidingTcEntity::class);
         $presidedByRole = m::mock(RefData::class);
@@ -261,7 +261,7 @@ final class PiHearingEntityTest extends EntityTester
         $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\ForbiddenException::class);
 
         $piEntity = m::mock(PiEntity::class);
-        $piEntity->shouldReceive('isClosed')->andReturn(true);
+        $piEntity->expects('isClosed')->andReturn(true);
         $presidingTc = m::mock(PresidingTcEntity::class);
         $presidedByRole = m::mock(RefData::class);
         $hearingDate = m::mock(\DateTime::class);
@@ -290,7 +290,7 @@ final class PiHearingEntityTest extends EntityTester
         $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\ForbiddenException::class);
 
         $piEntity = m::mock(PiEntity::class);
-        $piEntity->shouldReceive('isClosed')->andReturn(true);
+        $piEntity->expects('isClosed')->andReturn(true);
         $this->entity->setPi($piEntity);
         $presidingTc = m::mock(PresidingTcEntity::class);
         $presidedByRole = m::mock(RefData::class);

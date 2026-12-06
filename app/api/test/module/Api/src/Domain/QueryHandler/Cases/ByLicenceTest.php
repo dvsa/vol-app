@@ -45,18 +45,18 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $licence
             ->shouldReceive('serialize')
             ->once()
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->once()
             ->andReturn($organisation);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with($licenceId)
             ->andReturn($licence);
 
-        $this->repoMap['Cases']->shouldReceive('fetchList')
+        $this->repoMap['Cases']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Cases']->shouldReceive('fetchCount')
+        $this->repoMap['Cases']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 

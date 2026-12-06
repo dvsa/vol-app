@@ -76,7 +76,7 @@ final class LicenceChecklistTest extends QueryHandlerTestCase
             ->shouldReceive('getLicence')
             ->andReturn($mockLicence)
             ->once()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->once()
             ->andReturn(
                 [
                     'licence' => [

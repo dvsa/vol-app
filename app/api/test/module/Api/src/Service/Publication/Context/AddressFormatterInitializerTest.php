@@ -27,7 +27,7 @@ final class AddressFormatterInitializerTest extends MockeryTestCase
         $formatAddress = m::mock(FormatAddress::class);
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')
+        $container->expects('get')
             ->with('AddressFormatter')
             ->andReturn($formatAddress);
 
@@ -61,7 +61,7 @@ final class AddressFormatterInitializerTest extends MockeryTestCase
         $formatAddress = m::mock(FormatAddress::class);
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')
+        $container->expects('get')
             ->with('AddressFormatter')
             ->andReturn($formatAddress);
 

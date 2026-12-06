@@ -136,9 +136,9 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
 
         $appId = 1;
         $application = m::mock(IrhpApplication::class);
-        $application->shouldReceive('getId')
+        $application->expects('getId')
             ->andReturn($appId);
-        $application->shouldReceive('canBeExpired')
+        $application->expects('canBeExpired')
             ->andReturn(true);
 
         $permit->shouldReceive('getIrhpPermitApplication->getIrhpApplication')

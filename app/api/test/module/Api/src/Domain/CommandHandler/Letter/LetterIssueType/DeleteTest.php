@@ -51,7 +51,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         /** @var $letterIssueType LetterIssueTypeEntity */
         $letterIssueType = null;
 
-        $this->repoMap['LetterIssueType']->shouldReceive('fetchById')
+        $this->repoMap['LetterIssueType']->expects('fetchById')
             ->with($id)
             ->andReturn($letterIssueTypeEntity)
             ->shouldReceive('delete')

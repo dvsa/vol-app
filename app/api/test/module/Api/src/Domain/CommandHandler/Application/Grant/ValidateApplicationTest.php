@@ -70,7 +70,7 @@ final class ValidateApplicationTest extends AbstractCommandHandlerTestCase
         $application->setRequestInspectionDelay(3);
         $application->setRequestInspectionComment('foo');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')

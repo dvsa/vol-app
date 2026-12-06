@@ -713,11 +713,11 @@ final class CreateSeparatorSheetTest extends AbstractCommandHandlerTestCase
         $irhpApplication->setId(35);
         $irhpApplication->setLicence($this->mockLic);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with('100007')
             ->andReturn($irhpApplication);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
+        $this->repoMap['Licence']->expects('fetchByLicNo')
             ->with('OB1234567')
             ->andReturn($this->mockLic);
 
@@ -820,7 +820,7 @@ final class CreateSeparatorSheetTest extends AbstractCommandHandlerTestCase
         );
 
         $otherLicence = m::mock(Licence::class);
-        $otherLicence->shouldReceive('getId')
+        $otherLicence->expects('getId')
             ->withNoArgs()
             ->andReturn(456);
 
@@ -829,11 +829,11 @@ final class CreateSeparatorSheetTest extends AbstractCommandHandlerTestCase
         $irhpApplication->setId(35);
         $irhpApplication->setLicence($otherLicence);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with('35')
             ->andReturn($irhpApplication);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
+        $this->repoMap['Licence']->expects('fetchByLicNo')
             ->with('LIC001')
             ->andReturn($this->mockLic);
 

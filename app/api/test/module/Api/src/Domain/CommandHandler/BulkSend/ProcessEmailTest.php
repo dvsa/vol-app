@@ -77,7 +77,7 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn('Goods');
 
-        $licenceEntity->shouldReceive('getTranslateToWelsh')->andReturn(false);
+        $licenceEntity->expects('getTranslateToWelsh')->andReturn(false);
 
         $this->repoMap['Licence']
             ->shouldReceive('fetchUsingId')

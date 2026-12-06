@@ -38,7 +38,7 @@ final class BusRegDecisionTest extends QueryHandlerTestCase
         $bus->shouldReceive('getDecision')->once()->andReturn(['bar']);
         $bus->shouldReceive('isGrantable')->once()->andReturn(true);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($bus);
 

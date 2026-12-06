@@ -50,10 +50,10 @@ final class PaginatedRegistrationHistoryListTest extends QueryHandlerTestCase
         $mockLicence = m::mock(LicenceEntity::class)->makePartial();
         $mockLicence->setId(9999);
 
-        $mockBusReg->shouldReceive('getRouteNo')->andReturn($routeNo);
-        $mockBusReg->shouldReceive('getLicence')->andReturn($mockLicence);
+        $mockBusReg->expects('getRouteNo')->andReturn($routeNo);
+        $mockBusReg->expects('getLicence')->andReturn($mockLicence);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($regListQuery)
             ->andReturn($mockBusReg);
 

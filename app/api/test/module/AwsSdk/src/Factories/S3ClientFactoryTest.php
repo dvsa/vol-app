@@ -29,7 +29,7 @@ final class S3ClientFactoryTest extends TestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->shouldReceive('setService')->twice()
             ->andReturnUsing(
                 function ($alias, $service) use ($sm) {
                     $sm->shouldReceive('get')->with($alias)->andReturn($service);

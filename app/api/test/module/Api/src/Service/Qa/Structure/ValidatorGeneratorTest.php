@@ -29,9 +29,9 @@ final class ValidatorGeneratorTest extends MockeryTestCase
         ];
 
         $applicationValidation = m::mock(ApplicationValidation::class);
-        $applicationValidation->shouldReceive('getRule')
+        $applicationValidation->expects('getRule')
             ->andReturn($rule);
-        $applicationValidation->shouldReceive('getParameters')
+        $applicationValidation->expects('getParameters')
             ->andReturn($parametersJson);
 
         $validator = m::mock(Validator::class);

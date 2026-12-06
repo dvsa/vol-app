@@ -25,7 +25,7 @@ final class TransExchangeClientFactoryTest extends TestCase
         $this->expectException(\RuntimeException::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('config')->andReturn([]);
 
         $sut = new TransExchangeClientFactory();
         $sut->__invoke($mockSl, TransExchangeClient::class);

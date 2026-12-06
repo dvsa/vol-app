@@ -39,7 +39,7 @@ final class VariationPeopleReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -64,7 +64,7 @@ final class VariationPeopleReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );
@@ -77,7 +77,7 @@ final class VariationPeopleReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testGetConfigFromData(mixed $data, mixed $noOfPeople, mixed $expected): void
     {
-        $this->mockPeopleReview->shouldReceive('shouldShowPosition')
+        $this->mockPeopleReview->expects('shouldShowPosition')
             ->with($data)
             ->andReturn(true)
             ->shouldReceive('getConfigFromData')

@@ -141,7 +141,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->setTrafficArea($this->mapReference(TrafficArea::class, 'B'))
             ->setLicNo($licNo);
 
-        $this->repoMap['SystemParameter']->shouldReceive('getDisabledDigitalContinuations')->andReturn(true);
+        $this->repoMap['SystemParameter']->expects('getDisabledDigitalContinuations')->andReturn(true);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')
             ->with($command)
@@ -261,7 +261,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->setTrafficArea($this->mapReference(TrafficArea::class, 'N'))
             ->setLicNo($licNo);
 
-        $this->repoMap['SystemParameter']->shouldReceive('getDisabledDigitalContinuations')->andReturn(true);
+        $this->repoMap['SystemParameter']->expects('getDisabledDigitalContinuations')->andReturn(true);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')
             ->with($command)
@@ -443,7 +443,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $continuationDetail = $this->setupContinuationDetail($id);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisabledDigitalContinuations')->andReturn(false);
+            ->expects('getDisabledDigitalContinuations')->andReturn(false);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($continuationDetail);
 
@@ -512,7 +512,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getAdminEmailAddresses')->with()->twice()->andReturn(['a@a.com']);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisabledDigitalContinuations')->andReturn(false);
+            ->expects('getDisabledDigitalContinuations')->andReturn(false);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($continuationDetail);
 

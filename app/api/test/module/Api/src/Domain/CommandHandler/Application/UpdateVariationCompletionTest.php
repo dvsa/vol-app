@@ -1163,10 +1163,10 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
     private function applyStandardFinancialStandingHelperExpectations(mixed $application): void
     {
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application)
             ->andReturn(2000);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application, false)
             ->andReturn(2000);
     }
@@ -1182,10 +1182,10 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->build();
         $this->injectEntities($application);
         $this->updateHelper()->allows('getMessages')->andReturn(static::VALIDATION_MESSAGES);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application)
             ->andReturn(2001);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application, false)
             ->andReturn(2000);
         $command = Cmd::create([
@@ -1216,10 +1216,10 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->build();
         $this->injectEntities($application);
         $this->updateHelper()->allows('getMessages')->andReturn(static::VALIDATION_MESSAGES);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application)
             ->andReturn($applicationRequiredFinance);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application, false)
             ->andReturn(2000);
         $command = Cmd::create([
@@ -1541,7 +1541,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
         if (isset($action)) {
             $aop1 = m::mock()
-                ->shouldReceive('getAction')
+                ->expects('getAction')
                 ->andReturn($action)
                 ->getMock();
             $aop->add($aop1);

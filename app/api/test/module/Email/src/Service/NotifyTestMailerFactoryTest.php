@@ -36,9 +36,9 @@ final class NotifyTestMailerFactoryTest extends MockeryTestCase
         );
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('config')
+        $container->expects('get')->with('config')
             ->andReturn(['notify' => ['email' => ['test_dsn' => 'govuknotify://key:test-key@default']]]);
-        $container->shouldReceive('get')->with(GovUkNotifyTransportFactory::class)->andReturn($govUkFactory);
+        $container->expects('get')->with(GovUkNotifyTransportFactory::class)->andReturn($govUkFactory);
 
         $mailer = (new NotifyTestMailerFactory())($container, 'NotifyTestMailer');
 
@@ -63,8 +63,8 @@ final class NotifyTestMailerFactoryTest extends MockeryTestCase
         );
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('config')->andReturn(['notify' => ['email' => ['test_dsn' => ' ']]]);
-        $container->shouldReceive('get')->with(GovUkNotifyTransportFactory::class)->andReturn($govUkFactory);
+        $container->expects('get')->with('config')->andReturn(['notify' => ['email' => ['test_dsn' => ' ']]]);
+        $container->expects('get')->with(GovUkNotifyTransportFactory::class)->andReturn($govUkFactory);
 
         $this->assertFalse((new NotifyTestMailerFactory())($container, 'NotifyTestMailer')->isEnabled());
     }

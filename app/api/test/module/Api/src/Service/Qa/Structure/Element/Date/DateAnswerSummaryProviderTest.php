@@ -39,7 +39,7 @@ final class DateAnswerSummaryProviderTest extends MockeryTestCase
         $qaAnswer = '2020-05-02';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getAnswerValue')
+        $qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($qaAnswer);
 

@@ -43,12 +43,12 @@ Test the Bus Reg GrantCancelText3 filter')]
         ];
 
         $busRegMock = m::mock(BusRegEntity::class);
-        $busRegMock->shouldReceive('getStartPoint')->andReturn($startPoint);
-        $busRegMock->shouldReceive('getFinishPoint')->andReturn($finishPoint);
-        $busRegMock->shouldReceive('getEffectiveDate')->andReturn($effectiveDate);
+        $busRegMock->expects('getStartPoint')->andReturn($startPoint);
+        $busRegMock->expects('getFinishPoint')->andReturn($finishPoint);
+        $busRegMock->expects('getEffectiveDate')->andReturn($effectiveDate);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->shouldReceive('getBusReg')->andReturn($busRegMock);
+        $publicationLink->expects('getBusReg')->andReturn($busRegMock);
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
         $this->assertEquals($expectedString, $output->getText3());

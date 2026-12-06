@@ -42,12 +42,12 @@ final class NoOfPermitsMoroccoAnswerSummaryProviderTest extends MockeryTestCase
         ];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication->expects('getFilteredBilateralRequired')
             ->withNoArgs()
             ->andReturn($bilateralRequired);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 

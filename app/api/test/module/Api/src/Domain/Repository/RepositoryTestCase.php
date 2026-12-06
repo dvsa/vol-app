@@ -208,7 +208,7 @@ class RepositoryTestCase extends MockeryTestCase
                 ->andReturn($queryResponse);
         }
 
-        $this->dbQueryService->shouldReceive('get')
+        $this->dbQueryService->expects('get')
             ->with($queryName)
             ->andReturn($query);
     }

@@ -74,7 +74,7 @@ final class Text3Test extends MockeryTestCase
         $application->initCollections();
         $application->setLicence($licence);
         $application->setIsVariation(false);
-        $application->shouldReceive('isVehicleTypeMixedWithLgv')
+        $application->expects('isVehicleTypeMixedWithLgv')
             ->withNoArgs()
             ->andReturn(false);
 
@@ -223,7 +223,7 @@ final class Text3Test extends MockeryTestCase
         $application->initCollections();
         $application->setLicence($licence);
         $application->setIsVariation(false);
-        $application->shouldReceive('isVehicleTypeMixedWithLgv')
+        $application->expects('isVehicleTypeMixedWithLgv')
             ->withNoArgs()
             ->andReturn(true);
 

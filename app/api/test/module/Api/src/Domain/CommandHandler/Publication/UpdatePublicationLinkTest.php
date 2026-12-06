@@ -49,14 +49,14 @@ final class UpdatePublicationLinkTest extends AbstractCommandHandlerTestCase
         $command = UpdatePublicationLinkCmd::create($data);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('canGenerate')->andReturn(true);
+        $publication->expects('canGenerate')->andReturn(true);
 
         /** @var PublicationLinkEntity $publicationLink */
         $publicationLink = new PublicationLinkEntity();
         $publicationLink->setId($id);
         $publicationLink->setPublication($publication);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchUsingId')
+        $this->repoMap['PublicationLink']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($publicationLink);
 

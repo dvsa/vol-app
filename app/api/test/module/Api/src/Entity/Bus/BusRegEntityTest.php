@@ -100,12 +100,12 @@ final class BusRegEntityTest extends EntityTester
     private function createFee(string $state): FeeEntity
     {
         $fee = m::mock(FeeEntity::class);
-        $fee->shouldReceive('isPaid')->andReturn($state === 'paid');
+        $fee->expects('isPaid')->andReturn($state === 'paid');
 
         if ($state === 'paid') {
             $fee->shouldReceive('isOutstanding')->never();
         } else {
-            $fee->shouldReceive('isOutstanding')->andReturn($state === 'outstanding');
+            $fee->expects('isOutstanding')->andReturn($state === 'outstanding');
         }
 
         return $fee;
@@ -2679,7 +2679,7 @@ final class BusRegEntityTest extends EntityTester
         $this->expectException(ForbiddenException::class);
         /** @var Entity|m\Mock $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
-        $busReg->shouldReceive('canCreateVariation')
+        $busReg->expects('canCreateVariation')
             ->with()
             ->andReturn(false);
         $busReg->createVariation(new RefData('foo'), new RefData('bar'));
@@ -2839,7 +2839,7 @@ final class BusRegEntityTest extends EntityTester
     {
         /** @var Entity|m\Mock $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
-        $busReg->shouldReceive('isFromEbsr')->andReturn($isFromEbsr);
+        $busReg->expects('isFromEbsr')->andReturn($isFromEbsr);
         $this->assertSame($expected, $busReg->canRequestNewRouteMap());
     }
 

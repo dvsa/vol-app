@@ -48,7 +48,7 @@ final class ModifyTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getIds')->andReturn([19, 11, 2015]);
+        $dto->expects('getIds')->andReturn([19, 11, 2015]);
 
         $this->auth->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)->once()
@@ -57,7 +57,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         $mockValidator = m::mock(CanAccessPsvDisc::class);
         $this->validatorManager->setService('canAccessPsvDisc', $mockValidator);
 
-        $mockValidator->shouldReceive('isValid')->with(19)->andReturn($canAccess);
+        $mockValidator->expects('isValid')->with(19)->andReturn($canAccess);
         $mockValidator->shouldReceive('isValid')->with(11)->andReturn($canAccess);
         $mockValidator->shouldReceive('isValid')->with(2015)->andReturn($canAccess);
 

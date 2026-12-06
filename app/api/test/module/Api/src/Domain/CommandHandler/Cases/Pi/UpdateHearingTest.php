@@ -126,23 +126,23 @@ final class UpdateHearingTest extends AbstractCommandHandlerTestCase
             ->andReturn($user);
 
         $cases = m::mock(CasesEntity::class);
-        $cases->shouldReceive('getId')->andReturn($case);
+        $cases->expects('getId')->andReturn($case);
         $cases->shouldReceive('getTransportManager->getId')->andReturn($extraTaskId);
         $cases->shouldReceive('getLicence->getId')->andReturn($extraTaskId);
-        $cases->shouldReceive('isTm')->andReturn($isTm);
+        $cases->expects('isTm')->andReturn($isTm);
 
         $pi = m::mock(PiEntity::class);
-        $pi->shouldReceive('getId')->andReturn($piId);
-        $pi->shouldReceive('getCase')->andReturn($cases);
+        $pi->expects('getId')->andReturn($piId);
+        $pi->expects('getCase')->andReturn($cases);
         $pi->shouldReceive('isClosed')->once()->andReturn(false);
         $pi->shouldReceive('getAgreedDate')->once()->andReturn(null);
 
         $piHearing = m::mock(PiHearingEntity::class)->makePartial();
-        $piHearing->shouldReceive('getId')->andReturn($hearingId);
-        $piHearing->shouldReceive('getPi')->andReturn($pi);
+        $piHearing->expects('getId')->andReturn($hearingId);
+        $piHearing->shouldReceive('getPi')->times(4)->andReturn($pi);
 
         $this->repoMap['PiHearing']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($piHearing)
             ->shouldReceive('save')

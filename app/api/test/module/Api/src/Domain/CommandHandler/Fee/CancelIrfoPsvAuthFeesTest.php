@@ -42,9 +42,9 @@ final class CancelIrfoPsvAuthFeesTest extends AbstractCommandHandlerTestCase
                     ->setFeeStatus(new RefDataEntity(FeeEntity::STATUS_OUTSTANDING))
                     ->setFeeType(
                         m::mock(FeeTypeEntity::class)
-                            ->shouldReceive('getFeeType')
+                            ->expects('getFeeType')
                             ->andReturnSelf()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->once()
                             ->andReturn(RefDataEntity::FEE_TYPE_IRFOPSVAPP)->getMock()
                     ),
                 24 => m::mock(FeeEntity::class)
@@ -52,9 +52,9 @@ final class CancelIrfoPsvAuthFeesTest extends AbstractCommandHandlerTestCase
                     ->setFeeStatus(new RefDataEntity(FeeEntity::STATUS_OUTSTANDING))
                     ->setFeeType(
                         m::mock(FeeTypeEntity::class)
-                            ->shouldReceive('getFeeType')
+                            ->expects('getFeeType')
                             ->andReturnSelf()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->once()
                             ->andReturn(RefDataEntity::FEE_TYPE_IRFOPSVCOPY)->getMock()
                     ),
                 25 => m::mock(FeeEntity::class)
@@ -62,9 +62,9 @@ final class CancelIrfoPsvAuthFeesTest extends AbstractCommandHandlerTestCase
                     ->setFeeStatus(new RefDataEntity(FeeEntity::STATUS_OUTSTANDING))
                     ->setFeeType(
                         m::mock(FeeTypeEntity::class)
-                            ->shouldReceive('getFeeType')
+                            ->expects('getFeeType')
                             ->andReturnSelf()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->once()
                             ->andReturn(RefDataEntity::FEE_TYPE_IRFOPSVANN)->getMock()
                     ),
                 26 => m::mock(FeeEntity::class)

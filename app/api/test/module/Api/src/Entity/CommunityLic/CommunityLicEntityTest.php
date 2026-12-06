@@ -118,7 +118,7 @@ final class CommunityLicEntityTest extends EntityTester
             ->shouldReceive('getCommunityLicSuspensions')
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('matching')
+                    ->expects('matching')
                     ->with(m::type(Criteria::class))
                     ->andReturn($suspensions)
                     ->getMock()
@@ -178,7 +178,7 @@ final class CommunityLicEntityTest extends EntityTester
             ->shouldReceive('getCommunityLicSuspensions')
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('matching')
+                    ->expects('matching')
                     ->with(m::type(Criteria::class))
                     ->andReturn($suspensions)
                     ->getMock()
@@ -222,7 +222,7 @@ final class CommunityLicEntityTest extends EntityTester
             ->shouldReceive('getCommunityLicWithdrawals')
             ->andReturn(
                 m::mock()
-                ->shouldReceive('matching')
+                ->expects('matching')
                 ->with(m::type(Criteria::class))
                 ->andReturn($withdrawals)
                 ->getMock()

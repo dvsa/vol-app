@@ -38,10 +38,10 @@ final class GetListTest extends QueryHandlerTestCase
         ]);
 
         $this->repoMap['LetterIssueType']
-            ->shouldReceive('fetchList')
+            ->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
             ->andReturn([$letterIssueTypeEntity])
-            ->shouldReceive('fetchCount')->with($query)->andReturn(1);
+            ->shouldReceive('fetchCount')->with($query)->once()->andReturn(1);
 
         $result = $this->sut->handleQuery($query);
 

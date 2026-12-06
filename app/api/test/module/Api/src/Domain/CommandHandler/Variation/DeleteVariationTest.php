@@ -84,7 +84,7 @@ final class DeleteVariationTest extends AbstractCommandHandlerTestCase
         if ($variationType !== null) {
             $application->setVariationType(new RefData($variationType));
         }
-        $this->repoMap['Application']->shouldReceive('fetchById')->with($application->getId())->andReturn(
+        $this->repoMap['Application']->expects('fetchById')->with($application->getId())->andReturn(
             $application
         );
         return $application;
@@ -92,24 +92,24 @@ final class DeleteVariationTest extends AbstractCommandHandlerTestCase
 
     private function createMockApplicationOrganisationPerson(mixed $personId): m\MockInterface
     {
-        return m::mock(ApplicationOrganisationPerson::class)->shouldReceive('getPerson')->with()->andReturn(
-            m::mock(Person::class)->shouldReceive('getId')->with()->andReturn($personId)->getMock()
+        return m::mock(ApplicationOrganisationPerson::class)->expects('getPerson')->with()->andReturn(
+            m::mock(Person::class)->expects('getId')->with()->andReturn($personId)->getMock()
         )->getMock();
     }
 
     private function createMockDocument(mixed $documentId): m\MockInterface
     {
-        return m::mock(Document::class)->shouldReceive('getId')->with()->andReturn($documentId)->getMock();
+        return m::mock(Document::class)->expects('getId')->with()->andReturn($documentId)->getMock();
     }
 
     private function createMockConviction(mixed $convictionId): m\MockInterface
     {
-        return m::mock(PreviousConviction::class)->shouldReceive('getId')->with()->andReturn($convictionId)->getMock();
+        return m::mock(PreviousConviction::class)->expects('getId')->with()->andReturn($convictionId)->getMock();
     }
 
     private function expectDeletePersons(m\MockInterface $application): void
     {
-        $application->shouldReceive('getApplicationOrganisationPersons')->with()->andReturn(
+        $application->expects('getApplicationOrganisationPersons')->with()->andReturn(
             [
                 $this->createMockApplicationOrganisationPerson('DUMMY_PERSON_ID_1'),
                 $this->createMockApplicationOrganisationPerson('DUMMY_PERSON_ID_2'),
@@ -125,7 +125,7 @@ final class DeleteVariationTest extends AbstractCommandHandlerTestCase
 
     private function expectDeleteDocuments(m\MockInterface $application): void
     {
-        $application->shouldReceive('getDocuments')->with()->andReturn(
+        $application->expects('getDocuments')->with()->andReturn(
             [$this->createMockDocument('DUMMY_DOCUMENT_ID_1'), $this->createMockDocument('DUMMY_DOCUMENT_ID_2')]
         );
 
@@ -138,7 +138,7 @@ final class DeleteVariationTest extends AbstractCommandHandlerTestCase
 
     private function expectDeletePreviousConvictions(m\MockInterface $application): void
     {
-        $application->shouldReceive('getPreviousConvictions')->with()->andReturn(
+        $application->expects('getPreviousConvictions')->with()->andReturn(
             [$this->createMockConviction('DUMMY_CONVICTION_ID_1'), $this->createMockConviction('DUMMY_CONVICTION_ID_2')]
         );
 

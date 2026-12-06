@@ -34,12 +34,12 @@ final class DeleteFinancialStandingRateListTest extends AbstractCommandHandlerTe
         $command = Command::create($data);
 
         $mockRate1 = m::mock(Entity::class)
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(69)
             ->getMock();
 
         $mockRate2 = m::mock(Entity::class)
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(99)
             ->getMock();
 

@@ -40,7 +40,7 @@ final class CorrespondenceTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['Correspondence']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockEntity);
 

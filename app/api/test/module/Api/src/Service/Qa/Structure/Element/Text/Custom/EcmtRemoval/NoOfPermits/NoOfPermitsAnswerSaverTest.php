@@ -36,15 +36,15 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         ];
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStepEntity);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplicationEntity);
 
         $genericAnswerFetcher = m::mock(GenericAnswerFetcher::class);
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStepEntity, $postData)
             ->andReturn($permitsRequired);
 

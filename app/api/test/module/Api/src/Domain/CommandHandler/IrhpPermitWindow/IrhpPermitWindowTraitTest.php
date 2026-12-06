@@ -43,7 +43,7 @@ final class IrhpPermitWindowTraitTest extends AbstractCommandHandlerTestCase
         mixed $expectedErr
     ): void {
         $applicationPathGroup = m::mock(ApplicationPathGroup::class);
-        $applicationPathGroup->shouldReceive('isBilateralCabotageOnly')
+        $applicationPathGroup->expects('isBilateralCabotageOnly')
             ->withNoArgs()
             ->andReturn($isBilateralCabotageOnly)
             ->shouldReceive('isBilateralStandardOnly')
@@ -57,14 +57,14 @@ final class IrhpPermitWindowTraitTest extends AbstractCommandHandlerTestCase
         $irhpPermitStock->shouldReceive('getIrhpPermitType->isBilateral')
             ->withNoArgs()
             ->andReturnTrue();
-        $irhpPermitStock->shouldReceive('getApplicationPathGroup')
+        $irhpPermitStock->expects('getApplicationPathGroup')
             ->withNoArgs()
             ->andReturn($applicationPathGroup)
             ->shouldReceive('hasCabotageRange')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($hasCabotageRange)
             ->shouldReceive('hasStandardRange')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($hasStandardRange);
 
         if (isset($expectedErr)) {

@@ -39,7 +39,7 @@ final class CanAccessLicenceWithLicenceTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getLicence')->andReturn(111);
+        $dto->expects('getLicence')->andReturn(111);
 
         $this->setIsValid('canAccessLicence', [111], $canAccess);
 

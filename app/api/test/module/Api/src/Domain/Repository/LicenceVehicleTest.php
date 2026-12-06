@@ -179,7 +179,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
     public function testFetchDuplicates(bool $checkWarningSeedDate, string $expectedExtra): void
     {
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getId')->andReturn(7);
+        $licence->expects('getId')->andReturn(7);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(['RESULTS']);
@@ -356,7 +356,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
         $entity = $licence;
         if ($forApplication) {
             $entity = m::mock(ApplicationEntity::class)->makePartial();
-            $entity->shouldReceive('getLicence')->andReturn($licence);
+            $entity->expects('getLicence')->andReturn($licence);
         }
 
         $this->assertCount(
@@ -430,7 +430,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
         $vehicle->shouldReceive('getVehicle->getVrm')->andReturn('ABC123');
 
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('getLicenceVehicles')->andReturn([$vehicle]);
+        $application->expects('getLicenceVehicles')->andReturn([$vehicle]);
         $application->shouldReceive('getLicence->getId')->andReturn(7);
 
         $statement = m::mock();
@@ -448,7 +448,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
     public function testClearSpecifiedDateAndInterimApp(): void
     {
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('getId')->andReturn(1);
+        $application->expects('getId')->andReturn(1);
         $application->shouldReceive('getLicence->getId')->andReturn(7);
 
         $this->expectQueryWithData(

@@ -36,7 +36,7 @@ final class CreatePostDeletePeopleGrantTaskTest extends AbstractCommandHandlerTe
     {
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($this->createMockApplication(null));
 
@@ -47,7 +47,7 @@ final class CreatePostDeletePeopleGrantTaskTest extends AbstractCommandHandlerTe
     {
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($this->createMockApplication('SomeOtherVariationType'));
 
@@ -58,11 +58,11 @@ final class CreatePostDeletePeopleGrantTaskTest extends AbstractCommandHandlerTe
     {
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($this->createMockApplication(Application::VARIATION_TYPE_DIRECTOR_CHANGE));
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchCountForOrganisation')
+        $this->repoMap['OrganisationPerson']->expects('fetchCountForOrganisation')
             ->with('TEST_ORGANISATION_ID')
             ->andReturn(1);
 
@@ -80,11 +80,11 @@ final class CreatePostDeletePeopleGrantTaskTest extends AbstractCommandHandlerTe
     {
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($this->createMockApplication(Application::VARIATION_TYPE_DIRECTOR_CHANGE, $organisationType));
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchCountForOrganisation')
+        $this->repoMap['OrganisationPerson']->expects('fetchCountForOrganisation')
             ->with('TEST_ORGANISATION_ID')
             ->andReturn(0);
 

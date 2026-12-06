@@ -21,7 +21,7 @@ final class OppositionTest extends RepositoryTestCase
     public function testFetchUsingId(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(99);
+        $command->expects('getId')->andReturn(99);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(['result']);

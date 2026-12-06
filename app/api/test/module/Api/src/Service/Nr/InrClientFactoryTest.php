@@ -22,7 +22,7 @@ final class InrClientFactoryTest extends TestCase
         $this->expectException(\RuntimeException::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('config')->andReturn([]);
 
         $sut = new InrClientFactory();
         $sut->__invoke($mockSl, InrClient::class);
@@ -50,9 +50,9 @@ final class InrClientFactoryTest extends TestCase
 
         $mockSl = m::mock(ContainerInterface::class);
 
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('config')->andReturn($config);
         $mockSl->shouldReceive('get')->with(RestClient::class)->andReturn($restClient);
-        $mockSl->shouldReceive('build')->with(Provider::class, $oauth2)->andReturn($mockTokenProvider);
+        $mockSl->expects('build')->with(Provider::class, $oauth2)->andReturn($mockTokenProvider);
 
         $sut = new InrClientFactory();
 

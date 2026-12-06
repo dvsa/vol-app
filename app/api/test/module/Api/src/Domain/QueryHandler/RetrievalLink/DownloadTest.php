@@ -39,20 +39,20 @@ final class DownloadTest extends QueryHandlerTestCase
     public function testReturnsPresignedUrlWhenStoreSupportsIt(): void
     {
         $document = m::mock(DocumentEntity::class);
-        $document->shouldReceive('getIdentifier')->andReturn('documents/x.rtf');
+        $document->expects('getIdentifier')->andReturn('documents/x.rtf');
 
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getToken')->andReturn('tok');
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
-        $link->shouldReceive('getGateMode')->andReturn('none');
-        $link->shouldReceive('getSourceContext')->andReturn('publication:1');
+        $link->expects('getToken')->andReturn('tok');
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
+        $link->expects('getGateMode')->andReturn('none');
+        $link->expects('getSourceContext')->andReturn('publication:1');
 
         $member = m::mock(MemberEntity::class);
-        $member->shouldReceive('getRetrievalLink')->andReturn($link);
-        $member->shouldReceive('getMemberRef')->andReturn('mref');
-        $member->shouldReceive('getDisplayFilename')->andReturn('pub.rtf');
-        $member->shouldReceive('getDocument')->andReturn($document);
+        $member->expects('getRetrievalLink')->andReturn($link);
+        $member->expects('getMemberRef')->andReturn('mref');
+        $member->shouldReceive('getDisplayFilename')->twice()->andReturn('pub.rtf');
+        $member->expects('getDocument')->andReturn($document);
 
         $this->repoMap['RetrievalLinkDocument']->shouldReceive('fetchByMemberRef')->with('mref')->once()->andReturn($member);
         $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();

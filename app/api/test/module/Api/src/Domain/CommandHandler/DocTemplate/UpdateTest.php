@@ -162,7 +162,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getIdentity->getUser')
             ->andReturn($user);
 
-        $this->sut->shouldReceive('getCurrentUser')
+        $this->sut->expects('getCurrentUser')
             ->andReturn(self::USER_ID);
 
         $result = new Result();

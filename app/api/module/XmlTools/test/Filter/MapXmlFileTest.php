@@ -22,7 +22,7 @@ class MapXmlFileTest extends TestCase
         $mapped = ['other' => 'data'];
 
         $mockMapper = m::mock(\Olcs\XmlTools\Xml\Specification\SpecificationInterface::class);
-        $mockMapper->shouldReceive('apply')->andReturn($mapped);
+        $mockMapper->expects('apply')->andReturn($mapped);
 
         $mapXmlFile = new MapXmlFile();
         $mapXmlFile->setMapping($mockMapper);

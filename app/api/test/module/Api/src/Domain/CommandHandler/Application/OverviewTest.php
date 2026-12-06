@@ -96,7 +96,7 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
         $application->setApplicationTracking($tracking);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($application);
 
@@ -164,7 +164,7 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($application);
 

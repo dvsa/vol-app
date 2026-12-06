@@ -26,7 +26,7 @@ final class NoOfPermitsTest extends MockeryTestCase
         ];
 
         $noOfPermitsText1 = m::mock(NoOfPermitsText::class);
-        $noOfPermitsText1->shouldReceive('getRepresentation')
+        $noOfPermitsText1->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($noOfPermitsText1Representation);
 
@@ -38,7 +38,7 @@ final class NoOfPermitsTest extends MockeryTestCase
         ];
 
         $noOfPermitsText2 = m::mock(NoOfPermitsText::class);
-        $noOfPermitsText2->shouldReceive('getRepresentation')
+        $noOfPermitsText2->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($noOfPermitsText2Representation);
 

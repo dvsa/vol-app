@@ -34,7 +34,7 @@ final class CanAccessTransactionWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(76);
+        $dto->expects('getId')->andReturn(76);
 
         $this->setIsValid('canAccessTransaction', [76], $isValid);
 

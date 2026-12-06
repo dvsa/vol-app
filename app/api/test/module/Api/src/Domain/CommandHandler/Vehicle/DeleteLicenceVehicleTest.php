@@ -64,14 +64,14 @@ final class DeleteLicenceVehicleTest extends AbstractCommandHandlerTestCase
         $result1->addMessage('2 Disc(s) Ceased');
         $this->expectedSideEffect(CeaseActiveDiscs::class, $data, $result1);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchById')
+        $this->repoMap['LicenceVehicle']->expects('fetchById')
             ->with(111)
             ->andReturn($licenceVehicle1)
             ->shouldReceive('fetchById')
-            ->with(222)
+            ->with(222)->once()
             ->andReturn($licenceVehicle2)
             ->shouldReceive('save')
-            ->with($licenceVehicle2);
+            ->with($licenceVehicle2)->once();
 
         $result = $this->sut->handleCommand($command);
 

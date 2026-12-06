@@ -33,9 +33,9 @@ final class CountryListTest extends QueryHandlerTestCase
         $country = m::mock(CountryEntity::class);
         $country->shouldReceive('serialize')->once()->andReturn('SERIALIZED');
 
-        $this->repoMap['Country']->shouldReceive('fetchList')
+        $this->repoMap['Country']->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->andReturn([$country]);
-        $this->repoMap['Country']->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+        $this->repoMap['Country']->expects('fetchCount')->with($query)->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

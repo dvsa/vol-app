@@ -52,7 +52,7 @@ final class NoOfPermitsAnswerFetcherTest extends MockeryTestCase
         $fetchedAnswer = '40';
         $expectedAnswer = '40';
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, $this->elementName)
             ->andReturn($fetchedAnswer);
 
@@ -67,7 +67,7 @@ final class NoOfPermitsAnswerFetcherTest extends MockeryTestCase
         $fetchedAnswer = '';
         $expectedAnswer = '0';
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, $this->elementName)
             ->andReturn($fetchedAnswer);
 
@@ -81,7 +81,7 @@ final class NoOfPermitsAnswerFetcherTest extends MockeryTestCase
     {
         $expectedAnswer = '0';
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, $this->elementName)
             ->andThrow(new NotFoundException());
 

@@ -27,7 +27,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
     public function setUp(): void
     {
         $this->irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $this->irhpPermitStock->shouldReceive('getPeriodNameKey')
+        $this->irhpPermitStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn(self::PERIOD_NAME_KEY);
 
@@ -47,7 +47,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
             IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED => $moroccoPermitsRequired
         ];
 
-        $irhpPermitApplication->shouldReceive('getBilateralRequired')
+        $irhpPermitApplication->expects('getBilateralRequired')
             ->withNoArgs()
             ->andReturn($bilateralRequired);
 

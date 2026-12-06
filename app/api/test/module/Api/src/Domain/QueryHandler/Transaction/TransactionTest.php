@@ -43,18 +43,18 @@ final class TransactionTest extends QueryHandlerTestCase
         $mockTransaction = m::mock(TransactionEntity::class);
 
         $ft1 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getFee')
+            ->expects('getFee')
             ->andReturn($this->getMockFee('1', '12.34'))
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn('2.34')
             ->getMock();
 
         $ft2 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getFee')
+            ->expects('getFee')
             ->andReturn($this->getMockFee('2', '23.45'))
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn('3.45')
-            ->shouldReceive('getReversingFeeTransactions')
+            ->shouldReceive('getReversingFeeTransactions')->once()
             ->andReturn([])
             ->getMock();
 
@@ -62,15 +62,15 @@ final class TransactionTest extends QueryHandlerTestCase
         $reversal->shouldReceive('getTransaction->getId')->andReturn(999);
         $reversal->shouldReceive('getTransaction->getType->getId')->andReturn('trt_reversal');
         $ft1
-            ->shouldReceive('getReversingFeeTransactions')
+            ->shouldReceive('getReversingFeeTransactions')->twice()
             ->andReturn(new ArrayCollection([$reversal]));
 
         $feeTransactions = new ArrayCollection([$ft1, $ft2]);
 
         $mockTransaction
-            ->shouldReceive('getFeeTransactions')
+            ->expects('getFeeTransactions')
             ->andReturn($feeTransactions)
-            ->shouldReceive('getPreviousTransaction')
+            ->shouldReceive('getPreviousTransaction')->once()
             ->andReturn(null);
 
         $this->repoMap['Transaction']
@@ -86,7 +86,7 @@ final class TransactionTest extends QueryHandlerTestCase
         $this->assertInstanceOf(Result::class, $result);
 
         $mockTransaction
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(
                 [
                     'id' => 99,
@@ -130,31 +130,31 @@ final class TransactionTest extends QueryHandlerTestCase
         $mockFee = $this->getMockFee('1', '12.34');
 
         $ft1 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getFee')
+            ->expects('getFee')
             ->andReturn($mockFee)
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn('-2.34')
-            ->shouldReceive('getReversingFeeTransactions')
+            ->shouldReceive('getReversingFeeTransactions')->once()
             ->andReturn([])
             ->getMock();
         $ft2 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getFee')
+            ->expects('getFee')
             ->andReturn($mockFee)
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn('-10.00')
-            ->shouldReceive('getReversingFeeTransactions')
+            ->shouldReceive('getReversingFeeTransactions')->once()
             ->andReturn([])
             ->getMock();
 
         $feeTransactions = new ArrayCollection([$ft1, $ft2]);
 
         $mockTransaction
-            ->shouldReceive('getFeeTransactions')
+            ->expects('getFeeTransactions')
             ->andReturn($feeTransactions)
-            ->shouldReceive('getPreviousTransaction')
+            ->shouldReceive('getPreviousTransaction')->twice()
             ->andReturn(
                 m::mock(TransactionEntity::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn('999')
                     ->getMock()
             );
@@ -172,7 +172,7 @@ final class TransactionTest extends QueryHandlerTestCase
         $this->assertInstanceOf(Result::class, $result);
 
         $mockTransaction
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(
                 [
                     'id' => 99,

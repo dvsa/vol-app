@@ -18,7 +18,7 @@ final class SubmissionGeneratorFactoryTest extends MockeryTestCase
     {
         /** @var  \Laminas\ServiceManager\ServiceLocatorInterface $mockSl */
         $mockSl = m::mock(ContainerInterface::class)
-            ->shouldReceive('get')
+            ->shouldReceive('get')->twice()
             ->andReturnUsing(
                 function ($class) {
                     $map = [

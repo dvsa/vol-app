@@ -95,11 +95,11 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         if ($goodsOrPsv !== null) {
             $licence = m::mock(LicenceEntity::class)->makePartial();
             $licence->setGoodsOrPsv(new RefData($goodsOrPsv));
-            $licence->shouldReceive('isNi')->andReturn(false);
+            $licence->expects('isNi')->andReturn(false);
             $letterInstance->setLicence($licence);
         }
 
-        $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->andReturn($letterInstance);
+        $this->repoMap['LetterInstance']->expects('fetchUsingId')->andReturn($letterInstance);
 
         return $letterInstance;
     }

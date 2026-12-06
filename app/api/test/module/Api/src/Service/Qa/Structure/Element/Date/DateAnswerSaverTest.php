@@ -33,12 +33,12 @@ final class DateAnswerSaverTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStepEntity::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
 
         $genericAnswerFetcher = m::mock(GenericAnswerFetcher::class);
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData)
             ->andReturn($dateString);
 

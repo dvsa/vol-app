@@ -39,7 +39,7 @@ final class GenericAnswerSummaryProviderTest extends MockeryTestCase
         $answerValue = 'foo';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getAnswerValue')
+        $qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
 

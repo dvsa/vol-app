@@ -38,7 +38,7 @@ final class BusNoteTest extends MockeryTestCase
         $publicationSection->setId($section);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('isPsv')->andReturn(true);
+        $licence->expects('isPsv')->andReturn(true);
 
         $input = new PublicationLink();
         $input->setLicence($licence);
@@ -61,7 +61,7 @@ final class BusNoteTest extends MockeryTestCase
         $publicationSection->setId(PublicationSectionEntity::LIC_SURRENDERED_SECTION);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('isPsv')->andReturn(false);
+        $licence->expects('isPsv')->andReturn(false);
 
         $input = new PublicationLink();
         $input->setLicence($licence);

@@ -80,11 +80,11 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn(['MESSAGE1', 'MESSAGE2']);
 
         try {
@@ -110,7 +110,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->twice()
             ->andReturn(true);
         $application->shouldReceive('getTrafficArea->getId')
             ->andReturn('TA');
@@ -126,7 +126,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->times(2);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result1 = new Result();
@@ -172,17 +172,17 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->twice()
             ->andReturn(false);
         $application->shouldReceive('getTrafficArea->getId')
             ->andReturn('TA');
         $application->expects('getLicence->getId')->andReturn(222);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result1 = new Result();
@@ -230,17 +230,17 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->twice()
             ->andReturn(false);
         $application->shouldReceive('getTrafficArea->getId')
             ->andReturn('TA');
         $application->expects('getLicence->getId')->andReturn(222);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result1 = new Result();
@@ -299,7 +299,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
 
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->twice()
             ->andReturn(true);
         $application->shouldReceive('getTrafficArea->getId')
             ->andReturn('TA');
@@ -322,7 +322,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->times(2);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result1 = new Result();

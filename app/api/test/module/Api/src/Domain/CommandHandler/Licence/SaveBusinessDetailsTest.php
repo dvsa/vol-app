@@ -40,7 +40,7 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
         $this->mockOrgEntity = m::mock(Entity\Organisation\Organisation::class)->makePartial();
         $this->mockLicenceEntity = m::mock(Entity\Licence\Licence::class)->makePartial()
             ->shouldReceive('getOrganisation')->once()->andReturn($this->mockOrgEntity)
-            ->shouldReceive('getId')->andReturn(self::ID)
+            ->shouldReceive('getId')->once()->andReturn(self::ID)
             ->getMock();
 
         //  mock repositories
@@ -247,7 +247,7 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
     private function mockIsGranted(mixed $permission, mixed $result): void
     {
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')
+            ->expects('isGranted')
             ->with($permission, null)
             ->andReturn($result);
     }

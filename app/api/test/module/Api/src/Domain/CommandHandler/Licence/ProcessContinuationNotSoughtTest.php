@@ -62,9 +62,9 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
 
         $licenceVehicles = [];
         $licence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->times(7)
             ->andReturn($licenceId)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->once()
             ->andReturn(true)
             ->shouldReceive('getLicenceVehicles')
             ->andReturn($licenceVehicles)
@@ -183,9 +183,9 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
         $licenceVehicles = ['LICENCE_VEHICLES'];
 
         $licence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->times(7)
             ->andReturn($licenceId)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->once()
             ->andReturn(false)
             ->shouldReceive('getPsvDiscs')
             ->andReturn($psvDiscs)

@@ -41,7 +41,7 @@ final class CanUpdateTxcInboxTest extends AbstractValidatorsTestCase
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
 
-        $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
+        $this->auth->expects('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
             ->andReturn($canUpdate);
 
         $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
@@ -62,9 +62,9 @@ final class CanUpdateTxcInboxTest extends AbstractValidatorsTestCase
         $entity = m::mock(TxcInbox::class)->makePartial();
 
         if (!$canUpdate) {
-            $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
+            $this->auth->expects('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
                 ->andReturn($canUpdate);
-            $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
+            $this->auth->expects('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
                 ->andReturn($canUpdate);
         }
         $repo = $this->mockRepo('TxcInbox');

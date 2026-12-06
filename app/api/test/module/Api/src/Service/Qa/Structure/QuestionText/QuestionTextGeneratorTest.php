@@ -38,19 +38,19 @@ final class QuestionTextGeneratorTest extends MockeryTestCase
         $questionText = m::mock(QuestionText::class);
 
         $questionTextEntity = m::mock(QuestionTextEntity::class);
-        $questionTextEntity->shouldReceive('getQuestionKey')
+        $questionTextEntity->expects('getQuestionKey')
             ->andReturn($questionKey);
-        $questionTextEntity->shouldReceive('getQuestionSummaryKey')
+        $questionTextEntity->expects('getQuestionSummaryKey')
             ->andReturn($questionSummaryKey);
-        $questionTextEntity->shouldReceive('getDetailsKey')
+        $questionTextEntity->expects('getDetailsKey')
             ->andReturn($detailsKey);
-        $questionTextEntity->shouldReceive('getGuidanceKey')
+        $questionTextEntity->expects('getGuidanceKey')
             ->andReturn($guidanceKey);
-        $questionTextEntity->shouldReceive('getAdditionalGuidanceKey')
+        $questionTextEntity->expects('getAdditionalGuidanceKey')
             ->andReturn($additionalGuidanceKey);
 
         $questionTextFactory = m::mock(QuestionTextFactory::class);
-        $questionTextFactory->shouldReceive('create')
+        $questionTextFactory->expects('create')
             ->with(
                 $transformedQuestionKey,
                 $transformedQuestionSummaryKey,
@@ -63,19 +63,19 @@ final class QuestionTextGeneratorTest extends MockeryTestCase
         $jsonDecodingFilteredTranslateableTextGenerator = m::mock(
             JsonDecodingFilteredTranslateableTextGenerator::class
         );
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($questionKey)
             ->andReturn($transformedQuestionKey);
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($questionSummaryKey)
             ->andReturn($transformedQuestionSummaryKey);
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($detailsKey)
             ->andReturn($transformedDetailsKey);
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($guidanceKey)
             ->andReturn($transformedGuidanceKey);
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($additionalGuidanceKey)
             ->andReturn($transformedAdditionalGuidanceKey);
 

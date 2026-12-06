@@ -51,7 +51,7 @@ final class DeleteStatementTest extends AbstractCommandHandlerTestCase
         $statementEntity = m::mock(StatementEntity::class)->makePartial();
         $statementEntity->setId($command->getId());
 
-        $this->repoMap['Statement']->shouldReceive('fetchUsingId')
+        $this->repoMap['Statement']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($statementEntity)
             ->shouldReceive('delete')

@@ -30,7 +30,7 @@ final class AddressFactoryTest extends MockeryTestCase
         $config = [];
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')
+        $sm->expects('get')
             ->with('config')
             ->andReturn($config);
 
@@ -48,7 +48,7 @@ final class AddressFactoryTest extends MockeryTestCase
         ];
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')
+        $sm->expects('get')
             ->with('config')
             ->andReturn($config);
 

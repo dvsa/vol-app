@@ -66,7 +66,7 @@ final class UpdateSlaTest extends AbstractCommandHandlerTestCase
         $pi->setId($id);
         $pi->shouldReceive('isClosed')->once()->andReturn(false);
 
-        $this->repoMap['Pi']->shouldReceive('fetchUsingId')
+        $this->repoMap['Pi']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')

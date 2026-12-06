@@ -38,7 +38,7 @@ final class QaEntityProviderTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $irhpApplicationRepo = m::mock(IrhpApplicationRepository::class);
-        $irhpApplicationRepo->shouldReceive('fetchById')
+        $irhpApplicationRepo->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($this->irhpApplication);
 
@@ -60,7 +60,7 @@ final class QaEntityProviderTest extends MockeryTestCase
 
     public function testGetWithIrhpPermitApplication(): void
     {
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication')
+        $this->irhpPermitApplication->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($this->irhpApplication);
 
@@ -75,7 +75,7 @@ final class QaEntityProviderTest extends MockeryTestCase
         $this->expectException(NotFoundException::class);
         $this->expectExceptionMessage('Mismatched IrhpApplication and IrhpPermitApplication');
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication')
+        $this->irhpPermitApplication->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn(m::mock(IrhpApplication::class));
 

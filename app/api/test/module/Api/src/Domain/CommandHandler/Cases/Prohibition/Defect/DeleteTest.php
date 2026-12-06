@@ -51,7 +51,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         /** @var $conviction ProhibitionDefectEntity */
         $conviction = null;
 
-        $this->repoMap['ProhibitionDefect']->shouldReceive('fetchById')
+        $this->repoMap['ProhibitionDefect']->expects('fetchById')
             ->with($id)
             ->andReturn($noteEntity)
             ->shouldReceive('delete')

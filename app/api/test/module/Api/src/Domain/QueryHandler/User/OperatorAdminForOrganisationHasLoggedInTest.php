@@ -50,7 +50,7 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
         $query = Query::create(['organisation' => $organisationId]);
 
         $repo = $this->repoMap[Repository\User::class];
-        $repo->shouldReceive('fetchCount')
+        $repo->expects('fetchCount')
             ->with(m::type(ListDto::class))
             ->andReturn($fetchCountResult);
 
@@ -75,7 +75,7 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
     public function testHandleQuery_UsesLastLoggedInFromFromQueryIfProvided(string $expectedLastLoggedInFrom, Query $query): void
     {
         $repo = $this->repoMap[Repository\User::class];
-        $repo->shouldReceive('fetchCount')
+        $repo->expects('fetchCount')
             ->withArgs(fn(ListDto $dto) => $dto->getLastLoggedInFrom() === $expectedLastLoggedInFrom)
             ->andReturn(0);
 
@@ -91,7 +91,7 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
         $query = Query::create(['organisation' => $organisationId]);
 
         $repo = $this->repoMap[Repository\User::class];
-        $repo->shouldReceive('fetchCount')
+        $repo->expects('fetchCount')
             ->with(m::type(ListDto::class))
             ->andReturn(0);
 

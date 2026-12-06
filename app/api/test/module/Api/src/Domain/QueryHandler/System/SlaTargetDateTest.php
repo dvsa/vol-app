@@ -47,7 +47,7 @@ final class SlaTargetDateTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->shouldReceive('serialize')
+                    ->expects('serialize')
                     ->andReturn(['foo'])
                     ->getMock()
             );

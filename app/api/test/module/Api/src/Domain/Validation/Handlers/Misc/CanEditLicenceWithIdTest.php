@@ -33,7 +33,7 @@ final class CanEditLicenceWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(111);
+        $dto->expects('getId')->andReturn(111);
 
         $this->setIsValid('canEditLicence', [111], $canEdit);
 

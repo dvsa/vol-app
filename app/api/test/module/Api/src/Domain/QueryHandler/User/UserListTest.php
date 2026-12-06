@@ -49,9 +49,9 @@ final class UserListTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($user, User::USER_TYPE_OPERATOR);
 
-        $this->repoMap['User']->shouldReceive('fetchList')->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
+        $this->repoMap['User']->expects('fetchList')->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
             ->andReturn([$user]);
-        $this->repoMap['User']->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+        $this->repoMap['User']->expects('fetchCount')->with($query)->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

@@ -43,14 +43,14 @@ final class IntJourneysAnswerSaverTest extends MockeryTestCase
             ->ordered();
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->andReturn($irhpApplication);
 
         $irhpApplicationRepo = m::mock(IrhpApplicationRepository::class);
-        $irhpApplicationRepo->shouldReceive('getRefdataReference')
+        $irhpApplicationRepo->expects('getRefdataReference')
             ->with($answer)
             ->andReturn($answerRefData);
         $irhpApplicationRepo->shouldReceive('save')
@@ -60,7 +60,7 @@ final class IntJourneysAnswerSaverTest extends MockeryTestCase
             ->ordered();
 
         $genericAnswerFetcher = m::mock(GenericAnswerFetcher::class);
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData)
             ->andReturn($answer);
 

@@ -46,39 +46,39 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $applicationFeeType1CabotageIssue = m::mock(FeeType::class);
         $feePerPermit1Cabotage = 60;
 
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference1StandardApplication)
             ->andReturn($applicationFeeType1StandardApplication);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference1StandardIssue)
             ->andReturn($applicationFeeType1StandardIssue);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference1CabotageApplication)
             ->andReturn($applicationFeeType1CabotageApplication);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference1CabotageIssue)
             ->andReturn($applicationFeeType1CabotageIssue);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication1->shouldReceive('getBilateralPermitUsageSelection')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($bilateralPermitUsageSelection1);
         $country1 = m::mock(Country::class);
-        $country1->shouldReceive('getCountryDesc')
+        $country1->expects('getCountryDesc')
             ->withNoArgs()
             ->andReturn($countryDesc1);
         $irhpPermitStock1 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock1->shouldReceive('getCountry')
+        $irhpPermitStock1->expects('getCountry')
             ->withNoArgs()
             ->andReturn($country1);
         $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock1);
-        $irhpPermitApplication1->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication1->expects('getFilteredBilateralRequired')
             ->withNoArgs()
             ->andReturn($filteredBilateralRequired1);
 
-        $irhpPermitApplication1->shouldReceive('getBilateralFeePerPermit')
+        $irhpPermitApplication1->shouldReceive('getBilateralFeePerPermit')->twice()
             ->andReturnUsing(function ($feeTypes) use (
                 $applicationFeeType1StandardApplication,
                 $applicationFeeType1StandardIssue,
@@ -106,10 +106,10 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
                 throw new \Exception('Unexpected parameters');
             });
 
-        $irhpPermitApplication1->shouldReceive('getBilateralFeeProductReferences')
+        $irhpPermitApplication1->expects('getBilateralFeeProductReferences')
             ->with($irhpPermitStock1, IrhpPermitApplication::BILATERAL_STANDARD_REQUIRED)
             ->andReturn([$productReference1StandardApplication, $productReference1StandardIssue]);
-        $irhpPermitApplication1->shouldReceive('getBilateralFeeProductReferences')
+        $irhpPermitApplication1->expects('getBilateralFeeProductReferences')
             ->with($irhpPermitStock1, IrhpPermitApplication::BILATERAL_CABOTAGE_REQUIRED)
             ->andReturn([$productReference1CabotageApplication, $productReference1CabotageIssue]);
 
@@ -127,33 +127,33 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
 
         $moroccoPeriodNameKey = 'morocco.period.name.key';
 
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference2StandardApplication)
             ->andReturn($applicationFeeType2StandardApplication);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference2StandardIssue)
             ->andReturn($applicationFeeType2StandardIssue);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplication::class);
         $country2 = m::mock(Country::class);
-        $country2->shouldReceive('getCountryDesc')
+        $country2->expects('getCountryDesc')
             ->withNoArgs()
             ->andReturn($countryDesc2);
         $irhpPermitStock2 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock2->shouldReceive('getCountry')
+        $irhpPermitStock2->expects('getCountry')
             ->withNoArgs()
             ->andReturn($country2);
-        $irhpPermitStock2->shouldReceive('getPeriodNameKey')
+        $irhpPermitStock2->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($moroccoPeriodNameKey);
         $irhpPermitApplication2->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock2);
-        $irhpPermitApplication2->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication2->expects('getFilteredBilateralRequired')
             ->withNoArgs()
             ->andReturn($filteredBilateralRequired2);
 
-        $irhpPermitApplication2->shouldReceive('getBilateralFeePerPermit')
+        $irhpPermitApplication2->expects('getBilateralFeePerPermit')
             ->andReturnUsing(function ($feeTypes) use (
                 $applicationFeeType2StandardApplication,
                 $applicationFeeType2StandardIssue,
@@ -168,14 +168,14 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
                 return $feePerPermit2Standard;
             });
 
-        $irhpPermitApplication2->shouldReceive('getBilateralFeeProductReferences')
+        $irhpPermitApplication2->expects('getBilateralFeeProductReferences')
             ->with($irhpPermitStock2, IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED)
             ->andReturn([$productReference2StandardApplication, $productReference2StandardIssue]);
 
         $irhpPermitApplications = [$irhpPermitApplication1, $irhpPermitApplication2];
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')
             ->withNoArgs()
             ->andReturn($irhpPermitApplications);
 

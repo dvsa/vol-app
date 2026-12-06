@@ -29,7 +29,7 @@ final class AbstractFactoryTest extends MockeryTestCase
         $reqName = AbstractSectionStub::class;
 
         $this->mockSl
-            ->shouldReceive('get')
+            ->shouldReceive('get')->twice()
             ->andReturnUsing(
                 function ($class) {
                     $map = [

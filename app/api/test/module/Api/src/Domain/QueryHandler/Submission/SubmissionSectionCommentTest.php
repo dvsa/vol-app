@@ -32,11 +32,11 @@ final class SubmissionSectionCommentTest extends QueryHandlerTestCase
     {
         $query = Qry::create(['id' => 1]);
 
-        $this->repoMap['SubmissionSectionComment']->shouldReceive('fetchUsingId')
+        $this->repoMap['SubmissionSectionComment']->expects('fetchUsingId')
             ->with($query)
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->shouldReceive('serialize')
+                    ->expects('serialize')
                     ->andReturn(['foo'])
                     ->getMock()
             );

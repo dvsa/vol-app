@@ -32,7 +32,7 @@ final class PublicationLinkTest extends QueryHandlerTestCase
             ->shouldReceive('serialize')->once()->andReturn(['PublicationLink' => 'data'])
             ->shouldReceive('getPublication->isNew')->once()->andReturn($isNew);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchUsingId')
+        $this->repoMap['PublicationLink']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($publicationLink);
 

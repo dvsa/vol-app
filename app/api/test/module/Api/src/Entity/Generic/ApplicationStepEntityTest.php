@@ -81,7 +81,7 @@ final class ApplicationStepEntityTest extends EntityTester
 
         $currentApplicationStep = m::mock(Entity::class)->makePartial();
 
-        $currentApplicationStep->shouldReceive('getPreviousApplicationStep')
+        $currentApplicationStep->expects('getPreviousApplicationStep')
             ->withNoArgs()
             ->andReturn($previousApplicationStep);
 
@@ -95,7 +95,7 @@ final class ApplicationStepEntityTest extends EntityTester
     {
         $currentApplicationStep = m::mock(Entity::class)->makePartial();
 
-        $currentApplicationStep->shouldReceive('getPreviousApplicationStep')
+        $currentApplicationStep->expects('getPreviousApplicationStep')
             ->withNoArgs()
             ->andThrow(new NotFoundException());
 

@@ -36,7 +36,7 @@ abstract class AbstractConsumerTestCase extends MockeryTestCase
         $this->chm = m::mock(CommandHandlerManager::class);
 
         $this->abstractConsumerServices = m::mock(AbstractConsumerServices::class);
-        $this->abstractConsumerServices->shouldReceive('getCommandHandlerManager')
+        $this->abstractConsumerServices->expects('getCommandHandlerManager')
             ->withNoArgs()
             ->andReturn($this->chm);
 

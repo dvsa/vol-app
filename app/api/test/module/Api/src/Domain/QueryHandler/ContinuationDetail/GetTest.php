@@ -52,7 +52,7 @@ final class GetTest extends QueryHandlerTestCase
                     ->andReturn(
                         m::mock()
                             ->shouldReceive('getType')->with()->andReturn(
-                                m::mock()->shouldReceive('getId')->andReturn('ORG_TYPE_ID')->getMock()
+                                m::mock()->expects('getId')->andReturn('ORG_TYPE_ID')->getMock()
                             )->once()
                             ->shouldReceive('getId')->with()->andReturn(99)->once()
                             ->getMock()
@@ -226,7 +226,7 @@ final class GetTest extends QueryHandlerTestCase
             ->getMock();
 
         $mockContinuationFee = m::mock()
-            ->shouldReceive('getLatestTransaction')
+            ->expects('getLatestTransaction')
             ->andReturn(null)
             ->getMock();
 

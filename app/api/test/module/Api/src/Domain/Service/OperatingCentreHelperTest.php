@@ -92,9 +92,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
     public function testValidateWithErrorsExternal(mixed $isPsv, mixed $isRestricted, mixed $commandData, mixed $expected): void
     {
         $entity = m::mock();
-        $entity->shouldReceive('isPsv')->andReturn($isPsv);
+        $entity->shouldReceive('isPsv')->twice()->andReturn($isPsv);
         $entity->shouldReceive('isRestricted')->andReturn($isRestricted);
-        $entity->shouldReceive('isGoods')->andReturn(!$isPsv);
+        $entity->expects('isGoods')->andReturn(!$isPsv);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -123,9 +123,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
     public function testValidateUpdateWithErrors(mixed $isPsv, mixed $isRestricted, mixed $commandData, mixed $expected): void
     {
         $entity = m::mock();
-        $entity->shouldReceive('isPsv')->andReturn($isPsv);
+        $entity->shouldReceive('isPsv')->twice()->andReturn($isPsv);
         $entity->shouldReceive('isRestricted')->andReturn($isRestricted);
-        $entity->shouldReceive('isGoods')->andReturn(!$isPsv);
+        $entity->expects('isGoods')->andReturn(!$isPsv);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -138,8 +138,6 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         if (!empty($expected)) {
             $this->expectException(ValidationException::class);
             $this->expectExceptionMessage(var_export($expected, true));
-        } else {
-            $this->expectNotToPerformAssertions();
         }
 
         $this->sut->validate($entity, $command, false, $xoc);
@@ -197,11 +195,11 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         ];
 
         $trafficArea = m::mock(TrafficArea::class);
-        $trafficArea->shouldReceive('getId')->andReturn('TA');
+        $trafficArea->shouldReceive('getId')->twice()->andReturn('TA');
 
         /** @var Application $entity */
         $entity = m::mock(Application::class)->makePartial();
-        $entity->shouldReceive('getTrafficArea')->andReturn($trafficArea);
+        $entity->expects('getTrafficArea')->andReturn($trafficArea);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -209,7 +207,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             ->with('AA11AAA')
             ->andReturn($trafficArea);
 
-        $this->trafficAreaValidator->shouldReceive('validateForSameTrafficAreas')
+        $this->trafficAreaValidator->expects('validateForSameTrafficAreas')
             ->with($entity, 'TA')->andReturn(['CODE' => 'MESSAGE']);
 
         $this->sut->validateTrafficArea($entity, $command);
@@ -264,7 +262,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $entity = m::mock(Application::class)->makePartial();
         $entity->setIsVariation(true);
         $entity->setNiFlag('N');
-        $entity->shouldReceive('getTrafficArea')->andReturn($ta);
+        $entity->shouldReceive('getTrafficArea')->twice()->andReturn($ta);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -298,7 +296,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $entity = m::mock(Application::class)->makePartial();
         $entity->setIsVariation(true);
         $entity->setNiFlag('N');
-        $entity->shouldReceive('getTrafficArea')->andReturn($ta);
+        $entity->shouldReceive('getTrafficArea')->twice()->andReturn($ta);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -442,11 +440,11 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         ];
 
         $documentRepo = m::mock(DocumentRepository::class);
-        $documentRepo->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $documentRepo->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($entity)
             ->andReturn($documents)
             ->shouldReceive('save')
-            ->with($document);
+            ->with($document)->once();
 
         $this->sut->saveDocuments($entity, $operatingCentre, $documentRepo);
 
@@ -466,7 +464,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $result->addId('address', 123);
 
         $commandHandler = m::mock(CommandHandlerManager::class);
-        $commandHandler->shouldReceive('handleCommand')
+        $commandHandler->expects('handleCommand')
             ->with(m::type(SaveAddress::class), false)
             ->andReturn($result);
 
@@ -475,11 +473,11 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $address = m::mock(Address::class);
 
         $ocRepo = m::mock(\Dvsa\Olcs\Api\Domain\Repository\OperatingCentre::class);
-        $ocRepo->shouldReceive('getReference')
+        $ocRepo->expects('getReference')
             ->with(Address::class, 123)
             ->andReturn($address)
             ->shouldReceive('save')
-            ->with(m::type(OperatingCentre::class));
+            ->with(m::type(OperatingCentre::class))->once();
 
         $oc = $this->sut->createOperatingCentre($command, $commandHandler, $result, $ocRepo);
 
@@ -506,7 +504,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->initCollections();
-        $licence->shouldReceive('isPsv')->andReturn(true);
+        $licence->expects('isPsv')->andReturn(true);
 
         /** @var LicenceOperatingCentre $loc */
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
@@ -536,7 +534,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->initCollections();
-        $licence->shouldReceive('isPsv')->andReturn(false);
+        $licence->expects('isPsv')->andReturn(false);
 
         /** @var LicenceOperatingCentre $loc */
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
@@ -779,9 +777,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             'permission' => ''
         ];
         $entity = m::mock()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->twice()
             ->andReturn(false)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->once()
             ->andReturn(false)
             ->getMock();
 
@@ -840,7 +838,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $entity = m::mock(Application::class)->makePartial();
         $entity->setIsVariation(true);
         $entity->setNiFlag('N');
-        $entity->shouldReceive('getTrafficArea')->andReturn($ta);
+        $entity->shouldReceive('getTrafficArea')->twice()->andReturn($ta);
 
         $command = CreateOperatingCentre::create($commandData);
 

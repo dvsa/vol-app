@@ -46,9 +46,9 @@ final class SubmissionGeneratorTest extends MockeryTestCase
 
         $sut = new SubmissionGenerator($mockConfig, $mockSectionGeneratorPluginManager);
 
-        $mockSubmission->shouldReceive('getCase')->andReturn($mockCase);
+        $mockSubmission->expects('getCase')->andReturn($mockCase);
 
-        $mockCase->shouldReceive('isTm')->andReturn(false);
+        $mockCase->expects('isTm')->andReturn(false);
 
         $this->expectException('Exception');
 
@@ -76,7 +76,7 @@ final class SubmissionGeneratorTest extends MockeryTestCase
 
         /** @var SectionGeneratorPluginManager | m\MockInterface $mockSectionGeneratorPluginManager */
         $mockSectionGeneratorPluginManager = m::mock(SectionGeneratorPluginManager::class)
-        ->shouldReceive('setRepos')
+        ->shouldReceive('setRepos')->twice()
         ->getMock();
 
         /** @var SubmissionEntity | m\MockInterface $mockSubmission */
@@ -91,16 +91,16 @@ final class SubmissionGeneratorTest extends MockeryTestCase
 
         $sut = new SubmissionGenerator($mockConfig, $mockSectionGeneratorPluginManager);
 
-        $mockSubmission->shouldReceive('getCase')->andReturn($mockCase);
+        $mockSubmission->shouldReceive('getCase')->times(3)->andReturn($mockCase);
 
-        $mockCase->shouldReceive('isTm')->andReturn(false);
+        $mockCase->expects('isTm')->andReturn(false);
 
         $mockSectionGeneratorPluginManager->shouldReceive('get')
             ->with(m::type('string'))
             ->times(count($mockConfig['section-types'][$sectionId]))
             ->andReturnSelf()
             ->shouldReceive('generateSection')
-            ->with($mockCase)
+            ->with($mockCase)->twice()
             ->andReturn('foo');
 
         $result = $sut->generateSubmission($mockSubmission, $sections);
@@ -141,17 +141,17 @@ final class SubmissionGeneratorTest extends MockeryTestCase
         /** @var CaseEntity | m\MockInterface $mockCase */
         $mockCase = m::mock(CaseEntity::class)->makePartial();
         $mockCase->setId(77);
-        $mockCase->shouldReceive('isTm')->andReturn(true);
+        $mockCase->expects('isTm')->andReturn(true);
 
         /** @var SectionGeneratorPluginManager $mockSectionGeneratorPluginManager */
         $mockSectionGeneratorPluginManager = m::mock(SectionGeneratorPluginManager::class);
         $mockSectionGeneratorPluginManager->shouldReceive('get')
-            ->with(m::type('string'))
+            ->with(m::type('string'))->twice()
             ->andReturnSelf()
             ->shouldReceive('generateSection')
-            ->with($mockCase)
+            ->with($mockCase)->twice()
             ->andReturn('foo')
-            ->shouldReceive('setRepos');
+            ->shouldReceive('setRepos')->twice();
 
         /** @var SubmissionEntity | m\MockInterface $mockSubmission */
         $mockSubmission = m::mock(SubmissionEntity::class)->makePartial();
@@ -192,8 +192,8 @@ final class SubmissionGeneratorTest extends MockeryTestCase
         /** @var SectionGeneratorPluginManager $mockSerctionGenPluginMngr */
         $mockSerctionGenPluginMngr = m::mock(SectionGeneratorPluginManager::class)
             ->shouldReceive('get')->once()->with($sectionId)->andReturnSelf()
-            ->shouldReceive('generateSection')->with($mockCase)->andReturn($data)
-            ->shouldReceive('setRepos')
+            ->shouldReceive('generateSection')->with($mockCase)->once()->andReturn($data)
+            ->shouldReceive('setRepos')->once()
             ->getMock();
 
         $sut = new SubmissionGenerator([], $mockSerctionGenPluginMngr);

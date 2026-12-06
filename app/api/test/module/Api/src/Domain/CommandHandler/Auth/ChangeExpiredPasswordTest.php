@@ -78,7 +78,7 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
         $mockUser->shouldReceive('setLastLoginAt')
             ->once();
 
-        $this->mockUserRepo->shouldReceive('fetchByLoginId')->andReturn([$mockUser]);
+        $this->mockUserRepo->expects('fetchByLoginId')->andReturn([$mockUser]);
 
         $this->sut->handleCommand($this->command);
     }
@@ -99,7 +99,7 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
         $changeResult = new ChangeExpiredPasswordResult(ChangeExpiredPasswordResult::SUCCESS, [], []);
         $this->adapterResult($changeResult);
 
-        $this->mockUserRepo->shouldReceive('fetchByLoginId')->andReturn([]);
+        $this->mockUserRepo->expects('fetchByLoginId')->andReturn([]);
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(ChangeExpiredPassword::ERROR_USER_NOT_FOUND);

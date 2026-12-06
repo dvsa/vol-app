@@ -628,7 +628,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $inputFilterErrors = ['message 1', 'message2'];
 
         $this->mockedSmServices['SeriousInfringementInput']
-            ->shouldReceive('getMessages')
+            ->expects('getMessages')
             ->andReturn($inputFilterErrors);
 
         $this->handleErrors();
@@ -856,7 +856,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
     private function mapXmlFile(mixed $xmlData, mixed $xmlDomDocument): void
     {
         $this->mockedSmServices['ComplianceEpisodeXmlMapping']
-            ->shouldReceive('mapData')
+            ->expects('mapData')
             ->with($xmlDomDocument)
             ->andReturn($xmlData);
     }

@@ -163,21 +163,21 @@ final class PsvDiscPageTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $sysParamRepo = m::mock(SystemParameterRepo::class);
         $sysParamRepo->shouldReceive('fetchIsEnabled')
-            ->with(SystemParameter::PSV_DISC_PINNED_LAYOUT)->andReturn(true);
+            ->with(SystemParameter::PSV_DISC_PINNED_LAYOUT)->twice()->andReturn(true);
         $values = [
             SystemParameter::PSV_DISC_ROW_HEIGHT_1 => 5040,
             SystemParameter::PSV_DISC_ROW_HEIGHT_2 => 5040,
             SystemParameter::PSV_DISC_ROW_HEIGHT_3 => 5040,
             SystemParameter::PSV_DISC_LINE_SPACING => 240,
         ];
-        $sysParamRepo->shouldReceive('fetchNumericValue')
+        $sysParamRepo->shouldReceive('fetchNumericValue')->times(4)
             ->andReturnUsing(static fn (string $key, int $default): int => $values[$key] ?? $default);
 
         $repoManager = m::mock(RepositoryServiceManager::class);
-        $repoManager->shouldReceive('get')->with('SystemParameter')->andReturn($sysParamRepo);
+        $repoManager->shouldReceive('get')->with('SystemParameter')->times(3)->andReturn($sysParamRepo);
 
         $parser = m::mock(RtfParser::class)->makePartial();
-        $parser->shouldReceive('replace')
+        $parser->expects('replace')
             ->with('snippet', m::on(static fn(array $tokens): bool => isset(
                 $tokens['PSV_DISC_ROW_HEIGHT_1'],
                 $tokens['PSV_DISC_ROW_HEIGHT_2'],
@@ -212,12 +212,12 @@ final class PsvDiscPageTest extends m\Adapter\Phpunit\MockeryTestCase
         $data = array_fill(0, 12, $disc);
 
         $sysParamRepo = m::mock(SystemParameterRepo::class);
-        $sysParamRepo->shouldReceive('fetchIsEnabled')->andReturn(true);
-        $sysParamRepo->shouldReceive('fetchNumericValue')
+        $sysParamRepo->shouldReceive('fetchIsEnabled')->twice()->andReturn(true);
+        $sysParamRepo->shouldReceive('fetchNumericValue')->times(4)
             ->andReturnUsing(static fn (string $key, int $default): int => $default);
 
         $repoManager = m::mock(RepositoryServiceManager::class);
-        $repoManager->shouldReceive('get')->with('SystemParameter')->andReturn($sysParamRepo);
+        $repoManager->shouldReceive('get')->with('SystemParameter')->times(3)->andReturn($sysParamRepo);
 
         $parser = m::mock(RtfParser::class)->makePartial();
         $parser->shouldReceive('replace')->twice()->andReturn('[PAGE]');
@@ -249,13 +249,13 @@ final class PsvDiscPageTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $sysParamRepo = m::mock(SystemParameterRepo::class);
         $sysParamRepo->shouldReceive('fetchIsEnabled')
-            ->with(SystemParameter::PSV_DISC_PINNED_LAYOUT)->andReturn(false);
+            ->with(SystemParameter::PSV_DISC_PINNED_LAYOUT)->twice()->andReturn(false);
 
         $repoManager = m::mock(RepositoryServiceManager::class);
-        $repoManager->shouldReceive('get')->with('SystemParameter')->andReturn($sysParamRepo);
+        $repoManager->shouldReceive('get')->with('SystemParameter')->twice()->andReturn($sysParamRepo);
 
         $parser = m::mock(RtfParser::class)->makePartial();
-        $parser->shouldReceive('replace')
+        $parser->expects('replace')
             ->with('snippet', m::on(static fn(array $tokens): bool => !array_key_exists(
                 'PSV_DISC_ROW_HEIGHT_1',
                 $tokens,

@@ -38,7 +38,7 @@ final class BusRegBrowseExportTest extends QueryHandlerTestCase
         );
 
         $this->repoMap['BusRegBrowseView']
-            ->shouldReceive('fetchForExport')
+            ->expects('fetchForExport')
             ->with(
                 m::type('array'),
                 $acceptedDate,
@@ -85,7 +85,7 @@ final class BusRegBrowseExportTest extends QueryHandlerTestCase
         );
 
         $this->repoMap['BusRegBrowseView']
-            ->shouldReceive('fetchForExport')
+            ->expects('fetchForExport')
             ->with(
                 m::type('array'),
                 $acceptedDate,

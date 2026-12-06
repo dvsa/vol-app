@@ -66,7 +66,7 @@ final class UpdateApplicationCompletionTest extends AbstractCommandHandlerTestCa
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setApplicationCompletion($applicationCompletion);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application);
 
@@ -144,7 +144,7 @@ final class UpdateApplicationCompletionTest extends AbstractCommandHandlerTestCa
         $application->setDeclarationConfirmation('Y');
         $application->setSignatureType('FOO');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application);
 
@@ -196,7 +196,7 @@ final class UpdateApplicationCompletionTest extends AbstractCommandHandlerTestCa
         $section = 'typeOfLicence';
         $applicationStatus = ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED;
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(true);
         $command = Cmd::create(['id' => 111, 'section' => $section]);
@@ -211,7 +211,7 @@ final class UpdateApplicationCompletionTest extends AbstractCommandHandlerTestCa
         $application->setDeclarationConfirmation('Y');
         $application->setSignatureType('FOO');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application);
 

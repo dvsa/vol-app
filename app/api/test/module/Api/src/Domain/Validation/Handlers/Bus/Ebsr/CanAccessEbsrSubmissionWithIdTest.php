@@ -34,7 +34,7 @@ final class CanAccessEbsrSubmissionWithIdTest extends AbstractHandlerTestCase
         /** @var CommandInterface $dto */
         $id = 111;
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn($id);
+        $dto->expects('getId')->andReturn($id);
 
         $this->setIsValid('canAccessEbsrSubmission', [$id], $canAccess);
 

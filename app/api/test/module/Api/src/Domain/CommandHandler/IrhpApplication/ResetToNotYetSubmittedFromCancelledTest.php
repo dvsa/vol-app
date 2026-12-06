@@ -74,7 +74,7 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -96,7 +96,7 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
 
         $createFeeCommand = CreateFee::create($createFeeParams);
 
-        $this->mockedSmServices['PermitsFeesEcmtApplicationFeeCommandCreator']->shouldReceive('create')
+        $this->mockedSmServices['PermitsFeesEcmtApplicationFeeCommandCreator']->expects('create')
             ->with($irhpApplication, $permitsRequired)
             ->andReturn($createFeeCommand);
 

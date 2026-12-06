@@ -93,8 +93,8 @@ final class Schedule41ResetTest extends AbstractCommandHandlerTestCase
             ->setPublication($publication);
 
         $application = m::mock(Application::class)
-            ->shouldReceive('getId')->with()->andReturn(510)
-            ->shouldReceive('getPublicationLinks')->with()->andReturn(
+            ->expects('getId')->with()->andReturn(510)
+            ->shouldReceive('getPublicationLinks')->with()->once()->andReturn(
                 new ArrayCollection([$publicationLink1, $publicationLink2])
             )
             ->shouldReceive('getS4s')
@@ -147,8 +147,8 @@ final class Schedule41ResetTest extends AbstractCommandHandlerTestCase
             ->setPublication($publication);
 
         $application = m::mock(Application::class)
-            ->shouldReceive('getId')->with()->andReturn(510)
-            ->shouldReceive('getPublicationLinks')->with()->andReturn(
+            ->expects('getId')->with()->andReturn(510)
+            ->shouldReceive('getPublicationLinks')->with()->once()->andReturn(
                 new ArrayCollection([$publicationLink1, $publicationLink2])
             )
             ->shouldReceive('getS4s')
@@ -195,8 +195,8 @@ final class Schedule41ResetTest extends AbstractCommandHandlerTestCase
             ->setPublication($publication);
 
         $application = m::mock(Application::class)
-            ->shouldReceive('getId')->with()->andReturn(510)
-            ->shouldReceive('getPublicationLinks')->with()->andReturn(
+            ->expects('getId')->with()->andReturn(510)
+            ->shouldReceive('getPublicationLinks')->with()->once()->andReturn(
                 new ArrayCollection([$publicationLink1, $publicationLink2])
             )
             ->shouldReceive('getS4s')

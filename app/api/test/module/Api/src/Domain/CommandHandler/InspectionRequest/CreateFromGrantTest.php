@@ -147,7 +147,7 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('getEnforcementArea')
                     ->andReturn(
                         m::mock(EnforcementArea::class)
-                            ->shouldReceive('getId')
+                            ->expects('getId')
                             ->andReturn($enforcementArea)
                             ->getMock()
                     )
@@ -216,7 +216,7 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('getEnforcementArea')
                     ->andReturn(
                         m::mock(EnforcementArea::class)
-                            ->shouldReceive('getId')
+                            ->expects('getId')
                             ->andReturn($enforcementArea)
                             ->getMock()
                     )

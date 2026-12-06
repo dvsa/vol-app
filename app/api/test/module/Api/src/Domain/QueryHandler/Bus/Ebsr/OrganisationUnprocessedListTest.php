@@ -42,7 +42,7 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
 
         $organisationId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->shouldReceive('getId')->andReturn($organisationId);
+        $organisation->expects('getId')->andReturn($organisationId);
 
         $identity = m::mock(IdentityInterface::class);
         $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
@@ -77,7 +77,7 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
 
         $expectedQueryResult = new ResultList($expectedDocuments, [])->serialize();
 
-        $this->repoMap['EbsrSubmission']->shouldReceive('fetchForOrganisationByStatus')
+        $this->repoMap['EbsrSubmission']->expects('fetchForOrganisationByStatus')
             ->with($organisationId, EbsrSubmissionEntity::UPLOADED_STATUS)
             ->andReturn($searchResults);
 

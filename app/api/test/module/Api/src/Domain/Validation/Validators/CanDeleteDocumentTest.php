@@ -41,7 +41,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_SYSTEM_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn($this->getMockDocument(true));
 
@@ -56,7 +56,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_INTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn($this->getMockDocument(true));
 
@@ -72,7 +72,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
             ->shouldReceive('fetchById')
-            ->with(static::DOCUMENT_ID)
+            ->with(static::DOCUMENT_ID)->twice()
             ->andReturn($document = $this->getMockDocument(true));
 
         $this->setIsValid('isOwner', [$document], true);
@@ -88,7 +88,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn($document = $this->getMockDocument(true, relatedApplication: $this->getMockApplication()));
 
@@ -103,7 +103,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn($this->getMockDocument(true, relatedApplication: $this->getMockApplication(true)));
 
@@ -118,7 +118,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn(
                 $this->getMockDocument(
@@ -139,7 +139,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn(
                 $this->getMockDocument(

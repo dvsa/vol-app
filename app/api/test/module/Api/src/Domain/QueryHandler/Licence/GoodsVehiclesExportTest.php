@@ -44,12 +44,12 @@ final class GoodsVehiclesExportTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockLicEntity);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('createPaginatedVehiclesDataForLicenceQuery')
+            ->expects('createPaginatedVehiclesDataForLicenceQuery')
             ->with($query, self::LICENCE_ID)
             ->andReturn($mockListQb);
 

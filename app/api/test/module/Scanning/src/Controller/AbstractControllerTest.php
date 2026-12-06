@@ -30,7 +30,7 @@ final class AbstractControllerTest extends MockeryTestCase
         $this->response = m::mock(\Laminas\Http\Response::class)->makePartial();
 
         $this->sut = m::mock(\Dvsa\Olcs\Scanning\Controller\AbstractController::class)->makePartial();
-        $this->sut->shouldReceive('getResponse')
+        $this->sut->expects('getResponse')
             ->andReturn($this->response);
 
         Logger::setLogger(new \Psr\Log\NullLogger());
@@ -38,13 +38,13 @@ final class AbstractControllerTest extends MockeryTestCase
 
     protected function shouldErrorWith(mixed $code): void
     {
-        $this->response->shouldReceive('setStatusCode')
+        $this->response->expects('setStatusCode')
             ->with($code)
             ->andReturnSelf()
-            ->shouldReceive('getHeaders')
+            ->shouldReceive('getHeaders')->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('addHeaderLine')
+                ->expects('addHeaderLine')
                 ->with('Content-Type', 'application/problem+json')
                 ->getMock()
             );

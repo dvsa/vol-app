@@ -39,7 +39,7 @@ final class PreviewRecordSuggesterTest extends MockeryTestCase
         bool $deleted = false
     ): m\MockInterface {
         $variant = m::mock(LetterSectionVariant::class);
-        $variant->shouldReceive('isDeleted')->andReturn($deleted);
+        $variant->expects('isDeleted')->andReturn($deleted);
         $variant->shouldReceive('getGoodsOrPsv')->andReturn($goodsOrPsv === null ? null : $this->refData($goodsOrPsv));
         $variant->shouldReceive('getIsVariation')->andReturn($isVariation);
         $variant->shouldReceive('getIsNi')->andReturn($isNi);
@@ -50,7 +50,7 @@ final class PreviewRecordSuggesterTest extends MockeryTestCase
     private function section(array $variants): m\MockInterface
     {
         $section = m::mock(LetterSection::class);
-        $section->shouldReceive('getVariants')->andReturn(new ArrayCollection($variants));
+        $section->expects('getVariants')->andReturn(new ArrayCollection($variants));
         return $section;
     }
 
@@ -110,9 +110,9 @@ final class PreviewRecordSuggesterTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $record = ['applicationId' => 3, 'licenceId' => 7, 'licNo' => 'OB1', 'status' => 'Valid', 'isVariation' => false];
-        $sut->shouldReceive('findExampleFor')
+        $sut->expects('findExampleFor')
             ->with(['goodsOrPsv' => 'lcat_gv', 'isVariation' => false])->andReturn($record);
-        $sut->shouldReceive('findExampleFor')
+        $sut->expects('findExampleFor')
             ->with(['goodsOrPsv' => 'lcat_psv', 'isVariation' => true])->andReturn(null);
 
         $suggestions = $sut->suggest([

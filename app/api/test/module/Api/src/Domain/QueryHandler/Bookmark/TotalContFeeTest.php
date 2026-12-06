@@ -50,19 +50,19 @@ final class TotalContFeeTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('serialize')
+        $entity->expects('serialize')
             ->with([])
             ->andReturn(['id' => 111]);
 
         $this->repoMap['FeeType']
-            ->shouldReceive('getRefdataReference')
+            ->expects('getRefdataReference')
             ->with(Entity::FEE_TYPE_CONT)
             ->andReturn($mockFeeType)
             ->shouldReceive('getRefdataReference')
-            ->with('Goods')
+            ->with('Goods')->once()
             ->andReturn($mockGoods)
             ->shouldReceive('getRefdataReference')
-            ->with('Standard')
+            ->with('Standard')->once()
             ->andReturn($mockStandard)
             ->shouldReceive('fetchLatest')
             ->with(
@@ -71,7 +71,7 @@ final class TotalContFeeTest extends QueryHandlerTestCase
                 $mockStandard,
                 m::type(\DateTime::class),
                 null
-            )->andReturn($entity);
+            )->once()->andReturn($entity);
 
         $this->assertEquals(['id' => 111], $this->sut->handleQuery($query));
     }

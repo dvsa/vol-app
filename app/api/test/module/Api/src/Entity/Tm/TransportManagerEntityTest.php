@@ -616,7 +616,7 @@ final class TransportManagerEntityTest extends EntityTester
         $person->setBirthPlace($birthPlace);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->shouldReceive('getPerson')->andReturn($person);
+        $contactDetails->expects('getPerson')->andReturn($person);
 
         $entity->setHomeCd($contactDetails);
 

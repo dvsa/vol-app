@@ -43,7 +43,7 @@ final class LegacyOffenceTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['LegacyOffence']->shouldReceive('fetchCaseLegacyOffenceUsingId')
+        $this->repoMap['LegacyOffence']->expects('fetchCaseLegacyOffenceUsingId')
             ->with($query)
             ->andReturn($mockLegacyOffence);
 

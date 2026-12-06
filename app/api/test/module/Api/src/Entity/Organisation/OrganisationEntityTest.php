@@ -51,7 +51,7 @@ final class OrganisationEntityTest extends EntityTester
                     $this->assertEquals(null, $expr->getValue()->getValue());
 
                     $collection = m::mock();
-                    $collection->shouldReceive('toArray')
+                    $collection->expects('toArray')
                         ->andReturn(['foo']);
 
                     return $collection;
@@ -186,7 +186,7 @@ final class OrganisationEntityTest extends EntityTester
             $orgUsers[] = $mockOrgUser;
         }
 
-        $sut->shouldReceive('getAdminOrganisationUsers')->andReturn($orgUsers);
+        $sut->expects('getAdminOrganisationUsers')->andReturn($orgUsers);
 
         $this->assertEquals($expect, $sut->hasAdminEmailAddresses());
     }
@@ -283,7 +283,7 @@ final class OrganisationEntityTest extends EntityTester
                     $this->assertEquals($licNo, $expr->getValue()->getValue());
 
                     $collection = m::mock();
-                    $collection->shouldReceive('toArray')
+                    $collection->expects('toArray')
                         ->andReturn(['licence']);
 
                     return $collection;
@@ -424,7 +424,7 @@ final class OrganisationEntityTest extends EntityTester
 
         $licence1 = m::mock(LicenceEntity::class);
         $licence1->shouldReceive('getId')->once()->withNoArgs()->andReturn($id1);
-        $licence1->shouldReceive('getActiveIrhpApplication')->with($stock)->andReturn($activePermitApp);
+        $licence1->expects('getActiveIrhpApplication')->with($stock)->andReturn($activePermitApp);
         $licence1->shouldReceive('getLicNo')->once()->withNoArgs()->andReturn($licNo1);
         $licence1->shouldReceive('getTrafficArea->getName')->once()->withNoArgs()->andReturn($trafficArea1);
         $licence1->shouldReceive('isRestricted')->once()->withNoArgs()->andReturn($isRestricted1);
@@ -438,7 +438,7 @@ final class OrganisationEntityTest extends EntityTester
 
         $licence2 = m::mock(LicenceEntity::class);
         $licence2->shouldReceive('getId')->once()->withNoArgs()->andReturn($id2);
-        $licence2->shouldReceive('getActiveIrhpApplication')->with($stock)->andReturnNull();
+        $licence2->expects('getActiveIrhpApplication')->with($stock)->andReturnNull();
         $licence2->shouldReceive('getLicNo')->once()->withNoArgs()->andReturn($licNo2);
         $licence2->shouldReceive('getTrafficArea->getName')->once()->withNoArgs()->andReturn($trafficArea2);
         $licence2->shouldReceive('isRestricted')->once()->withNoArgs()->andReturn($isRestricted2);
@@ -716,7 +716,7 @@ final class OrganisationEntityTest extends EntityTester
             ->getMock();
 
         $mockStatus = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn($licenceStatus)
             ->getMock();
 
@@ -726,7 +726,7 @@ final class OrganisationEntityTest extends EntityTester
             m::mock()
             ->shouldReceive('getTrafficArea')
             ->andReturn($mockTrafficArea)
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->times(3)
             ->andReturn($mockStatus)
             ->getMock()
         );

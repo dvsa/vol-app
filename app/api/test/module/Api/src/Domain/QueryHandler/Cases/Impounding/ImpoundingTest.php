@@ -37,7 +37,7 @@ final class ImpoundingTest extends QueryHandlerTestCase
 
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
 
-        $this->repoMap['Impounding']->shouldReceive('fetchUsingId')
+        $this->repoMap['Impounding']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockResult);
 

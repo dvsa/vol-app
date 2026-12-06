@@ -30,7 +30,7 @@ final class ProcessPackTest extends ProcessPackTestCase
         $command = ProcessPackCmd::create($cmdData);
 
         $this->commandHandler
-            ->shouldReceive('handleCommand')
+            ->expects('handleCommand')
             ->with(ProcessPackTransactionCmd::class, false)
             ->andReturn(new Result());
 
@@ -47,12 +47,12 @@ final class ProcessPackTest extends ProcessPackTestCase
         $command = ProcessPackCmd::create($cmdData);
 
         $this->commandHandler
-            ->shouldReceive('handleCommand')
+            ->expects('handleCommand')
             ->with(ProcessPackTransactionCmd::class, false)
             ->andThrow(\Exception::class);
 
         $this->commandHandler
-            ->shouldReceive('handleCommand')
+            ->expects('handleCommand')
             ->with(CreateQueue::class, false)
             ->andReturn(new Result());
 

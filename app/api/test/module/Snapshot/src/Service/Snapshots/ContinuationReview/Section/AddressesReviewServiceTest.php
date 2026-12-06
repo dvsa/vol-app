@@ -31,7 +31,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -68,7 +68,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->with(RefData::PHONE_NUMBER_SECONDARY_TYPE)
             ->andReturn('456')
             ->once()
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->once()
             // an older duplicate SMS row loses to the newest one
             ->andReturn(new ArrayCollection([
                 $this->smsContact(1, '+447700900999', '2026-01-01 09:00:00'),
@@ -151,7 +151,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->with(RefData::PHONE_NUMBER_SECONDARY_TYPE)
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->once()
             ->andReturn(new ArrayCollection())
             ->getMock();
 
@@ -212,7 +212,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->with(RefData::PHONE_NUMBER_SECONDARY_TYPE)
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->once()
             ->andReturn(new ArrayCollection())
             ->getMock();
 
@@ -249,14 +249,14 @@ final class AddressesReviewServiceTest extends MockeryTestCase
     private function smsContact(int $id, string $number, string $modifiedOn): PhoneContact
     {
         $type = m::mock(\Dvsa\Olcs\Api\Entity\System\RefData::class);
-        $type->shouldReceive('getId')->andReturn(PhoneContact::TYPE_SMS);
+        $type->expects('getId')->andReturn(PhoneContact::TYPE_SMS);
 
         $contact = m::mock(PhoneContact::class);
-        $contact->shouldReceive('getPhoneContactType')->andReturn($type);
+        $contact->expects('getPhoneContactType')->andReturn($type);
         $contact->shouldReceive('getPhoneNumber')->andReturn($number);
-        $contact->shouldReceive('getLastModifiedOn')->andReturn(new \DateTime($modifiedOn));
+        $contact->expects('getLastModifiedOn')->andReturn(new \DateTime($modifiedOn));
         $contact->shouldReceive('getCreatedOn')->andReturn(null);
-        $contact->shouldReceive('getId')->andReturn($id);
+        $contact->expects('getId')->andReturn($id);
 
         return $contact;
     }

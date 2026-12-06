@@ -55,7 +55,7 @@ final class RepoQuerySourceTest extends MockeryTestCase
             ->andReturn($queryResponse);
 
         $repoServiceManager = m::mock(RepositoryServiceManager::class);
-        $repoServiceManager->shouldReceive('get')
+        $repoServiceManager->expects('get')
             ->with($repoName)
             ->andReturn($sectorsRepo);
 

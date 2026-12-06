@@ -87,15 +87,15 @@ final class UpdateTmDecisionTest extends AbstractCommandHandlerTestCase
 
         $hearing1 = m::mock(PiHearingEntity::class);
         $lastHearing = m::mock(PiHearingEntity::class);
-        $lastHearing->shouldReceive('getId')->andReturn($hearingId);
+        $lastHearing->expects('getId')->andReturn($hearingId);
 
         $hearings = new ArrayCollection([$hearing1, $lastHearing]);
 
         /** @var PiEntity $pi */
         $pi = m::mock(PiEntity::class)->makePartial();
-        $pi->shouldReceive('getPiHearings')->andReturn($hearings);
+        $pi->shouldReceive('getPiHearings')->twice()->andReturn($hearings);
 
-        $this->repoMap['Pi']->shouldReceive('fetchUsingId')
+        $this->repoMap['Pi']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')
@@ -153,9 +153,9 @@ final class UpdateTmDecisionTest extends AbstractCommandHandlerTestCase
 
         /** @var PiEntity $pi */
         $pi = m::mock(PiEntity::class)->makePartial();
-        $pi->shouldReceive('getPiHearings')->andReturn([]);
+        $pi->expects('getPiHearings')->andReturn([]);
 
-        $this->repoMap['Pi']->shouldReceive('fetchUsingId')
+        $this->repoMap['Pi']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')

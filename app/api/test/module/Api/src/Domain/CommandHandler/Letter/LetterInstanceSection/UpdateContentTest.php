@@ -39,7 +39,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
         $entity = new Entity();
         $entity->setLetterInstance($letter);
 
-        $this->repoMap['LetterInstanceSection']->shouldReceive('fetchUsingId')->andReturn($entity);
+        $this->repoMap['LetterInstanceSection']->expects('fetchUsingId')->andReturn($entity);
         $this->repoMap['LetterInstanceSection']->shouldReceive('save')->never();
 
         $this->expectException(ValidationException::class);
@@ -67,7 +67,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     public function testChangingAPreparedLetterTakesItBackToDraft(): void
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_READY);
-        $this->repoMap['LetterInstanceSection']->shouldReceive('fetchUsingId')->andReturn($this->sectionOn($letter));
+        $this->repoMap['LetterInstanceSection']->expects('fetchUsingId')->andReturn($this->sectionOn($letter));
         $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('New wording'), 'version' => 1]));
@@ -83,7 +83,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     public function testSavingWithNothingChangedLeavesAPreparedLetterPrepared(): void
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_READY);
-        $this->repoMap['LetterInstanceSection']->shouldReceive('fetchUsingId')->andReturn($this->sectionOn($letter, 'Edited before'));
+        $this->repoMap['LetterInstanceSection']->expects('fetchUsingId')->andReturn($this->sectionOn($letter, 'Edited before'));
         $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('Edited before', 99), 'version' => 1]));
@@ -99,7 +99,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     public function testAChangeToADraftLetterWritesTheLetterRowToo(): void
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_DRAFT);
-        $this->repoMap['LetterInstanceSection']->shouldReceive('fetchUsingId')->andReturn($this->sectionOn($letter));
+        $this->repoMap['LetterInstanceSection']->expects('fetchUsingId')->andReturn($this->sectionOn($letter));
         $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('New wording'), 'version' => 1]));
@@ -111,7 +111,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     public function testAClashWithAnotherChangeToTheLetterSaysSo(): void
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_DRAFT);
-        $this->repoMap['LetterInstanceSection']->shouldReceive('fetchUsingId')->andReturn($this->sectionOn($letter));
+        $this->repoMap['LetterInstanceSection']->expects('fetchUsingId')->andReturn($this->sectionOn($letter));
         $this->repoMap['LetterInstanceSection']->shouldReceive('save')->once()->andThrow(self::clash());
 
         $this->expectClashMessage();

@@ -69,9 +69,9 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
         $trafficArea->setId('TA');
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn(123)
-            ->shouldReceive('getCommunityLics')
+            ->shouldReceive('getCommunityLics')->once()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('toArray')
@@ -86,12 +86,12 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
         $application->setId(1);
         $application->setLicence($licence);
 
-        $application->shouldReceive('getIsVariation')->andReturn(false);
+        $application->shouldReceive('getIsVariation')->times(3)->andReturn(false);
 
         $application->shouldReceive('getCurrentInterimStatus')
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->twice()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->twice()
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
@@ -101,7 +101,7 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -161,9 +161,9 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
         $trafficArea->setId('TA');
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn(123)
-            ->shouldReceive('getCommunityLics')
+            ->shouldReceive('getCommunityLics')->once()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('toArray')
@@ -177,12 +177,12 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
         $application = m::mock(Application::class)->makePartial();
         $application->setId(1);
         $application->setLicence($licence);
-        $application->shouldReceive('getIsVariation')->andReturn(false);
+        $application->shouldReceive('getIsVariation')->times(3)->andReturn(false);
 
         $application->shouldReceive('getCurrentInterimStatus')
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->twice()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->twice()
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
@@ -192,7 +192,7 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -275,7 +275,7 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->setLicenceType(new \Dvsa\Olcs\Api\Entity\System\RefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL))
             ->setInterimStatus(new RefData(1));
 
-        $this->repoMap['Application']->shouldReceive('fetchById')->with(532)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchById')->with(532)->andReturn($application);
         $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class));
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
@@ -326,7 +326,7 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->setInterimStatus(new RefData(1));
 
         $publicationLink = m::mock(PublicationLinkEntity::class)
-            ->shouldReceive('getpublicationSection')
+            ->expects('getpublicationSection')
             ->andReturn(PublicationSectionEntity::APP_NEW_SECTION)
             ->getMock();
 
@@ -335,7 +335,7 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
 
         $application->setPublicationLinks($publicationLinks);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')->with(532)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchById')->with(532)->andReturn($application);
         $this->repoMap['Application']->shouldReceive('save')->once()->with(m::type(Application::class));
 
         $this->repoMap['LicenceVehicle']->shouldReceive('clearSpecifiedDateAndInterimApp')
@@ -396,14 +396,14 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getCurrentInterimStatus')
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->twice()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->twice()
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
 
         $application->shouldReceive('isPublishable')->with()->once()->andReturnNull(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -451,18 +451,18 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn(new RefData(Application::INTERIM_STATUS_REQUESTED));
         $application->setId($command->getId());
         $application->shouldReceive('setStatus')->with();
-        $application->shouldReceive('isPublishable')->andReturnFalse();
-        $application->shouldReceive('isNew')->andReturnFalse();
+        $application->expects('isPublishable')->andReturnFalse();
+        $application->shouldReceive('isNew')->twice()->andReturnFalse();
 
         $feeEntity = m::mock(Fee::class);
-        $feeEntity->shouldReceive('getFeeType')->andReturn(
+        $feeEntity->expects('getFeeType')->andReturn(
             m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')
                 ->once()
                 ->andReturnTrue()
                 ->getMock()
         );
-        $feeEntity->shouldReceive('canRefund')->andReturnTrue();
-        $feeEntity->shouldReceive('getId')->andReturn(1);
+        $feeEntity->expects('canRefund')->andReturnTrue();
+        $feeEntity->shouldReceive('getId')->times(3)->andReturn(1);
 
         $application->setFees(new ArrayCollection([$feeEntity]));
 

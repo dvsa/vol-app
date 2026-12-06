@@ -39,7 +39,7 @@ final class UpdatePenaltiesNoteTest extends AbstractCommandHandlerTestCase
         /** @var CasesEntity $cases */
         $cases = m::mock(CasesEntity::class)->makePartial();
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')
+        $this->repoMap['Cases']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($cases);
         $this->repoMap['Cases']->shouldReceive('save')->with(m::type(CasesEntity::class))->once();

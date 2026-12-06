@@ -74,13 +74,13 @@ final class DeleteBusTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId);
 
         $mockPreviousBusReg = m::mock(BusEntity::class);
-        $mockPreviousBusReg->shouldReceive('getId')-> andReturn($previousId);
+        $mockPreviousBusReg->expects('getId')-> andReturn($previousId);
 
         $mockFetchList = new \ArrayIterator([0 => $mockPreviousBusReg]);
 
-        $this->repoMap['TxcInbox']->shouldReceive('delete')->with('txcInbox1');
-        $this->repoMap['EbsrSubmission']->shouldReceive('delete')->with('ebsrSubmission1');
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['TxcInbox']->expects('delete')->with('txcInbox1');
+        $this->repoMap['EbsrSubmission']->expects('delete')->with('ebsrSubmission1');
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg)
             ->shouldReceive('fetchList')

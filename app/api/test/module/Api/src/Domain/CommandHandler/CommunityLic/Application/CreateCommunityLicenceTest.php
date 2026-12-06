@@ -119,7 +119,7 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn(null)
             ->once()
             ->shouldReceive('save')
-            ->with(m::type(CommunityLicEntity::class))
+            ->with(m::type(CommunityLicEntity::class))->once()
             ->andReturnUsing(
                 function (CommunityLicEntity $lic) use (&$communityLic) {
                     $lic->setId(111);
@@ -213,7 +213,7 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($licenceId)
             ->andReturn($mockLicence)
             ->getMock();
@@ -228,7 +228,7 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn(null)
             ->once()
             ->shouldReceive('save')
-            ->with(m::type(CommunityLicEntity::class))
+            ->with(m::type(CommunityLicEntity::class))->once()
             ->andReturnUsing(
                 function (CommunityLicEntity $lic) use (&$communityLic) {
                     $lic->setId(111);

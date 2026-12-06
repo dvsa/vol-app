@@ -52,11 +52,11 @@ final class ReviewTest extends QueryHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
-        $this->mockedSmServices['ReviewSnapshot']->shouldReceive('generate')
+        $this->mockedSmServices['ReviewSnapshot']->expects('generate')
             ->with($application, true)
             ->andReturn('<foo>');
 

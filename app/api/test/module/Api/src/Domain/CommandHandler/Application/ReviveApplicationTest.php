@@ -46,19 +46,19 @@ final class ReviveApplicationTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['id' => 532]);
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(123);
 
         $application = m::mock(Application::class)->makePartial();
         $application->setId(1);
         $application->setLicence($licence->getMock());
 
-        $application->shouldReceive('getStatus')
+        $application->expects('getStatus')
             ->andReturn(
                 $status->getMock()
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application);
 
@@ -84,19 +84,19 @@ final class ReviveApplicationTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['id' => 532]);
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(123);
 
         $application = m::mock(Application::class)->makePartial();
         $application->setId(1);
         $application->setLicence($licence->getMock());
 
-        $application->shouldReceive('getStatus')
+        $application->expects('getStatus')
             ->andReturn(
                 $status->getMock()
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application);
 

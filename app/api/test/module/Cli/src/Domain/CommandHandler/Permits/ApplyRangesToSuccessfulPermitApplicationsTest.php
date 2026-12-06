@@ -94,12 +94,12 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
             $irhpPermitRanges[] = $irhpPermitRange;
             $irhpPermitRangesByRangeId[$range['id']] = $irhpPermitRange;
 
-            $this->repoMap['IrhpPermit']->shouldReceive('getPermitCountByRange')
+            $this->repoMap['IrhpPermit']->expects('getPermitCountByRange')
                 ->with($range['id'])
                 ->andReturn($range['permitCount']);
         }
 
-        $this->repoMap['IrhpPermitRange']->shouldReceive('getByStockId')
+        $this->repoMap['IrhpPermitRange']->expects('getByStockId')
             ->with($stockId)
             ->andReturn($irhpPermitRanges);
 
@@ -117,7 +117,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
 
         $forCpProvider = m::mock(ForCpProvider::class);
 
-        $this->mockedSmServices['PermitsApplyRangesStockBasedForCpProviderFactory']->shouldReceive('create')
+        $this->mockedSmServices['PermitsApplyRangesStockBasedForCpProviderFactory']->expects('create')
             ->with($stockId)
             ->andReturn($forCpProvider);
 
@@ -130,7 +130,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
 
             $selectedIrhpPermitRange = $irhpPermitRangesByRangeId[$candidatePermit['selectedRange']];
 
-            $forCpProvider->shouldReceive('selectRange')
+            $forCpProvider->expects('selectRange')
                 ->with(m::type(Result::class), $irhpCandidatePermit, m::type('array'))
                 ->andReturn($selectedIrhpPermitRange);
 
@@ -149,7 +149,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
             $irhpCandidatePermits[] = $irhpCandidatePermit;
         }
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getSuccessfulScoreOrderedInScope')
+        $this->repoMap['IrhpApplication']->expects('getSuccessfulScoreOrderedInScope')
             ->with($stockId)
             ->andReturn($irhpCandidatePermits);
 
@@ -208,11 +208,11 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
         $range = m::mock(IrhpPermitRange::class);
         $range->shouldReceive('getId')
             ->andReturn($id);
-        $range->shouldReceive('getSize')
+        $range->expects('getSize')
             ->andReturn($size);
         $range->shouldReceive('getFromNo')
             ->andReturn($fromNo);
-        $range->shouldReceive('getCountrys')
+        $range->expects('getCountrys')
             ->andReturn($persistentCollection);
         $range->shouldReceive('getEmissionsCategory->getId')
             ->andReturn($emissionsCategoryId);
@@ -223,9 +223,9 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
     private function createCandidatePermit(mixed $id, mixed $randomizedScore): mixed
     {
         $candidatePermit = m::mock(IrhpCandidatePermit::class);
-        $candidatePermit->shouldReceive('getId')
+        $candidatePermit->shouldReceive('getId')->twice()
             ->andReturn($id);
-        $candidatePermit->shouldReceive('getRandomizedScore')
+        $candidatePermit->expects('getRandomizedScore')
             ->andReturn($randomizedScore);
 
         return $candidatePermit;
@@ -236,13 +236,13 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
         $countries = [];
         foreach ($countryCodes as $countryCode) {
             $country = m::mock(Country::class);
-            $country->shouldReceive('getId')
+            $country->expects('getId')
                 ->andReturn($countryCode);
             $countries[] = $country;
         }
 
         $persistentCollection = m::mock(AbstractLazyCollection::class);
-        $persistentCollection->shouldReceive('getValues')
+        $persistentCollection->expects('getValues')
             ->andReturn($countries);
 
         return $persistentCollection;

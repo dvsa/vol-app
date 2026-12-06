@@ -75,8 +75,8 @@ final class LicenceEntityTest extends EntityTester
     {
         /** @var Entity $licence */
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn(null);
-        $licence->shouldReceive('getLicenceType')->andReturn(null);
+        $licence->expects('getGoodsOrPsv')->andReturn(null);
+        $licence->expects('getLicenceType')->andReturn(null);
 
         $this->assertEquals(true, $licence->canBecomeSpecialRestricted());
     }
@@ -421,7 +421,7 @@ final class LicenceEntityTest extends EntityTester
         $collection = new ArrayCollection([$communityLic1, $communityLic2]);
 
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('getCommunityLics')
+        $licence->expects('getCommunityLics')
             ->withNoArgs()
             ->andReturn($collection);
 
@@ -603,7 +603,7 @@ final class LicenceEntityTest extends EntityTester
     public function testGetTotAuthHgvVehiclesZeroCoalesced(mixed $totAuthHgvVehicles, mixed $expected): void
     {
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('getTotAuthHgvVehicles')
+        $licence->expects('getTotAuthHgvVehicles')
             ->withNoArgs()
             ->andReturn($totAuthHgvVehicles);
 
@@ -617,7 +617,7 @@ final class LicenceEntityTest extends EntityTester
     public function testGetTotAuthLgvVehiclesZeroCoalesced(mixed $totAuthLgvVehicles, mixed $expected): void
     {
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('getTotAuthLgvVehicles')
+        $licence->expects('getTotAuthLgvVehicles')
             ->withNoArgs()
             ->andReturn($totAuthLgvVehicles);
 
@@ -930,25 +930,25 @@ final class LicenceEntityTest extends EntityTester
         $cases->add($case2);
 
         $case1
-            ->shouldReceive('getComplaints')
+            ->expects('getComplaints')
             ->andReturn(
                 [
                     m::mock(ComplaintEntity::class)
                         ->makePartial()
-                        ->shouldReceive('getIsCompliance')
+                        ->expects('getIsCompliance')
                         ->andReturn(0)
-                        ->shouldReceive('isOpen')
+                        ->shouldReceive('isOpen')->once()
                         ->andReturn(true)
                         ->getMock()
                 ]
             );
         $case2
-            ->shouldReceive('getComplaints')
+            ->expects('getComplaints')
             ->andReturn(
                 [
                     m::mock(ComplaintEntity::class)
                         ->makePartial()
-                        ->shouldReceive('getIsCompliance')
+                        ->expects('getIsCompliance')
                         ->andReturn(1)
                         ->shouldReceive('isOpen')
                         ->andReturn(true)
@@ -971,10 +971,10 @@ final class LicenceEntityTest extends EntityTester
         $cases->add($case2);
 
         $case1
-            ->shouldReceive('isOpen')
+            ->expects('isOpen')
             ->andReturn(true);
         $case2
-            ->shouldReceive('isOpen')
+            ->expects('isOpen')
             ->andReturn(false);
 
         $licence = m::mock(Entity::class)->makePartial();
@@ -1600,7 +1600,7 @@ final class LicenceEntityTest extends EntityTester
     public function testGetOutstandingOrganisations(mixed $status, mixed $includeNotSubmitted, mixed $expected): void
     {
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('getStatus')
+        $application->expects('getStatus')
             ->andReturn(new RefData($status));
 
         $applications = new ArrayCollection();
@@ -1672,19 +1672,19 @@ final class LicenceEntityTest extends EntityTester
         $applications = new ArrayCollection();
 
         $appNotSubmitted = m::mock(Application::class)->makePartial();
-        $appNotSubmitted->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));
+        $appNotSubmitted->shouldReceive('getStatus')->times(3)->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));
         $applications->add($appNotSubmitted);
 
         $appGranted = m::mock(Application::class)->makePartial();
-        $appGranted->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_GRANTED));
+        $appGranted->shouldReceive('getStatus')->times(3)->andReturn(new RefData(Application::APPLICATION_STATUS_GRANTED));
         $applications->add($appGranted);
 
         $appUnderConsideration = m::mock(Application::class)->makePartial();
-        $appUnderConsideration->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $appUnderConsideration->shouldReceive('getStatus')->times(3)->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
         $applications->add($appUnderConsideration);
 
         $appValid = m::mock(Application::class)->makePartial();
-        $appValid->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_VALID));
+        $appValid->shouldReceive('getStatus')->times(3)->andReturn(new RefData(Application::APPLICATION_STATUS_VALID));
         $applications->add($appValid);
 
         $licence = m::mock(Entity::class)->makePartial();
@@ -1803,7 +1803,7 @@ final class LicenceEntityTest extends EntityTester
     public function testIsGoodsApplication(): void
     {
         $application = m::mock()
-            ->shouldReceive('isGoods')
+            ->expects('isGoods')
             ->andReturn(true)
             ->getMock();
 
@@ -1911,7 +1911,7 @@ final class LicenceEntityTest extends EntityTester
 
         /** @var Entity|\Mockery\MockInterface $licence */
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('getBusRegs')->andReturn($collection);
+        $licence->shouldReceive('getBusRegs')->times(10)->andReturn($collection);
 
         $this->assertEquals($busReg2, $licence->getLatestBusVariation('1234567'));
         $this->assertEquals($busReg5, $licence->getLatestBusVariation('1234567', []));
@@ -2662,7 +2662,7 @@ final class LicenceEntityTest extends EntityTester
     {
         $createPublication = static function () {
             $publication = m::mock(Publication::class);
-            $publication->shouldReceive('getPublicationNo')->with()->andReturn(99);
+            $publication->expects('getPublicationNo')->with()->andReturn(99);
 
             return $publication;
         };
@@ -2930,7 +2930,7 @@ final class LicenceEntityTest extends EntityTester
     private function createEligibleForPermits(mixed $isEligibleForPermits): mixed
     {
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('isEligibleForPermits')
+        $licence->expects('isEligibleForPermits')
             ->withNoArgs()
             ->andReturn($isEligibleForPermits);
 
@@ -2950,25 +2950,25 @@ final class LicenceEntityTest extends EntityTester
         $excludedApp->shouldReceive('getId')->times(3)->withNoArgs()->andReturn($excludedAppId);
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->shouldReceive('getId')->withNoArgs()->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
+        $irhpPermitType->shouldReceive('getId')->withNoArgs()->times(6)->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
 
         $stockId = 999;
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->shouldReceive('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $stock->shouldReceive('getIrhpPermitType')->withNoArgs()->times(3)->andReturn($irhpPermitType);
         $stock->shouldReceive('getId')->once()->withNoArgs()->andReturn($stockId);
-        $stock->shouldReceive('isCertificateOfRoadworthiness')->withNoArgs()->andReturnFalse();
+        $stock->expects('isCertificateOfRoadworthiness')->withNoArgs()->andReturnFalse();
 
         $matchExcludedApp = m::mock(IrhpApplication::class);
         $matchExcludedApp->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($irhpPermitType);
         $matchExcludedApp->shouldReceive('getStatus')->once()->withNoArgs()->andReturn(new RefData(IrhpInterface::STATUS_NOT_YET_SUBMITTED));
-        $matchExcludedApp->shouldReceive('getId')->withNoArgs()->andReturn($excludedAppId);
+        $matchExcludedApp->expects('getId')->withNoArgs()->andReturn($excludedAppId);
         $matchExcludedApp->shouldReceive('isMultiStock')->never();
         $matchExcludedApp->shouldReceive('getAssociatedStock->getId')->never();
 
         $nonMatchingStockApp = m::mock(IrhpApplication::class);
         $nonMatchingStockApp->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($irhpPermitType);
         $nonMatchingStockApp->shouldReceive('getStatus')->once()->withNoArgs()->andReturn(new RefData(IrhpInterface::STATUS_NOT_YET_SUBMITTED));
-        $nonMatchingStockApp->shouldReceive('getId')->withNoArgs()->andReturn(1010);
+        $nonMatchingStockApp->expects('getId')->withNoArgs()->andReturn(1010);
         $nonMatchingStockApp->shouldReceive('isMultiStock')->once()->andReturn(false);
         $nonMatchingStockApp->shouldReceive('getAssociatedStock->getId')
             ->once()
@@ -2978,14 +2978,14 @@ final class LicenceEntityTest extends EntityTester
         $activeApp = m::mock(IrhpApplication::class);
         $activeApp->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($irhpPermitType);
         $activeApp->shouldReceive('getStatus')->once()->withNoArgs()->andReturn(new RefData(IrhpInterface::STATUS_NOT_YET_SUBMITTED));
-        $activeApp->shouldReceive('getId')->withNoArgs()->andReturn(2020);
+        $activeApp->expects('getId')->withNoArgs()->andReturn(2020);
         $activeApp->shouldReceive('isMultiStock')->once()->andReturn(false);
         $activeApp->shouldReceive('getAssociatedStock->getId')->once()->withNoArgs()->andReturn($stockId);
 
         $collection = new ArrayCollection([$matchExcludedApp, $nonMatchingStockApp, $activeApp]);
 
         $licence = $this->createEligibleForPermits(true);
-        $licence->shouldReceive('getIrhpApplications')
+        $licence->expects('getIrhpApplications')
             ->withNoArgs()
             ->andReturn($collection);
 
@@ -2999,13 +2999,13 @@ final class LicenceEntityTest extends EntityTester
     public function testCanMakeIrhpApplicationWithOneIgnoredApp(): void
     {
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->shouldReceive('getId')->withNoArgs()->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
+        $irhpPermitType->shouldReceive('getId')->withNoArgs()->twice()->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
 
         $stockId = 999;
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->shouldReceive('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $stock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $stock->shouldReceive('getId')->once()->withNoArgs()->andReturn($stockId);
-        $stock->shouldReceive('isCertificateOfRoadworthiness')->withNoArgs()->andReturnFalse();
+        $stock->expects('isCertificateOfRoadworthiness')->withNoArgs()->andReturnFalse();
 
         $nonMatchingStockApp = m::mock(IrhpApplication::class);
         $nonMatchingStockApp->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($irhpPermitType);
@@ -3017,7 +3017,7 @@ final class LicenceEntityTest extends EntityTester
         $collection = new ArrayCollection([$nonMatchingStockApp]);
 
         $licence = $this->createEligibleForPermits(true);
-        $licence->shouldReceive('getIrhpApplications')
+        $licence->expects('getIrhpApplications')
             ->withNoArgs()
             ->andReturn($collection);
 
@@ -3028,10 +3028,10 @@ final class LicenceEntityTest extends EntityTester
     {
         $stock = m::mock(IrhpPermitStock::class);
         $stock->shouldReceive('getIrhpPermitType')->never();
-        $stock->shouldReceive('isCertificateOfRoadworthiness')->withNoArgs()->andReturnFalse();
+        $stock->expects('isCertificateOfRoadworthiness')->withNoArgs()->andReturnFalse();
 
         $licence = $this->createEligibleForPermits(true);
-        $licence->shouldReceive('getIrhpApplications')
+        $licence->expects('getIrhpApplications')
             ->withNoArgs()
             ->andReturn(new ArrayCollection());
 
@@ -3042,7 +3042,7 @@ final class LicenceEntityTest extends EntityTester
     public function testCanMakeIrhpApplicationCertificateOfRoadworthiness(\Closure $createIrhpApplication): void
     {
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->shouldReceive('isCertificateOfRoadworthiness')
+        $stock->expects('isCertificateOfRoadworthiness')
             ->withNoArgs()
             ->andReturnTrue();
 
@@ -3127,17 +3127,17 @@ final class LicenceEntityTest extends EntityTester
     public function testGetOngoingPermitApplications(): void
     {
         $irhpApplication1 = m::mock(IrhpApplication::class);
-        $irhpApplication1->shouldReceive('isOngoing')
+        $irhpApplication1->expects('isOngoing')
             ->withNoArgs()
             ->andReturnTrue();
 
         $irhpApplication2 = m::mock(IrhpApplication::class);
-        $irhpApplication2->shouldReceive('isOngoing')
+        $irhpApplication2->expects('isOngoing')
             ->withNoArgs()
             ->andReturnFalse();
 
         $irhpApplication3 = m::mock(IrhpApplication::class);
-        $irhpApplication3->shouldReceive('isOngoing')
+        $irhpApplication3->expects('isOngoing')
             ->withNoArgs()
             ->andReturnTrue();
 
@@ -3158,17 +3158,17 @@ final class LicenceEntityTest extends EntityTester
     public function testGetValidIrhpApplications(): void
     {
         $irhpApplication1 = m::mock(IrhpApplication::class);
-        $irhpApplication1->shouldReceive('isValid')
+        $irhpApplication1->expects('isValid')
             ->withNoArgs()
             ->andReturnTrue();
 
         $irhpApplication2 = m::mock(IrhpApplication::class);
-        $irhpApplication2->shouldReceive('isValid')
+        $irhpApplication2->expects('isValid')
             ->withNoArgs()
             ->andReturnFalse();
 
         $irhpApplication3 = m::mock(IrhpApplication::class);
-        $irhpApplication3->shouldReceive('isValid')
+        $irhpApplication3->expects('isValid')
             ->withNoArgs()
             ->andReturnTrue();
 

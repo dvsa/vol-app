@@ -29,12 +29,12 @@ final class IrhpPermitApplicationCreatorTest extends MockeryTestCase
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getOpenWindow')
+        $irhpPermitStock->expects('getOpenWindow')
             ->withNoArgs()
             ->andReturn($irhpPermitWindow);
 
         $irhpPermitStockRepo = m::mock(IrhpPermitStockRepository::class);
-        $irhpPermitStockRepo->shouldReceive('fetchById')
+        $irhpPermitStockRepo->expects('fetchById')
             ->with($stockId)
             ->andReturn($irhpPermitStock);
 
@@ -51,7 +51,7 @@ final class IrhpPermitApplicationCreatorTest extends MockeryTestCase
         $irhpApplication = m::mock(IrhpApplication::class);
 
         $irhpPermitApplicationFactory = m::mock(IrhpPermitApplicationFactory::class);
-        $irhpPermitApplicationFactory->shouldReceive('create')
+        $irhpPermitApplicationFactory->expects('create')
             ->with($irhpApplication, $irhpPermitWindow)
             ->andReturn($irhpPermitApplication);
 

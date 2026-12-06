@@ -51,14 +51,14 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
             ->ordered();
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $irhpApplication->expects('getFirstIrhpPermitApplication')
             ->andReturn($irhpPermitApplication);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplication);
 
@@ -75,10 +75,10 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
             ->ordered();
 
         $noOfPermitsAnswerFetcher = m::mock(NoOfPermitsAnswerFetcher::class);
-        $noOfPermitsAnswerFetcher->shouldReceive('fetch')
+        $noOfPermitsAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData, FieldNames::REQUIRED_EURO5)
             ->andReturn($euro5Answer);
-        $noOfPermitsAnswerFetcher->shouldReceive('fetch')
+        $noOfPermitsAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData, FieldNames::REQUIRED_EURO6)
             ->andReturn($euro6Answer);
 

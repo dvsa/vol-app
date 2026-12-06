@@ -94,7 +94,7 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
                 )
             )
             ->andReturnSelf()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn($id);
 
         $response = $this->sut->handleCommand($command);
@@ -161,7 +161,7 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
         $command = Command::create($params);
 
         $mockRate = m::mock(Entity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn($id)
             ->getMock();
 

@@ -31,7 +31,7 @@ final class PrintLicenceTest extends AbstractCommandHandlerTestCase
     {
         $command = Cmd::create(['id' => 111]);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturnNull();
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturnNull();
 
         $this->assertNull($this->sut->handleCommand($command));
     }
@@ -42,12 +42,12 @@ final class PrintLicenceTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity | m\MockInterface $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('isGoods')->andReturn($isGoods);
+        $licence->shouldReceive('isGoods')->twice()->andReturn($isGoods);
         $licence->shouldReceive('isSpecialRestricted')->andReturn($isSpecialRestricted);
-        $licence->shouldReceive('getNiFlag')->andReturn($niFlag);
+        $licence->expects('getNiFlag')->andReturn($niFlag);
         $licence->setVehicleType(new RefData($vehicleType));
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
@@ -188,12 +188,12 @@ final class PrintLicenceTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity | m\MockInterface $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('isGoods')->andReturn(false);
-        $licence->shouldReceive('isSpecialRestricted')->andReturn(true);
-        $licence->shouldReceive('getNiFlag')->andReturn('Y');
+        $licence->shouldReceive('isGoods')->twice()->andReturn(false);
+        $licence->shouldReceive('isSpecialRestricted')->twice()->andReturn(true);
+        $licence->expects('getNiFlag')->andReturn('Y');
         $licence->setVehicleType(new RefData(RefData::APP_VEHICLE_TYPE_PSV));
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 

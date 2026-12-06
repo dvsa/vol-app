@@ -49,27 +49,27 @@ final class PeriodArrayGeneratorTest extends MockeryTestCase
         ];
 
         $country = m::mock(Country::class);
-        $country->shouldReceive('getId')
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn($countryId);
 
         $currentDateTime = m::mock(DateTime::class);
 
         $irhpPermitStockRepo = m::mock(IrhpPermitStockRepository::class);
-        $irhpPermitStockRepo->shouldReceive('fetchOpenBilateralStocksByCountry')
+        $irhpPermitStockRepo->expects('fetchOpenBilateralStocksByCountry')
             ->with($countryId, $currentDateTime)
             ->andReturn($stocks);
 
         $periodGenerator = m::mock(PeriodGenerator::class);
-        $periodGenerator->shouldReceive('generate')
+        $periodGenerator->expects('generate')
             ->with($stock1Id, $behaviour, $irhpPermitApplication)
             ->andReturn($responsePeriod1);
-        $periodGenerator->shouldReceive('generate')
+        $periodGenerator->expects('generate')
             ->with($stock2Id, $behaviour, $irhpPermitApplication)
             ->andReturn($responsePeriod2);
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
-        $currentDateTimeFactory->shouldReceive('create')
+        $currentDateTimeFactory->expects('create')
             ->withNoArgs()
             ->andReturn($currentDateTime);
 

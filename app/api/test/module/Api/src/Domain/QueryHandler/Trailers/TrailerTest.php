@@ -43,7 +43,7 @@ final class TrailerTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['Trailer']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockTrailer);
 

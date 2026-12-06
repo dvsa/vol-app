@@ -32,19 +32,19 @@ final class NoOfPermitsMoroccoGeneratorTest extends MockeryTestCase
         $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($label);
-        $irhpPermitApplication->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication->expects('getFilteredBilateralRequired')
             ->withNoArgs()
             ->andReturn($filteredBilateralRequired);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $noOfPermitsMorocco = m::mock(NoOfPermitsMorocco::class);
 
         $noOfPermitsMoroccoFactory = m::mock(NoOfPermitsMoroccoFactory::class);
-        $noOfPermitsMoroccoFactory->shouldReceive('create')
+        $noOfPermitsMoroccoFactory->expects('create')
             ->with($label, $value)
             ->andReturn($noOfPermitsMorocco);
 

@@ -36,7 +36,7 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -59,7 +59,7 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-application-type-of-licence-freetext')
             ->andReturn('translated-text-%s-%s');
 
@@ -117,15 +117,15 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-application-type-of-licence-std-int-value-template')
             ->andReturn('translated-template %s %s');
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-application-type-of-licence-std-int-value-app_veh_type_mixed')
             ->andReturn('translated-mixed');
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-application-type-of-licence-std-int-value-app_veh_type_lgv')
             ->andReturn('translated-lgv');
 

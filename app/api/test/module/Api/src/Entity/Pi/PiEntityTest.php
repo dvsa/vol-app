@@ -43,7 +43,7 @@ final class PiEntityTest extends EntityTester
     public function testCreate(): void
     {
         $caseEntity = m::mock(CasesEntity::class);
-        $caseEntity->shouldReceive('isClosed')->andReturn(false);
+        $caseEntity->expects('isClosed')->andReturn(false);
         $agreedByTc = m::mock(PresidingTcEntity::class);
         $agreedByTcRole = m::mock(RefData::class);
         $piTypes = new ArrayCollection();
@@ -90,7 +90,7 @@ final class PiEntityTest extends EntityTester
         $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\ForbiddenException::class);
 
         $caseEntity = m::mock(CasesEntity::class);
-        $caseEntity->shouldReceive('isClosed')->andReturn(true);
+        $caseEntity->expects('isClosed')->andReturn(true);
         $agreedByTc = m::mock(PresidingTcEntity::class);
         $agreedByTcRole = m::mock(RefData::class);
         $assignedCaseworker = m::mock(User::class);
@@ -522,7 +522,7 @@ final class PiEntityTest extends EntityTester
     public function testCanCloseWithHearing(mixed $isCancelled, mixed $closedDate, mixed $returnValue): void
     {
         $piHearing = m::mock(PiHearingEntity::class);
-        $piHearing->shouldReceive('getIsCancelled')->andReturn($isCancelled);
+        $piHearing->expects('getIsCancelled')->andReturn($isCancelled);
         $piHearings = new ArrayCollection([$piHearing]);
 
         $writtenOutcome = m::mock(RefData::class);
@@ -564,7 +564,7 @@ final class PiEntityTest extends EntityTester
         mixed $returnValue
     ): void {
         $writtenOutcome = m::mock(RefData::class);
-        $writtenOutcome->shouldReceive('getId')->andReturn($writtenOutcomeId);
+        $writtenOutcome->expects('getId')->andReturn($writtenOutcomeId);
         $this->entity->setClosedDate($closedDate);
         $this->entity->setPiHearings(new ArrayCollection());
         $this->entity->setCallUpLetterDate(new \DateTime());
@@ -625,7 +625,7 @@ final class PiEntityTest extends EntityTester
     public function testClose(): void
     {
         $piHearing = m::mock(PiHearingEntity::class);
-        $piHearing->shouldReceive('getIsCancelled')->andReturn('Y');
+        $piHearing->expects('getIsCancelled')->andReturn('Y');
 
         $this->entity->setPiHearings(new ArrayCollection([$piHearing]));
 
@@ -677,7 +677,7 @@ final class PiEntityTest extends EntityTester
     {
         $piHearing = m::mock(PiHearingEntity::class);
         $piHearing->shouldReceive('getHearingDate')->andReturn($hearingDate);
-        $piHearing->shouldReceive('getIsAdjourned')->andReturn($isAdjourned);
+        $piHearing->expects('getIsAdjourned')->andReturn($isAdjourned);
         $piHearing->shouldReceive('getIsCancelled')->andReturn($isCancelled);
 
         $this->entity->setPiHearings(new ArrayCollection([$piHearing]));
@@ -705,7 +705,7 @@ final class PiEntityTest extends EntityTester
         $isTm = true;
 
         $cases = m::mock(CasesEntity::class);
-        $cases->shouldReceive('isTm')->andReturn($isTm);
+        $cases->expects('isTm')->andReturn($isTm);
 
         $this->entity->setCase($cases);
         $this->entity->setPiHearings(new ArrayCollection());
@@ -729,7 +729,7 @@ final class PiEntityTest extends EntityTester
         $this->assertFalse($this->entity->isTm());
 
         $case = m::mock(CasesEntity::class);
-        $case->shouldReceive('isTm')->andReturn($isTm);
+        $case->expects('isTm')->andReturn($isTm);
         $this->entity->setCase($case);
 
         $this->assertEquals($isTm, $this->entity->isTm());
@@ -761,20 +761,20 @@ final class PiEntityTest extends EntityTester
         $date1 = new \DateTime('2015-03-14');
 
         $sla1 = m::mock(SlaTargetDateEntity::class);
-        $sla1->shouldReceive('getField')->andReturn('field1');
+        $sla1->expects('getField')->andReturn('field1');
 
         $slaTargetDate1 = m::mock(SlaTargetDateEntity::class);
-        $slaTargetDate1->shouldReceive('getSla')->andReturn($sla1);
-        $slaTargetDate1->shouldReceive('getTargetDate')->andReturn($date1);
+        $slaTargetDate1->expects('getSla')->andReturn($sla1);
+        $slaTargetDate1->expects('getTargetDate')->andReturn($date1);
 
         $date2 = new \DateTime('2015-03-14');
 
         $sla2 = m::mock(SlaTargetDateEntity::class);
-        $sla2->shouldReceive('getField')->andReturn('field2');
+        $sla2->expects('getField')->andReturn('field2');
 
         $slaTargetDate2 = m::mock(SlaTargetDateEntity::class);
-        $slaTargetDate2->shouldReceive('getSla')->andReturn($sla2);
-        $slaTargetDate2->shouldReceive('getTargetDate')->andReturn($date2);
+        $slaTargetDate2->expects('getSla')->andReturn($sla2);
+        $slaTargetDate2->expects('getTargetDate')->andReturn($date2);
 
         $this->entity->addSlaTargetDates($slaTargetDate1);
         $this->entity->addSlaTargetDates($slaTargetDate2);

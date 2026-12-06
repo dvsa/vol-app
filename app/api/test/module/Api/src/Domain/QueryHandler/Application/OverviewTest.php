@@ -51,7 +51,7 @@ final class OverviewTest extends QueryHandlerTestCase
         $mockApplication = m::mock(ApplicationEntity::class)->makePartial();
         $mockApplication
             ->setId($applicationId)
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(['id' => $applicationId]);
         $mockApplication
             ->shouldReceive('getLicence->getId')
@@ -66,7 +66,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->andReturn(
                 [
                     m::mock()
-                        ->shouldReceive('serialize')
+                        ->expects('serialize')
                         ->andReturn(['vehicle1'])
                         ->getMock()
                 ]
@@ -88,7 +88,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->andReturn($mockApplication);
 
         $licenceResult = m::mock(Result::class)
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(['id' => $licenceId])
             ->getMock();
         $this->sut->shouldReceive('getQueryHandler->handleQuery')

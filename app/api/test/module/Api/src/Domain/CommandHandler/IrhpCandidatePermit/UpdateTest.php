@@ -44,12 +44,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $range = m::mock(IrhpPermitRangeEntity::class);
 
         $this->repoMap['IrhpCandidatePermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getId())
             ->andReturn($entity);
 
         $this->repoMap['IrhpPermitRange']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getIrhpPermitRange())
             ->andReturn($range);
 
@@ -105,12 +105,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $range = m::mock(IrhpPermitRangeEntity::class);
 
         $this->repoMap['IrhpCandidatePermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getId())
             ->andReturn($entity);
 
         $this->repoMap['IrhpPermitRange']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getIrhpPermitRange())
             ->andReturn($range);
 

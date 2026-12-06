@@ -70,7 +70,7 @@ final class EventBridgeClientFactoryTest extends TestCase
     public function testItReturnsAnEventBridgeClient(): void
     {
         $sm = m::mock(ServiceManager::class);
-        $sm->shouldReceive('get')->with('config')->andReturn($this->config());
+        $sm->expects('get')->with('config')->andReturn($this->config());
 
         $this->assertInstanceOf(
             EventBridgeClient::class,

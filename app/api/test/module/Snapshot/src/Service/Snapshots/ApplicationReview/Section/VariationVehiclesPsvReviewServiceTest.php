@@ -39,7 +39,7 @@ final class VariationVehiclesPsvReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -59,7 +59,7 @@ final class VariationVehiclesPsvReviewServiceTest extends MockeryTestCase
                 fn($string) => $string . '-translated'
             );
 
-        $this->mockVehiclesPsv->shouldReceive('getConfigFromData')
+        $this->mockVehiclesPsv->expects('getConfigFromData')
             ->with($data, [])
             ->andReturn('MAINITEMS');
 

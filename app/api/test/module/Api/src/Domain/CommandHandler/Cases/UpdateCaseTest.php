@@ -55,7 +55,7 @@ final class UpdateCaseTest extends AbstractCommandHandlerTestCase
         $cases->shouldReceive('update')
             ->once();
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')
+        $this->repoMap['Cases']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($cases)
             ->shouldReceive('save')

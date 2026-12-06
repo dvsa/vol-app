@@ -51,7 +51,7 @@ final class GenericAnswerClearerTest extends MockeryTestCase
             ->with($answer)
             ->once();
 
-        $this->genericAnswerProvider->shouldReceive('get')
+        $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)
             ->andReturn($answer);
 
@@ -64,7 +64,7 @@ final class GenericAnswerClearerTest extends MockeryTestCase
 
     public function testClearDeleteNotRequired(): void
     {
-        $this->genericAnswerProvider->shouldReceive('get')
+        $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)
             ->andThrow(new NotFoundException());
 

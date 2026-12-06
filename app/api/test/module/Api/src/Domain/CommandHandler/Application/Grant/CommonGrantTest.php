@@ -51,15 +51,15 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
-        $licence->shouldReceive('isRestricted')->andReturn(false);
+        $licence->expects('isRestricted')->andReturn(false);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')
+        $application->expects('isGoods')
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -114,7 +114,7 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
-        $licence->shouldReceive('isRestricted')->andReturn(false);
+        $licence->expects('isRestricted')->andReturn(false);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
@@ -122,7 +122,7 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setGoodsOrPsv(new RefData()->setId(Licence::LICENCE_CATEGORY_GOODS_VEHICLE));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -191,17 +191,17 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
-        $licence->shouldReceive('isRestricted')->andReturn(true);
+        $licence->expects('isRestricted')->andReturn(true);
         $licence->shouldReceive('isPsv')->andReturn(false);
         $licence->shouldReceive('setEstablishmentCd')->once()->with(null);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')
+        $application->expects('isGoods')
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -259,16 +259,16 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
-        $licence->shouldReceive('isRestricted')->andReturn(true);
+        $licence->expects('isRestricted')->andReturn(true);
         $licence->shouldReceive('isPsv')->andReturn(true);
         $licence->shouldReceive('setEstablishmentCd')->once()->with(null);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')->andReturn(false);
+        $application->expects('isGoods')->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')

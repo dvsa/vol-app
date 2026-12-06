@@ -48,10 +48,10 @@ final class GetListByIrhpApplicationTest extends QueryHandlerTestCase
         $irhpCandidatePermits = [];
         $irhpCandidatePermitsCount = 0;
 
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($irhpCandidatePermits);
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchCount')
             ->andReturn($irhpCandidatePermitsCount);
 
         $expectedBundle = [
@@ -66,7 +66,7 @@ final class GetListByIrhpApplicationTest extends QueryHandlerTestCase
 
         $bundledIrhpCandidatePermits = [];
 
-        $this->sut->shouldReceive('resultList')
+        $this->sut->expects('resultList')
             ->with($irhpCandidatePermits, $expectedBundle)
             ->andReturn($bundledIrhpCandidatePermits);
 
@@ -98,10 +98,10 @@ final class GetListByIrhpApplicationTest extends QueryHandlerTestCase
         ];
         $irhpCandidatePermitsCount = 3;
 
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($irhpCandidatePermits);
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpCandidatePermit']->expects('fetchCount')
             ->andReturn($irhpCandidatePermitsCount);
 
         $expectedBundle = [
@@ -114,12 +114,12 @@ final class GetListByIrhpApplicationTest extends QueryHandlerTestCase
             'irhpPermitApplication'
         ];
 
-        $this->sut->shouldReceive('resultList')
+        $this->sut->expects('resultList')
             ->with($irhpCandidatePermits, $expectedBundle)
             ->andReturn($bundledIrhpCandidatePermits);
 
         $this->mockedSmServices['PermitsCommonRangeBasedRestrictedCountriesProvider']
-            ->shouldReceive('getList')
+            ->expects('getList')
             ->with(101)
             ->andReturn(
                 [
@@ -131,7 +131,7 @@ final class GetListByIrhpApplicationTest extends QueryHandlerTestCase
                 ]
             )
             ->shouldReceive('getList')
-            ->with(102)
+            ->with(102)->once()
             ->andReturn(
                 [
                     ['id' => 'IT', 'countryDesc' => 'Italy'],
@@ -139,7 +139,7 @@ final class GetListByIrhpApplicationTest extends QueryHandlerTestCase
                 ]
             )
             ->shouldReceive('getList')
-            ->with(103)
+            ->with(103)->once()
             ->andReturn(
                 [
                     ['id' => 'RU', 'countryDesc' => 'Russia'],

@@ -25,12 +25,12 @@ final class DateGeneratorTest extends MockeryTestCase
         $date = m::mock(Date::class);
 
         $dateFactory = m::mock(DateFactory::class);
-        $dateFactory->shouldReceive('create')
+        $dateFactory->expects('create')
             ->with($answerValue)
             ->andReturn($date);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getAnswerValue')
+        $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
 

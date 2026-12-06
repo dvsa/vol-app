@@ -136,7 +136,7 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
         $si->shouldReceive('getCase->isErru')->once()->andReturn(true);
 
         $this->repoMap['SeriousInfringement']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->andReturn($si);
 
         $data = [

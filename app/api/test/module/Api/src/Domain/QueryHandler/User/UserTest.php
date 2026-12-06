@@ -50,26 +50,26 @@ final class UserTest extends QueryHandlerTestCase
 
         $userId = 100;
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getId')->andReturn($userId);
+        $mockUser->expects('getId')->andReturn($userId);
         $mockUser->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
         $mockUser->shouldReceive('getUserType')->once()->andReturn('internal');
         $mockUser->shouldReceive('getLastLoginAt')->once()->andReturn('2016-12-06T16:12:46+0000');
         $mockUser->expects('isLastOperatorAdmin')->withNoArgs()->andReturnTrue();
 
-        $this->repoMap['User']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockUser);
+        $this->repoMap['User']->expects('fetchUsingId')->with($query)->andReturn($mockUser);
 
         $eventHistoryType = m::mock(EventHistoryTypeEntity::class);
 
         $this->repoMap['EventHistoryType']
-            ->shouldReceive('fetchOneByEventCode')
+            ->expects('fetchOneByEventCode')
             ->with(EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
             ->andReturn($eventHistoryType);
 
         $eventHistory = m::mock(EventHistoryEntity::class);
-        $eventHistory->shouldReceive('serialize')->andReturn('PASSWORD RESET EVENT');
+        $eventHistory->expects('serialize')->andReturn('PASSWORD RESET EVENT');
 
         $this->repoMap['EventHistory']
-            ->shouldReceive('fetchByAccount')
+            ->expects('fetchByAccount')
             ->with($userId, $eventHistoryType, 'id', \SortDirection::Descending, 1)
             ->andReturn([$eventHistory]);
 
@@ -99,27 +99,27 @@ final class UserTest extends QueryHandlerTestCase
 
         $userId = 100;
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getId')->andReturn($userId);
+        $mockUser->expects('getId')->andReturn($userId);
         $mockUser->shouldReceive('getPid')->andReturn('pid');
         $mockUser->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
         $mockUser->shouldReceive('getUserType')->once()->andReturn('internal');
         $mockUser->shouldReceive('getLastLoginAt')->once()->andReturnNull();
         $mockUser->expects('isLastOperatorAdmin')->withNoArgs()->andReturnFalse();
 
-        $this->repoMap['User']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockUser);
+        $this->repoMap['User']->expects('fetchUsingId')->with($query)->andReturn($mockUser);
 
         $eventHistoryType = m::mock(EventHistoryTypeEntity::class);
 
         $this->repoMap['EventHistoryType']
-            ->shouldReceive('fetchOneByEventCode')
+            ->expects('fetchOneByEventCode')
             ->with(EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
             ->andReturn($eventHistoryType);
 
         $eventHistory = m::mock(EventHistoryEntity::class);
-        $eventHistory->shouldReceive('serialize')->andReturn('PASSWORD RESET EVENT');
+        $eventHistory->expects('serialize')->andReturn('PASSWORD RESET EVENT');
 
         $this->repoMap['EventHistory']
-            ->shouldReceive('fetchByAccount')
+            ->expects('fetchByAccount')
             ->with($userId, $eventHistoryType, 'id', \SortDirection::Descending, 1)
             ->andReturn([$eventHistory]);
 
@@ -149,24 +149,24 @@ final class UserTest extends QueryHandlerTestCase
 
         $userId = 100;
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getId')->andReturn($userId);
+        $mockUser->expects('getId')->andReturn($userId);
         $mockUser->shouldReceive('getPid')->andReturn('pid');
         $mockUser->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
         $mockUser->shouldReceive('getUserType')->once()->andReturn('internal');
         $mockUser->shouldReceive('getLastLoginAt')->once()->andReturnNull();
         $mockUser->expects('isLastOperatorAdmin')->withNoArgs()->andReturnFalse();
 
-        $this->repoMap['User']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockUser);
+        $this->repoMap['User']->expects('fetchUsingId')->with($query)->andReturn($mockUser);
 
         $eventHistoryType = m::mock(EventHistoryTypeEntity::class);
 
         $this->repoMap['EventHistoryType']
-            ->shouldReceive('fetchOneByEventCode')
+            ->expects('fetchOneByEventCode')
             ->with(EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
             ->andReturn($eventHistoryType);
 
         $this->repoMap['EventHistory']
-            ->shouldReceive('fetchByAccount')
+            ->expects('fetchByAccount')
             ->with($userId, $eventHistoryType, 'id', \SortDirection::Descending, 1)
             ->andReturn([]);
 

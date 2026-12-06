@@ -42,7 +42,7 @@ abstract class AbstractUpdateDefinedValueTestCase extends AbstractCommandHandler
         $entityId = 43;
 
         $entity = m::mock($this->entityClass);
-        $entity->shouldReceive('getId')
+        $entity->expects('getId')
             ->withNoArgs()
             ->andReturn($entityId);
 

@@ -34,7 +34,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ->getMock();
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -48,7 +48,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
         $workshops = new ArrayCollection();
 
         $workshop1 = m::mock()
-            ->shouldReceive('getContactDetails')
+            ->expects('getContactDetails')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('getAddress')
@@ -74,7 +74,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ->getMock();
 
         $workshop2 = m::mock()
-            ->shouldReceive('getContactDetails')
+            ->expects('getContactDetails')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('getAddress')
@@ -218,18 +218,18 @@ final class SafetyReviewServiceTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class)
             ->shouldReceive('getSafetyInsVehicles')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(2)
             ->shouldReceive('canHaveTrailer')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn(false)
             ->shouldReceive('getSafetyInsTrailers')
             ->withNoArgs()
             ->andReturn(3)
             ->shouldReceive('getSafetyInsVaries')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn('Y')
-            ->shouldReceive('getTachographIns')
+            ->shouldReceive('getTachographIns')->twice()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('getId')

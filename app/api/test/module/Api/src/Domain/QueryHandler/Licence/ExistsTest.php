@@ -36,7 +36,7 @@ final class ExistsTest extends QueryHandlerTestCase
         $licenceExists = true;
         $expectedResult = ['isValid' => $licenceExists];
         $query = Query::create(['licNo' => $licNo]);
-        $this->repoMap['Licence']->shouldReceive('existsByLicNo')->with($licNo)->andReturn($licenceExists);
+        $this->repoMap['Licence']->expects('existsByLicNo')->with($licNo)->andReturn($licenceExists);
 
         $this->assertEquals($expectedResult, $this->sut->handleQuery($query));
     }

@@ -62,17 +62,17 @@ final class ApproveIrfoGvPermitTest extends AbstractCommandHandlerTestCase
         $irfoGvPermit->shouldReceive('approve')
             ->once()
             ->with($this->refData[IrfoGvPermitEntity::STATUS_APPROVED], $fees)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->once()
             ->andReturn($id);
 
-        $this->repoMap['IrfoGvPermit']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoGvPermit']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($irfoGvPermit)
             ->shouldReceive('save')
             ->with(m::type(IrfoGvPermitEntity::class))
             ->once();
 
-        $this->repoMap['Fee']->shouldReceive('fetchFeesByIrfoGvPermitId')
+        $this->repoMap['Fee']->expects('fetchFeesByIrfoGvPermitId')
             ->with($id)
             ->andReturn($fees);
 

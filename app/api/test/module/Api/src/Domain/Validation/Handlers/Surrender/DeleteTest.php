@@ -34,7 +34,7 @@ final class DeleteTest extends AbstractHandlerTestCase
 
         $canAccessLicence = m::mock(CanAccessLicence::class);
         $this->validatorManager->setService('canAccessLicence', $canAccessLicence);
-        $canAccessLicence->shouldReceive('isValid')->andReturn($canAccess);
+        $canAccessLicence->expects('isValid')->andReturn($canAccess);
 
         $canDeleteSurrender = m::mock(CanDeleteSurrender::class);
         $this->validatorManager->setService('canDeleteSurrender', $canDeleteSurrender);

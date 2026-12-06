@@ -67,14 +67,14 @@ final class CreateReplacementTest extends AbstractCommandHandlerTestCase
         $oldPermit->setIrhpPermitRange($oldRange);
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['replaces'])
             ->andReturn($oldPermit);
 
         $newRange = m::mock(IrhpPermitRange::class);
 
         $this->repoMap['IrhpPermitRange']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['irhpPermitRange'])
             ->andReturn($newRange);
 
@@ -126,14 +126,14 @@ final class CreateReplacementTest extends AbstractCommandHandlerTestCase
         $oldPermit->setIrhpPermitRange($oldRange);
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['replaces'])
             ->andReturn($oldPermit);
 
         $newRange = m::mock(IrhpPermitRange::class);
 
         $this->repoMap['IrhpPermitRange']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['irhpPermitRange'])
             ->andReturn($newRange);
 

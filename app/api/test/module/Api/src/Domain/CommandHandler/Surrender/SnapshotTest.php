@@ -41,9 +41,9 @@ final class SnapshotTest extends AbstractCommandHandlerTestCase
             ->with($mockSurrenderEntity)
             ->andReturn('<markup>');
 
-        $mockSurrenderEntity->shouldReceive('getId')->andReturn(222);
+        $mockSurrenderEntity->expects('getId')->andReturn(222);
 
-        $this->repoMap['Surrender']->shouldReceive('fetchOneByLicenceId')
+        $this->repoMap['Surrender']->expects('fetchOneByLicenceId')
             ->with($command->getId(), Query::HYDRATE_OBJECT)
             ->andReturn($mockSurrenderEntity);
 

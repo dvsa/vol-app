@@ -107,7 +107,7 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($publication);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             SendPublication::EMAIL_TEMPLATE,
             ['filename' => $filename],
@@ -116,7 +116,7 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
 
         // Toggle off: legacy attachment path (document is attached, no retrieval link).
         $this->mockedSmServices[ToggleService::class]
-            ->shouldReceive('isEnabled')
+            ->expects('isEnabled')
             ->with(FeatureToggle::RETRIEVE_VIA_LINK)
             ->andReturn(false);
 
@@ -159,13 +159,13 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
         $publication->shouldReceive('getPubType')->once()->andReturn($pubType);
         $publication->shouldReceive('getPublicationNo')->once()->andReturn(565464);
         $publication->shouldReceive('getDocument')->once()->andReturn($document);
-        $publication->shouldReceive('getId')->andReturn($publicationId);
+        $publication->expects('getId')->andReturn($publicationId);
 
         $this->repoMap['Publication']->shouldReceive('fetchUsingId')
             ->with(m::type(CommandInterface::class))->once()->andReturn($publication);
 
         $this->mockedSmServices[ToggleService::class]
-            ->shouldReceive('isEnabled')->with(FeatureToggle::RETRIEVE_VIA_LINK)->andReturn(true);
+            ->expects('isEnabled')->with(FeatureToggle::RETRIEVE_VIA_LINK)->andReturn(true);
 
         $link = m::mock(RetrievalLinkEntity::class);
         $link->shouldReceive('getToken')->once()->andReturn($token);
@@ -176,7 +176,7 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($link);
 
         // Template data now carries the link; no document is attached.
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             SendPublication::EMAIL_TEMPLATE,
             ['filename' => $filename, 'retrievalLink' => 'http://selfserve/retrieve/' . $token],
@@ -220,13 +220,13 @@ final class SendPublicationTest extends AbstractCommandHandlerTestCase
         $publication->shouldReceive('getPubType')->once()->andReturn($pubType);
         $publication->shouldReceive('getPublicationNo')->once()->andReturn(565464);
         $publication->shouldReceive('getPoliceDocument')->once()->andReturn($document);
-        $publication->shouldReceive('getId')->andReturn($publicationId);
+        $publication->shouldReceive('getId')->twice()->andReturn($publicationId);
 
         $this->repoMap['Publication']->shouldReceive('fetchUsingId')
             ->with(m::type(CommandInterface::class))->once()->andReturn($publication);
 
         $this->mockedSmServices[ToggleService::class]
-            ->shouldReceive('isEnabled')->with(FeatureToggle::RETRIEVE_VIA_LINK)->andReturn(true);
+            ->expects('isEnabled')->with(FeatureToggle::RETRIEVE_VIA_LINK)->andReturn(true);
 
         $linkA = m::mock(RetrievalLinkEntity::class);
         $linkA->shouldReceive('getToken')->once()->andReturn('token-a');

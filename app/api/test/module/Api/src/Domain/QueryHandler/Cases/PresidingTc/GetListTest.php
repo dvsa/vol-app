@@ -30,10 +30,10 @@ final class GetListTest extends QueryHandlerTestCase
         $presidingTcEntity->shouldReceive('serialize')->once()->andReturn('SERIALIZED');
 
         $this->repoMap['PresidingTc']
-            ->shouldReceive('fetchList')
+            ->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
             ->andReturn([$presidingTcEntity])
-            ->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+            ->shouldReceive('fetchCount')->with($query)->once()->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

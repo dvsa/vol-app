@@ -22,7 +22,7 @@ final class CurrentDiscsReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -48,10 +48,10 @@ final class CurrentDiscsReviewServiceTest extends MockeryTestCase
     ): void {
         $mockEntity = m::mock(Surrender::class);
 
-        $mockEntity->shouldReceive('getDiscDestroyed')->andReturn($destroyedDiscs);
-        $mockEntity->shouldReceive('getDiscLost')->andReturn($discsLost);
+        $mockEntity->expects('getDiscDestroyed')->andReturn($destroyedDiscs);
+        $mockEntity->shouldReceive('getDiscLost')->twice()->andReturn($discsLost);
         $mockEntity->shouldReceive('getDiscLostInfo')->andReturn($discsLostInfo);
-        $mockEntity->shouldReceive('getDiscStolen')->andReturn($discsStolen);
+        $mockEntity->shouldReceive('getDiscStolen')->twice()->andReturn($discsStolen);
         $mockEntity->shouldReceive('getDiscStolenInfo')->andReturn($discsStolenInfo);
 
         $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));

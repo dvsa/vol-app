@@ -70,7 +70,7 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getId')
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->twice()
             ->andReturn($organisation)
             ->shouldReceive('getLicNo')
             ->andReturn('licNo')
@@ -161,7 +161,7 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
 
         $mockLicence = m::mock()
             ->shouldReceive('getId')->once()->andReturn(self::LIC_ID)
-            ->shouldReceive('getOrganisation')->andReturn($organisation)
+            ->shouldReceive('getOrganisation')->twice()->andReturn($organisation)
             ->shouldReceive('getLicNo')->once()->andReturn('licNo')
             ->getMock();
 

@@ -35,7 +35,7 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
 
         $applications = array_fill(0, 3, $this->createMockApplication());
 
-        $applicationRepo->shouldReceive('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
+        $applicationRepo->expects('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
 
         foreach ($applications as $application) {
             $applicationRepo->shouldReceive('save')->with($application)->once();
@@ -55,7 +55,7 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
 
         $applications = [];
 
-        $applicationRepo->shouldReceive('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
+        $applicationRepo->expects('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
 
         $applicationRepo->shouldReceive('save')->never();
         $this->mockedSmServices[Creator::class]->shouldReceive('create')->never();
@@ -72,7 +72,7 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
 
         $applications = array_fill(0, 3, $this->createMockApplication());
 
-        $applicationRepo->shouldReceive('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
+        $applicationRepo->expects('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
 
         $applicationRepo->shouldReceive('save')->never();
         $this->mockedSmServices[Creator::class]->shouldReceive('create')->never();
@@ -93,7 +93,7 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
                 ->shouldReceive('setInterimStatus')
                 ->andReturn(null)
                 ->getMock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->times(3)
                 ->andReturn(1)
                 ->getMock();
     }

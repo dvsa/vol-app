@@ -63,10 +63,10 @@ final class CasesEntityTest extends EntityTester
         $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
-        $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
+        $applicationLicence->expects('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(true);
-        $application->shouldReceive('getLicence')->andReturn($applicationLicence);
+        $application->expects('canCreateCase')->andReturn(true);
+        $application->expects('getLicence')->andReturn($applicationLicence);
         $transportManager = null;
 
         $sut = new Entity(
@@ -106,7 +106,7 @@ final class CasesEntityTest extends EntityTester
         $description = 'description';
         $postedLicence = m::mock(LicenceEntity::class);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(false);
+        $application->expects('canCreateCase')->andReturn(false);
         $transportManager = null;
 
         $sut = new Entity(
@@ -580,7 +580,7 @@ final class CasesEntityTest extends EntityTester
                     $this->assertEquals($stayType, $expr->getValue()->getValue());
 
                     $collection = m::mock();
-                    $collection->shouldReceive('isEmpty')
+                    $collection->expects('isEmpty')
                         ->andReturn(false);
 
                     return $collection;
@@ -680,8 +680,8 @@ final class CasesEntityTest extends EntityTester
         $applicationLicence = m::mock(LicenceEntity::class);
         $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(true);
-        $application->shouldReceive('getLicence')->andReturn($applicationLicence);
+        $application->expects('canCreateCase')->andReturn(true);
+        $application->expects('getLicence')->andReturn($applicationLicence);
         $transportManager = null;
 
         $sut = new Entity(
@@ -718,8 +718,8 @@ final class CasesEntityTest extends EntityTester
         $applicationLicence = m::mock(LicenceEntity::class);
         $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(true);
-        $application->shouldReceive('getLicence')->andReturn($applicationLicence);
+        $application->expects('canCreateCase')->andReturn(true);
+        $application->expects('getLicence')->andReturn($applicationLicence);
         $transportManager = null;
 
         $sut = new Entity(

@@ -87,7 +87,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $aoc->setOperatingCentre($oc);
         $application->addOperatingCentres($aoc);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($aoc);
 

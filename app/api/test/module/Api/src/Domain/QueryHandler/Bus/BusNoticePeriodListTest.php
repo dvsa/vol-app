@@ -39,11 +39,11 @@ final class BusNoticePeriodListTest extends QueryHandlerTestCase
         $mockResult = m::mock(\ArrayIterator::class);
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['BusNoticePeriod']->shouldReceive('fetchList')
+        $this->repoMap['BusNoticePeriod']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult])
             ->shouldReceive('fetchCount')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn(1);
 
         $this->assertEquals(

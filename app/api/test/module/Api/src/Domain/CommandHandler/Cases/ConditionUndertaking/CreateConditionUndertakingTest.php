@@ -105,17 +105,17 @@ final class CreateConditionUndertakingTest extends AbstractCommandHandlerTestCas
             ->andReturn($operatingCentreEntity);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(7)
             ->andReturn($licenceEntity);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(8)
             ->andReturn($applicationEntity);
 
         $this->repoMap['Cases']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(24)
             ->andReturn($caseEntity);
 
@@ -181,17 +181,17 @@ final class CreateConditionUndertakingTest extends AbstractCommandHandlerTestCas
             ->andReturn($operatingCentreEntity);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(7)
             ->andReturn($licenceEntity);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(8)
             ->andReturn($applicationEntity);
 
         $this->repoMap['Cases']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(24)
             ->andReturn($caseEntity);
 

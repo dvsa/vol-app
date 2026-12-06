@@ -33,7 +33,7 @@ final class CasesWithLicenceTest extends QueryHandlerTestCase
 
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
 
-        $this->repoMap['Cases']->shouldReceive('fetchWithLicenceUsingId')
+        $this->repoMap['Cases']->expects('fetchWithLicenceUsingId')
             ->with($query)
             ->andReturn($mockResult);
 

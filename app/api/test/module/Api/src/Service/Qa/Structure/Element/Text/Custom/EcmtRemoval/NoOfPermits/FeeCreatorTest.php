@@ -41,11 +41,11 @@ final class FeeCreatorTest extends MockeryTestCase
         $outstandingIssueFee2Id = 78;
 
         $outstandingIssueFee1 = m::mock(FeeEntity::class);
-        $outstandingIssueFee1->shouldReceive('getId')
+        $outstandingIssueFee1->expects('getId')
             ->andReturn($outstandingIssueFee1Id);
 
         $outstandingIssueFee2 = m::mock(FeeEntity::class);
-        $outstandingIssueFee2->shouldReceive('getId')
+        $outstandingIssueFee2->expects('getId')
             ->andReturn($outstandingIssueFee2Id);
 
         $outstandingIssueFees = [
@@ -54,26 +54,26 @@ final class FeeCreatorTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->expects('getId')
             ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getLicence->getId')
             ->andReturn($licenceId);
-        $irhpApplication->shouldReceive('getOutstandingIrfoPermitFees')
+        $irhpApplication->expects('getOutstandingIrfoPermitFees')
             ->andReturn($outstandingIssueFees);
 
         $currentDateTime = m::mock(DateTime::class);
-        $currentDateTime->shouldReceive('format')
+        $currentDateTime->expects('format')
             ->with('Y-m-d')
             ->andReturn($currentDateFormatted);
 
         $feeType = m::mock(FeeTypeEntity::class);
-        $feeType->shouldReceive('getId')
+        $feeType->expects('getId')
             ->andReturn($feeTypeId);
-        $feeType->shouldReceive('getDescription')
+        $feeType->expects('getDescription')
             ->andReturn($feeTypeDescription);
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with(FeeTypeEntity::FEE_TYPE_ECMT_REMOVAL_ISSUE_PRODUCT_REF)
             ->andReturn($feeType);
 
@@ -84,13 +84,13 @@ final class FeeCreatorTest extends MockeryTestCase
         $createFeeCommand = CreateFeeCmd::create([]);
 
         $commandCreator = m::mock(CommandCreator::class);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $outstandingIssueFee1Id])
             ->andReturn($cancelFeeCommand1);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $outstandingIssueFee2Id])
             ->andReturn($cancelFeeCommand2);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(
                 CreateFeeCmd::class,
                 [
@@ -117,7 +117,7 @@ final class FeeCreatorTest extends MockeryTestCase
             ->once();
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
-        $currentDateTimeFactory->shouldReceive('create')
+        $currentDateTimeFactory->expects('create')
             ->andReturn($currentDateTime);
 
         $feeCreator = new FeeCreator(

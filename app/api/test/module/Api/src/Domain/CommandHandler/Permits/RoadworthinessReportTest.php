@@ -155,7 +155,7 @@ final class RoadworthinessReportTest extends AbstractCommandHandlerTestCase
         $command = RoadworthinessReportCmd::create($cmdData);
 
         $this->repoMap['IrhpApplication']
-            ->shouldReceive('fetchForRoadworthinessReport')
+            ->expects('fetchForRoadworthinessReport')
             ->with($startDate, $endDate)
             ->andReturn($irhpApplications);
 

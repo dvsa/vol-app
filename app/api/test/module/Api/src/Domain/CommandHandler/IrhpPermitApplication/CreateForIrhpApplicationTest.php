@@ -57,12 +57,12 @@ final class CreateForIrhpApplicationTest extends AbstractCommandHandlerTestCase
         $irhpApplication->setLicence($licence);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['irhpPermitWindow'])
             ->andReturn($irhpPermitWindow);
 
         $this->repoMap['IrhpApplication']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['irhpApplication'])
             ->andReturn($irhpApplication);
 

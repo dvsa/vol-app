@@ -38,10 +38,10 @@ final class CasesWithOppositionDatesTest extends QueryHandlerTestCase
         $mockApplication->shouldReceive('getOutOfRepresentationDate')->withNoArgs()->once()->andReturn('STRING');
 
         $mockCase = m::mock(CasesEntity::class);
-        $mockCase->shouldReceive('getApplication')->withNoArgs()->andReturn($mockApplication);
-        $mockCase->shouldReceive('serialize')->andReturn(['SERIALIZED']);
+        $mockCase->shouldReceive('getApplication')->withNoArgs()->times(4)->andReturn($mockApplication);
+        $mockCase->expects('serialize')->andReturn(['SERIALIZED']);
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockCase);
+        $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
 
         $result = $this->sut->handleQuery($query);
 
@@ -66,10 +66,10 @@ final class CasesWithOppositionDatesTest extends QueryHandlerTestCase
             ->andReturn(new \DateTime('2002-10-02'));
 
         $mockCase = m::mock(CasesEntity::class);
-        $mockCase->shouldReceive('getApplication')->withNoArgs()->andReturn($mockApplication);
-        $mockCase->shouldReceive('serialize')->andReturn(['SERIALIZED']);
+        $mockCase->shouldReceive('getApplication')->withNoArgs()->times(4)->andReturn($mockApplication);
+        $mockCase->expects('serialize')->andReturn(['SERIALIZED']);
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockCase);
+        $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
 
         $result = $this->sut->handleQuery($query);
 
@@ -123,7 +123,7 @@ final class CasesWithOppositionDatesTest extends QueryHandlerTestCase
         $mockCase->initCollections();
         $mockCase->setApplication($mockApplication);
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockCase);
+        $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
 
         $result = $this->sut->handleQuery($query);
 

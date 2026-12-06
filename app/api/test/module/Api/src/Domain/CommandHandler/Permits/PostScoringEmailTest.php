@@ -42,70 +42,70 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
             "62";
 
         $file = m::mock(ContentStoreFile::class);
-        $file->shouldReceive('getContent')
+        $file->expects('getContent')
             ->andReturn($fileContents);
 
-        $this->mockedSmServices['FileUploader']->shouldReceive('download')
+        $this->mockedSmServices['FileUploader']->expects('download')
             ->with($documentIdentifier)
             ->andReturn($file);
 
         $irhpApplication22 = m::mock(IrhpApplication::class);
-        $irhpApplication22->shouldReceive('hasStateRequiredForPostScoringEmail')
+        $irhpApplication22->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnFalse();
 
         $irhpApplication38Licence = m::mock(Licence::class);
-        $irhpApplication38Licence->shouldReceive('hasStatusRequiredForPostScoringEmail')
+        $irhpApplication38Licence->expects('hasStatusRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnFalse();
 
         $irhpApplication38 = m::mock(IrhpApplication::class);
-        $irhpApplication38->shouldReceive('hasStateRequiredForPostScoringEmail')
+        $irhpApplication38->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
-        $irhpApplication38->shouldReceive('getLicence')
+        $irhpApplication38->expects('getLicence')
             ->withNoArgs()
             ->andReturn($irhpApplication38Licence);
 
         $irhpApplication14Licence = m::mock(Licence::class);
-        $irhpApplication14Licence->shouldReceive('hasStatusRequiredForPostScoringEmail')
+        $irhpApplication14Licence->expects('hasStatusRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
 
         $irhpApplication14 = m::mock(IrhpApplication::class);
-        $irhpApplication14->shouldReceive('hasStateRequiredForPostScoringEmail')
+        $irhpApplication14->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
-        $irhpApplication14->shouldReceive('getLicence')
+        $irhpApplication14->expects('getLicence')
             ->withNoArgs()
             ->andReturn($irhpApplication14Licence);
 
         $irhpApplication62Licence = m::mock(Licence::class);
-        $irhpApplication62Licence->shouldReceive('hasStatusRequiredForPostScoringEmail')
+        $irhpApplication62Licence->expects('hasStatusRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
 
         $irhpApplication62 = m::mock(IrhpApplication::class);
-        $irhpApplication62->shouldReceive('hasStateRequiredForPostScoringEmail')
+        $irhpApplication62->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
-        $irhpApplication62->shouldReceive('getLicence')
+        $irhpApplication62->expects('getLicence')
             ->withNoArgs()
             ->andReturn($irhpApplication62Licence);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(91)
             ->andThrow(new NotFoundException());
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(22)
             ->andReturn($irhpApplication22);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(38)
             ->andReturn($irhpApplication38);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(14)
             ->andReturn($irhpApplication14);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(62)
             ->andReturn($irhpApplication62);
 
@@ -124,7 +124,7 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getDocumentIdentifier')
+        $command->expects('getDocumentIdentifier')
             ->andReturn($documentIdentifier);
         $result = $this->sut->handleCommand($command);
 

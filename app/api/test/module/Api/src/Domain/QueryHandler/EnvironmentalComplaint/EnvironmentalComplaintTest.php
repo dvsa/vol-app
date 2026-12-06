@@ -37,7 +37,7 @@ final class EnvironmentalComplaintTest extends QueryHandlerTestCase
 
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
 
-        $this->repoMap['Complaint']->shouldReceive('fetchUsingId')
+        $this->repoMap['Complaint']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockResult);
 

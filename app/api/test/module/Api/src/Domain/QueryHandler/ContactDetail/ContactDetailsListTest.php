@@ -37,8 +37,8 @@ final class ContactDetailsListTest extends QueryHandlerTestCase
         $mockCdEntity->shouldReceive('serialize')->once()->andReturn('SERIALIZED');
 
         $this->repoMap['ContactDetails']
-            ->shouldReceive('fetchList')->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->andReturn([$mockCdEntity])
-            ->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+            ->expects('fetchList')->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->andReturn([$mockCdEntity])
+            ->shouldReceive('fetchCount')->with($query)->once()->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

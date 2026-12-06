@@ -38,7 +38,7 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
     public function setUp(): void
     {
         $this->optionListOption1 = m::mock(Option::class);
-        $this->optionListOption1->shouldReceive('getValue')
+        $this->optionListOption1->expects('getValue')
             ->withNoArgs()
             ->andReturn(RefData::ECMT_PERMIT_USAGE_THREE_BOTH);
         $this->optionListOption1->shouldReceive('setLabel')
@@ -46,7 +46,7 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
             ->once();
 
         $this->optionListOption2 = m::mock(Option::class);
-        $this->optionListOption2->shouldReceive('getValue')
+        $this->optionListOption2->expects('getValue')
             ->withNoArgs()
             ->andReturn(RefData::ECMT_PERMIT_USAGE_THREE_CROSS_TRADE_ONLY);
         $this->optionListOption2->shouldReceive('setLabel')
@@ -57,7 +57,7 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
             ->once();
 
         $this->optionListOption3 = m::mock(Option::class);
-        $this->optionListOption3->shouldReceive('getValue')
+        $this->optionListOption3->expects('getValue')
             ->withNoArgs()
             ->andReturn(RefData::ECMT_PERMIT_USAGE_THREE_TRANSIT_ONLY);
         $this->optionListOption3->shouldReceive('setLabel')
@@ -99,7 +99,7 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
             $this->optionListOption3,
         ];
 
-        $this->optionList->shouldReceive('getOptions')
+        $this->optionList->expects('getOptions')
             ->withNoArgs()
             ->andReturn($optionListOptions);
 
@@ -112,7 +112,7 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
         $this->expectExceptionMessage('Unable to find transformations for option value other_ref_data');
 
         $optionListOption4 = m::mock(Option::class);
-        $optionListOption4->shouldReceive('getValue')
+        $optionListOption4->expects('getValue')
             ->withNoArgs()
             ->andReturn('other_ref_data');
 
@@ -123,7 +123,7 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
             $optionListOption4
         ];
 
-        $this->optionList->shouldReceive('getOptions')
+        $this->optionList->expects('getOptions')
             ->withNoArgs()
             ->andReturn($optionListOptions);
 

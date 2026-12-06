@@ -45,10 +45,10 @@ final class ContinuationDetailTest extends QueryHandlerTestCase
             ->shouldReceive('serialize')->with(['continuation', 'licence'])->once()->andReturn(['CD'])
             ->getMock();
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockLicence);
-        $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(716)
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($query)->andReturn($mockLicence);
+        $this->repoMap['ContinuationDetail']->expects('fetchForLicence')->with(716)
             ->andReturn([$mockContinuationDetail]);
-        $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')->with(716)
+        $this->repoMap['Fee']->expects('fetchOutstandingContinuationFeesByLicenceId')->with(716)
             ->andReturn(['FOO']);
 
         $response = $this->sut->handleQuery($query);
@@ -72,10 +72,10 @@ final class ContinuationDetailTest extends QueryHandlerTestCase
         $mockLicence->shouldReceive('getPsvDiscsNotCeased->count')->with()->once()->andReturn(43);
         $mockLicence->shouldReceive('getId')->with()->twice()->andReturn(716);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockLicence);
-        $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(716)
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($query)->andReturn($mockLicence);
+        $this->repoMap['ContinuationDetail']->expects('fetchForLicence')->with(716)
             ->andReturn([]);
-        $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')->with(716)
+        $this->repoMap['Fee']->expects('fetchOutstandingContinuationFeesByLicenceId')->with(716)
             ->andReturn(['FOO']);
 
         $response = $this->sut->handleQuery($query);

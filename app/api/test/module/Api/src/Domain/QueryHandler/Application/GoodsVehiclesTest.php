@@ -51,7 +51,7 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         $qb = m::mock(QueryBuilder::class);
 
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
-        $licenceVehicle->shouldReceive('serialize')
+        $licenceVehicle->expects('serialize')
             ->with(['vehicle', 'goodsDiscs', 'interimApplication'])
             ->andReturn(['foo' => 'bar']);
 
@@ -60,7 +60,7 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         ];
 
         // Internal user
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -77,21 +77,21 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         $application->setId(111);
         $application->setStatus($status);
         $application->setLicence($licence);
-        $application->shouldReceive('getRemainingSpaces')->andReturn(3);
-        $application->shouldReceive('getActiveLicenceVehiclesCount')->andReturn(2);
+        $application->expects('getRemainingSpaces')->andReturn(3);
+        $application->expects('getActiveLicenceVehiclesCount')->andReturn(2);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('createPaginatedVehiclesDataForApplicationQuery')
+        $this->repoMap['LicenceVehicle']->expects('createPaginatedVehiclesDataForApplicationQuery')
             ->with($query, 111, 222)
             ->andReturn($qb)
             ->shouldReceive('fetchPaginatedList')
-            ->with($qb, Query::HYDRATE_OBJECT)
+            ->with($qb, Query::HYDRATE_OBJECT)->once()
             ->andReturn($licenceVehicles)
             ->shouldReceive('fetchPaginatedCount')
-            ->with($qb)
+            ->with($qb)->once()
             ->andReturn(10)
             ->shouldReceive('fetchAllVehiclesCount')
             ->with(222)
@@ -103,7 +103,7 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $application->shouldReceive('serialize')
+        $application->expects('serialize')
             ->with([])
             ->andReturn(['foo' => 'bar']);
 

@@ -39,7 +39,7 @@ final class CanAccessLicenceOperatingCentreWithIdTest extends AbstractHandlerTes
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(111);
+        $dto->expects('getId')->andReturn(111);
 
         $this->setIsValid('canAccessLicenceOperatingCentre', [111], $canAccess);
 
