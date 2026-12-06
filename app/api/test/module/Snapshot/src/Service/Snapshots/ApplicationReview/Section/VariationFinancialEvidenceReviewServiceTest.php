@@ -35,7 +35,7 @@ final class VariationFinancialEvidenceReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -53,7 +53,7 @@ final class VariationFinancialEvidenceReviewServiceTest extends MockeryTestCase
             'foo' => 'bar'
         ];
 
-        $this->mockApplicationService->shouldReceive('getConfigFromData')
+        $this->mockApplicationService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('CONFIG');
 

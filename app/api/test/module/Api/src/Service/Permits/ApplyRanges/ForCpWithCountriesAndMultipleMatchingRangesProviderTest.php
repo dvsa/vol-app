@@ -40,7 +40,7 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
     {
         $rangeEntity1Id = 47;
         $rangeEntity1 = m::mock(IrhpPermitRange::class);
-        $rangeEntity1->shouldReceive('getId')
+        $rangeEntity1->expects('getId')
             ->andReturn($rangeEntity1Id);
 
         $rangeEntity2Id = 49;
@@ -50,7 +50,7 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
 
         $rangeEntity3Id = 55;
         $rangeEntity3 = m::mock(IrhpPermitRange::class);
-        $rangeEntity3->shouldReceive('getId')
+        $rangeEntity3->expects('getId')
             ->andReturn($rangeEntity3Id);
 
         $this->range1 = [
@@ -88,7 +88,7 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
     {
         $matchingRanges = [$this->range2];
 
-        $this->withFewestNonRequestedCountriesProvider->shouldReceive('getRanges')
+        $this->withFewestNonRequestedCountriesProvider->expects('getRanges')
             ->with($this->applicationCountryIds, $this->ranges)
             ->andReturn($matchingRanges);
 
@@ -113,11 +113,11 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
     {
         $matchingRanges = [$this->range1, $this->range2];
 
-        $this->withFewestNonRequestedCountriesProvider->shouldReceive('getRanges')
+        $this->withFewestNonRequestedCountriesProvider->expects('getRanges')
             ->with($this->applicationCountryIds, $this->ranges)
             ->andReturn($matchingRanges);
 
-        $this->highestAvailabilityRangeSelector->shouldReceive('getRange')
+        $this->highestAvailabilityRangeSelector->expects('getRange')
             ->with($this->result, $matchingRanges)
             ->andReturn($this->range1);
 

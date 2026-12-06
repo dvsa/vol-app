@@ -38,7 +38,7 @@ final class MultilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
         $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getValidityYear')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication1ValidityYear);
-        $irhpPermitApplication1->shouldReceive('countPermitsRequired')
+        $irhpPermitApplication1->expects('countPermitsRequired')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication1PermitsRequired);
 
@@ -48,7 +48,7 @@ final class MultilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
         $irhpPermitApplication2->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getValidityYear')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication2ValidityYear);
-        $irhpPermitApplication2->shouldReceive('countPermitsRequired')
+        $irhpPermitApplication2->expects('countPermitsRequired')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication2PermitsRequired);
 
@@ -58,7 +58,7 @@ final class MultilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')
             ->withNoArgs()
             ->andReturn($irhpPermitApplications);
 

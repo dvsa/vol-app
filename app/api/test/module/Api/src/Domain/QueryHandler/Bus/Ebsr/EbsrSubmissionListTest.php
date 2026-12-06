@@ -96,11 +96,11 @@ final class EbsrSubmissionListTest extends QueryHandlerTestCase
         $mockEbsrSubmission = m::mock(EbsrSubmissionEntity::class);
         $mockEbsrSubmission->shouldReceive('serialize')->once();
 
-        $this->repoMap['EbsrSubmission']->shouldReceive('fetchList')
+        $this->repoMap['EbsrSubmission']->expects('fetchList')
             ->with(m::type(ListDto::class), Query::HYDRATE_OBJECT)
             ->andReturn([$mockEbsrSubmission]);
 
-        $this->repoMap['EbsrSubmission']->shouldReceive('fetchCount')
+        $this->repoMap['EbsrSubmission']->expects('fetchCount')
             ->with(m::type(ListDto::class))
             ->andReturn($resultCount);
 

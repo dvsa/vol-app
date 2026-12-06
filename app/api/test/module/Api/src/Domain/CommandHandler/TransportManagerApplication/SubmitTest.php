@@ -75,10 +75,10 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getId')->andReturn(234);
+        $application->expects('getId')->andReturn(234);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
         $tma->shouldReceive('getApplication')->times(3)
             ->andReturn($application);
@@ -138,8 +138,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getId')->andReturn(234);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getId')->andReturn(234);
+        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
         $this->mockTask();
 
@@ -177,8 +177,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getId')->andReturn(234);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getId')->andReturn(234);
+        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
         $this->mockTask();
 
@@ -243,7 +243,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $tma = m::mock(TransportManagerApplication::class)->makePartial();
         $tma->setId(12);
-        $tma->shouldReceive('getCreatedBy')->with()->andReturn($creator);
+        $tma->shouldReceive('getCreatedBy')->with()->times(3)->andReturn($creator);
 
         $tma->shouldReceive('getTransportManager->getHomeCd->getPerson->getFullName')->with()->once()
             ->andReturn('Bob Smith');
@@ -251,12 +251,12 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->applicationId = 76;
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getLicNo')->andReturn('LIC01');
-        $application->shouldReceive('getId')->andReturn(76);
+        $application->shouldReceive('getId')->times(3)->andReturn(76);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
         $application->shouldReceive('getIsVariation')->with()->once()->andReturn($isVariation);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
         ->andReturn($organisation);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
         $this->mockTask();
 
         $tma->shouldReceive('getApplication')->times(7)
@@ -348,17 +348,17 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $tma = m::mock(TransportManagerApplication::class)->makePartial();
         $tma->setId(12);
-        $tma->shouldReceive('getCreatedBy')->with()->andReturn($creator);
+        $tma->shouldReceive('getCreatedBy')->with()->times(3)->andReturn($creator);
 
         $this->applicationId = 76;
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getLicNo')->andReturn('LIC01');
-        $application->shouldReceive('getId')->andReturn(76);
+        $application->shouldReceive('getId')->times(3)->andReturn(76);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
         $application->shouldReceive('getIsVariation')->with()->once()->andReturn($isVariation);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
         $this->mockTask();
 
         $tma->shouldReceive('getApplication')->times(7)
@@ -441,7 +441,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getId')->andReturn(234);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));
+        $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));
 
         $tma->shouldReceive('getApplication')->twice()
             ->andReturn($application);

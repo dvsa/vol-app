@@ -162,7 +162,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->once()
             ->andReturn($this->getMockIdentity());
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
@@ -175,7 +175,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
-        $contactDetails->shouldReceive('getEmailAddress')->andReturn('test1@test.me');
+        $contactDetails->shouldReceive('getEmailAddress')->times(3)->andReturn('test1@test.me');
 
         /** @var UserEntity|m\Mock $user */
         $user = m::mock(UserEntity::class)->makePartial();
@@ -186,7 +186,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         $user->setTeam($team);
         $user->shouldReceive('update')->once()->with($data)->andReturnSelf();
         $user->shouldReceive('getContactDetails')->twice()->andReturnNull();
-        $user->shouldReceive('getContactDetails')->andReturn($contactDetails);
+        $user->shouldReceive('getContactDetails')->times(3)->andReturn($contactDetails);
 
         $this->repoMap['User']->shouldReceive('fetchById')
             ->once()
@@ -278,7 +278,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->once()
             ->andReturn($this->getMockIdentity());
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
@@ -288,7 +288,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->with($data['contactDetails'])
             ->andReturnSelf();
 
-        $contactDetails->shouldReceive('getEmailAddress')->andReturn('test1@test.me');
+        $contactDetails->shouldReceive('getEmailAddress')->times(3)->andReturn('test1@test.me');
 
         /** @var TeamEntity $user */
         $team = m::mock(Team::class)->makePartial();
@@ -302,7 +302,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         $user->setTeam($team);
         $user->setContactDetails($contactDetails);
         $user->shouldReceive('update')->once()->with($data)->andReturnSelf();
-        $user->shouldReceive('isDisabled')->andReturnTrue();
+        $user->shouldReceive('isDisabled')->twice()->andReturnTrue();
 
         $this->repoMap['User']->shouldReceive('fetchById')
             ->once()
@@ -384,9 +384,9 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         /** @var UserEntity $user */
         $loggedInUser = m::mock(UserEntity::class)
             ->makePartial()
-            ->shouldReceive('isAllowedToPerformActionOnRoles')
+            ->expects('isAllowedToPerformActionOnRoles')
             ->andReturn(true)
-            ->shouldReceive('setId')
+            ->shouldReceive('setId')->once()
             ->getMock();
 
         $loggedInUser->setId($loggedInUserId);
@@ -405,7 +405,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($data['contactDetails'])
             ->andReturnSelf();
-        $contactDetails->shouldReceive('getEmailAddress')->andReturn('test1@test.me');
+        $contactDetails->shouldReceive('getEmailAddress')->times(3)->andReturn('test1@test.me');
 
         /** @var UserEntity $user */
         $user = m::mock(UserEntity::class)->makePartial();
@@ -415,7 +415,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         $user->setLoginId($data['loginId']);
         $user->setContactDetails($contactDetails);
         $user->shouldReceive('update')->once()->with($data)->andReturnSelf();
-        $user->shouldReceive('isDisabled')->andReturnfalse();
+        $user->shouldReceive('isDisabled')->twice()->andReturnfalse();
 
         $this->repoMap['User']->shouldReceive('fetchById')
             ->once()
@@ -469,7 +469,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn('password');
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldReceive('resetPassword');
+            ->expects('resetPassword');
 
         $this->expectedUserCacheClear([$userId]);
         $result = $this->sut->handleCommand($command);
@@ -512,9 +512,9 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         /** @var UserEntity $user */
         $loggedInUser = m::mock(UserEntity::class)
             ->makePartial()
-            ->shouldReceive('isAllowedToPerformActionOnRoles')
+            ->expects('isAllowedToPerformActionOnRoles')
             ->andReturn(true)
-            ->shouldReceive('setId')
+            ->shouldReceive('setId')->once()
             ->getMock();
 
         $loggedInUser->setId($loggedInUserId);
@@ -537,12 +537,12 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn('password');
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldReceive('resetPassword');
+            ->expects('resetPassword');
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
         $contactDetails->shouldReceive('ssetId');
-        $contactDetails->shouldReceive('getEmailAddress')->andReturn('test1@test.me');
+        $contactDetails->shouldReceive('getEmailAddress')->times(3)->andReturn('test1@test.me');
 
         $licId = 123;
         /** @var LicenceEntity $licence */
@@ -710,7 +710,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->once()
             ->andReturn($this->getMockIdentity());
 
         /** @var ContactDetailsEntity|Mock $contactDetails */
@@ -719,7 +719,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($data['contactDetails'])
             ->andReturnSelf();
-        $contactDetails->shouldReceive('getEmailAddress')->andReturn('test1@test.me');
+        $contactDetails->shouldReceive('getEmailAddress')->times(3)->andReturn('test1@test.me');
 
         /** @var TeamEntity $user */
         $team = m::mock(Team::class)->makePartial();
@@ -1048,7 +1048,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->once()
             ->andReturn($this->getMockIdentity());
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
@@ -1063,7 +1063,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->with($data['contactDetails'])
             ->andReturnSelf();
 
-        $contactDetails->shouldReceive('getEmailAddress')->andReturn('test1@test.me');
+        $contactDetails->shouldReceive('getEmailAddress')->times(3)->andReturn('test1@test.me');
 
         /** @var TeamEntity $user */
         $team = m::mock(Team::class)->makePartial();

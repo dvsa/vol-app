@@ -30,7 +30,7 @@ final class CabotageGeneratorTest extends MockeryTestCase
             ->andReturn($countryCode);
 
         $additionalGuidanceTranslateableText = m::mock(TranslateableText::class);
-        $additionalGuidanceTranslateableText->shouldReceive('getKey')
+        $additionalGuidanceTranslateableText->expects('getKey')
             ->withNoArgs()
             ->andReturn('key.containing.sprintf.placeholder.%s');
         $additionalGuidanceTranslateableText->shouldReceive('setKey')
@@ -43,12 +43,12 @@ final class CabotageGeneratorTest extends MockeryTestCase
             ->andReturn($additionalGuidanceTranslateableText);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $questionTextGenerator = m::mock(QuestionTextGenerator::class);
-        $questionTextGenerator->shouldReceive('generate')
+        $questionTextGenerator->expects('generate')
             ->with($qaContext)
             ->andReturn($questionText);
 

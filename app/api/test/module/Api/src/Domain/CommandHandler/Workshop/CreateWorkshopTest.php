@@ -75,7 +75,7 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
         /** @var ContactDetailsEntity $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($licence);
 
@@ -96,16 +96,16 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
         $result1->addMessage('Address created');
         $this->expectedSideEffect(SaveAddress::class, $expectedData, $result1);
 
-        $this->repoMap['ContactDetails']->shouldReceive('fetchById')
+        $this->repoMap['ContactDetails']->expects('fetchById')
             ->with(123)
             ->andReturn($contactDetails)
             ->shouldReceive('save')
-            ->with($contactDetails);
+            ->with($contactDetails)->once();
 
         /** @var WorkshopEntity $savedWorkshop */
         $savedWorkshop = null;
 
-        $this->repoMap['Workshop']->shouldReceive('save')
+        $this->repoMap['Workshop']->expects('save')
             ->with(m::type(WorkshopEntity::class))
             ->andReturnUsing(
                 function (WorkshopEntity $workshop) use (&$savedWorkshop) {

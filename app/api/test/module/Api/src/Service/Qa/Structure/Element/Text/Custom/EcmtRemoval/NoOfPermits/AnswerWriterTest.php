@@ -30,7 +30,7 @@ final class AnswerWriterTest extends MockeryTestCase
             ->ordered();
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $irhpApplicationEntity->expects('getFirstIrhpPermitApplication')
             ->andReturn($irhpPermitApplicationEntity);
 
         $irhpPermitApplicationRepo = m::mock(IrhpPermitApplicationRepository::class);

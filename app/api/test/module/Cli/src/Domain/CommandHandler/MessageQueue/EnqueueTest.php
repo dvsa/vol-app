@@ -54,7 +54,7 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommand(): void
     {
-        $this->mockedSmServices[MessageBuilder::class]->shouldReceive('buildMessages')->andReturn([
+        $this->mockedSmServices[MessageBuilder::class]->expects('buildMessages')->andReturn([
             new CompanyProfile(['companyOrLlpNo' => 123], 'queue_url'),
             new CompanyProfile(['companyOrLlpNo' => 754], 'queue_url'),
             new CompanyProfile(['companyOrLlpNo' => 938], 'queue_url'),
@@ -100,7 +100,7 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
 
     public function testExceptionHandling(): void
     {
-        $this->mockedSmServices[MessageBuilder::class]->shouldReceive('buildMessages')->andReturn([
+        $this->mockedSmServices[MessageBuilder::class]->expects('buildMessages')->andReturn([
             new CompanyProfile(['companyOrLlpNo' => 123], 'queue_url'),
         ]);
         $this->mockedSmServices[Queue::class]->shouldReceive('sendMessage')->times(1)->andThrow(\Exception::class);

@@ -213,10 +213,10 @@ final class TransportManagerLicenceTest extends RepositoryTestCase
         $filter->expects('disableForEntity')->with($entityClass);
 
         $filters = m::mock(FilterCollection::class);
-        $filters->shouldReceive('isEnabled')->with('soft-deleteable')->andReturnTrue();
-        $filters->shouldReceive('getFilter')->with('soft-deleteable')->andReturn($filter);
+        $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
+        $filters->expects('getFilter')->with('soft-deleteable')->andReturn($filter);
 
         // disableSoftDeleteable() reaches for getFilters() twice: once to test, once to fetch.
-        $this->em->shouldReceive('getFilters')->withNoArgs()->andReturn($filters);
+        $this->em->shouldReceive('getFilters')->withNoArgs()->twice()->andReturn($filters);
     }
 }

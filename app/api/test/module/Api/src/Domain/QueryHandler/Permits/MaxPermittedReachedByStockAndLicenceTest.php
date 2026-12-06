@@ -42,7 +42,7 @@ final class MaxPermittedReachedByStockAndLicenceTest extends QueryHandlerTestCas
         $this->irhpPermitType = m::mock(IrhpPermitType::class);
 
         $this->irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $this->irhpPermitStock->shouldReceive('getIrhpPermitType')
+        $this->irhpPermitStock->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($this->irhpPermitType);
 
@@ -51,11 +51,11 @@ final class MaxPermittedReachedByStockAndLicenceTest extends QueryHandlerTestCas
 
     public function testHandleQueryNotEcmtAnnual(): void
     {
-        $this->irhpPermitType->shouldReceive('isEcmtAnnual')
+        $this->irhpPermitType->expects('isEcmtAnnual')
             ->withNoArgs()
             ->andReturnFalse();
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with(self::IRHP_PERMIT_STOCK_ID)
             ->andReturn($this->irhpPermitStock);
 
@@ -78,21 +78,21 @@ final class MaxPermittedReachedByStockAndLicenceTest extends QueryHandlerTestCas
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQueryEcmtAnnual')]
     public function testHandleQueryEcmtAnnual(mixed $maxPermittedCount, mixed $expectedMaxPermittedReached): void
     {
-        $this->irhpPermitType->shouldReceive('isEcmtAnnual')
+        $this->irhpPermitType->expects('isEcmtAnnual')
             ->withNoArgs()
             ->andReturnTrue();
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with(self::IRHP_PERMIT_STOCK_ID)
             ->andReturn($this->irhpPermitStock);
 
         $licence = m::mock(Licence::class);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LICENCE_ID)
             ->andReturn($licence);
 
-        $this->mockedSmServices['PermitsAvailabilityStockLicenceMaxPermittedCounter']->shouldReceive('getCount')
+        $this->mockedSmServices['PermitsAvailabilityStockLicenceMaxPermittedCounter']->expects('getCount')
             ->with($this->irhpPermitStock, $licence)
             ->andReturn($maxPermittedCount);
 

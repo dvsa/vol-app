@@ -76,9 +76,9 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->irhpPermitRange = m::mock(IrhpPermitRange::class);
 
         $this->irhpCandidatePermit = m::mock(IrhpCandidatePermit::class);
-        $this->irhpCandidatePermit->shouldReceive('getIrhpPermitApplication')
+        $this->irhpCandidatePermit->expects('getIrhpPermitApplication')
             ->andReturn($this->irhpPermitApplication);
-        $this->irhpCandidatePermit->shouldReceive('getIrhpPermitRange')
+        $this->irhpCandidatePermit->expects('getIrhpPermitRange')
             ->andReturn($this->irhpPermitRange);
 
         $this->sut = Entity::createNew(
@@ -160,7 +160,7 @@ final class IrhpPermitEntityTest extends EntityTester
     {
         $prefix = 'UK';
 
-        $this->irhpPermitRange->shouldReceive('getPrefix')
+        $this->irhpPermitRange->expects('getPrefix')
             ->andReturn($prefix);
 
         $this->assertSame('UK00431', $this->sut->getPermitNumberWithPrefix());
@@ -172,11 +172,11 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->sut->setIssueDate($issueDate);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getValidFrom')
+        $irhpPermitStock->expects('getValidFrom')
             ->with(true)
             ->andReturn($validFrom);
 
-        $this->irhpPermitRange->shouldReceive('getIrhpPermitStock')
+        $this->irhpPermitRange->expects('getIrhpPermitStock')
             ->andReturn($irhpPermitStock);
 
         $this->assertEquals($expected, $this->sut->getStartDate());
@@ -213,13 +213,13 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->sut->setIssueDate($now);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getValidFrom')
+        $irhpPermitStock->expects('getValidFrom')
             ->with(true)
             ->andReturn(new DateTime('last year'));
 
-        $this->irhpPermitRange->shouldReceive('getPrefix')
+        $this->irhpPermitRange->expects('getPrefix')
             ->andReturn($prefix)
-            ->shouldReceive('getIrhpPermitStock')
+            ->shouldReceive('getIrhpPermitStock')->once()
             ->andReturn($irhpPermitStock);
 
         $this->sut->setExpiryDate($then);
@@ -670,10 +670,10 @@ final class IrhpPermitEntityTest extends EntityTester
         $expiryDate = m::mock(DateTime::class);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('generateExpiryDate')
+        $irhpPermitApplication->expects('generateExpiryDate')
             ->withNoArgs()
             ->andReturn($expiryDate);
-        $irhpPermitApplication->shouldReceive('generateIssueDate')
+        $irhpPermitApplication->expects('generateIssueDate')
             ->withNoArgs()
             ->andReturn($issueDate);
 

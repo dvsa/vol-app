@@ -34,7 +34,7 @@ final class CanManageUserTest extends AbstractValidatorsTestCase
         $entity = m::mock(User::class);
 
         $repo = $this->mockRepo('User');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsGranted(Permission::CAN_MANAGE_USER_SELFSERVE, $canManageUser, $entity);
 

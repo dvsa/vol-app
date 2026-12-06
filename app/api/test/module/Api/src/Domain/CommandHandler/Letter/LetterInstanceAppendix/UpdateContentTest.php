@@ -41,7 +41,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
         $entity->setLetterInstance($letter);
         $entity->setLetterAppendixVersion($version);
 
-        $this->repoMap['LetterInstanceAppendix']->shouldReceive('fetchUsingId')->andReturn($entity);
+        $this->repoMap['LetterInstanceAppendix']->expects('fetchUsingId')->andReturn($entity);
         $this->repoMap['LetterInstanceAppendix']->shouldReceive('save')->never();
 
         $this->expectException(ValidationException::class);
@@ -66,7 +66,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     public function testChangingAPreparedLetterTakesItBackToDraft(): void
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_READY);
-        $this->repoMap['LetterInstanceAppendix']->shouldReceive('fetchUsingId')->andReturn($this->appendixOn($letter));
+        $this->repoMap['LetterInstanceAppendix']->expects('fetchUsingId')->andReturn($this->appendixOn($letter));
         $this->repoMap['LetterInstanceAppendix']->shouldReceive('save')->once();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('New wording'), 'version' => 1]));
@@ -78,7 +78,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     public function testSavingWithNothingChangedLeavesAPreparedLetterPrepared(): void
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_READY);
-        $this->repoMap['LetterInstanceAppendix']->shouldReceive('fetchUsingId')->andReturn($this->appendixOn($letter));
+        $this->repoMap['LetterInstanceAppendix']->expects('fetchUsingId')->andReturn($this->appendixOn($letter));
         $this->repoMap['LetterInstanceAppendix']->shouldReceive('save')->once();
 
         $this->sut->handleCommand(Cmd::create(['id' => 1, 'editedContent' => self::editorJson('Standing wording', 5), 'version' => 1]));
@@ -90,7 +90,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     public function testAClashWithAnotherChangeToTheLetterSaysSo(): void
     {
         $letter = $this->letterWithStatus(LetterInstance::STATUS_DRAFT);
-        $this->repoMap['LetterInstanceAppendix']->shouldReceive('fetchUsingId')->andReturn($this->appendixOn($letter));
+        $this->repoMap['LetterInstanceAppendix']->expects('fetchUsingId')->andReturn($this->appendixOn($letter));
         $this->repoMap['LetterInstanceAppendix']->shouldReceive('save')->once()->andThrow(self::clash());
 
         $this->expectClashMessage();

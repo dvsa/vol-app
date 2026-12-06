@@ -61,10 +61,10 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
         );
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitsGranted);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsGranted);
 
@@ -75,7 +75,7 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->ordered();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
         $this->applicationEntity->shouldReceive('getAssociatedStock->getPeriodNameKey')
@@ -88,9 +88,9 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(false);
         $this->userEntity->shouldReceive('getContactDetails')->once()->withNoArgs()->andReturn($this->contactDetails);
 
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')
             ->andReturn($euro6PermitsRequired);
 
         $this->mockedSmServices['translator']->shouldReceive('getLocale')
@@ -169,10 +169,10 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
         );
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitsGranted);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsGranted);
 
@@ -183,7 +183,7 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->ordered();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
@@ -192,9 +192,9 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(true);
         $this->userEntity->shouldReceive('getContactDetails')->never();
 
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')
             ->andReturn($euro6PermitsRequired);
 
         $this->mockedSmServices['translator']->shouldReceive('getLocale')

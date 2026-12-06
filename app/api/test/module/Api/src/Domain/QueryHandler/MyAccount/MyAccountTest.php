@@ -82,10 +82,10 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->withNoArgs()->andReturn($userId);
         $mockUser->expects('isInternal')->withNoArgs()->andReturnFalse();
-        $mockUser->shouldReceive('serialize')->andReturn(['foo']);
-        $mockUser->shouldReceive('hasActivePsvLicence')->andReturn(false);
-        $mockUser->shouldReceive('getNumberOfVehicles')->andReturn(2);
-        $mockUser->shouldReceive('hasOrganisationSubmittedLicenceApplication')->andReturn(true);
+        $mockUser->shouldReceive('serialize')->twice()->andReturn(['foo']);
+        $mockUser->expects('hasActivePsvLicence')->andReturn(false);
+        $mockUser->expects('getNumberOfVehicles')->andReturn(2);
+        $mockUser->expects('hasOrganisationSubmittedLicenceApplication')->andReturn(true);
         $mockUser->expects('isEligibleForPermits')->withNoArgs()->andReturn($isEligibleForPermits);
         $mockUser->expects('getTeam')->never();
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->withNoArgs()->andReturn($canDeleteAdmin);
@@ -172,7 +172,7 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->withNoArgs()->andReturn($userId);
         $mockUser->expects('isInternal')->withNoArgs()->andReturnTrue();
-        $mockUser->shouldReceive('serialize')->andReturn(['foo']);
+        $mockUser->shouldReceive('serialize')->twice()->andReturn(['foo']);
         $mockUser->shouldReceive('hasActivePsvLicence')->never();
         $mockUser->shouldReceive('getNumberOfVehicles')->never();
         $mockUser->shouldReceive('hasOrganisationSubmittedLicenceApplication')->never();
@@ -241,7 +241,7 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->withNoArgs()->andReturnNull();
         $mockUser->expects('isInternal')->withNoArgs()->andReturnFalse();
-        $mockUser->shouldReceive('serialize')->andReturn(['foo']);
+        $mockUser->shouldReceive('serialize')->twice()->andReturn(['foo']);
         $mockUser->shouldReceive('hasActivePsvLicence')->never();
         $mockUser->shouldReceive('getNumberOfVehicles')->never();
         $mockUser->shouldReceive('hasOrganisationSubmittedLicenceApplication')->never();

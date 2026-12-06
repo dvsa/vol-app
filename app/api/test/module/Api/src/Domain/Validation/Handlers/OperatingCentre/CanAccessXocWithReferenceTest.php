@@ -39,7 +39,7 @@ final class CanAccessXocWithReferenceTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn('L111');
+        $dto->expects('getId')->andReturn('L111');
 
         $this->setIsValid('canAccessLicenceOperatingCentre', [111], $canAccess);
 
@@ -51,7 +51,7 @@ final class CanAccessXocWithReferenceTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn('A111');
+        $dto->expects('getId')->andReturn('A111');
 
         $this->setIsValid('canAccessApplicationOperatingCentre', [111], $canAccess);
 
@@ -62,7 +62,7 @@ final class CanAccessXocWithReferenceTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn('S111');
+        $dto->expects('getId')->andReturn('S111');
 
         $this->assertFalse($this->sut->isValid($dto));
     }

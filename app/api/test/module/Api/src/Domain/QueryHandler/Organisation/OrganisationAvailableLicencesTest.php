@@ -175,11 +175,11 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->once()
             ->andReturn(true);
-        $irhpPermitType->shouldReceive('isBilateral')->withNoArgs()->andReturn($isBilateral);
+        $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn($isBilateral);
 
         $this->repoMap['IrhpPermitType']
             ->shouldReceive('fetchById')
-            ->with($permitTypeId)
+            ->with($permitTypeId)->twice()
             ->andReturn($irhpPermitType);
 
         $expected = [
@@ -224,11 +224,11 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->once()
             ->andReturn(true);
-        $irhpPermitType->shouldReceive('isBilateral')->withNoArgs()->andReturn($isBilateral);
+        $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn($isBilateral);
 
         $this->repoMap['IrhpPermitType']
             ->shouldReceive('fetchById')
-            ->with($permitTypeId)
+            ->with($permitTypeId)->twice()
             ->andReturn($irhpPermitType);
 
         $expected = [

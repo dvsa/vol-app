@@ -76,14 +76,14 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
 
-        $licence->shouldReceive('isRestricted')
+        $licence->expects('isRestricted')
             ->andReturn(true);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['TransportManagerLicence']->shouldReceive('delete')
+        $this->repoMap['TransportManagerLicence']->expects('delete')
             ->with($tmLicence);
 
         $result = $this->sut->handleCommand($command);
@@ -141,10 +141,10 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setTransportManagers($tmas);
 
-        $licence->shouldReceive('isRestricted')
+        $licence->expects('isRestricted')
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -213,10 +213,10 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application->setTransportManagers($tmas);
         $application->setIsVariation(true);
 
-        $licence->shouldReceive('isRestricted')
+        $licence->expects('isRestricted')
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

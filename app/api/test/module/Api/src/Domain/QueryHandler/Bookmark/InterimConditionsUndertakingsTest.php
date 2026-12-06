@@ -48,7 +48,7 @@ final class InterimConditionsUndertakingsTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('serialize')
+        $entity->expects('serialize')
             ->andReturnUsing(
                 function ($bundle) {
 
@@ -58,14 +58,14 @@ final class InterimConditionsUndertakingsTest extends QueryHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity)
             ->shouldReceive('getRefdataReference')
-            ->with('ATTACHED')
+            ->with('ATTACHED')->once()
             ->andReturn(m::mock())
             ->shouldReceive('getRefdataReference')
-            ->with('CONDITION')
+            ->with('CONDITION')->once()
             ->andReturn(m::mock());
 
         $this->assertEquals(['id' => 111], $this->sut->handleQuery($query));
@@ -117,14 +117,14 @@ final class InterimConditionsUndertakingsTest extends QueryHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity)
             ->shouldReceive('getRefdataReference')
-            ->with('ATTACHED')
+            ->with('ATTACHED')->once()
             ->andReturn($attachedTo)
             ->shouldReceive('getRefdataReference')
-            ->with('CONDITION')
+            ->with('CONDITION')->once()
             ->andReturn($conditionType);
 
         $this->sut->handleQuery($query);

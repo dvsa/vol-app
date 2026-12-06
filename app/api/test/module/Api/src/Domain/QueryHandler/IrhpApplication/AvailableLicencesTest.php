@@ -58,7 +58,7 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $orgId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->shouldReceive('getId')->andReturn($orgId);
+        $organisation->expects('getId')->andReturn($orgId);
 
         $identity = m::mock(IdentityInterface::class);
         $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
@@ -71,7 +71,7 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $queryResult = ['eligibleLicences' => ['licences']];
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
                 function ($organisationPermitsQry) use ($queryResult, $orgId, $permitTypeId, $stockId) {
                     /** @var OrganisationAvailableLicences $organisationPermitsQry */

@@ -38,7 +38,7 @@ final class InrClientTest extends MockeryTestCase
         $mockRequest->shouldReceive('toString')->once();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('getStatusCode')->andReturn($statusCode);
+        $mockResponse->shouldReceive('getStatusCode')->twice()->andReturn($statusCode);
         $mockResponse->shouldReceive('toString')->once();
 
         $mockClient = m::mock(RestClient::class);

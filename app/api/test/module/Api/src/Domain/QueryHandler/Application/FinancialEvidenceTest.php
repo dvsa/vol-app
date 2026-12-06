@@ -77,11 +77,11 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             ->shouldReceive('serialize')
             ->andReturn(['id' => $applicationId])
             ->once()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->once()
             ->andReturn($totAuthVehicles)
             ->shouldReceive('getGoodsOrPsv')
             ->andReturn($mockGoodsOrPsv)
-            ->shouldReceive('getOtherActiveLicencesForOrganisation')
+            ->shouldReceive('getOtherActiveLicencesForOrganisation')->once()
             ->andReturn(
                 array_filter(
                     $organisationLicences,
@@ -105,7 +105,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             ->once();
 
         $this->mockedSmServices['FinancialStandingHelperService']
-            ->shouldReceive('getRatesForView')
+            ->expects('getRatesForView')
             ->withNoArgs()
             ->andReturn(
                 [
@@ -126,18 +126,18 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
                 ]
             );
         $this->mockedSmServices['FinancialStandingHelperService']
-            ->shouldReceive('getOtherNewApplications')
+            ->expects('getOtherNewApplications')
             ->with($mockApplication)
             ->andReturn($otherNewApplications);
         $this->mockedSmServices['FinancialStandingHelperService']
-            ->shouldReceive('getRequiredFinance')
+            ->expects('getRequiredFinance')
             ->with($mockApplication)
             ->andReturn($totalRequired);
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->andReturn($mockedId);
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->andReturn($mockedId);
 
         $expectedResult = [
             'id' => $applicationId,
@@ -180,7 +180,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             function ($value) {
                 $mockLicence = m::mock();
                 $mockLicence
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn($value[0])
                     ->shouldReceive('getTotAuthVehicles')
                     ->andReturn($value[2]);
@@ -207,7 +207,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             function ($value) {
                 $mockApplication = m::mock();
                 $mockApplication
-                    ->shouldReceive('getTotAuthVehicles')
+                    ->expects('getTotAuthVehicles')
                     ->andReturn($value[0]);
 
                 return $mockApplication;

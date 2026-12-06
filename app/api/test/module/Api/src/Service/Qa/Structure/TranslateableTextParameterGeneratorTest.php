@@ -49,7 +49,7 @@ final class TranslateableTextParameterGeneratorTest extends MockeryTestCase
             'formatter' => $this->optionsFormatter
         ];
 
-        $this->translateableTextParameterFactory->shouldReceive('create')
+        $this->translateableTextParameterFactory->expects('create')
             ->with($this->optionsValue, $this->optionsFormatter)
             ->andReturn($this->translateableTextParameter);
 
@@ -65,7 +65,7 @@ final class TranslateableTextParameterGeneratorTest extends MockeryTestCase
             'value' => $this->optionsValue
         ];
 
-        $this->translateableTextParameterFactory->shouldReceive('create')
+        $this->translateableTextParameterFactory->expects('create')
             ->with($this->optionsValue, null)
             ->andReturn($this->translateableTextParameter);
 

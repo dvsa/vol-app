@@ -81,11 +81,11 @@ final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
         $busRegEntity = null; //we're testing what happens when we don't have a bus reg
 
         $ebsrSubmissionEntity = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmissionEntity->shouldReceive('getId')->andReturn($ebsrSubmissionId);
+        $ebsrSubmissionEntity->shouldReceive('getId')->twice()->andReturn($ebsrSubmissionId);
         $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->once()->andReturn($orgEmail);
         $ebsrSubmissionEntity->shouldReceive('getBusReg')->once()->andReturn($busRegEntity);
         $ebsrSubmissionEntity->shouldReceive('getOrganisation->getAdminEmailAddresses')->andReturn($orgAdminEmails);
-        $ebsrSubmissionEntity->shouldReceive('getDecodedSubmissionResult')->andReturn($submissionResult);
+        $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->andReturn($submissionResult);
 
         $this->repoMap['EbsrSubmission']
             ->shouldReceive('fetchUsingId')
@@ -93,7 +93,7 @@ final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($ebsrSubmissionEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             $this->template,
             $expectedTemplateVars,

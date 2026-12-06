@@ -39,7 +39,7 @@ final class AuthorisationsTest extends MockeryTestCase
         $this->application = m::mock(Application::class);
 
         $this->publicationLink = m::mock(PublicationLink::class);
-        $this->publicationLink->shouldReceive('getApplication')
+        $this->publicationLink->expects('getApplication')
             ->withNoArgs()
             ->andReturn($this->application);
 
@@ -61,7 +61,7 @@ final class AuthorisationsTest extends MockeryTestCase
         $totAuthHgvVehicles = 5;
         $totAuthTrailers = 3;
 
-        $this->application->shouldReceive('hasHgvAuthorisationIncreased')
+        $this->application->expects('hasHgvAuthorisationIncreased')
             ->withNoArgs()
             ->andReturn($hgvAuthorisationIncreased);
         $this->application->shouldReceive('isVehicleTypeMixedWithLgv')
@@ -70,7 +70,7 @@ final class AuthorisationsTest extends MockeryTestCase
         $this->application->shouldReceive('getTotAuthHgvVehicles')
             ->withNoArgs()
             ->andReturn($totAuthHgvVehicles);
-        $this->application->shouldReceive('hasLgvAuthorisationIncreased')
+        $this->application->expects('hasLgvAuthorisationIncreased')
             ->withNoArgs()
             ->andReturn($lgvAuthorisationIncreased);
         $this->application->shouldReceive('hasLgvAuthorisationChangedFromNullToNumeric')
@@ -79,7 +79,7 @@ final class AuthorisationsTest extends MockeryTestCase
         $this->application->shouldReceive('getTotAuthLgvVehicles')
             ->withNoArgs()
             ->andReturn($totAuthLgvVehicles);
-        $this->application->shouldReceive('hasAuthTrailersIncrease')
+        $this->application->expects('hasAuthTrailersIncrease')
             ->withNoArgs()
             ->andReturn($trailerAuthorisationIncreased);
         $this->application->shouldReceive('getTotAuthTrailers')
@@ -299,16 +299,16 @@ final class AuthorisationsTest extends MockeryTestCase
 
     public function testDoNothingWhenAuthorisationNotIncreasedAndNotChangedFromNullToNumeric(): void
     {
-        $this->application->shouldReceive('hasHgvAuthorisationIncreased')
+        $this->application->expects('hasHgvAuthorisationIncreased')
             ->withNoArgs()
             ->andReturnFalse();
-        $this->application->shouldReceive('hasLgvAuthorisationIncreased')
+        $this->application->expects('hasLgvAuthorisationIncreased')
             ->withNoArgs()
             ->andReturnFalse();
-        $this->application->shouldReceive('hasLgvAuthorisationChangedFromNullToNumeric')
+        $this->application->expects('hasLgvAuthorisationChangedFromNullToNumeric')
             ->withNoArgs()
             ->andReturnFalse();
-        $this->application->shouldReceive('hasAuthTrailersIncrease')
+        $this->application->expects('hasAuthTrailersIncrease')
             ->withNoArgs()
             ->andReturnFalse();
 

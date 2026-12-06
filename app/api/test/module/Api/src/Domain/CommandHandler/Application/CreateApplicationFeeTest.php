@@ -122,7 +122,7 @@ final class CreateApplicationFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn($feeType);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application);
 

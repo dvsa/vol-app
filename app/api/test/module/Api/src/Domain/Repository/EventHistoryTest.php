@@ -93,7 +93,7 @@ final class EventHistoryTest extends RepositoryTestCase
             'getIrhpApplication' => 7,
             ] as $getter => $value
         ) {
-            $query->shouldReceive($getter)->andReturn($value);
+            $query->shouldReceive($getter)->twice()->andReturn($value);
         }
 
         $this->sut->applyListFilters($qb, $query);
@@ -247,7 +247,7 @@ final class EventHistoryTest extends RepositoryTestCase
             ->with(['id' => $id, 'version' => [$version, $version - 1]])
             ->andReturn($statement);
 
-        $this->dbQueryService->shouldReceive('get')
+        $this->dbQueryService->expects('get')
             ->with('EventHistory\GetEventHistoryDetails')
             ->andReturn($query);
     }

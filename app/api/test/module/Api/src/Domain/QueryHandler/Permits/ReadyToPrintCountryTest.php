@@ -37,7 +37,7 @@ final class ReadyToPrintCountryTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['Country']->shouldReceive('fetchReadyToPrint')
+        $this->repoMap['Country']->expects('fetchReadyToPrint')
             ->with($irhpPermitType)
             ->andReturn($countries);
 

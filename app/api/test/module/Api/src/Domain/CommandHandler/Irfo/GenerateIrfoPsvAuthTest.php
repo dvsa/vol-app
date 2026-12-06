@@ -75,7 +75,7 @@ final class GenerateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Fee']->shouldReceive('fetchFeesByIrfoPsvAuthId')
+        $this->repoMap['Fee']->expects('fetchFeesByIrfoPsvAuthId')
             ->with($id, true)
             ->andReturn(['FEE']);
 
@@ -87,7 +87,7 @@ final class GenerateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth->shouldReceive('getIrfoPsvAuthType->getIrfoFeeType->getId')->andReturn($irfoFeeTypeId);
         $irfoPsvAuth->shouldReceive('getOrganisation->getId')->andReturn($orgId);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 2)
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')

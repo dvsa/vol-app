@@ -56,7 +56,7 @@ final class CreateCancellationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($id);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg)
             ->shouldReceive('save')

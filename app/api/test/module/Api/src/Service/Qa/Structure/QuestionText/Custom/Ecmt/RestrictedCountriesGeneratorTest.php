@@ -42,7 +42,7 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $this->irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpApplicationEntity);
 
@@ -72,7 +72,7 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $this->irhpPermitStockEntity->shouldReceive('getApplicationPathGroup->getId')
             ->withNoArgs()
             ->andReturn($applicationPathGroupId);
-        $this->irhpPermitStockEntity->shouldReceive('getExcludedRestrictedCountryIds')
+        $this->irhpPermitStockEntity->expects('getExcludedRestrictedCountryIds')
             ->withNoArgs()
             ->andReturn($excludedRestrictedCountryIds);
 
@@ -102,7 +102,7 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($guidanceTranslateableText);
 
-        $this->questionTextGenerator->shouldReceive('generate')
+        $this->questionTextGenerator->expects('generate')
             ->with($this->qaContext)
             ->andReturn($questionText);
 

@@ -72,7 +72,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application);
 
@@ -105,7 +105,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application->setLicence($licence);
 
-        $this->repoMap['LicenceNoGen']->shouldReceive('save')
+        $this->repoMap['LicenceNoGen']->expects('save')
             ->with(m::type(LicenceNoGenEntity::class))
             ->andReturnUsing(
                 function (LicenceNoGenEntity $licNoGen) {
@@ -113,7 +113,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -159,7 +159,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -205,7 +205,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application);
 

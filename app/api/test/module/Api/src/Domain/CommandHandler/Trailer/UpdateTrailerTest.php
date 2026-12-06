@@ -56,7 +56,7 @@ final class UpdateTrailerTest extends AbstractCommandHandlerTestCase
         $reflectionProperty->setValue($command, $trailerNo);
 
         $trailer = m::mock(Trailer::class);
-        $trailer->shouldReceive('getId')
+        $trailer->expects('getId')
             ->withNoArgs()
             ->andReturn($trailerId);
 

@@ -114,46 +114,46 @@ final class ApplicantProfileBuilderTest extends TestCase
             $titleRefData = $title !== '' ? $this->refData('title_mr', $title) : null;
 
             $person = m::mock(Person::class);
-            $person->shouldReceive('getTitle')->andReturn($titleRefData);
-            $person->shouldReceive('getForename')->andReturn($forename);
-            $person->shouldReceive('getFamilyName')->andReturn($familyName);
+            $person->expects('getTitle')->andReturn($titleRefData);
+            $person->expects('getForename')->andReturn($forename);
+            $person->expects('getFamilyName')->andReturn($familyName);
 
             $orgPerson = m::mock(OrganisationPerson::class);
-            $orgPerson->shouldReceive('getPerson')->andReturn($person);
+            $orgPerson->expects('getPerson')->andReturn($person);
 
             return $orgPerson;
         }, $people));
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getName')->andReturn('Test Haulage Ltd');
-        $organisation->shouldReceive('getNatureOfBusiness')->andReturn('Marketing');
-        $organisation->shouldReceive('getType')->andReturn(
+        $organisation->expects('getName')->andReturn('Test Haulage Ltd');
+        $organisation->expects('getNatureOfBusiness')->andReturn('Marketing');
+        $organisation->expects('getType')->andReturn(
             $this->refData('org_t_rc', $businessTypeDescription)
         );
-        $organisation->shouldReceive('getOrganisationPersons')->andReturn($orgPersons);
+        $organisation->expects('getOrganisationPersons')->andReturn($orgPersons);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getLicNo')->andReturn('OB2014165');
-        $licence->shouldReceive('getTradingNames')->andReturn(
+        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->expects('getLicNo')->andReturn('OB2014165');
+        $licence->expects('getTradingNames')->andReturn(
             new ArrayCollection(array_map(function (string $name): m\MockInterface {
                 $tradingName = m::mock(TradingName::class);
-                $tradingName->shouldReceive('getName')->andReturn($name);
+                $tradingName->expects('getName')->andReturn($name);
                 return $tradingName;
             }, $tradingNames))
         );
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('getLicenceType')->andReturn(
+        $application->expects('getLicence')->andReturn($licence);
+        $application->expects('getLicenceType')->andReturn(
             $this->refData('ltyp_sn', 'Standard National')
         );
-        $application->shouldReceive('getId')->andReturn(1056017);
-        $application->shouldReceive('getApplicationDate')->withNoArgs()->andReturn('2018-01-08');
-        $application->shouldReceive('getTotAuthVehicles')->andReturn(0);
-        $application->shouldReceive('getOtherActiveLicencesForOrganisation')->andReturn([]);
-        $this->helper->shouldReceive('getOtherNewApplications')->with($application)->andReturn([]);
-        $this->helper->shouldReceive('getRequiredFinance')->with($application)->andReturn($requiredFinance);
+        $application->expects('getId')->andReturn(1056017);
+        $application->expects('getApplicationDate')->withNoArgs()->andReturn('2018-01-08');
+        $application->expects('getTotAuthVehicles')->andReturn(0);
+        $application->expects('getOtherActiveLicencesForOrganisation')->andReturn([]);
+        $this->helper->expects('getOtherNewApplications')->with($application)->andReturn([]);
+        $this->helper->expects('getRequiredFinance')->with($application)->andReturn($requiredFinance);
 
         return $application;
     }
@@ -162,7 +162,7 @@ final class ApplicantProfileBuilderTest extends TestCase
     {
         $refData = m::mock(RefData::class);
         $refData->shouldReceive('getId')->andReturn($id);
-        $refData->shouldReceive('getDescription')->andReturn($description);
+        $refData->expects('getDescription')->andReturn($description);
 
         return $refData;
     }

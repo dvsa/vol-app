@@ -41,11 +41,11 @@ final class PublicationLinkListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchList')
+        $this->repoMap['PublicationLink']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchCount')
+        $this->repoMap['PublicationLink']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 
@@ -80,11 +80,11 @@ final class PublicationLinkListTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchList')
+        $this->repoMap['PublicationLink']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchCount')
+        $this->repoMap['PublicationLink']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 

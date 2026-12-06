@@ -29,7 +29,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
         $this->translator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->translator);
 
@@ -39,20 +39,20 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('physicalSignatureDataProvider')]
     public function testPhysicalSignature(mixed $data, mixed $expected): void
     {
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with($expected['markup'])
             ->andReturn($expected['markup'] . '-translated');
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with($expected['signature_address'])
             ->andReturn($expected['signature_address'] . '-translated');
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('markup-application_undertakings_signature')
             ->andReturn('markup-application_undertakings_signature-translated');
 
         $signatureType = m::mock(RefData::class);
-        $signatureType->shouldReceive('getId')
+        $signatureType->expects('getId')
             ->andReturn(RefData::SIG_PHYSICAL_SIGNATURE);
 
         $organisation = m::mock(Organisation::class);
@@ -75,16 +75,16 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     public function testDigitalSignature(): void
     {
         $signature = m::mock(DigitalSignature::class);
-        $signature->shouldReceive('getSignatureName')->andReturn('test-name');
-        $signature->shouldReceive('getDateOfBirth')->andReturn("2019-01-29");
-        $signature->shouldReceive('getCreatedOn')->andReturn("2019-01-29");
+        $signature->expects('getSignatureName')->andReturn('test-name');
+        $signature->expects('getDateOfBirth')->andReturn("2019-01-29");
+        $signature->expects('getCreatedOn')->andReturn("2019-01-29");
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('markup-signature-digital')
             ->andReturn('%s__%s__%s__translated');
 
         $signatureType = m::mock(RefData::class);
-        $signatureType->shouldReceive('getId')
+        $signatureType->expects('getId')
             ->andReturn(RefData::SIG_DIGITAL_SIGNATURE);
 
         $markup = $this->sut->getConfigFromData([

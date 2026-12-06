@@ -156,9 +156,9 @@ final class AbstractDownloadTest extends QueryHandlerTestCase
         $tmpFilePath = vfsStream::newFile('stream')->withContent('content')->at($vfs)->url();
 
         $mockFile = m::mock(ContentStoreFile::class)
-            ->shouldReceive('getResource')->withNoArgs()->andReturn($tmpFilePath)
-            ->shouldReceive('getSize')->withNoArgs()->andReturn('7')
-            ->shouldReceive('getMimeType')->withNoArgs()->andReturn($mimeType)
+            ->expects('getResource')->withNoArgs()->andReturn($tmpFilePath)
+            ->shouldReceive('getSize')->withNoArgs()->once()->andReturn('7')
+            ->shouldReceive('getMimeType')->withNoArgs()->once()->andReturn($mimeType)
             ->getMock();
 
         $this->mockedSmServices['FileUploader']

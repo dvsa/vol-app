@@ -34,7 +34,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
         $this->query->shouldReceive('getLicence')
             ->withNoArgs()
             ->andReturn($licenceId);
-        $this->query->shouldReceive('getIrhpPermitType')
+        $this->query->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
@@ -43,7 +43,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
             'irhpPermitType' => $irhpPermitTypeId,
         ];
 
-        $this->query->shouldReceive('getArrayCopy')
+        $this->query->expects('getArrayCopy')
             ->withNoArgs()
             ->andReturn($arrayCopy);
 
@@ -102,7 +102,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->with(m::type(GetListByLicenceQuery::class), false)
             ->andReturnUsing(function ($query) use (
                 $licenceId,
@@ -130,7 +130,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQueryNonBilateral')]
     public function testHandleQueryNonBilateral(mixed $irhpPermitTypeId): void
     {
-        $this->query->shouldReceive('getIrhpPermitType')
+        $this->query->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 

@@ -31,14 +31,14 @@ final class TotAuthVehiclesGeneratorTest extends MockeryTestCase
             ->once();
 
         $validatorList = m::mock(ValidatorList::class);
-        $validatorList->shouldReceive('getValidatorByRule')
+        $validatorList->expects('getValidatorByRule')
             ->with('LessThan')
             ->andReturn($validator);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
         $elementGeneratorContext->shouldReceive('getQaEntity->getLicence->getTotAuthVehicles')
             ->andReturn($totAuthVehicles);
-        $elementGeneratorContext->shouldReceive('getValidatorList')
+        $elementGeneratorContext->expects('getValidatorList')
             ->andReturn($validatorList);
 
         $hintTranslateableTextParameter = m::mock(TranslateableTextParameter::class);
@@ -47,16 +47,16 @@ final class TotAuthVehiclesGeneratorTest extends MockeryTestCase
             ->once();
 
         $hintTranslateableText = m::mock(TranslateableText::class);
-        $hintTranslateableText->shouldReceive('getParameter')
+        $hintTranslateableText->expects('getParameter')
             ->with(0)
             ->andReturn($hintTranslateableTextParameter);
 
         $text = m::mock(Text::class);
-        $text->shouldReceive('getHint')
+        $text->expects('getHint')
             ->andReturn($hintTranslateableText);
 
         $textGenerator = m::mock(TextGenerator::class);
-        $textGenerator->shouldReceive('generate')
+        $textGenerator->expects('generate')
             ->with($elementGeneratorContext)
             ->andReturn($text);
 

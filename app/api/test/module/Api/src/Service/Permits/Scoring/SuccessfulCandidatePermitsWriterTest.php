@@ -68,20 +68,20 @@ final class SuccessfulCandidatePermitsWriterTest extends MockeryTestCase
             ->ordered();
 
         $irhpCandidatePermitRepo = m::mock(IrhpCandidatePermitRepository::class);
-        $irhpCandidatePermitRepo->shouldReceive('fetchById')
+        $irhpCandidatePermitRepo->expects('fetchById')
             ->with($candidatePermit1Id)
             ->andReturn($candidatePermit1Entity);
-        $irhpCandidatePermitRepo->shouldReceive('fetchById')
+        $irhpCandidatePermitRepo->expects('fetchById')
             ->with($candidatePermit2Id)
             ->andReturn($candidatePermit2Entity);
-        $irhpCandidatePermitRepo->shouldReceive('fetchById')
+        $irhpCandidatePermitRepo->expects('fetchById')
             ->with($candidatePermit3Id)
             ->andReturn($candidatePermit3Entity);
-        $irhpCandidatePermitRepo->shouldReceive('getRefDataReference')
+        $irhpCandidatePermitRepo->expects('getRefDataReference')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5RefData);
         $irhpCandidatePermitRepo->shouldReceive('getRefDataReference')
-            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
+            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)->twice()
             ->andReturn($euro6RefData);
         $irhpCandidatePermitRepo->shouldReceive('flushAll')
             ->once()

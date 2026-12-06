@@ -42,7 +42,7 @@ final class PrivateHireLicenceTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getLicence')->andReturn(1);
+        $dto->expects('getLicence')->andReturn(1);
 
         $this->auth->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)->once()
@@ -51,7 +51,7 @@ final class PrivateHireLicenceTest extends AbstractHandlerTestCase
         $mockValidator = m::mock(CanAccessLicence::class);
         $this->validatorManager->setService('canAccessLicence', $mockValidator);
 
-        $mockValidator->shouldReceive('isValid')->with(1)->andReturn($canAccess);
+        $mockValidator->expects('isValid')->with(1)->andReturn($canAccess);
 
         $this->assertSame($expected, $this->sut->isValid($dto));
     }

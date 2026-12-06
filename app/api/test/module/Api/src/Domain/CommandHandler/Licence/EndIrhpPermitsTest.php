@@ -47,7 +47,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $this->licence = m::mock(Licence::class)->makePartial();
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LICENCE_ID)
             ->andReturn($this->licence);
 
@@ -63,17 +63,17 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
     ): void {
         $activeIrhpPermit1Id = 84;
         $activeIrhpPermit1 = m::mock(IrhpPermit::class);
-        $activeIrhpPermit1->shouldReceive('getId')
+        $activeIrhpPermit1->expects('getId')
             ->withNoArgs()
             ->andReturn($activeIrhpPermit1Id);
 
         $activeIrhpPermit2Id = 86;
         $activeIrhpPermit2 = m::mock(IrhpPermit::class);
-        $activeIrhpPermit2->shouldReceive('getId')
+        $activeIrhpPermit2->expects('getId')
             ->withNoArgs()
             ->andReturn($activeIrhpPermit2Id);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
             ->andReturnUsing(function ($query) use ($activeIrhpPermit1, $activeIrhpPermit2) {
                 $this->assertEquals(self::LICENCE_ID, $query->getLicence());
@@ -96,19 +96,19 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $validIrhpApplication1Id = 123;
         $validIrhpApplication1 = m::mock(IrhpApplication::class);
-        $validIrhpApplication1->shouldReceive('getId')
+        $validIrhpApplication1->expects('getId')
             ->withNoArgs()
             ->andReturn($validIrhpApplication1Id);
 
         $validIrhpApplication2Id = 456;
         $validIrhpApplication2 = m::mock(IrhpApplication::class);
-        $validIrhpApplication2->shouldReceive('getId')
+        $validIrhpApplication2->expects('getId')
             ->withNoArgs()
             ->andReturn($validIrhpApplication2Id);
 
         $validIrhpApplications = new ArrayCollection([$validIrhpApplication1, $validIrhpApplication2]);
 
-        $this->licence->shouldReceive('getValidIrhpApplications')
+        $this->licence->expects('getValidIrhpApplications')
             ->withNoArgs()
             ->andReturn($validIrhpApplications);
 
@@ -155,17 +155,17 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
     {
         $activeIrhpPermit1Id = 84;
         $activeIrhpPermit1 = m::mock(IrhpPermit::class);
-        $activeIrhpPermit1->shouldReceive('getId')
+        $activeIrhpPermit1->expects('getId')
             ->withNoArgs()
             ->andReturn($activeIrhpPermit1Id);
 
         $activeIrhpPermit2Id = 86;
         $activeIrhpPermit2 = m::mock(IrhpPermit::class);
-        $activeIrhpPermit2->shouldReceive('getId')
+        $activeIrhpPermit2->expects('getId')
             ->withNoArgs()
             ->andReturn($activeIrhpPermit2Id);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
             ->andReturnUsing(function ($query) use ($activeIrhpPermit1, $activeIrhpPermit2) {
                 $this->assertEquals(self::LICENCE_ID, $query->getLicence());
@@ -188,7 +188,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $validIrhpApplications = new ArrayCollection([]);
 
-        $this->licence->shouldReceive('getValidIrhpApplications')
+        $this->licence->expects('getValidIrhpApplications')
             ->withNoArgs()
             ->andReturn($validIrhpApplications);
 
@@ -221,7 +221,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleCommandWithTaskCreation')]
     public function testHandleCommandWithTaskCreationFromValidApplicationsOnly(mixed $context, mixed $expectedDescription): void
     {
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
             ->andReturnUsing(function ($query) {
                 $this->assertEquals(self::LICENCE_ID, $query->getLicence());
@@ -232,19 +232,19 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $validIrhpApplication1Id = 123;
         $validIrhpApplication1 = m::mock(IrhpApplication::class);
-        $validIrhpApplication1->shouldReceive('getId')
+        $validIrhpApplication1->expects('getId')
             ->withNoArgs()
             ->andReturn($validIrhpApplication1Id);
 
         $validIrhpApplication2Id = 456;
         $validIrhpApplication2 = m::mock(IrhpApplication::class);
-        $validIrhpApplication2->shouldReceive('getId')
+        $validIrhpApplication2->expects('getId')
             ->withNoArgs()
             ->andReturn($validIrhpApplication2Id);
 
         $validIrhpApplications = new ArrayCollection([$validIrhpApplication1, $validIrhpApplication2]);
 
-        $this->licence->shouldReceive('getValidIrhpApplications')
+        $this->licence->expects('getValidIrhpApplications')
             ->withNoArgs()
             ->andReturn($validIrhpApplications);
 
@@ -304,7 +304,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommandWithNoTaskCreation(): void
     {
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
             ->andReturnUsing(function ($query) {
                 $this->assertEquals(self::LICENCE_ID, $query->getLicence());
@@ -315,7 +315,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $validIrhpApplications = new ArrayCollection([]);
 
-        $this->licence->shouldReceive('getValidIrhpApplications')
+        $this->licence->expects('getValidIrhpApplications')
             ->withNoArgs()
             ->andReturn($validIrhpApplications);
 

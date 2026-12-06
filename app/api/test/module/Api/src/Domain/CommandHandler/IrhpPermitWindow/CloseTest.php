@@ -43,26 +43,26 @@ final class CloseTest extends AbstractCommandHandlerTestCase
         $command = CloseCmd::create($cmdData);
 
         $window = m::mock(PermitWindowEntity::class);
-        $window->shouldReceive('hasEnded')
+        $window->expects('hasEnded')
             ->andReturn(true);
-        $window->shouldReceive('getId')
+        $window->expects('getId')
             ->andReturn($windowId);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($window);
 
         $irhpApp1 = m::mock(IrhpApplication::class);
-        $irhpApp1->shouldReceive('getId')
+        $irhpApp1->expects('getId')
             ->andReturn($irhpApp1Id);
 
         $irhpApp2 = m::mock(IrhpApplication::class);
-        $irhpApp2->shouldReceive('getId')
+        $irhpApp2->expects('getId')
             ->andReturn($irhpApp2Id);
 
         $this->repoMap['IrhpApplication']
-            ->shouldReceive('fetchByWindowId')
+            ->expects('fetchByWindowId')
             ->with($windowId, [IrhpInterface::STATUS_NOT_YET_SUBMITTED])
             ->andReturn([$irhpApp1, $irhpApp2]);
 
@@ -111,11 +111,11 @@ final class CloseTest extends AbstractCommandHandlerTestCase
 
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
         $permitWindowEntity
-            ->shouldReceive('hasEnded')
+            ->expects('hasEnded')
             ->andReturn(false);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($permitWindowEntity);
 

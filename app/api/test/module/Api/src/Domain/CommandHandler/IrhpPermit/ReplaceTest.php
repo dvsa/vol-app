@@ -82,7 +82,7 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
         $oldPermit->setId($cmdData['id']);
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
@@ -151,11 +151,11 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
         $oldPermit->setStatus(new RefData(IrhpPermit::STATUS_CEASED));
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->shouldReceive('isPrinted')
+        $oldPermit->expects('isPrinted')
             ->andReturn(false);
 
         $this->sut->handleCommand($command);
@@ -188,11 +188,11 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
         $oldPermit->setId($cmdData['id']);
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->shouldReceive('isPrinted')
+        $oldPermit->expects('isPrinted')
             ->andReturn(true);
 
         $this->sut->shouldReceive('handleQuery')
@@ -228,7 +228,7 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
         $oldPermit->setId($cmdData['id']);
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 

@@ -89,10 +89,10 @@ final class WithdrawIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('withdraw')
             ->once()
             ->with($this->refData[IrfoPsvAuthEntity::STATUS_WITHDRAWN])
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn($id);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 2)
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')

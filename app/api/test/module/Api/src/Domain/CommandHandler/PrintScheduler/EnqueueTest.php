@@ -123,7 +123,7 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
         $user = new \Dvsa\Olcs\Api\Entity\User\User('PID', 'TYPE');
         $user->setTeam($team);
         $user->setId(10);
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with(10)
             ->andReturn($user)
             ->getMock();

@@ -63,7 +63,7 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->shouldReceive('getType->getId')
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($organisation);
 
@@ -92,15 +92,15 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $sub = m::mock(CompanySubsidiary::class);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getCompanySubsidiaries')->andReturn([$sub]);
+        $licence->expects('getCompanySubsidiaries')->andReturn([$sub]);
 
         $person1 = m::mock(OrganisationPerson::class);
         $person2 = m::mock(OrganisationPerson::class);
 
-        $organisation->shouldReceive('getLicences')->andReturn([$licence]);
-        $organisation->shouldReceive('getOrganisationPersons')->andReturn([$person1, $person2]);
+        $organisation->expects('getLicences')->andReturn([$licence]);
+        $organisation->expects('getOrganisationPersons')->andReturn([$person1, $person2]);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($organisation)
             ->shouldReceive('save')

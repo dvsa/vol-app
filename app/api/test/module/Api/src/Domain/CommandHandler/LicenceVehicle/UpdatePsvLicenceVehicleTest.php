@@ -54,7 +54,7 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();
         $licenceVehicle->setRemovalDate(new DateTime());
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle);
 
@@ -82,7 +82,7 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();
         $licenceVehicle->setRemovalDate(new DateTime());
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle);
 
@@ -111,7 +111,7 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();
         $licenceVehicle->setRemovalDate(new DateTime());
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle);
 
@@ -140,7 +140,7 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();
         $licenceVehicle->setRemovalDate(new DateTime());
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
@@ -186,7 +186,7 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();
         $licenceVehicle->setVehicle($vehicle);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')

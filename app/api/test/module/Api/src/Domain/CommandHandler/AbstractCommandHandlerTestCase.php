@@ -105,7 +105,7 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $sm->shouldReceive('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
         $sm->shouldReceive('get')->with('TransactionManager')->andReturn($this->mockTransationMngr);
         $sm->expects('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
-        $sm->shouldReceive('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
+        $sm->expects('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
         $sm->shouldReceive('get')->with(IdentityProviderInterface::class)->andReturn($this->identityProvider);
 
         foreach ($this->mockedSmServices as $serviceName => $service) {
@@ -144,7 +144,7 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
             && !array_key_exists(CacheEncryption::class, $this->mockedSmServices)
         ) {
             $cacheEncryptionService = m::mock(CacheEncryption::class);
-            $sm->shouldReceive('get')->with(CacheEncryption::class)->andReturn($cacheEncryptionService);
+            $sm->expects('get')->with(CacheEncryption::class)->andReturn($cacheEncryptionService);
         }
 
         $this->sut->__invoke($sm, null);

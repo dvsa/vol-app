@@ -63,12 +63,12 @@ final class GetDetailsTest extends QueryHandlerTestCase
         $tmaOl = new \Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence();
 
         $tma = m::mock(TransportManagerApplication::class)->makePartial();
-        $tma->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $tma->expects('serialize')->andReturn(['foo' => 'bar']);
         $tma->setApplication($application);
         $tma->setTransportManager($tm);
         $tma->setOtherLicences([$tmaOl]);
 
-        $mockUser = m::mock()->shouldReceive('getTransportManager')->andReturn($tm)->getMock();
+        $mockUser = m::mock()->expects('getTransportManager')->andReturn($tm)->getMock();
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchDetails')->with(32)->once()->andReturn($tma);
 

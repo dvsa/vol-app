@@ -29,7 +29,7 @@ final class ReadyToPrintRangeTypeTest extends QueryHandlerTestCase
 
         $query = ReadyToPrintRangeTypeQuery::create(['irhpPermitStock' => $irhpPermitStockId]);
 
-        $this->repoMap['IrhpPermitRange']->shouldReceive('fetchReadyToPrint')
+        $this->repoMap['IrhpPermitRange']->expects('fetchReadyToPrint')
             ->with($irhpPermitStockId)
             ->andReturn($irhpPermitRangeTypes);
 

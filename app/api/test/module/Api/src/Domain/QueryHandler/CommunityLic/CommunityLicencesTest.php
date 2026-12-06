@@ -53,7 +53,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             ->getMock()
             ->shouldIgnoreMissing();
 
-        $mockLicence->shouldReceive('getId')->andReturn(1);
+        $mockLicence->expects('getId')->andReturn(1);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
             ->with($licenceId)
@@ -61,7 +61,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockOfficeCopy = m::mock(BundleSerializableInterface::class)->shouldReceive('serialize')->andReturn(['item'])->getMock();
+        $mockOfficeCopy = m::mock(BundleSerializableInterface::class)->expects('serialize')->andReturn(['item'])->getMock();
         $mockComLic = m::mock(BundleSerializableInterface::class)
             ->shouldReceive('serialize')
             ->once()
@@ -79,7 +79,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             ->andReturn($comLics)
             ->once()
             ->shouldReceive('fetchCount')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn(15)
             ->shouldReceive('hasRows')
             ->with(m::type(Qry::class))

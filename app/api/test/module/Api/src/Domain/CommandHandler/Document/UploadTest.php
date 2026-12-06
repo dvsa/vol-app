@@ -125,7 +125,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockUploader
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
                 function ($fileName, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
@@ -248,7 +248,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockUploader
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
                 function ($fileName, DsFile $file) use ($expectMimeType) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
@@ -351,7 +351,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockUploader
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andThrow(MimeNotAllowedException::class);
 
         $this->sut->handleCommand($command);
@@ -385,7 +385,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockUploader
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andThrow(new \Exception('any error'));
 
         $this->sut->handleCommand($command);

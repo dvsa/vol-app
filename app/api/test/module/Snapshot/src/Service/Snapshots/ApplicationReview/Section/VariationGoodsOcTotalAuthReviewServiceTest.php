@@ -38,7 +38,7 @@ final class VariationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
             ->andReturn('increased from %s to %s');
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 

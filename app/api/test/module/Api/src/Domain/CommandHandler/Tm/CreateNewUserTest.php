@@ -237,7 +237,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('disableSoftDeleteable')
             ->once()
             ->shouldReceive('fetchByLoginId')
-            ->with('Foo')
+            ->with('Foo')->once()
             ->andReturn([])
             ->shouldReceive('enableSoftDeleteable')
             ->once();
@@ -330,7 +330,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $role = m::mock(Role::class)->makePartial();
         $role->setRole(Role::ROLE_OPERATOR_TM);
 
-        $this->repoMap['Role']->shouldReceive('fetchOneByRole')
+        $this->repoMap['Role']->expects('fetchOneByRole')
             ->with(Role::ROLE_OPERATOR_TM)
             ->andReturn($role);
 
@@ -480,13 +480,13 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $mockApplication = m::mock(Application::class);
         $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->shouldReceive('register')->andThrow(ClientException::class, '', 1);
+        $this->mockedAdapter->expects('register')->andThrow(ClientException::class, '', 1);
 
         $this->repoMap['User']
             ->shouldReceive('disableSoftDeleteable')
             ->once()
             ->shouldReceive('fetchByLoginId')
-            ->with('Foo')
+            ->with('Foo')->once()
             ->andReturn([])
             ->shouldReceive('enableSoftDeleteable')
             ->once()
@@ -581,7 +581,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $role = m::mock(Role::class)->makePartial();
         $role->setRole(Role::ROLE_OPERATOR_TM);
 
-        $this->repoMap['Role']->shouldReceive('fetchOneByRole')
+        $this->repoMap['Role']->expects('fetchOneByRole')
             ->with(Role::ROLE_OPERATOR_TM)
             ->andReturn($role);
 

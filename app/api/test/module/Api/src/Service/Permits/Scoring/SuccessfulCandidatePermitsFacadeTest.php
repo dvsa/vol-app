@@ -77,7 +77,7 @@ final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
             ]
         ];
 
-        $this->successfulCandidatePermitsGenerator->shouldReceive('generate')
+        $this->successfulCandidatePermitsGenerator->expects('generate')
             ->with($this->candidatePermits, $stockId, $quotaRemaining)
             ->andReturn($generatedCandidatePermits);
 

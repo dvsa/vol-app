@@ -38,7 +38,7 @@ final class LicenceHistoryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockLicence = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->times(7)
             ->andReturn('licence')
             ->getMock();
 

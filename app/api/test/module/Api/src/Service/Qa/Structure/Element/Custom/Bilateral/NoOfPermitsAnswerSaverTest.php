@@ -46,10 +46,10 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         $this->applicationStep = m::mock(ApplicationStep::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
 
@@ -67,11 +67,11 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
     {
         $standardPermitsRequired = 14;
 
-        $this->irhpPermitApplication->shouldReceive('getBilateralCabotageSelection')
+        $this->irhpPermitApplication->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn(Answer::BILATERAL_STANDARD_ONLY);
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, IrhpPermitApplication::BILATERAL_STANDARD_REQUIRED)
             ->andReturn($standardPermitsRequired);
 
@@ -92,11 +92,11 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
     {
         $cabotagePermitsRequired = 14;
 
-        $this->irhpPermitApplication->shouldReceive('getBilateralCabotageSelection')
+        $this->irhpPermitApplication->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn(Answer::BILATERAL_CABOTAGE_ONLY);
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, IrhpPermitApplication::BILATERAL_CABOTAGE_REQUIRED)
             ->andReturn($cabotagePermitsRequired);
 
@@ -118,14 +118,14 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         $standardPermitsRequired = 17;
         $cabotagePermitsRequired = 12;
 
-        $this->irhpPermitApplication->shouldReceive('getBilateralCabotageSelection')
+        $this->irhpPermitApplication->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn(Answer::BILATERAL_STANDARD_AND_CABOTAGE);
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, IrhpPermitApplication::BILATERAL_STANDARD_REQUIRED)
             ->andReturn($standardPermitsRequired);
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, IrhpPermitApplication::BILATERAL_CABOTAGE_REQUIRED)
             ->andReturn($cabotagePermitsRequired);
 

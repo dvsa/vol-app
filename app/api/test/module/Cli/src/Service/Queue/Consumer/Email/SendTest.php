@@ -83,7 +83,7 @@ final class SendTest extends AbstractConsumerTestCase
         $message = 'Email not sent';
 
         $this->chm
-            ->shouldReceive('handleCommand')
+            ->expects('handleCommand')
             ->with(SampleEmail::class)
             ->andThrow(new EmailNotSentException($message));
 
@@ -124,7 +124,7 @@ final class SendTest extends AbstractConsumerTestCase
         $message = 'Email not sent';
 
         $this->chm
-            ->shouldReceive('handleCommand')
+            ->expects('handleCommand')
             ->with(SampleEmail::class)
             ->andThrow(new InvalidServiceException($message));
 
@@ -164,7 +164,7 @@ final class SendTest extends AbstractConsumerTestCase
         $message = 'Email not sent';
 
         $this->chm
-            ->shouldReceive('handleCommand')
+            ->expects('handleCommand')
             ->with(SampleEmail::class)
             ->andThrow(new \Exception($message));
 

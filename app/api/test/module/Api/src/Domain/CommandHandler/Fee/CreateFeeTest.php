@@ -105,9 +105,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->once()
             ->andReturn(false)
             ->shouldReceive('getDescription')
             ->andReturn('some fee type');
@@ -165,13 +165,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn(123.45);
 
         $this->mapReference(Application::class, 22)
@@ -224,13 +224,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn('123.45');
 
         $this->mapReference(BusReg::class, 44)
@@ -285,13 +285,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn('123.45');
 
         /** @var FeeEntity $savedFee */
@@ -342,13 +342,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn('123.45');
 
         /** @var FeeEntity $savedFee */
@@ -398,9 +398,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 101)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')
             ->andReturn(true)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->once()
             ->andReturn('some fee type');
 
         /** @var FeeEntity $savedFee */
@@ -525,9 +525,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 101)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')
             ->andReturn(true)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->once()
             ->andReturn('some fee type');
 
         /** @var FeeEntity $savedFee */

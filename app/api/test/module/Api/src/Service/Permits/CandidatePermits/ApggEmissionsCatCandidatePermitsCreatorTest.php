@@ -43,7 +43,7 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $this->irhpApplication->expects('getFirstIrhpPermitApplication')
             ->andReturn($this->irhpPermitApplication);
 
         $this->apggCandidatePermitFactory = m::mock(ApggCandidatePermitFactory::class);
@@ -64,7 +64,7 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
     {
         $permitsRequired = 3;
 
-        $this->irhpPermitApplication->shouldReceive('getRequiredPermitsByEmissionsCategory')
+        $this->irhpPermitApplication->expects('getRequiredPermitsByEmissionsCategory')
             ->with($emissionsCategoryId)
             ->andReturn($permitsRequired);
 
@@ -72,7 +72,7 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
 
         $emissionsStandardCriteria = m::mock(EmissionsStandardCriteria::class);
 
-        $this->emissionsStandardCriteriaFactory->shouldReceive('create')
+        $this->emissionsStandardCriteriaFactory->expects('create')
             ->with($emissionsCategoryId)
             ->andReturn($emissionsStandardCriteria);
 
@@ -102,13 +102,12 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
         $this->apggEmissionsCatCandidatePermitsCreator->createIfRequired($this->irhpApplication, $emissionsCategoryId);
     }
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     #[\PHPUnit\Framework\Attributes\DataProvider('dpEmissionsCategories')]
     public function testZeroRequired(mixed $emissionsCategoryId): void
     {
         $permitsRequired = 0;
 
-        $this->irhpPermitApplication->shouldReceive('getRequiredPermitsByEmissionsCategory')
+        $this->irhpPermitApplication->expects('getRequiredPermitsByEmissionsCategory')
             ->with($emissionsCategoryId)
             ->andReturn($permitsRequired);
 

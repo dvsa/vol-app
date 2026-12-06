@@ -232,7 +232,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ]
         );
         $mockOperatingCentre = m::mock()
-            ->shouldReceive('getOperatingCentre')
+            ->expects('getOperatingCentre')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('getId')
@@ -343,7 +343,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ]
         );
         $mockOperatingCentre = m::mock()
-            ->shouldReceive('getOperatingCentre')
+            ->expects('getOperatingCentre')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('getId')

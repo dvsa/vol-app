@@ -58,7 +58,7 @@ final class ConditionsUndertakingsTest extends QueryHandlerTestCase
 
         /** @var Entity $application */
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('serialize')
+        $entity->expects('serialize')
             ->with([])
             ->andReturn(['id' => 111]);
 
@@ -66,14 +66,14 @@ final class ConditionsUndertakingsTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(new ArrayCollection([$cu1, $cu2]));
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity)
             ->shouldReceive('getRefdataReference')
-            ->with('ATTACHED')
+            ->with('ATTACHED')->once()
             ->andReturn($attachedTo)
             ->shouldReceive('getRefdataReference')
-            ->with('CONDITION')
+            ->with('CONDITION')->once()
             ->andReturn($conditionType);
 
         $this->assertEquals(['id' => 111, 'conditionUndertakings' => ['foo', 'bar']], $this->sut->handleQuery($query));
@@ -119,17 +119,17 @@ final class ConditionsUndertakingsTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111, 'attachedTo' => 'ATTACHED', 'conditionType' => 'CONDITION']);
 
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('serialize')->with([])->andReturn(['id' => 111]);
-        $entity->shouldReceive('getConditionUndertakings')->andReturn(new ArrayCollection($conditions));
+        $entity->expects('serialize')->with([])->andReturn(['id' => 111]);
+        $entity->expects('getConditionUndertakings')->andReturn(new ArrayCollection($conditions));
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity)
             ->shouldReceive('getRefdataReference')
-            ->with('ATTACHED')
+            ->with('ATTACHED')->once()
             ->andReturn($attachedTo)
             ->shouldReceive('getRefdataReference')
-            ->with('CONDITION')
+            ->with('CONDITION')->once()
             ->andReturn($conditionType);
 
         return $this->sut->handleQuery($query);

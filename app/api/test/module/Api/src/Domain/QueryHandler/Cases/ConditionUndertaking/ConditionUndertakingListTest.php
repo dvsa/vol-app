@@ -38,11 +38,11 @@ final class ConditionUndertakingListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('fetchList')
+        $this->repoMap['ConditionUndertaking']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('fetchCount')
+        $this->repoMap['ConditionUndertaking']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 

@@ -75,7 +75,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockTeam = m::mock(TeamEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn(1)
             ->shouldReceive('setName')
             ->with('foo')
@@ -84,7 +84,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with('bar')
             ->once()
             ->shouldReceive('setTrafficArea')
-            ->with($this->references[TrafficAreaEntity::class][5])
+            ->with($this->references[TrafficAreaEntity::class][5])->once()
             ->shouldReceive('getDefaultTeamPrinter')
             ->andReturn($mockDefaultPrinter)
             ->once()
@@ -99,7 +99,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn([$mockTeam])
             ->shouldReceive('fetchWithPrinters')
-            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT)
+            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT)->once()
             ->andReturn($mockTeam)
             ->shouldReceive('save')
             ->with($mockTeam)
@@ -135,7 +135,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeam = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(2)
             ->getMock();
 

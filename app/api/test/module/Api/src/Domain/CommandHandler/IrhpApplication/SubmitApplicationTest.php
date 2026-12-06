@@ -60,12 +60,12 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn(self::LICENCE_ID);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(self::IRHP_APPLICATION_ID)
             ->andReturn($this->irhpApplication);
 
         $this->command = m::mock(CommandInterface::class);
-        $this->command->shouldReceive('getId')
+        $this->command->expects('getId')
             ->andReturn(self::IRHP_APPLICATION_ID);
 
         $this->expectedTaskParams = [
@@ -78,7 +78,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $expectedTask = CreateTask::create($this->expectedTaskParams);
 
-        $this->mockedSmServices['PermitsCheckableCreateTaskCommandGenerator']->shouldReceive('generate')
+        $this->mockedSmServices['PermitsCheckableCreateTaskCommandGenerator']->expects('generate')
             ->with($this->irhpApplication)
             ->andReturn($expectedTask);
 
@@ -104,10 +104,10 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSubmissionStatuses')]
     public function testHandleCommandWithAllocation(mixed $submissionStatus): void
     {
-        $this->irhpApplication->shouldReceive('shouldAllocatePermitsOnSubmission')
+        $this->irhpApplication->expects('shouldAllocatePermitsOnSubmission')
             ->withNoArgs()
             ->andReturn(true);
-        $this->irhpApplication->shouldReceive('getSubmissionStatus')
+        $this->irhpApplication->expects('getSubmissionStatus')
             ->withNoArgs()
             ->andReturn($submissionStatus);
         $this->irhpApplication->shouldReceive('submit')
@@ -156,10 +156,10 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSubmissionStatuses')]
     public function testHandleCommandWithoutAllocation(mixed $submissionStatus): void
     {
-        $this->irhpApplication->shouldReceive('shouldAllocatePermitsOnSubmission')
+        $this->irhpApplication->expects('shouldAllocatePermitsOnSubmission')
             ->withNoArgs()
             ->andReturn(false);
-        $this->irhpApplication->shouldReceive('getSubmissionStatus')
+        $this->irhpApplication->expects('getSubmissionStatus')
             ->withNoArgs()
             ->andReturn($submissionStatus);
         $this->irhpApplication->shouldReceive('submit')

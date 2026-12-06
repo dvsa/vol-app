@@ -26,8 +26,8 @@ final class DataRetentionRuleTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULT']);
 
         $paginator = m::mock();
-        $paginator->shouldReceive('count')->withNoArgs()->andReturn(1);
-        $this->sut->shouldReceive('getPaginator')->andReturn($paginator);
+        $paginator->expects('count')->withNoArgs()->andReturn(1);
+        $this->sut->expects('getPaginator')->andReturn($paginator);
 
         $this->assertSame(
             ['results' => ['RESULT'], 'count' => 1],
@@ -67,8 +67,8 @@ final class DataRetentionRuleTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULT']);
 
         $paginator = m::mock();
-        $paginator->shouldReceive('count')->withNoArgs()->andReturn(1);
-        $this->sut->shouldReceive('getPaginator')->andReturn($paginator);
+        $paginator->expects('count')->withNoArgs()->andReturn(1);
+        $this->sut->expects('getPaginator')->andReturn($paginator);
 
         $this->sut->fetchEnabledRules(RuleList::create(['sort' => 'id', 'order' => 'DESC']), true);
 
@@ -78,10 +78,10 @@ final class DataRetentionRuleTest extends RepositoryTestCase
     public function testRunProc(): void
     {
         $statement = m::mock(\PDOStatement::class);
-        $statement->shouldReceive('rowCount')->andReturn(12)
-            ->shouldReceive('nextRowset')
-            ->shouldReceive('execute')->andReturn(true)
-            ->shouldReceive('closeCursor')->andReturn(true);
+        $statement->expects('rowCount')->andReturn(12)
+            ->shouldReceive('nextRowset')->once()
+            ->shouldReceive('execute')->once()->andReturn(true)
+            ->shouldReceive('closeCursor')->once()->andReturn(true);
 
         $this->em->expects('getConnection->getNativeConnection->prepare')
             ->with('CALL proc(99)')

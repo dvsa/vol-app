@@ -36,7 +36,7 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -66,7 +66,7 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         }
 
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getTmDigitalSignature')->andReturn($tmDigitalSignature);
+        $tma->shouldReceive('getTmDigitalSignature')->twice()->andReturn($tmDigitalSignature);
 
         $tma->shouldReceive('getOpDigitalSignature')->twice()->andReturn($opDigitalSignature);
         $tma->shouldReceive('getIsOwner')->once()->andReturn('N');

@@ -69,7 +69,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $surrenderEntity = m::mock(SurrenderEntity::class);
         $surrenderEntity->shouldReceive('getStatus->getId')->andReturn('surr_sts_withdrawn');
-        $surrenderEntity->shouldReceive('getID')->andReturn('1');
+        $surrenderEntity->expects('getID')->andReturn('1');
         $surrenderEntity->shouldReceive('setStatus')->once();
 
         $this->repoMap['Surrender']

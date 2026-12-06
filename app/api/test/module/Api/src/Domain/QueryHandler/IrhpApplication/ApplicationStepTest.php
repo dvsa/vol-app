@@ -43,7 +43,7 @@ final class ApplicationStepTest extends QueryHandlerTestCase
 
         $qaContext = m::mock(QaContext::class);
 
-        $this->mockedSmServices['QaContextGenerator']->shouldReceive('generate')
+        $this->mockedSmServices['QaContextGenerator']->expects('generate')
             ->with($irhpApplicationId, $irhpPermitApplicationId, $slug)
             ->andReturn($qaContext);
 
@@ -56,7 +56,7 @@ final class ApplicationStepTest extends QueryHandlerTestCase
 
         $selfservePageRepresentation = ['selfservePageRepresentation'];
 
-        $selfservePage->shouldReceive('getRepresentation')
+        $selfservePage->expects('getRepresentation')
             ->andReturn($selfservePageRepresentation);
 
         $this->assertEquals(

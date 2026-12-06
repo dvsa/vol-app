@@ -40,44 +40,44 @@ final class AvailableStocksTest extends QueryHandlerTestCase
         $ips2Year = 2022;
 
         $ips1 = m::mock(IrhpPermitStock::class);
-        $ips1->shouldReceive('getId')
+        $ips1->expects('getId')
             ->withNoArgs()
             ->andReturn($ips1Id);
-        $ips1->shouldReceive('getPeriodNameKey')
+        $ips1->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn('period.name.key.1');
-        $ips1->shouldReceive('getValidityYear')
+        $ips1->expects('getValidityYear')
             ->withNoArgs()
             ->andReturn($ips1Year);
 
         $ips2 = m::mock(IrhpPermitStock::class);
-        $ips2->shouldReceive('getId')
+        $ips2->expects('getId')
             ->withNoArgs()
             ->andReturn($ips2Id);
-        $ips2->shouldReceive('getPeriodNameKey')
+        $ips2->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn('period.name.key.2');
-        $ips2->shouldReceive('getValidityYear')
+        $ips2->expects('getValidityYear')
             ->withNoArgs()
             ->andReturn($ips2Year);
 
         $ips3 = m::mock(IrhpPermitStock::class);
-        $ips3->shouldReceive('getId')
+        $ips3->expects('getId')
             ->withNoArgs()
             ->andReturn($ips3Id);
 
         $ipw1 = m::mock(IrhpPermitWindow::class);
-        $ipw1->shouldReceive('getIrhpPermitStock')
+        $ipw1->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($ips1);
 
         $ipw2 = m::mock(IrhpPermitWindow::class);
-        $ipw2->shouldReceive('getIrhpPermitStock')
+        $ipw2->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($ips2);
 
         $ipw3 = m::mock(IrhpPermitWindow::class);
-        $ipw3->shouldReceive('getIrhpPermitStock')
+        $ipw3->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($ips3);
 
@@ -89,7 +89,7 @@ final class AvailableStocksTest extends QueryHandlerTestCase
 
         $query = AvailableStocksQuery::create($queryParams);
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive($expectedRepoMethod)
+        $this->repoMap['IrhpPermitWindow']->expects($expectedRepoMethod)
             ->withArgs($expectedRepoParams)
             ->andReturn($irhpPermitWindows);
 
@@ -163,18 +163,18 @@ final class AvailableStocksTest extends QueryHandlerTestCase
         $ips1Year = 2020;
 
         $ips1 = m::mock(IrhpPermitStock::class);
-        $ips1->shouldReceive('getId')
+        $ips1->expects('getId')
             ->withNoArgs()
             ->andReturn($ips1Id);
-        $ips1->shouldReceive('getPeriodNameKey')
+        $ips1->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn('');
-        $ips1->shouldReceive('getValidityYear')
+        $ips1->expects('getValidityYear')
             ->withNoArgs()
             ->andReturn($ips1Year);
 
         $ipw1 = m::mock(IrhpPermitWindow::class);
-        $ipw1->shouldReceive('getIrhpPermitStock')
+        $ipw1->expects('getIrhpPermitStock')
             ->andReturn($ips1);
 
         $irhpPermitWindows = [
@@ -183,7 +183,7 @@ final class AvailableStocksTest extends QueryHandlerTestCase
 
         $query = AvailableStocksQuery::create($queryParams);
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive($expectedRepoMethod)
+        $this->repoMap['IrhpPermitWindow']->expects($expectedRepoMethod)
             ->withArgs($expectedRepoParams)
             ->andReturn($irhpPermitWindows);
 

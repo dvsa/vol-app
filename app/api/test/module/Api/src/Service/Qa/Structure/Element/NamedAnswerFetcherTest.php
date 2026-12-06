@@ -29,7 +29,7 @@ final class NamedAnswerFetcherTest extends MockeryTestCase
         $this->fieldsetName = 'fields123';
 
         $this->applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $this->applicationStepEntity->shouldReceive('getFieldsetName')
+        $this->applicationStepEntity->expects('getFieldsetName')
             ->andReturn($this->fieldsetName);
 
         $this->namedAnswerFetcher = new NamedAnswerFetcher();

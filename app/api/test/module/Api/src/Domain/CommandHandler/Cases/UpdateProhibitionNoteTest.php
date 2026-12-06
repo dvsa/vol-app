@@ -43,7 +43,7 @@ final class UpdateProhibitionNoteTest extends AbstractCommandHandlerTestCase
         $cases->shouldReceive('updateProhibitionNote')
             ->once();
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')
+        $this->repoMap['Cases']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($cases)
             ->shouldReceive('save')

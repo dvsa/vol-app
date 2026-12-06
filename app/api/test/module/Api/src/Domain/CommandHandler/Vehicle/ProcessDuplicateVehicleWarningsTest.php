@@ -51,7 +51,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
     {
         $results = null;
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')
             ->andReturn($results);
 
         $result = $this->sut->handleCommand($this->dto);
@@ -86,10 +86,10 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
-            ->with($licence1, 'AB123', false)
+            ->with($licence1, 'AB123', false)->once()
             ->andReturn(null)
             ->shouldReceive('save')
             ->once()
@@ -129,10 +129,10 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
-            ->with($licence1, 'AB123', false)
+            ->with($licence1, 'AB123', false)->once()
             ->andReturn(['foo' => 'bar']);
 
         $result1 = new Result();
@@ -175,10 +175,10 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
-            ->with($licence1, 'AB123', false)
+            ->with($licence1, 'AB123', false)->once()
             ->andReturn(['foo' => 'bar']);
 
         $exception = new \Exception('foo');

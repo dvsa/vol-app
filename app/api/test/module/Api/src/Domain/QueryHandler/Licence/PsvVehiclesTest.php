@@ -42,7 +42,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
         $licence->shouldReceive('hasPsvBreakdown')->andReturn(false);
         $licence->shouldReceive('getOtherActiveLicences->isEmpty')->andReturn(true);
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')
             ->with(['organisation'])
             ->andReturn(['foo' => 'bar'])
             ->shouldReceive('getId')
@@ -54,7 +54,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
             ->getMock();
         $licence->shouldReceive('getLicenceVehicles->count')->andReturn(3)->once()->getMock();
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 

@@ -34,7 +34,7 @@ final class TaskTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => $taskId]);
 
         $task = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task->shouldReceive('serialize')
+        $task->expects('serialize')
             ->with(
                 [
                     'category',
@@ -59,7 +59,7 @@ final class TaskTest extends QueryHandlerTestCase
             ->shouldReceive('disableSoftDeleteable')
             ->once()
             ->shouldReceive('fetchUsingId')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn($task);
 
         $this->repoMap['EventHistory']

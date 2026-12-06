@@ -52,12 +52,12 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licenceVehicle = m::mock(LicenceVehicleEntity::class);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($licenceVehicle);
 
         $licenceVehicle
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn($id);
 
         $licenceVehicle
@@ -104,12 +104,12 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licenceVehicle = m::mock(LicenceVehicleEntity::class);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($licenceVehicle);
 
         $licenceVehicle
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn($id);
 
         $licenceVehicle

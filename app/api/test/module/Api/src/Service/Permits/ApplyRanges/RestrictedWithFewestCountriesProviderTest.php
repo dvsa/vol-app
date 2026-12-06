@@ -52,7 +52,7 @@ final class RestrictedWithFewestCountriesProviderTest extends MockeryTestCase
         $expectedRestrictedRangesWithFewestCountries = [$range1, $range5];
 
         $restrictedRangesProvider = m::mock(RestrictedRangesProvider::class);
-        $restrictedRangesProvider->shouldReceive('getRanges')
+        $restrictedRangesProvider->expects('getRanges')
             ->with($ranges)
             ->andReturn($restrictedRanges);
 

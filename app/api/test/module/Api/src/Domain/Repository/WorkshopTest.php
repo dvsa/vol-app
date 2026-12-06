@@ -24,7 +24,7 @@ final class WorkshopTest extends RepositoryTestCase
     public function testFetchUsingIdThrowsWhenNothingFound(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(111);
+        $command->expects('getId')->andReturn(111);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(null);
@@ -39,7 +39,7 @@ final class WorkshopTest extends RepositoryTestCase
         $result = m::mock(Entity::class);
 
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(111);
+        $command->expects('getId')->andReturn(111);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);

@@ -41,16 +41,16 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $jsonContent = json_encode($content);
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->shouldReceive('getHeading')
+        $mockIssue->expects('getHeading')
             ->andReturn($heading);
-        $mockIssue->shouldReceive('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')
             ->andReturn($content);
 
-        $this->mockVolGrabService->shouldReceive('replaceGrabs')
+        $this->mockVolGrabService->expects('replaceGrabs')
             ->with($jsonContent, [])
             ->andReturn($jsonContent);
 
-        $this->mockConverterService->shouldReceive('convertJsonToHtml')
+        $this->mockConverterService->expects('convertJsonToHtml')
             ->with($jsonContent)
             ->andReturn('<p>Issue content here</p>');
 
@@ -69,9 +69,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $heading = 'Test Issue Heading';
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->shouldReceive('getHeading')
+        $mockIssue->expects('getHeading')
             ->andReturn($heading);
-        $mockIssue->shouldReceive('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')
             ->andReturn(null);
 
         $result = $this->sut->render($mockIssue);
@@ -93,16 +93,16 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $jsonContent = json_encode($content);
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->shouldReceive('getHeading')
+        $mockIssue->expects('getHeading')
             ->andReturn(null);
-        $mockIssue->shouldReceive('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')
             ->andReturn($content);
 
-        $this->mockVolGrabService->shouldReceive('replaceGrabs')
+        $this->mockVolGrabService->expects('replaceGrabs')
             ->with($jsonContent, [])
             ->andReturn($jsonContent);
 
-        $this->mockConverterService->shouldReceive('convertJsonToHtml')
+        $this->mockConverterService->expects('convertJsonToHtml')
             ->with($jsonContent)
             ->andReturn('<p>Issue content here</p>');
 
@@ -118,9 +118,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
     public function testRenderWithEmptyHeadingAndContent(): void
     {
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->shouldReceive('getHeading')
+        $mockIssue->expects('getHeading')
             ->andReturn('');
-        $mockIssue->shouldReceive('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')
             ->andReturn([]);
 
         $result = $this->sut->render($mockIssue);
@@ -174,9 +174,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $heading = 'Test <script>alert("xss")</script> Heading';
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->shouldReceive('getHeading')
+        $mockIssue->expects('getHeading')
             ->andReturn($heading);
-        $mockIssue->shouldReceive('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')
             ->andReturn(null);
 
         $result = $this->sut->render($mockIssue);
@@ -205,9 +205,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $replacedJson = json_encode($replacedContent);
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->shouldReceive('getHeading')
+        $mockIssue->expects('getHeading')
             ->andReturn($heading);
-        $mockIssue->shouldReceive('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')
             ->andReturn($content);
 
         $this->mockVolGrabService->shouldReceive('replaceGrabs')
@@ -215,7 +215,7 @@ final class IssueSectionRendererTest extends MockeryTestCase
             ->once()
             ->andReturn($replacedJson);
 
-        $this->mockConverterService->shouldReceive('convertJsonToHtml')
+        $this->mockConverterService->expects('convertJsonToHtml')
             ->with($replacedJson)
             ->andReturn('<p>Issue for Test Company</p>');
 
@@ -238,8 +238,8 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $issue->setLetterIssueVersion($version);
         $issue->setEditedHeading('<b>x</b> & y');
         $issue->setEditedContentFromArray(['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Body']]]]);
-        $this->mockVolGrabService->shouldReceive('replaceGrabs')->andReturnUsing(fn(string $json): string => $json);
-        $this->mockConverterService->shouldReceive('convertJsonToHtml')->andReturn('<p>Body</p>');
+        $this->mockVolGrabService->expects('replaceGrabs')->andReturnUsing(fn(string $json): string => $json);
+        $this->mockConverterService->expects('convertJsonToHtml')->andReturn('<p>Body</p>');
 
         $result = $this->sut->render($issue);
 

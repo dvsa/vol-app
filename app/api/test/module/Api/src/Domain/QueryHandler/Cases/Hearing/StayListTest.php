@@ -38,11 +38,11 @@ final class StayListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['Stay']->shouldReceive('fetchList')
+        $this->repoMap['Stay']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Stay']->shouldReceive('fetchCount')
+        $this->repoMap['Stay']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 

@@ -40,7 +40,7 @@ final class SuggestPreviewRecordsTest extends AbstractCommandHandlerTestCase
         $sectionA = m::mock(LetterSectionEntity::class);
         $sectionB = m::mock(LetterSectionEntity::class);
 
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->with(7)
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)
             ->andReturn(m::mock(LetterTypeEntity::class));
         $this->repoMap['LetterSection']->shouldReceive('fetchById')->with(15)->once()->andReturn($sectionA);
         $this->repoMap['LetterSection']->shouldReceive('fetchById')->with(16)->once()->andReturn($sectionB);
@@ -58,12 +58,12 @@ final class SuggestPreviewRecordsTest extends AbstractCommandHandlerTestCase
         $section = m::mock(LetterSectionEntity::class);
 
         $typeSection = m::mock(LetterTypeSectionEntity::class);
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
+        $typeSection->expects('getLetterSection')->andReturn($section);
 
         $letterType = m::mock(LetterTypeEntity::class);
-        $letterType->shouldReceive('getLetterTypeSections')->andReturn(new ArrayCollection([$typeSection]));
+        $letterType->expects('getLetterTypeSections')->andReturn(new ArrayCollection([$typeSection]));
 
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->with(7)->andReturn($letterType);
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($letterType);
         $this->repoMap['LetterSection']->shouldNotReceive('fetchById');
 
         $this->suggester->shouldReceive('suggest')->with([$section])->once()->andReturn([]);

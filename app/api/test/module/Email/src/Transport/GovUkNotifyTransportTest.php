@@ -52,7 +52,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         $email = $this->buildEmail(['markdownBody' => 'Hi', 'context' => ['licence' => 7, 'templateName' => 'tpl']]);
         $email->addTo('second@example.com');
 
-        $this->notifyClient->shouldReceive('sendEmail')
+        $this->notifyClient->shouldReceive('sendEmail')->twice()
             ->andReturn(['id' => 'id-1'], ['id' => 'id-2']);
 
         $this->recorder->shouldReceive('recordEmail')->once()->with(
@@ -70,7 +70,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
     public function testRecordsRedirectedRecipient(): void
     {
         $email = $this->buildEmail(['markdownBody' => 'Hi', 'context' => ['originalTo' => ['real@example.com'], 'redirectTo' => 'user@example.com']]);
-        $this->notifyClient->shouldReceive('sendEmail')->andReturn(['id' => 'id-1']);
+        $this->notifyClient->expects('sendEmail')->andReturn(['id' => 'id-1']);
 
         $this->recorder->shouldReceive('recordEmail')->once()->with(
             'real@example.com',
@@ -87,7 +87,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
     {
         $email = $this->buildEmail(['markdownBody' => 'Hi', 'context' => []]);
         $email->addCc('cc@example.com');
-        $this->notifyClient->shouldReceive('sendEmail')->andReturn(['id' => 'id-1'], ['id' => 'id-2']);
+        $this->notifyClient->shouldReceive('sendEmail')->twice()->andReturn(['id' => 'id-1'], ['id' => 'id-2']);
 
         $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', m::type('array'), 'id-1', null, null);
         $this->recorder->shouldReceive('recordEmail')->once()->with(
@@ -106,7 +106,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         $email = $this->buildEmail(['markdownBody' => 'Hi']);
         $email->addTo('second@example.com');
 
-        $this->notifyClient->shouldReceive('sendEmail')->andReturnUsing(
+        $this->notifyClient->shouldReceive('sendEmail')->twice()->andReturnUsing(
             function ($to) {
                 if ($to === 'user@example.com') {
                     throw new NotifyException('bad address', 400);
@@ -124,7 +124,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
     public function testTransientRecordsNothing(): void
     {
         $email = $this->buildEmail(['markdownBody' => 'Hi']);
-        $this->notifyClient->shouldReceive('sendEmail')->andThrow(new NotifyException('rate limited', 429));
+        $this->notifyClient->expects('sendEmail')->andThrow(new NotifyException('rate limited', 429));
         $this->recorder->shouldReceive('recordEmail')->never();
 
         $this->expectException(EmailNotSentException::class);
@@ -188,7 +188,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
     public function testRetryableOn429(): void
     {
         $email = $this->buildEmail(['markdownBody' => 'x']);
-        $this->notifyClient->shouldReceive('sendEmail')->andThrow(new NotifyException('rate limited', 429));
+        $this->notifyClient->expects('sendEmail')->andThrow(new NotifyException('rate limited', 429));
 
         $this->expectException(EmailNotSentException::class);
         try {
@@ -205,7 +205,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         // NotifyException with getCode() === 0. These are transient and must be retried, not read as
         // a permanent drop — so the thrown exception must NOT carry the \DomainException (DLQ) marker.
         $email = $this->buildEmail(['markdownBody' => 'x']);
-        $this->notifyClient->shouldReceive('sendEmail')->andThrow(new NotifyException('cURL error 28: timeout', 0));
+        $this->notifyClient->expects('sendEmail')->andThrow(new NotifyException('cURL error 28: timeout', 0));
 
         $this->expectException(EmailNotSentException::class);
         try {
@@ -219,7 +219,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
     public function testPermanentOn4xx(): void
     {
         $email = $this->buildEmail(['markdownBody' => 'x']);
-        $this->notifyClient->shouldReceive('sendEmail')->andThrow(new NotifyException('bad request', 400));
+        $this->notifyClient->expects('sendEmail')->andThrow(new NotifyException('bad request', 400));
 
         $this->expectException(EmailNotSentException::class);
         try {
@@ -306,10 +306,10 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
     {
         $email = $this->buildMultiRecipientEmail(['a@example.com'], [], ['b@example.com']);
 
-        $this->notifyClient->shouldReceive('sendEmail')
+        $this->notifyClient->expects('sendEmail')
             ->with('a@example.com', m::any(), m::any(), m::any(), m::any())
             ->andThrow(new NotifyException('rate limited', 429));
-        $this->notifyClient->shouldReceive('sendEmail')
+        $this->notifyClient->expects('sendEmail')
             ->with('b@example.com', m::any(), m::any(), m::any(), m::any())
             ->andReturn(['id' => 'ok']);
 
@@ -327,7 +327,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
     {
         $email = $this->buildMultiRecipientEmail(['x@example.com', 'y@example.com']);
 
-        $this->notifyClient->shouldReceive('sendEmail')->andThrow(new NotifyException('bad', 400));
+        $this->notifyClient->shouldReceive('sendEmail')->twice()->andThrow(new NotifyException('bad', 400));
 
         $this->expectException(EmailNotSentException::class);
         try {

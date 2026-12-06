@@ -48,7 +48,7 @@ final class CompletionTest extends QueryHandlerTestCase
     public function testHandleQuery(bool $isExternal, bool $captureOn, ?string $smsNumber, int $expectedAddressesStatus): void
     {
         $this->isExternal = $isExternal;
-        $this->toggleService->shouldReceive('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn($captureOn);
+        $this->toggleService->expects('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn($captureOn);
 
         $query = Qry::create(['id' => 7]);
 
@@ -64,12 +64,12 @@ final class CompletionTest extends QueryHandlerTestCase
         $application->shouldReceive('getStatus')->andReturn(new RefData(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED));
         $application->shouldReceive('getApplicationCompletion')->andReturn($completion);
         $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('serialize')->with(['applicationCompletion'])->andReturn([
+        $application->expects('serialize')->with(['applicationCompletion'])->andReturn([
             'id' => 7,
             'applicationCompletion' => ['addressesStatus' => ApplicationCompletion::STATUS_COMPLETE, 'peopleStatus' => 2],
         ]);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
         $data = $this->sut->handleQuery($query)->serialize();
 

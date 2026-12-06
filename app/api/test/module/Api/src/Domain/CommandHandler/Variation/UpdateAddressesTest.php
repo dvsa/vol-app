@@ -56,7 +56,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(true);
 
@@ -106,18 +106,18 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)
             ->makePartial()
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(123)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->once()
             ->andReturn(
                 m::mock(LicenceEntity::class)
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->twice()
                 ->andReturn(456)
                 ->getMock()
             )
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->getMock();
@@ -166,18 +166,18 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)
             ->makePartial()
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(123)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->once()
             ->andReturn(
                 m::mock(LicenceEntity::class)
-                ->shouldReceive('getId')
+                ->expects('getId')
                 ->andReturn(456)
                 ->getMock()
             )
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

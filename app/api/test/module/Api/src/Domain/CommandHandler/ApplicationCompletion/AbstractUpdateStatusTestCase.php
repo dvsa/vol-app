@@ -58,7 +58,7 @@ abstract class AbstractUpdateStatusTestCase extends AbstractCommandHandlerTestCa
         $this->application->setApplicationCompletion($this->applicationCompletion);
         $this->application->setLicence($this->licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($this->command, Query::HYDRATE_OBJECT)
             ->andReturn($this->application);
     }

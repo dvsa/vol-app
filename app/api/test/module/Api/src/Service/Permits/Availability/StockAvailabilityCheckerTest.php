@@ -22,7 +22,7 @@ final class StockAvailabilityCheckerTest extends MockeryTestCase
         $irhpPermitStockId = 48;
 
         $stockAvailabilityCounter = m::mock(StockAvailabilityCounter::class);
-        $stockAvailabilityCounter->shouldReceive('getCount')
+        $stockAvailabilityCounter->expects('getCount')
             ->with($irhpPermitStockId)
             ->andReturn($stockAvailabilityCount);
 

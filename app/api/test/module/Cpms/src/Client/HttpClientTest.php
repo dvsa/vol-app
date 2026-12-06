@@ -118,7 +118,7 @@ final class HttpClientTest extends TestCase
     public function testGatewayTokenProviderOverlaysAuthorizationHeader(): void
     {
         $tokenProvider = m::mock(GatewayTokenProviderInterface::class);
-        $tokenProvider->shouldReceive('getToken')->andReturn('an-entra-jwt');
+        $tokenProvider->expects('getToken')->andReturn('an-entra-jwt');
 
         $this->sut = new HttpClient(
             $this->setUpMockClient(),
@@ -141,7 +141,7 @@ final class HttpClientTest extends TestCase
     public function testGatewayTokenProviderConsultedPerRequest(): void
     {
         $tokenProvider = m::mock(GatewayTokenProviderInterface::class);
-        $tokenProvider->shouldReceive('getToken')->andReturn('jwt-1', 'jwt-2');
+        $tokenProvider->shouldReceive('getToken')->twice()->andReturn('jwt-1', 'jwt-2');
 
         $this->sut = new HttpClient(
             $this->setUpMockClient(),
@@ -242,7 +242,7 @@ final class HttpClientTest extends TestCase
             null
         );
 
-        $mockClient->shouldReceive('post')->andReturn($response);
+        $mockClient->expects('post')->andReturn($response);
 
         $requestBody = ['postRequestBodyKeyExample' => 'postRequestBodyValueExample'];
         $result = $this->sut->post('/post-fail-endpoint', $requestBody);

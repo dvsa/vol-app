@@ -30,10 +30,10 @@ final class MotExpiryDateGeneratorTest extends MockeryTestCase
             ->andReturn($isNi);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplication);
-        $elementGeneratorContext->shouldReceive('isSelfservePageContainer')
+        $elementGeneratorContext->expects('isSelfservePageContainer')
             ->withNoArgs()
             ->andReturn($isSelfservePageContainer);
 

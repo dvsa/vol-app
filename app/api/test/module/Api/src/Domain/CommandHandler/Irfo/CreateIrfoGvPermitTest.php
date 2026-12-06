@@ -91,18 +91,18 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             ->with(FeeTypeEntity::FEE_TYPE_IRFOGVPERMIT)
             ->andReturn($this->refData['fee-type-ref-data']);
 
-        $this->references[FeeTypeEntity::class][1]->shouldReceive('getId')
+        $this->references[FeeTypeEntity::class][1]->expects('getId')
             ->withNoArgs()
             ->andReturn(1)
             ->shouldReceive('getFixedValue')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn(12.34);
 
         $this->references[IrfoGvPermitType::class][22]->shouldReceive('getIrfoFeeType')
             ->withNoArgs()
             ->andReturn($this->refData['fee-type-ref-data']);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')
+        $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')
             ->andReturn($this->references[FeeTypeEntity::class][1]);
 
         $result1 = new Result();
@@ -179,14 +179,14 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             ->with(FeeTypeEntity::FEE_TYPE_IRFOGVPERMIT)
             ->andReturn($this->refData['fee-type-ref-data']);
 
-        $this->references[FeeTypeEntity::class][1]->shouldReceive('getId')
+        $this->references[FeeTypeEntity::class][1]->expects('getId')
             ->andReturn(1);
 
         $this->references[IrfoGvPermitType::class][22]->shouldReceive('getIrfoFeeType')
             ->with()
             ->andReturn($this->refData['fee-type-ref-data']);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')
+        $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')
             ->andReturn($this->references[FeeTypeEntity::class][1]);
 
         $result1 = new Result();

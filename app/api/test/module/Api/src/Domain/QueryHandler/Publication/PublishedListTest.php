@@ -55,7 +55,7 @@ final class PublishedListTest extends QueryHandlerTestCase
             'count' => $count
         ];
 
-        $this->repoMap['Publication']->shouldReceive('fetchPublishedList')
+        $this->repoMap['Publication']->expects('fetchPublishedList')
             ->with($query, 'DUMMY_PUB_TYPE', 'DUMMY_PUB_DATE_FROM', 'DUMMY_PUB_DATE_TO', 'DUMMY_TRAFFIC_AREA')
             ->andReturn($queryResult);
 

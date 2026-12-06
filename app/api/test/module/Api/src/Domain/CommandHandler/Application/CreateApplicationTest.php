@@ -100,7 +100,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $app */
         $app = null;
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $application) use (&$app) {
@@ -181,7 +181,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $app */
         $app = null;
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $application) use (&$app) {
@@ -301,7 +301,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $app */
         $app = null;
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $application) use (&$app) {

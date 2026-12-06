@@ -72,7 +72,7 @@ final class UpdateTaAuthorityTest extends AbstractCommandHandlerTestCase
         ->with(m::type(ArrayCollection::class))
         ->once();
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($busReg)
             ->shouldReceive('save')

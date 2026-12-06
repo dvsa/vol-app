@@ -55,8 +55,8 @@ final class SlaTargetDateTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getEntityType')->andReturn('document');
-        $query->shouldReceive('getEntityId')->andReturn(100);
+        $query->expects('getEntityType')->andReturn('document');
+        $query->expects('getEntityId')->andReturn(100);
 
         $this->sut->applyListFilters($qb, $query);
 

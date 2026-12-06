@@ -49,15 +49,15 @@ final class VariationOperatingCentreHelperTest extends MockeryTestCase
         $this->locRepo = m::mock();
 
         $repoSm = m::mock(ServiceLocatorInterface::class);
-        $repoSm->shouldReceive('get')
+        $repoSm->expects('get')
             ->with('ApplicationOperatingCentre')
             ->andReturn($this->aocRepo)
             ->shouldReceive('get')
-            ->with('LicenceOperatingCentre')
+            ->with('LicenceOperatingCentre')->once()
             ->andReturn($this->locRepo);
 
         $sm = m::mock(ServiceLocatorInterface::class);
-        $sm->shouldReceive('get')
+        $sm->expects('get')
             ->with('RepositoryServiceManager')
             ->andReturn($repoSm);
 
@@ -83,11 +83,11 @@ final class VariationOperatingCentreHelperTest extends MockeryTestCase
         $application->setId(111);
         $application->setLicence($licence);
 
-        $this->aocRepo->shouldReceive('fetchByApplicationIdForOperatingCentres')
+        $this->aocRepo->expects('fetchByApplicationIdForOperatingCentres')
             ->with(111)
             ->andReturn($aocData);
 
-        $this->locRepo->shouldReceive('fetchByLicenceIdForOperatingCentres')
+        $this->locRepo->expects('fetchByLicenceIdForOperatingCentres')
             ->with(222)
             ->andReturn($locData);
 

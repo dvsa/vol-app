@@ -53,10 +53,10 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $this->document(attachedToMessage: false);
 
         $this->mockRepo(Repository\Correspondence::class)
-            ->shouldReceive('fetchList')
+            ->expects('fetchList')
             ->andReturn(new ArrayCollection([]));
         $this->mockRepo(Repository\TxcInbox::class)
-            ->shouldReceive('fetchLinkedToDocument')
+            ->expects('fetchLinkedToDocument')
             ->with(self::DOCUMENT_ID)
             ->andReturn([]);
 

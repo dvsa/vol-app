@@ -53,7 +53,7 @@ final class PreviousPublicationTest extends QueryHandlerTestCase
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchPreviousPublicationNo')
+        $this->repoMap['PublicationLink']->expects('fetchPreviousPublicationNo')
             ->with($query)
             ->andReturn($entity);
 
@@ -78,7 +78,7 @@ final class PreviousPublicationTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchPreviousPublicationNo')
+        $this->repoMap['PublicationLink']->expects('fetchPreviousPublicationNo')
             ->with($query)
             ->andReturn(null);
 

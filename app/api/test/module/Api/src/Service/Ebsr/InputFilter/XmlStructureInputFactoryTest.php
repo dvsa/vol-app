@@ -54,16 +54,16 @@ final class XmlStructureInputFactoryTest extends TestCase
         $mockValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with('ValidatorManager')->andReturnSelf();
+        $mockSl->expects('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('FilterManager')->andReturnSelf();
+        $mockSl->expects('get')->with('ValidatorManager')->andReturnSelf();
 
-        $mockSl->shouldReceive('get')->with(ParseXml::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(Xsd::class)->andReturn($mockXsdValidator);
-        $mockSl->shouldReceive('get')->with(Operator::class)->andReturn($mockValidator);
-        $mockSl->shouldReceive('get')->with(Registration::class)->andReturn($mockValidator);
-        $mockSl->shouldReceive('get')->with(ServiceClassification::class)->andReturn($mockValidator);
-        $mockSl->shouldReceive('get')->with(SupportingDocuments::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(ParseXml::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(Xsd::class)->andReturn($mockXsdValidator);
+        $mockSl->expects('get')->with(Operator::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(Registration::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(ServiceClassification::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(SupportingDocuments::class)->andReturn($mockValidator);
 
         $sut = new XmlStructureInputFactory();
         $service = $sut->__invoke($mockSl, Input::class);
@@ -97,9 +97,9 @@ final class XmlStructureInputFactoryTest extends TestCase
         $mockFilter = m::mock(\Laminas\Filter\AbstractFilter::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with(ParseXml::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('FilterManager')->andReturnSelf();
+        $mockSl->expects('get')->with(ParseXml::class)->andReturn($mockFilter);
 
         $sut = new XmlStructureInputFactory();
         $service = $sut->__invoke($mockSl, Input::class);

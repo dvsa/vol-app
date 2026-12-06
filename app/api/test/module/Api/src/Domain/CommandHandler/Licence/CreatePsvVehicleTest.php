@@ -63,11 +63,11 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Entity\Licence\Licence $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')
             ->with(false)
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($licence);
 
@@ -102,11 +102,11 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         /** @var Entity\Licence\Licence $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')
             ->with(false)
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($licence);
 
@@ -145,7 +145,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Entity\User\Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -181,11 +181,11 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         /** @var Entity\Licence\Licence $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')
             ->with(false)
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($licence);
 
@@ -220,7 +220,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Entity\User\Permission::INTERNAL_USER, null)
             ->andReturn(false);
 
@@ -256,11 +256,11 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         /** @var Entity\Licence\Licence $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')
             ->with(false)
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($licence);
 
@@ -291,7 +291,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Entity\User\Permission::INTERNAL_USER, null)
             ->andReturn(false);
 

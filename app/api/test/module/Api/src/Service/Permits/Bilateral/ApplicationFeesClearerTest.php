@@ -34,7 +34,7 @@ final class ApplicationFeesClearerTest extends MockeryTestCase
         $feeRepo = m::mock(FeeRepository::class);
 
         $fee1 = m::mock(Fee::class);
-        $fee1->shouldReceive('getId')
+        $fee1->expects('getId')
             ->withNoArgs()
             ->andReturn($fee1Id);
         $fee1->shouldReceive('removeIrhpPermitApplicationAssociation')
@@ -50,7 +50,7 @@ final class ApplicationFeesClearerTest extends MockeryTestCase
             ->ordered();
 
         $fee2 = m::mock(Fee::class);
-        $fee2->shouldReceive('getId')
+        $fee2->expects('getId')
             ->withNoArgs()
             ->andReturn($fee2Id);
         $fee2->shouldReceive('removeIrhpPermitApplicationAssociation')
@@ -85,10 +85,10 @@ final class ApplicationFeesClearerTest extends MockeryTestCase
 
         $cancelFeeCommand2 = CancelFeeCmd::create([]);
 
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $fee1Id])
             ->andReturn($cancelFeeCommand1);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $fee2Id])
             ->andReturn($cancelFeeCommand2);
 
@@ -103,10 +103,10 @@ final class ApplicationFeesClearerTest extends MockeryTestCase
         $fees = [$fee1, $fee2, $fee3];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getOutstandingFees')
+        $irhpPermitApplication->expects('getOutstandingFees')
             ->withNoArgs()
             ->andReturn($outstandingFees);
-        $irhpPermitApplication->shouldReceive('getFees')
+        $irhpPermitApplication->expects('getFees')
             ->withNoArgs()
             ->andReturn($fees);
 

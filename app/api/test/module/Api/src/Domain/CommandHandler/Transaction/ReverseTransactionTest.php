@@ -122,21 +122,21 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee);
 
         $transaction
-            ->shouldReceive('getPaymentMethod')
+            ->shouldReceive('getPaymentMethod')->twice()
             ->andReturn($this->mapRefData($paymentMethod))
-            ->shouldReceive('getReference')
+            ->shouldReceive('getReference')->once()
             ->andReturn($transactionReference)
-            ->shouldReceive('isComplete')
+            ->shouldReceive('isComplete')->once()
             ->andReturn(true)
-            ->shouldReceive('canReverse')
+            ->shouldReceive('canReverse')->once()
             ->andReturn(true)
-            ->shouldReceive('getChequePoNumber')
+            ->shouldReceive('getChequePoNumber')->once()
             ->andReturn('1234')
-            ->shouldReceive('getChequePoDate')
+            ->shouldReceive('getChequePoDate')->once()
             ->andReturn(new DateTime('2015-12-01'))
-            ->shouldReceive('getPayingInSlipNumber')
+            ->shouldReceive('getPayingInSlipNumber')->once()
             ->andReturn('2345')
-            ->shouldReceive('getPayerName')
+            ->shouldReceive('getPayerName')->once()
             ->andReturn('Bob');
 
         $fee
@@ -145,9 +145,9 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
 
         $ft1 = $this->mapReference(FeeTransactionEntity::class, 101);
         $ft1
-            ->shouldReceive('getFee')
+            ->expects('getFee')
             ->andReturn($fee)
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->once()
             ->andReturn('10.00');
         $transaction
             ->shouldReceive('getFeeTransactionsForReversal')
@@ -259,18 +259,18 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $fee = $this->mapReference(FeeEntity::class, 69);
 
         $transaction
-            ->shouldReceive('getPaymentMethod')
+            ->expects('getPaymentMethod')
             ->andReturn($this->mapRefData(FeeEntity::METHOD_CHEQUE));
         $transaction
             ->shouldReceive('getFeeTransactions->first->getFee')
             ->andReturn($fee);
         $transaction
-            ->shouldReceive('getReference')
+            ->expects('getReference')
             ->andReturn('MY-REFERENCE');
         $transaction
-            ->shouldReceive('isComplete')
+            ->expects('isComplete')
             ->andReturn(true)
-            ->shouldReceive('canReverse')
+            ->shouldReceive('canReverse')->once()
             ->andReturn(true);
         $this->repoMap['Transaction']
             ->shouldReceive('fetchUsingId')
@@ -292,7 +292,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
     public function testValidateIncompleteTransaction(): void
     {
         $transaction = m::mock(TransactionEntity::class)
-            ->shouldReceive('isComplete')
+            ->expects('isComplete')
             ->andReturn(false)
             ->getMock();
 
@@ -304,9 +304,9 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
     public function testValidateIrreversibleTransaction(): void
     {
         $transaction = m::mock(TransactionEntity::class)
-            ->shouldReceive('isComplete')
+            ->expects('isComplete')
             ->andReturn(true)
-            ->shouldReceive('canReverse')
+            ->shouldReceive('canReverse')->once()
             ->andReturn(false)
             ->getMock();
 

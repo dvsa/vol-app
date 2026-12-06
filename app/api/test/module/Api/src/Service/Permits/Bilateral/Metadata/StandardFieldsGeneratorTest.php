@@ -52,13 +52,13 @@ final class StandardFieldsGeneratorTest extends MockeryTestCase
         $this->irhpPermitStock->shouldReceive('getApplicationPathGroup->getId')
             ->withNoArgs()
             ->andReturn($applicationPathGroupId);
-        $this->irhpPermitStock->shouldReceive('getPermitUsageList')
+        $this->irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()
             ->andReturn($permitUsageList);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
-        $this->currentFieldValuesGenerator->shouldReceive('generate')
+        $this->currentFieldValuesGenerator->expects('generate')
             ->with($this->irhpPermitStock, $irhpPermitApplication)
             ->andReturn($currentFieldValues);
 

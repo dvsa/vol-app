@@ -37,7 +37,7 @@ final class FinancialStandingRateTest extends QueryHandlerTestCase
         $id = 69;
 
         $mockRate = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(
                 [
                     'id' => $id,

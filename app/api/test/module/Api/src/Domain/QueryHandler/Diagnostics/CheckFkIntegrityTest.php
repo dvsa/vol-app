@@ -36,7 +36,7 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
     public function testQuery(): void
     {
         $this->queryHandler
-            ->shouldReceive('handleQuery')
+            ->expects('handleQuery')
             ->with(new IsInstanceOf(GenerateCheckFkIntegritySql::class))
             ->andReturn(
                 [
@@ -63,7 +63,7 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
 
         $mockStatement = m::mock(PDOStatement::class);
         $this->mockPdo
-            ->shouldReceive('prepare')
+            ->expects('prepare')
             ->with("SELECT * FROM fk_integrity_violations_tmp WHERE violations > 0")
             ->andReturn(
                 $mockStatement

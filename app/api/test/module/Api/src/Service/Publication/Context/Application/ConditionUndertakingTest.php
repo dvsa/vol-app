@@ -34,18 +34,18 @@ final class ConditionUndertakingTest extends MockeryTestCase
 
         $addressEntityMock = m::mock(AddressEntity::class);
         $operatingCentre = m::mock(OperatingCentreEntity::class);
-        $operatingCentre->shouldReceive('getAddress')->andReturn($addressEntityMock);
+        $operatingCentre->expects('getAddress')->andReturn($addressEntityMock);
 
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class);
-        $conditionUndertaking->shouldReceive('getNotes')->andReturn($notes);
-        $conditionUndertaking->shouldReceive('getOperatingCentre')->andReturn($operatingCentre);
+        $conditionUndertaking->expects('getNotes')->andReturn($notes);
+        $conditionUndertaking->expects('getOperatingCentre')->andReturn($operatingCentre);
         $conditionUndertaking->shouldReceive('getConditionType->getDescription')->andReturn($conditionTypeDescription);
-        $conditionUndertaking->shouldReceive('getAction')->andReturn($action);
+        $conditionUndertaking->expects('getAction')->andReturn($action);
 
         $conditionUndertakings = new ArrayCollection([$conditionUndertaking]);
 
         $mockAddressFormatter = m::mock(FormatAddress::class);
-        $mockAddressFormatter->shouldReceive('format')->andReturn($ocAddress);
+        $mockAddressFormatter->expects('format')->andReturn($ocAddress);
 
         $publication = m::mock(PublicationLink::class);
         $publication->shouldReceive('getApplication->getConditionUndertakings')->andReturn($conditionUndertakings);
@@ -78,10 +78,10 @@ Test the application condition undertakings filter')]
         $operatingCentre = null;
 
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class);
-        $conditionUndertaking->shouldReceive('getNotes')->andReturn($notes);
-        $conditionUndertaking->shouldReceive('getOperatingCentre')->andReturn($operatingCentre);
+        $conditionUndertaking->shouldReceive('getNotes')->twice()->andReturn($notes);
+        $conditionUndertaking->expects('getOperatingCentre')->andReturn($operatingCentre);
         $conditionUndertaking->shouldReceive('getConditionType->getDescription')->andReturn($conditionTypeDescription);
-        $conditionUndertaking->shouldReceive('getAction')->andReturn($action);
+        $conditionUndertaking->expects('getAction')->andReturn($action);
 
         $conditionUndertakings = new ArrayCollection([$conditionUndertaking]);
 

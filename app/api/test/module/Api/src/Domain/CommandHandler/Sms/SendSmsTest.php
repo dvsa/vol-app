@@ -94,7 +94,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testGateOffCancels(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(false);
+        $this->gate->expects('isEnabled')->andReturn(false);
         $this->transport->shouldNotReceive('send');
         $this->messageRepo->shouldReceive('save')->once()->with($m);
 
@@ -107,7 +107,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $this->now = new \DateTimeImmutable('2026-11-05 21:00:00', new \DateTimeZone('Europe/London'));
         $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->andReturn(true);
         $this->transport->shouldNotReceive('send');
         $this->messageRepo->shouldNotReceive('save');
 
@@ -123,7 +123,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testSendsRenderedBodyWithReference(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->andReturn(true);
         $this->twig->shouldReceive('render')
             ->once()
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])
@@ -149,16 +149,16 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message();
         $m->getOrganisation()->setName("Smith & Sons' <Haulage>");
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->andReturn(true);
 
         // the real plain text renderer over the seeded template
         $loader = new \Twig\Loader\ArrayLoader(
             ['en_GB/sms/letter-issued-sms' => "Hey {{ name }}, I'm trying out Notify. Today is {{ dayOfWeek }}"]
         );
         $container = m::mock(\Psr\Container\ContainerInterface::class);
-        $container->shouldReceive('get')->with('TemplateDatabaseTwigLoader')->andReturn($loader);
+        $container->expects('get')->with('TemplateDatabaseTwigLoader')->andReturn($loader);
         $real = (new PlainTextTwigRendererFactory())($container, 'TemplatePlainTextTwigRenderer');
-        $this->twig->shouldReceive('render')->andReturnUsing(fn ($path, $vars) => $real->render($path, $vars));
+        $this->twig->expects('render')->andReturnUsing(fn ($path, $vars) => $real->render($path, $vars));
 
         $this->transport->shouldReceive('send')
             ->once()
@@ -177,7 +177,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testWelshLicenceUsesCyTemplateWhenPresent(): void
     {
         $this->message(true);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->andReturn(true);
         $this->twig->shouldReceive('render')->once()->with('cy_GB/sms/letter-issued-sms', m::type('array'))->andReturn('Helo');
         $this->transport->shouldReceive('send')->once()->with(m::any(), m::any(), 'Helo', m::any())->andReturn(null);
         $this->messageRepo->shouldReceive('save')->twice();
@@ -188,7 +188,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testFallsBackToEnglish(): void
     {
         $this->message(true);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->andReturn(true);
         $this->twig->shouldReceive('render')->once()->with('cy_GB/sms/letter-issued-sms', m::type('array'))
             ->andThrow(new LoaderError('missing'));
         $this->twig->shouldReceive('render')->once()->with('en_GB/sms/letter-issued-sms', m::type('array'))->andReturn('Hello');
@@ -201,8 +201,8 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testSendsToTheOperatorsNumber(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->transport->shouldReceive('send')->once()->with(self::NUMBER, m::any(), 'x', m::any())->andReturn('n');
         $this->messageRepo->shouldReceive('save')->twice();
 
@@ -214,9 +214,9 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testPermanent400Rejected(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
-        $this->transport->shouldReceive('send')->andThrow(new NotifyException('Not a UK mobile', 400));
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
+        $this->transport->expects('send')->andThrow(new NotifyException('Not a UK mobile', 400));
         $this->messageRepo->shouldReceive('save')->twice()->with($m);
 
         $this->handle();
@@ -232,9 +232,9 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testTransientThrowsNotReady(int $code): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
-        $this->transport->shouldReceive('send')->andThrow(new NotifyException('boom', $code));
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
+        $this->transport->expects('send')->andThrow(new NotifyException('boom', $code));
         $this->messageRepo->shouldReceive('save')->twice()->with($m);
 
         try {
@@ -257,10 +257,10 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message(false, 3);
         $m->setNotifyTemplateId(self::TEMPLATE_ID);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->transport->shouldReceive('findByReference')->once()->andReturn(null);
-        $this->transport->shouldReceive('send')->andThrow(new NotifyException('boom', 503));
+        $this->transport->expects('send')->andThrow(new NotifyException('boom', 503));
         $this->messageRepo->shouldReceive('save')->twice()->with($m);
 
         $this->handle();
@@ -285,9 +285,9 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $this->now = new \DateTimeImmutable('2026-11-05 19:50:00', new \DateTimeZone('Europe/London'));
         $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
-        $this->transport->shouldReceive('send')->andThrow(new NotifyException('boom', 503));
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
+        $this->transport->expects('send')->andThrow(new NotifyException('boom', 503));
         $this->messageRepo->shouldReceive('save')->twice();
 
         try {
@@ -302,8 +302,8 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testMissingTemplateMarksFailed(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andThrow(new LoaderError('no such template'));
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andThrow(new LoaderError('no such template'));
         $this->transport->shouldNotReceive('send');
         $this->messageRepo->shouldReceive('save')->once()->with($m);
 
@@ -317,10 +317,10 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testTransportErrorMarksFailedWithoutRethrow(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->transport->shouldReceive('send')->once()->andThrow(new \RuntimeException('socket closed'));
-        $this->messageRepo->shouldReceive('save')->with($m);
+        $this->messageRepo->shouldReceive('save')->with($m)->twice();
 
         $this->handle();
 
@@ -333,10 +333,10 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testAttemptIsSavedBeforeSending(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $savedAttempts = [];
-        $this->messageRepo->shouldReceive('save')->with($m)->andReturnUsing(function () use ($m, &$savedAttempts) {
+        $this->messageRepo->shouldReceive('save')->with($m)->twice()->andReturnUsing(function () use ($m, &$savedAttempts) {
             $savedAttempts[] = [$m->getAttempts(), $m->getStatus()->getId()];
         });
         $this->transport->shouldReceive('send')->once()->andReturnUsing(function () use (&$savedAttempts) {
@@ -355,7 +355,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $this->now = new \DateTimeImmutable('2026-11-05 21:00:00', new \DateTimeZone('Europe/London'));
         $m = $this->message(false, 1);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->andReturn(true);
         $this->transport->shouldNotReceive('send');
         $this->messageRepo->shouldNotReceive('save');
 
@@ -374,7 +374,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->now = new \DateTimeImmutable('2026-11-05 21:00:00', new \DateTimeZone('Europe/London'));
         $m = $this->message(false, 1);
         $m->setRequestedOn(new \DateTime('2026-11-05 08:59:59', new \DateTimeZone('Europe/London')));
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->andReturn(true);
         $this->transport->shouldNotReceive('send');
         $this->messageRepo->shouldReceive('save')->once()->with($m);
 
@@ -391,7 +391,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->now = new \DateTimeImmutable('2026-11-05 21:00:00', new \DateTimeZone('Europe/London'));
         $m = $this->message();
         $m->setRequestedOn(new \DateTime('2026-11-05 09:00:00', new \DateTimeZone('Europe/London')));
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->andReturn(true);
         $this->transport->shouldNotReceive('send');
 
         $this->expectException(NotReadyException::class);
@@ -402,11 +402,11 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         // deferred overnight: nothing was ever sent, so there is nothing to look up
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->transport->shouldNotReceive('findByReference');
         $this->transport->shouldReceive('send')->once()->andReturn('notify-1');
-        $this->messageRepo->shouldReceive('save');
+        $this->messageRepo->shouldReceive('save')->twice();
 
         $this->handle();
 
@@ -419,11 +419,11 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $m->setNotifyTemplateId(self::TEMPLATE_ID);
         $m->setErrorCode('503');
         $m->setErrorMessage('boom');
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
-        $this->transport->shouldReceive('findByReference')->andReturn(null);
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
+        $this->transport->expects('findByReference')->andReturn(null);
         $this->transport->shouldReceive('send')->once()->andReturn('notify-1');
-        $this->messageRepo->shouldReceive('save');
+        $this->messageRepo->shouldReceive('save')->twice();
 
         $this->handle();
 
@@ -438,11 +438,11 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $m->setNotifyTemplateId(self::TEMPLATE_ID);
         $m->setErrorCode('0');
         $m->setErrorMessage('timed out');
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
-        $this->transport->shouldReceive('findByReference')->andReturn('notify-1');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
+        $this->transport->expects('findByReference')->andReturn('notify-1');
         $this->transport->shouldNotReceive('send');
-        $this->messageRepo->shouldReceive('save');
+        $this->messageRepo->expects('save');
 
         $this->handle();
 
@@ -453,11 +453,11 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testFirstAttemptDoesNotLookUp(): void
     {
         $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->transport->shouldNotReceive('findByReference');
         $this->transport->shouldReceive('send')->once()->andReturn('notify-1');
-        $this->messageRepo->shouldReceive('save');
+        $this->messageRepo->shouldReceive('save')->twice();
 
         $this->handle();
     }
@@ -465,9 +465,9 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testRetryRecordsAnEarlierAcceptedSendInsteadOfSendingAgain(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
-        $this->messageRepo->shouldReceive('save')->with($m);
+        $this->gate->shouldReceive('isEnabled')->twice()->andReturn(true);
+        $this->twig->shouldReceive('render')->twice()->andReturn('x');
+        $this->messageRepo->shouldReceive('save')->with($m)->times(3);
         // attempt 1: Notify took it but the response was lost
         $this->transport->shouldReceive('send')->once()->andThrow(new NotifyException('timed out', 0));
 
@@ -492,9 +492,9 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message(false, 1);
         $m->setNotifyTemplateId(self::TEMPLATE_ID);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
-        $this->messageRepo->shouldReceive('save')->with($m);
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
+        $this->messageRepo->shouldReceive('save')->with($m)->twice();
         $this->transport->shouldReceive('findByReference')->once()->with(self::REFERENCE)->andReturn(null)->ordered();
         $this->transport->shouldReceive('send')->once()->andReturn('notify-2')->ordered();
 
@@ -508,10 +508,10 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message(false, 1);
         $m->setNotifyTemplateId(self::TEMPLATE_ID);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->messageRepo->shouldReceive('save')->once()->with($m);
-        $this->transport->shouldReceive('findByReference')->andThrow(new NotifyException('boom', 503));
+        $this->transport->expects('findByReference')->andThrow(new NotifyException('boom', 503));
         $this->transport->shouldNotReceive('send');
 
         try {
@@ -529,10 +529,10 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message(false, 3);
         $m->setNotifyTemplateId(self::TEMPLATE_ID);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->messageRepo->shouldReceive('save')->once()->with($m);
-        $this->transport->shouldReceive('findByReference')->andThrow(new \RuntimeException('dns'));
+        $this->transport->expects('findByReference')->andThrow(new \RuntimeException('dns'));
         $this->transport->shouldNotReceive('send');
 
         $this->handle();
@@ -544,8 +544,8 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     public function testLetterTextCancelledWhenTheNumberHadOneSentThisSmsDay(): void
     {
         $m = $this->message();
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->messageRepo->shouldReceive('hasOtherSmsSentToRecipientBetween')
             ->once()
             ->withArgs(function (int $id, string $to, string $name, \DateTimeInterface $start, \DateTimeInterface $end) {
@@ -560,7 +560,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
             })
             ->andReturn(true);
         $this->transport->shouldReceive('send')->never();
-        $this->messageRepo->shouldReceive('save')->with($m);
+        $this->messageRepo->expects('save')->with($m);
 
         $result = $this->handle();
 
@@ -577,11 +577,11 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message(false, 1);
         $m->setNotifyTemplateId(self::TEMPLATE_ID);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->transport->shouldReceive('findByReference')->once()->with(self::REFERENCE)->andReturnNull();
         $this->messageRepo->shouldReceive('hasOtherSmsSentToRecipientBetween')->once()->andReturn(true);
-        $this->messageRepo->shouldReceive('save')->with($m);
+        $this->messageRepo->expects('save')->with($m);
         $this->transport->shouldReceive('send')->never();
 
         $this->handle();
@@ -594,10 +594,10 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message();
         $m->setTemplateName('one-time-code-sms');
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->messageRepo->shouldReceive('hasOtherSmsSentToRecipientBetween')->never();
-        $this->messageRepo->shouldReceive('save')->with($m);
+        $this->messageRepo->shouldReceive('save')->with($m)->twice();
         $this->transport->shouldReceive('send')->once()->andReturn('notify-1');
 
         $this->handle();
@@ -609,11 +609,11 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message(false, 1);
         $m->setNotifyTemplateId(self::TEMPLATE_ID);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
-        $this->twig->shouldReceive('render')->andReturn('x');
+        $this->gate->expects('isEnabled')->andReturn(true);
+        $this->twig->expects('render')->andReturn('x');
         $this->transport->shouldReceive('findByReference')->once()->with(self::REFERENCE)->andReturn('notify-1');
         $this->messageRepo->shouldReceive('hasOtherSmsSentToRecipientBetween')->never();
-        $this->messageRepo->shouldReceive('save')->with($m);
+        $this->messageRepo->expects('save')->with($m);
         $this->transport->shouldReceive('send')->never();
 
         $this->handle();

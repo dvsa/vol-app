@@ -80,7 +80,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpApplicationEntity);
 
         $irhpApplicationEntity->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn(4);
 
         $this->mockedSmServices['PermitsCheckableCheckedValueUpdater']->shouldReceive('updateIfRequired')

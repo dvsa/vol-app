@@ -27,13 +27,13 @@ final class AnnualTripsAbroadGeneratorTest extends MockeryTestCase
         $intensityWarningThreshold = 47;
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getIntensityOfUseWarningThreshold')
+        $irhpApplication->expects('getIntensityOfUseWarningThreshold')
             ->andReturn($intensityWarningThreshold);
         $irhpApplication->shouldReceive('getLicence->isNi')
             ->andReturn($isNi);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->andReturn($irhpApplication);
 
         $text = m::mock(Text::class);

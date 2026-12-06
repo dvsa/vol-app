@@ -432,7 +432,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
         ]);
 
         $this->sut->setSendAllMailTo(null);
-        $this->repoMap['Document']->shouldReceive('fetchByIds')->with([])->andReturn([]);
+        $this->repoMap['Document']->expects('fetchByIds')->with([])->andReturn([]);
 
         $this->mockedSmServices['EmailService']->shouldReceive('send')
             ->once()
@@ -476,7 +476,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
         ]);
 
         $this->sut->setSendAllMailTo(null);
-        $this->repoMap['Document']->shouldReceive('fetchByIds')->with([])->andReturn([]);
+        $this->repoMap['Document']->expects('fetchByIds')->with([])->andReturn([]);
 
         $this->mockedSmServices['EmailService']->shouldReceive('send')
             ->once()
@@ -516,7 +516,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
             'subjectVariables' => [],
         ]);
 
-        $this->repoMap['Document']->shouldReceive('fetchByIds')->with([])->andReturn([]);
+        $this->repoMap['Document']->expects('fetchByIds')->with([])->andReturn([]);
 
         $this->mockedSmServices['EmailService']->shouldReceive('send')
             ->once()

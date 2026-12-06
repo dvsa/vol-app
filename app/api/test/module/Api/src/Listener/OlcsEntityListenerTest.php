@@ -214,7 +214,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
         $user->setId(1);
 
         $this->mockUserRepo
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(1)
             ->andReturn($user);
 

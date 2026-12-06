@@ -62,7 +62,7 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
         $answer = 'answer';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getAnswerValue')
+        $qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answer);
 

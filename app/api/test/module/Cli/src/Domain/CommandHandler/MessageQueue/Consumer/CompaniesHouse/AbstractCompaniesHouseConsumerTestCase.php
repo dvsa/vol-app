@@ -31,11 +31,11 @@ abstract class AbstractCompaniesHouseConsumerTestCase extends AbstractCommandHan
         }
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
+        $sm->expects('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
         $sm->shouldReceive('get')->with('TransactionManager')->andReturn($this->mockTransationMngr);
-        $sm->shouldReceive('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
+        $sm->expects('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
         $sm->expects('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
-        $sm->shouldReceive('get')->with(IdentityProviderInterface::class)->andReturn($this->identityProvider);
+        $sm->expects('get')->with(IdentityProviderInterface::class)->andReturn($this->identityProvider);
 
         foreach ($this->mockedSmServices as $serviceName => $service) {
             $sm->shouldReceive('get')->with($serviceName)->andReturn($service);

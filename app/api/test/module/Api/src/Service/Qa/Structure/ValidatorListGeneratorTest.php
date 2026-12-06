@@ -35,10 +35,10 @@ final class ValidatorListGeneratorTest extends MockeryTestCase
         $validator2 = m::mock(Validator::class);
 
         $validatorGenerator = m::mock(ValidatorGenerator::class);
-        $validatorGenerator->shouldReceive('generate')
+        $validatorGenerator->expects('generate')
             ->with($applicationValidation1)
             ->andReturn($validator1);
-        $validatorGenerator->shouldReceive('generate')
+        $validatorGenerator->expects('generate')
             ->with($applicationValidation2)
             ->andReturn($validator2);
 
@@ -57,7 +57,7 @@ final class ValidatorListGeneratorTest extends MockeryTestCase
             ->ordered();
 
         $validatorListFactory = m::mock(ValidatorListFactory::class);
-        $validatorListFactory->shouldReceive('create')
+        $validatorListFactory->expects('create')
             ->andReturn($validatorList);
 
         $validatorListGenerator = new ValidatorListGenerator($validatorListFactory, $validatorGenerator);

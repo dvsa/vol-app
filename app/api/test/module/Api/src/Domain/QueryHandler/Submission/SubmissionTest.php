@@ -34,7 +34,7 @@ final class SubmissionTest extends QueryHandlerTestCase
         $submission->shouldReceive('isClosed')->once()->andReturn(false);
         $submission->shouldReceive('canReopen')->once()->andReturn(false);
         $submission->shouldReceive('isNi')->once()->andReturn(true);
-        $submission->shouldReceive('serialize')->andReturn(['foo']);
+        $submission->expects('serialize')->andReturn(['foo']);
 
         $this->repoMap['Submission']
             ->shouldReceive('disableSoftDeleteable')
@@ -46,10 +46,10 @@ final class SubmissionTest extends QueryHandlerTestCase
             )
             ->once()
             ->shouldReceive('fetchUsingId')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn($submission)
             ->shouldReceive('getRefdataReference')
-            ->with('submission_type_t_bus_reg')
+            ->with('submission_type_t_bus_reg')->once()
             ->andReturn('title');
 
         $result = $this->sut->handleQuery($query);

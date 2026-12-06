@@ -75,7 +75,7 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($surrenderEntity);
 
-        $surrenderEntity->shouldReceive('getId')
+        $surrenderEntity->expects('getId')
             ->andReturn(5);
 
         $this->expectedSideEffect(
@@ -116,7 +116,7 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
 
         $eventHistoryType = new EventHistoryType();
         $this->repoMap['EventHistoryType']
-            ->shouldReceive('fetchOneByEventCode')
+            ->expects('fetchOneByEventCode')
             ->with(EventHistoryType::EVENT_CODE_SURRENDER_UNDER_CONSIDERATION)
             ->andReturn($eventHistoryType);
 
@@ -127,7 +127,7 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class)
             ->shouldReceive('setStatus')
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->twice()
             ->andReturn(1)
             ->getMock();
 

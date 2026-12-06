@@ -56,8 +56,8 @@ final class NoteListTest extends QueryHandlerTestCase
             ->once()
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockNote]);
-        $this->repoMap['Note']->shouldReceive('fetchCount')->with($query)->andReturn(5);
-        $this->repoMap['Note']->shouldReceive('hasRows')->with(m::type(Qry::class))->andReturn(1);
+        $this->repoMap['Note']->expects('fetchCount')->with($query)->andReturn(5);
+        $this->repoMap['Note']->expects('hasRows')->with(m::type(Qry::class))->andReturn(1);
 
         $result = $this->sut->handleQuery($query);
 

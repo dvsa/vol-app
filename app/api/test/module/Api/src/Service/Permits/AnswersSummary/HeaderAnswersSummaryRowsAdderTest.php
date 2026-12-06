@@ -37,7 +37,7 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
     public function setUp(): void
     {
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getLicNo')
+        $licence->expects('getLicNo')
             ->withNoArgs()
             ->andReturn(self::LIC_NO);
         $licence->shouldReceive('getTrafficArea->getName')
@@ -45,7 +45,7 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
             ->andReturn(self::TRAFFIC_AREA_NAME);
 
         $this->irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $this->irhpApplication->shouldReceive('getLicence')
+        $this->irhpApplication->expects('getLicence')
             ->andReturn($licence);
 
         $this->answersSummaryRowFactory = m::mock(AnswersSummaryRowFactory::class);

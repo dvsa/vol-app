@@ -85,17 +85,17 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
     {
         $mockTmLicenceRepo = m::mock(TmLicenceRepo::class);
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->twice()
             ->andReturn('1-licNo')
             ->getMock();
 
         $mockTmLicences = [
             m::mock(TransportManagerLicence::class)
-                ->shouldReceive('getLicence')
+                ->expects('getLicence')
                 ->andReturn($mockLicence)
                 ->getMock()
         ];
-        $mockTmLicenceRepo->shouldReceive('fetchForTransportManager')
+        $mockTmLicenceRepo->expects('fetchForTransportManager')
             ->with(
                 43,
                 [
@@ -106,7 +106,7 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
             )
             ->andReturn($mockTmLicences);
 
-        $mockTmLicenceRepo->shouldReceive('fetchForTransportManager')
+        $mockTmLicenceRepo->expects('fetchForTransportManager')
             ->with(
                 216,
                 [
@@ -130,12 +130,12 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
 
         $mockTmApplications = [
             m::mock(TransportManagerApplication::class)
-                ->shouldReceive('getApplication')
+                ->shouldReceive('getApplication')->twice()
                 ->andReturn($mockApplication)
                 ->getMock()
         ];
 
-        $mockTmApplicationRepo->shouldReceive('fetchForTransportManager')
+        $mockTmApplicationRepo->expects('fetchForTransportManager')
             ->with(
                 43,
                 [
@@ -147,7 +147,7 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
             )
             ->andReturn($mockTmApplications);
 
-        $mockTmApplicationRepo->shouldReceive('fetchForTransportManager')
+        $mockTmApplicationRepo->expects('fetchForTransportManager')
             ->with(
                 216,
                 [

@@ -76,14 +76,14 @@ final class TransportManagerTest extends QueryHandlerTestCase
         $query = Query::create(['id' => $tmId]);
 
         $mock = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('getUsers')
+            ->shouldReceive('getUsers')->twice()
             ->andReturn([1,2,3])
-            ->shouldReceive('getMergeToTransportManager')
+            ->shouldReceive('getMergeToTransportManager')->once()
             ->andReturn(null)
             ->shouldReceive('serialize')->with($bundle)
             ->once()
             ->andReturn(['foo'])
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->once()
             ->andReturn($tmId)
             ->getMock();
 
@@ -92,7 +92,7 @@ final class TransportManagerTest extends QueryHandlerTestCase
             ->with($query)
             ->once()
             ->andReturn($mock);
-        $this->repoMap['Note']->shouldReceive('fetchForOverview')
+        $this->repoMap['Note']->expects('fetchForOverview')
             ->with(null, null, $tmId)->andReturn($latestNote);
 
         $this->assertSame(

@@ -26,8 +26,8 @@ final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
     {
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->twice()->andReturnSelf();
-        $mockParams->shouldReceive('fromRoute')->andReturn([]);
-        $mockParams->shouldReceive('fromQuery')->andReturn(
+        $mockParams->expects('fromRoute')->andReturn([]);
+        $mockParams->expects('fromQuery')->andReturn(
             [
                 'q' => 'test',
                 'index' => 'application',
@@ -42,9 +42,9 @@ final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
         $mockPluginManager->expects('setController')->times(3);
         $mockPluginManager->expects('get')->with('params', null)->times(2)->andReturn($mockParams);
 
-        $this->mockSearchService->shouldReceive('search')->with('test', ['application'], 1, 10)->andReturn('resultSet');
-        $this->mockSearchService->shouldReceive('setSort')->with('someField');
-        $this->mockSearchService->shouldReceive('setOrder')->with('desc');
+        $this->mockSearchService->expects('search')->with('test', ['application'], 1, 10)->andReturn('resultSet');
+        $this->mockSearchService->expects('setSort')->with('someField');
+        $this->mockSearchService->expects('setOrder')->with('desc');
 
         $this->sut->setPluginManager($mockPluginManager);
 

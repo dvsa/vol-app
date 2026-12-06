@@ -41,7 +41,7 @@ final class VehiclesTest extends QueryHandlerTestCase
         $qb = m::mock(QueryBuilder::class);
 
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
-        $licenceVehicle->shouldReceive('serialize')
+        $licenceVehicle->expects('serialize')
             ->with(['vehicle', 'goodsDiscs'])
             ->andReturn(['foo' => 'bar']);
 

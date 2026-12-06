@@ -144,7 +144,7 @@ final class NotifyMessageTest extends RepositoryTestCase
     private function connection(): m\MockInterface
     {
         $connection = m::mock(Connection::class);
-        $this->em->shouldReceive('getConnection')->andReturn($connection);
+        $this->em->expects('getConnection')->andReturn($connection);
 
         return $connection;
     }
@@ -221,8 +221,8 @@ final class NotifyMessageTest extends RepositoryTestCase
     {
         $connection = $this->connection();
         $connection->shouldReceive('beginTransaction', 'commit');
-        $connection->shouldReceive('lastInsertId')->andReturn('555');
-        $connection->shouldReceive('insert')->with('notify_message', m::any())->andReturn(1);
+        $connection->expects('lastInsertId')->andReturn('555');
+        $connection->expects('insert')->with('notify_message', m::any())->andReturn(1);
         $connection->expects('insert')->with('queue', m::on(fn(array $row) => $row['process_after_date'] === null))->andReturn(1);
 
         $this->assertSame(555, $this->sut->insertQueuedSms($this->message(), SendSms::class, null, null));

@@ -34,7 +34,7 @@ final class ByLicenceTest extends QueryPartialTestCase
 
         $expr = m::mock(\Doctrine\ORM\Query\Expr\Comparison::class);
 
-        $this->qb->shouldReceive('getRootAliases')
+        $this->qb->expects('getRootAliases')
             ->andReturn(['a'])
             ->shouldReceive('andWhere')
             ->once()

@@ -93,19 +93,19 @@ final class PrintLetterTest extends MockeryTestCase
             ->shouldReceive('hasAdminEmailAddresses')->once()->andReturn(true);
 
         $this->mockDocE
-            ->shouldReceive('getMetadata')
+            ->expects('getMetadata')
             ->andReturn('{"details": {"documentTemplate" : ' . self::TEMPLATE_ID . '}}');
 
         $mockDocTemplateE = m::mock(Entity\Doc\DocTemplate::class);
-        $mockDocTemplateE->shouldReceive('getSuppressFromOp')->andReturn(false);
+        $mockDocTemplateE->expects('getSuppressFromOp')->andReturn(false);
 
         $mockDocTemplateRepo = m::mock(Repository\DocTemplate::class);
         $mockDocTemplateRepo
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(self::TEMPLATE_ID)
             ->andReturn($mockDocTemplateE);
 
-        $this->mockRepoSm->shouldReceive('get')->with('DocTemplate')->andReturn($mockDocTemplateRepo);
+        $this->mockRepoSm->expects('get')->with('DocTemplate')->andReturn($mockDocTemplateRepo);
 
         $this->sut->__invoke($this->mockSm, PrintLetter::class);
 

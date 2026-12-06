@@ -43,7 +43,7 @@ final class CpidOrganisationTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['Organisation']
-            ->shouldReceive('fetchByStatusPaginated')
+            ->expects('fetchByStatusPaginated')
             ->with($query)
             ->andReturn(
                 [

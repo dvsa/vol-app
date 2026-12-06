@@ -65,7 +65,7 @@ final class BilateralMetadataTest extends QueryHandlerTestCase
 
         parent::setUp();
 
-        $this->repoMap['Country']->shouldReceive('fetchAvailableCountriesForIrhpApplication')
+        $this->repoMap['Country']->expects('fetchAvailableCountriesForIrhpApplication')
             ->with(IrhpPermitTypeEntity::IRHP_PERMIT_TYPE_ID_BILATERAL, m::type(DateTime::class))
             ->andReturn($availableCountries);
     }
@@ -80,7 +80,7 @@ final class BilateralMetadataTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplicationEntity);
 

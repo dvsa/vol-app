@@ -33,16 +33,16 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
         $stockId = 28;
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->shouldReceive('statusAllowsQueueAcceptScoringAndPostScoringReport')
+        $stock->expects('statusAllowsQueueAcceptScoringAndPostScoringReport')
             ->andReturn(true);
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with($stockId)
             ->andReturn($stock);
 
         $queryHandler = m::mock(AbstractQueryHandler::class);
 
-        $queryHandler->shouldReceive('handleQuery')
+        $queryHandler->expects('handleQuery')
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
             ->andReturnUsing(function ($query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
                 $this->assertEquals($stockId, $query->getId());
@@ -53,7 +53,7 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
                 ];
             });
 
-        $this->sut->shouldReceive('getQueryHandler')
+        $this->sut->expects('getQueryHandler')
             ->andReturn($queryHandler);
 
         $result = $this->sut->handleQuery(
@@ -74,12 +74,12 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
         $stockId = 28;
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->shouldReceive('statusAllowsQueueAcceptScoringAndPostScoringReport')
+        $stock->expects('statusAllowsQueueAcceptScoringAndPostScoringReport')
             ->andReturn(false);
-        $stock->shouldReceive('getStatusDescription')
+        $stock->expects('getStatusDescription')
             ->andReturn('stock status description');
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with($stockId)
             ->andReturn($stock);
 

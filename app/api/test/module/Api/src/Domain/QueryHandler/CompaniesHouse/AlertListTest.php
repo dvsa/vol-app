@@ -29,16 +29,16 @@ final class AlertListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
         $mockOrganisation = m::mock(Organisation::class);
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('serialize')->andReturn(['licNo' => 'test']);
-        $mockOrganisation->shouldReceive('getLicences')->andReturn([$mockLicence])->getMock();
-        $mockOrganisation->shouldReceive('serialize')->andReturn(['name' => 'test']);
+        $mockLicence->shouldReceive('serialize')->twice()->andReturn(['licNo' => 'test']);
+        $mockOrganisation->shouldReceive('getLicences')->twice()->andReturn([$mockLicence])->getMock();
+        $mockOrganisation->shouldReceive('serialize')->twice()->andReturn(['name' => 'test']);
 
-        $alert1 = m::mock()->shouldReceive('serialize')->andReturn(['id' => 1])->getMock();
-        $alert2 = m::mock()->shouldReceive('serialize')->andReturn(['id' => 2])->getMock();
+        $alert1 = m::mock()->expects('serialize')->andReturn(['id' => 1])->getMock();
+        $alert2 = m::mock()->expects('serialize')->andReturn(['id' => 2])->getMock();
         $mockList = [$alert1, $alert2];
-        $alert1->shouldReceive('getOrganisation')
+        $alert1->shouldReceive('getOrganisation')->twice()
             ->andReturn($mockOrganisation);
-        $alert2->shouldReceive('getOrganisation')
+        $alert2->shouldReceive('getOrganisation')->twice()
             ->andReturn($mockOrganisation);
 
         $userData = [
@@ -56,7 +56,7 @@ final class AlertListTest extends QueryHandlerTestCase
             ->andReturn($mockList)
 
             ->shouldReceive('fetchCount')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn(2)
             ->shouldReceive('getReasonValueOptions')
             ->once()

@@ -44,20 +44,20 @@ final class TransExchangeClientTest extends TestCase
         $domDocument = new \DOMDocument();
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('setContent')->with($requestBody);
-        $mockRequest->shouldReceive('getHeaders')->andReturn(
-            m::mock(Headers::class)->shouldReceive('addHeaders')->with(
+        $mockRequest->expects('setContent')->with($requestBody);
+        $mockRequest->expects('getHeaders')->andReturn(
+            m::mock(Headers::class)->expects('addHeaders')->with(
                 [
                     'X-Correlation-Id' => 'TEST_CORRELATION_ID'
                 ]
             )->getMock()
         );
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('getContent')->andReturn($responseContent);
-        $mockResponse->shouldReceive('toString')->andReturn($responseStringContent);
+        $mockResponse->expects('getContent')->andReturn($responseContent);
+        $mockResponse->expects('toString')->andReturn($responseStringContent);
         $mockClient = m::mock(RestClient::class);
-        $mockClient->shouldReceive('getRequest')->andReturn($mockRequest);
-        $mockClient->shouldReceive('send')->andReturn($mockResponse);
+        $mockClient->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockClient->expects('send')->andReturn($mockResponse);
         $mockParser = m::mock(ParseXmlString::class);
         $mockParser->shouldReceive('filter')->once()->with($responseContent)->andReturn($domDocument);
         $mockXsd = m::mock(Xsd::class);
@@ -92,20 +92,20 @@ final class TransExchangeClientTest extends TestCase
         $domDocument = new \DOMDocument();
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('setContent')->with($requestBody);
-        $mockRequest->shouldReceive('getHeaders')->andReturn(
-            m::mock(Headers::class)->shouldReceive('addHeaders')->with(
+        $mockRequest->expects('setContent')->with($requestBody);
+        $mockRequest->expects('getHeaders')->andReturn(
+            m::mock(Headers::class)->expects('addHeaders')->with(
                 [
                     'X-Correlation-Id' => 'TEST_CORRELATION_ID'
                 ]
             )->getMock()
         );
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('getContent')->andReturn($responseContent);
-        $mockResponse->shouldReceive('toString')->andReturn($responseStringContent);
+        $mockResponse->expects('getContent')->andReturn($responseContent);
+        $mockResponse->expects('toString')->andReturn($responseStringContent);
         $mockClient = m::mock(RestClient::class);
-        $mockClient->shouldReceive('getRequest')->andReturn($mockRequest);
-        $mockClient->shouldReceive('send')->andReturn($mockResponse);
+        $mockClient->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockClient->expects('send')->andReturn($mockResponse);
         $mockParser = m::mock(ParseXmlString::class);
         $mockParser->shouldReceive('filter')->once()->with($responseContent)->andReturn($domDocument);
         $mockXsd = m::mock(Xsd::class);

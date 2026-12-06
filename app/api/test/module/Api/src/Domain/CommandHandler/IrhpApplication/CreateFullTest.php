@@ -211,7 +211,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('save')
+        $this->repoMap['IrhpPermitApplication']->shouldReceive('save')->twice()
             ->andReturn($irhpApplication);
 
         $result2 = new Result();
@@ -304,7 +304,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($openWindows);
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('save')
+        $this->repoMap['IrhpPermitApplication']->shouldReceive('save')->twice()
             ->andReturn($irhpApplication);
 
         $result2 = new Result();

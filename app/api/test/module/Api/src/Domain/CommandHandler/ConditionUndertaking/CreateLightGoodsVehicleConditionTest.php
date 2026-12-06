@@ -51,7 +51,7 @@ final class CreateLightGoodsVehicleConditionTest extends AbstractCommandHandlerT
             ->once()
             ->andReturn($application);
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('hasLightGoodsVehicleUndertakings')
+        $this->repoMap['ConditionUndertaking']->expects('hasLightGoodsVehicleUndertakings')
             ->with($licenceId)
             ->andReturnFalse();
 

@@ -56,10 +56,10 @@ final class CreateGrantFeeTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setLicence($licence);
         $application
-            ->shouldReceive('hasOutstandingGrantFee')
+            ->expects('hasOutstandingGrantFee')
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -127,11 +127,11 @@ final class CreateGrantFeeTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application
-            ->shouldReceive('hasOutstandingGrantFee')
+            ->expects('hasOutstandingGrantFee')
             ->andReturn(true);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

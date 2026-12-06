@@ -85,7 +85,7 @@ final class ReadCaseTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Cases']->shouldReceive('fetchById')
+        $this->repoMap['Cases']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 

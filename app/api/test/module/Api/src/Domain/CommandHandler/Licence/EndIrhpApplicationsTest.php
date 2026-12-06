@@ -47,7 +47,7 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationNotYetSubmittedId = 22;
         $irhpApplicationNotYetSubmitted = m::mock(IrhpApplication::class);
-        $irhpApplicationNotYetSubmitted->shouldReceive('getId')
+        $irhpApplicationNotYetSubmitted->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationNotYetSubmittedId);
         $irhpApplicationNotYetSubmitted->shouldReceive('getStatus->getId')
@@ -56,7 +56,7 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationUnderConsiderationId = 45;
         $irhpApplicationUnderConsideration = m::mock(IrhpApplication::class);
-        $irhpApplicationUnderConsideration->shouldReceive('getId')
+        $irhpApplicationUnderConsideration->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationUnderConsiderationId);
         $irhpApplicationUnderConsideration->shouldReceive('getStatus->getId')
@@ -65,7 +65,7 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationAwaitingFeeId = 83;
         $irhpApplicationAwaitingFee = m::mock(IrhpApplication::class);
-        $irhpApplicationAwaitingFee->shouldReceive('getId')
+        $irhpApplicationAwaitingFee->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationAwaitingFeeId);
         $irhpApplicationAwaitingFee->shouldReceive('getStatus->getId')
@@ -77,11 +77,11 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         );
 
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getOngoingIrhpApplications')
+        $licence->expects('getOngoingIrhpApplications')
             ->withNoArgs()
             ->andReturn($ongoingIrhpApplications);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with($licenceId)
             ->andReturn($licence);
 

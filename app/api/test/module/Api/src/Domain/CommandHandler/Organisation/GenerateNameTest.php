@@ -92,7 +92,7 @@ final class GenerateNameTest extends AbstractCommandHandlerTestCase
             ->setOrganisationPersons(new ArrayCollection($orgPersons));
 
         $this->mockOrgRepo
-            ->shouldReceive('save')
+            ->expects('save')
             ->andReturnUsing(
                 function (Entity\Organisation\Organisation $org) use ($expect) {
                     $this->assertEquals($expect, $org->getName());
@@ -166,7 +166,7 @@ final class GenerateNameTest extends AbstractCommandHandlerTestCase
             ->setOrganisationPersons($orgPersons);
 
         $this->mockOrgRepo
-            ->shouldReceive('save')
+            ->expects('save')
             ->andReturnUsing(
                 function (Entity\Organisation\Organisation $org) {
                     $this->assertEquals('unit_First unit_Last', $org->getName());

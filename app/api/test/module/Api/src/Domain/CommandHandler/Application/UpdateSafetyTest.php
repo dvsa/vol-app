@@ -73,7 +73,7 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
@@ -135,15 +135,15 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
         $application->setTotAuthTrailers($totAuthTrailers);
-        $application->shouldReceive('canHaveTrailer')
+        $application->expects('canHaveTrailer')
             ->withNoArgs()
             ->andReturn($canHaveTrailer);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once();
 
         $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
 

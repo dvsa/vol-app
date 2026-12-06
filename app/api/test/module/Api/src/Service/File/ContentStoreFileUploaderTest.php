@@ -35,10 +35,10 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->shouldReceive('setService')->twice()
             ->andReturnUsing(
                 function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     $sm->shouldReceive('has')->with($alias)->andReturn(true);
                     return $sm;
                 }
@@ -82,7 +82,7 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
         $file->setContent($expectContent);
 
         $response = m::mock(Response::class);
-        $response->shouldReceive('isSuccess')
+        $response->expects('isSuccess')
             ->andReturn(true);
 
         $this->mockContentStoreCli->shouldReceive('write')
@@ -108,7 +108,7 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
         $response = m::mock(Response::class);
         $response
             ->shouldReceive('isSuccess')->once()->andReturn(false)
-            ->shouldReceive('getStatusCode')->andReturn(Response::STATUS_CODE_500)
+            ->shouldReceive('getStatusCode')->twice()->andReturn(Response::STATUS_CODE_500)
             ->shouldReceive('getBody')->once()->andReturn($respBody);
 
         $this->mockContentStoreCli->shouldReceive('write')

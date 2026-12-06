@@ -38,7 +38,7 @@ final class CanAccessPreviousConvictionTest extends AbstractValidatorsTestCase
         $user->shouldReceive('getTransportManager')->with()->once()->andReturn($mockTm);
 
         $repo = $this->mockRepo('PreviousConviction');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->assertEquals(true, $this->sut->isValid(111));
     }
@@ -50,10 +50,10 @@ final class CanAccessPreviousConvictionTest extends AbstractValidatorsTestCase
         $entity->shouldReceive('getTransportManager')->with()->once()->andReturn(null);
 
         $this->setIsGranted(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->andReturn(null);
 
         $repo = $this->mockRepo('PreviousConviction');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->shouldReceive('fetchById')->with(111)->twice()->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

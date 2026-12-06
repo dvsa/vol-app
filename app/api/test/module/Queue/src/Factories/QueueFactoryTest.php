@@ -24,10 +24,10 @@ final class QueueFactoryTest extends TestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->expects('setService')
             ->andReturnUsing(
                 function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     $sm->shouldReceive('has')->with($alias)->andReturn(true);
                     return $sm;
                 }

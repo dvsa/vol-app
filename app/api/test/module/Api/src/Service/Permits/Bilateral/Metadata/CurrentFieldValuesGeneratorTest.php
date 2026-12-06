@@ -45,10 +45,10 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
         $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($this->irhpPermitStock);
-        $this->irhpPermitApplication->shouldReceive('getBilateralRequired')
+        $this->irhpPermitApplication->expects('getBilateralRequired')
             ->withNoArgs()
             ->andReturn($bilateralRequired);
-        $this->irhpPermitApplication->shouldReceive('getBilateralPermitUsageSelection')
+        $this->irhpPermitApplication->expects('getBilateralPermitUsageSelection')
             ->withNoArgs()
             ->andReturn($permitUsageSelection);
 

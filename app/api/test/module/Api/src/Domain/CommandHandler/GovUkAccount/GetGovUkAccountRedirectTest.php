@@ -39,11 +39,11 @@ final class GetGovUkAccountRedirectTest extends AbstractCommandHandlerTestCase
 
         $urlResponse = new GetAuthorisationUrlResponse('http://url/', 'state', '123');
 
-        $this->acctService->shouldReceive('createStateToken')
+        $this->acctService->expects('createStateToken')
             ->with($command->getArrayCopy())
             ->andReturn('stateToken')
             ->shouldReceive('getAuthorisationUrl')
-            ->with('stateToken', true)
+            ->with('stateToken', true)->once()
             ->andReturn($urlResponse);
 
         $result = $this->sut->handleCommand($command);

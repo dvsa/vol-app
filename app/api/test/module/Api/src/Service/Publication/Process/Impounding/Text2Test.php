@@ -32,8 +32,8 @@ Test the hearing text1 filter')]
 
         $legislation1 = m::mock(RefDataEntity::class);
         $legislation2 = m::mock(RefDataEntity::class);
-        $legislation1->shouldReceive('getDescription')->andReturn('leg1');
-        $legislation2->shouldReceive('getDescription')->andReturn('leg2');
+        $legislation1->expects('getDescription')->andReturn('leg1');
+        $legislation2->expects('getDescription')->andReturn('leg2');
         $legislationTypes = new ArrayCollection([$legislation1, $legislation2]);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();

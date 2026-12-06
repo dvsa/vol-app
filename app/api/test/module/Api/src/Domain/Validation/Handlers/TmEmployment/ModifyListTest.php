@@ -42,7 +42,7 @@ final class ModifyListTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getIds')->andReturn([1, 2]);
+        $dto->expects('getIds')->andReturn([1, 2]);
 
         $this->auth->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)->once()
@@ -51,7 +51,7 @@ final class ModifyListTest extends AbstractHandlerTestCase
         $mockValidator = m::mock(CanAccessTmEmployment::class);
         $this->validatorManager->setService('canAccessTmEmployment', $mockValidator);
 
-        $mockValidator->shouldReceive('isValid')->with(1)->andReturn($canAccess);
+        $mockValidator->expects('isValid')->with(1)->andReturn($canAccess);
         $mockValidator->shouldReceive('isValid')->with(2)->andReturn($canAccess);
 
         $this->assertSame($expected, $this->sut->isValid($dto));

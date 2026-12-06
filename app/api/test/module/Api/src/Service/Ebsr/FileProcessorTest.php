@@ -36,20 +36,20 @@ final class FileProcessorTest extends TestCase
         touch($xmlFilename);
 
         $mockFile = m::mock(File::class);
-        $mockFile->shouldReceive('getContent')->andReturn($fileContent);
+        $mockFile->expects('getContent')->andReturn($fileContent);
 
         $mockFileUploader = m::mock(FileUploaderInterface::class);
-        $mockFileUploader->shouldReceive('download')->with($fileIdentifier)->andReturn($mockFile);
+        $mockFileUploader->expects('download')->with($fileIdentifier)->andReturn($mockFile);
 
         $mockFileSystem = m::mock(Filesystem::class);
-        $mockFileSystem->shouldReceive('exists')->with($tmpDir . $extraPath)->andReturn(true);
-        $mockFileSystem->shouldReceive('createTmpFile')->with($tmpDir . $extraPath, 'ebsr')->andReturn($tmpEbsrFile);
-        $mockFileSystem->shouldReceive('dumpFile')->with($tmpEbsrFile, $fileContent);
-        $mockFileSystem->shouldReceive('createTmpDir')->with($tmpDir . $extraPath, 'zip')->andReturn($extractDir);
+        $mockFileSystem->expects('exists')->with($tmpDir . $extraPath)->andReturn(true);
+        $mockFileSystem->expects('createTmpFile')->with($tmpDir . $extraPath, 'ebsr')->andReturn($tmpEbsrFile);
+        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent);
+        $mockFileSystem->expects('createTmpDir')->with($tmpDir . $extraPath, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->shouldReceive('setTarget')->with($extractDir);
-        $mockFilter->shouldReceive('filter')->with($tmpEbsrFile);
+        $mockFilter->expects('setTarget')->with($extractDir);
+        $mockFilter->expects('filter')->with($tmpEbsrFile);
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
         $sut->setSubDirPath($extraPath);
@@ -77,20 +77,20 @@ final class FileProcessorTest extends TestCase
         touch(vfsStream::url('root/ebsr1.xml'));
 
         $mockFile = m::mock(File::class);
-        $mockFile->shouldReceive('getContent')->andReturn($fileContent);
+        $mockFile->expects('getContent')->andReturn($fileContent);
 
         $mockFileUploader = m::mock(FileUploaderInterface::class);
-        $mockFileUploader->shouldReceive('download')->with($fileIdentifier)->andReturn($mockFile);
+        $mockFileUploader->expects('download')->with($fileIdentifier)->andReturn($mockFile);
 
         $mockFileSystem = m::mock(Filesystem::class);
-        $mockFileSystem->shouldReceive('exists')->with($tmpDir)->andReturn(true);
-        $mockFileSystem->shouldReceive('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
-        $mockFileSystem->shouldReceive('dumpFile')->with($tmpEbsrFile, $fileContent);
-        $mockFileSystem->shouldReceive('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
+        $mockFileSystem->expects('exists')->with($tmpDir)->andReturn(true);
+        $mockFileSystem->expects('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
+        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent);
+        $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->shouldReceive('setTarget')->with($extractDir);
-        $mockFilter->shouldReceive('filter')->with($tmpEbsrFile);
+        $mockFilter->expects('setTarget')->with($extractDir);
+        $mockFilter->expects('filter')->with($tmpEbsrFile);
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
 
@@ -110,20 +110,20 @@ final class FileProcessorTest extends TestCase
         $extractDir = vfsStream::url('root');
 
         $mockFile = m::mock(File::class);
-        $mockFile->shouldReceive('getContent')->andReturn($fileContent);
+        $mockFile->expects('getContent')->andReturn($fileContent);
 
         $mockFileUploader = m::mock(FileUploaderInterface::class);
-        $mockFileUploader->shouldReceive('download')->with($fileIdentifier)->andReturn($mockFile);
+        $mockFileUploader->expects('download')->with($fileIdentifier)->andReturn($mockFile);
 
         $mockFileSystem = m::mock(Filesystem::class);
-        $mockFileSystem->shouldReceive('exists')->with($tmpDir)->andReturn(true);
-        $mockFileSystem->shouldReceive('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
-        $mockFileSystem->shouldReceive('dumpFile')->with($tmpEbsrFile, $fileContent);
-        $mockFileSystem->shouldReceive('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
+        $mockFileSystem->expects('exists')->with($tmpDir)->andReturn(true);
+        $mockFileSystem->expects('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
+        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent);
+        $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->shouldReceive('setTarget')->with($extractDir);
-        $mockFilter->shouldReceive('filter')->with($tmpEbsrFile);
+        $mockFilter->expects('setTarget')->with($extractDir);
+        $mockFilter->expects('filter')->with($tmpEbsrFile);
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
 
@@ -144,20 +144,20 @@ final class FileProcessorTest extends TestCase
         $exceptionMessage =
 
         $mockFile = m::mock(File::class);
-        $mockFile->shouldReceive('getContent')->andReturn($fileContent);
+        $mockFile->expects('getContent')->andReturn($fileContent);
 
         $mockFileUploader = m::mock(FileUploaderInterface::class);
-        $mockFileUploader->shouldReceive('download')->with($fileIdentifier)->andReturn($mockFile);
+        $mockFileUploader->expects('download')->with($fileIdentifier)->andReturn($mockFile);
 
         $mockFileSystem = m::mock(Filesystem::class);
-        $mockFileSystem->shouldReceive('exists')->with($tmpDir)->andReturn(true);
-        $mockFileSystem->shouldReceive('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
-        $mockFileSystem->shouldReceive('dumpFile')->with($tmpEbsrFile, $fileContent);
-        $mockFileSystem->shouldReceive('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
+        $mockFileSystem->expects('exists')->with($tmpDir)->andReturn(true);
+        $mockFileSystem->expects('createTmpFile')->with($tmpDir, 'ebsr')->andReturn($tmpEbsrFile);
+        $mockFileSystem->expects('dumpFile')->with($tmpEbsrFile, $fileContent);
+        $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->shouldReceive('setTarget')->with($extractDir);
-        $mockFilter->shouldReceive('filter')
+        $mockFilter->expects('setTarget')->with($extractDir);
+        $mockFilter->expects('filter')
             ->with($tmpEbsrFile)
             ->andThrow(LaminasFilterRuntimeException::class, $exceptionMessage);
 

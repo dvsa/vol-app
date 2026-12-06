@@ -26,13 +26,13 @@ final class GenericAnswerProviderTest extends MockeryTestCase
         $qaEntityCamelCaseEntityName = 'EntityName';
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getId')
+        $qaEntity->expects('getId')
             ->andReturn($qaEntityId);
-        $qaEntity->shouldReceive('getCamelCaseEntityName')
+        $qaEntity->expects('getCamelCaseEntityName')
             ->andReturn($qaEntityCamelCaseEntityName);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
         $qaContext->shouldReceive('getApplicationStepEntity->getQuestion->getId')
@@ -42,7 +42,7 @@ final class GenericAnswerProviderTest extends MockeryTestCase
         $answer = m::mock(Answer::class);
 
         $answerRepo = m::mock(AnswerRepository::class);
-        $answerRepo->shouldReceive('fetchByQuestionIdAndEntityTypeAndId')
+        $answerRepo->expects('fetchByQuestionIdAndEntityTypeAndId')
             ->with($questionId, $qaEntityCamelCaseEntityName, $qaEntityId)
             ->andReturn($answer);
 

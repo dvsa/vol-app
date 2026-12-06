@@ -59,7 +59,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
         $sm = m::mock(ContainerInterface::class);
         $sm
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('RepositoryServiceManager')
             ->andReturn($mockRepoManager);
 
@@ -324,22 +324,22 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
     public function testGetIdsFromFee(): void
     {
-        $application  = m::mock()->shouldReceive('getId')->andReturn(2)->getMock();
-        $licence      = m::mock()->shouldReceive('getId')->andReturn(3)->getMock();
-        $busReg       = m::mock()->shouldReceive('getId')->andReturn(4)->getMock();
-        $irfoGvPermit = m::mock()->shouldReceive('getId')->andReturn(5)->getMock();
-        $irfoPsvAuth  = m::mock()->shouldReceive('getId')->andReturn(6)->getMock();
+        $application  = m::mock()->expects('getId')->andReturn(2)->getMock();
+        $licence      = m::mock()->expects('getId')->andReturn(3)->getMock();
+        $busReg       = m::mock()->expects('getId')->andReturn(4)->getMock();
+        $irfoGvPermit = m::mock()->expects('getId')->andReturn(5)->getMock();
+        $irfoPsvAuth  = m::mock()->expects('getId')->andReturn(6)->getMock();
 
         $fee = m::mock(FeeEntity::class)
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->twice()
             ->andReturn($application)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->twice()
             ->andReturn($licence)
-            ->shouldReceive('getBusReg')
+            ->shouldReceive('getBusReg')->twice()
             ->andReturn($busReg)
-            ->shouldReceive('getIrfoGvPermit')
+            ->shouldReceive('getIrfoGvPermit')->twice()
             ->andReturn($irfoGvPermit)
-            ->shouldReceive('getIrfoPsvAuth')
+            ->shouldReceive('getIrfoPsvAuth')->twice()
             ->andReturn($irfoPsvAuth)
             ->getMock();
 

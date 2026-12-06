@@ -85,7 +85,7 @@ final class ReadApplicationTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 

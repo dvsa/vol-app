@@ -50,7 +50,7 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
             ->ordered();
 
         $this->repoMap['IrhpApplication']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
         $this->repoMap['IrhpApplication']
@@ -63,7 +63,7 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $this->expectedQueueSideEffect($irhpApplicationId, Queue::TYPE_IRHP_APPLICATION_PERMITS_ALLOCATE, []);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -86,12 +86,12 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
         $irhpApplication->shouldReceive('getId')
             ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('proceedToIssuing')
+        $irhpApplication->expects('proceedToIssuing')
             ->with($this->refData[IrhpInterface::STATUS_ISSUING])
             ->andThrow(new ForbiddenException());
 
         $this->repoMap['IrhpApplication']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
         $this->repoMap['IrhpApplication']
@@ -99,7 +99,7 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
             ->never();
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
         $this->sut->handleCommand($command);

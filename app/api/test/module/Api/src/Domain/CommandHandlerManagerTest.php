@@ -52,11 +52,11 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $command->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(CommandHandlerInterface::class);
-        $mockService->shouldReceive('handleCommand')->with($command)->andReturn(['response']);
+        $mockService->expects('handleCommand')->with($command)->andReturn(['response']);
         $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($command)->andReturn(true);
+        $mockValidator->expects('isValid')->with($command)->andReturn(true);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($command::class, $mockService);
@@ -73,11 +73,11 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $wrapped->shouldReceive('checkEnabled')->once()->andReturn(true);
 
         $mockService = m::mock(TransactioningCommandHandler::class);
-        $mockService->shouldReceive('getWrapped')->andReturn($wrapped);
-        $mockService->shouldReceive('handleCommand')->with($command)->andReturn(['response']);
+        $mockService->expects('getWrapped')->andReturn($wrapped);
+        $mockService->expects('handleCommand')->with($command)->andReturn(['response']);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($command)->andReturn(true);
+        $mockValidator->expects('isValid')->with($command)->andReturn(true);
         $this->vhm->setService($wrapped::class, $mockValidator);
 
         $this->sut->setService($command::class, $mockService);
@@ -97,7 +97,7 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($command)->andReturn(false);
+        $mockValidator->expects('isValid')->with($command)->andReturn(false);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($command::class, $mockService);

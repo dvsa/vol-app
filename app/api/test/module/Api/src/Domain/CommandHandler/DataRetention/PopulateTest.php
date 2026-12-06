@@ -27,10 +27,10 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('DataRetentionRule', DataRetentionRule::class);
         $this->mockedSmServices[AuthorizationService::class] = m::mock(AuthorizationService::class);
         $this->mockedConnection = m::mock(Connection::class);
-        $this->mockedConnection->shouldReceive('beginTransaction');
+        $this->mockedConnection->shouldReceive('beginTransaction')->twice();
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = m::mock(EntityManager::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default']
-            ->shouldReceive('getConnection')
+            ->expects('getConnection')
             ->andReturn($this->mockedConnection);
         parent::setUp();
     }

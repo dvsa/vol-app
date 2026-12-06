@@ -62,7 +62,7 @@ final class GenericAnswerWriterTest extends MockeryTestCase
         $this->question = m::mock(Question::class);
 
         $applicationStep = m::mock(ApplicationStep::class);
-        $applicationStep->shouldReceive('getQuestion')
+        $applicationStep->expects('getQuestion')
             ->withNoArgs()
             ->andReturn($this->question);
 
@@ -72,10 +72,10 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->once();
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->qaEntity);
 
@@ -102,10 +102,10 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->globally()
             ->ordered();
 
-        $this->question->shouldReceive('getQuestionType')
+        $this->question->expects('getQuestionType')
             ->andReturn($questionType);
 
-        $this->genericAnswerProvider->shouldReceive('get')
+        $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)
             ->andReturn($this->answer);
 
@@ -121,12 +121,12 @@ final class GenericAnswerWriterTest extends MockeryTestCase
     {
         $questionText = m::mock(QuestionText::class);
 
-        $this->question->shouldReceive('getActiveQuestionText')
+        $this->question->expects('getActiveQuestionText')
             ->andReturn($questionText);
-        $this->question->shouldReceive('getQuestionType')
+        $this->question->expects('getQuestionType')
             ->andReturn($questionType);
 
-        $this->genericAnswerProvider->shouldReceive('get')
+        $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)
             ->andThrow(new NotFoundException());
 
@@ -142,7 +142,7 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->globally()
             ->ordered();
 
-        $this->answerFactory->shouldReceive('create')
+        $this->answerFactory->expects('create')
             ->with($questionText, $this->qaEntity)
             ->andReturn($this->answer);
 

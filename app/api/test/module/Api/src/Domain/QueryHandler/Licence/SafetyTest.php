@@ -34,11 +34,11 @@ final class SafetyTest extends QueryHandlerTestCase
         $this->mockRepo('Licence', Repository\Licence::class);
         $this->mockRepo('Workshop', Repository\Workshop::class);
 
-        $this->repoMap['Licence']->shouldReceive('getCategoryReference')
+        $this->repoMap['Licence']->expects('getCategoryReference')
             ->andReturnUsing(
                 fn($category) => $category
             )
-            ->shouldReceive('getSubCategoryReference')
+            ->shouldReceive('getSubCategoryReference')->once()
             ->andReturnUsing(
                 fn($category) => $category
             );
@@ -57,7 +57,7 @@ final class SafetyTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $licence->shouldReceive('canHaveTrailer')
+        $licence->expects('canHaveTrailer')
             ->withNoArgs()
             ->andReturn($canHaveTrailer)
             ->shouldReceive('getLicenceDocuments')
@@ -79,7 +79,7 @@ final class SafetyTest extends QueryHandlerTestCase
         $this->repoMap['Workshop']->shouldReceive('fetchList')->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockWorkshop]);
         $this->repoMap['Workshop']->shouldReceive('fetchCount')->with($query)->once()->andReturn(99);
-        $this->repoMap['Licence']->shouldReceive('fetchSafetyDetailsUsingId')
+        $this->repoMap['Licence']->expects('fetchSafetyDetailsUsingId')
             ->with($query)
             ->andReturn($licence);
 

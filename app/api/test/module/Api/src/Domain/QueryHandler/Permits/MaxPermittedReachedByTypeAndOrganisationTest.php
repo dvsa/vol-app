@@ -53,14 +53,14 @@ final class MaxPermittedReachedByTypeAndOrganisationTest extends QueryHandlerTes
 
         $currentDateTime = m::mock(DateTime::class);
 
-        $this->mockedSmServices['CommonCurrentDateTimeFactory']->shouldReceive('create')
+        $this->mockedSmServices['CommonCurrentDateTimeFactory']->expects('create')
             ->withNoArgs()
             ->andReturn($currentDateTime);
 
         $irhpPermitStock1 = m::mock(IrhpPermitStock::class);
 
         $irhpPermitWindow1 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow1->shouldReceive('getIrhpPermitStock')
+        $irhpPermitWindow1->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock1);
 
@@ -73,7 +73,7 @@ final class MaxPermittedReachedByTypeAndOrganisationTest extends QueryHandlerTes
 
         $openWindows = [$irhpPermitWindow1, $irhpPermitWindow2];
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByType')
             ->with($irhpPermitTypeId, $currentDateTime)
             ->andReturn($openWindows);
 
@@ -83,15 +83,15 @@ final class MaxPermittedReachedByTypeAndOrganisationTest extends QueryHandlerTes
         $eligibleLicences = [$licence1, $licence2];
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getEligibleIrhpLicences')
+        $organisation->expects('getEligibleIrhpLicences')
             ->withNoArgs()
             ->andReturn($eligibleLicences);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchById')
+        $this->repoMap['Organisation']->expects('fetchById')
             ->with(self::ORGANISATION_ID)
             ->andReturn($organisation);
 
-        $this->mockedSmServices['PermitsAvailabilityStockLicenceMaxPermittedCounter']->shouldReceive('getCount')
+        $this->mockedSmServices['PermitsAvailabilityStockLicenceMaxPermittedCounter']->expects('getCount')
             ->with($irhpPermitStock1, $licence1)
             ->andReturn($stock1Licence1Count);
         $this->mockedSmServices['PermitsAvailabilityStockLicenceMaxPermittedCounter']->shouldReceive('getCount')

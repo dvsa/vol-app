@@ -86,7 +86,7 @@ final class ReadIrhpApplicationTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 

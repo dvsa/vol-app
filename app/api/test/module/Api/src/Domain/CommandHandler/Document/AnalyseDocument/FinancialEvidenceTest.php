@@ -78,10 +78,10 @@ final class FinancialEvidenceTest extends TestCase
         $repoManager = m::mock(RepositoryServiceManager::class);
         $repoManager->shouldReceive('get')->with(DocumentRepo::class)->andReturn($this->documentRepo);
         $repoManager->shouldReceive('get')->with(DocumentAnalysisRepo::class)->andReturn($this->analysisRepo);
-        $repoManager->shouldReceive('get')->with('Application')->andReturn($this->applicationRepo);
+        $repoManager->expects('get')->with('Application')->andReturn($this->applicationRepo);
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('config')->andReturn([
+        $container->expects('get')->with('config')->andReturn([
             'document_share' => [
                 's3' => [
                     'bucket' => 'test-bucket',
@@ -90,11 +90,11 @@ final class FinancialEvidenceTest extends TestCase
             ],
             'idp' => ['dedupe_success_window_hours' => 24],
         ]);
-        $container->shouldReceive('get')->with('RepositoryServiceManager')->andReturn($repoManager);
+        $container->expects('get')->with('RepositoryServiceManager')->andReturn($repoManager);
         $container->shouldReceive('get')->with('TransactionManager')->andReturn(m::mock(TransactionManagerInterface::class));
-        $container->shouldReceive('get')->with('CommandHandlerManager')->andReturn(m::mock(CommandHandlerManager::class));
-        $container->shouldReceive('get')->with('QueryHandlerManager')->andReturn(m::mock(QueryHandlerManager::class));
-        $container->shouldReceive('get')->with(IdentityProviderInterface::class)->andReturn(m::mock(IdentityProviderInterface::class));
+        $container->expects('get')->with('CommandHandlerManager')->andReturn(m::mock(CommandHandlerManager::class));
+        $container->expects('get')->with('QueryHandlerManager')->andReturn(m::mock(QueryHandlerManager::class));
+        $container->expects('get')->with(IdentityProviderInterface::class)->andReturn(m::mock(IdentityProviderInterface::class));
 
         // Not TransactionedInterface, so __invoke returns the handler itself rather than a
         // TransactioningCommandHandler wrapper.
@@ -234,7 +234,7 @@ final class FinancialEvidenceTest extends TestCase
     public function testUsesTheDocumentNamedByTheCommandWhenSupplied(): void
     {
         $application = m::mock(Application::class);
-        $application->shouldReceive('getId')->andReturn(self::APPLICATION_ID);
+        $application->expects('getId')->andReturn(self::APPLICATION_ID);
         $application->shouldNotReceive('getApplicationDocuments');
 
         $this->applicationRepo->shouldReceive('fetchById')
@@ -297,7 +297,7 @@ final class FinancialEvidenceTest extends TestCase
     {
         foreach ($documentIds as $documentId) {
             $analysis = m::mock(DocumentAnalysis::class);
-            $analysis->shouldReceive('getId')->andReturn($documentId * 10);
+            $analysis->expects('getId')->andReturn($documentId * 10);
 
             $this->analysisRepo->shouldReceive('createPending')
                 ->once()

@@ -187,7 +187,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->setApplicationCompletion(new ApplicationCompletion($this->mockApp))
             ->setGoodsOrPsv(new RefData($goodOrPsv))
             //  mocked methods
-            ->shouldReceive('setStatus')
+            ->expects('setStatus')
             ->with($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION))
             ->andReturnSelf()
             ->shouldReceive('getCode')->andReturn('TEST CODE')
@@ -221,7 +221,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         }
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, self::VERSION)
             ->andReturn($this->mockApp);
 
@@ -432,10 +432,10 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $application->setGoodsOrPsv(new RefData(LicenceEntity::LICENCE_CATEGORY_PSV));
         $application->setApplicationCompletion(new ApplicationCompletion($application));
         $application
-            ->shouldReceive('setStatus')
+            ->expects('setStatus')
             ->with($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION))
             ->andReturnSelf()
-            ->shouldReceive('getCode')
+            ->shouldReceive('getCode')->twice()
             ->andReturn('TEST CODE');
 
         $expectedTargetCompletionDate = clone $now;
@@ -452,7 +452,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->never();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, self::VERSION)
             ->andReturn($application);
 
@@ -563,10 +563,10 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $application->setGoodsOrPsv($this->mapRefdata(LicenceEntity::LICENCE_CATEGORY_PSV));
 
         $application
-            ->shouldReceive('setStatus')
+            ->expects('setStatus')
             ->with($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION))
             ->andReturnSelf()
-            ->shouldReceive('getCode')
+            ->shouldReceive('getCode')->once()
             ->andReturn('TEST CODE');
 
         $expectedTargetCompletionDate = clone $now;
@@ -585,7 +585,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturnSelf();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, self::VERSION)
             ->andReturn($application);
 
@@ -682,7 +682,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $application->setIsVariation(true);
         $application->shouldReceive('getVariationCompletion')->with()->andReturn($applicationCompletion);
         $application
-            ->shouldReceive('setStatus')
+            ->expects('setStatus')
             ->with($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION))
             ->andReturnSelf()
             ->shouldReceive('getCode')
@@ -701,7 +701,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($expectedTargetCompletionDate);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, self::VERSION)
             ->andReturn($application);
 
@@ -895,7 +895,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
     {
         $command = Cmd::create(['id' => self::APP_ID, 'version' => self::VERSION]);
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, self::VERSION)
             ->andReturn($this->mockApp);
         return $command;
@@ -917,13 +917,13 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
     public function testExternalSubmitWithoutSmsAllowedWhenCaptureOff(): void
     {
-        $this->toggleService->shouldReceive('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn(false);
+        $this->toggleService->expects('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn(false);
         $this->setupIsExternalUser(true);
         $this->mockApp->setIsVariation(false);
         $command = $this->submitCommand();
 
         // the first side effect after the guard proves it was passed
-        $this->commandHandler->shouldReceive('handleCommand')->andThrow(new \RuntimeException('after-guard'));
+        $this->commandHandler->expects('handleCommand')->andThrow(new \RuntimeException('after-guard'));
 
         $this->expectExceptionMessage('after-guard');
         $this->sut->handleCommand($command);
@@ -936,7 +936,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $command = $this->submitCommand();
 
         // the first side effect after the guard proves it was passed
-        $this->commandHandler->shouldReceive('handleCommand')->andThrow(new \RuntimeException('after-guard'));
+        $this->commandHandler->expects('handleCommand')->andThrow(new \RuntimeException('after-guard'));
 
         $this->expectExceptionMessage('after-guard');
         $this->sut->handleCommand($command);
@@ -948,7 +948,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $command = $this->submitCommand();
 
         // the first side effect after the guard proves it was passed
-        $this->commandHandler->shouldReceive('handleCommand')->andThrow(new \RuntimeException('after-guard'));
+        $this->commandHandler->expects('handleCommand')->andThrow(new \RuntimeException('after-guard'));
 
         $this->expectExceptionMessage('after-guard');
         $this->sut->handleCommand($command);
@@ -968,7 +968,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         $application->setStatus($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, self::VERSION)
             ->andReturn($application);
 

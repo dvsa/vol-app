@@ -44,7 +44,7 @@ class CanAccessSiWithIdTest extends AbstractHandlerTestCase
     public function testIsValidWhenSiBelongsToCase(): void
     {
         $dto = m::mock(SiQuery::class);
-        $dto->shouldReceive('getId')->andReturn(1);
+        $dto->expects('getId')->andReturn(1);
         $dto->shouldReceive('getCase')->once()->andReturn(2);
 
         $this->setIsGranted(Permission::INTERNAL_USER, true);
@@ -56,7 +56,7 @@ class CanAccessSiWithIdTest extends AbstractHandlerTestCase
     public function testIsNotValidWhenSiDoesNotBelongToCase(): void
     {
         $dto = m::mock(SiQuery::class);
-        $dto->shouldReceive('getId')->andReturn(1);
+        $dto->expects('getId')->andReturn(1);
         $dto->shouldReceive('getCase')->once()->andReturn(2);
 
         $this->setIsValid('seriousInfringementBelongsToCase', [1, 2], false);

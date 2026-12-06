@@ -277,7 +277,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->once()
             ->andReturn($this->getMockIdentity());
 
         $this->mockedAdapter->shouldReceive('register')->once();
@@ -419,7 +419,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->once()
             ->andReturn($this->getMockIdentity());
 
         $this->mockedAdapter->shouldReceive('register')->once();
@@ -591,7 +591,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->once()
             ->andReturn($this->getMockIdentity());
 
         $this->repoMap['User']
@@ -663,7 +663,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->once()
             ->andReturn($this->getMockIdentity());
 
         $this->mockedAdapter->shouldReceive('register')->once()->andThrow(ClientException::class);

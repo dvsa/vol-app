@@ -33,7 +33,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
 
         $this->query = PermitsAvailableQry::create(['id' => 47]);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($this->query)
             ->andReturn($this->irhpApplication);
 
@@ -45,7 +45,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $irhpPermitStockId = 47;
 
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow->shouldReceive('isActive')
+        $irhpPermitWindow->expects('isActive')
             ->withNoArgs()
             ->andReturn(true);
         $irhpPermitWindow->shouldReceive('getIrhpPermitStock->getId')
@@ -57,7 +57,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow')
             ->andReturn($irhpPermitWindow);
 
-        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->shouldReceive('hasAvailability')
+        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->expects('hasAvailability')
             ->with($irhpPermitStockId)
             ->andReturn(true);
 
@@ -72,7 +72,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $irhpPermitStockId = 47;
 
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow->shouldReceive('isActive')
+        $irhpPermitWindow->expects('isActive')
             ->withNoArgs()
             ->andReturn(true);
         $irhpPermitWindow->shouldReceive('getIrhpPermitStock->getId')
@@ -84,7 +84,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow')
             ->andReturn($irhpPermitWindow);
 
-        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->shouldReceive('hasAvailability')
+        $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->expects('hasAvailability')
             ->with($irhpPermitStockId)
             ->andReturn(false);
 
@@ -97,7 +97,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
     public function testReturnFalseWhenWindowClosed(): void
     {
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow->shouldReceive('isActive')
+        $irhpPermitWindow->expects('isActive')
             ->withNoArgs()
             ->andReturn(false);
 

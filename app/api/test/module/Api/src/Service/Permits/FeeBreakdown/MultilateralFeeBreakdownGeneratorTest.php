@@ -30,21 +30,21 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $issueFeeFullProdRef = 'PRODUCT_REFERENCE_MULTILATERAL_ISSUE_FULL';
 
         $issueFeeTypePartial = m::mock(FeeType::class);
-        $issueFeeTypePartial->shouldReceive('getProductReference')
+        $issueFeeTypePartial->expects('getProductReference')
             ->andReturn($issueFeePartialProdRef);
 
         $issueFeeTypeFull = m::mock(FeeType::class);
-        $issueFeeTypeFull->shouldReceive('getProductReference')
+        $issueFeeTypeFull->expects('getProductReference')
             ->andReturn($issueFeeFullProdRef);
 
         $outstandingIssueFee1 = m::mock(Fee::class);
-        $outstandingIssueFee1->shouldReceive('getFeeType')
+        $outstandingIssueFee1->expects('getFeeType')
             ->andReturn($issueFeeTypePartial);
-        $outstandingIssueFee1->shouldReceive('getInvoicedDate')
+        $outstandingIssueFee1->expects('getInvoicedDate')
             ->andReturn(new DateTime('2019-06-01 13:14:26', new DateTimeZone('+0000')));
 
         $outstandingIssueFee2 = m::mock(Fee::class);
-        $outstandingIssueFee2->shouldReceive('getFeeType')
+        $outstandingIssueFee2->expects('getFeeType')
             ->andReturn($issueFeeTypeFull);
 
         $outstandingIssueFees = [
@@ -89,17 +89,17 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $irhpApplication = m::mock(IrhpApplication::class);
         $irhpApplication->shouldReceive('getIrhpPermitType->isMultilateral')
             ->andReturn(true);
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')
             ->andReturn($irhpPermitApplications);
         $irhpApplication->shouldReceive('getLatestOutstandingApplicationFee->getFeeType')
             ->andReturn($applicationFeeType);
-        $irhpApplication->shouldReceive('getOutstandingIssueFees')
+        $irhpApplication->expects('getOutstandingIssueFees')
             ->andReturn($outstandingIssueFees);
-        $irhpApplication->shouldReceive('getFeePerPermit')
+        $irhpApplication->expects('getFeePerPermit')
             ->with($applicationFeeType, $issueFeeTypePartial)
             ->andReturn($partialFeePerPermit);
         $irhpApplication->shouldReceive('getFeePerPermit')
-            ->with($applicationFeeType, $issueFeeTypeFull)
+            ->with($applicationFeeType, $issueFeeTypeFull)->twice()
             ->andReturn($fullFeePerPermit);
 
         $expectedResult = [

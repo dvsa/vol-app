@@ -211,10 +211,10 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(RefData::APP_VEHICLE_TYPE_HGV),
                 0
             )
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->once()
             ->andReturn(
                 m::mock(Licence::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn(222)
                     ->getMock()
             );
@@ -308,11 +308,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getFeeType->getFeeType->getId')
             ->andReturn(FeeTypeEntity::FEE_TYPE_APP);
         $appFee
-            ->shouldReceive('isNewApplicationFee')
+            ->expects('isNewApplicationFee')
             ->andReturn(true)
-            ->shouldReceive('isPaid')
+            ->shouldReceive('isPaid')->once()
             ->andReturn(false)
-            ->shouldReceive('isPartPaid')
+            ->shouldReceive('isPartPaid')->once()
             ->andReturn(true);
         $application->setFees(new ArrayCollection([$appFee]));
 
@@ -638,10 +638,10 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData($expectedVehicleType),
                 $expectedLgvDeclarationConfirmation
             )
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->once()
             ->andReturn(
                 m::mock(Licence::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')
                     ->andReturn(222)
                     ->getMock()
             );

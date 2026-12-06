@@ -91,7 +91,7 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->shouldReceive('getAdminOrganisationUsers')
+        $organisation->expects('getAdminOrganisationUsers')
             ->andReturn([$orgUser1, $orgUser2]);
         $organisation->shouldReceive('getName')->times($times)->withNoArgs()->andReturn($orgName);
 
@@ -99,7 +99,7 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
         $this->references[Licence::class][111]->setTranslateToWelsh(true);
         $this->references[Licence::class][111]->setLicNo('AB12345678');
 
-        $this->repoMap['CorrespondenceInbox']->shouldReceive('save')
+        $this->repoMap['CorrespondenceInbox']->expects('save')
             ->with(m::type(CorrespondenceInbox::class))
             ->andReturnUsing(
                 function (CorrespondenceInbox $record) {
@@ -168,8 +168,8 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
 
         $organisation = m::mock(Organisation::class)->makePartial();
         $organisation->setId(55);
-        $organisation->shouldReceive('getAdminOrganisationUsers')->andReturn([$orgUser]);
-        $organisation->shouldReceive('getName')->andReturn('org');
+        $organisation->expects('getAdminOrganisationUsers')->andReturn([$orgUser]);
+        $organisation->expects('getName')->andReturn('org');
 
         $licence = $this->references[Licence::class][111];
         $licence->setOrganisation($organisation);
@@ -177,10 +177,10 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
         $licence->setId(111);
         $this->references[Document::class][222]->setId(222);
 
-        $this->repoMap['CorrespondenceInbox']->shouldReceive('save')
+        $this->repoMap['CorrespondenceInbox']->expects('save')
             ->andReturnUsing(fn (CorrespondenceInbox $record) => $record->setId(123));
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')
             ->with(
                 m::on(function (Message $message): bool {
                     $this->assertSame(
@@ -244,14 +244,14 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->shouldReceive('getAdminOrganisationUsers')
+        $organisation->expects('getAdminOrganisationUsers')
             ->andReturn([$orgUser1, $orgUser2]);
 
         $this->references[Licence::class][111]->setOrganisation($organisation);
         $this->references[Licence::class][111]->setTranslateToWelsh(true);
         $this->references[Licence::class][111]->setLicNo('AB12345678');
 
-        $this->repoMap['CorrespondenceInbox']->shouldReceive('save')
+        $this->repoMap['CorrespondenceInbox']->expects('save')
             ->with(m::type(CorrespondenceInbox::class))
             ->andReturnUsing(
                 function (CorrespondenceInbox $record) {

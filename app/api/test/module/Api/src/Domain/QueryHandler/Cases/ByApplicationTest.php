@@ -47,12 +47,12 @@ final class ByApplicationTest extends QueryHandlerTestCase
         $mockResult = m::mock();
 
         $licence = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn($licenceId)
             ->getMock();
 
         $application = m::mock()
-            ->shouldReceive('getLicence')
+            ->expects('getLicence')
             ->andReturn($licence)
             ->getMock();
 
@@ -60,7 +60,7 @@ final class ByApplicationTest extends QueryHandlerTestCase
             ->shouldReceive('getLicence')
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with($applicationId)
             ->andReturn($application);
 
@@ -72,7 +72,7 @@ final class ByApplicationTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn(2);
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
                 function ($dto) use ($mockResult, $query, $applicationId) {
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Cases\ByLicence::class, $dto);

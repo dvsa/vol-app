@@ -82,7 +82,7 @@ final class PrintPermitsTest extends AbstractCommandHandlerTestCase
         $command = PrintPermitsCmd::create($cmdData);
 
         $this->repoMap['Queue']
-            ->shouldReceive('isItemInQueue')
+            ->expects('isItemInQueue')
             ->with(
                 [Queue::TYPE_PERMIT_GENERATE, Queue::TYPE_PERMIT_PRINT],
                 [Queue::STATUS_QUEUED, Queue::STATUS_PROCESSING]
@@ -105,7 +105,7 @@ final class PrintPermitsTest extends AbstractCommandHandlerTestCase
         $command = PrintPermitsCmd::create($cmdData);
 
         $this->repoMap['Queue']
-            ->shouldReceive('isItemInQueue')
+            ->expects('isItemInQueue')
             ->with(
                 [Queue::TYPE_PERMIT_GENERATE, Queue::TYPE_PERMIT_PRINT],
                 [Queue::STATUS_QUEUED, Queue::STATUS_PROCESSING]

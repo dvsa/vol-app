@@ -56,7 +56,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($busRegId);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg)
             ->shouldReceive('save')

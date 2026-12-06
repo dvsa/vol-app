@@ -19,7 +19,7 @@ final class PublicationGeneratorFactoryTest extends MockeryTestCase
     {
         /** @var  \Laminas\ServiceManager\ServiceLocatorInterface $mockSl */
         $mockSl = m::mock(ContainerInterface::class)
-            ->shouldReceive('get')
+            ->shouldReceive('get')->times(3)
             ->andReturnUsing(
                 function ($class) {
                     $map = [

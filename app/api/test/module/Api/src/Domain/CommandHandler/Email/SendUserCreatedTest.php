@@ -72,7 +72,7 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
         $user->setContactDetails($contactDetails);
         $user->getOrganisationUsers()->add($organisationUser);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 
@@ -133,7 +133,7 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
         $user->setLoginId($loginId);
         $user->setContactDetails($contactDetails);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 

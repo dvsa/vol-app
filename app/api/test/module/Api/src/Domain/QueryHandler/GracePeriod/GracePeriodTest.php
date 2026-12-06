@@ -31,7 +31,7 @@ final class GracePeriodTest extends QueryHandlerTestCase
         $mockEntity = m::mock(\Dvsa\Olcs\Api\Entity\Licence\GracePeriod::class);
         $mockEntity->shouldReceive('serialize')->once()->with(['gracePeriodType'])->andReturn(['unitKey' => 'unitVal']);
 
-        $this->repoMap['GracePeriod']->shouldReceive('fetchUsingId')
+        $this->repoMap['GracePeriod']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockEntity);
 

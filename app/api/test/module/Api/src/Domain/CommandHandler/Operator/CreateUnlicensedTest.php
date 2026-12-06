@@ -62,7 +62,7 @@ final class CreateUnlicensedTest extends AbstractCommandHandlerTestCase
         $this->references = [
             TrafficAreaEntity::class => [
                 'N' => m::mock(TrafficAreaEntity::class)->makePartial()
-                    ->shouldReceive('getIsNi')
+                    ->expects('getIsNi')
                     ->andReturn(true)
                     ->getMock(),
             ],
@@ -133,7 +133,7 @@ final class CreateUnlicensedTest extends AbstractCommandHandlerTestCase
             ->twice(); // saved twice due to licence no. generation
 
         $this->repoMap['ContactDetails']
-            ->shouldReceive('populateRefDataReference')
+            ->expects('populateRefDataReference')
             ->with($contactDetailsData)
             ->andReturn($contactDetails);
 

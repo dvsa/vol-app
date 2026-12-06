@@ -85,10 +85,10 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
         $task2->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam);
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
-            ->shouldReceive('fetchById')->with(self::TASK_ID_2)->andReturn($task2)
-            ->shouldReceive('save')->with($task1)
-            ->shouldReceive('save')->with($task2);
+            ->expects('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
+            ->shouldReceive('fetchById')->with(self::TASK_ID_2)->once()->andReturn($task2)
+            ->shouldReceive('save')->with($task1)->once()
+            ->shouldReceive('save')->with($task2)->once();
 
         $result = $this->sut->handleCommand($command);
 
@@ -122,10 +122,10 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
         $task2->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam);
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
-            ->shouldReceive('fetchById')->with(self::TASK_ID_2)->andReturn($task2)
-            ->shouldReceive('save')->with($task1)
-            ->shouldReceive('save')->with($task2);
+            ->expects('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
+            ->shouldReceive('fetchById')->with(self::TASK_ID_2)->once()->andReturn($task2)
+            ->shouldReceive('save')->with($task1)->once()
+            ->shouldReceive('save')->with($task2)->once();
 
         $result = $this->sut->handleCommand($command);
 
@@ -153,8 +153,8 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
         $task1->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam2);
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
-            ->shouldReceive('save')->with($task1);
+            ->expects('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
+            ->shouldReceive('save')->with($task1)->once();
 
         $result = $this->sut->handleCommand($command);
 

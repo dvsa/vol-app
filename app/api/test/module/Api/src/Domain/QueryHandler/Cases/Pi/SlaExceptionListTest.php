@@ -32,18 +32,18 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
     {
         // Create mock SLA exceptions
         $slaException1 = m::mock(SlaExceptionEntity::class);
-        $slaException1->shouldReceive('getId')->andReturn(1);
-        $slaException1->shouldReceive('getSlaDescription')->andReturn('Standard processing time');
-        $slaException1->shouldReceive('getSlaExceptionDescription')->andReturn('Exception for complex cases');
-        $slaException1->shouldReceive('getEffectiveFrom')->andReturn(new \DateTime('2024-01-01'));
-        $slaException1->shouldReceive('getEffectiveTo')->andReturn(new \DateTime('2024-12-31'));
+        $slaException1->expects('getId')->andReturn(1);
+        $slaException1->expects('getSlaDescription')->andReturn('Standard processing time');
+        $slaException1->expects('getSlaExceptionDescription')->andReturn('Exception for complex cases');
+        $slaException1->expects('getEffectiveFrom')->andReturn(new \DateTime('2024-01-01'));
+        $slaException1->expects('getEffectiveTo')->andReturn(new \DateTime('2024-12-31'));
 
         $slaException2 = m::mock(SlaExceptionEntity::class);
-        $slaException2->shouldReceive('getId')->andReturn(2);
-        $slaException2->shouldReceive('getSlaDescription')->andReturn('Fast track processing');
-        $slaException2->shouldReceive('getSlaExceptionDescription')->andReturn('Emergency exception');
-        $slaException2->shouldReceive('getEffectiveFrom')->andReturn(new \DateTime('2024-06-01'));
-        $slaException2->shouldReceive('getEffectiveTo')->andReturn(null);
+        $slaException2->expects('getId')->andReturn(2);
+        $slaException2->expects('getSlaDescription')->andReturn('Fast track processing');
+        $slaException2->expects('getSlaExceptionDescription')->andReturn('Emergency exception');
+        $slaException2->expects('getEffectiveFrom')->andReturn(new \DateTime('2024-06-01'));
+        $slaException2->expects('getEffectiveTo')->andReturn(null);
 
         $mockExceptions = [$slaException1, $slaException2];
 
@@ -114,11 +114,11 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
     {
         // Create mock SLA exception with string dates
         $slaException = m::mock(SlaExceptionEntity::class);
-        $slaException->shouldReceive('getId')->andReturn(1);
-        $slaException->shouldReceive('getSlaDescription')->andReturn('Test SLA');
-        $slaException->shouldReceive('getSlaExceptionDescription')->andReturn('Test Exception');
-        $slaException->shouldReceive('getEffectiveFrom')->andReturn('2024-01-01'); // String date
-        $slaException->shouldReceive('getEffectiveTo')->andReturn('2024-12-31'); // String date
+        $slaException->expects('getId')->andReturn(1);
+        $slaException->expects('getSlaDescription')->andReturn('Test SLA');
+        $slaException->expects('getSlaExceptionDescription')->andReturn('Test Exception');
+        $slaException->expects('getEffectiveFrom')->andReturn('2024-01-01'); // String date
+        $slaException->expects('getEffectiveTo')->andReturn('2024-12-31'); // String date
 
         $mockExceptions = [$slaException];
 
@@ -157,11 +157,11 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
     {
         // Create mock SLA exception
         $slaException = m::mock(SlaExceptionEntity::class);
-        $slaException->shouldReceive('getId')->andReturn(5);
-        $slaException->shouldReceive('getSlaDescription')->andReturn('Weekly reporting');
-        $slaException->shouldReceive('getSlaExceptionDescription')->andReturn('Holiday exception');
-        $slaException->shouldReceive('getEffectiveFrom')->andReturn(new \DateTime('2024-01-15'));
-        $slaException->shouldReceive('getEffectiveTo')->andReturn(new \DateTime('2024-01-22'));
+        $slaException->expects('getId')->andReturn(5);
+        $slaException->expects('getSlaDescription')->andReturn('Weekly reporting');
+        $slaException->expects('getSlaExceptionDescription')->andReturn('Holiday exception');
+        $slaException->expects('getEffectiveFrom')->andReturn(new \DateTime('2024-01-15'));
+        $slaException->expects('getEffectiveTo')->andReturn(new \DateTime('2024-01-22'));
 
         $mockExceptions = [$slaException];
 

@@ -60,10 +60,10 @@ final class CandidatePermitsCreatorTest extends MockeryTestCase
 
         $this->irhpCandidatePermitRepo = m::mock(IrhpCandidatePermitRepository::class);
         $this->irhpCandidatePermitRepo->shouldReceive('getRefdataReference')
-            ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
+            ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)->twice()
             ->andReturn($this->euro5EmissionsCategoryRefData);
         $this->irhpCandidatePermitRepo->shouldReceive('getRefdataReference')
-            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
+            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)->times(3)
             ->andReturn($this->euro6EmissionsCategoryRefData);
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro5CandidatePermit1)
@@ -92,14 +92,14 @@ final class CandidatePermitsCreatorTest extends MockeryTestCase
         $applicationScore = 20;
 
         $this->irhpPermitApplication->shouldReceive('getPermitIntensityOfUse')
-            ->with(null)
+            ->with(null)->twice()
             ->andReturn($intensityOfUse);
         $this->irhpPermitApplication->shouldReceive('getPermitApplicationScore')
-            ->with(null)
+            ->with(null)->twice()
             ->andReturn($applicationScore);
 
         $this->systemParameterRepo->shouldReceive('fetchValue')
-            ->with(SystemParameter::USE_ALT_ECMT_IOU_ALGORITHM)
+            ->with(SystemParameter::USE_ALT_ECMT_IOU_ALGORITHM)->twice()
             ->andReturn(0);
 
         $this->irhpCandidatePermitFactory->shouldReceive('create')
@@ -138,21 +138,21 @@ final class CandidatePermitsCreatorTest extends MockeryTestCase
         $euro6IntensityOfUse = 50;
         $euro6ApplicationScore = 40;
 
-        $this->irhpPermitApplication->shouldReceive('getPermitIntensityOfUse')
+        $this->irhpPermitApplication->expects('getPermitIntensityOfUse')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5IntensityOfUse);
-        $this->irhpPermitApplication->shouldReceive('getPermitApplicationScore')
+        $this->irhpPermitApplication->expects('getPermitApplicationScore')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5ApplicationScore);
-        $this->irhpPermitApplication->shouldReceive('getPermitIntensityOfUse')
+        $this->irhpPermitApplication->expects('getPermitIntensityOfUse')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6IntensityOfUse);
-        $this->irhpPermitApplication->shouldReceive('getPermitApplicationScore')
+        $this->irhpPermitApplication->expects('getPermitApplicationScore')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6ApplicationScore);
 
         $this->systemParameterRepo->shouldReceive('fetchValue')
-            ->with(SystemParameter::USE_ALT_ECMT_IOU_ALGORITHM)
+            ->with(SystemParameter::USE_ALT_ECMT_IOU_ALGORITHM)->twice()
             ->andReturn(1);
 
         $this->irhpCandidatePermitFactory->shouldReceive('create')

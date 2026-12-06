@@ -49,7 +49,7 @@ final class QueueTest extends MockeryTestCase
             'QueueUrl' => 'some_url'
         ];
 
-        $this->queue->shouldReceive('sendMessage');
+        $this->queue->expects('sendMessage');
 
         $this->sut->sendMessage($message);
 
@@ -82,7 +82,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->shouldReceive('sendMessage')
+        $this->queue->expects('sendMessage')
             ->andThrow(new AwsException('failed to send message', $exceptionCommand, $context));
 
         $this->expectException(AwsException::class);
@@ -92,7 +92,7 @@ final class QueueTest extends MockeryTestCase
 
     public function testFetchMessagesEmpty(): void
     {
-        $this->queue->shouldReceive('receiveMessage')
+        $this->queue->expects('receiveMessage')
             ->with([
                 'MaxNumberOfMessages' => 3,
                 'MessageAttributeNames' => ['All'],
@@ -107,7 +107,7 @@ final class QueueTest extends MockeryTestCase
 
     public function testFetchMessagesNotEmpty(): void
     {
-        $this->queue->shouldReceive('receiveMessage')
+        $this->queue->expects('receiveMessage')
             ->with([
                 'MaxNumberOfMessages' => 1,
                 'MessageAttributeNames' => ['All'],
@@ -148,7 +148,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->shouldReceive('receiveMessage')
+        $this->queue->expects('receiveMessage')
             ->andThrow(new AwsException('', $exceptionCommand, $context));
 
         $this->expectException(AwsException::class);
@@ -179,7 +179,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->shouldReceive('deleteMessage')->with([
+        $this->queue->expects('deleteMessage')->with([
             'QueueUrl' => 'queue_url',
             'ReceiptHandle' => 'receipt_handle'
         ])

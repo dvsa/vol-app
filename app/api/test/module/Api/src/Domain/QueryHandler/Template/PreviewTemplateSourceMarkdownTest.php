@@ -35,20 +35,20 @@ final class PreviewTemplateSourceMarkdownTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1, 'source' => $source]);
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')->andReturn(['Default' => ['name' => 'world']]);
-        $template->shouldReceive('getLocale')->andReturn('en_GB');
-        $template->shouldReceive('getFormat')->andReturn(PreviewTemplateSource::FORMAT_MARKDOWN);
-        $template->shouldReceive('getDescription')->andReturn('Greeting template');
+        $template->expects('getDecodedTestData')->andReturn(['Default' => ['name' => 'world']]);
+        $template->expects('getLocale')->andReturn('en_GB');
+        $template->expects('getFormat')->andReturn(PreviewTemplateSource::FORMAT_MARKDOWN);
+        $template->expects('getDescription')->andReturn('Greeting template');
 
         $this->mockedSmServices['TemplatePlainTextTwigRenderer']
-            ->shouldReceive('renderString')->with($source, ['name' => 'world'])
+            ->expects('renderString')->with($source, ['name' => 'world'])
             ->andReturn('Hello **world**');
         $this->mockedSmServices['TemplateTwigRenderer']->shouldNotReceive('renderString');
 
         // Bypass the strategy-selecting renderer entirely for md rows.
         $this->mockedSmServices['TemplateStrategySelectingViewRenderer']->shouldNotReceive('render');
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($query)->andReturn($template);
+        $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);
 
         $result = $this->sut->handleQuery($query);
 
@@ -67,18 +67,18 @@ final class PreviewTemplateSourceMarkdownTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1, 'source' => $source]);
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')->andReturn(['Default' => ['name' => 'Smith & Sons <b>']]);
-        $template->shouldReceive('getLocale')->andReturn('en_GB');
-        $template->shouldReceive('getFormat')->andReturn(PreviewTemplateSource::FORMAT_MARKDOWN);
-        $template->shouldReceive('getDescription')->andReturn('Greeting template');
+        $template->expects('getDecodedTestData')->andReturn(['Default' => ['name' => 'Smith & Sons <b>']]);
+        $template->expects('getLocale')->andReturn('en_GB');
+        $template->expects('getFormat')->andReturn(PreviewTemplateSource::FORMAT_MARKDOWN);
+        $template->expects('getDescription')->andReturn('Greeting template');
 
         $container = m::mock(\Psr\Container\ContainerInterface::class);
-        $container->shouldReceive('get')->with('TemplateDatabaseTwigLoader')->andReturn(new \Twig\Loader\ArrayLoader([]));
+        $container->expects('get')->with('TemplateDatabaseTwigLoader')->andReturn(new \Twig\Loader\ArrayLoader([]));
         $real = (new \Dvsa\Olcs\Api\Service\Template\PlainTextTwigRendererFactory())($container, 'x');
-        $this->mockedSmServices['TemplatePlainTextTwigRenderer']->shouldReceive('renderString')
+        $this->mockedSmServices['TemplatePlainTextTwigRenderer']->expects('renderString')
             ->andReturnUsing(fn ($src, $vars) => $real->renderString($src, $vars));
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($query)->andReturn($template);
+        $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);
 
         $preview = (string) $this->sut->handleQuery($query)['Default'];
 

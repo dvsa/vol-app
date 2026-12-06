@@ -143,7 +143,7 @@ final class PhoneNumbersTest extends MockeryTestCase
         $bookmark = m::mock(PhoneNumbers::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods()
-            ->shouldReceive('getSnippet')->with('CHECKLIST_2CELL_TABLE')->andReturn('snippet')->getMock();
+            ->expects('getSnippet')->with('CHECKLIST_2CELL_TABLE')->andReturn('snippet')->getMock();
 
         $bookmark->setData([
             'correspondenceCd' => [
@@ -156,7 +156,7 @@ final class PhoneNumbersTest extends MockeryTestCase
 
         $seen = [];
         $parser = m::mock(\Dvsa\Olcs\Api\Service\Document\Parser\RtfParser::class);
-        $parser->shouldReceive('replace')->andReturnUsing(function ($snippet, $tokens) use (&$seen) {
+        $parser->shouldReceive('replace')->times(7)->andReturnUsing(function ($snippet, $tokens) use (&$seen) {
             $seen[] = $tokens;
             return '';
         });

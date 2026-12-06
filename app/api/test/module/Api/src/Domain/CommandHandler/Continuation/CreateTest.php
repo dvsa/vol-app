@@ -72,7 +72,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturn([])
             ->once()
             ->getMock();
-        $this->repoMap['Continuation']->shouldReceive('save')
+        $this->repoMap['Continuation']->expects('save')
             ->with(m::type(ContinuationEntity::class))
             ->andReturnUsing(
                 function (ContinuationEntity $continuation) {

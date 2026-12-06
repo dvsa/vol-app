@@ -36,7 +36,7 @@ final class VehiclesReviewServiceTest extends MockeryTestCase
             ->andReturn('Translated empty vehicle message');
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 

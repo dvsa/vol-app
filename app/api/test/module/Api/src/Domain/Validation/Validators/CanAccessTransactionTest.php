@@ -27,11 +27,11 @@ final class CanAccessTransactionTest extends AbstractValidatorsTestCase
     public function testIsValidId(): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->andReturn(null);
         $entity = m::mock(Transaction::class);
 
         $repo = $this->mockRepo('Transaction');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], true);
 
@@ -41,11 +41,11 @@ final class CanAccessTransactionTest extends AbstractValidatorsTestCase
     public function testIsValidReference(): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->andReturn(null);
         $entity = m::mock(Transaction::class);
 
         $repo = $this->mockRepo('Transaction');
-        $repo->shouldReceive('fetchByReference')->with('ABC1')->andReturn($entity);
+        $repo->expects('fetchByReference')->with('ABC1')->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], true);
 

@@ -127,14 +127,14 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
                 'createCandidatePermits' => static fn () => [
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
@@ -153,28 +153,28 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
                 'createCandidatePermits' => static fn () => [
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
@@ -193,70 +193,70 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
                 'createCandidatePermits' => static fn () => [
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$greece]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$greece]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$hungary]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$hungary]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$italy]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$italy]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$greece]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$greece]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$hungary]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$hungary]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$italy]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$italy]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
@@ -286,42 +286,42 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
                 'createCandidatePermits' => static fn () => [
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$greece, $austria, $hungary, $russia, $italy]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$greece, $austria, $hungary, $russia, $italy]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$russia, $italy, $hungary, $greece, $austria]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$russia, $italy, $hungary, $greece, $austria]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$greece, $austria, $hungary, $russia, $italy]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$greece, $austria, $hungary, $russia, $italy]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$russia, $italy, $hungary, $greece, $austria]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$russia, $italy, $hungary, $greece, $austria]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
@@ -340,28 +340,28 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
                 'createCandidatePermits' => static fn () => [
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $hungary]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $hungary]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
@@ -383,28 +383,28 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
                 'createCandidatePermits' => static fn () => [
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $hungary]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $hungary]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$italy]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$italy]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
@@ -425,49 +425,49 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
                 'createCandidatePermits' => static fn () => [
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
@@ -489,42 +489,42 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
                 'createCandidatePermits' => static fn () => [
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro5
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$austria, $greece, $hungary, $italy, $russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6
                     ),
                     IrhpCandidatePermit::createNew(
                         IrhpPermitApplication::createNewForIrhpApplication(
-                            m::mock(IrhpApplication::class)->shouldReceive('getCountrys')->andReturn(new ArrayCollection([$russia]))->getMock(),
+                            m::mock(IrhpApplication::class)->expects('getCountrys')->andReturn(new ArrayCollection([$russia]))->getMock(),
                             m::mock(IrhpPermitWindow::class)
                         ),
                         $euro6

@@ -56,7 +56,7 @@ final class ResetIrfoGvPermitTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['IrfoGvPermit']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoGvPermit']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($irfoGvPermit);
 

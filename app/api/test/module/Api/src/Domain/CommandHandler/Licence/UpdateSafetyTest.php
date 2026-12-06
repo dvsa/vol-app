@@ -87,7 +87,7 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setTotAuthTrailers($totAuthTrailers);
-        $licence->shouldReceive('canHaveTrailer')
+        $licence->expects('canHaveTrailer')
             ->withNoArgs()
             ->andReturn($canHaveTrailer);
         $licence->shouldReceive('updateSafetyDetails')

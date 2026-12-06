@@ -35,7 +35,7 @@ final class ApplicationTransportManagersReviewServiceTest extends MockeryTestCas
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -59,7 +59,7 @@ final class ApplicationTransportManagersReviewServiceTest extends MockeryTestCas
             ]
         ];
 
-        $this->mockTm->shouldReceive('getConfigFromData')
+        $this->mockTm->expects('getConfigFromData')
             ->with(['bar' => 'foo'])
             ->andReturn(['foo' => 'bar']);
 

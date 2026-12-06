@@ -52,7 +52,7 @@ final class PrintInterimDocumentTest extends AbstractCommandHandlerTestCase
         $application->setIsVariation($isVariation);
         $application->setVehicleType(new RefData($vehicleType));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

@@ -79,12 +79,12 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $application
-            ->shouldReceive('hasApplicationFee')
+            ->expects('hasApplicationFee')
             ->andReturn(false);
 
         $data = [
@@ -139,7 +139,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -190,12 +190,12 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $application
-            ->shouldReceive('hasApplicationFee')
+            ->expects('hasApplicationFee')
             ->andReturn(true);
 
         $result = $this->sut->handleCommand($command);
@@ -241,16 +241,16 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $application
-            ->shouldReceive('isGoods')
+            ->expects('isGoods')
             ->withNoArgs()
             ->andReturnTrue()
             ->shouldReceive('hasHgvAuthorisationIncreased')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($hasHgvAuthorisationIncreased)
             ->shouldReceive('hasLgvAuthorisationIncreased')
             ->withNoArgs()
@@ -258,7 +258,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('hasAuthTrailersIncrease')
             ->withNoArgs()
             ->andReturn($hasAuthTrailersIncrease)
-            ->shouldReceive('hasApplicationFee')
+            ->shouldReceive('hasApplicationFee')->once()
             ->andReturn(false);
 
         $this->expectedSideEffect(
@@ -308,12 +308,12 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setOperatingCentres(new ArrayCollection());
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $application
-            ->shouldReceive('isGoods')
+            ->expects('isGoods')
             ->withNoArgs()
             ->andReturnFalse()
             ->shouldReceive('hasHgvAuthorisationIncreased')
@@ -377,12 +377,12 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $application
-            ->shouldReceive('hasApplicationFee')
+            ->expects('hasApplicationFee')
             ->andReturn(false);
 
         $data = [
@@ -441,12 +441,12 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $application
-            ->shouldReceive('hasApplicationFee')
+            ->expects('hasApplicationFee')
             ->andReturn(false);
 
         $data = [
@@ -511,7 +511,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -575,7 +575,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -638,7 +638,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setAppliedVia($this->mapRefData(Application::APPLIED_VIA_POST));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -681,7 +681,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('isVariation')
             ->andReturn(true)
             ->once()
-            ->shouldReceive('hasApplicationFee')
+            ->shouldReceive('hasApplicationFee')->once()
             ->andReturn(false)
             ->getMock();
 
@@ -690,7 +690,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setId($applicationId = 111);
         $application->setTotAuthVehicles(2);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -743,11 +743,11 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application->setId($applicationId = 111);
         $application->setTotAuthVehicles(1);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['Fee']->shouldReceive('fetchOutstandingFeesByApplicationId')
+        $this->repoMap['Fee']->expects('fetchOutstandingFeesByApplicationId')
             ->with($applicationId)
             ->andReturn([]);
 

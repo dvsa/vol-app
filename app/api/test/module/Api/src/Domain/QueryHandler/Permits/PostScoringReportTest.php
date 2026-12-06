@@ -40,35 +40,35 @@ final class PostScoringReportTest extends QueryHandlerTestCase
         ];
 
         $application27 = m::mock(IrhpApplication::class);
-        $application27->shouldReceive('hasStateRequiredForPostScoringEmail')
+        $application27->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
         $application14 = m::mock(IrhpApplication::class);
-        $application14->shouldReceive('hasStateRequiredForPostScoringEmail')
+        $application14->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnFalse();
         $application62 = m::mock(IrhpApplication::class);
-        $application62->shouldReceive('hasStateRequiredForPostScoringEmail')
+        $application62->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
         $application48 = m::mock(IrhpApplication::class);
-        $application48->shouldReceive('hasStateRequiredForPostScoringEmail')
+        $application48->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnFalse();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchInScopeUnderConsiderationApplicationIds')
+        $this->repoMap['IrhpApplication']->expects('fetchInScopeUnderConsiderationApplicationIds')
             ->with($stockId)
             ->andReturn($inScopeUnderConsiderationApplicationIds);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($application27Id)
             ->andReturn($application27);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($application14Id)
             ->andReturn($application14);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($application62Id)
             ->andReturn($application62);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($application48Id)
             ->andReturn($application48);
 

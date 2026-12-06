@@ -94,16 +94,16 @@ final class CreatorTest extends MockeryTestCase
         $eventHistoryType = EventHistoryTypeEntity::IRHP_APPLICATION_CREATED;
 
         $entity = m::mock(IrhpApplicationEntity::class);
-        $entity->shouldReceive('getId')
+        $entity->expects('getId')
             ->withNoArgs()
             ->andReturn($entityId)
             ->shouldReceive('getVersion')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($entityVersion);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
 
-        $this->eventHistoryTypeRepo->shouldReceive('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -130,16 +130,16 @@ final class CreatorTest extends MockeryTestCase
         $eventData = "New:new Old:old";
 
         $entity = m::mock(UserEntity::class);
-        $entity->shouldReceive('getId')
+        $entity->expects('getId')
             ->withNoArgs()
             ->andReturn($entityId)
             ->shouldReceive('getVersion')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($entityVersion);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
 
-        $this->eventHistoryTypeRepo->shouldReceive('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -170,7 +170,7 @@ final class CreatorTest extends MockeryTestCase
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
 
-        $this->eventHistoryTypeRepo->shouldReceive('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 

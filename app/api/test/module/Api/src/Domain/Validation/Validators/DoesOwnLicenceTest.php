@@ -39,7 +39,7 @@ final class DoesOwnLicenceTest extends AbstractValidatorsTestCase
         $entity = m::mock(Licence::class);
 
         $repo = $this->mockRepo('Licence');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

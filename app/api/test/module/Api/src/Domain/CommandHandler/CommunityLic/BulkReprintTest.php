@@ -44,10 +44,10 @@ final class BulkReprintTest extends AbstractCommandHandlerTestCase
             "20,21,101\n";
 
         $file = m::mock(ContentStoreFile::class);
-        $file->shouldReceive('getContent')
+        $file->expects('getContent')
             ->andReturn($fileContents);
 
-        $this->mockFileUploader->shouldReceive('download')
+        $this->mockFileUploader->expects('download')
             ->with($documentIdentifier)
             ->andReturn($file);
 
@@ -86,9 +86,9 @@ final class BulkReprintTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getDocumentIdentifier')
+        $command->expects('getDocumentIdentifier')
             ->andReturn($documentIdentifier);
-        $command->shouldReceive('getUser')
+        $command->expects('getUser')
             ->andReturn($userId);
 
         $result = $this->sut->handleCommand($command);
@@ -113,15 +113,15 @@ final class BulkReprintTest extends AbstractCommandHandlerTestCase
         $fileContents = implode("\n", array_fill(0, 5001, '1,4,8'));
 
         $file = m::mock(ContentStoreFile::class);
-        $file->shouldReceive('getContent')
+        $file->expects('getContent')
             ->andReturn($fileContents);
 
-        $this->mockFileUploader->shouldReceive('download')
+        $this->mockFileUploader->expects('download')
             ->with($documentIdentifier)
             ->andReturn($file);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getDocumentIdentifier')
+        $command->expects('getDocumentIdentifier')
             ->andReturn($documentIdentifier);
 
         $result = $this->sut->handleCommand($command);

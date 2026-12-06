@@ -38,18 +38,18 @@ final class LicenceTest extends QueryHandlerTestCase
         $currentUser = m::mock(UserEntity::class)->makePartial();
         $currentUser->shouldReceive('isAnonymous')->andReturn(false);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchActiveVehicleCount')
+        $this->repoMap['LicenceVehicle']->expects('fetchActiveVehicleCount')
             ->with(111)
             ->andReturn(1);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchAllVehiclesCount')
+        $this->repoMap['LicenceVehicle']->expects('fetchAllVehiclesCount')
             ->with(111)
             ->andReturn(1);
 
         $this->mockedSmServices = [
             'SectionAccessService' => m::mock(),
             AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+                ->expects('isGranted')->andReturn(false)->getMock(),
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
@@ -70,13 +70,13 @@ final class LicenceTest extends QueryHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
 
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')
             ->andReturn(['foo' => 'bar'])
             ->shouldReceive('getNiFlag')
             ->andReturn('N')
             ->once()
             ->getMock()
-            ->shouldReceive('getOrganisation')->andReturn(
+            ->expects('getOrganisation')->andReturn(
                 m::mock(Organisation::class)->shouldReceive('isMlh')->once()
                     ->andReturn(true)
                     ->getMock()
@@ -86,12 +86,12 @@ final class LicenceTest extends QueryHandlerTestCase
             ->once()
             ->shouldReceive('getStatus->getId')
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
-        $licence->shouldReceive('hasQueuedRevocation')->andReturn($hasQueuedRevocation);
+        $licence->expects('hasQueuedRevocation')->andReturn($hasQueuedRevocation);
 
         $mockContinuationDetail = m::mock(\Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail::class)
             ->shouldReceive('serialize')->with(['continuation', 'licence'])->once()->andReturn(['CD'])
             ->getMock();
-        $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(111)
+        $this->repoMap['ContinuationDetail']->expects('fetchForLicence')->with(111)
             ->andReturn([$mockContinuationDetail]);
         $this->repoMap['Note']
             ->shouldReceive('fetchForOverview')
@@ -99,11 +99,11 @@ final class LicenceTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('latest note');
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 
@@ -146,13 +146,13 @@ final class LicenceTest extends QueryHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
 
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')
             ->andReturn(['foo' => 'bar'])
             ->shouldReceive('getNiFlag')
             ->andReturn('N')
             ->once()
             ->getMock()
-            ->shouldReceive('getOrganisation')->andReturn(
+            ->expects('getOrganisation')->andReturn(
                 m::mock(Organisation::class)->shouldReceive('isMlh')->once()
                     ->andReturn(true)
                     ->getMock()
@@ -162,9 +162,9 @@ final class LicenceTest extends QueryHandlerTestCase
             ->once()
             ->shouldReceive('getStatus->getId')
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
-        $licence->shouldReceive('hasQueuedRevocation')->andReturn($hasQueuedRevocation);
+        $licence->expects('hasQueuedRevocation')->andReturn($hasQueuedRevocation);
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(111)
+        $this->repoMap['ContinuationDetail']->expects('fetchForLicence')->with(111)
             ->andReturn([]);
         $this->repoMap['Note']
             ->shouldReceive('fetchForOverview')
@@ -172,11 +172,11 @@ final class LicenceTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('latest note');
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 
@@ -226,13 +226,13 @@ final class LicenceTest extends QueryHandlerTestCase
         $continuationDetail = new ContinuationDetail();
         $continuationDetail->setStatus(new RefData($continuationDetailStatusId));
 
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')
             ->andReturn(['foo' => 'bar'])
             ->shouldReceive('getNiFlag')
             ->andReturn('N')
             ->once()
             ->getMock()
-            ->shouldReceive('getOrganisation')->andReturn(
+            ->expects('getOrganisation')->andReturn(
                 m::mock(Organisation::class)->shouldReceive('isMlh')->once()
                     ->andReturn(true)
                     ->getMock()
@@ -241,16 +241,16 @@ final class LicenceTest extends QueryHandlerTestCase
             ->shouldReceive('isExpiring')->with()->once()->andReturn($isExpiring)
             ->shouldReceive('getStatus->getId')
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
-        $licence->shouldReceive('hasQueuedRevocation')->andReturn($hasQueuedRevocation);
+        $licence->expects('hasQueuedRevocation')->andReturn($hasQueuedRevocation);
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(111)
+        $this->repoMap['ContinuationDetail']->expects('fetchForLicence')->with(111)
             ->andReturn([$continuationDetail]);
         $this->repoMap['Note']->shouldReceive('fetchForOverview')->with(111)->once()->andReturn('latest note');
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($query)->andReturn($licence);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($query)->andReturn($licence);
         $this->repoMap['SystemParameter']->shouldReceive('getDisabledDigitalContinuations')->with()
             ->andReturn($isSystemParamDisabled);
 
-        $this->repoMap['Application']->shouldReceive('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 
@@ -323,13 +323,13 @@ final class LicenceTest extends QueryHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
 
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')
             ->andReturn(['foo' => 'bar'])
             ->shouldReceive('getNiFlag')
             ->andReturn('N')
             ->once()
             ->getMock()
-            ->shouldReceive('getOrganisation')->andReturn(
+            ->expects('getOrganisation')->andReturn(
                 m::mock(Organisation::class)->shouldReceive('isMlh')->once()
                     ->andReturn(true)
                     ->getMock()
@@ -337,14 +337,14 @@ final class LicenceTest extends QueryHandlerTestCase
             ->shouldReceive('isSpecialRestricted')->andReturn(true)->once()
             ->shouldReceive('getStatus->getId')
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
-        $licence->shouldReceive('hasQueuedRevocation')->andReturn($hasQueuedRevocation);
+        $licence->expects('hasQueuedRevocation')->andReturn($hasQueuedRevocation);
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(111)
+        $this->repoMap['ContinuationDetail']->expects('fetchForLicence')->with(111)
             ->andReturn([]);
         $this->repoMap['Note']->shouldReceive('fetchForOverview')->with(111)->once()->andReturn('latest note');
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($query)->andReturn($licence);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($query)->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 

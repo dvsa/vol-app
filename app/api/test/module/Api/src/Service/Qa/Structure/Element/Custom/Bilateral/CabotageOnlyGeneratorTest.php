@@ -30,17 +30,17 @@ final class CabotageOnlyGeneratorTest extends MockeryTestCase
             ->andReturn($countryName);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getAnswerValue')
+        $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $cabotageOnly = m::mock(CabotageOnly::class);
 
         $cabotageOnlyFactory = m::mock(CabotageOnlyFactory::class);
-        $cabotageOnlyFactory->shouldReceive('create')
+        $cabotageOnlyFactory->expects('create')
             ->with($expectedYesNo, $countryName)
             ->andReturn($cabotageOnly);
 

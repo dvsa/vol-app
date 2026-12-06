@@ -33,7 +33,7 @@ final class NumberOfPermitsMoroccoQuestionHandlerTest extends MockeryTestCase
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 

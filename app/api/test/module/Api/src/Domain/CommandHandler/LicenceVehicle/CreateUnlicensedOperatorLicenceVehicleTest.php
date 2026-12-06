@@ -50,7 +50,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licence = m::mock(LicenceEntity::class);
 
         $this->repoMap['Organisation']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($organisationId)
             ->andReturn($organisation);
 
@@ -61,7 +61,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $savedLicenceVehicle = null;
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('save')
+            ->expects('save')
             ->with(m::type(LicenceVehicleEntity::class))
             ->andReturnUsing(
                 function (
@@ -119,7 +119,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licence = m::mock(LicenceEntity::class);
 
         $this->repoMap['Organisation']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($organisationId)
             ->andReturn($organisation);
 
@@ -130,7 +130,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $savedLicenceVehicle = null;
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('save')
+            ->expects('save')
             ->with(m::type(LicenceVehicleEntity::class))
             ->andReturnUsing(
                 function (

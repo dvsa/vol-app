@@ -63,18 +63,18 @@ final class OverviewTest extends QueryHandlerTestCase
         $mockLicence = m::mock(LicenceEntity::class)->makePartial();
         $mockLicence
             ->setId($licenceId)
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(['id' => $licenceId])
-            ->shouldReceive('getOpenCases')
+            ->shouldReceive('getOpenCases')->once()
             ->andReturn($cases)
-            ->shouldReceive('getTradingName')
+            ->shouldReceive('getTradingName')->once()
             ->andReturn('Foo plc')
-            ->shouldReceive('getOpenComplaintsCount')
+            ->shouldReceive('getOpenComplaintsCount')->once()
             ->andReturn(5)
             ->shouldReceive('getActiveVehicles')
             ->andReturn(new ArrayCollection([1, 2]))
             ->once()
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->twice()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('getActiveLicences')
@@ -101,7 +101,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->andReturn($mockLicence);
 
         $this->repoMap['BusRegSearchView']
-            ->shouldReceive('fetchCount')
+            ->expects('fetchCount')
             ->andReturn('4');
 
         $this->repoMap['Application']
@@ -183,19 +183,19 @@ final class OverviewTest extends QueryHandlerTestCase
                     return ['id' => 7];
                 }
             );
-        $licence->shouldReceive('getOpenCases')->andReturn([]);
-        $licence->shouldReceive('getTradingName')->andReturn('Foo plc');
-        $licence->shouldReceive('getOpenComplaintsCount')->andReturn(0);
-        $licence->shouldReceive('getActiveVehicles')->andReturn(new ArrayCollection());
+        $licence->expects('getOpenCases')->andReturn([]);
+        $licence->expects('getTradingName')->andReturn('Foo plc');
+        $licence->expects('getOpenComplaintsCount')->andReturn(0);
+        $licence->expects('getActiveVehicles')->andReturn(new ArrayCollection());
         $licence->shouldReceive('getOrganisation->getActiveLicences')->andReturn(new ArrayCollection());
         $licence->shouldReceive('getOrganisation->getId')->andReturn(1);
-        $licence->shouldReceive('getFirstApplicationId')->andReturn(1);
-        $licence->shouldReceive('getApplicableAuthProperties')->andReturn([]);
+        $licence->expects('getFirstApplicationId')->andReturn(1);
+        $licence->expects('getApplicableAuthProperties')->andReturn([]);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($query)->andReturn($licence);
-        $this->repoMap['BusRegSearchView']->shouldReceive('fetchCount')->andReturn(0);
-        $this->repoMap['Application']->shouldReceive('fetchActiveForOrganisation')->with(1)->andReturn([]);
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')->andReturn([]);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($query)->andReturn($licence);
+        $this->repoMap['BusRegSearchView']->expects('fetchCount')->andReturn(0);
+        $this->repoMap['Application']->expects('fetchActiveForOrganisation')->with(1)->andReturn([]);
+        $this->repoMap['TrafficArea']->expects('getValueOptions')->andReturn([]);
 
         $this->sut->handleQuery($query)->serialize();
 
@@ -207,7 +207,7 @@ final class OverviewTest extends QueryHandlerTestCase
         return m::mock(ApplicationEntity::class)
             ->makePartial()
             ->setId($id)
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(['id' => $id])
             ->getMock();
     }
@@ -217,7 +217,7 @@ final class OverviewTest extends QueryHandlerTestCase
         return m::mock(CaseEntity::class)
             ->makePartial()
             ->setId($id)
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(['id' => $id])
             ->getMock();
     }

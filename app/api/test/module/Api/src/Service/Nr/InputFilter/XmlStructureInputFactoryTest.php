@@ -40,11 +40,11 @@ final class XmlStructureInputFactoryTest extends TestCase
         $mockFilter = m::mock(\Laminas\Filter\AbstractFilter::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with('ValidatorManager')->andReturnSelf();
+        $mockSl->expects('get')->with('FilterManager')->andReturnSelf();
+        $mockSl->expects('get')->with('ValidatorManager')->andReturnSelf();
         $mockSl->shouldReceive('get')->with('config')->once()->andReturn($config);
-        $mockSl->shouldReceive('get')->with(ParseXmlString::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(Xsd::class)->andReturn($mockXsdValidator);
+        $mockSl->expects('get')->with(ParseXmlString::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(Xsd::class)->andReturn($mockXsdValidator);
 
         $sut = new XmlStructureInputFactory();
         $service = $sut->__invoke($mockSl, Input::class);

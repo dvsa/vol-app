@@ -43,7 +43,7 @@ final class PreviousConvictionTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['PreviousConviction']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockPreviousConviction);
 

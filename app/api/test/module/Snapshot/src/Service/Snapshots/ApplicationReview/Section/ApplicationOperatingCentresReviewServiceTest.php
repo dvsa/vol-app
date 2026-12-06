@@ -53,7 +53,7 @@ final class ApplicationOperatingCentresReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -99,11 +99,11 @@ final class ApplicationOperatingCentresReviewServiceTest extends MockeryTestCase
         ];
 
         // Expectations
-        $this->trafficAreaReviewService->shouldReceive('getConfigFromData')
+        $this->trafficAreaReviewService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('TACONFIG');
 
-        $expectedTaService->shouldReceive('getConfigFromData')
+        $expectedTaService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('TOTAL_AUTH_CONFIG');
 
@@ -141,19 +141,19 @@ final class ApplicationOperatingCentresReviewServiceTest extends MockeryTestCase
         ];
 
         // Expectations
-        $this->trafficAreaReviewService->shouldReceive('getConfigFromData')
+        $this->trafficAreaReviewService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('TACONFIG');
 
-        $expectedTaService->shouldReceive('getConfigFromData')
+        $expectedTaService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('TOTAL_AUTH_CONFIG');
 
-        $expectedOcService->shouldReceive('getConfigFromData')
+        $expectedOcService->expects('getConfigFromData')
             ->with(['foo' => 'bar'])
             ->andReturn('foobar')
             ->shouldReceive('getConfigFromData')
-            ->with(['foo' => 'cake'])
+            ->with(['foo' => 'cake'])->once()
             ->andReturn('foocake');
 
         $this->assertEquals($expected, $this->sut->getConfigFromData($data));

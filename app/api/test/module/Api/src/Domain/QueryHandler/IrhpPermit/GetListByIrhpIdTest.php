@@ -55,7 +55,7 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturnTrue();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -66,10 +66,10 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
         ];
         $irhpPermitsCount = 3;
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermits);
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->andReturn($irhpPermitsCount);
 
         $expectedBundle = [
@@ -107,12 +107,12 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->sut->shouldReceive('resultList')
+        $this->sut->expects('resultList')
             ->with($irhpPermits, $expectedBundle)
             ->andReturn($bundledIrhpPermits);
 
         $this->mockedSmServices['PermitsCommonRangeBasedRestrictedCountriesProvider']
-            ->shouldReceive('getList')
+            ->expects('getList')
             ->with(101)
             ->andReturn(
                 [
@@ -124,7 +124,7 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
                 ]
             )
             ->shouldReceive('getList')
-            ->with(102)
+            ->with(102)->once()
             ->andReturn(
                 [
                     ['id' => 'IT', 'countryDesc' => 'Italy'],
@@ -132,7 +132,7 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
                 ]
             )
             ->shouldReceive('getList')
-            ->with(103)
+            ->with(103)->once()
             ->andReturn(
                 [
                     ['id' => 'RU', 'countryDesc' => 'Russia'],
@@ -201,17 +201,17 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturn($isConstrainedCountriesType);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $irhpPermits = [];
         $irhpPermitsCount = 0;
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermits);
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->andReturn($irhpPermitsCount);
 
         $expectedBundle = [
@@ -230,7 +230,7 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
 
         $bundledIrhpPermits = [];
 
-        $this->sut->shouldReceive('resultList')
+        $this->sut->expects('resultList')
             ->with($irhpPermits, $expectedBundle)
             ->andReturn($bundledIrhpPermits);
 
@@ -272,7 +272,7 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturnFalse();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -283,10 +283,10 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
         ];
         $irhpPermitsCount = 3;
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermits);
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->andReturn($irhpPermitsCount);
 
         $expectedBundle = [
@@ -324,7 +324,7 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->sut->shouldReceive('resultList')
+        $this->sut->expects('resultList')
             ->with($irhpPermits, $expectedBundle)
             ->andReturn($bundledIrhpPermits);
 

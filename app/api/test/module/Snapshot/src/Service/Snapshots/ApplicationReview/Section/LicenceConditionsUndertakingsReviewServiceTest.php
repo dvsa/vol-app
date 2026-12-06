@@ -38,7 +38,7 @@ final class LicenceConditionsUndertakingsReviewServiceTest extends MockeryTestCa
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -86,20 +86,20 @@ final class LicenceConditionsUndertakingsReviewServiceTest extends MockeryTestCa
         ];
 
         // Expectations
-        $this->mockConditionsUndertakings->shouldReceive('splitUpConditionsAndUndertakings')
+        $this->mockConditionsUndertakings->expects('splitUpConditionsAndUndertakings')
             ->with($inputData, false)
             ->andReturn($data)
             ->shouldReceive('formatLicenceSubSection')
-            ->with(['foo' => 'bar1'], 'application', 'conditions', 'added')
+            ->with(['foo' => 'bar1'], 'application', 'conditions', 'added')->once()
             ->andReturn('BAR1')
             ->shouldReceive('formatLicenceSubSection')
-            ->with(['foo' => 'bar2'], 'application', 'undertakings', 'added')
+            ->with(['foo' => 'bar2'], 'application', 'undertakings', 'added')->once()
             ->andReturn('BAR2')
             ->shouldReceive('formatOcSubSection')
-            ->with(['foo' => 'bar3'], 'application', 'conditions', 'added')
+            ->with(['foo' => 'bar3'], 'application', 'conditions', 'added')->once()
             ->andReturn('BAR3')
             ->shouldReceive('formatOcSubSection')
-            ->with(['foo' => 'bar4'], 'application', 'undertakings', 'added')
+            ->with(['foo' => 'bar4'], 'application', 'undertakings', 'added')->once()
             ->andReturn('BAR4');
 
         $this->mockTranslator->shouldReceive('translate')

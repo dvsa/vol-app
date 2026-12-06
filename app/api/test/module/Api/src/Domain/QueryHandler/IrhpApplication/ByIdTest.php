@@ -47,7 +47,7 @@ final class ByIdTest extends QueryHandlerTestCase
         $totalPermitsRequired = 10;
         $daysToPayIssueFee = 10;
 
-        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->shouldReceive('getDays')
+        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->expects('getDays')
             ->withNoArgs()
             ->andReturn($daysToPayIssueFee);
 
@@ -89,7 +89,7 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $query = QryClass::create(['id' => 1]);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplication);
 
@@ -115,7 +115,7 @@ final class ByIdTest extends QueryHandlerTestCase
         $canSelectCandidatePermits = false;
         $daysToPayIssueFee = 10;
 
-        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->shouldReceive('getDays')
+        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->expects('getDays')
             ->withNoArgs()
             ->andReturn($daysToPayIssueFee);
 
@@ -157,7 +157,7 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $query = QryClass::create(['id' => 1]);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplication);
 

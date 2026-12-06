@@ -34,11 +34,11 @@ final class SafetyTest extends QueryHandlerTestCase
         $this->mockRepo('Application', Repository\Application::class);
         $this->mockRepo('Workshop', Repository\Workshop::class);
 
-        $this->repoMap['Application']->shouldReceive('getCategoryReference')
+        $this->repoMap['Application']->expects('getCategoryReference')
             ->andReturnUsing(
                 fn($category) => $category
             )
-            ->shouldReceive('getSubCategoryReference')
+            ->shouldReceive('getSubCategoryReference')->once()
             ->andReturnUsing(
                 fn($category) => $category
             );
@@ -51,13 +51,13 @@ final class SafetyTest extends QueryHandlerTestCase
     {
         $application = m::mock(BundleSerializableInterface::class);
 
-        $application->shouldReceive('canHaveTrailer')
+        $application->expects('canHaveTrailer')
             ->withNoArgs()
             ->andReturn($canHaveTrailer)
             ->shouldReceive('getApplicationDocuments')
             ->andReturn(
                 [
-                    m::mock(BundleSerializableInterface::class)->shouldReceive('serialize')->andReturn(['foo' => 'bar'])
+                    m::mock(BundleSerializableInterface::class)->expects('serialize')->andReturn(['foo' => 'bar'])
                         ->getMock()
                 ]
             )
@@ -78,7 +78,7 @@ final class SafetyTest extends QueryHandlerTestCase
         $this->repoMap['Workshop']->shouldReceive('fetchList')->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockWorkshop]);
         $this->repoMap['Workshop']->shouldReceive('fetchCount')->with($query)->once()->andReturn(99);
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 

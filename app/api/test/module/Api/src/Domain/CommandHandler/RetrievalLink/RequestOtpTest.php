@@ -40,14 +40,14 @@ final class RequestOtpTest extends AbstractCommandHandlerTestCase
     public function testIssuesAndEmailsCodeForOtpLinkWithinRateLimit(): void
     {
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
-        $link->shouldReceive('getGateMode')->andReturn(RetrievalPolicy::GATE_OTP);
-        $link->shouldReceive('getId')->andReturn(1);
-        $link->shouldReceive('getRecipientEmail')->andReturn('team@police.example');
-        $link->shouldReceive('getSourceContext')->andReturn('publication:1');
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
+        $link->expects('getGateMode')->andReturn(RetrievalPolicy::GATE_OTP);
+        $link->shouldReceive('getId')->twice()->andReturn(1);
+        $link->expects('getRecipientEmail')->andReturn('team@police.example');
+        $link->expects('getSourceContext')->andReturn('publication:1');
 
-        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->andReturn($link);
+        $this->repoMap['RetrievalLink']->expects('fetchByToken')->andReturn($link);
         $this->repoMap['RetrievalOtp']->shouldReceive('countRequestsSince')->once()->andReturn(0);
         $this->repoMap['RetrievalOtp']->shouldReceive('invalidateActiveForLink')->once();
         $this->repoMap['RetrievalOtp']->shouldReceive('save')->once();
@@ -64,13 +64,13 @@ final class RequestOtpTest extends AbstractCommandHandlerTestCase
     public function testRateLimitedRequestSendsNothing(): void
     {
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
-        $link->shouldReceive('getGateMode')->andReturn(RetrievalPolicy::GATE_OTP);
-        $link->shouldReceive('getId')->andReturn(1);
-        $link->shouldReceive('getSourceContext')->andReturn('publication:1');
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
+        $link->expects('getGateMode')->andReturn(RetrievalPolicy::GATE_OTP);
+        $link->expects('getId')->andReturn(1);
+        $link->expects('getSourceContext')->andReturn('publication:1');
 
-        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->andReturn($link);
+        $this->repoMap['RetrievalLink']->expects('fetchByToken')->andReturn($link);
         $this->repoMap['RetrievalOtp']->shouldReceive('countRequestsSince')->once()->andReturn(5);
         $this->repoMap['RetrievalOtp']->shouldReceive('save')->never();
         // A 'denied' event is still recorded, but no OTP is stored and no email is sent.
@@ -84,11 +84,11 @@ final class RequestOtpTest extends AbstractCommandHandlerTestCase
     public function testNonOtpLinkIsANoOp(): void
     {
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
-        $link->shouldReceive('getGateMode')->andReturn(RetrievalPolicy::GATE_NONE);
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
+        $link->expects('getGateMode')->andReturn(RetrievalPolicy::GATE_NONE);
 
-        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->andReturn($link);
+        $this->repoMap['RetrievalLink']->expects('fetchByToken')->andReturn($link);
         $this->repoMap['RetrievalOtp']->shouldReceive('save')->never();
 
         // Same generic message whether or not a code was sent — no existence oracle.

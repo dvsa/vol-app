@@ -32,11 +32,11 @@ final class CanEditLicenceTest extends AbstractValidatorsTestCase
     public function testIsValid(mixed $isOwner, mixed $expected): void
     {
         $this->setIsGranted(Permission::INTERNAL_EDIT, false);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->andReturn(null);
         $entity = m::mock(Licence::class);
 
         $repo = $this->mockRepo('Licence');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
@@ -47,11 +47,11 @@ final class CanEditLicenceTest extends AbstractValidatorsTestCase
     public function testIsValidLicNo(mixed $isOwner, mixed $expected): void
     {
         $this->setIsGranted(Permission::INTERNAL_EDIT, false);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->andReturn(null);
         $entity = m::mock(Licence::class);
 
         $repo = $this->mockRepo('Licence');
-        $repo->shouldReceive('fetchByLicNo')->with('XY12345')->andReturn($entity);
+        $repo->expects('fetchByLicNo')->with('XY12345')->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

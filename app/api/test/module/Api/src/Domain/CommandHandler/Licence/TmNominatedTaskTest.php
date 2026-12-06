@@ -86,7 +86,7 @@ final class TmNominatedTaskTest extends AbstractCommandHandlerTestCase
             $licence2
         ];
 
-        $this->repoMap['Licence']->shouldReceive('fetchByIds')
+        $this->repoMap['Licence']->expects('fetchByIds')
             ->with([111, 222])
             ->andReturn($licences);
 

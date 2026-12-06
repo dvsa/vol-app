@@ -234,7 +234,7 @@ final class UpdateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')
+        $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')
             ->andReturn($this->references[FeeTypeEntity::class][1]);
 
         $this->expectedSideEffect(

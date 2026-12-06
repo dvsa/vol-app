@@ -41,10 +41,10 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($stockId);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->expects('handleQuery')
             ->andReturnUsing(function ($query) use ($stockId) {
                 $this->assertInstanceOf(QueueAcceptScoringandPostScoringReportPermitted::class, $query);
                 $this->assertEquals($stockId, $query->getId());
@@ -64,7 +64,7 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered();
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with($stockId)
             ->andReturn($stock);
 
@@ -87,10 +87,10 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->andReturn($stockId);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->expects('handleQuery')
             ->andReturnUsing(function ($query) use ($stockId) {
                 $this->assertInstanceOf(QueueAcceptScoringAndPostScoringReportPermitted::class, $query);
                 $this->assertEquals($stockId, $query->getId());

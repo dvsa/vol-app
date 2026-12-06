@@ -39,14 +39,14 @@ final class ContentSectionRendererTest extends MockeryTestCase
         $jsonContent = json_encode($content);
 
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->shouldReceive('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')
             ->andReturn($content);
 
-        $this->mockVolGrabService->shouldReceive('replaceGrabs')
+        $this->mockVolGrabService->expects('replaceGrabs')
             ->with($jsonContent, [])
             ->andReturn($jsonContent);
 
-        $this->mockConverterService->shouldReceive('convertJsonToHtml')
+        $this->mockConverterService->expects('convertJsonToHtml')
             ->with($jsonContent)
             ->andReturn('<p>Test content</p>');
 
@@ -58,7 +58,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
     public function testRenderWithEmptyContent(): void
     {
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->shouldReceive('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')
             ->andReturn([]);
 
         $result = $this->sut->render($mockSection);
@@ -69,7 +69,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
     public function testRenderWithNullContent(): void
     {
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->shouldReceive('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')
             ->andReturn(null);
 
         $result = $this->sut->render($mockSection);
@@ -118,7 +118,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
         $replacedJson = json_encode($replacedContent);
 
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->shouldReceive('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')
             ->andReturn($content);
 
         $this->mockVolGrabService->shouldReceive('replaceGrabs')
@@ -126,7 +126,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
             ->once()
             ->andReturn($replacedJson);
 
-        $this->mockConverterService->shouldReceive('convertJsonToHtml')
+        $this->mockConverterService->expects('convertJsonToHtml')
             ->with($replacedJson)
             ->andReturn('<p>Hello Test Operator</p>');
 
@@ -145,7 +145,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
         $jsonContent = json_encode($content);
 
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->shouldReceive('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')
             ->andReturn($content);
 
         $this->mockVolGrabService->shouldReceive('replaceGrabs')
@@ -153,7 +153,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
             ->once()
             ->andReturn($jsonContent);
 
-        $this->mockConverterService->shouldReceive('convertJsonToHtml')
+        $this->mockConverterService->expects('convertJsonToHtml')
             ->with($jsonContent)
             ->andReturn('<p>Some content</p>');
 

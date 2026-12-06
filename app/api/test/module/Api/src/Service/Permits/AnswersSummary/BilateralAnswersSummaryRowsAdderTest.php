@@ -65,7 +65,7 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getIrhpPermitApplicationsByCountryName')
+        $irhpApplication->expects('getIrhpPermitApplicationsByCountryName')
             ->withNoArgs()
             ->andReturn(new ArrayCollection($irhpPermitApplications));
 

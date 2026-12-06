@@ -118,7 +118,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getIdentity->getUser')
             ->andReturn($user);
 
-        $this->sut->shouldReceive('getCurrentUser')
+        $this->sut->shouldReceive('getCurrentUser')->twice()
             ->andReturn(self::USER_ID);
 
         $result = new Result();

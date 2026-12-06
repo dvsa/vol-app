@@ -24,11 +24,11 @@ final class StockBasedRestrictedCountryIdsProviderTest extends MockeryTestCase
         $restrictedCountryIds = ['ES', 'FR', 'DE'];
 
         $permitTypeConfig = m::mock(PermitTypeConfig::class);
-        $permitTypeConfig->shouldReceive('getRestrictedCountryIds')
+        $permitTypeConfig->expects('getRestrictedCountryIds')
             ->andReturn($restrictedCountryIds);
 
         $stockBasedPermitTypeConfigProvider = m::mock(StockBasedPermitTypeConfigProvider::class);
-        $stockBasedPermitTypeConfigProvider->shouldReceive('getPermitTypeConfig')
+        $stockBasedPermitTypeConfigProvider->expects('getPermitTypeConfig')
             ->with($irhpPermitStockId)
             ->andReturn($permitTypeConfig);
 

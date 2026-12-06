@@ -25,7 +25,7 @@ final class AnswersSummaryTest extends MockeryTestCase
         ];
 
         $answersSummaryRow1 = m::mock(AnswersSummaryRow::class);
-        $answersSummaryRow1->shouldReceive('getRepresentation')
+        $answersSummaryRow1->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($row1Representation);
 
@@ -36,7 +36,7 @@ final class AnswersSummaryTest extends MockeryTestCase
         ];
 
         $answersSummaryRow2 = m::mock(AnswersSummaryRow::class);
-        $answersSummaryRow2->shouldReceive('getRepresentation')
+        $answersSummaryRow2->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($row2Representation);
 

@@ -34,7 +34,7 @@ final class CompaniesHouseCompanyBundleTest extends QueryHandlerTestCase
         $this->repoMap['CompaniesHouseCompany']->shouldReceive('getLatestByCompanyNumber')->once()
             ->andReturn($companiesHouseCompanyEntity);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')->with(111)
+        $this->repoMap['Licence']->expects('fetchById')->with(111)
             ->andReturn($licenceEntity);
 
         $companiesHouseCompanyEntity->shouldReceive('serialize')->once()

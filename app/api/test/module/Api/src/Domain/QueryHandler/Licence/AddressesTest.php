@@ -50,7 +50,7 @@ final class AddressesTest extends QueryHandlerTestCase
 
         $query = TransferQry\Licence\Addresses::create([]);
 
-        $this->repoMap['Licence']->shouldReceive('fetchWithAddressesUsingId')
+        $this->repoMap['Licence']->expects('fetchWithAddressesUsingId')
             ->with($query)
             ->andReturn($mockLicenceEntity);
 

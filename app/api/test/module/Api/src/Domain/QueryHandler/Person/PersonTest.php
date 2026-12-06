@@ -33,7 +33,7 @@ final class PersonTest extends QueryHandlerTestCase
             ['disqualifications']
         )->once()->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['Person']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockPerson);
+        $this->repoMap['Person']->expects('fetchUsingId')->with($query)->andReturn($mockPerson);
 
         $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }

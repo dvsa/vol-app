@@ -32,8 +32,8 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
 
         $restrictedCountryIds = ['AT', 'GR', 'HU', 'IT', 'RU'];
         $rangeIncludedCountries = [
-            m::mock(Country::class)->shouldReceive('getId')->andReturn('GR')->getMock(),
-            m::mock(Country::class)->shouldReceive('getId')->andReturn('RU')->getMock(),
+            m::mock(Country::class)->expects('getId')->andReturn('GR')->getMock(),
+            m::mock(Country::class)->expects('getId')->andReturn('RU')->getMock(),
         ];
 
         $constrainedCountryIds = [0 => 'AT', 2 => 'HU', 3 => 'IT'];
@@ -61,7 +61,7 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
             ->andReturn($irhpPermitRange);
 
         $permitTypeConfig = m::mock(PermitTypeConfig::class);
-        $permitTypeConfig->shouldReceive('getRestrictedCountryIds')
+        $permitTypeConfig->expects('getRestrictedCountryIds')
             ->withNoArgs()
             ->andReturn($restrictedCountryIds);
 

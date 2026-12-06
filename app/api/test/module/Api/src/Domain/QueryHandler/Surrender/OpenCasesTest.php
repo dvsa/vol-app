@@ -29,7 +29,7 @@ final class OpenCasesTest extends QueryHandlerTestCase
                 ->shouldReceive('serialize')->once()->andReturn('foo')->getMock()
         ];
 
-        $this->repoMap['Cases']->shouldReceive(
+        $this->repoMap['Cases']->expects(
             'fetchOpenCasesForSurrender'
         )->andReturn($expected);
 

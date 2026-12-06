@@ -50,9 +50,9 @@ final class GenerationContextTest extends QueryHandlerTestCase
     {
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('getOrganisation')->andReturnNull();
+        $licence->expects('getOrganisation')->andReturnNull();
         $licence->shouldReceive('getGoodsOrPsv')->andReturn($goodsOrPsv === null ? null : $this->refData($goodsOrPsv));
-        $licence->shouldReceive('isNi')->andReturn($isNi);
+        $licence->expects('isNi')->andReturn($isNi);
 
         return $licence;
     }
@@ -71,8 +71,8 @@ final class GenerationContextTest extends QueryHandlerTestCase
     {
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(222);
-        $application->shouldReceive('getLicence')->andReturn($this->licence(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE, false));
-        $application->shouldReceive('getGoodsOrPsv')->andReturn($this->refData(LicenceEntity::LICENCE_CATEGORY_PSV));
+        $application->expects('getLicence')->andReturn($this->licence(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE, false));
+        $application->expects('getGoodsOrPsv')->andReturn($this->refData(LicenceEntity::LICENCE_CATEGORY_PSV));
 
         $this->repoMap['Application']->shouldReceive('fetchById')->with(222)->once()->andReturn($application);
 
@@ -85,7 +85,7 @@ final class GenerationContextTest extends QueryHandlerTestCase
     {
         $case = m::mock(CasesEntity::class)->makePartial();
         $case->setId(333);
-        $case->shouldReceive('getLicence')->andReturn($this->licence(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE, true));
+        $case->expects('getLicence')->andReturn($this->licence(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE, true));
         $case->shouldReceive('getApplication')->andReturnNull();
 
         $this->repoMap['Cases']->shouldReceive('fetchById')->with(333)->once()->andReturn($case);
@@ -99,7 +99,7 @@ final class GenerationContextTest extends QueryHandlerTestCase
     {
         $busReg = m::mock(BusRegEntity::class)->makePartial();
         $busReg->setId(444);
-        $busReg->shouldReceive('getLicence')->andReturn($this->licence(LicenceEntity::LICENCE_CATEGORY_PSV, false));
+        $busReg->expects('getLicence')->andReturn($this->licence(LicenceEntity::LICENCE_CATEGORY_PSV, false));
 
         $this->repoMap['BusReg']->shouldReceive('fetchById')->with(444)->once()->andReturn($busReg);
 

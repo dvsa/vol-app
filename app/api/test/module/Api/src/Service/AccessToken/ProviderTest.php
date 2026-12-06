@@ -77,7 +77,7 @@ final class ProviderTest extends TestCase
     public function testFetchFailureIsRethrown(): void
     {
         $oauthProvider = m::mock(AbstractProvider::class);
-        $oauthProvider->shouldReceive('getAccessToken')
+        $oauthProvider->expects('getAccessToken')
             ->andThrow(new IdentityProviderException('bad credentials', 401, ''));
 
         $sut = new Provider($oauthProvider, 'a-scope', 'a-service');

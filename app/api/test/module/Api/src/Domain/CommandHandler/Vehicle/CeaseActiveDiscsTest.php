@@ -73,14 +73,14 @@ final class CeaseActiveDiscsTest extends AbstractCommandHandlerTestCase
         $licenceVehicle3 = m::mock(LicenceVehicleEntity::class)->makePartial();
         $licenceVehicle3->setGoodsDiscs($goodsDiscs3);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchById')
+        $this->repoMap['LicenceVehicle']->expects('fetchById')
             ->with(111)
             ->andReturn($licenceVehicle1)
             ->shouldReceive('fetchById')
-            ->with(222)
+            ->with(222)->once()
             ->andReturn($licenceVehicle2)
             ->shouldReceive('fetchById')
-            ->with(333)
+            ->with(333)->once()
             ->andReturn($licenceVehicle3);
 
         $this->repoMap['GoodsDisc']->shouldReceive('save')

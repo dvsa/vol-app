@@ -61,13 +61,13 @@ final class UpdatePsvVehiclesTest extends AbstractCommandHandlerTestCase
         $application = m::mock(Entity\Application\Application::class)->makePartial();
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
         $licenceVehicles = new ArrayCollection();
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('getAllPsvVehicles')
+        $this->repoMap['LicenceVehicle']->expects('getAllPsvVehicles')
             ->with($application)
             ->andReturn($licenceVehicles);
 
@@ -91,11 +91,11 @@ final class UpdatePsvVehiclesTest extends AbstractCommandHandlerTestCase
         $application = m::mock(Entity\Application\Application::class)->makePartial();
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once();
 
         /** @var Entity\Licence\LicenceVehicle $licenceVehicle1 */
         $licenceVehicle1 = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();
@@ -103,7 +103,7 @@ final class UpdatePsvVehiclesTest extends AbstractCommandHandlerTestCase
         $licenceVehicles = new ArrayCollection();
         $licenceVehicles->add($licenceVehicle1);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('getAllPsvVehicles')
+        $this->repoMap['LicenceVehicle']->expects('getAllPsvVehicles')
             ->with($application)
             ->andReturn($licenceVehicles);
 

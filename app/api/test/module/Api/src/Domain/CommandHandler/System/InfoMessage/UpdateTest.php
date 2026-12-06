@@ -44,18 +44,18 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->andReturnSelf()
             //
             ->shouldReceive('setStartDate')
-            ->with(m::mustBe($startDate))
+            ->with(m::mustBe($startDate))->once()
             ->andReturnSelf()
             //
             ->shouldReceive('setEndDate')
-            ->with(m::mustBe($endDate))
+            ->with(m::mustBe($endDate))->once()
             ->andReturnSelf()
             //
             ->shouldReceive('setIsInternal')
-            ->with(true)
+            ->with(true)->once()
             ->andReturnSelf()
             //
-            ->shouldReceive('getId')->andReturn($id)
+            ->shouldReceive('getId')->once()->andReturn($id)
             ->getMock();
 
         $this->repoMap['SystemInfoMessage']

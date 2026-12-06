@@ -78,7 +78,7 @@ final class DownloadGuideTest extends QueryHandlerTestCase
 
         $docTemplate = m::mock(DocTemplate::class);
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchByTemplateSlug')
+        $this->repoMap['DocTemplate']->expects('fetchByTemplateSlug')
             ->with($templateSlug)
             ->andReturn($docTemplate);
 

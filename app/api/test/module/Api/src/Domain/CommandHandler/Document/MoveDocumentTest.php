@@ -46,7 +46,7 @@ final class MoveDocumentTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(CopyDocumentCmd::class, $data, $copyResult);
 
         $this->repoMap['Document']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(2)
             ->andReturn('document')
             ->shouldReceive('delete')

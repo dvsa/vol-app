@@ -40,7 +40,7 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
             ->andReturn($renderedTwigTemplate);
 
         $twigLoader = m::mock(TwigLoader::class);
-        $twigLoader->shouldReceive('exists')
+        $twigLoader->expects('exists')
             ->with($templatePath)
             ->andReturn(true);
 
@@ -70,7 +70,7 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
         $renderedLegacyTemplate = '<p>value1 test value2</p>';
 
         $legacyViewRenderer = m::mock(RendererInterface::class);
-        $legacyViewRenderer->shouldReceive('render')
+        $legacyViewRenderer->expects('render')
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(function ($viewModel) use ($templatePath, $variables, $renderedLegacyTemplate) {
                 $this->assertEquals($templatePath, $viewModel->getTemplate());
@@ -82,7 +82,7 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
         $twigRenderer = m::mock(TwigRenderer::class);
 
         $twigLoader = m::mock(TwigLoader::class);
-        $twigLoader->shouldReceive('exists')
+        $twigLoader->expects('exists')
             ->with($templatePath)
             ->andReturn(false);
 
@@ -108,7 +108,7 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
             ->andReturn('Hi x');
 
         $twigLoader = m::mock(TwigLoader::class);
-        $twigLoader->shouldReceive('exists')->with('en_GB/md/my-email')->andReturn(true);
+        $twigLoader->expects('exists')->with('en_GB/md/my-email')->andReturn(true);
 
         $sut = new StrategySelectingViewRenderer(
             m::mock(RendererInterface::class),
@@ -127,7 +127,7 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
             'en_GB/html/my-email' => '<p>Hi {{ name }}</p>',
         ]);
         $container = m::mock(\Psr\Container\ContainerInterface::class);
-        $container->shouldReceive('get')->with('TemplateDatabaseTwigLoader')->andReturn($loader);
+        $container->expects('get')->with('TemplateDatabaseTwigLoader')->andReturn($loader);
         $plainRenderer = (new \Dvsa\Olcs\Api\Service\Template\PlainTextTwigRendererFactory())($container, 'x');
         $twigRenderer = new TwigRenderer(new \Twig\Environment($loader, ['strict_variables' => true]));
 

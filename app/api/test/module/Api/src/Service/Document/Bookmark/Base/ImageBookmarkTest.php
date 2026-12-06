@@ -16,7 +16,7 @@ final class ImageBookmarkTest extends MockeryTestCase
         $name = 'unit_Name';
 
         $mockFs = m::mock();
-        $mockFs->shouldReceive('read')->andReturn(null);
+        $mockFs->expects('read')->andReturn(null);
 
         /** @var ImageBookmarkStub|m\MockInterface $sut */
         $sut = new ImageBookmarkStub();
@@ -34,7 +34,7 @@ final class ImageBookmarkTest extends MockeryTestCase
         $mockFs = m::mock();
         // The content store returns File|false (never null); a missing image must still raise,
         // not fatal on getContent() against a bool.
-        $mockFs->shouldReceive('read')->andReturn(false);
+        $mockFs->expects('read')->andReturn(false);
 
         $sut = new ImageBookmarkStub();
         $sut->setFileStore($mockFs);
@@ -59,20 +59,20 @@ final class ImageBookmarkTest extends MockeryTestCase
         );
 
         $mockFile = m::mock()
-            ->shouldReceive('getContent')
+            ->expects('getContent')
             ->withNoArgs()
             ->andReturn($expectContent)
             ->getMock();
 
         $mockFs = m::mock()
-            ->shouldReceive('read')
+            ->expects('read')
             ->with('/templates/Image/' . $name . '.jpg')
             ->andReturn($mockFile)
             ->getMock();
 
         /** @var \Dvsa\Olcs\Api\Service\Document\Parser\ParserInterface|m\MockInterface $mockParser */
         $mockParser = m::mock()
-            ->shouldReceive('renderImage')
+            ->expects('renderImage')
             ->with($expectContent, $expectWidth, $expectHeight, 'jpeg')
             ->andReturn('EXPECTED')
             ->getMock();

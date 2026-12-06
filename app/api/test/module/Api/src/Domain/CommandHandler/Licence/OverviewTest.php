@@ -73,7 +73,7 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
         $licence->setOrganisation($organisation);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($licence);
 

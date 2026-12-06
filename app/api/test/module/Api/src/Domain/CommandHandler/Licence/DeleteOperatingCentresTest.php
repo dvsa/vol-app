@@ -75,7 +75,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setOperatingCentres($locs);
         $this->expectedLicenceCacheClear($application);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -134,7 +134,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application = m::mock(Licence::class)->makePartial();
         $application->setOperatingCentres($locs);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 

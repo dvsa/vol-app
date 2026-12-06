@@ -48,8 +48,8 @@ final class UserListInternalTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($user, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_INTERNAL);
 
-        $this->repoMap['User']->shouldReceive('fetchList')->andReturn([$user]);
-        $this->repoMap['User']->shouldReceive('fetchCount')->andReturn('COUNT');
+        $this->repoMap['User']->expects('fetchList')->andReturn([$user]);
+        $this->repoMap['User']->expects('fetchCount')->andReturn('COUNT');
 
         $query = Query::create(['QUERY']);
 

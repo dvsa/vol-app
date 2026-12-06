@@ -126,7 +126,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
 
     private function setPermissionGranted(mixed $granted): void
     {
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn($granted);
     }
@@ -134,7 +134,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
     private function setUserTasks(mixed $tasks): void
     {
         $this->repoMap['Task']
-            ->shouldReceive('fetchByUser')
+            ->expects('fetchByUser')
             ->with('DUMMY-USER-ID', true)
             ->andReturn($tasks);
     }

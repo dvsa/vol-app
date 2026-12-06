@@ -33,7 +33,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('getVehicleType')
+        $application->expects('getVehicleType')
             ->withNoArgs()
             ->andReturn(new RefData($vehicleType))
             ->shouldReceive('getTotAuthHgvVehicles')
@@ -46,7 +46,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($totAuthTrailers);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 

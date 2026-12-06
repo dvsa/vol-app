@@ -68,12 +68,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCommand::create($data);
 
         $this->repoMap['Prohibition']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($id, \Doctrine\Orm\Query::HYDRATE_OBJECT, $version)
             ->andReturn(
                 m::mock(ProhibitionEntity::class)
 
-                    ->shouldReceive('setProhibitionType')
+                    ->expects('setProhibitionType')
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
                             ->shouldReceive('getId')
@@ -82,20 +82,20 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     )
 
                     // Get ID
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->once()
                     ->andReturn($id)
 
                     ->shouldReceive('setProhibitionDate')
                     ->with("Yes")
 
                     ->shouldReceive('setProhibitionDate')
-                    ->with(m::type(\DateTime::class))
+                    ->with(m::type(\DateTime::class))->once()
 
                     ->shouldReceive('setClearedDate')
-                    ->with(m::type(\DateTime::class))
+                    ->with(m::type(\DateTime::class))->once()
 
                     ->shouldReceive('setIsTrailer')
-                    ->with("N")
+                    ->with("N")->once()
 
                     ->shouldReceive('setImposedAt')
                     ->with("test imposed at")

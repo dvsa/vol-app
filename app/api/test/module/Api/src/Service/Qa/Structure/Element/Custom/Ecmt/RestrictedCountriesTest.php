@@ -28,7 +28,7 @@ final class RestrictedCountriesTest extends MockeryTestCase
         ];
 
         $restrictedCountry1 = m::mock(RestrictedCountry::class);
-        $restrictedCountry1->shouldReceive('getRepresentation')
+        $restrictedCountry1->expects('getRepresentation')
             ->andReturn($restrictedCountry1Representation);
 
         $restrictedCountry2Representation = [
@@ -38,7 +38,7 @@ final class RestrictedCountriesTest extends MockeryTestCase
         ];
 
         $restrictedCountry2 = m::mock(RestrictedCountry::class);
-        $restrictedCountry2->shouldReceive('getRepresentation')
+        $restrictedCountry2->expects('getRepresentation')
             ->andReturn($restrictedCountry2Representation);
 
         $expectedRepresentation = [

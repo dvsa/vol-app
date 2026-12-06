@@ -64,7 +64,7 @@ final class UpdateUnlicensedTest extends AbstractCommandHandlerTestCase
             ],
             TrafficAreaEntity::class => [
                 'N' => m::mock(TrafficAreaEntity::class)->makePartial()
-                ->shouldReceive('getIsNi')
+                ->expects('getIsNi')
                 ->andReturn(true)
                 ->getMock(),
             ],
@@ -133,7 +133,7 @@ final class UpdateUnlicensedTest extends AbstractCommandHandlerTestCase
         $this->expectedLicenceCacheClearSideEffect(7);
 
         $this->repoMap['ContactDetails']
-            ->shouldReceive('populateRefDataReference')
+            ->expects('populateRefDataReference')
             ->with($contactDetailsData)
             ->andReturn($contactDetailsData);
 

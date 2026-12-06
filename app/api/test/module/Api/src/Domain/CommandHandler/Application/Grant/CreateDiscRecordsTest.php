@@ -68,12 +68,12 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')
             ->andReturn(true)
-            ->shouldReceive('getActiveVehicles')
+            ->shouldReceive('getActiveVehicles')->once()
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -122,14 +122,14 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')
             ->andReturn(true)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->once()
             ->andReturn(false)
-            ->shouldReceive('getActiveVehicles')
+            ->shouldReceive('getActiveVehicles')->once()
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
@@ -188,14 +188,14 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')
             ->andReturn(false)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->once()
             ->andReturn(true)
-            ->shouldReceive('getActiveVehicles')
+            ->shouldReceive('getActiveVehicles')->once()
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')

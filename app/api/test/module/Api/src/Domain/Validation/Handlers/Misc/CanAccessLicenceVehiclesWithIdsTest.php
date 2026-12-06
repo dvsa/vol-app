@@ -39,7 +39,7 @@ final class CanAccessLicenceVehiclesWithIdsTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getIds')->andReturn([111, 222]);
+        $dto->expects('getIds')->andReturn([111, 222]);
 
         $this->setIsValid('canAccessLicenceVehicle', [111], $canAccess1);
         $this->setIsValid('canAccessLicenceVehicle', [222], $canAccess2);

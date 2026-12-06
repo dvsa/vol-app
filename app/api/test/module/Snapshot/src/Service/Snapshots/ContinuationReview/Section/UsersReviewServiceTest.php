@@ -30,7 +30,7 @@ final class UsersReviewServiceTest extends MockeryTestCase
             ->getMock();
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -148,11 +148,11 @@ final class UsersReviewServiceTest extends MockeryTestCase
     {
         $mockRoles = new ArrayCollection();
         $mockRole1 = m::mock(Role::class)
-            ->shouldReceive('getRole')
+            ->expects('getRole')
             ->andReturn('role1')
             ->getMock();
         $mockRole2 = m::mock(Role::class)
-            ->shouldReceive('getRole')
+            ->expects('getRole')
             ->andReturn('role2')
             ->getMock();
         $mockRoles->add($mockRole1);

@@ -50,7 +50,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $irhpPermitWindow->shouldReceive('canBeDeleted')->once()->andReturn(true);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('delete')
+            ->expects('delete')
             ->with($irhpPermitWindow);
 
         $result = $this->sut->handleCommand($command);
@@ -112,7 +112,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $irhpPermitWindow->shouldReceive('canBeDeleted')->once()->andReturn(true);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('delete')
+            ->expects('delete')
             ->andThrow(NotFoundException::class);
 
         $result = $this->sut->handleCommand($command);

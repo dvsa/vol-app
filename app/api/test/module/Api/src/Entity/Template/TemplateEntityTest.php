@@ -34,7 +34,7 @@ final class TemplateEntityTest extends EntityTester
         ];
 
         $templateTestData = m::mock(TemplateTestData::class);
-        $templateTestData->shouldReceive('getDecodedJson')
+        $templateTestData->expects('getDecodedJson')
             ->andReturn($decodedJson);
 
         $template = m::mock(Entity::class)->makePartial();

@@ -60,7 +60,7 @@ final class ModuleTest extends MockeryTestCase
             );
 
         $mockEm = m::mock();
-        $mockEm->shouldReceive('getSharedManager')->andReturn($mockShm);
+        $mockEm->expects('getSharedManager')->andReturn($mockShm);
 
         $mockPvl = m::mock();
         $mockPvl->shouldReceive('attach')->with($mockEm, 1)->once();
@@ -72,17 +72,17 @@ final class ModuleTest extends MockeryTestCase
         $mockUserIdProcessor->shouldReceive('setUserId')->with($loginId)->once();
 
         $mockSm = m::mock(ServiceManager::class);
-        $mockSm->shouldReceive('get')->with('PayloadValidationListener')->andReturn($mockPvl);
-        $mockSm->shouldReceive('get')->with(AuthorizationService::class)->andReturn($mockAuth);
-        $mockSm->shouldReceive('get')->with(UserId::class)->andReturn($mockUserIdProcessor);
-        $mockSm->shouldReceive('get')->with('config')->andReturn([]);
+        $mockSm->expects('get')->with('PayloadValidationListener')->andReturn($mockPvl);
+        $mockSm->expects('get')->with(AuthorizationService::class)->andReturn($mockAuth);
+        $mockSm->expects('get')->with(UserId::class)->andReturn($mockUserIdProcessor);
+        $mockSm->expects('get')->with('config')->andReturn([]);
 
         $mockApp = m::mock(Application::class);
-        $mockApp->shouldReceive('getServiceManager')->andReturn($mockSm);
-        $mockApp->shouldReceive('getEventManager')->andReturn($mockEm);
+        $mockApp->shouldReceive('getServiceManager')->twice()->andReturn($mockSm);
+        $mockApp->expects('getEventManager')->andReturn($mockEm);
 
         $mockEvent = m::mock(Event::class);
-        $mockEvent->shouldReceive('getApplication')->andReturn($mockApp);
+        $mockEvent->shouldReceive('getApplication')->times(3)->andReturn($mockApp);
 
         $this->sut->onBootstrap($mockEvent);
     }
@@ -109,7 +109,7 @@ final class ModuleTest extends MockeryTestCase
 
         $mockRespone = m::mock(\Laminas\Http\PhpEnvironment\Response::class);
         $mockRespone->shouldReceive('getContent')->with()->once()->andReturn('');
-        $mockRespone->shouldReceive('getStatusCode')->with()->andReturn(206);
+        $mockRespone->shouldReceive('getStatusCode')->with()->twice()->andReturn(206);
 
         $this->sut->logResponse($mockRespone);
 

@@ -37,7 +37,7 @@ final class StayTest extends QueryHandlerTestCase
 
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
 
-        $this->repoMap['Stay']->shouldReceive('fetchUsingId')
+        $this->repoMap['Stay']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockResult);
 

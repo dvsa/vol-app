@@ -37,7 +37,7 @@ final class AppealTest extends QueryHandlerTestCase
 
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
 
-        $this->repoMap['Appeal']->shouldReceive('fetchUsingCaseId')
+        $this->repoMap['Appeal']->expects('fetchUsingCaseId')
             ->with($query)
             ->andReturn($mockResult);
 

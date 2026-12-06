@@ -33,7 +33,7 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -85,7 +85,7 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
                 ]
             );
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );

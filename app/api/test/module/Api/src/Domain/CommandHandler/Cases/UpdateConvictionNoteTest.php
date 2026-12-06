@@ -43,7 +43,7 @@ final class UpdateConvictionNoteTest extends AbstractCommandHandlerTestCase
         $cases->shouldReceive('updateConvictionNote')
             ->once();
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')
+        $this->repoMap['Cases']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($cases)
             ->shouldReceive('save')

@@ -54,7 +54,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
 
         $this->repoMap['IrhpPermitStock']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getIrhpPermitStock())
             ->andReturn($irhpPermitStock);
 

@@ -57,10 +57,10 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->shouldReceive('setService')->times(4)
             ->andReturnUsing(
                 function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     $sm->shouldReceive('has')->with($alias)->andReturn(true);
                     return $sm;
                 }
@@ -117,7 +117,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')
             ->andReturn(false);
 
         /** @var Application $application */
@@ -130,7 +130,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
         $application->setPsvWhichVehicleSizes($vehicleSizes);
         $application->setPsvOperateSmallVhl('Y');
 
-        $this->authService->shouldReceive('isGranted')
+        $this->authService->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -197,7 +197,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')
             ->andReturn(true);
 
         /** @var Application $application */
@@ -211,11 +211,11 @@ final class SectionAccessServiceTest extends MockeryTestCase
         $application->setPsvOperateSmallVhl('Y');
         $application->setApplicationCompletion($appCompletion);
 
-        $this->authService->shouldReceive('isGranted')
+        $this->authService->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(false);
 
-        $this->sectionConfig->shouldReceive('setVariationCompletion')
+        $this->sectionConfig->expects('setVariationCompletion')
             ->with($appCompletion);
 
         $expectedAccess = [
@@ -287,11 +287,11 @@ final class SectionAccessServiceTest extends MockeryTestCase
      */
     private function setSharedMockRestrictionHelperExpectations(mixed $access): void
     {
-        $this->mockRestrictionHelper->shouldReceive('isRestrictionSatisfied')
+        $this->mockRestrictionHelper->expects('isRestrictionSatisfied')
             ->with(['access'], $access, 'has_access')
             ->andReturn(true);
 
-        $this->mockRestrictionHelper->shouldReceive('isRestrictionSatisfied')
+        $this->mockRestrictionHelper->expects('isRestrictionSatisfied')
             ->with(['no-access'], $access, 'hasnt_got_access')
             ->andReturn(false);
     }
@@ -308,7 +308,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')
             ->andReturn(false);
 
         /** @var Application $application */
@@ -322,7 +322,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
         $application->setPrevHasLicence('N');
         $application->setPrevHadLicence('N');
 
-        $this->authService->shouldReceive('isGranted')
+        $this->authService->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -366,7 +366,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')
             ->andReturn(false);
 
         /** @var Application $application */
@@ -387,7 +387,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ->once()
             ->andReturn(false);
 
-        $this->authService->shouldReceive('isGranted')
+        $this->authService->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 

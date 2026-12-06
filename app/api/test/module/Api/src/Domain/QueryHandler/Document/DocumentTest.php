@@ -37,11 +37,11 @@ final class DocumentTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $document = m::mock(\Dvsa\Olcs\Api\Entity\Doc\Document::class)->makePartial();
-        $document->shouldReceive('serialize')
+        $document->expects('serialize')
             ->with([])
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['Document']->shouldReceive('fetchUsingId')
+        $this->repoMap['Document']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($document);
 

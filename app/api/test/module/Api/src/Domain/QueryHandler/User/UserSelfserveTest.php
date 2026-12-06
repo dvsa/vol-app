@@ -36,7 +36,7 @@ final class UserSelfserveTest extends QueryHandlerTestCase
 
         $query = Query::create(['QUERY']);
 
-        $this->repoMap['User']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockUser);
+        $this->repoMap['User']->expects('fetchUsingId')->with($query)->andReturn($mockUser);
 
         $result = $this->sut->handleQuery($query)->serialize();
 

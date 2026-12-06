@@ -92,7 +92,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -129,8 +129,8 @@ final class GeneratorTest extends MockeryTestCase
 
         /** @var TransportManagerApplication $tma */
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')->andReturn($application);
-        $tma->shouldReceive('getTmApplicationStatus')
+        $tma->expects('getApplication')->andReturn($application);
+        $tma->shouldReceive('getTmApplicationStatus')->twice()
             ->andReturn(new \Dvsa\Olcs\Api\Entity\System\RefData('foobar'));
 
         $this->setMainServicesExpectations($tma);
@@ -193,8 +193,8 @@ final class GeneratorTest extends MockeryTestCase
         $application->shouldReceive('isVariation')->andReturn(false);
         /** @var TransportManagerApplication $tma */
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')->andReturn($application);
-        $tma->shouldReceive('getTmApplicationStatus')
+        $tma->expects('getApplication')->andReturn($application);
+        $tma->expects('getTmApplicationStatus')
             ->andReturn(new \Dvsa\Olcs\Api\Entity\System\RefData(TransportManagerApplication::STATUS_OPERATOR_SIGNED));
 
         $this->setMainServicesExpectations($tma);
@@ -242,8 +242,8 @@ final class GeneratorTest extends MockeryTestCase
         $application->shouldReceive('isVariation')->andReturn(false);
         /** @var TransportManagerApplication $tma */
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')->andReturn($application);
-        $tma->shouldReceive('getTmApplicationStatus')
+        $tma->expects('getApplication')->andReturn($application);
+        $tma->shouldReceive('getTmApplicationStatus')->twice()
             ->andReturn(new \Dvsa\Olcs\Api\Entity\System\RefData(TransportManagerApplication::STATUS_RECEIVED));
 
         $this->setMainServicesExpectations($tma);
@@ -288,9 +288,9 @@ final class GeneratorTest extends MockeryTestCase
     private function mockApplication(mixed $licence): m\MockInterface
     {
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('getId')->andReturn(111);
-        $application->shouldReceive('getNiFlag')->andReturn('N');
+        $application->expects('getLicence')->andReturn($licence);
+        $application->expects('getId')->andReturn(111);
+        $application->expects('getNiFlag')->andReturn('N');
         return $application;
     }
 
@@ -301,8 +301,8 @@ final class GeneratorTest extends MockeryTestCase
     private function mockLicence(mixed $organisation): m\MockInterface
     {
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getLicNo')->andReturn('AB1234567');
+        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->expects('getLicNo')->andReturn('AB1234567');
         return $licence;
     }
 
@@ -312,7 +312,7 @@ final class GeneratorTest extends MockeryTestCase
     private function mockOrganisation(): m\MockInterface
     {
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getName')->andReturn('Foo ltd');
+        $organisation->expects('getName')->andReturn('Foo ltd');
         return $organisation;
     }
 

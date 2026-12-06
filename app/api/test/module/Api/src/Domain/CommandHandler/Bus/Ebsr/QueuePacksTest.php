@@ -74,7 +74,7 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
 
         $organisationId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->shouldReceive('getId')->andReturn($organisationId);
+        $organisation->shouldReceive('getId')->times(3)->andReturn($organisationId);
 
         $identity = m::mock(IdentityInterface::class);
         $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
@@ -127,7 +127,7 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
 
         $organisationId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->shouldReceive('getId')->andReturn($organisationId);
+        $organisation->expects('getId')->andReturn($organisationId);
 
         $identity = m::mock(IdentityInterface::class);
         $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);

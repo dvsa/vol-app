@@ -75,7 +75,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application = $this->mapReference(Application::class, 111);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -150,7 +150,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -192,7 +192,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setOperatingCentres($aocs);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application)
             ->shouldReceive('save')

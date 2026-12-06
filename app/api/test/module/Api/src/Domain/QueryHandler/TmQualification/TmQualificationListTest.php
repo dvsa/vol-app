@@ -47,7 +47,7 @@ final class TmQualificationListTest extends QueryHandlerTestCase
             ->andReturn(['bar' => 'cake'])
             ->getMock();
 
-        $this->repoMap['TransportManager']->shouldReceive('fetchById')
+        $this->repoMap['TransportManager']->expects('fetchById')
             ->with(1)->andReturn($mockTransportManager);
 
         $mockQualification = m::mock(BundleSerializableInterface::class)

@@ -64,7 +64,7 @@ final class DeleteCustomTest extends AbstractCommandHandlerTestCase
 
     public function testCannotDeleteALibraryTodo(): void
     {
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('fetchUsingId')->andReturn($this->todoOn(false));
+        $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')->andReturn($this->todoOn(false));
         $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->never();
 
         $this->expectException(ValidationException::class);
@@ -73,7 +73,7 @@ final class DeleteCustomTest extends AbstractCommandHandlerTestCase
 
     public function testCannotChangeASentLetter(): void
     {
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('fetchUsingId')
+        $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')
             ->andReturn($this->todoOn(true, LetterInstance::STATUS_SENT));
         $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->never();
 
@@ -88,7 +88,7 @@ final class DeleteCustomTest extends AbstractCommandHandlerTestCase
     {
         $todo = $this->todoOn(true, LetterInstance::STATUS_READY);
         $letter = $todo->getLetterInstance();
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('fetchUsingId')->andReturn($todo);
+        $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')->andReturn($todo);
         $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->once();
 
         $this->sut->handleCommand(Cmd::create(['id' => 99]));
@@ -100,7 +100,7 @@ final class DeleteCustomTest extends AbstractCommandHandlerTestCase
     {
         $todo = $this->todoOn(true);
         $letter = $todo->getLetterInstance();
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('fetchUsingId')->andReturn($todo);
+        $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')->andReturn($todo);
         $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->once();
 
         $this->sut->handleCommand(Cmd::create(['id' => 99]));
@@ -110,7 +110,7 @@ final class DeleteCustomTest extends AbstractCommandHandlerTestCase
 
     public function testAClashWithAnotherChangeToTheLetterSaysSo(): void
     {
-        $this->repoMap['LetterInstanceTodo']->shouldReceive('fetchUsingId')->andReturn($this->todoOn(true));
+        $this->repoMap['LetterInstanceTodo']->expects('fetchUsingId')->andReturn($this->todoOn(true));
         $this->repoMap['LetterInstanceTodo']->shouldReceive('delete')->once()->andThrow(self::clash());
 
         $this->expectClashMessage();

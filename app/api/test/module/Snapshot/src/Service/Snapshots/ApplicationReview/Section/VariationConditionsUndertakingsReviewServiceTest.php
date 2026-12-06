@@ -38,7 +38,7 @@ final class VariationConditionsUndertakingsReviewServiceTest extends MockeryTest
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -65,11 +65,11 @@ final class VariationConditionsUndertakingsReviewServiceTest extends MockeryTest
         ];
 
         // Expectations
-        $this->mockConditionsUndertakings->shouldReceive('splitUpConditionsAndUndertakings')
+        $this->mockConditionsUndertakings->expects('splitUpConditionsAndUndertakings')
             ->with($inputData)
             ->andReturn($data);
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );
@@ -145,44 +145,44 @@ final class VariationConditionsUndertakingsReviewServiceTest extends MockeryTest
         ];
 
         // Expectations
-        $this->mockConditionsUndertakings->shouldReceive('splitUpConditionsAndUndertakings')
+        $this->mockConditionsUndertakings->expects('splitUpConditionsAndUndertakings')
             ->with($inputData)
             ->andReturn($data)
             ->shouldReceive('formatLicenceSubSection')
-            ->with(['foo' => 'bar1'], 'variation', 'conditions', 'added')
+            ->with(['foo' => 'bar1'], 'variation', 'conditions', 'added')->once()
             ->andReturn('BAR1')
             ->shouldReceive('formatLicenceSubSection')
-            ->with(['foo1' => 'bar1'], 'variation', 'conditions', 'updated')
+            ->with(['foo1' => 'bar1'], 'variation', 'conditions', 'updated')->once()
             ->andReturn('1BAR1')
             ->shouldReceive('formatLicenceSubSection')
-            ->with(['foo2' => 'bar1'], 'variation', 'conditions', 'deleted')
+            ->with(['foo2' => 'bar1'], 'variation', 'conditions', 'deleted')->once()
             ->andReturn('2BAR1')
             ->shouldReceive('formatLicenceSubSection')
-            ->with(['foo' => 'bar2'], 'variation', 'undertakings', 'added')
+            ->with(['foo' => 'bar2'], 'variation', 'undertakings', 'added')->once()
             ->andReturn('BAR2')
             ->shouldReceive('formatLicenceSubSection')
-            ->with(['foo1' => 'bar2'], 'variation', 'undertakings', 'updated')
+            ->with(['foo1' => 'bar2'], 'variation', 'undertakings', 'updated')->once()
             ->andReturn('1BAR2')
             ->shouldReceive('formatLicenceSubSection')
-            ->with(['foo2' => 'bar2'], 'variation', 'undertakings', 'deleted')
+            ->with(['foo2' => 'bar2'], 'variation', 'undertakings', 'deleted')->once()
             ->andReturn('2BAR2')
             ->shouldReceive('formatOcSubSection')
-            ->with(['foo' => 'bar3'], 'variation', 'conditions', 'added')
+            ->with(['foo' => 'bar3'], 'variation', 'conditions', 'added')->once()
             ->andReturn('BAR3')
             ->shouldReceive('formatOcSubSection')
-            ->with(['foo1' => 'bar3'], 'variation', 'conditions', 'updated')
+            ->with(['foo1' => 'bar3'], 'variation', 'conditions', 'updated')->once()
             ->andReturn('1BAR3')
             ->shouldReceive('formatOcSubSection')
-            ->with(['foo2' => 'bar3'], 'variation', 'conditions', 'deleted')
+            ->with(['foo2' => 'bar3'], 'variation', 'conditions', 'deleted')->once()
             ->andReturn('2BAR3')
             ->shouldReceive('formatOcSubSection')
-            ->with(['foo' => 'bar4'], 'variation', 'undertakings', 'added')
+            ->with(['foo' => 'bar4'], 'variation', 'undertakings', 'added')->once()
             ->andReturn('BAR4')
             ->shouldReceive('formatOcSubSection')
-            ->with(['foo1' => 'bar4'], 'variation', 'undertakings', 'updated')
+            ->with(['foo1' => 'bar4'], 'variation', 'undertakings', 'updated')->once()
             ->andReturn('1BAR4')
             ->shouldReceive('formatOcSubSection')
-            ->with(['foo2' => 'bar4'], 'variation', 'undertakings', 'deleted')
+            ->with(['foo2' => 'bar4'], 'variation', 'undertakings', 'deleted')->once()
             ->andReturn('2BAR4');
 
         $this->mockTranslator->shouldReceive('translate')

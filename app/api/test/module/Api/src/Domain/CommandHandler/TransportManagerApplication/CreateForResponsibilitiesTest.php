@@ -78,7 +78,7 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
         );
 
         $mockApplication = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(111)
             ->shouldReceive('getLicenceType')
             ->andReturn(
@@ -98,7 +98,7 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->twice()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('getId')
@@ -298,7 +298,7 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->twice()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('getId')

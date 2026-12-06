@@ -46,7 +46,7 @@ final class JsonDecodingFilteredTranslateableTextGeneratorTest extends MockeryTe
 
         $filteredTranslateableText = m::mock(FilteredTranslateableText::class);
 
-        $this->filteredTranslateableTextGenerator->shouldReceive('generate')
+        $this->filteredTranslateableTextGenerator->expects('generate')
             ->with($decodedValue)
             ->andReturn($filteredTranslateableText);
 

@@ -92,9 +92,9 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
 
         $document = m::mock();
         $file = m::mock();
-        $file->shouldReceive('getIdentifier')
+        $file->shouldReceive('getIdentifier')->twice()
             ->andReturn(12345)
-            ->shouldReceive('getSize')
+            ->shouldReceive('getSize')->once()
             ->andReturn(100);
 
         $this->mockedSmServices['DocumentGenerator']->shouldReceive('generateFromTemplate')
@@ -171,9 +171,9 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
 
         $document = m::mock();
         $file = m::mock();
-        $file->shouldReceive('getIdentifier')
+        $file->shouldReceive('getIdentifier')->twice()
             ->andReturn(12345)
-            ->shouldReceive('getSize')
+            ->shouldReceive('getSize')->once()
             ->andReturn(100);
 
         $this->mockedSmServices['DocumentGenerator']->shouldReceive('generateFromTemplate')

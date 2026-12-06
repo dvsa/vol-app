@@ -46,7 +46,7 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with('Y');
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence)
             ->shouldReceive('save')

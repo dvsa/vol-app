@@ -37,25 +37,25 @@ final class ProcessPackFailedTest extends ProcessPackTestCase
             ->andReturn(new Result());
 
         $this->commandHandler
-            ->shouldReceive('handleCommand')
+            ->expects('handleCommand')
             ->with(CreateQueue::class, false)
             ->andReturn(new Result());
 
         $ebsrMock = m::mock(EbsrSubmission::class);
         $documentMock = m::mock(Document::class);
-        $documentMock->shouldReceive('getDescription')->andReturn('description');
-        $ebsrMock->shouldReceive('getDocument')->andReturn($documentMock);
-        $ebsrMock->shouldReceive('finishValidating')
+        $documentMock->expects('getDescription')->andReturn('description');
+        $ebsrMock->expects('getDocument')->andReturn($documentMock);
+        $ebsrMock->expects('finishValidating')
             ->with($this->refData[EbsrSubmission::FAILED_STATUS], ['an_array'])
             ->andReturnSelf();
-        $ebsrMock->shouldReceive('getId')->andReturn(12);
+        $ebsrMock->expects('getId')->andReturn(12);
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command)
             ->andReturn($ebsrMock)
             ->shouldReceive('save')
-            ->with($ebsrMock)
+            ->with($ebsrMock)->once()
             ->andReturnSelf();
 
         $this->sut->handleCommand($command);

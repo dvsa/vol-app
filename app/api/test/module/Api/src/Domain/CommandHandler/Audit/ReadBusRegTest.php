@@ -87,7 +87,7 @@ final class ReadBusRegTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Bus']->shouldReceive('fetchById')
+        $this->repoMap['Bus']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 

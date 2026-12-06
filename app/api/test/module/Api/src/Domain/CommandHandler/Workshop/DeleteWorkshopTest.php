@@ -63,11 +63,11 @@ final class DeleteWorkshopTest extends AbstractCommandHandlerTestCase
         $contactDetails1 = m::mock(ContactDetailsEntity::class);
         $address1 = m::mock(AddressEntity::class);
         $licence1 = m::mock(LicenceEntity::class);
-        $contactDetails1->shouldReceive('getAddress')->andReturn($address1);
-        $workshopEntity1->shouldReceive('getContactDetails')->andReturn($contactDetails1);
-        $workshopEntity1->shouldReceive('getLicence')->andReturn($licence1);
+        $contactDetails1->shouldReceive('getAddress')->times(3)->andReturn($address1);
+        $workshopEntity1->expects('getContactDetails')->andReturn($contactDetails1);
+        $workshopEntity1->shouldReceive('getLicence')->twice()->andReturn($licence1);
         $workshopEntity2 = m::mock(WorkshopEntity::class);
-        $workshopEntity2->shouldReceive('getContactDetails')->andReturn(null);
+        $workshopEntity2->expects('getContactDetails')->andReturn(null);
         $workshopEntity2->shouldReceive('getLicence')->andReturnNull();
 
         $this->repoMap['Address']->shouldReceive('delete')
@@ -76,7 +76,7 @@ final class DeleteWorkshopTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Address']->shouldReceive('refresh')
                                  ->once()
                                  ->with($address1);
-        $this->repoMap['ContactDetails']->shouldReceive('delete')->with($contactDetails1);
+        $this->repoMap['ContactDetails']->expects('delete')->with($contactDetails1);
 
         $this->repoMap['Workshop']->shouldReceive('fetchById')
             ->with(111)

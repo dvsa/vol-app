@@ -37,7 +37,7 @@ final class GetListTest extends QueryHandlerTestCase
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['TransportManager']->shouldReceive('fetchById')
+        $this->repoMap['TransportManager']->expects('fetchById')
             ->with(1)->andReturn($mockTm);
 
         $tmEmployment = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TmEmployment::class);
@@ -51,9 +51,9 @@ final class GetListTest extends QueryHandlerTestCase
             ]
         )->once()->andReturn('SERIALIZE');
 
-        $this->repoMap['TmEmployment']->shouldReceive('fetchList')->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
+        $this->repoMap['TmEmployment']->expects('fetchList')->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
             ->andReturn([$tmEmployment]);
-        $this->repoMap['TmEmployment']->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+        $this->repoMap['TmEmployment']->expects('fetchCount')->with($query)->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

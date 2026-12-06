@@ -38,17 +38,17 @@ final class NumberOfPermitsQuestionHandlerTest extends MockeryTestCase
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $permitUsageSelectionGenerator = m::mock(PermitUsageSelectionGenerator::class);
-        $permitUsageSelectionGenerator->shouldReceive('generate')
+        $permitUsageSelectionGenerator->expects('generate')
             ->with($requiredPermits)
             ->andReturn($permitUsageSelection);
 
         $bilateralRequiredGenerator = m::mock(BilateralRequiredGenerator::class);
-        $bilateralRequiredGenerator->shouldReceive('generate')
+        $bilateralRequiredGenerator->expects('generate')
             ->with($requiredPermits, $permitUsageSelection)
             ->andReturn($bilateralRequired);
 

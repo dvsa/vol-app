@@ -25,7 +25,7 @@ final class CanReadUserTest extends AbstractHandlerTestCase
     public function testIsValid(mixed $canAccess, mixed $expected): void
     {
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(76);
+        $dto->expects('getId')->andReturn(76);
 
         $this->setIsValid('canReadUser', [76], $canAccess);
 

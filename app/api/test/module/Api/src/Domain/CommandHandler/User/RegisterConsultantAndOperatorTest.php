@@ -52,15 +52,15 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
 
         $organisationId = 200;
         $organisation = m::mock();
-        $organisation->shouldReceive('getId')->andReturn($organisationId);
+        $organisation->expects('getId')->andReturn($organisationId);
 
         $organisationUser = m::mock();
-        $organisationUser->shouldReceive('getOrganisation')->andReturn($organisation);
+        $organisationUser->expects('getOrganisation')->andReturn($organisation);
 
         $user = m::mock(UserEntity::class)->makePartial();
         $user->shouldReceive('getOrganisationUsers->first')->andReturn($organisationUser);
 
-        $this->repoMap['User']->shouldReceive('fetchById')->with(100)->andReturn($user);
+        $this->repoMap['User']->expects('fetchById')->with(100)->andReturn($user);
 
         // The consultant is linked to the operator's just-created organisation via the internal,
         // routeless RegisterUserSelfserveByOrganisation command (VOL-7370), not the public command.
@@ -70,7 +70,7 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
         $consultantResult->addId('user', 101)->addMessage('User created successfully');
 
         $consultant = m::mock(UserEntity::class)->makePartial();
-        $this->repoMap['User']->shouldReceive('fetchById')->with(101)->andReturn($consultant);
+        $this->repoMap['User']->expects('fetchById')->with(101)->andReturn($consultant);
 
         $consultant->shouldReceive('setRoles')
             ->with(m::type(\Doctrine\Common\Collections\ArrayCollection::class))
@@ -79,10 +79,10 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
 
         $consultant->expects('agreeTermsAndConditions')->withNoArgs();
 
-        $this->repoMap['User']->shouldReceive('save')->with($consultant);
+        $this->repoMap['User']->expects('save')->with($consultant);
 
         $mockRole = m::mock(Role::class);
-        $this->repoMap['Role']->shouldReceive('fetchByRole')->with(Role::ROLE_OPERATOR_TC)->andReturn($mockRole);
+        $this->repoMap['Role']->expects('fetchByRole')->with(Role::ROLE_OPERATOR_TC)->andReturn($mockRole);
 
         $this->expectedSideEffect(
             RegisterUserSelfServeByOrganisationCommand::class,

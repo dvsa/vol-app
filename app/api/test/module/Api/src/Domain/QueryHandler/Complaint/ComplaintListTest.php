@@ -38,11 +38,11 @@ final class ComplaintListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['Complaint']->shouldReceive('fetchList')
+        $this->repoMap['Complaint']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Complaint']->shouldReceive('fetchCount')
+        $this->repoMap['Complaint']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 

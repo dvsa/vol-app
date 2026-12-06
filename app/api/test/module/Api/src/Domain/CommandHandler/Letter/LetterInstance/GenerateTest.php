@@ -125,7 +125,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getOrganisation')
+        $licence->expects('getOrganisation')
             ->andReturn($organisation);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
@@ -184,7 +184,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $letterIssue1 = m::mock(LetterIssueEntity::class)->makePartial();
         $letterIssue1->setId($issueId1);
-        $letterIssue1->shouldReceive('getCurrentVersion')
+        $letterIssue1->expects('getCurrentVersion')
             ->andReturn($issueVersion1);
 
         $this->repoMap['LetterIssue']->shouldReceive('fetchById')
@@ -197,7 +197,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $letterIssue2 = m::mock(LetterIssueEntity::class)->makePartial();
         $letterIssue2->setId($issueId2);
-        $letterIssue2->shouldReceive('getCurrentVersion')
+        $letterIssue2->expects('getCurrentVersion')
             ->andReturn($issueVersion2);
 
         $this->repoMap['LetterIssue']->shouldReceive('fetchById')
@@ -259,12 +259,12 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('getOrganisation')
+        $licence->expects('getOrganisation')
             ->andReturn($organisation);
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId($applicationId);
-        $application->shouldReceive('getLicence')
+        $application->expects('getLicence')
             ->andReturn($licence);
 
         $this->repoMap['Application']->shouldReceive('fetchById')
@@ -317,12 +317,12 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('getOrganisation')
+        $licence->expects('getOrganisation')
             ->andReturn($organisation);
 
         $case = m::mock(CasesEntity::class)->makePartial();
         $case->setId($caseId);
-        $case->shouldReceive('getLicence')
+        $case->expects('getLicence')
             ->andReturn($licence);
         $case->shouldReceive('getApplication')
             ->andReturn(null);
@@ -377,19 +377,19 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('getOrganisation')
+        $licence->expects('getOrganisation')
             ->andReturn($organisation);
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(222);
-        $application->shouldReceive('getLicence')
+        $application->expects('getLicence')
             ->andReturn($licence);
 
         $case = m::mock(CasesEntity::class)->makePartial();
         $case->setId($caseId);
-        $case->shouldReceive('getLicence')
+        $case->expects('getLicence')
             ->andReturn(null); // No direct licence
-        $case->shouldReceive('getApplication')
+        $case->shouldReceive('getApplication')->twice()
             ->andReturn($application);
 
         $this->repoMap['Cases']->shouldReceive('fetchById')
@@ -440,9 +440,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn(null);
-        $licence->shouldReceive('isNi')->andReturn(false);
+        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->shouldReceive('getGoodsOrPsv')->twice()->andReturn(null);
+        $licence->shouldReceive('isNi')->twice()->andReturn(false);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
             ->with($licenceId)
@@ -457,21 +457,21 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $defaultVariant = m::mock(LetterSectionVariantEntity::class)->makePartial();
         $defaultVariant->shouldReceive('isDefault')->andReturn(true);
         $defaultVariant->shouldReceive('matchesContext')->andReturn(true);
-        $defaultVariant->shouldReceive('getCurrentVersion')->andReturn($sectionVersion);
+        $defaultVariant->expects('getCurrentVersion')->andReturn($sectionVersion);
 
         $section = m::mock(LetterSectionEntity::class)->makePartial();
-        $section->shouldReceive('explainVariantForContext')->andReturn($this->variantResolution($defaultVariant));
+        $section->expects('explainVariantForContext')->andReturn($this->variantResolution($defaultVariant));
 
         // Create the letter type section
         $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-        $typeSection->shouldReceive('getIsRequired')->andReturn(false);
-        $typeSection->shouldReceive('getDisplayOrder')->andReturn(1);
+        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getIsRequired')->andReturn(false);
+        $typeSection->expects('getDisplayOrder')->andReturn(1);
 
         // Create the letter type with sections
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId($letterTypeId);
-        $letterType->shouldReceive('getLetterTypeSections')
+        $letterType->expects('getLetterTypeSections')
             ->andReturn(new ArrayCollection([$typeSection]));
 
         $this->repoMap['LetterType']->shouldReceive('fetchById')
@@ -521,9 +521,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn(null);
-        $licence->shouldReceive('isNi')->andReturn(false);
+        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->shouldReceive('getGoodsOrPsv')->twice()->andReturn(null);
+        $licence->shouldReceive('isNi')->twice()->andReturn(false);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
             ->with($licenceId)
@@ -532,16 +532,16 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         // Section where getVariantForContext returns null (no matching variant)
         $section = m::mock(LetterSectionEntity::class)->makePartial();
-        $section->shouldReceive('explainVariantForContext')->andReturn($this->variantResolution(null));
+        $section->expects('explainVariantForContext')->andReturn($this->variantResolution(null));
 
         $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-        $typeSection->shouldReceive('getIsRequired')->andReturn(false);
-        $typeSection->shouldReceive('getDisplayOrder')->andReturn(1);
+        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getIsRequired')->andReturn(false);
+        $typeSection->expects('getDisplayOrder')->andReturn(1);
 
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId($letterTypeId);
-        $letterType->shouldReceive('getLetterTypeSections')
+        $letterType->expects('getLetterTypeSections')
             ->andReturn(new ArrayCollection([$typeSection]));
 
         $this->repoMap['LetterType']->shouldReceive('fetchById')
@@ -581,9 +581,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(\Dvsa\Olcs\Api\Entity\Licence\Licence::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn(null);
-        $licence->shouldReceive('isNi')->andReturn(false);
-        $licence->shouldReceive('getOrganisation')->andReturn(null);
+        $licence->shouldReceive('getGoodsOrPsv')->twice()->andReturn(null);
+        $licence->shouldReceive('isNi')->twice()->andReturn(false);
+        $licence->expects('getOrganisation')->andReturn(null);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
             ->with($licenceId)
@@ -592,18 +592,18 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         // Section where getVariantForContext returns null AND section is required
         $section = m::mock(LetterSectionEntity::class)->makePartial();
-        $section->shouldReceive('explainVariantForContext')->andReturn($this->variantResolution(null));
-        $section->shouldReceive('getName')->andReturn('Introductory wording');
+        $section->expects('explainVariantForContext')->andReturn($this->variantResolution(null));
+        $section->expects('getName')->andReturn('Introductory wording');
         $section->shouldReceive('getSectionKey')->andReturn('intro_wording');
 
         $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-        $typeSection->shouldReceive('getIsRequired')->andReturn(true);
-        $typeSection->shouldReceive('getDisplayOrder')->andReturn(1);
+        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getIsRequired')->andReturn(true);
+        $typeSection->expects('getDisplayOrder')->andReturn(1);
 
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId($letterTypeId);
-        $letterType->shouldReceive('getLetterTypeSections')
+        $letterType->expects('getLetterTypeSections')
             ->andReturn(new ArrayCollection([$typeSection]));
 
         $this->repoMap['LetterType']->shouldReceive('fetchById')
@@ -660,9 +660,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn(null);
-        $licence->shouldReceive('isNi')->andReturn(false);
+        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->shouldReceive('getGoodsOrPsv')->twice()->andReturn(null);
+        $licence->shouldReceive('isNi')->twice()->andReturn(false);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
             ->with($licenceId)
@@ -671,19 +671,19 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         // Variant matches but has no current version
         $variant = m::mock(LetterSectionVariantEntity::class)->makePartial();
-        $variant->shouldReceive('getCurrentVersion')->andReturn(null);
+        $variant->expects('getCurrentVersion')->andReturn(null);
 
         $section = m::mock(LetterSectionEntity::class)->makePartial();
-        $section->shouldReceive('explainVariantForContext')->andReturn($this->variantResolution($variant));
+        $section->expects('explainVariantForContext')->andReturn($this->variantResolution($variant));
 
         $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-        $typeSection->shouldReceive('getIsRequired')->andReturn(false);
-        $typeSection->shouldReceive('getDisplayOrder')->andReturn(1);
+        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getIsRequired')->andReturn(false);
+        $typeSection->expects('getDisplayOrder')->andReturn(1);
 
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId($letterTypeId);
-        $letterType->shouldReceive('getLetterTypeSections')
+        $letterType->expects('getLetterTypeSections')
             ->andReturn(new ArrayCollection([$typeSection]));
 
         $this->repoMap['LetterType']->shouldReceive('fetchById')
@@ -795,9 +795,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
+        $licence->expects('getOrganisation')->andReturn($organisation);
         $licence->shouldReceive('getGoodsOrPsv')->andReturn($goodsOrPsv);
-        $licence->shouldReceive('isNi')->andReturn(true);
+        $licence->shouldReceive('isNi')->twice()->andReturn(true);
 
         // Set up application with isVariation and goodsOrPsv
         $appGoodsOrPsv = m::mock(RefData::class)->makePartial();
@@ -805,9 +805,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId($applicationId);
-        $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('getGoodsOrPsv')->andReturn($appGoodsOrPsv);
-        $application->shouldReceive('getIsVariation')->andReturn(1);
+        $application->expects('getLicence')->andReturn($licence);
+        $application->shouldReceive('getGoodsOrPsv')->twice()->andReturn($appGoodsOrPsv);
+        $application->expects('getIsVariation')->andReturn(1);
 
         $this->repoMap['Application']->shouldReceive('fetchById')
             ->with($applicationId)
@@ -820,7 +820,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         // Section with a conditioned variant that requires GV + Variation + NI + choice 10
         $section = m::mock(LetterSectionEntity::class)->makePartial();
-        $section->shouldReceive('explainVariantForContext')
+        $section->expects('explainVariantForContext')
             ->with(m::on(
                 // Verify the context was built correctly from application and licence
                 fn($context) => $context['goodsOrPsv'] === 'lcat_gv'
@@ -830,17 +830,17 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
             ))
             ->andReturnUsing(function () use ($sectionVersion) {
                 $variant = m::mock(LetterSectionVariantEntity::class)->makePartial();
-                $variant->shouldReceive('getCurrentVersion')->andReturn($sectionVersion);
+                $variant->expects('getCurrentVersion')->andReturn($sectionVersion);
                 return $this->variantResolution($variant);
             });
 
         $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-        $typeSection->shouldReceive('getDisplayOrder')->andReturn(0);
+        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getDisplayOrder')->andReturn(0);
 
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId($letterTypeId);
-        $letterType->shouldReceive('getLetterTypeSections')
+        $letterType->expects('getLetterTypeSections')
             ->andReturn(new ArrayCollection([$typeSection]));
 
         $this->repoMap['LetterType']->shouldReceive('fetchById')
@@ -906,9 +906,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn(null);
-        $licence->shouldReceive('isNi')->andReturn(false);
+        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->shouldReceive('getGoodsOrPsv')->twice()->andReturn(null);
+        $licence->shouldReceive('isNi')->twice()->andReturn(false);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
             ->with($licenceId)
@@ -920,43 +920,43 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $version1->setId(501);
 
         $variant1 = m::mock(LetterSectionVariantEntity::class)->makePartial();
-        $variant1->shouldReceive('getCurrentVersion')->andReturn($version1);
+        $variant1->expects('getCurrentVersion')->andReturn($version1);
 
         $section1 = m::mock(LetterSectionEntity::class)->makePartial();
-        $section1->shouldReceive('explainVariantForContext')->andReturn($this->variantResolution($variant1));
+        $section1->expects('explainVariantForContext')->andReturn($this->variantResolution($variant1));
 
         $typeSection1 = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection1->shouldReceive('getLetterSection')->andReturn($section1);
-        $typeSection1->shouldReceive('getIsRequired')->andReturn(false);
-        $typeSection1->shouldReceive('getDisplayOrder')->andReturn(0);
+        $typeSection1->expects('getLetterSection')->andReturn($section1);
+        $typeSection1->expects('getIsRequired')->andReturn(false);
+        $typeSection1->expects('getDisplayOrder')->andReturn(0);
 
         // Section 2: no matching variant (getVariantForContext returns null)
         $section2 = m::mock(LetterSectionEntity::class)->makePartial();
-        $section2->shouldReceive('explainVariantForContext')->andReturn($this->variantResolution(null));
+        $section2->expects('explainVariantForContext')->andReturn($this->variantResolution(null));
 
         $typeSection2 = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection2->shouldReceive('getLetterSection')->andReturn($section2);
-        $typeSection2->shouldReceive('getIsRequired')->andReturn(false);
-        $typeSection2->shouldReceive('getDisplayOrder')->andReturn(1);
+        $typeSection2->expects('getLetterSection')->andReturn($section2);
+        $typeSection2->expects('getIsRequired')->andReturn(false);
+        $typeSection2->expects('getDisplayOrder')->andReturn(1);
 
         // Section 3: has matching variant with version
         $version3 = m::mock(LetterSectionVersionEntity::class)->makePartial();
         $version3->setId(503);
 
         $variant3 = m::mock(LetterSectionVariantEntity::class)->makePartial();
-        $variant3->shouldReceive('getCurrentVersion')->andReturn($version3);
+        $variant3->expects('getCurrentVersion')->andReturn($version3);
 
         $section3 = m::mock(LetterSectionEntity::class)->makePartial();
-        $section3->shouldReceive('explainVariantForContext')->andReturn($this->variantResolution($variant3));
+        $section3->expects('explainVariantForContext')->andReturn($this->variantResolution($variant3));
 
         $typeSection3 = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection3->shouldReceive('getLetterSection')->andReturn($section3);
-        $typeSection3->shouldReceive('getIsRequired')->andReturn(false);
-        $typeSection3->shouldReceive('getDisplayOrder')->andReturn(2);
+        $typeSection3->expects('getLetterSection')->andReturn($section3);
+        $typeSection3->expects('getIsRequired')->andReturn(false);
+        $typeSection3->expects('getDisplayOrder')->andReturn(2);
 
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId($letterTypeId);
-        $letterType->shouldReceive('getLetterTypeSections')
+        $letterType->expects('getLetterTypeSections')
             ->andReturn(new ArrayCollection([$typeSection1, $typeSection2, $typeSection3]));
 
         $this->repoMap['LetterType']->shouldReceive('fetchById')
@@ -1010,9 +1010,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn($goodsOrPsv);
-        $licence->shouldReceive('isNi')->andReturn(true);
+        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->shouldReceive('getGoodsOrPsv')->twice()->andReturn($goodsOrPsv);
+        $licence->shouldReceive('isNi')->twice()->andReturn(true);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
             ->with($licenceId)
@@ -1024,7 +1024,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $sectionVersion->setId(700);
 
         $section = m::mock(LetterSectionEntity::class)->makePartial();
-        $section->shouldReceive('explainVariantForContext')
+        $section->expects('explainVariantForContext')
             ->with(m::on(
                 // When no application, goodsOrPsv comes from licence
                 // isVariation is null (no application)
@@ -1036,17 +1036,17 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
             ))
             ->andReturnUsing(function () use ($sectionVersion) {
                 $variant = m::mock(LetterSectionVariantEntity::class)->makePartial();
-                $variant->shouldReceive('getCurrentVersion')->andReturn($sectionVersion);
+                $variant->expects('getCurrentVersion')->andReturn($sectionVersion);
                 return $this->variantResolution($variant);
             });
 
         $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-        $typeSection->shouldReceive('getDisplayOrder')->andReturn(0);
+        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getDisplayOrder')->andReturn(0);
 
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId($letterTypeId);
-        $letterType->shouldReceive('getLetterTypeSections')
+        $letterType->expects('getLetterTypeSections')
             ->andReturn(new ArrayCollection([$typeSection]));
 
         $this->repoMap['LetterType']->shouldReceive('fetchById')
@@ -1092,7 +1092,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
-        $licence->shouldReceive('getOrganisation')->andReturnNull();
+        $licence->expects('getOrganisation')->andReturnNull();
         $licence->shouldReceive('getGoodsOrPsv')->andReturn($this->refData($goodsOrPsv));
         $licence->shouldReceive('isNi')->andReturn(false);
 
@@ -1135,7 +1135,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         foreach ([1 => $goodsOnlyVersion, 2 => $anyVersion] as $issueId => $version) {
             $issue = m::mock(LetterIssueEntity::class)->makePartial();
-            $issue->shouldReceive('getCurrentVersion')->andReturn($version);
+            $issue->expects('getCurrentVersion')->andReturn($version);
 
             $this->repoMap['LetterIssue']->shouldReceive('fetchById')
                 ->with($issueId)
@@ -1166,7 +1166,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $version = m::mock(LetterIssueVersionEntity::class)->makePartial();
         $version->setGoodsOrPsv(null);
         $issue = m::mock(LetterIssueEntity::class)->makePartial();
-        $issue->shouldReceive('getCurrentVersion')->andReturn($version);
+        $issue->expects('getCurrentVersion')->andReturn($version);
         $this->repoMap['LetterIssue']->shouldReceive('fetchById')->once()->andReturn($issue);
 
         $letterInstance = null;
@@ -1206,10 +1206,10 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
             ->andReturn($this->variantResolution(null));
 
         $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-        $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-        $typeSection->shouldReceive('getDisplayOrder')->andReturn(0);
+        $typeSection->expects('getLetterSection')->andReturn($section);
+        $typeSection->expects('getDisplayOrder')->andReturn(0);
 
-        $letterType->shouldReceive('getLetterTypeSections')
+        $letterType->expects('getLetterTypeSections')
             ->andReturn(new ArrayCollection([$typeSection]));
 
         $letterInstance = null;
@@ -1250,16 +1250,16 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $sharedTodoVersion->setId(5000);
 
         $junction1 = m::mock(LetterIssueTodoEntity::class)->makePartial();
-        $junction1->shouldReceive('getLetterTodoVersion')->andReturn($sharedTodoVersion);
+        $junction1->expects('getLetterTodoVersion')->andReturn($sharedTodoVersion);
 
         $issueVersion1 = m::mock(LetterIssueVersionEntity::class)->makePartial();
         $issueVersion1->setId(1001);
-        $issueVersion1->shouldReceive('getLetterIssueTodos')
+        $issueVersion1->expects('getLetterIssueTodos')
             ->andReturn(new ArrayCollection([$junction1]));
 
         $letterIssue1 = m::mock(LetterIssueEntity::class)->makePartial();
         $letterIssue1->setId($issueId1);
-        $letterIssue1->shouldReceive('getCurrentVersion')->andReturn($issueVersion1);
+        $letterIssue1->expects('getCurrentVersion')->andReturn($issueVersion1);
 
         $this->repoMap['LetterIssue']->shouldReceive('fetchById')
             ->with($issueId1)
@@ -1267,16 +1267,16 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
             ->andReturn($letterIssue1);
 
         $junction2 = m::mock(LetterIssueTodoEntity::class)->makePartial();
-        $junction2->shouldReceive('getLetterTodoVersion')->andReturn($sharedTodoVersion);
+        $junction2->expects('getLetterTodoVersion')->andReturn($sharedTodoVersion);
 
         $issueVersion2 = m::mock(LetterIssueVersionEntity::class)->makePartial();
         $issueVersion2->setId(1002);
-        $issueVersion2->shouldReceive('getLetterIssueTodos')
+        $issueVersion2->expects('getLetterIssueTodos')
             ->andReturn(new ArrayCollection([$junction2]));
 
         $letterIssue2 = m::mock(LetterIssueEntity::class)->makePartial();
         $letterIssue2->setId($issueId2);
-        $letterIssue2->shouldReceive('getCurrentVersion')->andReturn($issueVersion2);
+        $letterIssue2->expects('getCurrentVersion')->andReturn($issueVersion2);
 
         $this->repoMap['LetterIssue']->shouldReceive('fetchById')
             ->with($issueId2)
@@ -1313,14 +1313,14 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandStampsCurrentUserAndSnapshotsGrabsBeforeSaving(): void
     {
         $user = m::mock(UserEntity::class);
-        $user->shouldReceive('isAnonymous')->andReturn(false);
+        $user->expects('isAnonymous')->andReturn(false);
         $identity = m::mock();
-        $identity->shouldReceive('getUser')->andReturn($user);
-        $this->mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $identity->expects('getUser')->andReturn($user);
+        $this->mockAuthService->expects('getIdentity')->andReturn($identity);
 
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId(123);
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->with(123)->andReturn($letterType);
+        $this->repoMap['LetterType']->expects('fetchById')->with(123)->andReturn($letterType);
 
         $order = [];
 
@@ -1348,12 +1348,12 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
     {
         // same rule as OlcsBlameableListener: anon is transient and must never be persisted
         $identity = m::mock();
-        $identity->shouldReceive('getUser')->andReturn(UserEntity::anon());
-        $this->mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $identity->expects('getUser')->andReturn(UserEntity::anon());
+        $this->mockAuthService->expects('getIdentity')->andReturn($identity);
 
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId(123);
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->with(123)->andReturn($letterType);
+        $this->repoMap['LetterType']->expects('fetchById')->with(123)->andReturn($letterType);
 
         $saved = null;
         $this->repoMap['LetterInstance']->shouldReceive('save')
@@ -1502,7 +1502,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
     {
         $this->expectLetterTypeAndLicence(123, 456, 'lcat_psv');
         $this->expectIssue789();
-        $this->repoMap['LetterInstance']->shouldReceive('fetchById')->with(55)->andThrow(
+        $this->repoMap['LetterInstance']->expects('fetchById')->with(55)->andThrow(
             new \Dvsa\Olcs\Api\Domain\Exception\NotFoundException('Resource not found')
         );
         $this->repoMap['LetterInstance']->shouldReceive('save')->never();
@@ -1564,7 +1564,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $this->expectLetterTypeAndLicence(123, 456, 'lcat_psv');
         $this->expectIssue789();
-        $this->repoMap['LetterInstance']->shouldReceive('fetchById')->with(55)->andReturn(
+        $this->repoMap['LetterInstance']->expects('fetchById')->with(55)->andReturn(
             $this->letterCoveringIssue789($status, $letterTypeId, $links)
         );
         $this->repoMap['LetterInstance']->shouldReceive('save')->never();
@@ -1582,9 +1582,9 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
     {
         $letterType = m::mock(LetterTypeEntity::class)->makePartial();
         $letterType->setId(123);
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->with(123)->andReturn($letterType);
+        $this->repoMap['LetterType']->expects('fetchById')->with(123)->andReturn($letterType);
         $this->expectIssue789();
-        $this->repoMap['LetterInstance']->shouldReceive('fetchById')->with(55)->andReturn(
+        $this->repoMap['LetterInstance']->expects('fetchById')->with(55)->andReturn(
             $this->letterCoveringIssue789(LetterInstanceEntity::STATUS_SENT, 123, [])
         );
         $this->repoMap['LetterInstance']->shouldReceive('save')->never();

@@ -33,7 +33,7 @@ final class RestrictedCountriesAnswerClearerTest extends MockeryTestCase
             ->ordered();
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplication);
 
@@ -50,7 +50,7 @@ final class RestrictedCountriesAnswerClearerTest extends MockeryTestCase
             ->ordered();
 
         $arrayCollectionFactory = m::mock(ArrayCollectionFactory::class);
-        $arrayCollectionFactory->shouldReceive('create')
+        $arrayCollectionFactory->expects('create')
             ->withNoArgs()
             ->andReturn($emptyArrayCollection);
 

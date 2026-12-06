@@ -103,11 +103,11 @@ final class ResponseTest extends MockeryTestCase
         ];
         // QueryResult
         yield [
-            static fn () => m::mock(QueryResult::class)->shouldReceive('serialize')->andReturn(['item'])->getMock()
+            static fn () => m::mock(QueryResult::class)->expects('serialize')->andReturn(['item'])->getMock()
         ];
         // Entity
         yield [
-            static fn () => m::mock(VenueEntity::class)->shouldReceive('jsonSerialize')->andReturn(['item'])->getMock()
+            static fn () => m::mock(VenueEntity::class)->expects('jsonSerialize')->andReturn(['item'])->getMock()
         ];
     }
 

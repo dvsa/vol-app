@@ -34,14 +34,14 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
 
         $this->questionText = m::mock(QuestionText::class);
 
         $questionTextGenerator = m::mock(QuestionTextGenerator::class);
-        $questionTextGenerator->shouldReceive('generate')
+        $questionTextGenerator->expects('generate')
             ->with($this->qaContext)
             ->andReturn($this->questionText);
 

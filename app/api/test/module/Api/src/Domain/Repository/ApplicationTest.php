@@ -124,7 +124,7 @@ final class ApplicationTest extends RepositoryTestCase
         $result = m::mock(Entity::class);
 
         $query = m::mock(TransferQry\QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(1);
+        $query->expects('getId')->andReturn(1);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);

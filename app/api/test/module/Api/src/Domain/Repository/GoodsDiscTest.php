@@ -161,7 +161,7 @@ final class GoodsDiscTest extends RepositoryTestCase
         $query->expects('execute')->with(['id' => 4, 'discNo' => 636]);
 
         $this->dbQueryService->shouldReceive('get')
-            ->with('Discs\GoodsDiscsSetIsPrintingOffAndDiscNo')
+            ->with('Discs\GoodsDiscsSetIsPrintingOffAndDiscNo')->times(3)
             ->andReturn($query);
 
         $this->sut->setIsPrintingOffAndAssignNumbers([1, 32, 4], 634);
@@ -208,7 +208,7 @@ final class GoodsDiscTest extends RepositoryTestCase
     public function testUpdateExistingGoodsDiscs(): void
     {
         $application = m::mock(Application::class);
-        $application->shouldReceive('getId')->andReturn(1102);
+        $application->shouldReceive('getId')->twice()->andReturn(1102);
         $application->shouldReceive('getLicence->getId')->andReturn(321);
 
         $this->expectQueryWithData('Discs\CeaseGoodsDiscsForApplication', ['application' => 1102, 'licence' => 321]);

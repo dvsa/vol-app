@@ -40,7 +40,7 @@ final class InterimOperatingCentresTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('serialize')
+        $entity->expects('serialize')
             ->with(['licence'])
             ->andReturn(['id' => 111]);
 
@@ -58,20 +58,20 @@ final class InterimOperatingCentresTest extends QueryHandlerTestCase
         ];
 
         $oc1 = $this->operatingCentre('Y');
-        $oc1->shouldReceive('serialize')
+        $oc1->expects('serialize')
             ->with($bundle)
             ->andReturn('foo');
         $oc2 = $this->operatingCentre('Y');
-        $oc2->shouldReceive('serialize')
+        $oc2->expects('serialize')
             ->with($bundle)
             ->andReturn('bar');
         $notInterim = $this->operatingCentre('N');
         $notInterim->shouldReceive('serialize')->never();
 
-        $entity->shouldReceive('getOperatingCentres')
+        $entity->expects('getOperatingCentres')
             ->andReturn(new ArrayCollection([$oc1, $notInterim, $oc2]));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity);
 

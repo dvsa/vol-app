@@ -30,14 +30,14 @@ final class CanDeleteSurrenderTest extends AbstractValidatorsTestCase
         $statusEntity = m::mock(RefData::class);
 
         $surrenderEntity = m::mock(Surrender::class);
-        $surrenderEntity->shouldReceive('getStatus')->andReturn($statusEntity);
+        $surrenderEntity->expects('getStatus')->andReturn($statusEntity);
 
         $LicenceEntity = m::mock(Licence::class);
 
         $SurrenderRepo = $this->mockRepo('Surrender');
-        $SurrenderRepo->shouldReceive('fetchOneByLicenceId')->with(1)->andReturn($surrenderEntity);
+        $SurrenderRepo->expects('fetchOneByLicenceId')->with(1)->andReturn($surrenderEntity);
 
-        $statusEntity->shouldReceive('getId')->andReturn($surrender['status']);
+        $statusEntity->expects('getId')->andReturn($surrender['status']);
 
         $surrenderEntity->shouldReceive('getCreatedOn')->andReturn($surrender['createdOn']);
         $surrenderEntity->shouldReceive('getLastModifiedOn')->andReturn($surrender['lastModifiedOn']);
@@ -46,7 +46,7 @@ final class CanDeleteSurrenderTest extends AbstractValidatorsTestCase
 
         if ($this->dataName() !== 'not_withdrawn_or_expired') {
             $this->setIsGranted(Permission::INTERNAL_USER, false);
-            $this->auth->shouldReceive('getIdentity')->andReturn(null);
+            $this->auth->expects('getIdentity')->andReturn(null);
             $this->setIsValid('isOwner', [$LicenceEntity], true);
             $LicenceRepo->shouldReceive('get')->with('Licence');
             $LicenceRepo->shouldReceive('fetchById')->once()->andReturn($LicenceEntity);

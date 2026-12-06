@@ -85,7 +85,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 
@@ -114,7 +114,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceReadAudit::class))
             ->andThrow($e);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 
@@ -145,7 +145,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceReadAudit::class))
             ->andThrow($e);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 
@@ -176,7 +176,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceReadAudit::class))
             ->andThrow($e);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 

@@ -44,14 +44,14 @@ final class BaseAnswerSaverTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStep::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
 
         $this->genericAnswerWriter = m::mock(GenericAnswerWriter::class);
 
         $genericAnswerFetcher = m::mock(GenericAnswerFetcher::class);
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $this->postData)
             ->andReturn($this->qaElementValue);
 

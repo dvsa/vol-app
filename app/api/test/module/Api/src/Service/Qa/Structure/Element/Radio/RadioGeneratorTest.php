@@ -55,28 +55,28 @@ final class RadioGeneratorTest extends MockeryTestCase
         $radio = m::mock(Radio::class);
 
         $radioFactory = m::mock(RadioFactory::class);
-        $radioFactory->shouldReceive('create')
+        $radioFactory->expects('create')
             ->with($optionList, $notSelectedMessageTranslateableText, $answerValue)
             ->andReturn($radio);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getDecodedOptionSource')
+        $applicationStepEntity->expects('getDecodedOptionSource')
             ->andReturn($options);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getApplicationStepEntity')
+        $elementGeneratorContext->expects('getApplicationStepEntity')
             ->andReturn($applicationStepEntity);
-        $elementGeneratorContext->shouldReceive('getAnswerValue')
+        $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
 
         $optionListGenerator = m::mock(OptionListGenerator::class);
-        $optionListGenerator->shouldReceive('generate')
+        $optionListGenerator->expects('generate')
             ->with($sourceOptions)
             ->andReturn($optionList);
 
         $translateableTextGenerator = m::mock(TranslateableTextGenerator::class);
-        $translateableTextGenerator->shouldReceive('generate')
+        $translateableTextGenerator->expects('generate')
             ->with($notSelectedMessageOptions)
             ->andReturn($notSelectedMessageTranslateableText);
 

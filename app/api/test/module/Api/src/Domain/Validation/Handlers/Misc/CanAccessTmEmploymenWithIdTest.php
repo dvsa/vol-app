@@ -33,7 +33,7 @@ final class CanAccessTmEmploymenWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(111);
+        $dto->expects('getId')->andReturn(111);
 
         $this->setIsValid('canAccessTmEmployment', [111], $canAccess);
 

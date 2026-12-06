@@ -65,9 +65,9 @@ final class TextGeneratorTest extends MockeryTestCase
         $this->applicationStepEntity = m::mock(ApplicationStepEntity::class);
 
         $this->elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $this->elementGeneratorContext->shouldReceive('getApplicationStepEntity')
+        $this->elementGeneratorContext->expects('getApplicationStepEntity')
             ->andReturn($this->applicationStepEntity);
-        $this->elementGeneratorContext->shouldReceive('getAnswerValue')
+        $this->elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($this->answerValue);
 
@@ -93,7 +93,7 @@ final class TextGeneratorTest extends MockeryTestCase
 
     public function testGenerate(): void
     {
-        $this->textFactory->shouldReceive('create')
+        $this->textFactory->expects('create')
             ->with($this->answerValue, $this->labelTranslateableText, $this->hintTranslateableText)
             ->andReturn($this->text);
 
@@ -102,7 +102,7 @@ final class TextGeneratorTest extends MockeryTestCase
             'label' => $this->labelOption
         ];
 
-        $this->applicationStepEntity->shouldReceive('getDecodedOptionSource')
+        $this->applicationStepEntity->expects('getDecodedOptionSource')
             ->andReturn($decodedOptionSource);
 
         $this->assertSame(
@@ -113,7 +113,7 @@ final class TextGeneratorTest extends MockeryTestCase
 
     public function testGenerateWithLabelOnly(): void
     {
-        $this->textFactory->shouldReceive('create')
+        $this->textFactory->expects('create')
             ->with($this->answerValue, $this->labelTranslateableText, null)
             ->andReturn($this->text);
 
@@ -121,7 +121,7 @@ final class TextGeneratorTest extends MockeryTestCase
             'label' => $this->labelOption
         ];
 
-        $this->applicationStepEntity->shouldReceive('getDecodedOptionSource')
+        $this->applicationStepEntity->expects('getDecodedOptionSource')
             ->andReturn($decodedOptionSource);
 
         $this->assertSame(
@@ -132,7 +132,7 @@ final class TextGeneratorTest extends MockeryTestCase
 
     public function testGenerateWithHintOnly(): void
     {
-        $this->textFactory->shouldReceive('create')
+        $this->textFactory->expects('create')
             ->with($this->answerValue, null, $this->hintTranslateableText)
             ->andReturn($this->text);
 
@@ -140,7 +140,7 @@ final class TextGeneratorTest extends MockeryTestCase
             'hint' => $this->hintOption
         ];
 
-        $this->applicationStepEntity->shouldReceive('getDecodedOptionSource')
+        $this->applicationStepEntity->expects('getDecodedOptionSource')
             ->andReturn($decodedOptionSource);
 
         $this->assertSame(

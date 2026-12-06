@@ -31,7 +31,7 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -50,18 +50,18 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $translatedResidencyClauseKey = 'translated residency clause key';
         $translatedRoleClauseKey = 'translated role clause key';
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($expectedResidencyClauseKey)
             ->andReturn($translatedResidencyClauseKey);
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($expectedRoleClauseKey)
             ->andReturn($translatedRoleClauseKey);
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($expectedMarkupTranslationKey)
             ->andReturn('translated and replaced [%s] [%s]');
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getNiFlag')
+        $application->expects('getNiFlag')
             ->withNoArgs()
             ->andReturn($niFlag);
         $application->shouldReceive('getGoodsOrPsv->getId')
@@ -69,10 +69,10 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
             ->andReturn($goodsOrPsvId);
 
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')
+        $tma->expects('getApplication')
             ->withNoArgs()
             ->andReturn($application);
-        $tma->shouldReceive('isTypeInternal')
+        $tma->expects('isTypeInternal')
             ->withNoArgs()
             ->andReturn($isTypeInternal);
 

@@ -73,10 +73,10 @@ final class GetTest extends QueryHandlerTestCase
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('getLetterInstanceSections')->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
 
-        $mockLetterInstance->shouldReceive('getTodoRequiringIssueCounts')->andReturn([]);
-        $mockLetterInstance->shouldReceive('getTodoPlacementIssueIds')->andReturn([]);
-        $mockLetterInstance->shouldReceive('isOpenForChanges')->andReturn(true);
-        $mockLetterInstance->shouldReceive('isSent')->andReturn(false);
+        $mockLetterInstance->expects('getTodoRequiringIssueCounts')->andReturn([]);
+        $mockLetterInstance->expects('getTodoPlacementIssueIds')->andReturn([]);
+        $mockLetterInstance->expects('isOpenForChanges')->andReturn(true);
+        $mockLetterInstance->expects('isSent')->andReturn(false);
 
         $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->with($query)->once()
             ->andReturn($mockLetterInstance);
@@ -114,7 +114,7 @@ final class GetTest extends QueryHandlerTestCase
         // counts are per to-do, so version 32 picks up issues that linked older versions of to-do 5
         $mockLetterInstance->shouldReceive('getTodoRequiringIssueCounts')->once()
             ->andReturn(['todo-5' => 4, 'todo-6' => 1]);
-        $mockLetterInstance->shouldReceive('getTodoPlacementIssueIds')->andReturn([]);
+        $mockLetterInstance->expects('getTodoPlacementIssueIds')->andReturn([]);
 
         $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->with($query)->once()
             ->andReturn($mockLetterInstance);
@@ -147,7 +147,7 @@ final class GetTest extends QueryHandlerTestCase
         $mockLetterInstance->shouldReceive('isOpenForChanges')->andReturn(true)->byDefault();
         $mockLetterInstance->shouldReceive('isSent')->andReturn(false)->byDefault();
         $mockLetterInstance->shouldReceive('getTodoRequiringIssueCounts')->once()->andReturn(['version-27' => 3]);
-        $mockLetterInstance->shouldReceive('getTodoPlacementIssueIds')->andReturn([]);
+        $mockLetterInstance->expects('getTodoPlacementIssueIds')->andReturn([]);
 
         $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->with($query)->once()
             ->andReturn($mockLetterInstance);
@@ -180,7 +180,7 @@ final class GetTest extends QueryHandlerTestCase
         $mockLetterInstance->shouldReceive('serialize')->once()->andReturn($serialized);
         $mockLetterInstance->shouldReceive('isOpenForChanges')->andReturn(true)->byDefault();
         $mockLetterInstance->shouldReceive('isSent')->andReturn(false)->byDefault();
-        $mockLetterInstance->shouldReceive('getTodoRequiringIssueCounts')->andReturn([]);
+        $mockLetterInstance->expects('getTodoRequiringIssueCounts')->andReturn([]);
         $mockLetterInstance->shouldReceive('getTodoPlacementIssueIds')->once()->andReturn([1 => [10, 12]]);
 
         $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->with($query)->once()
@@ -228,12 +228,12 @@ final class GetTest extends QueryHandlerTestCase
         $mockLetterInstance->shouldReceive('serialize')->once()->andReturn($serialized);
         $mockLetterInstance->shouldReceive('isOpenForChanges')->andReturn(true)->byDefault();
         $mockLetterInstance->shouldReceive('isSent')->andReturn(false)->byDefault();
-        $mockLetterInstance->shouldReceive('getTodoRequiringIssueCounts')->andReturn([]);
-        $mockLetterInstance->shouldReceive('getTodoPlacementIssueIds')->andReturn([]);
-        $mockLetterInstance->shouldReceive('isOpenForChanges')->andReturn(false);
-        $mockLetterInstance->shouldReceive('isSent')->andReturn(true);
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$other]));
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$custom, $library]));
+        $mockLetterInstance->expects('getTodoRequiringIssueCounts')->andReturn([]);
+        $mockLetterInstance->expects('getTodoPlacementIssueIds')->andReturn([]);
+        $mockLetterInstance->expects('isOpenForChanges')->andReturn(false);
+        $mockLetterInstance->expects('isSent')->andReturn(true);
+        $mockLetterInstance->expects('getLetterInstanceIssues')->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$other]));
+        $mockLetterInstance->expects('getLetterInstanceTodos')->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$custom, $library]));
 
         $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->with($query)->once()->andReturn($mockLetterInstance);
 
@@ -289,17 +289,17 @@ final class GetTest extends QueryHandlerTestCase
         $interim->setLetterSectionVersion($interimVersion);
 
         $mockLetterInstance = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$closing, $interim]));
+        $mockLetterInstance->expects('getLetterInstanceIssues')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
+        $mockLetterInstance->expects('getLetterInstanceTodos')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
+        $mockLetterInstance->expects('getLetterInstanceSections')->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$closing, $interim]));
         $mockLetterInstance->shouldReceive('serialize')->once()->andReturn([
             'id' => 123,
             'letterInstanceSections' => [['id' => 30], ['id' => 31]],
         ]);
-        $mockLetterInstance->shouldReceive('isOpenForChanges')->andReturn(true);
-        $mockLetterInstance->shouldReceive('isSent')->andReturn(false);
-        $mockLetterInstance->shouldReceive('getTodoRequiringIssueCounts')->andReturn([]);
-        $mockLetterInstance->shouldReceive('getTodoPlacementIssueIds')->andReturn([]);
+        $mockLetterInstance->expects('isOpenForChanges')->andReturn(true);
+        $mockLetterInstance->expects('isSent')->andReturn(false);
+        $mockLetterInstance->expects('getTodoRequiringIssueCounts')->andReturn([]);
+        $mockLetterInstance->expects('getTodoPlacementIssueIds')->andReturn([]);
 
         $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->with($query)->once()->andReturn($mockLetterInstance);
 

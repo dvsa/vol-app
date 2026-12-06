@@ -54,11 +54,11 @@ final class DocumentsTest extends QueryHandlerTestCase
             ->andReturn([$mockDocument])
             ->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->andReturn($mockedId);
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->andReturn($mockedId);
 
         $this->assertSame(
             [
@@ -74,12 +74,12 @@ final class DocumentsTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 1]);
 
         $mockedRole = m::mock(Role::class);
-        $mockedRole->shouldReceive('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([$mockedRole]))->getMock()
+        $mockedRole->expects('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
+            m::mock(User::class)->expects('getRoles')->andReturn(new ArrayCollection([$mockedRole]))->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->andReturn($mockedId);
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->andReturn($mockedId);
 
         $this->assertSame(
             [

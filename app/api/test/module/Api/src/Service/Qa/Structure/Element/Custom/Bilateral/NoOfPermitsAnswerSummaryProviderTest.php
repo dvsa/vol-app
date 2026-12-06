@@ -49,15 +49,15 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
         $isSnapshot = false;
 
         $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplicationEntity->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplicationEntity->expects('getFilteredBilateralRequired')
             ->withNoArgs()
             ->andReturn($bilateralRequired)
             ->shouldReceive('getBilateralPermitUsageSelection')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($bilateralPermitUsageSelection);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplicationEntity);
 

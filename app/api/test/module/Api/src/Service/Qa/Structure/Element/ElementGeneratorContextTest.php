@@ -103,12 +103,11 @@ final class ElementGeneratorContextTest extends MockeryTestCase
         );
     }
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     public function testGetAnswerValue(): void
     {
         $answerValue = 'foo';
 
-        $this->qaContext->shouldReceive('getAnswerValue')
+        $this->qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
 

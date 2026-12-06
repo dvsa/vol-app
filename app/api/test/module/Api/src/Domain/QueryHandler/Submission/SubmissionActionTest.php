@@ -41,10 +41,10 @@ final class SubmissionActionTest extends QueryHandlerTestCase
             )
             ->once()
             ->shouldReceive('fetchUsingId')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->shouldReceive('serialize')
+                    ->expects('serialize')
                     ->andReturn(['foo'])
                     ->getMock()
             );

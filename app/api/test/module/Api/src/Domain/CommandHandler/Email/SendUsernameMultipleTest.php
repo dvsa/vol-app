@@ -74,7 +74,7 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->shouldReceive('getAdminOrganisationUsers')
+        $organisation->expects('getAdminOrganisationUsers')
             ->andReturn([$orgUser1, $orgUser2]);
 
         /** @var Licence $licence */
@@ -83,7 +83,7 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
         $licence->setTranslateToWelsh(true);
         $licence->setOrganisation($organisation);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
+        $this->repoMap['Licence']->expects('fetchByLicNo')
             ->with($licNo)
             ->andReturn($licence);
 

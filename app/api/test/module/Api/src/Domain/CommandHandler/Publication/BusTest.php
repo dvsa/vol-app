@@ -109,13 +109,13 @@ final class BusTest extends AbstractCommandHandlerTestCase
         $licenceMock = m::mock(LicenceEntity::class);
 
         $busMock = m::mock(BusRegEntity::class);
-        $busMock->shouldReceive('getLicence')->andReturn($licenceMock);
+        $busMock->expects('getLicence')->andReturn($licenceMock);
         $busMock->shouldReceive('getRevertStatus->getId')->andReturn($revertStatus);
-        $busMock->shouldReceive('getTrafficAreas')->andReturn($trafficAreas);
+        $busMock->expects('getTrafficAreas')->andReturn($trafficAreas);
         $busMock->shouldReceive('getRegNo')->andReturn($regNo);
-        $busMock->shouldReceive('getIsShortNotice')->andReturn($shortNotice);
+        $busMock->expects('getIsShortNotice')->andReturn($shortNotice);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')->andReturn($busMock);
+        $this->repoMap['Bus']->expects('fetchUsingId')->andReturn($busMock);
 
         $this->sut->handleCommand($command);
     }
@@ -139,10 +139,10 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::Create(['id' => $id]);
 
-        $this->repoMap['TrafficArea']->shouldReceive('fetchAll')->andReturn($allTrafficAreas);
+        $this->repoMap['TrafficArea']->expects('fetchAll')->andReturn($allTrafficAreas);
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
-        $publicationLinkMock->shouldReceive('getId')->andReturn($publicationLinkId);
+        $publicationLinkMock->expects('getId')->andReturn($publicationLinkId);
         $publicationLinkMock->shouldReceive('getPoliceDatas->clear')->once()->andReturnSelf();
 
         $this->mockedSmServices[PublicationGenerator::class]
@@ -152,21 +152,21 @@ final class BusTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn('N');
+        $mockTa->expects('getId')->andReturn('N');
 
         $licenceTrafficAreas = new ArrayCollection([$mockTa]);
 
         $licenceMock = m::mock(LicenceEntity::class);
 
         $busMock = m::mock(BusRegEntity::class);
-        $busMock->shouldReceive('getLicence')->andReturn($licenceMock);
+        $busMock->expects('getLicence')->andReturn($licenceMock);
         $busMock->shouldReceive('getRevertStatus->getId')->andReturn($revertStatus);
-        $busMock->shouldReceive('getTrafficAreas')->andReturn($licenceTrafficAreas);
+        $busMock->expects('getTrafficAreas')->andReturn($licenceTrafficAreas);
         $busMock->shouldReceive('getRegNo')->andReturn($regNo);
-        $busMock->shouldReceive('getId')->andReturn($id);
-        $busMock->shouldReceive('getIsShortNotice')->andReturn($shortNotice);
+        $busMock->expects('getId')->andReturn($id);
+        $busMock->expects('getIsShortNotice')->andReturn($shortNotice);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')->andReturn($busMock);
+        $this->repoMap['Bus']->expects('fetchUsingId')->andReturn($busMock);
 
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
             ->with('D', 'N&P')
@@ -174,11 +174,11 @@ final class BusTest extends AbstractCommandHandlerTestCase
             ->andReturn($publicationMock);
 
         $this->repoMap['PublicationLink']
-            ->shouldReceive('fetchSingleUnpublished')
+            ->expects('fetchSingleUnpublished')
             ->with(m::type(UnpublishedBusRegQry::class))
             ->andReturn($publicationLinkMock)
             ->shouldReceive('delete')
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))->once();
 
         $result = $this->sut->handleCommand($command);
 
@@ -206,32 +206,32 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::Create(['id' => $id]);
 
-        $this->repoMap['TrafficArea']->shouldReceive('fetchAll')->andReturn($allTrafficAreas);
+        $this->repoMap['TrafficArea']->expects('fetchAll')->andReturn($allTrafficAreas);
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
 
         $this->mockedSmServices[PublicationGenerator::class]
-            ->shouldReceive('createPublication')
+            ->expects('createPublication')
             ->andReturn($publicationLinkMock);
 
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn('M');
+        $mockTa->shouldReceive('getId')->times(3)->andReturn('M');
 
         $licenceTrafficAreas = new ArrayCollection([$mockTa]);
 
         $licenceMock = m::mock(LicenceEntity::class);
 
         $busMock = m::mock(BusRegEntity::class);
-        $busMock->shouldReceive('getLicence')->andReturn($licenceMock);
+        $busMock->expects('getLicence')->andReturn($licenceMock);
         $busMock->shouldReceive('getRevertStatus->getId')->andReturn($revertStatus);
-        $busMock->shouldReceive('getTrafficAreas')->andReturn($licenceTrafficAreas);
-        $busMock->shouldReceive('getRegNo')->andReturn($regNo);
-        $busMock->shouldReceive('getId')->andReturn($id);
-        $busMock->shouldReceive('getIsShortNotice')->andReturn($shortNotice);
+        $busMock->expects('getTrafficAreas')->andReturn($licenceTrafficAreas);
+        $busMock->expects('getRegNo')->andReturn($regNo);
+        $busMock->shouldReceive('getId')->twice()->andReturn($id);
+        $busMock->expects('getIsShortNotice')->andReturn($shortNotice);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')->andReturn($busMock);
+        $this->repoMap['Bus']->expects('fetchUsingId')->andReturn($busMock);
 
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
             ->with('M', 'N&P')
@@ -244,10 +244,10 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchSingleUnpublished')
-            ->with(m::type(UnpublishedBusRegQry::class))
+            ->with(m::type(UnpublishedBusRegQry::class))->twice()
             ->andReturn($publicationLinkMock)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))->once();
 
         $result = $this->sut->handleCommand($command);
 

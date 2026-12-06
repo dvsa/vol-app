@@ -101,37 +101,37 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasOtherLicences'] === 'N') {
             $otherLicence = m::mock(OtherLicence::class);
             $this->repoMap['OtherLicence']
-                ->shouldReceive('fetchForTransportManagerApplication')
+                ->expects('fetchForTransportManagerApplication')
                 ->andReturn([$otherLicence]);
             $this->repoMap['OtherLicence']
-                ->shouldReceive('delete')
+                ->expects('delete')
                 ->with($otherLicence);
         }
         if ($commandData['hasPreviousLicences'] === 'N') {
             $previousLicence = m::mock(OtherLicence::class);
             $this->repoMap['OtherLicence']
-                ->shouldReceive('fetchByTransportManager')
+                ->expects('fetchByTransportManager')
                 ->andReturn([$previousLicence]);
             $this->repoMap['OtherLicence']
-                ->shouldReceive('delete')
+                ->expects('delete')
                 ->with($previousLicence);
         }
         if ($commandData['hasOtherEmployment'] === 'N') {
             $otherEmployment = m::mock(TmEmployment::class);
             $this->repoMap['TmEmployment']
-                ->shouldReceive('fetchByTransportManager')
+                ->expects('fetchByTransportManager')
                 ->andReturn([$otherEmployment]);
             $this->repoMap['TmEmployment']
-                ->shouldReceive('delete')
+                ->expects('delete')
                 ->with($otherEmployment);
         }
         if ($commandData['hasConvictions'] === 'N') {
             $previousConviction = m::mock(PreviousConviction::class);
             $this->repoMap['PreviousConviction']
-                ->shouldReceive('fetchByTransportManager')
+                ->expects('fetchByTransportManager')
                 ->andReturn([$previousConviction]);
             $this->repoMap['PreviousConviction']
-                ->shouldReceive('delete')
+                ->expects('delete')
                 ->with($previousConviction);
         }
     }

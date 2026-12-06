@@ -113,7 +113,7 @@ final class PsvDiscTest extends RepositoryTestCase
         $query->expects('execute')->with(['id' => 32, 'discNo' => 635]);
 
         $this->dbQueryService->shouldReceive('get')
-            ->with('Discs\PsvDiscsSetIsPrintingOffAndDiscNo')
+            ->with('Discs\PsvDiscsSetIsPrintingOffAndDiscNo')->twice()
             ->andReturn($query);
 
         $this->sut->setIsPrintingOffAndAssignNumbers([1, 32], 634);

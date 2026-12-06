@@ -38,7 +38,7 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends AbstractCommandHa
     {
         $stockId = 8;
 
-        $this->repoMap['IrhpPermitSectorQuota']->shouldReceive('fetchByNonZeroQuota')
+        $this->repoMap['IrhpPermitSectorQuota']->expects('fetchByNonZeroQuota')
             ->with($stockId)
             ->andReturn(
                 [
@@ -53,7 +53,7 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends AbstractCommandHa
             ['id' => 5, 'emissions_category' => RefData::EMISSIONS_CATEGORY_EURO5_REF],
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getScoreOrderedBySectorInScope')
+        $this->repoMap['IrhpApplication']->expects('getScoreOrderedBySectorInScope')
             ->with($stockId, 7)
             ->andReturn($candidatePermitsInSectorId7);
 
@@ -85,7 +85,7 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends AbstractCommandHa
             ['id' => 16, 'emissions_category' => RefData::EMISSIONS_CATEGORY_EURO5_REF],
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getScoreOrderedBySectorInScope')
+        $this->repoMap['IrhpApplication']->expects('getScoreOrderedBySectorInScope')
             ->with($stockId, 3)
             ->andReturn($candidatePermitsInSectorId3);
 
@@ -112,7 +112,7 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends AbstractCommandHa
 
         $candidatePermitsInSectorId2 = [];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getScoreOrderedBySectorInScope')
+        $this->repoMap['IrhpApplication']->expects('getScoreOrderedBySectorInScope')
             ->with($stockId, 2)
             ->andReturn($candidatePermitsInSectorId2);
 

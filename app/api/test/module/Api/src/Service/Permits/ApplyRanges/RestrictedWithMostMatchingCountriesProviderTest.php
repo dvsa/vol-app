@@ -57,7 +57,7 @@ final class RestrictedWithMostMatchingCountriesProviderTest extends MockeryTestC
         $expectedRestrictedRangesWithMostMatchingCountries = [$range3, $range5, $range7];
 
         $restrictedRangesProvider = m::mock(RestrictedRangesProvider::class);
-        $restrictedRangesProvider->shouldReceive('getRanges')
+        $restrictedRangesProvider->expects('getRanges')
             ->with($ranges)
             ->andReturn($restrictedRanges);
 

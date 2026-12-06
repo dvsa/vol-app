@@ -35,11 +35,11 @@ final class BilateralCountryAccessibleTest extends QueryHandlerTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getCountrys')
+        $irhpApplication->expects('getCountrys')
             ->withNoArgs()
             ->andReturn($countries);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 

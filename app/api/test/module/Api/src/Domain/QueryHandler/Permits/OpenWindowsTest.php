@@ -64,16 +64,16 @@ final class OpenWindowsTest extends QueryHandlerTestCase
 
         $query = m::mock(QueryInterface::class);
 
-        $query->shouldReceive('getPermitType')
+        $query->expects('getPermitType')
             ->andReturn(10);
 
         $this->repoMap['IrhpPermitType']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(10)
             ->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->shouldReceive('fetchByIrhpPermitType')
+            ->expects('fetchByIrhpPermitType')
             ->with(10)
             ->andReturn($stocks);
 
@@ -108,20 +108,20 @@ final class OpenWindowsTest extends QueryHandlerTestCase
 
         $query = m::mock(QueryInterface::class);
 
-        $query->shouldReceive('getPermitType')
+        $query->expects('getPermitType')
             ->andReturn($irhpPermitTypeId);
 
         $this->repoMap['IrhpPermitType']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($irhpPermitTypeId)
             ->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->shouldReceive('fetchByIrhpPermitType')
+            ->expects('fetchByIrhpPermitType')
             ->with($irhpPermitTypeId)
             ->andReturn($stocks);
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindows')
+        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindows')->times(3)
             ->andReturn([]);
 
         $this->assertEquals(

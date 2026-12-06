@@ -43,19 +43,19 @@ final class TrailersTest extends QueryHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')
             ->with(['organisation'])
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['Trailer']->shouldReceive('fetchList')
+        $this->repoMap['Trailer']->expects('fetchList')
             ->with($query)
             ->andReturn('RESULTS')
             ->shouldReceive('fetchCount')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);

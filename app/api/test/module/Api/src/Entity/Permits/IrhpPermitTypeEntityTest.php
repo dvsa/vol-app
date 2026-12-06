@@ -222,7 +222,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
         mixed $issueDateString,
         mixed $expectedExpiryDateString
     ): void {
-        $this->sut->shouldReceive('isEcmtRemoval')
+        $this->sut->expects('isEcmtRemoval')
             ->withNoArgs()
             ->andReturn($isEcmtRemoval);
         $this->sut->shouldReceive('isBilateral')
@@ -261,10 +261,10 @@ final class IrhpPermitTypeEntityTest extends EntityTester
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Unable to generate an expiry date for permit type 77');
 
-        $this->sut->shouldReceive('isEcmtRemoval')
+        $this->sut->expects('isEcmtRemoval')
             ->withNoArgs()
             ->andReturnFalse();
-        $this->sut->shouldReceive('isBilateral')
+        $this->sut->expects('isBilateral')
             ->withNoArgs()
             ->andReturnFalse();
 
@@ -298,7 +298,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
         mixed $isCertificateOfRoadworthiness,
         mixed $expected
     ): void {
-        $this->sut->shouldReceive('isMultiStock')
+        $this->sut->expects('isMultiStock')
             ->withNoArgs()
             ->andReturn($isMultiStock);
 

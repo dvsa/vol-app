@@ -35,11 +35,10 @@ final class CheckedValueUpdaterTest extends MockeryTestCase
         $this->checkedValueUpdater = new CheckedValueUpdater($this->taskRepo);
     }
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCheckNotRequired')]
     public function testCheckNotRequired(mixed $checked): void
     {
-        $this->checkableApplication->shouldReceive('requiresPreAllocationCheck')
+        $this->checkableApplication->expects('requiresPreAllocationCheck')
             ->withNoArgs()
             ->andReturn(false);
 
@@ -56,7 +55,7 @@ final class CheckedValueUpdaterTest extends MockeryTestCase
     {
         $checked = false;
 
-        $this->checkableApplication->shouldReceive('requiresPreAllocationCheck')
+        $this->checkableApplication->expects('requiresPreAllocationCheck')
             ->withNoArgs()
             ->andReturn(true);
         $this->checkableApplication->shouldReceive('updateChecked')
@@ -83,13 +82,13 @@ final class CheckedValueUpdaterTest extends MockeryTestCase
             ->globally()
             ->ordered();
 
-        $this->checkableApplication->shouldReceive('requiresPreAllocationCheck')
+        $this->checkableApplication->expects('requiresPreAllocationCheck')
             ->withNoArgs()
             ->andReturn(true);
         $this->checkableApplication->shouldReceive('updateChecked')
             ->with($checked)
             ->once();
-        $this->checkableApplication->shouldReceive('fetchOpenSubmissionTask')
+        $this->checkableApplication->expects('fetchOpenSubmissionTask')
             ->withNoArgs()
             ->andReturn($task);
 
@@ -100,13 +99,13 @@ final class CheckedValueUpdaterTest extends MockeryTestCase
     {
         $checked = true;
 
-        $this->checkableApplication->shouldReceive('requiresPreAllocationCheck')
+        $this->checkableApplication->expects('requiresPreAllocationCheck')
             ->withNoArgs()
             ->andReturn(true);
         $this->checkableApplication->shouldReceive('updateChecked')
             ->with($checked)
             ->once();
-        $this->checkableApplication->shouldReceive('fetchOpenSubmissionTask')
+        $this->checkableApplication->expects('fetchOpenSubmissionTask')
             ->withNoArgs()
             ->andReturn(null);
 

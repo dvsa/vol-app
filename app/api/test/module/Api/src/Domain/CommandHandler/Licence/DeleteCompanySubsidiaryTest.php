@@ -127,7 +127,7 @@ final class DeleteCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
     private function mockIsGranted(mixed $permission, mixed $result): void
     {
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')
+            ->expects('isGranted')
             ->with($permission, null)
             ->andReturn($result);
     }

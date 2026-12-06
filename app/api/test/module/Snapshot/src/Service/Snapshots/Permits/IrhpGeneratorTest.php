@@ -45,7 +45,7 @@ final class IrhpGeneratorTest extends MockeryTestCase
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -108,7 +108,7 @@ final class IrhpGeneratorTest extends MockeryTestCase
             ->andReturn($applicationRef);
 
         $answersSummary = m::mock(AnswersSummary::class);
-        $answersSummary->shouldReceive('getRepresentation')
+        $answersSummary->expects('getRepresentation')
             ->andReturn($answersSummaryRepresentation);
 
         $this->answersSummaryGenerator->shouldReceive('generate')

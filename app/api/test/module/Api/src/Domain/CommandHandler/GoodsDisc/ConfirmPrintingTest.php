@@ -88,7 +88,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->repoMap['DiscSequence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($discSequence)
             ->andReturn($mockDiscSequence)
             ->shouldReceive('save')
@@ -145,7 +145,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->repoMap['GoodsDisc']
-            ->shouldReceive('setIsPrintingOff')
+            ->expects('setIsPrintingOff')
             ->with([1, 2, 3])
             ->getMock();
 

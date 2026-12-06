@@ -40,7 +40,7 @@ final class InterimUnlinkedTmTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('serialize')
+        $entity->expects('serialize')
             ->with([])
             ->andReturn(['id' => 111]);
 
@@ -53,20 +53,20 @@ final class InterimUnlinkedTmTest extends QueryHandlerTestCase
         ];
 
         $tm1 = $this->transportManager('A');
-        $tm1->shouldReceive('serialize')
+        $tm1->expects('serialize')
             ->with($bundle)
             ->andReturn('foo');
         $tm2 = $this->transportManager('U');
-        $tm2->shouldReceive('serialize')
+        $tm2->expects('serialize')
             ->with($bundle)
             ->andReturn('bar');
         $deleted = $this->transportManager('D');
         $deleted->shouldReceive('serialize')->never();
 
-        $entity->shouldReceive('getTransportManagers')
+        $entity->expects('getTransportManagers')
             ->andReturn(new ArrayCollection([$tm1, $deleted, $tm2]));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity);
 

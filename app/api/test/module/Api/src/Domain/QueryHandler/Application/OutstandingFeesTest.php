@@ -42,7 +42,7 @@ final class OutstandingFeesTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => $organisationId, 'hideExpired' => false]);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class)
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn($organisationId)
             ->shouldReceive('serialize')
             ->getMock();
@@ -78,7 +78,7 @@ final class OutstandingFeesTest extends QueryHandlerTestCase
     private function getMockFee(mixed $feeId): m\MockInterface
     {
         return m::mock()
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->shouldReceive('getId')
             ->andReturn($feeId)
             ->getMock();

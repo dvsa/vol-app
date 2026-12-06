@@ -33,10 +33,10 @@ final class PenaltyTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $siPenalty = m::mock(SiPenalty::class)->makePartial();
-        $siPenalty->shouldReceive('serialize')
+        $siPenalty->expects('serialize')
             ->andReturn(['foo']);
 
-        $this->repoMap['SiPenalty']->shouldReceive('fetchUsingId')
+        $this->repoMap['SiPenalty']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($siPenalty);
 

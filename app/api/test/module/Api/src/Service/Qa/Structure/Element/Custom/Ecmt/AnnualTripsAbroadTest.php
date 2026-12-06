@@ -27,7 +27,7 @@ final class AnnualTripsAbroadTest extends MockeryTestCase
         ];
 
         $text = m::mock(Text::class);
-        $text->shouldReceive('getRepresentation')
+        $text->expects('getRepresentation')
             ->andReturn($textRepresentation);
 
         $annualTripsAbroad = new AnnualTripsAbroad($intensityWarningThreshold, $showNiWarning, $text);

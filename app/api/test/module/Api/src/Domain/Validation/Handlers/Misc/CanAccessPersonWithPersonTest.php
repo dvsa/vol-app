@@ -39,7 +39,7 @@ final class CanAccessPersonWithPersonTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getPerson')->andReturn(111);
+        $dto->expects('getPerson')->andReturn(111);
 
         $this->setIsValid('canAccessPerson', [111], $canAccess);
 

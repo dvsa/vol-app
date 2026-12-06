@@ -42,7 +42,7 @@ final class VenueBundleTest extends QueryHandlerTestCase
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['Venue']->shouldReceive('fetchUsingId')
+        $this->repoMap['Venue']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity);
 

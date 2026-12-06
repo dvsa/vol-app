@@ -31,7 +31,7 @@ final class ReadyToPrintTypeTest extends QueryHandlerTestCase
 
         $query = ReadyToPrintTypeQuery::create([]);
 
-        $this->repoMap['IrhpPermitType']->shouldReceive('fetchReadyToPrint')
+        $this->repoMap['IrhpPermitType']->expects('fetchReadyToPrint')
             ->withNoArgs()
             ->andReturn($irhpPermitTypes);
 

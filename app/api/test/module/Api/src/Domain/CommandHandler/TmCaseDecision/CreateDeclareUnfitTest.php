@@ -41,11 +41,11 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn(2121)
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->once()
             ->andReturn(
-                m::mock(UserEntity\Team::class)->shouldReceive('getId')->andReturn(442)->getMock()
+                m::mock(UserEntity\Team::class)->expects('getId')->andReturn(442)->getMock()
             )
             ->getMock();
 

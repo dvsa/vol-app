@@ -41,7 +41,7 @@ final class CheckboxAnswerSaverTest extends MockeryTestCase
         $this->applicationStep = m::mock(ApplicationStep::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
 
@@ -52,7 +52,6 @@ final class CheckboxAnswerSaverTest extends MockeryTestCase
         $this->checkboxAnswerSaver = new CheckboxAnswerSaver($this->genericAnswerWriter, $this->genericAnswerFetcher);
     }
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     public function testSaveChecked(): void
     {
         $postData = [
@@ -61,17 +60,16 @@ final class CheckboxAnswerSaverTest extends MockeryTestCase
             ]
         ];
 
-        $this->genericAnswerWriter->shouldReceive('write')
+        $this->genericAnswerWriter->expects('write')
             ->with($this->qaContext, true);
 
-        $this->genericAnswerFetcher->shouldReceive('fetch')
+        $this->genericAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData)
             ->andReturn('4');
 
         $this->checkboxAnswerSaver->save($this->qaContext, $postData);
     }
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     public function testSaveUnchecked(): void
     {
         $postData = [
@@ -79,10 +77,10 @@ final class CheckboxAnswerSaverTest extends MockeryTestCase
             ]
         ];
 
-        $this->genericAnswerWriter->shouldReceive('write')
+        $this->genericAnswerWriter->expects('write')
             ->with($this->qaContext, false);
 
-        $this->genericAnswerFetcher->shouldReceive('fetch')
+        $this->genericAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData)
             ->andThrow(new NotFoundException());
 

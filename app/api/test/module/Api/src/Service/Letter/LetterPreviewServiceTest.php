@@ -82,19 +82,19 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     public function testRenderPreviewWithoutTemplate(): void
     {
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
-        $mockSectionRenderer->shouldReceive('render')
+        $mockSectionRenderer->expects('render')
             ->withAnyArgs()
             ->andReturn('<div class="section">Section content</div>');
 
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
-        $mockIssueRenderer->shouldReceive('render')
+        $mockIssueRenderer->expects('render')
             ->withAnyArgs()
             ->andReturn('<div class="issue">Issue content</div>');
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('issue')
             ->andReturn($mockIssueRenderer);
 
@@ -102,20 +102,20 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockIssue = $this->createMockIssue('Test Issue Type', 'Issue Type Description', 1);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection([$mockSection]));
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection());
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection([$mockIssue]));
-        $mockLetterInstance->shouldReceive('getIssuesInLetterOrder')->andReturn([$mockIssue]);
-        $mockLetterInstance->shouldReceive('getLicence')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCreatedBy')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->expects('getIssuesInLetterOrder')->andReturn([$mockIssue]);
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCase')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getBusReg')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $result = $this->sut->renderPreview($mockLetterInstance, null);
@@ -130,19 +130,19 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     public function testRenderPreviewWithTemplate(): void
     {
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
-        $mockSectionRenderer->shouldReceive('render')
+        $mockSectionRenderer->expects('render')
             ->withAnyArgs()
             ->andReturn('<p>Section HTML</p>');
 
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
-        $mockIssueRenderer->shouldReceive('render')
+        $mockIssueRenderer->expects('render')
             ->withAnyArgs()
             ->andReturn('<div class="issue">Issue HTML</div>');
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('issue')
             ->andReturn($mockIssueRenderer);
 
@@ -150,29 +150,29 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockIssue = $this->createMockIssue('Adverts', 'Advert issues', 1);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection([$mockSection]));
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection());
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection([$mockIssue]));
-        $mockLetterInstance->shouldReceive('getIssuesInLetterOrder')->andReturn([$mockIssue]);
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getIssuesInLetterOrder')->andReturn([$mockIssue]);
+        $mockLetterInstance->expects('getReference')
             ->andReturn('VOL/LET/12345');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(5)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(5)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(10)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(5)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(4)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '<html>{{LETTER_REFERENCE}} {{SECTIONS_CONTENT}} {{ISSUES_CONTENT}}</html>';
@@ -181,7 +181,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -196,7 +196,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -204,39 +204,39 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn($mockIssueRenderer);
 
         $mockPerson = m::mock(Person::class);
-        $mockPerson->shouldReceive('getForename')->andReturn('John');
-        $mockPerson->shouldReceive('getFamilyName')->andReturn('Smith');
+        $mockPerson->expects('getForename')->andReturn('John');
+        $mockPerson->expects('getFamilyName')->andReturn('Smith');
 
         $mockContactDetails = m::mock(ContactDetails::class);
-        $mockContactDetails->shouldReceive('getPerson')->andReturn($mockPerson);
+        $mockContactDetails->expects('getPerson')->andReturn($mockPerson);
 
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getContactDetails')->andReturn($mockContactDetails);
-        $mockUser->shouldReceive('getId')->andReturn(1);
+        $mockUser->expects('getContactDetails')->andReturn($mockContactDetails);
+        $mockUser->shouldReceive('getId')->times(3)->andReturn(1);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn($mockUser);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '{{CASEWORKER_NAME}}';
@@ -245,7 +245,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -258,7 +258,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -266,28 +266,28 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn($mockIssueRenderer);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '{{CASEWORKER_NAME}}';
@@ -296,7 +296,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -309,7 +309,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -317,31 +317,31 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn($mockIssueRenderer);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getId')->andReturn(12345);
+        $mockApplication->shouldReceive('getId')->times(4)->andReturn(12345);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn($mockApplication);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(7)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '{{ENTITY_REFERENCE}}';
@@ -350,7 +350,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -363,7 +363,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -371,37 +371,37 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn($mockIssueRenderer);
 
         $mockOrganisation = m::mock(Organisation::class);
-        $mockOrganisation->shouldReceive('getName')->andReturn('Test Org');
+        $mockOrganisation->expects('getName')->andReturn('Test Org');
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->shouldReceive('isNi')->andReturn(false)->byDefault();
-        $mockLicence->shouldReceive('getLicNo')->andReturn('OB1234567');
-        $mockLicence->shouldReceive('getId')->andReturn(999);
-        $mockLicence->shouldReceive('getOrganisation')->andReturn($mockOrganisation);
+        $mockLicence->expects('getLicNo')->andReturn('OB1234567');
+        $mockLicence->shouldReceive('getId')->times(3)->andReturn(999);
+        $mockLicence->expects('getOrganisation')->andReturn($mockOrganisation);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)
             ->andReturn($mockLicence);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '{{ENTITY_REFERENCE}}';
@@ -410,7 +410,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -423,7 +423,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -431,32 +431,32 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn($mockIssueRenderer);
 
         $mockOrganisation = m::mock(Organisation::class);
-        $mockOrganisation->shouldReceive('getName')->andReturn('ACME Transport Ltd');
-        $mockOrganisation->shouldReceive('getId')->andReturn(1);
+        $mockOrganisation->expects('getName')->andReturn('ACME Transport Ltd');
+        $mockOrganisation->shouldReceive('getId')->times(3)->andReturn(1);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(7)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn($mockOrganisation);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '{{SALUTATION}}';
@@ -465,7 +465,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -478,7 +478,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -486,37 +486,37 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn($mockIssueRenderer);
 
         $mockOrganisation = m::mock(Organisation::class);
-        $mockOrganisation->shouldReceive('getName')->andReturn('Licence Org Ltd');
+        $mockOrganisation->expects('getName')->andReturn('Licence Org Ltd');
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->shouldReceive('isNi')->andReturn(false)->byDefault();
-        $mockLicence->shouldReceive('getLicNo')->andReturn('OB123');
-        $mockLicence->shouldReceive('getId')->andReturn(1);
-        $mockLicence->shouldReceive('getOrganisation')->andReturn($mockOrganisation);
+        $mockLicence->expects('getLicNo')->andReturn('OB123');
+        $mockLicence->shouldReceive('getId')->times(3)->andReturn(1);
+        $mockLicence->expects('getOrganisation')->andReturn($mockOrganisation);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)
             ->andReturn($mockLicence);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '{{SALUTATION}}';
@@ -525,7 +525,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -538,7 +538,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -546,28 +546,28 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn($mockIssueRenderer);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '{{SALUTATION}}';
@@ -576,7 +576,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -597,7 +597,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -605,28 +605,28 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn($mockIssueRenderer);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         // Template content is just the legacy placeholder — should resolve to nothing.
@@ -636,7 +636,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -655,13 +655,13 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer->shouldReceive('render')
-            ->withAnyArgs()
+            ->withAnyArgs()->times(3)
             ->andReturn('<div class="issue">Issue content</div>');
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('issue')
             ->andReturn($mockIssueRenderer);
 
@@ -671,29 +671,29 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockIssue3 = $this->createMockIssue('Finances', 'Financial issues with your application', 2);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection());
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection([$mockIssue1, $mockIssue2, $mockIssue3]));
-        $mockLetterInstance->shouldReceive('getIssuesInLetterOrder')->andReturn([$mockIssue1, $mockIssue2, $mockIssue3]);
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getIssuesInLetterOrder')->andReturn([$mockIssue1, $mockIssue2, $mockIssue3]);
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(5)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(5)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(10)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(5)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(4)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         // Issues are rendered via assembly fallback into SECTIONS_CONTENT (no __ISSUES__ meta-section)
@@ -703,7 +703,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -722,7 +722,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -733,33 +733,33 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->shouldReceive('isNi')->andReturn(false)->byDefault();
-        $mockLicence->shouldReceive('getId')->andReturn(123);
+        $mockLicence->shouldReceive('getId')->times(3)->andReturn(123);
         $mockLicence->shouldReceive('getLicNo')->andReturn('OB123');
         $mockLicence->shouldReceive('getOrganisation')->andReturn(null);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getId')->andReturn(456);
+        $mockApplication->shouldReceive('getId')->times(3)->andReturn(456);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection([$mockSection]));
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(6)
             ->andReturn($mockLicence);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(3)
             ->andReturn($mockApplication);
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         // Verify context is passed with licence and application IDs
@@ -779,7 +779,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -790,47 +790,47 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->shouldReceive('isNi')->andReturn(false)->byDefault();
-        $mockLicence->shouldReceive('getId')->andReturn(111);
+        $mockLicence->shouldReceive('getId')->times(3)->andReturn(111);
         $mockLicence->shouldReceive('getLicNo')->andReturn('OB111');
         $mockLicence->shouldReceive('getOrganisation')->andReturn(null);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getId')->andReturn(222);
+        $mockApplication->shouldReceive('getId')->times(3)->andReturn(222);
 
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getId')->andReturn(333);
+        $mockUser->shouldReceive('getId')->times(3)->andReturn(333);
         $mockUser->shouldReceive('getContactDetails')->andReturn(null);
 
         $mockCase = m::mock(\Dvsa\Olcs\Api\Entity\Cases\Cases::class);
-        $mockCase->shouldReceive('getId')->andReturn(444);
+        $mockCase->shouldReceive('getId')->times(3)->andReturn(444);
 
         $mockBusReg = m::mock(\Dvsa\Olcs\Api\Entity\Bus\BusReg::class);
-        $mockBusReg->shouldReceive('getId')->andReturn(555);
+        $mockBusReg->shouldReceive('getId')->times(3)->andReturn(555);
 
         $mockOrganisation = m::mock(Organisation::class);
-        $mockOrganisation->shouldReceive('getId')->andReturn(666);
+        $mockOrganisation->shouldReceive('getId')->times(3)->andReturn(666);
         $mockOrganisation->shouldReceive('getName')->andReturn('Test Org');
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection([$mockSection]));
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(6)
             ->andReturn($mockLicence);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(3)
             ->andReturn($mockApplication);
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(3)
             ->andReturn($mockUser);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn($mockCase);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn($mockBusReg);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(3)
             ->andReturn($mockOrganisation);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         // Verify all context IDs are present
@@ -854,7 +854,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -864,25 +864,25 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSection = $this->createMockSection();
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection([$mockSection]));
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(6)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         // Context carries isNi=false (default) even when all linked entities are null
@@ -901,10 +901,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('issue')
             ->andReturn($mockIssueRenderer);
 
@@ -912,31 +912,31 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->shouldReceive('isNi')->andReturn(false)->byDefault();
-        $mockLicence->shouldReceive('getId')->andReturn(789);
+        $mockLicence->shouldReceive('getId')->times(4)->andReturn(789);
         $mockLicence->shouldReceive('getLicNo')->andReturn('OB789');
         $mockLicence->shouldReceive('getOrganisation')->andReturn(null);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection());
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection([$mockIssue]));
-        $mockLetterInstance->shouldReceive('getIssuesInLetterOrder')->andReturn([$mockIssue]);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->expects('getIssuesInLetterOrder')->andReturn([$mockIssue]);
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)
             ->andReturn($mockLicence);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         // Verify context is passed to issue renderer
@@ -953,13 +953,13 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     public function testRenderPreviewCallsVolGrabReplacementOnFinalHtml(): void
     {
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
-        $mockSectionRenderer->shouldReceive('render')
+        $mockSectionRenderer->expects('render')
             ->withAnyArgs()
             ->andReturn('<p>Section content with [[TODAYS_DATE]]</p>');
 
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -970,33 +970,33 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->shouldReceive('isNi')->andReturn(false)->byDefault();
-        $mockLicence->shouldReceive('getId')->andReturn(123);
-        $mockLicence->shouldReceive('getLicNo')->andReturn('OB123');
-        $mockLicence->shouldReceive('getOrganisation')->andReturn(null);
+        $mockLicence->shouldReceive('getId')->times(3)->andReturn(123);
+        $mockLicence->expects('getLicNo')->andReturn('OB123');
+        $mockLicence->expects('getOrganisation')->andReturn(null);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection([$mockSection]));
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')
+        $mockLetterInstance->expects('getReference')
             ->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)
             ->andReturn($mockLicence);
-        $mockLetterInstance->shouldReceive('getOrganisation')
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')
+        $mockLetterInstance->shouldReceive('getCase')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)
             ->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $templateContent = '<html>{{SECTIONS_CONTENT}} [[TODAYS_DATE]]</html>';
@@ -1005,7 +1005,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null)->byDefault();
         $mockTemplate->shouldReceive('getFooterContent')->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getTemplateContent')
+        $mockTemplate->expects('getTemplateContent')
             ->andReturn($templateContent);
 
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
@@ -1022,13 +1022,13 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     public function testRenderPreviewWithoutTemplateCallsVolGrabReplacement(): void
     {
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
-        $mockSectionRenderer->shouldReceive('render')
+        $mockSectionRenderer->expects('render')
             ->withAnyArgs()
             ->andReturn('<div class="section">Content</div>');
 
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -1038,19 +1038,19 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSection = $this->createMockSection();
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection([$mockSection]));
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLicence')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCreatedBy')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getLicence')->times(6)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getApplication')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCase')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         // Override default mock to verify vol-grab replacement is called even without template.
@@ -1071,11 +1071,11 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         // resolver — otherwise an NI-override preview renders NI chrome with the GB
         // OTC logo and GB-context grabs.
         $mockSectionRenderer = m::mock(SectionRendererInterface::class);
-        $mockSectionRenderer->shouldReceive('render')
+        $mockSectionRenderer->expects('render')
             ->withAnyArgs()
             ->andReturn('<div class="section">Content</div>');
 
-        $this->mockRendererManager->shouldReceive('get')
+        $this->mockRendererManager->expects('get')
             ->with('content-section')
             ->andReturn($mockSectionRenderer);
         $this->mockRendererManager->shouldReceive('get')
@@ -1083,23 +1083,23 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(m::mock(SectionRendererInterface::class));
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('getId')->andReturn(7);
+        $mockLicence->shouldReceive('getId')->times(3)->andReturn(7);
         $mockLicence->shouldReceive('isNi')->andReturn(false);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->andReturn(new ArrayCollection([$this->createMockSection()]));
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLicence')->andReturn($mockLicence);
-        $mockLetterInstance->shouldReceive('getApplication')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCreatedBy')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->shouldReceive('getLicence')->times(3)->andReturn($mockLicence);
+        $mockLetterInstance->shouldReceive('getApplication')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCase')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(3)->andReturn(null);
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->andReturn(new ArrayCollection());
 
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
@@ -1123,7 +1123,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             new \Dvsa\Olcs\Api\Service\EditorJs\ConverterService()
         );
 
-        $this->mockVolGrabReplacementService->shouldReceive('replaceGrabs')
+        $this->mockVolGrabReplacementService->expects('replaceGrabs')
             ->withAnyArgs()
             ->andReturnUsing(fn($json, $context) => $json);
 
@@ -1135,32 +1135,32 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->byDefault();
 
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')->andReturn(new ArrayCollection());
+        $mockLetterInstance->expects('getLetterInstanceSections')->andReturn(new ArrayCollection());
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')->andReturn(new ArrayCollection());
-        $mockLetterInstance->shouldReceive('getReference')->andReturn('REF123');
+        $mockLetterInstance->expects('getLetterInstanceIssues')->andReturn(new ArrayCollection());
+        $mockLetterInstance->expects('getLetterInstanceAppendices')->andReturn(new ArrayCollection());
+        $mockLetterInstance->expects('getReference')->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getCase')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getBusReg')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCase')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getBusReg')->times(3)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getTransportManager')->times(3)->andReturn(null);
 
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn([
+        $mockTemplate->expects('getHeaderLeftContent')->andReturn(null);
+        $mockTemplate->expects('getHeaderRightContent')->andReturn([
             // seed shape: no 'time', blocks without 'id'
             'version' => '2.28.2',
             'blocks' => [
                 ['type' => 'paragraph', 'data' => ['text' => 'Office of the Traffic Commissioner']],
             ],
         ]);
-        $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getFooterContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getTemplateContent')->andReturn('{{HEADER_RIGHT_CONTENT}}');
+        $mockTemplate->expects('getSignoffContent')->andReturn(null);
+        $mockTemplate->expects('getFooterContent')->andReturn(null);
+        $mockTemplate->expects('getTemplateContent')->andReturn('{{HEADER_RIGHT_CONTENT}}');
 
         $result = $sut->renderPreview($mockLetterInstance, $mockTemplate);
 
@@ -1177,22 +1177,22 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         );
 
         $mockDocument = m::mock();
-        $mockDocument->shouldReceive('getIdentifier')->andReturn('templates/Image/OTClogo.png');
+        $mockDocument->shouldReceive('getIdentifier')->twice()->andReturn('templates/Image/OTClogo.png');
 
         $mockDocTemplate = m::mock();
-        $mockDocTemplate->shouldReceive('getDocument')->andReturn($mockDocument);
+        $mockDocTemplate->shouldReceive('getDocument')->twice()->andReturn($mockDocument);
 
-        $this->mockDocTemplateRepo->shouldReceive('fetchByTemplateSlug')
+        $this->mockDocTemplateRepo->expects('fetchByTemplateSlug')
             ->with('otclogo-letters-gb')
             ->andReturn(null);
         $this->mockDocTemplateRepo->shouldReceive('fetchByTemplateSlug')
-            ->with('otclogo-letters')
+            ->with('otclogo-letters')->twice()
             ->andReturn($mockDocTemplate);
 
         $mockFile = m::mock();
-        $mockFile->shouldReceive('getContent')->andReturn($pngBinary);
+        $mockFile->shouldReceive('getContent')->twice()->andReturn($pngBinary);
         $this->mockContentStore->shouldReceive('read')
-            ->with('templates/Image/OTClogo.png')
+            ->with('templates/Image/OTClogo.png')->twice()
             ->andReturn($mockFile);
 
         $result = $sut->renderPreview(
@@ -1215,14 +1215,14 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             $sut = $this->createSutWithRealConverter();
 
             $mockDocument = m::mock();
-            $mockDocument->shouldReceive('getIdentifier')->andReturn('templates/Image/OTClogo.png');
+            $mockDocument->shouldReceive('getIdentifier')->times(3)->andReturn('templates/Image/OTClogo.png');
             $mockDocTemplate = m::mock();
-            $mockDocTemplate->shouldReceive('getDocument')->andReturn($mockDocument);
+            $mockDocTemplate->shouldReceive('getDocument')->times(3)->andReturn($mockDocument);
 
-            $this->mockDocTemplateRepo->shouldReceive('fetchByTemplateSlug')
+            $this->mockDocTemplateRepo->shouldReceive('fetchByTemplateSlug')->times(3)
                 ->andReturn($mockDocTemplate);
             $this->mockContentStore->shouldReceive('read')
-                ->with('templates/Image/OTClogo.png')
+                ->with('templates/Image/OTClogo.png')->times(3)
                 ->andReturn(false);
 
             $result = $sut->renderPreview(
@@ -1249,16 +1249,16 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             $sut = $this->createSutWithRealConverter();
 
             $mockDocument = m::mock();
-            $mockDocument->shouldReceive('getIdentifier')->andReturn('templates/Image/OTClogo.svg');
+            $mockDocument->shouldReceive('getIdentifier')->times(3)->andReturn('templates/Image/OTClogo.svg');
             $mockDocTemplate = m::mock();
-            $mockDocTemplate->shouldReceive('getDocument')->andReturn($mockDocument);
+            $mockDocTemplate->shouldReceive('getDocument')->times(3)->andReturn($mockDocument);
 
-            $this->mockDocTemplateRepo->shouldReceive('fetchByTemplateSlug')
+            $this->mockDocTemplateRepo->shouldReceive('fetchByTemplateSlug')->times(3)
                 ->andReturn($mockDocTemplate);
 
             $mockFile = m::mock();
-            $mockFile->shouldReceive('getContent')->andReturn('<svg xmlns="http://www.w3.org/2000/svg"/>');
-            $this->mockContentStore->shouldReceive('read')->andReturn($mockFile);
+            $mockFile->shouldReceive('getContent')->times(3)->andReturn('<svg xmlns="http://www.w3.org/2000/svg"/>');
+            $this->mockContentStore->shouldReceive('read')->times(3)->andReturn($mockFile);
 
             $result = $sut->renderPreview(
                 $this->createMinimalLetterInstance(),
@@ -1285,17 +1285,17 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             $sut = $this->createSutWithRealConverter();
 
             $mockTemplate = m::mock(MasterTemplate::class);
-            $mockTemplate->shouldReceive('getHeaderLeftContent')->andReturn([
+            $mockTemplate->expects('getHeaderLeftContent')->andReturn([
                 'time' => 1234567890,
                 'version' => '2.31.0',
                 'blocks' => [
                     ['id' => 'x1', 'type' => 'image', 'data' => ['url' => 'http://example.com/x.png']],
                 ],
             ]);
-            $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null);
-            $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null);
-            $mockTemplate->shouldReceive('getFooterContent')->andReturn(null);
-            $mockTemplate->shouldReceive('getTemplateContent')
+            $mockTemplate->expects('getHeaderRightContent')->andReturn(null);
+            $mockTemplate->expects('getSignoffContent')->andReturn(null);
+            $mockTemplate->expects('getFooterContent')->andReturn(null);
+            $mockTemplate->expects('getTemplateContent')
                 ->andReturn('BEFORE[{{HEADER_LEFT_CONTENT}}]AFTER');
 
             $result = $sut->renderPreview($this->createMinimalLetterInstance(), $mockTemplate);
@@ -1315,11 +1315,11 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         try {
             $sut = $this->createSutWithRealConverter();
 
-            $this->mockDocTemplateRepo->shouldReceive('fetchByTemplateSlug')
+            $this->mockDocTemplateRepo->expects('fetchByTemplateSlug')
                 ->with('otclogo-letters-gb')
                 ->andThrow(new \RuntimeException('doc store down'));
             $this->mockDocTemplateRepo->shouldReceive('fetchByTemplateSlug')
-                ->with('otclogo-letters')
+                ->with('otclogo-letters')->twice()
                 ->andReturn(null);
 
             $result = $sut->renderPreview(
@@ -1367,10 +1367,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')->andReturn(new ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('getReference')->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();
-        $mockLetterInstance->shouldReceive('getCreatedBy')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getApplication')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getLicence')->andReturn(null);
-        $mockLetterInstance->shouldReceive('getOrganisation')->andReturn(null);
+        $mockLetterInstance->shouldReceive('getCreatedBy')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getApplication')->times(4)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getLicence')->times(8)->andReturn(null);
+        $mockLetterInstance->shouldReceive('getOrganisation')->times(4)->andReturn(null);
         $mockLetterInstance->shouldReceive('getCase')->andReturn(null);
         $mockLetterInstance->shouldReceive('getBusReg')->andReturn(null);
         $mockLetterInstance->shouldReceive('getTransportManager')->andReturn(null);
@@ -1381,22 +1381,22 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     private function createPlainTemplate(string $templateContent): m\MockInterface
     {
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getFooterContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getTemplateContent')->andReturn($templateContent);
+        $mockTemplate->expects('getHeaderLeftContent')->andReturn(null);
+        $mockTemplate->expects('getHeaderRightContent')->andReturn(null);
+        $mockTemplate->expects('getSignoffContent')->andReturn(null);
+        $mockTemplate->expects('getFooterContent')->andReturn(null);
+        $mockTemplate->expects('getTemplateContent')->andReturn($templateContent);
 
         return $mockTemplate;
     }
 
     public function testLetterDateIsTheDayTheLetterWasGenerated(): void
     {
-        $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
+        $this->mockVolGrabReplacementService->expects('replaceGrabsInHtml')
             ->andReturnUsing(fn (string $html) => $html);
 
         $mockLetterInstance = $this->createMinimalLetterInstance();
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(new \DateTime('2026-09-01 10:15:00'));
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(new \DateTime('2026-09-01 10:15:00'));
 
         $result = $this->createSutWithRealConverter()
             ->renderPreview($mockLetterInstance, $this->createPlainTemplate('Date: {{LETTER_DATE}}'));
@@ -1406,11 +1406,11 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
     public function testLetterDateFallsBackToTodayWhenNotYetPersisted(): void
     {
-        $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
+        $this->mockVolGrabReplacementService->expects('replaceGrabsInHtml')
             ->andReturnUsing(fn (string $html) => $html);
 
         $mockLetterInstance = $this->createMinimalLetterInstance();
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null);
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null);
 
         $result = $this->createSutWithRealConverter()
             ->renderPreview($mockLetterInstance, $this->createPlainTemplate('Date: {{LETTER_DATE}}'));
@@ -1429,15 +1429,15 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         }
 
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->andReturn([
+        $mockTemplate->expects('getHeaderLeftContent')->andReturn([
             'time' => 1234567890,
             'version' => '2.31.0',
             'blocks' => $blocks,
         ]);
-        $mockTemplate->shouldReceive('getHeaderRightContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getSignoffContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getFooterContent')->andReturn(null);
-        $mockTemplate->shouldReceive('getTemplateContent')->andReturn($templateContent);
+        $mockTemplate->expects('getHeaderRightContent')->andReturn(null);
+        $mockTemplate->expects('getSignoffContent')->andReturn(null);
+        $mockTemplate->expects('getFooterContent')->andReturn(null);
+        $mockTemplate->expects('getTemplateContent')->andReturn($templateContent);
 
         return $mockTemplate;
     }
@@ -1447,12 +1447,12 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         // VOL-7280: the to-do group must not be a <ul> — each to-do is a block,
         // so bullets inside a to-do's own content stay top-level and solid.
         $mockIssueRenderer = m::mock(SectionRendererInterface::class);
-        $mockIssueRenderer->shouldReceive('render')->andReturn('<div class="issue">Issue body</div>');
+        $mockIssueRenderer->expects('render')->andReturn('<div class="issue">Issue body</div>');
         $mockTodoRenderer = m::mock(SectionRendererInterface::class);
-        $mockTodoRenderer->shouldReceive('render')->andReturn('<div class="todo-item">Upload statements</div>');
+        $mockTodoRenderer->expects('render')->andReturn('<div class="todo-item">Upload statements</div>');
 
-        $this->mockRendererManager->shouldReceive('get')->with('issue')->andReturn($mockIssueRenderer);
-        $this->mockRendererManager->shouldReceive('get')->with('todo')->andReturn($mockTodoRenderer);
+        $this->mockRendererManager->expects('get')->with('issue')->andReturn($mockIssueRenderer);
+        $this->mockRendererManager->expects('get')->with('todo')->andReturn($mockTodoRenderer);
         $this->mockRendererManager->shouldReceive('get')->with('content-section')->andReturn($mockIssueRenderer)->byDefault();
 
         $mockIssue = $this->createMockIssue('Adverts', 'Advert issues with your application', 1);
@@ -1461,12 +1461,12 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockTodo->shouldReceive('getLetterInstanceIssue')->andReturn($mockIssue);
 
         $mockLetterInstance = $this->createMinimalLetterInstance();
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->andReturn(new ArrayCollection([$mockIssue]));
-        $mockLetterInstance->shouldReceive('getIssuesInLetterOrder')->andReturn([$mockIssue]);
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')
+        $mockLetterInstance->expects('getIssuesInLetterOrder')->andReturn([$mockIssue]);
+        $mockLetterInstance->expects('getLetterInstanceTodos')
             ->andReturn(new ArrayCollection([$mockTodo]));
-        $mockLetterInstance->shouldReceive('getPlacementIssuesByTodo')->andReturn([spl_object_id($mockTodo) => $mockIssue]);
+        $mockLetterInstance->expects('getPlacementIssuesByTodo')->andReturn([spl_object_id($mockTodo) => $mockIssue]);
 
         $result = $this->sut->renderPreview($mockLetterInstance, null);
 
@@ -1543,12 +1543,12 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $issueRenderer->shouldReceive('render')
             ->andReturnUsing(fn(LetterInstanceIssue $issue) => '[issue:' . $issue->getLetterIssueVersion()->getHeading() . ']');
         $todoRenderer = m::mock(SectionRendererInterface::class);
-        $todoRenderer->shouldReceive('render')
+        $todoRenderer->shouldReceive('render')->times(3)
             // a to-do the caseworker wrote has no library to-do behind it
             ->andReturnUsing(fn(LetterInstanceTodo $todo) => '[todo:' . ($todo->getLetterTodoVersion()?->getName() ?? 'own') . ']');
 
-        $this->mockRendererManager->shouldReceive('get')->with('issue')->andReturn($issueRenderer);
-        $this->mockRendererManager->shouldReceive('get')->with('todo')->andReturn($todoRenderer);
+        $this->mockRendererManager->expects('get')->with('issue')->andReturn($issueRenderer);
+        $this->mockRendererManager->expects('get')->with('todo')->andReturn($todoRenderer);
         $this->mockRendererManager->shouldReceive('get')->with('content-section')->andReturn($issueRenderer)->byDefault();
     }
 
@@ -1657,7 +1657,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockIssueType = m::mock(LetterIssueType::class);
         $mockIssueType->shouldReceive('getId')->andReturn($typeId);
         $mockIssueType->shouldReceive('getName')->andReturn($typeName);
-        $mockIssueType->shouldReceive('getDescription')->andReturn($typeDescription);
+        $mockIssueType->expects('getDescription')->andReturn($typeDescription);
 
         $mockIssueVersion = m::mock(LetterIssueVersion::class);
         $mockIssueVersion->shouldReceive('getLetterIssueType')->andReturn($mockIssueType);
@@ -1671,13 +1671,13 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     private function createMockSection(string $sectionKey = 'test-section'): m\MockInterface
     {
         $mockLetterSection = m::mock(LetterSection::class);
-        $mockLetterSection->shouldReceive('getSectionKey')->andReturn($sectionKey);
+        $mockLetterSection->expects('getSectionKey')->andReturn($sectionKey);
 
         $mockSectionVersion = m::mock(LetterSectionVersion::class);
-        $mockSectionVersion->shouldReceive('getLetterSection')->andReturn($mockLetterSection);
+        $mockSectionVersion->expects('getLetterSection')->andReturn($mockLetterSection);
 
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->shouldReceive('getLetterSectionVersion')->andReturn($mockSectionVersion);
+        $mockSection->expects('getLetterSectionVersion')->andReturn($mockSectionVersion);
 
         return $mockSection;
     }

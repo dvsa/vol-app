@@ -63,7 +63,7 @@ final class NotTakenUpListTest extends QueryHandlerTestCase
             ->once();
 
         $mockApplication = m::mock()
-            ->shouldReceive('getLicence')
+            ->expects('getLicence')
             ->andReturn(
                 m::mock()
                 ->shouldReceive('getTrafficArea')
@@ -92,7 +92,7 @@ final class NotTakenUpListTest extends QueryHandlerTestCase
 
         $this->repoMap['PublicHoliday']
             ->shouldReceive('fetchBetweenByTa')
-            ->with(m::type(DateTime::class), m::type(DateTime::class), $mockTrafficArea)
+            ->with(m::type(DateTime::class), m::type(DateTime::class), $mockTrafficArea)->twice()
             ->andReturn([['publicHolidayDate' => '2014-12-25']]);
 
         $result = $this->sut->handleQuery($query);

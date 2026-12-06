@@ -42,7 +42,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         //  mock contact details repo
         $mockContactDetailsEntity = m::mock(Entity\ContactDetails\ContactDetails::class);
 
-        $this->repoMap['ContactDetails']->shouldReceive('fetchById')
+        $this->repoMap['ContactDetails']->expects('fetchById')
             ->with($contactDetailsId)
             ->andReturn($mockContactDetailsEntity);
 
@@ -58,7 +58,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setPhoneContactType')->once()->with($mockPhoneContactTypeEntity)->andReturnSelf()
             ->shouldReceive('setContactDetails')->once()->with($mockContactDetailsEntity)->andReturnSelf()
             ->shouldReceive('setPhoneNumber')->once()->with('unit_PhoneNr')->andReturnSelf()
-            ->shouldReceive('getId')->andReturn($id)
+            ->shouldReceive('getId')->once()->andReturn($id)
             ->getMock();
 
         $this->repoMap['PhoneContact']

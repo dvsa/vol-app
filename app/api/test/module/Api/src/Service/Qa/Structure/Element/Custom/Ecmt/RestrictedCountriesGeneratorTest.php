@@ -38,20 +38,20 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $restrictedCountriesQuestionKey = 'restricted.countries.question.key';
 
         $yesNo = m::mock(AnswerEntity::class);
-        $yesNo->shouldReceive('getValue')
+        $yesNo->expects('getValue')
             ->andReturn($yesNoValue);
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('hasCountryId')
+        $irhpApplication->expects('hasCountryId')
             ->with('GR')
             ->andReturn(true);
-        $irhpApplication->shouldReceive('hasCountryId')
+        $irhpApplication->expects('hasCountryId')
             ->with('HU')
             ->andReturn(false);
-        $irhpApplication->shouldReceive('hasCountryId')
+        $irhpApplication->expects('hasCountryId')
             ->with('IT')
             ->andReturn(true);
-        $irhpApplication->shouldReceive('hasCountryId')
+        $irhpApplication->expects('hasCountryId')
             ->with('RU')
             ->andReturn(false);
         $irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow->getIrhpPermitStock->getId')
@@ -62,13 +62,13 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $qaContext = m::mock(QaContext::class);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplication);
         $elementGeneratorContext->shouldReceive('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $elementGeneratorContext->shouldReceive('getQaContext')
+        $elementGeneratorContext->expects('getQaContext')
             ->withNoArgs()
             ->andReturn($qaContext);
 
@@ -78,16 +78,16 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $russiaRestrictedCountry = m::mock(RestrictedCountry::class);
 
         $restrictedCountryFactory = m::mock(RestrictedCountryFactory::class);
-        $restrictedCountryFactory->shouldReceive('create')
+        $restrictedCountryFactory->expects('create')
             ->with('GR', 'Greece', true)
             ->andReturn($greeceRestrictedCountry);
-        $restrictedCountryFactory->shouldReceive('create')
+        $restrictedCountryFactory->expects('create')
             ->with('HU', 'Hungary', false)
             ->andReturn($hungaryRestrictedCountry);
-        $restrictedCountryFactory->shouldReceive('create')
+        $restrictedCountryFactory->expects('create')
             ->with('IT', 'Italy', true)
             ->andReturn($italyRestrictedCountry);
-        $restrictedCountryFactory->shouldReceive('create')
+        $restrictedCountryFactory->expects('create')
             ->with('RU', 'Russia', false)
             ->andReturn($russiaRestrictedCountry);
 
@@ -110,52 +110,52 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
             ->ordered();
 
         $restrictedCountriesFactory = m::mock(RestrictedCountriesFactory::class);
-        $restrictedCountriesFactory->shouldReceive('create')
+        $restrictedCountriesFactory->expects('create')
             ->with($yesNoValue, $restrictedCountriesQuestionKey)
             ->andReturn($restrictedCountries);
 
         $greeceCountry = m::mock(Country::class);
-        $greeceCountry->shouldReceive('getCountryDesc')
+        $greeceCountry->expects('getCountryDesc')
             ->andReturn('Greece');
         $hungaryCountry = m::mock(Country::class);
-        $hungaryCountry->shouldReceive('getCountryDesc')
+        $hungaryCountry->expects('getCountryDesc')
             ->andReturn('Hungary');
         $italyCountry = m::mock(Country::class);
-        $italyCountry->shouldReceive('getCountryDesc')
+        $italyCountry->expects('getCountryDesc')
             ->andReturn('Italy');
         $russiaCountry = m::mock(Country::class);
-        $russiaCountry->shouldReceive('getCountryDesc')
+        $russiaCountry->expects('getCountryDesc')
             ->andReturn('Russia');
 
         $countryRepo = m::mock(CountryRepository::class);
-        $countryRepo->shouldReceive('fetchById')
+        $countryRepo->expects('fetchById')
             ->with('GR')
             ->andReturn($greeceCountry);
-        $countryRepo->shouldReceive('fetchById')
+        $countryRepo->expects('fetchById')
             ->with('HU')
             ->andReturn($hungaryCountry);
-        $countryRepo->shouldReceive('fetchById')
+        $countryRepo->expects('fetchById')
             ->with('IT')
             ->andReturn($italyCountry);
-        $countryRepo->shouldReceive('fetchById')
+        $countryRepo->expects('fetchById')
             ->with('RU')
             ->andReturn($russiaCountry);
 
         $genericAnswerProvider = m::mock(GenericAnswerProvider::class);
-        $genericAnswerProvider->shouldReceive('get')
+        $genericAnswerProvider->expects('get')
             ->with($qaContext)
             ->andReturn($yesNo);
 
         $permitTypeConfig = m::mock(PermitTypeConfig::class);
-        $permitTypeConfig->shouldReceive('getRestrictedCountriesQuestionKey')
+        $permitTypeConfig->expects('getRestrictedCountriesQuestionKey')
             ->withNoArgs()
             ->andReturn($restrictedCountriesQuestionKey);
-        $permitTypeConfig->shouldReceive('getRestrictedCountryIds')
+        $permitTypeConfig->expects('getRestrictedCountryIds')
             ->withNoArgs()
             ->andReturn($restrictedCountryIds);
 
         $stockBasedPermitTypeConfigProvider = m::mock(StockBasedPermitTypeConfigProvider::class);
-        $stockBasedPermitTypeConfigProvider->shouldReceive('getPermitTypeConfig')
+        $stockBasedPermitTypeConfigProvider->expects('getPermitTypeConfig')
             ->with($irhpPermitStockId)
             ->andReturn($permitTypeConfig);
 

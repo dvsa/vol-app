@@ -67,7 +67,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -93,11 +93,11 @@ final class GeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $licenceType, mixed $expected): void
     {
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicNo')->andReturn('AB1234567');
+        $licence->expects('getLicNo')->andReturn('AB1234567');
         $licence->shouldReceive('getLicenceType->getId')->andReturn($licenceType);
 
         $surrender = m::mock(Surrender::class);
-        $surrender->shouldReceive('getLicence')->andReturn($licence);
+        $surrender->shouldReceive('getLicence')->twice()->andReturn($licence);
 
         $this->setServices($surrender);
 

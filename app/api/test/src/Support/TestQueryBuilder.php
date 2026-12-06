@@ -42,7 +42,7 @@ final class TestQueryBuilder extends QueryBuilder
      */
     public function willReturn(mixed $result, string $method = 'getResult'): static
     {
-        $this->stubbedQuery()->shouldReceive($method)->andReturn($result);
+        $this->stubbedQuery()->expects($method)->andReturn($result);
 
         return $this;
     }

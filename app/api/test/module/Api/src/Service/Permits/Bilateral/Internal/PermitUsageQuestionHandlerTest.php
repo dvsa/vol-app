@@ -30,7 +30,7 @@ final class PermitUsageQuestionHandlerTest extends MockeryTestCase
         $qaContext = m::mock(QaContext::class);
 
         $permitUsageSelectionGenerator = m::mock(PermitUsageSelectionGenerator::class);
-        $permitUsageSelectionGenerator->shouldReceive('generate')
+        $permitUsageSelectionGenerator->expects('generate')
             ->with($requiredPermits)
             ->andReturn($permitUsageSelection);
 

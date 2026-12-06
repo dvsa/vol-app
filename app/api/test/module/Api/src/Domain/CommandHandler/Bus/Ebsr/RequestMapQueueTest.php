@@ -54,7 +54,7 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         $busRegEntity->shouldReceive('getEbsrSubmissions->isEmpty')->once()->andReturn(false);
 
         $user = m::mock(UserEntity::class);
-        $user->shouldReceive('getId')->andReturn($userId);
+        $user->expects('getId')->andReturn($userId);
 
         $identity = m::mock(IdentityInterface::class);
         $identity->shouldReceive('getUser')->once()->andReturn($user);

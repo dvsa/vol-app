@@ -65,13 +65,13 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
     {
         $person1 = new Entity\Person\Person()->setId(self::PERSON_ID);
         $op1 = m::mock();
-        $op1->shouldReceive('getPerson')->with()->atLeast(1)->andReturn($person1)
-            ->shouldReceive('getOrganisation')->with()->atLeast(1)->andReturn($this->mockOrg);
+        $op1->expects('getPerson')->with()->atLeast(1)->andReturn($person1)
+            ->shouldReceive('getOrganisation')->with()->once()->atLeast(1)->andReturn($this->mockOrg);
 
         $person2 = new Entity\Person\Person()->setId(self::PERSON_2_ID);
         $op2 = m::mock();
-        $op2->shouldReceive('getPerson')->with()->atLeast(1)->andReturn($person2)
-            ->shouldReceive('getOrganisation')->with()->atLeast(1)->andReturn($this->mockOrg);
+        $op2->expects('getPerson')->with()->atLeast(1)->andReturn($person2)
+            ->shouldReceive('getOrganisation')->with()->once()->atLeast(1)->andReturn($this->mockOrg);
 
         $this->repoMap['OrganisationPerson']
             ->shouldReceive('fetchById')->with(self::ORG_PERSON_ID)->once()->andReturn($op1)

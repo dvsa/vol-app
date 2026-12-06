@@ -36,7 +36,7 @@ final class ByApplicationToLicenceTest extends QueryHandlerTestCase
         $mockApplication = m::mock(Application::class);
         $mockApplication->shouldReceive('getLicence')->once()->andReturn($mockLicence);
 
-        $this->repoMap[Repository\Application::class]->shouldReceive('fetchById')->andReturn($mockApplication);
+        $this->repoMap[Repository\Application::class]->expects('fetchById')->andReturn($mockApplication);
 
         $this->queryHandler->shouldReceive('handleQuery')
                            ->with(m::on(function ($argument) {

@@ -142,7 +142,7 @@ final class QuestionEntityTest extends EntityTester
             ->andReturn(70);
 
         $answer2 = m::mock(Answer::class);
-        $answer2->shouldReceive('getValue')
+        $answer2->expects('getValue')
             ->withNoArgs()
             ->andReturn($answerValue);
         $answer2->shouldReceive('getQuestionText->getId')
@@ -157,19 +157,19 @@ final class QuestionEntityTest extends EntityTester
         $answersArrayCollection = new ArrayCollection([$answer1, $answer2, $answer3]);
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getAnswers')
+        $qaEntity->expects('getAnswers')
             ->withNoArgs()
             ->andReturn($answersArrayCollection);
 
         $applicationPathLockedOn = m::mock(\DateTime::class);
 
         $activeQuestionText = m::mock(QuestionTextEntity::class);
-        $activeQuestionText->shouldReceive('getId')
+        $activeQuestionText->expects('getId')
             ->withNoArgs()
             ->andReturn($activeQuestionTextId);
 
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('getActiveQuestionText')
+        $entity->expects('getActiveQuestionText')
             ->with($applicationPathLockedOn)
             ->andReturn($activeQuestionText);
 

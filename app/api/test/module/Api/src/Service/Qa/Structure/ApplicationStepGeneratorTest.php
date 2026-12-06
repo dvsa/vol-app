@@ -41,21 +41,21 @@ final class ApplicationStepGeneratorTest extends MockeryTestCase
         $question->shouldReceive('getActiveQuestionText->getQuestionShortKey')
             ->withNoArgs()
             ->andReturn($questionShortKey);
-        $question->shouldReceive('getSlug')
+        $question->expects('getSlug')
             ->withNoArgs()
             ->andReturn($questionSlug);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getFieldsetName')
+        $applicationStepEntity->expects('getFieldsetName')
             ->andReturn($fieldsetName);
-        $applicationStepEntity->shouldReceive('getQuestion')
+        $applicationStepEntity->expects('getQuestion')
             ->andReturn($question);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStepEntity);
-        $qaContext->shouldReceive('isApplicationStepEnabled')
+        $qaContext->expects('isApplicationStepEnabled')
             ->withNoArgs()
             ->andReturnTrue();
 
@@ -63,26 +63,26 @@ final class ApplicationStepGeneratorTest extends MockeryTestCase
         $validatorList = m::mock(ValidatorList::class);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getValidatorList')
+        $elementGeneratorContext->expects('getValidatorList')
             ->withNoArgs()
             ->andReturn($validatorList);
 
         $formControlStrategy = m::mock(FormControlStrategyInterface::class);
-        $formControlStrategy->shouldReceive('getFrontendType')
+        $formControlStrategy->expects('getFrontendType')
             ->andReturn($frontendType);
-        $formControlStrategy->shouldReceive('getElement')
+        $formControlStrategy->expects('getElement')
             ->with($elementGeneratorContext)
             ->andReturn($element);
 
         $formControlServiceManager = m::mock(FormControlServiceManager::class);
-        $formControlServiceManager->shouldReceive('getByApplicationStep')
+        $formControlServiceManager->expects('getByApplicationStep')
             ->with($applicationStepEntity)
             ->andReturn($formControlStrategy);
 
         $applicationStep = m::mock(ApplicationStep::class);
 
         $applicationStepFactory = m::mock(ApplicationStepFactory::class);
-        $applicationStepFactory->shouldReceive('create')
+        $applicationStepFactory->expects('create')
             ->with(
                 $frontendType,
                 $fieldsetName,
@@ -95,7 +95,7 @@ final class ApplicationStepGeneratorTest extends MockeryTestCase
             ->andReturn($applicationStep);
 
         $elementGeneratorContextGenerator = m::mock(ElementGeneratorContextGenerator::class);
-        $elementGeneratorContextGenerator->shouldReceive('generate')
+        $elementGeneratorContextGenerator->expects('generate')
             ->with($qaContext, $elementContainer)
             ->andReturn($elementGeneratorContext);
 

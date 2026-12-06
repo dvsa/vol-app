@@ -75,11 +75,11 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc);
 
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('save')
@@ -137,11 +137,11 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
             ->shouldReceive('findCorrespondingLoc')
             ->once()
@@ -201,11 +201,11 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
             ->shouldReceive('findCorrespondingLoc')
             ->once()
@@ -258,11 +258,11 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
             ->shouldReceive('findCorrespondingLoc')
             ->once()
@@ -328,11 +328,11 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
             ->shouldReceive('findCorrespondingLoc')
             ->once()

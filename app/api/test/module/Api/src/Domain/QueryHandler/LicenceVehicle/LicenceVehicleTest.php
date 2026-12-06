@@ -49,7 +49,7 @@ final class LicenceVehicleTest extends QueryHandlerTestCase
             'foo' => 'bar'
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -60,11 +60,11 @@ final class LicenceVehicleTest extends QueryHandlerTestCase
         $licenceVehicle = m::mock(LicenceVehicleEntity::class)->makePartial();
         $licenceVehicle->setVehicle($vehicle);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licenceVehicle);
 
-        $this->repoMap['VehicleHistoryView']->shouldReceive('fetchByVrm')
+        $this->repoMap['VehicleHistoryView']->expects('fetchByVrm')
             ->with('ABC123')
             ->andReturn($history);
 

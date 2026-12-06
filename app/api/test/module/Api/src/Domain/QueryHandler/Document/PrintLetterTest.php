@@ -43,13 +43,13 @@ final class PrintLetterTest extends QueryHandlerTestCase
         /** @var Entity\Doc\Document $mockDoc */
         $mockDoc = m::mock(Entity\Doc\Document::class);
 
-        $this->repoMap['Document']->shouldReceive('fetchUsingId')
+        $this->repoMap['Document']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockDoc);
 
         $this->mockPrintLetterSrv
-            ->shouldReceive('canEmail')->with($mockDoc)->andReturn($params['email'])
-            ->shouldReceive('canPrint')->with($mockDoc)->andReturn($params['print']);
+            ->expects('canEmail')->with($mockDoc)->andReturn($params['email'])
+            ->shouldReceive('canPrint')->with($mockDoc)->once()->andReturn($params['print']);
 
         $actual = $this->sut->handleQuery($query);
 

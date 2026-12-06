@@ -39,7 +39,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         //  mock contact details repo
         $mockContactDetailsEntity = m::mock(Entity\ContactDetails\ContactDetails::class);
 
-        $this->repoMap['ContactDetails']->shouldReceive('fetchById')
+        $this->repoMap['ContactDetails']->expects('fetchById')
             ->with($contactDetailsId)
             ->andReturn($mockContactDetailsEntity);
 

@@ -186,7 +186,7 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
             ->once()
             ->with($this->refData[EbsrSubmissionEntity::VALIDATING_STATUS])
             ->andReturnSelf();
-        $ebsrSubmission->shouldReceive('getId')->andReturn($ebsrSubId);
+        $ebsrSubmission->shouldReceive('getId')->twice()->andReturn($ebsrSubId);
         $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
         $ebsrSubmission->shouldReceive('getDocument')->twice()->andReturn($document);
         $ebsrSubmission->shouldReceive('getEbsrSubmissionType->getId')->once()->andReturn($submissionTypeId);
@@ -447,7 +447,7 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
             ->once()
             ->with($this->refData[EbsrSubmissionEntity::VALIDATING_STATUS])
             ->andReturnSelf();
-        $ebsrSubmission->shouldReceive('getId')->andReturn($ebsrSubId);
+        $ebsrSubmission->shouldReceive('getId')->twice()->andReturn($ebsrSubId);
         $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
         $ebsrSubmission->shouldReceive('getDocument')->twice()->andReturn($document);
         $ebsrSubmission->shouldReceive('getEbsrSubmissionType->getId')->once()->andReturn($submissionTypeId);
@@ -632,7 +632,7 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
             ->once()
             ->with($this->refData[EbsrSubmissionEntity::VALIDATING_STATUS])
             ->andReturnSelf();
-        $ebsrSubmission->shouldReceive('getId')->andReturn($ebsrSubId);
+        $ebsrSubmission->shouldReceive('getId')->twice()->andReturn($ebsrSubId);
         $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
         $ebsrSubmission->shouldReceive('getDocument')->twice()->andReturn($document);
         $ebsrSubmission->shouldReceive('getEbsrSubmissionType->getId')->once()->andReturn($submissionTypeId);
@@ -1158,7 +1158,7 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
     {
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
 
-        $ebsrSubmission->shouldReceive('getId')->andReturn($ebsrSubId);
+        $ebsrSubmission->shouldReceive('getId')->twice()->andReturn($ebsrSubId);
         $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
         $ebsrSubmission->shouldReceive('getDocument')->once()->andReturn($document);
 
@@ -1267,9 +1267,9 @@ final class ProcessPackTransactionTest extends ProcessPackTestCase
     private function localAuthorities(mixed $parsedLocalAuthorities, mixed $firstTa, mixed $secondTa): ArrayCollection
     {
         $localAuthority1 = m::mock(LocalAuthorityEntity::class);
-        $localAuthority1->shouldReceive('getTrafficArea')->andReturn($firstTa);
+        $localAuthority1->expects('getTrafficArea')->andReturn($firstTa);
         $localAuthority2 = m::mock(LocalAuthorityEntity::class);
-        $localAuthority2->shouldReceive('getTrafficArea')->andReturn($secondTa);
+        $localAuthority2->expects('getTrafficArea')->andReturn($secondTa);
 
         $localAuthorities = [
             0 => $localAuthority1,

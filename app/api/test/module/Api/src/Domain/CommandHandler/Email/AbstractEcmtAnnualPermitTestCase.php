@@ -68,7 +68,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
         $applicationFee = '10.00';
 
         $feeTypeEntity = m::mock(FeeType::class);
-        $feeTypeEntity->shouldReceive('getAmount')
+        $feeTypeEntity->expects('getAmount')
             ->withNoArgs()
             ->andReturn($applicationFee);
         $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
@@ -139,7 +139,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
         $applicationFee = '10.00';
 
         $feeTypeEntity = m::mock(FeeType::class);
-        $feeTypeEntity->shouldReceive('getAmount')
+        $feeTypeEntity->expects('getAmount')
             ->withNoArgs()
             ->andReturn($applicationFee);
         $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
@@ -219,19 +219,19 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
         $irhpPermitApplication->shouldReceive('calculateTotalPermitsRequired')
             ->withNoArgs()
             ->andReturn($permitsRequired);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->withNoArgs()
             ->andReturn($permitsAwarded);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')
             ->withNoArgs()
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitsAwarded);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')
             ->withNoArgs()
             ->andReturn($euro6PermitsRequired);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsAwarded);
         $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getValidityYear')
@@ -250,20 +250,20 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
 
         $fee = m::mock(Fee::class)->makePartial();
         $fee->setFeeStatus($outstandingStatus);
-        $fee->shouldReceive('isEcmtIssuingFee')->withNoArgs()->andReturn(true);
-        $fee->shouldReceive('getFeeTypeAmount')->withNoArgs()->andReturn($issueFeeAmount);
-        $fee->shouldReceive('getOutstandingAmount')->withNoArgs()->andReturn($permitsGrantedissueFeeTotal);
-        $fee->shouldReceive('getInvoicedDateTime')->withNoArgs()->andReturn(
+        $fee->expects('isEcmtIssuingFee')->withNoArgs()->andReturn(true);
+        $fee->expects('getFeeTypeAmount')->withNoArgs()->andReturn($issueFeeAmount);
+        $fee->expects('getOutstandingAmount')->withNoArgs()->andReturn($permitsGrantedissueFeeTotal);
+        $fee->expects('getInvoicedDateTime')->withNoArgs()->andReturn(
             new DateTime('8 March 2019')
         );
         $fees = new ArrayCollection([$paidFee, $fee]);
 
-        $this->applicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
-        $this->applicationEntity->shouldReceive('calculateTotalPermitsRequired')->andReturn($permitsRequired);
-        $this->applicationEntity->shouldReceive('getFees')->andReturn($fees);
+        $this->applicationEntity->expects('calculateTotalPermitsRequired')->andReturn($permitsRequired);
+        $this->applicationEntity->expects('getFees')->andReturn($fees);
         $this->applicationEntity->shouldReceive('isAwaitingFee')->once()->withNoArgs()->andReturn(true);
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
@@ -285,7 +285,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
         $applicationFee = '10.00';
 
         $feeTypeEntity = m::mock(FeeType::class);
-        $feeTypeEntity->shouldReceive('getAmount')
+        $feeTypeEntity->expects('getAmount')
             ->withNoArgs()
             ->andReturn($applicationFee);
         $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')

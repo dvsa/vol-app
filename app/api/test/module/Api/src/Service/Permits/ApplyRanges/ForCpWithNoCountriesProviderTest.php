@@ -94,7 +94,7 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
             ->once()
             ->andReturn(null);
 
-        $this->restrictedWithFewestCountriesProvider->shouldReceive('getRanges')
+        $this->restrictedWithFewestCountriesProvider->expects('getRanges')
             ->with($this->ranges)
             ->andReturn([$this->range2]);
 
@@ -129,7 +129,7 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
             ->once()
             ->andReturn(null);
 
-        $this->restrictedWithFewestCountriesProvider->shouldReceive('getRanges')
+        $this->restrictedWithFewestCountriesProvider->expects('getRanges')
             ->with($this->ranges)
             ->andReturn([]);
 
@@ -145,11 +145,11 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
 
         $rangesWithFewestCountries = [$this->range1, $this->range3];
 
-        $this->restrictedWithFewestCountriesProvider->shouldReceive('getRanges')
+        $this->restrictedWithFewestCountriesProvider->expects('getRanges')
             ->with($this->ranges)
             ->andReturn($rangesWithFewestCountries);
 
-        $this->highestAvailabilityRangeSelector->shouldReceive('getRange')
+        $this->highestAvailabilityRangeSelector->expects('getRange')
             ->with($this->result, $rangesWithFewestCountries)
             ->andReturn($this->range1);
 

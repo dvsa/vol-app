@@ -30,7 +30,7 @@ final class CreateTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getApplication')->andReturn(24);
+        $dto->expects('getApplication')->andReturn(24);
         $dto->shouldReceive('getUser')->andReturn(11);
 
         $mockApplicationValidator = m::mock(CanAccessApplication::class);
@@ -39,7 +39,7 @@ final class CreateTest extends AbstractHandlerTestCase
         $mockUserValidator = m::mock(CanAccessUser::class);
         $this->validatorManager->setService('canAccessUser', $mockUserValidator);
 
-        $mockApplicationValidator->shouldReceive('isValid')->with(24)->andReturn($canAccess);
+        $mockApplicationValidator->expects('isValid')->with(24)->andReturn($canAccess);
         $mockUserValidator->shouldReceive('isValid')->with(11)->andReturn($canAccess);
 
         $this->assertSame($expected, $this->sut->isValid($dto));

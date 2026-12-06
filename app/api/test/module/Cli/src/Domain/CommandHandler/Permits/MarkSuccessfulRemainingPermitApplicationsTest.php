@@ -60,19 +60,19 @@ final class MarkSuccessfulRemainingPermitApplicationsTest extends AbstractComman
             ['id' => 55, 'emissions_category' => RefData::EMISSIONS_CATEGORY_EURO6_REF],
         ];
 
-        $this->repoMap['IrhpPermitRange']->shouldReceive('getCombinedRangeSize')
+        $this->repoMap['IrhpPermitRange']->expects('getCombinedRangeSize')
             ->with($stockId)
             ->andReturn($combinedRangeSize);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('getPermitCount')
+        $this->repoMap['IrhpPermit']->expects('getPermitCount')
             ->with($stockId)
             ->andReturn($permitCount);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getSuccessfulCountInScope')
+        $this->repoMap['IrhpApplication']->expects('getSuccessfulCountInScope')
             ->with($stockId)
             ->andReturn($successfulCount);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getUnsuccessfulScoreOrderedInScope')
+        $this->repoMap['IrhpApplication']->expects('getUnsuccessfulScoreOrderedInScope')
             ->with($stockId)
             ->andReturn($underConsiderationCandidatePermits);
 
@@ -111,15 +111,15 @@ final class MarkSuccessfulRemainingPermitApplicationsTest extends AbstractComman
     {
         $stockId = 8;
 
-        $this->repoMap['IrhpPermitRange']->shouldReceive('getCombinedRangeSize')
+        $this->repoMap['IrhpPermitRange']->expects('getCombinedRangeSize')
             ->with($stockId)
             ->andReturn(150);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('getPermitCount')
+        $this->repoMap['IrhpPermit']->expects('getPermitCount')
             ->with($stockId)
             ->andReturn(75);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getSuccessfulCountInScope')
+        $this->repoMap['IrhpApplication']->expects('getSuccessfulCountInScope')
             ->with($stockId)
             ->andReturn(75);
 

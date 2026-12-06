@@ -29,12 +29,12 @@ final class FeeUpdaterTest extends MockeryTestCase
         $outstandingIssueFee2Id = 78;
 
         $outstandingIssueFee1 = m::mock(FeeEntity::class);
-        $outstandingIssueFee1->shouldReceive('getId')
+        $outstandingIssueFee1->expects('getId')
             ->withNoArgs()
             ->andReturn($outstandingIssueFee1Id);
 
         $outstandingIssueFee2 = m::mock(FeeEntity::class);
-        $outstandingIssueFee2->shouldReceive('getId')
+        $outstandingIssueFee2->expects('getId')
             ->withNoArgs()
             ->andReturn($outstandingIssueFee2Id);
 
@@ -44,7 +44,7 @@ final class FeeUpdaterTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getOutstandingApplicationFees')
+        $irhpApplication->expects('getOutstandingApplicationFees')
             ->withNoArgs()
             ->andReturn($outstandingIssueFees);
 
@@ -53,10 +53,10 @@ final class FeeUpdaterTest extends MockeryTestCase
         $createFeeCommand = CreateFeeCmd::create([]);
 
         $commandCreator = m::mock(CommandCreator::class);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $outstandingIssueFee1Id])
             ->andReturn($cancelFeeCommand1);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $outstandingIssueFee2Id])
             ->andReturn($cancelFeeCommand2);
 
@@ -72,7 +72,7 @@ final class FeeUpdaterTest extends MockeryTestCase
             ->once();
 
         $ecmtApplicationFeeCommandCreator = m::mock(EcmtApplicationFeeCommandCreator::class);
-        $ecmtApplicationFeeCommandCreator->shouldReceive('create')
+        $ecmtApplicationFeeCommandCreator->expects('create')
             ->with($irhpApplication, $permitsRequired)
             ->andReturn($createFeeCommand);
 

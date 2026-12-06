@@ -61,29 +61,29 @@ final class UnlicensedVehiclesTest extends QueryHandlerTestCase
 
         $lvQuery = m::mock(QueryBuilder::class);
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('createPaginatedVehiclesDataForUnlicensedOperatorQuery')
+            ->expects('createPaginatedVehiclesDataForUnlicensedOperatorQuery')
             ->with($query, $licenceId)
             ->andReturn($lvQuery)
             ->shouldReceive('fetchPaginatedList')
-            ->with($lvQuery, Query::HYDRATE_OBJECT)
+            ->with($lvQuery, Query::HYDRATE_OBJECT)->once()
             ->andReturn(
                 [
-                    m::mock()->shouldReceive('serialize')->andReturn(['id' => 1])->getMock(),
-                    m::mock()->shouldReceive('serialize')->andReturn(['id' => 2])->getMock(),
+                    m::mock()->expects('serialize')->andReturn(['id' => 1])->getMock(),
+                    m::mock()->expects('serialize')->andReturn(['id' => 2])->getMock(),
                 ]
             )
             ->shouldReceive('fetchPaginatedCount')
-            ->with($lvQuery)
+            ->with($lvQuery)->once()
             ->andReturn(2);
 
         $goodsOrPsv = m::mock(RefData::class);
         $goodsOrPsv
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(['id' => 'lcat_psv']);
         $licence
-            ->shouldReceive('getId')
+            ->expects('getId')
             ->andReturn($licenceId)
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->once()
             ->andReturn($goodsOrPsv);
 
         $result = $this->sut->handleQuery($query);

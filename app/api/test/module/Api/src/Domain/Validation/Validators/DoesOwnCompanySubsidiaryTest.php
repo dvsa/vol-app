@@ -39,7 +39,7 @@ final class DoesOwnCompanySubsidiaryTest extends AbstractValidatorsTestCase
         $entity = m::mock(CompanySubsidiary::class);
 
         $repo = $this->mockRepo('CompanySubsidiary');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

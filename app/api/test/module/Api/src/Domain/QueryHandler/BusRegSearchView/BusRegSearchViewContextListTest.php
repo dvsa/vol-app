@@ -72,11 +72,11 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
         $currentUser = $this->getCurrentUser(null, $organisationId);
 
         // check for operator
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(m::type('string'), null)->andReturn(true);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->expects('getIdentity')
             ->andReturn($currentUser);
 
         $query = Qry::create(
@@ -111,19 +111,19 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
         $currentUser = $this->getCurrentUser($localAuthorityId, null);
 
         // checks for operator before local authority so we mock these first
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_ADMIN, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_TC, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_USER, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturnTrue();
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturnTrue();
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->expects('getIdentity')
             ->andReturn($currentUser);
 
         $query = Qry::create(

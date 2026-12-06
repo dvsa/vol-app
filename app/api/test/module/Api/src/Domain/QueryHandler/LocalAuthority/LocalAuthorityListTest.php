@@ -39,11 +39,11 @@ final class LocalAuthorityListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['LocalAuthority']->shouldReceive('fetchList')
+        $this->repoMap['LocalAuthority']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['LocalAuthority']->shouldReceive('fetchCount')
+        $this->repoMap['LocalAuthority']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 

@@ -42,12 +42,12 @@ final class EcmtRemovalNoOfPermitsGeneratorTest extends MockeryTestCase
             ->andReturn($feePerPermit);
 
         $questionTextGenerator = m::mock(QuestionTextGenerator::class);
-        $questionTextGenerator->shouldReceive('generate')
+        $questionTextGenerator->expects('generate')
             ->with($qaContext)
             ->andReturn($questionText);
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with(FeeTypeEntity::FEE_TYPE_ECMT_REMOVAL_ISSUE_PRODUCT_REF)
             ->andReturn($feeTypeEntity);
 

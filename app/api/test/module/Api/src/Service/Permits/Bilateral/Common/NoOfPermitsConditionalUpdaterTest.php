@@ -33,7 +33,7 @@ final class NoOfPermitsConditionalUpdaterTest extends MockeryTestCase
     public function setUp(): void
     {
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $this->irhpPermitApplication->shouldReceive('getBilateralRequired')
+        $this->irhpPermitApplication->expects('getBilateralRequired')
             ->withNoArgs()
             ->andReturn(self::EXISTING_BILATERAL_REQUIRED);
 

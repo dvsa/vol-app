@@ -51,7 +51,7 @@ abstract class BaseAbstractDbQueryTestCase extends MockeryTestCase
     {
         $this->connection = m::mock(Connection::class);
         $this->em = m::mock(EntityManager::class);
-        $this->em->shouldReceive('getConnection')->andReturn($this->connection);
+        $this->em->expects('getConnection')->andReturn($this->connection);
 
         $this->em->shouldReceive('getClassMetadata')
             ->andReturnUsing($this->getClassMetadata(...));
@@ -65,7 +65,7 @@ abstract class BaseAbstractDbQueryTestCase extends MockeryTestCase
         $this->mockUserRepo = m::mock(\Dvsa\Olcs\Api\Domain\Repository\User::class);
 
         $mockRepoServiceManager = m::mock()
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('User')
             ->andReturn($this->mockUserRepo)
             ->getMock();
@@ -89,7 +89,7 @@ abstract class BaseAbstractDbQueryTestCase extends MockeryTestCase
         if (empty($this->metaMap[$entity])) {
             $this->metaMap[$entity] = m::mock(ClassMetadata::class);
 
-            $this->metaMap[$entity]->shouldReceive('getTableName')->andReturn($this->tableNameMap[$entity]);
+            $this->metaMap[$entity]->expects('getTableName')->andReturn($this->tableNameMap[$entity]);
 
             foreach ($this->columnNameMap[$entity] as $column => $details) {
                 $isAssociation = $details['isAssociation'] ?? false;

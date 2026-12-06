@@ -63,7 +63,7 @@ final class UpdateDocumentLinksTest extends AbstractCommandHandlerTestCase
         /** @var Entity\Doc\Document $document */
         $document = m::mock(Entity\Doc\Document::class)->makePartial();
 
-        $this->repoMap['Document']->shouldReceive('fetchUsingId')
+        $this->repoMap['Document']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($document)
             ->shouldReceive('save')

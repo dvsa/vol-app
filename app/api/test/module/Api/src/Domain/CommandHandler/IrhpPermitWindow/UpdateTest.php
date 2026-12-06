@@ -135,7 +135,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($permitWindowEntity);
 
@@ -168,7 +168,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($permitWindowEntity);
 
@@ -177,7 +177,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(false);
         $permitWindowEntity
-            ->shouldReceive('isActive')
+            ->expects('isActive')
             ->andReturn(true);
 
         $permitWindowEntity
@@ -209,7 +209,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($permitWindowEntity);
 
@@ -219,7 +219,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->andReturn(false);
 
         $permitWindowEntity
-            ->shouldReceive('isActive')
+            ->expects('isActive')
             ->andReturn(true);
 
         $permitWindowEntity
@@ -251,7 +251,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with('1')
             ->andReturn($permitWindowEntity);
 

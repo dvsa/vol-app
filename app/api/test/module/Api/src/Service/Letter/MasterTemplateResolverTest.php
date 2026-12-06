@@ -34,7 +34,7 @@ final class MasterTemplateResolverTest extends MockeryTestCase
     public function testReturnsNullWhenNoTemplateAndNoDefaultExists(): void
     {
         $letterType = m::mock(LetterType::class);
-        $letterType->shouldReceive('getMasterTemplate')->andReturn(null);
+        $letterType->expects('getMasterTemplate')->andReturn(null);
 
         $this->mockRepo->shouldReceive('fetchDefault')->once()->andReturn(null);
 
@@ -50,7 +50,7 @@ final class MasterTemplateResolverTest extends MockeryTestCase
         $default = $this->makeMasterTemplate('Default Letter Template', MasterTemplate::LOCALE_EN_GB);
 
         $letterType = m::mock(LetterType::class);
-        $letterType->shouldReceive('getMasterTemplate')->andReturn(null);
+        $letterType->expects('getMasterTemplate')->andReturn(null);
 
         $this->mockRepo->shouldReceive('fetchDefault')->once()->andReturn($default);
         $this->mockRepo->shouldNotReceive('findByNameAndLocale');
@@ -66,7 +66,7 @@ final class MasterTemplateResolverTest extends MockeryTestCase
         $niSibling = $this->makeMasterTemplate('Default Letter Template', MasterTemplate::LOCALE_EN_NI);
 
         $letterType = m::mock(LetterType::class);
-        $letterType->shouldReceive('getMasterTemplate')->andReturn(null);
+        $letterType->expects('getMasterTemplate')->andReturn(null);
 
         $this->mockRepo->shouldReceive('fetchDefault')->once()->andReturn($default);
         $this->mockRepo->shouldReceive('findByNameAndLocale')
@@ -130,8 +130,8 @@ final class MasterTemplateResolverTest extends MockeryTestCase
 
         // No licence at all — defaults to GB (isNi false)
         $letter = m::mock(LetterInstance::class);
-        $letter->shouldReceive('getLetterType')->andReturn($letterType);
-        $letter->shouldReceive('getLicence')->andReturn(null);
+        $letter->expects('getLetterType')->andReturn($letterType);
+        $letter->expects('getLicence')->andReturn(null);
 
         $this->mockRepo->shouldNotReceive('findByNameAndLocale');
 
@@ -198,7 +198,7 @@ final class MasterTemplateResolverTest extends MockeryTestCase
     private function makeLetterType(?MasterTemplate $base): m\MockInterface
     {
         $letterType = m::mock(LetterType::class);
-        $letterType->shouldReceive('getMasterTemplate')->andReturn($base);
+        $letterType->expects('getMasterTemplate')->andReturn($base);
         return $letterType;
     }
 
@@ -208,7 +208,7 @@ final class MasterTemplateResolverTest extends MockeryTestCase
         $licence->shouldReceive('isNi')->andReturn($isNi);
 
         $letter = m::mock(LetterInstance::class);
-        $letter->shouldReceive('getLetterType')->andReturn($letterType);
+        $letter->expects('getLetterType')->andReturn($letterType);
         $letter->shouldReceive('getLicence')->andReturn($licence);
         return $letter;
     }

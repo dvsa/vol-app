@@ -20,7 +20,7 @@ final class ContinuationSnapshotTest extends AbstractConsumerTestCase
 
     public function testGetCommandData(): void
     {
-        $mockUser = m::mock(UserEntity::class)->shouldReceive('getId')->andReturn(2)->getMock();
+        $mockUser = m::mock(UserEntity::class)->expects('getId')->andReturn(2)->getMock();
         $item = new QueueEntity();
         $item->setEntityId(69);
         $item->setCreatedBy($mockUser);

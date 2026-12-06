@@ -43,7 +43,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
         $irhpPermitApplicationId = 472;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitApplicationId);
 
@@ -64,7 +64,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
             ->times($isShortTerm ? 1 : 0)
             ->andReturn($expectedIssueDate);
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitApplication']->expects('fetchById')
             ->with($irhpPermitApplicationId)
             ->andReturn($irhpPermitApplication);
 
@@ -87,7 +87,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
             $candidatePermit6
         ];
 
-        $irhpPermitApplication->shouldReceive('getSuccessfulIrhpCandidatePermits')
+        $irhpPermitApplication->expects('getSuccessfulIrhpCandidatePermits')
             ->with(null, true)
             ->andReturn($successfulWantedCandidatePermits);
 
@@ -121,7 +121,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
                 }
                 $permitSaveCount++;
                 return true;
-            }));
+            }))->times(6);
 
         $result = $this->sut->handleCommand($command);
 
@@ -154,9 +154,9 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
     private function createIrhpCandidatePermitMock(mixed $irhpPermitRange, mixed $irhpPermitApplication): mixed
     {
         $irhpCandidatePermit = m::mock(IrhpCandidatePermit::class);
-        $irhpCandidatePermit->shouldReceive('getIrhpPermitRange')
+        $irhpCandidatePermit->shouldReceive('getIrhpPermitRange')->twice()
             ->andReturn($irhpPermitRange);
-        $irhpCandidatePermit->shouldReceive('getIrhpPermitApplication')
+        $irhpCandidatePermit->expects('getIrhpPermitApplication')
             ->andReturn($irhpPermitApplication);
 
         return $irhpCandidatePermit;
@@ -173,7 +173,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
 
         foreach ($existingPermitNumbers as $permitNumber) {
             $permit = m::mock(IrhpPermit::class);
-            $permit->shouldReceive('getPermitNumber')
+            $permit->shouldReceive('getPermitNumber')->times(3)
                 ->andReturn($permitNumber);
             $irhpPermitRange->addIrhpPermits($permit);
         }

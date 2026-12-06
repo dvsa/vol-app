@@ -30,7 +30,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -43,10 +43,10 @@ final class AbstractReviewServiceTest extends MockeryTestCase
         $person->shouldReceive('getTitle->getDescription')
             ->withNoArgs()
             ->andReturn('Mr');
-        $person->shouldReceive('getForename')
+        $person->expects('getForename')
             ->withNoArgs()
             ->andReturn('John');
-        $person->shouldReceive('getFamilyName')
+        $person->expects('getFamilyName')
             ->withNoArgs()
             ->andReturn('Smith');
 
@@ -151,7 +151,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
         $translationKey = 'translation.key';
         $translated = 'translated';
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($translationKey)
             ->andReturn($translated);
 
@@ -169,7 +169,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
 
         $expected = 'the fox jumped over the brown hare';
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($translationKey)
             ->andReturn($translated);
 

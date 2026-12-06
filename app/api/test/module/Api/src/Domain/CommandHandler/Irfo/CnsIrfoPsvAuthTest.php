@@ -74,10 +74,10 @@ final class CnsIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('continuationNotSought')
             ->once()
             ->with($this->refData[IrfoPsvAuthEntity::STATUS_CNS])
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->once()
             ->andReturn($id);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 2)
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')

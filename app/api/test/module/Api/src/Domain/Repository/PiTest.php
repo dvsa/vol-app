@@ -23,7 +23,7 @@ final class PiTest extends RepositoryTestCase
         $pi = m::mock(Entity::class);
 
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(24);
+        $command->expects('getId')->andReturn(24);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$pi]);

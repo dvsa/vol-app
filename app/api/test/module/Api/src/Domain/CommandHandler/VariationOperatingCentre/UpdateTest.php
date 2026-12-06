@@ -61,7 +61,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $aoc = m::mock(ApplicationOperatingCentre::class)->makePartial();
         $aoc->setAction('U');
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchById')
             ->with(111)
             ->andReturn($aoc);
 
@@ -101,7 +101,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $aoc = m::mock(ApplicationOperatingCentre::class)->makePartial();
         $aoc->setAction('D');
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchById')
             ->with(111)
             ->andReturn($aoc);
 
@@ -131,11 +131,11 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('getDeltaAocByOc')
+        $application->expects('getDeltaAocByOc')
             ->with($oc)
             ->andReturn($deltaRecords);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(222)
             ->andReturn($application);
 
@@ -143,7 +143,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
         $loc->setOperatingCentre($oc);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchById')
             ->with(111)
             ->andReturn($loc);
 
@@ -171,11 +171,11 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('getDeltaAocByOc')
+        $application->expects('getDeltaAocByOc')
             ->with($oc)
             ->andReturn($deltaRecords);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with($applicationId)
             ->andReturn($application);
 
@@ -183,7 +183,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
         $loc->setOperatingCentre($oc);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchById')
             ->with(111)
             ->andReturn($loc);
 

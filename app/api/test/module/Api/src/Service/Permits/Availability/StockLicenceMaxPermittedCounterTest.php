@@ -36,7 +36,7 @@ final class StockLicenceMaxPermittedCounterTest extends MockeryTestCase
         $this->irhpPermitType = m::mock(IrhpPermitType::class);
 
         $this->irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $this->irhpPermitStock->shouldReceive('getIrhpPermitType')
+        $this->irhpPermitStock->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($this->irhpPermitType);
 
@@ -55,25 +55,25 @@ final class StockLicenceMaxPermittedCounterTest extends MockeryTestCase
         $allocatedPermitCount = 11;
         $expectedMaxPermitted = 4;
 
-        $this->irhpPermitType->shouldReceive('isEcmtAnnual')
+        $this->irhpPermitType->expects('isEcmtAnnual')
             ->withNoArgs()
             ->andReturnTrue();
         $this->irhpPermitType->shouldReceive('isEcmtShortTerm')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturnFalse();
 
-        $this->irhpPermitStock->shouldReceive('getValidityYear')
+        $this->irhpPermitStock->expects('getValidityYear')
             ->withNoArgs()
             ->andReturn($validityYear);
 
-        $this->licence->shouldReceive('getId')
+        $this->licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
-        $this->licence->shouldReceive('getTotAuthVehicles')
+        $this->licence->expects('getTotAuthVehicles')
             ->withNoArgs()
             ->andReturn($totAuthVehicles);
 
-        $this->irhpPermitRepo->shouldReceive('getEcmtAnnualPermitCountByLicenceAndStockEndYear')
+        $this->irhpPermitRepo->expects('getEcmtAnnualPermitCountByLicenceAndStockEndYear')
             ->with($licenceId, $validityYear)
             ->andReturn($allocatedPermitCount);
 
@@ -92,10 +92,10 @@ final class StockLicenceMaxPermittedCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturnFalse();
         $this->irhpPermitType->shouldReceive('isEcmtShortTerm')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturnTrue();
 
-        $this->licence->shouldReceive('getTotAuthVehicles')
+        $this->licence->expects('getTotAuthVehicles')
             ->withNoArgs()
             ->andReturn($totAuthVehicles);
 
@@ -110,10 +110,10 @@ final class StockLicenceMaxPermittedCounterTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(StockLicenceMaxPermittedCounter::ERR_INVALID_TYPE);
 
-        $this->irhpPermitType->shouldReceive('isEcmtAnnual')
+        $this->irhpPermitType->expects('isEcmtAnnual')
             ->withNoArgs()
             ->andReturnFalse();
-        $this->irhpPermitType->shouldReceive('isEcmtShortTerm')
+        $this->irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturnFalse();
 

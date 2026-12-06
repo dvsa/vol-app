@@ -38,7 +38,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByTypeYear')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByTypeYear')
             ->with(
                 $query->getIrhpPermitType(),
                 m::type(DateTime::class),
@@ -103,7 +103,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByTypeYear')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByTypeYear')
             ->with(
                 $query->getIrhpPermitType(),
                 m::type(DateTime::class),

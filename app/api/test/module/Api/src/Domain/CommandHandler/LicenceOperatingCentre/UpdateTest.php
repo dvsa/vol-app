@@ -79,7 +79,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $loc->setLicence($licence);
         $loc->setOperatingCentre($oc);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($loc);
 
@@ -141,10 +141,10 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $addressEntity = m::mock(Address::class);
-        $addressEntity->shouldReceive('getVersion')->andReturn(2);
+        $addressEntity->expects('getVersion')->andReturn(2);
 
         $oc = m::mock(OperatingCentre::class)->makePartial();
-        $oc->shouldReceive('getAddress')->andReturn($addressEntity);
+        $oc->shouldReceive('getAddress')->times(3)->andReturn($addressEntity);
 
         $licence = m::mock(Licence::class)->makePartial();
 
@@ -153,7 +153,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $loc->setOperatingCentre($oc);
 
         $this->repoMap['LicenceOperatingCentre']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($loc);
 

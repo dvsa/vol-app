@@ -24,7 +24,7 @@ final class ApggCandidatePermitFactoryTest extends MockeryTestCase
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpPermitRange = m::mock(IrhpPermitRange::class);
-        $irhpPermitRange->shouldReceive('getEmissionsCategory')
+        $irhpPermitRange->expects('getEmissionsCategory')
             ->andReturn($emissionsCategory);
 
         $apggCandidatePermitFactory = new ApggCandidatePermitFactory();

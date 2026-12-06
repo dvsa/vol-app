@@ -37,7 +37,7 @@ final class PendingListTest extends QueryHandlerTestCase
             'count' => $count
         ];
 
-        $this->repoMap['Publication']->shouldReceive('fetchPendingList')
+        $this->repoMap['Publication']->expects('fetchPendingList')
             ->andReturn($queryResult);
 
         $result = $this->sut->handleQuery($query);

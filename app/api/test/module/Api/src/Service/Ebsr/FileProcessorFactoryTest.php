@@ -23,15 +23,15 @@ final class FileProcessorFactoryTest extends TestCase
         $mockUploader = m::mock(FileUploaderInterface::class);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->shouldReceive('setAdapter')->with('zip');
+        $mockFilter->expects('setAdapter')->with('zip');
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('config')->andReturn([]);
 
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with('Decompress')->andReturn($mockFilter);
+        $mockSl->expects('get')->with('FilterManager')->andReturnSelf();
+        $mockSl->expects('get')->with('Decompress')->andReturn($mockFilter);
 
-        $mockSl->shouldReceive('get')->with('FileUploader')->andReturn($mockUploader);
+        $mockSl->expects('get')->with('FileUploader')->andReturn($mockUploader);
 
         $sut = new FileProcessorFactory();
 

@@ -43,10 +43,10 @@ final class NamingServiceTest extends MockeryTestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->expects('setService')
             ->andReturnUsing(
                 function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     $sm->shouldReceive('has')->with($alias)->andReturn(true);
                     return $sm;
                 }
@@ -66,10 +66,10 @@ final class NamingServiceTest extends MockeryTestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->expects('setService')
             ->andReturnUsing(
                 function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     $sm->shouldReceive('has')->with($alias)->andReturn(true);
                     return $sm;
                 }
@@ -134,7 +134,7 @@ final class NamingServiceTest extends MockeryTestCase
         $subCategory->setSubCategoryName('Sub Cat');
 
         $entity = m::mock(ContextProviderInterface::class);
-        $entity->shouldReceive('getContextValue')
+        $entity->expects('getContextValue')
             ->andReturn('12345');
 
         $name = $this->sut->generateName('[Some :Desc\/]', 'rtf', $category, $subCategory, $entity);

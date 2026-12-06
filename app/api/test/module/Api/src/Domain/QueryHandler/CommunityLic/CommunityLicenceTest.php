@@ -36,7 +36,7 @@ final class CommunityLicenceTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->repoMap['CommunityLic']->shouldReceive('fetchUsingId')
+        $this->repoMap['CommunityLic']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockCommunityLic);
 

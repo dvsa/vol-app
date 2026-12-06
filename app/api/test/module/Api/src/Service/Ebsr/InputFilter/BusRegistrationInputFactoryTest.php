@@ -36,30 +36,30 @@ final class BusRegistrationInputFactoryTest extends TestCase
         $mockBreakValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
 
         $mockMapFilter = m::mock(MapXmlFile::class);
-        $mockMapFilter->shouldReceive('setMapping')->with($mockMappings);
+        $mockMapFilter->expects('setMapping')->with($mockMappings);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with('ValidatorManager')->andReturnSelf();
+        $mockSl->expects('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('FilterManager')->andReturnSelf();
+        $mockSl->expects('get')->with('ValidatorManager')->andReturnSelf();
 
-        $mockSl->shouldReceive('get')->with('TransExchangeXmlMapping')->andReturn($mockMappings);
+        $mockSl->expects('get')->with('TransExchangeXmlMapping')->andReturn($mockMappings);
 
-        $mockSl->shouldReceive('get')->with(MapXmlFile::class)->andReturn($mockMapFilter);
-        $mockSl->shouldReceive('get')->with(InjectIsTxcApp::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(InjectReceivedDate::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(InjectNaptanCodes::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(NoticePeriod::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(Subsidy::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(Via::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(ExistingRegNo::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(MiscSnJustification::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(MapXmlFile::class)->andReturn($mockMapFilter);
+        $mockSl->expects('get')->with(InjectIsTxcApp::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(InjectReceivedDate::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(InjectNaptanCodes::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(NoticePeriod::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(Subsidy::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(Via::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(ExistingRegNo::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(MiscSnJustification::class)->andReturn($mockFilter);
 
-        $mockSl->shouldReceive('get')->with(EffectiveDate::class)->andReturn($mockValidator);
-        $mockSl->shouldReceive('get')->with(ApplicationType::class)->andReturn($mockValidator);
-        $mockSl->shouldReceive('get')->with(Licence::class)->andReturn($mockValidator);
-        $mockSl->shouldReceive('get')->with(ServiceNo::class)->andReturn($mockValidator);
-        $mockSl->shouldReceive('get')->with(EndDate::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(EffectiveDate::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(ApplicationType::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(Licence::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(ServiceNo::class)->andReturn($mockValidator);
+        $mockSl->expects('get')->with(EndDate::class)->andReturn($mockValidator);
 
         $sut = new BusRegistrationInputFactory();
         /** @var Input $service */
@@ -95,23 +95,23 @@ final class BusRegistrationInputFactoryTest extends TestCase
         $mockFilter = m::mock(\Laminas\Filter\AbstractFilter::class);
 
         $mockMapFilter = m::mock(MapXmlFile::class);
-        $mockMapFilter->shouldReceive('setMapping')->with($mockMappings);
+        $mockMapFilter->expects('setMapping')->with($mockMappings);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
+        $mockSl->expects('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('FilterManager')->andReturnSelf();
 
-        $mockSl->shouldReceive('get')->with('TransExchangeXmlMapping')->andReturn($mockMappings);
+        $mockSl->expects('get')->with('TransExchangeXmlMapping')->andReturn($mockMappings);
 
-        $mockSl->shouldReceive('get')->with(MapXmlFile::class)->andReturn($mockMapFilter);
-        $mockSl->shouldReceive('get')->with(InjectIsTxcApp::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(InjectReceivedDate::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(InjectNaptanCodes::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(NoticePeriod::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(Subsidy::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(Via::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(ExistingRegNo::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(MiscSnJustification::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(MapXmlFile::class)->andReturn($mockMapFilter);
+        $mockSl->expects('get')->with(InjectIsTxcApp::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(InjectReceivedDate::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(InjectNaptanCodes::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(NoticePeriod::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(Subsidy::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(Via::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(ExistingRegNo::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(MiscSnJustification::class)->andReturn($mockFilter);
 
         $sut = new BusRegistrationInputFactory();
         /** @var Input $service */

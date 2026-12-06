@@ -59,7 +59,7 @@ final class DeleteApplicationOperatingCentreTest extends AbstractCommandHandlerT
         );
 
         $this->repoMap['ApplicationOperatingCentre']
-            ->shouldReceive('fetchByS4')
+            ->expects('fetchByS4')
             ->andReturn(
                 [
                     $this->references[ApplicationOperatingCentre::class]

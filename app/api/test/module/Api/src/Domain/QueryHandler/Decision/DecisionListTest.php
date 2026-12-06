@@ -33,11 +33,11 @@ final class DecisionListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['Decision']->shouldReceive('fetchList')
+        $this->repoMap['Decision']->expects('fetchList')
             ->with($query, m::type('integer'))
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Decision']->shouldReceive('fetchCount')
+        $this->repoMap['Decision']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 

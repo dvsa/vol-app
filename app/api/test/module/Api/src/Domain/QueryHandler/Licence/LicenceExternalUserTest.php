@@ -37,7 +37,7 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
         $this->mockedSmServices = [
             'SectionAccessService' => m::mock(),
             AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')
+                ->expects('isGranted')
                 ->with(\Dvsa\Olcs\Api\Entity\User\Permission::SELFSERVE_USER, null)
                 ->andReturn(true)
                 ->shouldReceive('isGranted')
@@ -61,14 +61,14 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
 
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')
             ->andReturn(['foo' => 'bar']);
 
         $licence->shouldReceive('getNiFlag')
             ->once()
             ->andReturn('N');
 
-        $licence->shouldReceive('getOrganisation')
+        $licence->expects('getOrganisation')
             ->andReturn(
                 m::mock(Organisation::class)
                     ->shouldReceive('isMlh')
@@ -91,7 +91,7 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
         $mockContinuationDetail = m::mock(\Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail::class)
             ->shouldReceive('serialize')->with(['continuation', 'licence'])->once()->andReturn(['CD'])
             ->getMock();
-        $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(111)
+        $this->repoMap['ContinuationDetail']->expects('fetchForLicence')->with(111)
             ->andReturn([$mockContinuationDetail]);
         $this->repoMap['Note']
             ->shouldReceive('fetchForOverview')
@@ -99,19 +99,19 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('latest note');
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchActiveVehicleCount')
+        $this->repoMap['LicenceVehicle']->expects('fetchActiveVehicleCount')
             ->with(111)
             ->andReturn(1);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchAllVehiclesCount')
+        $this->repoMap['LicenceVehicle']->expects('fetchAllVehiclesCount')
             ->with(111)
             ->andReturn(1);
 
-        $this->repoMap['Application']->shouldReceive('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 
@@ -156,7 +156,7 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(LicenceEntity::LICENCE_STATUS_REVOKED);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 

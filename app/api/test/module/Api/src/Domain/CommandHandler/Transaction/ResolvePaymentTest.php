@@ -127,7 +127,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->references[FeeEntity::class][22];
         $fee->setGrossAmount($amount);
-        $fee->shouldReceive('getOutstandingAmount')
+        $fee->expects('getOutstandingAmount')
             ->andReturn('0.00')
             ->shouldReceive('getFeeTransactions')
             ->andReturn($feeTransactions)
@@ -265,7 +265,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->references[FeeEntity::class][22];
         $fee->setGrossAmount($amount);
-        $fee->shouldReceive('getOutstandingAmount')
+        $fee->expects('getOutstandingAmount')
             ->andReturn('0.00')
             ->shouldReceive('getFeeTransactions')
             ->andReturn($feeTransactions)
@@ -404,7 +404,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->references[FeeEntity::class][22];
         $fee->setGrossAmount($amount);
-        $fee->shouldReceive('getOutstandingAmount')
+        $fee->expects('getOutstandingAmount')
             ->andReturn('0.00')
             ->shouldReceive('getFeeTransactions')
             ->andReturn($feeTransactions)
@@ -795,7 +795,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $fee = $this->references[FeeEntity::class][22];
         $fee->setGrossAmount($amount);
-        $fee->shouldReceive('getOutstandingAmount')
+        $fee->expects('getOutstandingAmount')
             ->andReturn('10.00');
 
         $payment = m::mock(PaymentEntity::class)->makePartial();

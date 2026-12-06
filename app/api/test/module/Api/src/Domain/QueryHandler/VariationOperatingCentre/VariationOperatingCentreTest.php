@@ -54,7 +54,7 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
             ->with('canUpdateAddress', false);
         $response->shouldReceive('serialize')->with()->once()->andReturn(['action' => 'U']);
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
                 function ($dto) use ($response) {
 
@@ -80,7 +80,7 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
             ->with('canUpdateAddress', true);
         $response->shouldReceive('serialize')->with()->once()->andReturn(['action' => 'A']);
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
                 function ($dto) use ($response) {
 
@@ -105,7 +105,7 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
             ->once()
             ->with('canUpdateAddress', false);
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
                 function ($dto) use ($response) {
 

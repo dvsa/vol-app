@@ -26,7 +26,7 @@ final class ProposeToRevokeTest extends RepositoryTestCase
         $caseId = 24;
 
         $command = m::mock(ProposeToRevokeByCase::class);
-        $command->shouldReceive('getCase')->andReturn($caseId);
+        $command->expects('getCase')->andReturn($caseId);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getOneOrNullResult')->with(Query::HYDRATE_OBJECT)->andReturn('EXPECT');
