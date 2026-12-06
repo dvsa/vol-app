@@ -165,7 +165,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
         $this->setUpSut();
 
         $entity = m::mock(Application::class);
-        $entity->expects('mustHaveOperatingCentre')
+        $entity->expects('mustHaveOperatingCentre')->withNoArgs()
             ->andReturn($mustHaveOperatingCentre);
 
         $this->sut->validateTotalAuthTrailers($entity, UpdateOperatingCentres::create($data), $totals);
@@ -222,7 +222,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
             ->andReturn(true);
 
         $entity = m::mock();
-        $entity->expects('getTrafficArea')
+        $entity->expects('getTrafficArea')->withNoArgs()
             ->andReturn(null);
 
         $command = UpdateOperatingCentres::create($data);
@@ -244,7 +244,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
             ->andReturn(true);
 
         $entity = m::mock();
-        $entity->expects('getTrafficArea')->andReturn('anything');
+        $entity->expects('getTrafficArea')->withNoArgs()->andReturn('anything');
 
         $command = UpdateOperatingCentres::create($data);
 
@@ -378,7 +378,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
         $command = UpdateOperatingCentres::create([static::TOTAL_AUTH_HGV_VEHICLES_COMMAND_PROPERTY => $totAuthVehicles]);
 
         $entity = m::mock(Application::class);
-        $entity->expects('mustHaveOperatingCentre')
+        $entity->expects('mustHaveOperatingCentre')->withNoArgs()
             ->andReturn($mustHaveOperatingCentre);
 
         $operatingCentreConstraints = array_combine(['minHgvVehicleAuth', 'maxHgvVehicleAuth'], $operatingCentreConstraints);
@@ -402,7 +402,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
         $command = UpdateOperatingCentres::create(['totAuthHgvVehicles' => $totAuthVehicles]);
 
         $entity = m::mock(Licence::class);
-        $entity->expects('mustHaveOperatingCentre')
+        $entity->expects('mustHaveOperatingCentre')->withNoArgs()
             ->andReturn($mustHaveOperatingCentre);
 
         $operatingCentreConstraints = array_combine(['minHgvVehicleAuth', 'maxHgvVehicleAuth'], $operatingCentreConstraints);
@@ -511,9 +511,9 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
         $command = UpdateOperatingCentres::create(['totAuthLgvVehicles' => $totAuthLgvVehicles]);
 
         $entity = m::mock(Licence::class);
-        $entity->shouldReceive('canHaveLgv')
+        $entity->shouldReceive('canHaveLgv')->withNoArgs()
             ->andReturn($canHaveLgv)
-            ->shouldReceive('mustHaveLgv')->once()
+            ->shouldReceive('mustHaveLgv')->withNoArgs()->once()
             ->andReturn($mustHaveLgv);
 
         // Execute

@@ -51,7 +51,7 @@ final class OrganisationEntityTest extends EntityTester
                     $this->assertEquals(null, $expr->getValue()->getValue());
 
                     $collection = m::mock();
-                    $collection->expects('toArray')
+                    $collection->expects('toArray')->withNoArgs()
                         ->andReturn(['foo']);
 
                     return $collection;
@@ -94,28 +94,28 @@ final class OrganisationEntityTest extends EntityTester
     public function testGetAdminOrganisationUsers(): void
     {
         $mockOrgUser1 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock(UserEntity::class)
-                    ->shouldReceive('getAccountDisabled')->andReturn('N')->once()
+                    ->shouldReceive('getAccountDisabled')->withNoArgs()->andReturn('N')->once()
                     ->getMock()
             )
             ->getMock();
 
         $mockOrgUser2 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock(UserEntity::class)
-                    ->shouldReceive('getAccountDisabled')->andReturn('Y')->once()
+                    ->shouldReceive('getAccountDisabled')->withNoArgs()->andReturn('Y')->once()
                     ->getMock()
             )
             ->getMock();
 
         //  not user entity
         $mockOrgUser3 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')->once()->andReturn(m::mock())
+            ->shouldReceive('getUser')->withNoArgs()->once()->andReturn(m::mock())
             ->getMock();
 
         $collection = new ArrayCollection([$mockOrgUser1, $mockOrgUser2, $mockOrgUser3]);
@@ -135,28 +135,29 @@ final class OrganisationEntityTest extends EntityTester
     public function testGetAdminOrganisationUsersWithException(): void
     {
         $mockOrgUser1 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock(UserEntity::class)
-                    ->shouldReceive('getAccountDisabled')->andThrow(EntityNotFoundException::class)->once()
+                    ->shouldReceive('getAccountDisabled')
+                    ->withNoArgs()->andThrow(EntityNotFoundException::class)->once()
                     ->getMock()
             )
             ->getMock();
 
         $mockOrgUser2 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock(UserEntity::class)
-                    ->shouldReceive('getAccountDisabled')->andReturn('Y')->once()
+                    ->shouldReceive('getAccountDisabled')->withNoArgs()->andReturn('Y')->once()
                     ->getMock()
             )
             ->getMock();
 
         //  not user entity
         $mockOrgUser3 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')->once()->andReturn(m::mock())
+            ->shouldReceive('getUser')->withNoArgs()->once()->andReturn(m::mock())
             ->getMock();
 
         $collection = new ArrayCollection([$mockOrgUser1, $mockOrgUser2, $mockOrgUser3]);
@@ -186,7 +187,7 @@ final class OrganisationEntityTest extends EntityTester
             $orgUsers[] = $mockOrgUser;
         }
 
-        $sut->expects('getAdminOrganisationUsers')->andReturn($orgUsers);
+        $sut->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn($orgUsers);
 
         $this->assertEquals($expect, $sut->hasAdminEmailAddresses());
     }
@@ -283,7 +284,7 @@ final class OrganisationEntityTest extends EntityTester
                     $this->assertEquals($licNo, $expr->getValue()->getValue());
 
                     $collection = m::mock();
-                    $collection->expects('toArray')
+                    $collection->expects('toArray')->withNoArgs()
                         ->andReturn(['licence']);
 
                     return $collection;
@@ -676,7 +677,7 @@ final class OrganisationEntityTest extends EntityTester
         $mockOutstandingApplications = new ArrayCollection();
         $mockOutstandingApplications->add(
             m::mock()
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn($niFlag)
             ->twice()
             ->getMock()
@@ -711,12 +712,12 @@ final class OrganisationEntityTest extends EntityTester
     public function testGetAllowedOperatorLocationFromLicences(mixed $trafficArea, mixed $allowedOperatorLocation, mixed $licenceStatus): void
     {
         $mockTrafficArea = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($trafficArea)
             ->getMock();
 
         $mockStatus = m::mock()
-            ->shouldReceive('getId')->twice()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($licenceStatus)
             ->getMock();
 
@@ -724,9 +725,9 @@ final class OrganisationEntityTest extends EntityTester
         $mockLicences = new ArrayCollection();
         $mockLicences->add(
             m::mock()
-            ->shouldReceive('getTrafficArea')
+            ->shouldReceive('getTrafficArea')->withNoArgs()
             ->andReturn($mockTrafficArea)
-            ->shouldReceive('getStatus')->times(3)
+            ->shouldReceive('getStatus')->withNoArgs()->times(3)
             ->andReturn($mockStatus)
             ->getMock()
         );
@@ -737,7 +738,7 @@ final class OrganisationEntityTest extends EntityTester
             ->with(true)
             ->andReturn($mockOutstandingApplications)
             ->once()
-            ->shouldReceive('getLicences')
+            ->shouldReceive('getLicences')->withNoArgs()
             ->andReturn($mockLicences)
             ->once()
             ->getMock();
@@ -769,7 +770,7 @@ final class OrganisationEntityTest extends EntityTester
             ->with(true)
             ->andReturn($mockOutstandingApplications)
             ->once()
-            ->shouldReceive('getLicences')
+            ->shouldReceive('getLicences')->withNoArgs()
             ->andReturn($mockLicences)
             ->once()
             ->getMock();
@@ -994,9 +995,9 @@ final class OrganisationEntityTest extends EntityTester
     public function testIsEligibleForPermitsWhenTrue(): void
     {
         $mockLicence1 = m::mock(LicenceEntity::class);
-        $mockLicence1->shouldReceive('isEligibleForPermits')->once()->andReturn(false);
+        $mockLicence1->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(false);
         $mockLicence2 = m::mock(LicenceEntity::class);
-        $mockLicence2->shouldReceive('isEligibleForPermits')->once()->andReturn(true);
+        $mockLicence2->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(true);
         $mockLicence3 = m::mock(LicenceEntity::class);
         $mockLicence3->shouldReceive('isEligibleForPermits')->never();
 
@@ -1014,11 +1015,11 @@ final class OrganisationEntityTest extends EntityTester
     public function testIsEligibleForPermitsWhenFalse(): void
     {
         $mockLicence1 = m::mock(LicenceEntity::class);
-        $mockLicence1->shouldReceive('isEligibleForPermits')->once()->andReturn(false);
+        $mockLicence1->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(false);
         $mockLicence2 = m::mock(LicenceEntity::class);
-        $mockLicence2->shouldReceive('isEligibleForPermits')->once()->andReturn(false);
+        $mockLicence2->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(false);
         $mockLicence3 = m::mock(LicenceEntity::class);
-        $mockLicence3->shouldReceive('isEligibleForPermits')->once()->andReturn(false);
+        $mockLicence3->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(false);
 
         $licences = new ArrayCollection([$mockLicence1, $mockLicence2, $mockLicence3]);
 

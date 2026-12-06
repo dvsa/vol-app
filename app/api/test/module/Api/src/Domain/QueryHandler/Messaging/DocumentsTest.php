@@ -45,9 +45,9 @@ final class DocumentsTest extends QueryHandlerTestCase
             ->andReturn([11, 12]);
 
         $first = m::mock(Document::class);
-        $first->expects('serialize')->andReturn(['id' => 12]);
+        $first->expects('serialize')->with([])->andReturn(['id' => 12]);
         $second = m::mock(Document::class);
-        $second->expects('serialize')->andReturn(['id' => 11]);
+        $second->expects('serialize')->with([])->andReturn(['id' => 11]);
 
         $this->repoMap[Repository\Document::class]
             ->expects('fetchUnassignedByIdsForUser')

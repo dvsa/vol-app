@@ -69,7 +69,7 @@ final class EventHistoryDescriptionTest extends MockeryTestCase
             ->with($this->request)
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getMatchedRouteName')
+                    ->shouldReceive('getMatchedRouteName')->withNoArgs()
                     ->once()
                     ->andReturn($expectedRouteName)
                     ->getMock()
@@ -231,7 +231,7 @@ final class EventHistoryDescriptionTest extends MockeryTestCase
             ->with($this->request)
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getMatchedRouteName')
+                    ->shouldReceive('getMatchedRouteName')->withNoArgs()
                     ->once()
                     ->andReturn('foo')
                     ->getMock()

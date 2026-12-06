@@ -85,7 +85,7 @@ final class IrhpPermitWindowTest extends RepositoryTestCase
     public function testFetchLastOpenWindowByStockIdNotFound(): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getResult')->andReturn([]);
+        $qb->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->expectException(NotFoundException::class);
@@ -123,7 +123,7 @@ final class IrhpPermitWindowTest extends RepositoryTestCase
 
     public function testFetchLastOpenWindowByIrhpPermitTypeNotFound(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $this->expectException(NotFoundException::class);
 

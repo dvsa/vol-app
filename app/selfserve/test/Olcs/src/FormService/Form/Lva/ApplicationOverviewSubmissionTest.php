@@ -86,7 +86,7 @@ final class ApplicationOverviewSubmissionTest extends MockeryTestCase
 
         $this->mockForm
             ->shouldReceive('get')->with('submitPay')->zeroOrMoreTimes()->andReturn($mockElm)
-            ->shouldReceive('setAttribute')->zeroOrMoreTimes();
+            ->shouldReceive('setAttribute')->with('action', 'unit_ActionUrl')->zeroOrMoreTimes();
 
         $this->mockFormHlp
             ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()

@@ -66,10 +66,10 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         }
 
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getTmDigitalSignature')->twice()->andReturn($tmDigitalSignature);
+        $tma->shouldReceive('getTmDigitalSignature')->withNoArgs()->twice()->andReturn($tmDigitalSignature);
 
-        $tma->shouldReceive('getOpDigitalSignature')->twice()->andReturn($opDigitalSignature);
-        $tma->shouldReceive('getIsOwner')->once()->andReturn('N');
+        $tma->shouldReceive('getOpDigitalSignature')->withNoArgs()->twice()->andReturn($opDigitalSignature);
+        $tma->shouldReceive('getIsOwner')->withNoArgs()->once()->andReturn('N');
 
         $tma->shouldReceive('getApplication->getLicence->getOrganisation->getType->getId')->with()->once()
             ->andReturn($data['organisationType']);
@@ -198,9 +198,9 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
             ->andReturn($replacements);
 
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getOpDigitalSignature')->twice()->andReturn($opSignature);
-        $tma->shouldReceive('getIsOwner')->once()->andReturn($isOwner);
-        $tma->shouldReceive('getTmDigitalSignature')->twice()->andReturn($tmSignature);
+        $tma->shouldReceive('getOpDigitalSignature')->withNoArgs()->twice()->andReturn($opSignature);
+        $tma->shouldReceive('getIsOwner')->withNoArgs()->once()->andReturn($isOwner);
+        $tma->shouldReceive('getTmDigitalSignature')->withNoArgs()->twice()->andReturn($tmSignature);
         $tma->shouldReceive('getApplication->getLicence->getOrganisation->getType->getId')->with()->once()
             ->andReturn(Organisation::ORG_TYPE_SOLE_TRADER);
 
@@ -213,8 +213,8 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         string $createdOn = '2018-01-01'
     ): DigitalSignature {
         $digitalSignature = m::mock(DigitalSignature::class);
-        $digitalSignature->shouldReceive('getSignatureName')->andReturn($name);
-        $digitalSignature->shouldReceive('getDateOfBirth')->andReturn($dateOfBirth);
+        $digitalSignature->shouldReceive('getSignatureName')->withNoArgs()->andReturn($name);
+        $digitalSignature->shouldReceive('getDateOfBirth')->withNoArgs()->andReturn($dateOfBirth);
         $digitalSignature->shouldReceive('getCreatedOn')->with(true)->andReturn(new DateTime($createdOn));
 
         return $digitalSignature;

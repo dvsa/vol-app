@@ -90,15 +90,15 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         );
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->expects('getId')
+        $licence->expects('getId')->withNoArgs()
             ->andReturn(456);
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->expects('getId')
+        $application->expects('getId')->withNoArgs()
             ->andReturn(123)
-            ->shouldReceive('getLicence')->once()
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn($licence)
-            ->shouldReceive('isNew')->once()
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -175,7 +175,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         );
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->expects('getId')
+        $licence->expects('getId')->withNoArgs()
             ->andReturn(456)
             ->shouldReceive('setTrafficArea')
             ->with(null)
@@ -186,13 +186,13 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnSelf();
 
-        $application->shouldReceive('getId')->twice()
+        $application->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(123)
-            ->shouldReceive('getLicence')->once()
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn($licence)
-            ->shouldReceive('isNew')->once()
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getVehicleType')->once()
+            ->shouldReceive('getVehicleType')->withNoArgs()->once()
             ->andReturn(new RefData(RefData::APP_VEHICLE_TYPE_LGV));
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -365,18 +365,18 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
             ->andThrow($expectedException);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->expects('getId')
+        $licence->expects('getId')->withNoArgs()
             ->andReturn(456)
             ->shouldReceive('setTrafficArea')
             ->never()
             ->shouldReceive('setEnforcementArea')
             ->never();
 
-        $application->shouldReceive('getLicence')->once()
+        $application->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn($licence)
-            ->shouldReceive('isNew')->once()
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getVehicleType')->once()
+            ->shouldReceive('getVehicleType')->withNoArgs()->once()
             ->andReturn(new RefData(RefData::APP_VEHICLE_TYPE_LGV));
 
         $this->repoMap['Application']->expects('fetchUsingId')

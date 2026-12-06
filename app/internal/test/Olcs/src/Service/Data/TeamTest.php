@@ -61,10 +61,10 @@ final class TeamTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')->twice()
+            ->shouldReceive('getResult')->withNoArgs()->twice()
             ->andReturn($results)
             ->getMock();
 
@@ -82,7 +82,7 @@ final class TeamTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();

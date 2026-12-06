@@ -56,7 +56,7 @@ final class ApplicationPathTest extends QueryHandlerTestCase
             ->andReturn($applicationStepEntities);
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->expects('getActiveApplicationPath')
+        $irhpApplicationEntity->expects('getActiveApplicationPath')->withNoArgs()
             ->andReturn($applicationPathEntity);
 
         $this->repoMap['IrhpApplication']->expects('fetchUsingId')
@@ -65,7 +65,7 @@ final class ApplicationPathTest extends QueryHandlerTestCase
 
         $formFragment = m::mock(FormFragment::class);
         $formFragmentRepresentation = ['formFragmentRepresentation'];
-        $formFragment->expects('getRepresentation')
+        $formFragment->expects('getRepresentation')->withNoArgs()
             ->andReturn($formFragmentRepresentation);
 
         $this->mockedSmServices['QaFormFragmentGenerator']->shouldReceive('generate')

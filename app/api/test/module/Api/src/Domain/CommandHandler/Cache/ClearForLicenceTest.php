@@ -42,8 +42,8 @@ final class ClearForLicenceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($commandParams);
 
         $mockLicence = m::mock(LicenceEntity::class);
-        $mockLicence->expects('getId')->andReturn($licId);
-        $mockLicence->expects('getLicNo')->andReturn($licNo);
+        $mockLicence->expects('getId')->withNoArgs()->andReturn($licId);
+        $mockLicence->expects('getLicNo')->withNoArgs()->andReturn($licNo);
         $mockLicence = $this->expectedLicenceCacheClear($mockLicence);
 
         $this->repoMap['Licence']->expects('fetchById')->with($licId)->andReturn($mockLicence);

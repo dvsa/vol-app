@@ -72,7 +72,7 @@ final class RadioFieldsetPopulatorTest extends MockeryTestCase
             ->once();
 
         $radioFactory = m::mock(RadioFactory::class);
-        $radioFactory->shouldReceive('create')
+        $radioFactory->shouldReceive('create')->with('qaElement')
             ->once()
             ->andReturn($radio);
 

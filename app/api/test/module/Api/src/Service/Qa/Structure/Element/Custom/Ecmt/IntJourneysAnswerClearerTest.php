@@ -28,7 +28,7 @@ final class IntJourneysAnswerClearerTest extends MockeryTestCase
             ->ordered();
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->expects('getQaEntity')
+        $qaContext->expects('getQaEntity')->withNoArgs()
             ->andReturn($irhpApplication);
 
         $irhpApplicationRepo = m::mock(IrhpApplicationRepository::class);

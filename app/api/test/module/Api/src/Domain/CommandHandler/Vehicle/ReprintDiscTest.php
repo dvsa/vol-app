@@ -67,14 +67,14 @@ final class ReprintDiscTest extends AbstractCommandHandlerTestCase
         /** @var LicenceVehicle $licenceVehicle1 */
         $licenceVehicle1 = m::mock(LicenceVehicle::class)->makePartial();
         $licenceVehicle1->setId(111);
-        $licenceVehicle1->expects('getActiveDisc')->andReturn(null);
+        $licenceVehicle1->expects('getActiveDisc')->withNoArgs()->andReturn(null);
         /** @var LicenceVehicle $licenceVehicle2 */
         $licenceVehicle2 = m::mock(LicenceVehicle::class)->makePartial();
-        $licenceVehicle2->expects('getActiveDisc')->andReturn($disc1);
+        $licenceVehicle2->expects('getActiveDisc')->withNoArgs()->andReturn($disc1);
         $licenceVehicle2->setId(222);
         /** @var LicenceVehicle $licenceVehicle3 */
         $licenceVehicle3 = m::mock(LicenceVehicle::class)->makePartial();
-        $licenceVehicle3->expects('getActiveDisc')->andReturn($disc2);
+        $licenceVehicle3->expects('getActiveDisc')->withNoArgs()->andReturn($disc2);
         $licenceVehicle3->setId(333);
 
         $this->repoMap['LicenceVehicle']->expects('fetchByIds')

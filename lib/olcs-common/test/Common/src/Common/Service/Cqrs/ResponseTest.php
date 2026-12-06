@@ -32,13 +32,13 @@ final class ResponseTest extends MockeryTestCase
         $expectBody = json_encode($expectResult);
 
         $this->mockHttpResp
-            ->shouldReceive('isClientError')->once()->andReturn('unit_IsCliErr')
-            ->shouldReceive('isServerError')->once()->andReturn('unit_isSrvError')
-            ->shouldReceive('isNotFound')->once()->andReturn('unit_IsNotFnd')
-            ->shouldReceive('isSuccess')->once()->andReturn('unit_isOk')
-            ->shouldReceive('getStatusCode')->times(2)->andReturn('unit_Code')
-            ->shouldReceive('getBody')->times(2)->andReturn($expectBody)
-            ->shouldReceive('getReasonPhrase')->once()->andReturn('unit_Phrase');
+            ->shouldReceive('isClientError')->withNoArgs()->once()->andReturn('unit_IsCliErr')
+            ->shouldReceive('isServerError')->withNoArgs()->once()->andReturn('unit_isSrvError')
+            ->shouldReceive('isNotFound')->withNoArgs()->once()->andReturn('unit_IsNotFnd')
+            ->shouldReceive('isSuccess')->withNoArgs()->once()->andReturn('unit_isOk')
+            ->shouldReceive('getStatusCode')->withNoArgs()->times(2)->andReturn('unit_Code')
+            ->shouldReceive('getBody')->withNoArgs()->times(2)->andReturn($expectBody)
+            ->shouldReceive('getReasonPhrase')->withNoArgs()->once()->andReturn('unit_Phrase');
 
         $this->assertEquals('unit_IsCliErr', $this->sut->isClientError());
         $this->assertEquals('unit_isSrvError', $this->sut->isServerError());
@@ -63,7 +63,7 @@ Response = unit_Result', (string)$this->sut);
     public function testGetResult($body, $expect): void
     {
         $this->mockHttpResp
-            ->shouldReceive('getBody')->once()->andReturn($body);
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn($body);
 
         $this->assertSame($expect, $this->sut->getResult());
     }
@@ -87,7 +87,7 @@ Response = unit_Result', (string)$this->sut);
 
     public function testIsForbidden(): void
     {
-        $this->mockHttpResp->shouldReceive('getStatusCode')->andReturn(403)->once()->getMock();
+        $this->mockHttpResp->shouldReceive('getStatusCode')->withNoArgs()->andReturn(403)->once()->getMock();
         $this->assertTrue($this->sut->isForbidden());
     }
 }

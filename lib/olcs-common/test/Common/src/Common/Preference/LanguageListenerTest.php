@@ -58,7 +58,7 @@ final class LanguageListenerTest extends MockeryTestCase
         $request = m::mock();
 
         $e = m::mock(MvcEvent::class);
-        $e->expects('getRequest')
+        $e->expects('getRequest')->withNoArgs()
             ->andReturn($request);
 
         $this->sut->onRoute($e);
@@ -72,10 +72,10 @@ final class LanguageListenerTest extends MockeryTestCase
             ->andReturn(null);
 
         $e = m::mock(MvcEvent::class);
-        $e->expects('getRequest')
+        $e->expects('getRequest')->withNoArgs()
             ->andReturn($request);
 
-        $this->languagePref->shouldReceive('getPreference')
+        $this->languagePref->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('en');
 
@@ -94,13 +94,13 @@ final class LanguageListenerTest extends MockeryTestCase
             ->andReturn('cy');
 
         $e = m::mock(MvcEvent::class);
-        $e->expects('getRequest')
+        $e->expects('getRequest')->withNoArgs()
             ->andReturn($request);
 
-        $this->languagePref->shouldReceive('setPreference')
+        $this->languagePref->shouldReceive('setPreference')->with('cy')
             ->once()
             ->andReturn('cy')
-            ->shouldReceive('getPreference')
+            ->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('cy');
 
@@ -119,13 +119,13 @@ final class LanguageListenerTest extends MockeryTestCase
             ->andReturn('cy');
 
         $e = m::mock(MvcEvent::class);
-        $e->expects('getRequest')
+        $e->expects('getRequest')->withNoArgs()
             ->andReturn($request);
 
-        $this->languagePref->shouldReceive('setPreference')
+        $this->languagePref->shouldReceive('setPreference')->with('cy')
             ->once()
             ->andThrow('\Exception')
-            ->shouldReceive('getPreference')
+            ->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('cy');
 

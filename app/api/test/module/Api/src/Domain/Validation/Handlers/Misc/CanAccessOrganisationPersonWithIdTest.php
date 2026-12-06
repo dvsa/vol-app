@@ -39,7 +39,7 @@ final class CanAccessOrganisationPersonWithIdTest extends AbstractHandlerTestCas
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->andReturn(111);
+        $dto->expects('getId')->withNoArgs()->andReturn(111);
 
         $this->setIsValid('canAccessOrganisationPerson', [111], $canAccess);
 

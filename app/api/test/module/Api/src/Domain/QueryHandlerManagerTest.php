@@ -41,10 +41,10 @@ final class QueryHandlerManagerTest extends MockeryTestCase
     public function testHandleQuery(): void
     {
         $query = m::mock(QueryInterface::class)->makePartial();
-        $query->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
+        $query->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(QueryHandlerInterface::class);
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
         $mockService->expects('handleQuery')->with($query)->andReturn(['response']);
 
         $mockValidator = m::mock(HandlerInterface::class);
@@ -59,13 +59,13 @@ final class QueryHandlerManagerTest extends MockeryTestCase
     public function testHandleQueryReturningEntity(): void
     {
         $query = m::mock(QueryInterface::class)->makePartial();
-        $query->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
+        $query->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn(['foo' => 'bar']);
 
         $response = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
         $response->shouldReceive('serialize')->with()->once()->andReturn(['response']);
 
         $mockService = m::mock(QueryHandlerInterface::class);
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
         $mockService->expects('handleQuery')->with($query)->andReturn($response);
 
         $mockValidator = m::mock(HandlerInterface::class);
@@ -82,10 +82,10 @@ final class QueryHandlerManagerTest extends MockeryTestCase
         $this->expectException(ForbiddenException::class);
 
         $query = m::mock(QueryInterface::class)->makePartial();
-        $query->shouldReceive('getArrayCopy')->twice()->andReturn(['foo' => 'bar']);
+        $query->shouldReceive('getArrayCopy')->withNoArgs()->twice()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(QueryHandlerInterface::class);
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
         $mockService->shouldReceive('handleQuery')->never();
 
         $mockValidator = m::mock(HandlerInterface::class);

@@ -44,7 +44,7 @@ final class ViewControllerTest extends MockeryTestCase
         );
 
         $urlPlugin = $this->mockPluginManager->get('url');
-        $urlPlugin->expects('fromRoute')->andReturn('foo');
+        $urlPlugin->expects('fromRoute')->with('search')->andReturn('foo');
 
         $this->mockIsGrantedPlgn = m::mock(IsGranted::class);
         $this->mockPluginManager
@@ -97,10 +97,10 @@ final class ViewControllerTest extends MockeryTestCase
 
         //  mock plugins
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->expects('isClientError')->andReturn(false);
-        $mockQueryHandler->expects('isServerError')->andReturn(false);
-        $mockQueryHandler->expects('isOk')->andReturn(true);
-        $mockQueryHandler->expects('getResult')->andReturn($mockResult);
+        $mockQueryHandler->expects('isClientError')->withNoArgs()->andReturn(false);
+        $mockQueryHandler->expects('isServerError')->withNoArgs()->andReturn(false);
+        $mockQueryHandler->expects('isOk')->withNoArgs()->andReturn(true);
+        $mockQueryHandler->expects('getResult')->withNoArgs()->andReturn($mockResult);
 
         $mockParams = $this->mockPluginManager->get('params');
         $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
@@ -194,10 +194,10 @@ final class ViewControllerTest extends MockeryTestCase
 
         //  mock plugins
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->expects('isClientError')->andReturn(false);
-        $mockQueryHandler->expects('isServerError')->andReturn(false);
-        $mockQueryHandler->expects('isOk')->andReturn(true);
-        $mockQueryHandler->expects('getResult')->andReturn($mockResult);
+        $mockQueryHandler->expects('isClientError')->withNoArgs()->andReturn(false);
+        $mockQueryHandler->expects('isServerError')->withNoArgs()->andReturn(false);
+        $mockQueryHandler->expects('isOk')->withNoArgs()->andReturn(true);
+        $mockQueryHandler->expects('getResult')->withNoArgs()->andReturn($mockResult);
 
         $mockParams = $this->mockPluginManager->get('params');
         $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
@@ -274,10 +274,10 @@ final class ViewControllerTest extends MockeryTestCase
 
         //  mock plugins
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->expects('isClientError')->andReturn(false);
-        $mockQueryHandler->expects('isServerError')->andReturn(false);
-        $mockQueryHandler->expects('isOk')->andReturn(true);
-        $mockQueryHandler->expects('getResult')->andReturn($mockResult);
+        $mockQueryHandler->expects('isClientError')->withNoArgs()->andReturn(false);
+        $mockQueryHandler->expects('isServerError')->withNoArgs()->andReturn(false);
+        $mockQueryHandler->expects('isOk')->withNoArgs()->andReturn(true);
+        $mockQueryHandler->expects('getResult')->withNoArgs()->andReturn($mockResult);
 
         $mockParams = $this->mockPluginManager->get('params');
         $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
@@ -389,10 +389,10 @@ final class ViewControllerTest extends MockeryTestCase
 
         //  mock plugins
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->expects('isClientError')->andReturn(false);
-        $mockQueryHandler->expects('isServerError')->andReturn(false);
-        $mockQueryHandler->expects('isOk')->andReturn(true);
-        $mockQueryHandler->expects('getResult')->andReturn($mockResult);
+        $mockQueryHandler->expects('isClientError')->withNoArgs()->andReturn(false);
+        $mockQueryHandler->expects('isServerError')->withNoArgs()->andReturn(false);
+        $mockQueryHandler->expects('isOk')->withNoArgs()->andReturn(true);
+        $mockQueryHandler->expects('getResult')->withNoArgs()->andReturn($mockResult);
 
         $mockParams = $this->mockPluginManager->get('params');
         $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);

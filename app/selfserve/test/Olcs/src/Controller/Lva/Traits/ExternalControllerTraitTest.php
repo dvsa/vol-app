@@ -32,7 +32,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithViewModelReturnsViewModel(): void
     {
-        $this->sut->expects('attachCurrentMessages');
+        $this->sut->expects('attachCurrentMessages')->withNoArgs();
 
         $view = new \Laminas\View\Model\ViewModel();
 
@@ -44,18 +44,18 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithNormalRequest(): void
     {
-        $this->sut->expects('attachCurrentMessages')
-            ->shouldReceive('getRequest')->once()
+        $this->sut->expects('attachCurrentMessages')->withNoArgs()
+            ->shouldReceive('getRequest')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
-                ->expects('isXmlHttpRequest')
+                ->expects('isXmlHttpRequest')->withNoArgs()
                 ->andReturn(false)
                 ->getMock()
             )
             ->shouldReceive('handleQuery')
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getResult')
+                ->shouldReceive('getResult')->withNoArgs()
                 ->andReturn(
                     [
                         'inForceDate' => '01/01/2015',
@@ -68,7 +68,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicenceId')
+            ->shouldReceive('getLicenceId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
@@ -98,18 +98,18 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithXmlHttpRequest(): void
     {
-        $this->sut->expects('attachCurrentMessages')
-            ->shouldReceive('getRequest')->once()
+        $this->sut->expects('attachCurrentMessages')->withNoArgs()
+            ->shouldReceive('getRequest')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
-                ->expects('isXmlHttpRequest')
+                ->expects('isXmlHttpRequest')->withNoArgs()
                 ->andReturn(true)
                 ->getMock()
             )
             ->shouldReceive('handleQuery')
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getResult')
+                    ->shouldReceive('getResult')->withNoArgs()
                     ->andReturn(
                         [
                             'inForceDate' => '01/01/2015',
@@ -122,7 +122,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicenceId')
+            ->shouldReceive('getLicenceId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();

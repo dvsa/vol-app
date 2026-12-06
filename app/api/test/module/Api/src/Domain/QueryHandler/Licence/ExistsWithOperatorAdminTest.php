@@ -45,10 +45,10 @@ final class ExistsWithOperatorAdminTest extends QueryHandlerTestCase
         $query = Query::create(['licNo' => $licNo]);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->expects('hasOperatorAdmin')->andReturn($isOperatorAdmin);
+        $organisation->expects('hasOperatorAdmin')->withNoArgs()->andReturn($isOperatorAdmin);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
 
         $this->repoMap['Licence']->expects('fetchByLicNoWithoutAdditionalData')->with($licNo)->andReturn($licence);
 

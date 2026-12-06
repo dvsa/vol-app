@@ -28,7 +28,7 @@ final class DocumentListTest extends QueryHandlerTestCase
         $query = Qry::create(['format' => 'FOO', 'application' => 1, 'hideUnsubmittedApplicationDocs' => 'Y']);
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();
@@ -72,7 +72,7 @@ final class DocumentListTest extends QueryHandlerTestCase
         $query = Qry::create(['format' => 'FOO']);
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();

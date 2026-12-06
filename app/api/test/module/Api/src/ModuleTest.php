@@ -60,7 +60,7 @@ final class ModuleTest extends MockeryTestCase
             );
 
         $mockEm = m::mock();
-        $mockEm->expects('getSharedManager')->andReturn($mockShm);
+        $mockEm->expects('getSharedManager')->withNoArgs()->andReturn($mockShm);
 
         $mockPvl = m::mock();
         $mockPvl->shouldReceive('attach')->with($mockEm, 1)->once();
@@ -78,11 +78,11 @@ final class ModuleTest extends MockeryTestCase
         $mockSm->expects('get')->with('config')->andReturn([]);
 
         $mockApp = m::mock(Application::class);
-        $mockApp->shouldReceive('getServiceManager')->twice()->andReturn($mockSm);
-        $mockApp->expects('getEventManager')->andReturn($mockEm);
+        $mockApp->shouldReceive('getServiceManager')->withNoArgs()->twice()->andReturn($mockSm);
+        $mockApp->expects('getEventManager')->withNoArgs()->andReturn($mockEm);
 
         $mockEvent = m::mock(Event::class);
-        $mockEvent->shouldReceive('getApplication')->times(3)->andReturn($mockApp);
+        $mockEvent->shouldReceive('getApplication')->withNoArgs()->times(3)->andReturn($mockApp);
 
         $this->sut->onBootstrap($mockEvent);
     }

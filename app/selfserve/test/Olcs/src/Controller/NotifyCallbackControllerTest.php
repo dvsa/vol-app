@@ -79,7 +79,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     private function apiResponse(bool $ok)
     {
         $response = m::mock(CqrsResponse::class);
-        $response->shouldReceive('isOk')->once()->andReturn($ok);
+        $response->shouldReceive('isOk')->withNoArgs()->once()->andReturn($ok);
 
         return $response;
     }

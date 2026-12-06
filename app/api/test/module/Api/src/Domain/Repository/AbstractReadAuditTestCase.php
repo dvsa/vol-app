@@ -41,7 +41,7 @@ abstract class AbstractReadAuditTestCase extends RepositoryTestCase
     {
         $query = m::mock(Query::class);
         $query->expects('setParameter')->with('oldestDate', '2015-01-01');
-        $query->expects('execute')->andReturn(10);
+        $query->expects('execute')->withNoArgs()->andReturn(10);
 
         $this->em->expects('createQuery')
             ->with('DELETE FROM ' . $entityClass . ' e WHERE e.createdOn <= :oldestDate')

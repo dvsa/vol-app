@@ -58,7 +58,7 @@ final class SendEcmtShortTermAutomaticallyWithdrawnTest extends AbstractPermitTe
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->contactDetails->shouldReceive('getEmailAddress')->once()->withNoArgs()->andReturn($this->userEmail);
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(false);
@@ -107,7 +107,7 @@ final class SendEcmtShortTermAutomaticallyWithdrawnTest extends AbstractPermitTe
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(true);
         $this->userEntity->shouldReceive('getContactDetails')->never();

@@ -52,7 +52,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $command = SendResponseCmd::create(['id' => $erruId]);
 
         $xmlFile = m::mock(File::class);
-        $xmlFile->shouldReceive('getContent')->once()->andReturn($xml);
+        $xmlFile->shouldReceive('getContent')->withNoArgs()->once()->andReturn($xml);
 
         $this->mockedSmServices['FileUploader']
             ->shouldReceive('download')
@@ -61,11 +61,11 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
             ->andReturn($xmlFile);
 
         $case = m::mock(Cases::class);
-        $case->expects('hasErruRequestedPenalties')->andReturnTrue();
+        $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
-        $erruRequest->shouldReceive('getId')->once()->andReturn($erruId);
+        $erruRequest->shouldReceive('getId')->withNoArgs()->once()->andReturn($erruId);
         $erruRequest->shouldReceive('getResponseDocument->getIdentifier')->once()->andReturn($xmlIdentifier);
         $erruRequest
             ->shouldReceive('setMsiType')
@@ -113,7 +113,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $command = SendResponseCmd::create(['id' => $erruId]);
 
         $xmlFile = m::mock(File::class);
-        $xmlFile->shouldReceive('getContent')->once()->andReturn($xml);
+        $xmlFile->shouldReceive('getContent')->withNoArgs()->once()->andReturn($xml);
 
         $this->mockedSmServices['FileUploader']
             ->shouldReceive('download')
@@ -122,7 +122,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
             ->andReturn($xmlFile);
 
         $case = m::mock(Cases::class);
-        $case->expects('hasErruRequestedPenalties')->andReturnTrue();
+        $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
@@ -161,7 +161,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $command = SendResponseCmd::create(['id' => $erruId]);
 
         $xmlFile = m::mock(File::class);
-        $xmlFile->shouldReceive('getContent')->once()->andReturn($xml);
+        $xmlFile->shouldReceive('getContent')->withNoArgs()->once()->andReturn($xml);
 
         $this->mockedSmServices['FileUploader']
             ->shouldReceive('download')
@@ -170,7 +170,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
             ->andReturn($xmlFile);
 
         $case = m::mock(Cases::class);
-        $case->expects('hasErruRequestedPenalties')->andReturnTrue();
+        $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
@@ -203,7 +203,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $command = SendResponseCmd::create(['id' => $erruId]);
 
         $case = m::mock(Cases::class);
-        $case->expects('hasErruRequestedPenalties')->andReturnFalse();
+        $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnFalse();
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);

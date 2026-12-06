@@ -53,7 +53,7 @@ final class UpdatePreviousConvictionsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setConvictionsConfirmation')
             ->with('Y')
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(627)
             ->once()
             ->getMock();

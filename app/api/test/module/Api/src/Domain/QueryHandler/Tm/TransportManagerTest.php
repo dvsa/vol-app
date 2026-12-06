@@ -74,14 +74,14 @@ final class TransportManagerTest extends QueryHandlerTestCase
         $query = Query::create(['id' => $tmId]);
 
         $mock = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('getUsers')->twice()
+            ->shouldReceive('getUsers')->withNoArgs()->twice()
             ->andReturn([1,2,3])
-            ->shouldReceive('getMergeToTransportManager')->once()
+            ->shouldReceive('getMergeToTransportManager')->withNoArgs()->once()
             ->andReturn(null)
             ->shouldReceive('serialize')->with($bundle)
             ->once()
             ->andReturn(['foo'])
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($tmId)
             ->getMock();
 

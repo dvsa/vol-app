@@ -118,7 +118,7 @@ final class HttpClientTest extends TestCase
     public function testGatewayTokenProviderOverlaysAuthorizationHeader(): void
     {
         $tokenProvider = m::mock(GatewayTokenProviderInterface::class);
-        $tokenProvider->expects('getToken')->andReturn('an-entra-jwt');
+        $tokenProvider->expects('getToken')->withNoArgs()->andReturn('an-entra-jwt');
 
         $this->sut = new HttpClient(
             $this->setUpMockClient(),
@@ -141,7 +141,7 @@ final class HttpClientTest extends TestCase
     public function testGatewayTokenProviderConsultedPerRequest(): void
     {
         $tokenProvider = m::mock(GatewayTokenProviderInterface::class);
-        $tokenProvider->shouldReceive('getToken')->twice()->andReturn('jwt-1', 'jwt-2');
+        $tokenProvider->shouldReceive('getToken')->withNoArgs()->twice()->andReturn('jwt-1', 'jwt-2');
 
         $this->sut = new HttpClient(
             $this->setUpMockClient(),

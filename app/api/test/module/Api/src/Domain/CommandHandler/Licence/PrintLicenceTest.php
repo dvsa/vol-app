@@ -42,9 +42,9 @@ final class PrintLicenceTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity | m\MockInterface $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('isGoods')->twice()->andReturn($isGoods);
-        $licence->shouldReceive('isSpecialRestricted')->andReturn($isSpecialRestricted);
-        $licence->expects('getNiFlag')->andReturn($niFlag);
+        $licence->shouldReceive('isGoods')->withNoArgs()->twice()->andReturn($isGoods);
+        $licence->shouldReceive('isSpecialRestricted')->withNoArgs()->andReturn($isSpecialRestricted);
+        $licence->expects('getNiFlag')->withNoArgs()->andReturn($niFlag);
         $licence->setVehicleType(new RefData($vehicleType));
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -188,9 +188,9 @@ final class PrintLicenceTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity | m\MockInterface $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('isGoods')->twice()->andReturn(false);
-        $licence->shouldReceive('isSpecialRestricted')->twice()->andReturn(true);
-        $licence->expects('getNiFlag')->andReturn('Y');
+        $licence->shouldReceive('isGoods')->withNoArgs()->twice()->andReturn(false);
+        $licence->shouldReceive('isSpecialRestricted')->withNoArgs()->twice()->andReturn(true);
+        $licence->expects('getNiFlag')->withNoArgs()->andReturn('Y');
         $licence->setVehicleType(new RefData(RefData::APP_VEHICLE_TYPE_PSV));
 
         $this->repoMap['Licence']->expects('fetchUsingId')

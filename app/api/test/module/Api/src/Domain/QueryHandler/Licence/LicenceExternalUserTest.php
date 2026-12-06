@@ -60,27 +60,27 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
         $licence->expects('serialize')
             ->andReturn(['foo' => 'bar']);
 
-        $licence->shouldReceive('getNiFlag')
+        $licence->shouldReceive('getNiFlag')->withNoArgs()
             ->once()
             ->andReturn('N');
 
-        $licence->expects('getOrganisation')
+        $licence->expects('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock(Organisation::class)
-                    ->shouldReceive('isMlh')
+                    ->shouldReceive('isMlh')->withNoArgs()
                     ->once()
                     ->andReturn(true)
                     ->getMock()
             );
 
-        $licence->shouldReceive('isSpecialRestricted')
+        $licence->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->once()
             ->andReturn(false);
 
         $licence->shouldReceive('getStatus->getId')
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
 
-        $licence->shouldReceive('hasQueuedRevocation')
+        $licence->shouldReceive('hasQueuedRevocation')->withNoArgs()
             ->once()
             ->andReturn($hasQueuedRevocation);
 

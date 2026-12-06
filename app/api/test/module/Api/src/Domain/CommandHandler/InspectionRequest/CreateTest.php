@@ -107,13 +107,13 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->with($applicationId)
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($applicationId)
                 ->once()
-                ->shouldReceive('getLicence')
+                ->shouldReceive('getLicence')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
                     ->getMock()
@@ -195,7 +195,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($licenceId)
                 ->once()
                 ->getMock()

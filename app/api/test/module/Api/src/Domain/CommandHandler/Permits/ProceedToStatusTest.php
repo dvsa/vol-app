@@ -47,14 +47,14 @@ final class ProceedToStatusTest extends AbstractCommandHandlerTestCase
         $command = ProceedToStatusCmd::create($cmdData);
 
         $p1 = m::mock(PermitWindowEntity::class);
-        $p1->expects('getId')
+        $p1->expects('getId')->withNoArgs()
             ->andReturn($p1Id)
             ->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_AWAITING_PRINTING])
             ->once();
 
         $p2 = m::mock(PermitWindowEntity::class);
-        $p2->expects('getId')
+        $p2->expects('getId')->withNoArgs()
             ->andReturn($p2Id)
             ->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_AWAITING_PRINTING])

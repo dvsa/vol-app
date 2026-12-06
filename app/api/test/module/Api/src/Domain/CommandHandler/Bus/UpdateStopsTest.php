@@ -45,9 +45,9 @@ final class UpdateStopsTest extends AbstractCommandHandlerTestCase
 
         /** @var BusEntity $busReg */
         $busReg = m::mock(BusEntity::class);
-        $busReg->shouldReceive('updateStops')
+        $busReg->shouldReceive('updateStops')->with(null, null, null, null, null, null, null, null, null)
             ->once()
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
         $this->repoMap['Bus']->expects('fetchUsingId')

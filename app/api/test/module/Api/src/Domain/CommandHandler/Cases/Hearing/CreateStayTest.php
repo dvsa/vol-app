@@ -49,10 +49,10 @@ final class CreateStayTest extends AbstractCommandHandlerTestCase
     {
         $mockAppeal = m::mock(AppealEntity::class);
         $mockCase = m::mock(CasesEntity::class)->makePartial();
-        $mockCase->expects('getAppeal')
+        $mockCase->expects('getAppeal')->withNoArgs()
             ->andReturn($mockAppeal);
 
-        $mockCase->expects('getStays')
+        $mockCase->expects('getStays')->withNoArgs()
             ->andReturn(new ArrayCollection([]));
 
         $this->references = [
@@ -101,7 +101,7 @@ final class CreateStayTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandNoExistingAppeal(): void
     {
         $mockCase = m::mock(CasesEntity::class)->makePartial();
-        $mockCase->expects('getAppeal')
+        $mockCase->expects('getAppeal')->withNoArgs()
             ->andReturn(null);
 
         $this->references = [
@@ -137,7 +137,7 @@ final class CreateStayTest extends AbstractCommandHandlerTestCase
         $mockCase = m::mock(CasesEntity::class)->makePartial();
         $mockCase->expects('hasStayType')->andReturn(true);
 
-        $mockCase->expects('getAppeal')
+        $mockCase->expects('getAppeal')->withNoArgs()
             ->andReturn($mockAppeal);
 
         $this->references = [

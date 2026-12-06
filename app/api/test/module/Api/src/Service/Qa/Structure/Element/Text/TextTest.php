@@ -36,11 +36,11 @@ final class TextTest extends MockeryTestCase
         $this->value = '123';
 
         $this->hintTranslateableText = m::mock(TranslateableText::class);
-        $this->hintTranslateableText->shouldReceive('getRepresentation')
+        $this->hintTranslateableText->shouldReceive('getRepresentation')->withNoArgs()
             ->andReturn($this->hintTranslateableTextRepresentation);
 
         $this->labelTranslateableText = m::mock(TranslateableText::class);
-        $this->labelTranslateableText->shouldReceive('getRepresentation')
+        $this->labelTranslateableText->shouldReceive('getRepresentation')->withNoArgs()
             ->andReturn($this->labelTranslateableTextRepresentation);
     }
 

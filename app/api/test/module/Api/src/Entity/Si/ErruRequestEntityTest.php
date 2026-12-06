@@ -94,7 +94,7 @@ final class ErruRequestEntityTest extends EntityTester
     public function testCanModify(string $msiStatus, bool $isNew): void
     {
         $msiType = m::mock(RefData::class);
-        $msiType->shouldReceive('getId')->once()->andReturn($msiStatus);
+        $msiType->shouldReceive('getId')->withNoArgs()->once()->andReturn($msiStatus);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setMsiType($msiType);

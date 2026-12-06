@@ -121,7 +121,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
             0
         )->andReturn(true);
 
-        $this->sut->shouldReceive('closeAjax')->once()->andReturn('RESPONSE');
+        $this->sut->shouldReceive('closeAjax')->withNoArgs()->once()->andReturn('RESPONSE');
 
         $this->assertSame('RESPONSE', $this->sut->indexAction());
     }
@@ -410,7 +410,8 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(true);
 
-        $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')->once();
+        $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')
+            ->with('The disqualification details have been changed')->once();
 
         $this->sut->saveDisqualification($formData, null, 642, null);
     }
@@ -446,7 +447,8 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(true);
 
-        $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')->once();
+        $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')
+            ->with('The disqualification details have been changed')->once();
 
         $this->sut->saveDisqualification($formData, null, null, 634);
     }
@@ -483,7 +485,8 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(true);
 
-        $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')->once();
+        $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')
+            ->with('The disqualification details have been changed')->once();
 
         $this->sut->saveDisqualification($formData, 12, 642, null);
     }

@@ -81,7 +81,7 @@ final class ApplicationOperatingCentreTest extends RepositoryTestCase
         $this->sut->initService($this->repositoryServiceManagerReturningLocRepo());
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn(['foo' => 'bar']);
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn(['foo' => 'bar']);
 
         $this->assertSame(['foo' => 'bar'], $this->sut->fetchByApplicationIdForOperatingCentres(111));
 
@@ -104,7 +104,7 @@ final class ApplicationOperatingCentreTest extends RepositoryTestCase
         $this->sut->initService($this->repositoryServiceManagerReturningLocRepo());
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn(['foo' => 'bar']);
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn(['foo' => 'bar']);
 
         $result = $this->sut->fetchByApplicationIdForOperatingCentres(
             111,
@@ -188,7 +188,7 @@ final class ApplicationOperatingCentreTest extends RepositoryTestCase
     private function repositoryServiceManagerReturningLocRepo(): RepositoryServiceManager
     {
         $locRepo = m::mock();
-        $locRepo->expects('maybeRemoveAdrColumn')->andReturn(['foo' => 'bar']);
+        $locRepo->expects('maybeRemoveAdrColumn')->with(['foo' => 'bar'])->andReturn(['foo' => 'bar']);
 
         $serviceManager = m::mock(RepositoryServiceManager::class);
         $serviceManager->expects('get')->with('LicenceOperatingCentre')->andReturn($locRepo);

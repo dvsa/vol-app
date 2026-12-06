@@ -91,7 +91,7 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->expects('getAdminOrganisationUsers')
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()
             ->andReturn([$orgUser1, $orgUser2]);
         $organisation->shouldReceive('getName')->times($times)->withNoArgs()->andReturn($orgName);
 
@@ -168,8 +168,8 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
 
         $organisation = m::mock(Organisation::class)->makePartial();
         $organisation->setId(55);
-        $organisation->expects('getAdminOrganisationUsers')->andReturn([$orgUser]);
-        $organisation->expects('getName')->andReturn('org');
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn([$orgUser]);
+        $organisation->expects('getName')->withNoArgs()->andReturn('org');
 
         $licence = $this->references[Licence::class][111];
         $licence->setOrganisation($organisation);
@@ -244,7 +244,7 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->expects('getAdminOrganisationUsers')
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()
             ->andReturn([$orgUser1, $orgUser2]);
 
         $this->references[Licence::class][111]->setOrganisation($organisation);

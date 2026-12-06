@@ -32,11 +32,11 @@ final class ByApplicationToLicenceTest extends QueryHandlerTestCase
         );
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('getId')->once()->andReturn(2);
+        $mockLicence->shouldReceive('getId')->withNoArgs()->once()->andReturn(2);
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getLicence')->once()->andReturn($mockLicence);
+        $mockApplication->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLicence);
 
-        $this->repoMap[Repository\Application::class]->expects('fetchById')->andReturn($mockApplication);
+        $this->repoMap[Repository\Application::class]->expects('fetchById')->with(1)->andReturn($mockApplication);
 
         $this->queryHandler->shouldReceive('handleQuery')
                            ->with(m::on(function ($argument) {

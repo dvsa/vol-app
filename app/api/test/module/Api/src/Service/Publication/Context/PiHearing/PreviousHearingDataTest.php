@@ -39,7 +39,7 @@ Test the previous hearing date filter')]
         $publication->shouldReceive('getPi->getId')->once()->andReturn($pi);
 
         $piHearingResult = m::mock();
-        $piHearingResult->shouldReceive('serialize')
+        $piHearingResult->shouldReceive('serialize')->withNoArgs()
             ->andReturn(['hearingDate' => $previousAdjournedDate])
             ->once()
             ->getMock();

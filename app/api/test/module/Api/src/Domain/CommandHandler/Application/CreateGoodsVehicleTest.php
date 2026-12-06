@@ -50,7 +50,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class);
 
-        $application->expects('getRemainingSpaces')
+        $application->expects('getRemainingSpaces')->withNoArgs()
             ->andReturn(0);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -84,7 +84,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $mockApp->setId(self::APP_ID);
         $mockApp->setLicence($licence);
 
-        $mockApp->expects('getRemainingSpaces')->andReturn(1);
+        $mockApp->expects('getRemainingSpaces')->withNoArgs()->andReturn(1);
 
         $this->repoMap['Application']
             ->expects('fetchUsingId')->with($command)->andReturn($mockApp);

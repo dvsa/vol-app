@@ -53,7 +53,7 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
         $reasons->add($mockCommunityLicenceSuspensionReason);
 
         $mockCommunityLicenceSuspension = m::mock()
-            ->shouldReceive('getCommunityLicSuspensionReasons')
+            ->shouldReceive('getCommunityLicSuspensionReasons')->withNoArgs()
             ->andReturn($reasons)
             ->once()
             ->getMock();
@@ -65,10 +65,10 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[CommunityLic::STATUS_ACTIVE])
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getCommunityLicSuspensions')
+            ->shouldReceive('getCommunityLicSuspensions')->withNoArgs()
             ->andReturn($communityLicenceSuspensions)
             ->once()
             ->getMock();

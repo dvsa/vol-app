@@ -53,7 +53,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application = $this->createMockApplication(Application::VARIATION_TYPE_DIRECTOR_CHANGE);
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons();
         $application
-            ->expects('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')->withNoArgs()
             ->andReturn($applicationOrganisationPersons);
 
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
@@ -66,7 +66,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
 
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->expects('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')->withNoArgs()
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->expects('handleCommand');
@@ -84,7 +84,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
 
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->expects('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')->withNoArgs()
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->shouldReceive('handleCommand')
@@ -112,7 +112,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application->getLicence()->getOrganisation()->setType(new RefData($organisationType));
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->expects('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')->withNoArgs()
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->shouldReceive('handleCommand')
@@ -145,7 +145,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application = $this->createMockApplication(Application::VARIATION_TYPE_DIRECTOR_CHANGE);
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->expects('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')->withNoArgs()
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->shouldReceive('handleCommand')
@@ -174,7 +174,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application->getLicence()->getOrganisation()->setType(new RefData($organisationType));
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->expects('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')->withNoArgs()
             ->andReturn($applicationOrganisationPersons);
 
         $this->commandHandler->shouldReceive('handleCommand')
@@ -216,7 +216,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $application->setPrevConviction($previousConvictionAnswer);
         $applicationOrganisationPersons = $this->createMockApplicationOrganisationPersons(['A']);
         $application
-            ->expects('getApplicationOrganisationPersonsAdded')
+            ->expects('getApplicationOrganisationPersonsAdded')->withNoArgs()
             ->andReturn($applicationOrganisationPersons);
 
         foreach ($financialAnswers as $financialQuestion => $financialAnswer) {

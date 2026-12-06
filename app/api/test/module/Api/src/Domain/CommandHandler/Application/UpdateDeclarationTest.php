@@ -220,7 +220,7 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         $application = $this->getApplication($command);
 
         // Expectations
-        $application->shouldReceive('isVariation')
+        $application->shouldReceive('isVariation')->withNoArgs()
             ->once()
             ->andReturn(true)
             ->getMock();

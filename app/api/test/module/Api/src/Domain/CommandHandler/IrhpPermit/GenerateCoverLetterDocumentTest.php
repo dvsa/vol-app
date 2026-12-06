@@ -49,25 +49,25 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
         );
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getId')->twice()->andReturn($licenceId);
+        $licence->expects('getId')->withNoArgs()->twice()->andReturn($licenceId);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->expects('getLicence')->andReturn($licence);
-        $irhpApplication->expects('getId')->andReturn($irhpAppId);
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $irhpApplication->expects('getId')->withNoArgs()->andReturn($irhpAppId);
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
-        $irhpPermitType->expects('getId')
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType')
             ->andReturn($irhpPermitType);
-        $irhpPermitApplication->expects('getIrhpApplication')->andReturn($irhpApplication);
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
 
         $irhpPermit = m::mock(IrhpPermitEntity::class);
-        $irhpPermit->expects('getIrhpPermitApplication')->andReturn($irhpPermitApplication);
-        $irhpPermit->expects('getId')->andReturn($irhpPermitId);
-        $irhpPermit->expects('getPermitNumber')->andReturn($permitNo);
+        $irhpPermit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
+        $irhpPermit->expects('getId')->withNoArgs()->andReturn($irhpPermitId);
+        $irhpPermit->expects('getPermitNumber')->withNoArgs()->andReturn($permitNo);
 
         $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId, Query::HYDRATE_OBJECT)
@@ -165,7 +165,7 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
         );
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
-        $irhpPermitType->expects('getId')
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
@@ -173,7 +173,7 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
             ->andReturn($irhpPermitType);
 
         $irhpPermit = m::mock(IrhpPermitEntity::class);
-        $irhpPermit->expects('getIrhpPermitApplication')->andReturn($irhpPermitApplication);
+        $irhpPermit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
 
         $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId, Query::HYDRATE_OBJECT)

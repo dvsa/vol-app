@@ -84,7 +84,7 @@ final class UpdateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
                 1
             )
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($id)
             ->once()
             ->getMock();

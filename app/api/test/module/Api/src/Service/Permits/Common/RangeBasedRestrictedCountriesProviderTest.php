@@ -32,8 +32,8 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
 
         $restrictedCountryIds = ['AT', 'GR', 'HU', 'IT', 'RU'];
         $rangeIncludedCountries = [
-            m::mock(Country::class)->expects('getId')->andReturn('GR')->getMock(),
-            m::mock(Country::class)->expects('getId')->andReturn('RU')->getMock(),
+            m::mock(Country::class)->expects('getId')->withNoArgs()->andReturn('GR')->getMock(),
+            m::mock(Country::class)->expects('getId')->withNoArgs()->andReturn('RU')->getMock(),
         ];
 
         $constrainedCountryIds = [0 => 'AT', 2 => 'HU', 3 => 'IT'];

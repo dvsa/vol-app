@@ -125,7 +125,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $document = m::mock(DocumentEntity::class)->makePartial();
         $document->setId(222);
 
-        $docTemplate->shouldReceive('getDocument')
+        $docTemplate->shouldReceive('getDocument')->withNoArgs()
             ->andReturn($document)
             ->once();
 
@@ -162,7 +162,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getIdentity->getUser')
             ->andReturn($user);
 
-        $this->sut->expects('getCurrentUser')
+        $this->sut->expects('getCurrentUser')->withNoArgs()
             ->andReturn(self::USER_ID);
 
         $result = new Result();

@@ -1080,7 +1080,7 @@ final class CompareTest extends AbstractCommandHandlerTestCase
         $companyNr = 9999;
 
         $this->mockApi
-            ->shouldReceive('getCompanyProfile')
+            ->shouldReceive('getCompanyProfile')->with(9999, true)
             ->once()
             ->andThrowExceptions([new \Exception('unit_error_message')]);
 

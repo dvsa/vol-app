@@ -56,7 +56,7 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
 
     public function testAlterFormForOrganisationCantModify(): void
     {
-        $this->sut->expects('canModify')->andReturn(false);
+        $this->sut->expects('canModify')->withNoArgs()->andReturn(false);
 
         $this->mockPplSrv->shouldReceive('lockOrganisationForm')->once()->with($this->mockForm, $this->mockTbl);
 
@@ -67,14 +67,14 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
 
     public function testAlterFormForOrganisationCanModify(): void
     {
-        $this->sut->shouldReceive('canModify')->once()->andReturn(true);
-        $this->sut->expects('getOrganisationType')->andReturn(RefData::ORG_TYPE_REGISTERED_COMPANY);
+        $this->sut->shouldReceive('canModify')->withNoArgs()->once()->andReturn(true);
+        $this->sut->expects('getOrganisationType')->withNoArgs()->andReturn(RefData::ORG_TYPE_REGISTERED_COMPANY);
 
         $this->mockPplSrv->shouldReceive('lockOrganisationForm')->never();
 
         $this->mockTbl->shouldReceive('getAction')->once()->with('add');
         $this->mockTbl->shouldReceive('removeAction')->once()->with('add');
-        $this->mockTbl->shouldReceive('addAction')->once();
+        $this->mockTbl->shouldReceive('addAction')->with('add', ['label' => 'lva.section.title.add_director'])->once();
 
         $this->sut->alterFormForOrganisation($this->mockForm, $this->mockTbl);
     }
@@ -87,7 +87,7 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestCanModify')]
     public function testCanModify(bool $isExceptionalOrg, bool $expect): void
     {
-        $this->sut->expects('isExceptionalOrganisation')->andReturn($isExceptionalOrg);
+        $this->sut->expects('isExceptionalOrganisation')->withNoArgs()->andReturn($isExceptionalOrg);
 
         $this->assertEquals($expect, $this->sut->canModify());
     }
@@ -111,7 +111,7 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
 
     public function testGetDeleteCommand(): void
     {
-        $this->sut->expects('getLicenceId')->andReturn(999);
+        $this->sut->expects('getLicenceId')->withNoArgs()->andReturn(999);
         $this->sut->shouldReceive('handleCommand')
             ->once()
             ->andReturnUsing(
@@ -119,7 +119,7 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
                     $this->assertEquals(['TEST_PERSON_ID_1', 'TEST_PERSON_ID_2'], $cmd->getPersonIds());
                     $this->assertEquals(999, $cmd->getId());
                     $result = m::mock(Response::class);
-                    $result->expects('isOk')->andReturn(true);
+                    $result->expects('isOk')->withNoArgs()->andReturn(true);
                     return $result;
                 }
             );

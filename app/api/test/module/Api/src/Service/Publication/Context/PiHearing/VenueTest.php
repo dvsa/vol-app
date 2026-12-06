@@ -36,7 +36,7 @@ Test the pi venue filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $venueResult = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->withNoArgs()
             ->andReturn(
                 [
                     'name' => $venueName,

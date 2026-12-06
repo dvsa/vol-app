@@ -88,8 +88,8 @@ final class ClientTest extends MockeryTestCase
         $officersResponse->setContent('{"items": {"0":{"name":"Bob"}, "1":{"name":"Dave"}}}');
 
         $this->mockHttpClient
-            ->shouldReceive('getRequest')->once()->andReturn($this->mockRequest)
-            ->shouldReceive('send')->twice()->andReturn($companyResponse, $officersResponse);
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($this->mockRequest)
+            ->shouldReceive('send')->withNoArgs()->twice()->andReturn($companyResponse, $officersResponse);
 
         $this->assertEquals([
             'company_number' => 'bar',
@@ -116,7 +116,7 @@ final class ClientTest extends MockeryTestCase
         $companyResponse->setContent($content);
 
         $this->mockHttpClient
-            ->expects('send')
+            ->expects('send')->withNoArgs()
             ->andReturn($companyResponse);
 
         $this->sut->getCompanyProfile(self::COMPANY_NO);

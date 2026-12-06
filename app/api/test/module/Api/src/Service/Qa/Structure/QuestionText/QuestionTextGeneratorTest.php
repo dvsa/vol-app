@@ -38,15 +38,15 @@ final class QuestionTextGeneratorTest extends MockeryTestCase
         $questionText = m::mock(QuestionText::class);
 
         $questionTextEntity = m::mock(QuestionTextEntity::class);
-        $questionTextEntity->expects('getQuestionKey')
+        $questionTextEntity->expects('getQuestionKey')->withNoArgs()
             ->andReturn($questionKey);
-        $questionTextEntity->expects('getQuestionSummaryKey')
+        $questionTextEntity->expects('getQuestionSummaryKey')->withNoArgs()
             ->andReturn($questionSummaryKey);
-        $questionTextEntity->expects('getDetailsKey')
+        $questionTextEntity->expects('getDetailsKey')->withNoArgs()
             ->andReturn($detailsKey);
-        $questionTextEntity->expects('getGuidanceKey')
+        $questionTextEntity->expects('getGuidanceKey')->withNoArgs()
             ->andReturn($guidanceKey);
-        $questionTextEntity->expects('getAdditionalGuidanceKey')
+        $questionTextEntity->expects('getAdditionalGuidanceKey')->withNoArgs()
             ->andReturn($additionalGuidanceKey);
 
         $questionTextFactory = m::mock(QuestionTextFactory::class);

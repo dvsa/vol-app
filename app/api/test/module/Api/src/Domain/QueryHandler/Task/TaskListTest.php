@@ -38,7 +38,7 @@ final class TaskListTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockTask = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();

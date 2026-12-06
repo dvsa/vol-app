@@ -176,6 +176,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContactDetails']->shouldReceive('save')->once();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+            ->with(Permission::SELFSERVE_USER, null)
             ->once()
             ->andReturn(false);
 
@@ -234,6 +235,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContactDetails']->shouldReceive('save')->once();
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+            ->with(Permission::SELFSERVE_USER, null)
             ->once()
             ->andReturn(false);
 

@@ -36,7 +36,7 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
 
         /** @var ParserInterface $mockParser */
         $mockParser = m::mock(ParserInterface::class)
-            ->shouldReceive('getFileExtension')->once()->andReturn($expectExt)
+            ->shouldReceive('getFileExtension')->withNoArgs()->once()->andReturn($expectExt)
             ->getMock();
 
         $vfs = vfsStream::setup('root');
@@ -145,7 +145,7 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
         );
 
         //  mock
-        $sut->shouldReceive('getPubTypeSection')
+        $sut->shouldReceive('getPubTypeSection')->withNoArgs()
             ->once()
             ->andReturn(['unit_PubSection' => 660]);
 

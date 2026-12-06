@@ -42,7 +42,7 @@ final class ModifyListTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getIds')->andReturn([1, 2]);
+        $dto->expects('getIds')->withNoArgs()->andReturn([1, 2]);
 
         $this->auth->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)->once()

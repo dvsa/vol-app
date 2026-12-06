@@ -32,7 +32,8 @@ final class OppositionListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->times(2)->andReturn('foo');
+        $mockResult->shouldReceive('serialize')
+            ->with(['case' => ['application'], 0 => 'grounds', 'opposer' => ['contactDetails' => ['person']]])->times(2)->andReturn('foo');
 
         $this->repoMap['Opposition']->expects('fetchList')
             ->with($query, m::type('integer'))

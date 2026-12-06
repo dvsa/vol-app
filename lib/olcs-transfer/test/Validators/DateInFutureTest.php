@@ -20,9 +20,9 @@ final class DateInFutureTest extends MockeryTestCase
         $sut->setOptions($options);
 
         if ($options['use_time']) {
-            $sut->expects('getNowDateTime')->andReturn(new \DateTime('2016-06-21 15:43'));
+            $sut->expects('getNowDateTime')->withNoArgs()->andReturn(new \DateTime('2016-06-21 15:43'));
         } else {
-            $sut->shouldReceive('getNowDateTime')->andReturn(new \DateTime('2016-06-21'));
+            $sut->shouldReceive('getNowDateTime')->withNoArgs()->andReturn(new \DateTime('2016-06-21'));
         }
 
         $this->assertSame($expected, $sut->isValid($value));

@@ -71,9 +71,9 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->expects('getActiveVehiclesCount')
+        $licence->expects('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(2)
-            ->shouldReceive('getRemainingSpaces')->once()
+            ->shouldReceive('getRemainingSpaces')->withNoArgs()->once()
             ->andReturn(3);
 
         $licence->shouldReceive('getOtherActiveLicences->count')

@@ -34,13 +34,13 @@ final class ConditionUndertakingTest extends MockeryTestCase
 
         $addressEntityMock = m::mock(AddressEntity::class);
         $operatingCentre = m::mock(OperatingCentreEntity::class);
-        $operatingCentre->expects('getAddress')->andReturn($addressEntityMock);
+        $operatingCentre->expects('getAddress')->withNoArgs()->andReturn($addressEntityMock);
 
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class);
-        $conditionUndertaking->expects('getNotes')->andReturn($notes);
-        $conditionUndertaking->expects('getOperatingCentre')->andReturn($operatingCentre);
+        $conditionUndertaking->expects('getNotes')->withNoArgs()->andReturn($notes);
+        $conditionUndertaking->expects('getOperatingCentre')->withNoArgs()->andReturn($operatingCentre);
         $conditionUndertaking->shouldReceive('getConditionType->getDescription')->andReturn($conditionTypeDescription);
-        $conditionUndertaking->expects('getAction')->andReturn($action);
+        $conditionUndertaking->expects('getAction')->withNoArgs()->andReturn($action);
 
         $conditionUndertakings = new ArrayCollection([$conditionUndertaking]);
 
@@ -78,10 +78,10 @@ Test the application condition undertakings filter')]
         $operatingCentre = null;
 
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class);
-        $conditionUndertaking->shouldReceive('getNotes')->twice()->andReturn($notes);
-        $conditionUndertaking->expects('getOperatingCentre')->andReturn($operatingCentre);
+        $conditionUndertaking->shouldReceive('getNotes')->withNoArgs()->twice()->andReturn($notes);
+        $conditionUndertaking->expects('getOperatingCentre')->withNoArgs()->andReturn($operatingCentre);
         $conditionUndertaking->shouldReceive('getConditionType->getDescription')->andReturn($conditionTypeDescription);
-        $conditionUndertaking->expects('getAction')->andReturn($action);
+        $conditionUndertaking->expects('getAction')->withNoArgs()->andReturn($action);
 
         $conditionUndertakings = new ArrayCollection([$conditionUndertaking]);
 

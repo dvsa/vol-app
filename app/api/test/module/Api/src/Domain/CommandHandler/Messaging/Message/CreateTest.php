@@ -372,7 +372,7 @@ class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap[DocumentRepo::class]->expects('fetchById')->with(13)->andReturn($someoneElses);
         $this->repoMap[DocumentRepo::class]->expects('fetchById')->with(14)->andThrow(new NotFoundException());
         $this->repoMap[DocumentRepo::class]->expects('saveOnFlush')->once()->with($waiting);
-        $this->repoMap[DocumentRepo::class]->expects('flushAll')->once();
+        $this->repoMap[DocumentRepo::class]->expects('flushAll')->withNoArgs()->once();
 
         $this->sut->handleCommand(CreateMessageCommand::create([
             'conversation'   => 1,

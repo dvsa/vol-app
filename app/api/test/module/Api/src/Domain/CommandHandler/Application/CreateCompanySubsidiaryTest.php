@@ -38,12 +38,12 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
     {
         /** @var m\MockInterface|Entity\Licence\Licence $mockLicEntity */
         $mockLicEntity = m::mock(Entity\Licence\Licence::class)
-            ->shouldReceive('getId')->once()->andReturn(self::LICENCE_ID)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LICENCE_ID)
             ->getMock();
 
         /** @var Entity\Application\Application $mockAppEntity */
         $mockAppEntity = m::mock(Entity\Application\Application::class)
-            ->shouldReceive('getLicence')->once()->andReturn($mockLicEntity)
+            ->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLicEntity)
             ->getMock();
 
         $data = [

@@ -56,28 +56,28 @@ final class ByOrganisationTest extends QueryHandlerTestCase
         );
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicNo')
+        $licence->shouldReceive('getLicNo')->withNoArgs()
                 ->times(6)
                 ->andReturn('ABC');
         $app1 = m::mock(Application::class);
-        $app1->shouldReceive('getLicence')
+        $app1->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app1->shouldReceive('getId')
+        $app1->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(3);
         $app2 = m::mock(Application::class);
-        $app2->shouldReceive('getLicence')
+        $app2->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app2->shouldReceive('getId')
+        $app2->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(4);
         $app3 = m::mock(Application::class);
-        $app3->shouldReceive('getLicence')
+        $app3->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app3->shouldReceive('getId')
+        $app3->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(5);
 
@@ -91,8 +91,10 @@ final class ByOrganisationTest extends QueryHandlerTestCase
 
         $mockQb = m::mock(QueryBuilder::class);
 
-        $this->repoMap[Repository\Licence::class]->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn($mockQb)->once()->andReturn($licences);
-        $this->repoMap[Repository\Application::class]->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn($mockQb)->once()->andReturn($applications);
+        $this->repoMap[Repository\Licence::class]->shouldReceive('fetchByOrganisationIdAndStatuses')
+            ->with(1, ['lsts_valid', 'lsts_suspended', 'lsts_curtailed', 'lsts_surr_consideration'])->andReturn($mockQb)->once()->andReturn($licences);
+        $this->repoMap[Repository\Application::class]->shouldReceive('fetchByOrganisationIdAndStatuses')
+            ->with(1, ['apsts_consideration', 'apsts_consideration', 'apsts_granted'])->andReturn($mockQb)->once()->andReturn($applications);
 
         $result = $this->sut->handleQuery($query);
 
@@ -110,7 +112,7 @@ final class ByOrganisationTest extends QueryHandlerTestCase
     {
         $organisation = m::mock(Organisation::class);
         $organisation
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(1);
 
@@ -128,28 +130,28 @@ final class ByOrganisationTest extends QueryHandlerTestCase
         );
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicNo')
+        $licence->shouldReceive('getLicNo')->withNoArgs()
                 ->times(6)
                 ->andReturn('ABC');
         $app1 = m::mock(Application::class);
-        $app1->shouldReceive('getLicence')
+        $app1->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app1->shouldReceive('getId')
+        $app1->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(3);
         $app2 = m::mock(Application::class);
-        $app2->shouldReceive('getLicence')
+        $app2->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app2->shouldReceive('getId')
+        $app2->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(4);
         $app3 = m::mock(Application::class);
-        $app3->shouldReceive('getLicence')
+        $app3->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app3->shouldReceive('getId')
+        $app3->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(5);
 
@@ -163,8 +165,10 @@ final class ByOrganisationTest extends QueryHandlerTestCase
 
         $mockQb = m::mock(QueryBuilder::class);
 
-        $this->repoMap[Repository\Licence::class]->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn($mockQb)->once()->andReturn($licences);
-        $this->repoMap[Repository\Application::class]->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn($mockQb)->once()->andReturn($applications);
+        $this->repoMap[Repository\Licence::class]->shouldReceive('fetchByOrganisationIdAndStatuses')
+            ->with(1, ['lsts_valid', 'lsts_suspended', 'lsts_curtailed', 'lsts_surr_consideration'])->andReturn($mockQb)->once()->andReturn($licences);
+        $this->repoMap[Repository\Application::class]->shouldReceive('fetchByOrganisationIdAndStatuses')
+            ->with(1, ['apsts_consideration', 'apsts_consideration', 'apsts_granted'])->andReturn($mockQb)->once()->andReturn($applications);
 
         $result = $this->sut->handleQuery($query);
 

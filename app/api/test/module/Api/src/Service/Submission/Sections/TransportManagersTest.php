@@ -85,13 +85,13 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
     {
         $mockTmLicenceRepo = m::mock(TmLicenceRepo::class);
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getLicNo')->twice()
+            ->shouldReceive('getLicNo')->withNoArgs()->twice()
             ->andReturn('1-licNo')
             ->getMock();
 
         $mockTmLicences = [
             m::mock(TransportManagerLicence::class)
-                ->expects('getLicence')
+                ->expects('getLicence')->withNoArgs()
                 ->andReturn($mockLicence)
                 ->getMock()
         ];
@@ -120,17 +120,17 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
         $mockTmApplicationRepo = m::mock(TmApplicationRepo::class);
 
         $mockApplication = m::mock(Application::class)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->once()
             ->andReturn($mockLicence)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(2255)
             ->getMock();
 
         $mockTmApplications = [
             m::mock(TransportManagerApplication::class)
-                ->shouldReceive('getApplication')->twice()
+                ->shouldReceive('getApplication')->withNoArgs()->twice()
                 ->andReturn($mockApplication)
                 ->getMock()
         ];

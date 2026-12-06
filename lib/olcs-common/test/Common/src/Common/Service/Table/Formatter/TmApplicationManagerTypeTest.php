@@ -61,10 +61,10 @@ final class TmApplicationManagerTypeTest extends MockeryTestCase
         ];
 
         $this->application
-            ->expects('getMvcEvent')
+            ->expects('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->expects('getRouteMatch')
+                    ->expects('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()
                             ->expects('getParam')

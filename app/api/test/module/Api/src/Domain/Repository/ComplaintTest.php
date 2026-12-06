@@ -26,8 +26,8 @@ final class ComplaintTest extends RepositoryTestCase
         $result = m::mock(Entity::class);
 
         $command = m::mock(QueryInterface::class);
-        $command->expects('getId')->andReturn(111);
-        $command->expects('getIsCompliance')->andReturn(false);
+        $command->expects('getId')->withNoArgs()->andReturn(111);
+        $command->expects('getIsCompliance')->withNoArgs()->andReturn(false);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
@@ -116,8 +116,8 @@ final class ComplaintTest extends RepositoryTestCase
         $qb = $this->createRealQb();
         $query = m::mock(QueryInterface::class);
         $query->shouldReceive('getCase', 'getIsCompliance')->andReturn(null);
-        $query->expects('getLicence')->andReturn(33);
-        $query->expects('getApplication')->andReturn(133);
+        $query->expects('getLicence')->withNoArgs()->andReturn(33);
+        $query->expects('getApplication')->withNoArgs()->andReturn(133);
 
         $this->sut->applyListFilters($qb, $query);
 

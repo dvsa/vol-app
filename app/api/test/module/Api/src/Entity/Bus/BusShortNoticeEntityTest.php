@@ -40,10 +40,10 @@ final class BusShortNoticeEntityTest extends EntityTester
 
         //the bus reg entity related to short notice
         $busRegMock = m::mock(BusRegEntity::class);
-        $busRegMock->shouldReceive('isLatestVariation')->once()->andReturn($isLatestVariation);
+        $busRegMock->shouldReceive('isLatestVariation')->withNoArgs()->once()->andReturn($isLatestVariation);
 
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getBusReg')->once()->andReturn($busRegMock);
+        $sut->shouldReceive('getBusReg')->withNoArgs()->once()->andReturn($busRegMock);
 
         $result = $sut->getCalculatedBundleValues();
 
@@ -58,7 +58,7 @@ final class BusShortNoticeEntityTest extends EntityTester
         $this->expectException(ForbiddenException::class);
 
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->expects('canEdit')->andThrow(ForbiddenException::class);
+        $busReg->expects('canEdit')->withNoArgs()->andThrow(ForbiddenException::class);
 
         $this->entity->setBusReg($busReg);
 
@@ -112,7 +112,7 @@ final class BusShortNoticeEntityTest extends EntityTester
     {
         /** @var BusRegEntity $busReg */
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('canEdit')
+        $busReg->shouldReceive('canEdit')->withNoArgs()
             ->once()
             ->andReturn(true);
 

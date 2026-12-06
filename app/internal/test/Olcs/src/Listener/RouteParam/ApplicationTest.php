@@ -249,7 +249,7 @@ final class ApplicationTest extends MockeryTestCase
             ->once();
 
         $variationCommunityLicencesPage = m::mock(AbstractPage::class);
-        $variationCommunityLicencesPage->expects('getLabel')
+        $variationCommunityLicencesPage->expects('getLabel')->withNoArgs()
             ->andReturn('variation.page.label');
         $variationCommunityLicencesPage->shouldReceive('setLabel')
             ->with('variation.page.label.psv')
@@ -260,7 +260,7 @@ final class ApplicationTest extends MockeryTestCase
             ->andReturn($variationCommunityLicencesPage);
 
         $applicationCommunityLicencesPage = m::mock(AbstractPage::class);
-        $applicationCommunityLicencesPage->expects('getLabel')
+        $applicationCommunityLicencesPage->expects('getLabel')->withNoArgs()
             ->andReturn('application.page.label');
         $applicationCommunityLicencesPage->shouldReceive('setLabel')
             ->with('application.page.label.psv')
@@ -373,7 +373,7 @@ final class ApplicationTest extends MockeryTestCase
             ->once();
 
         $variationOperatingCentresPage = m::mock(AbstractPage::class);
-        $variationOperatingCentresPage->expects('getLabel')
+        $variationOperatingCentresPage->expects('getLabel')->withNoArgs()
             ->andReturn('variation.page.label');
         $variationOperatingCentresPage->shouldReceive('setLabel')
             ->with('variation.page.label.lgv')
@@ -384,7 +384,7 @@ final class ApplicationTest extends MockeryTestCase
             ->andReturn($variationOperatingCentresPage);
 
         $applicationOperatingCentresPage = m::mock(AbstractPage::class);
-        $applicationOperatingCentresPage->expects('getLabel')
+        $applicationOperatingCentresPage->expects('getLabel')->withNoArgs()
             ->andReturn('application.page.label');
         $applicationOperatingCentresPage->shouldReceive('setLabel')
             ->with('application.page.label.lgv')
@@ -507,8 +507,8 @@ final class ApplicationTest extends MockeryTestCase
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->expects('findOneById')->andReturn(
-            m::mock()->expects('setVisible')->getMock()
+        $mockNavigationService->expects('findOneById')->with('application_case')->andReturn(
+            m::mock()->expects('setVisible')->with(false)->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 
@@ -568,8 +568,8 @@ final class ApplicationTest extends MockeryTestCase
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->expects('findOneById')->andReturn(
-            m::mock()->expects('setVisible')->getMock()
+        $mockNavigationService->expects('findOneById')->with('application_case')->andReturn(
+            m::mock()->expects('setVisible')->with(false)->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 
@@ -628,8 +628,8 @@ final class ApplicationTest extends MockeryTestCase
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->expects('findOneById')->andReturn(
-            m::mock()->expects('setVisible')->getMock()
+        $mockNavigationService->expects('findOneById')->with('application_case')->andReturn(
+            m::mock()->expects('setVisible')->with(false)->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 

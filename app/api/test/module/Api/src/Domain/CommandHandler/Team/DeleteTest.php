@@ -55,13 +55,13 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 1]);
 
         $mockTeam = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getTaskAllocationRules')
+            ->shouldReceive('getTaskAllocationRules')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('getTasks')
+            ->shouldReceive('getTasks')->withNoArgs()
             ->andReturn(['tasks'])
             ->times(3)
             ->getMock();
@@ -94,13 +94,13 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 1, 'validate' => true]);
 
         $mockTeam = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getTaskAllocationRules')
+            ->shouldReceive('getTaskAllocationRules')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('getTasks')
+            ->shouldReceive('getTasks')->withNoArgs()
             ->andReturn([])
             ->once()
             ->getMock();
@@ -147,13 +147,13 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $tasks->add($mockTask);
 
         $mockTeam = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->twice()
-            ->shouldReceive('getTaskAllocationRules')
+            ->shouldReceive('getTaskAllocationRules')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('getTasks')
+            ->shouldReceive('getTasks')->withNoArgs()
             ->andReturn($tasks)
             ->times(4)
             ->getMock();
@@ -201,10 +201,10 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 1]);
 
         $mockTeam = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getTaskAllocationRules')
+            ->shouldReceive('getTaskAllocationRules')->withNoArgs()
             ->andReturn(['taskAllocationRules'])
             ->once()
             ->getMock();

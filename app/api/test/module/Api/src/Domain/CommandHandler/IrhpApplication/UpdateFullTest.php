@@ -95,7 +95,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($cmdData['dateReceived']);
 
-        $irhpApplicationEntity->shouldReceive('resetSectionCompletion')
+        $irhpApplicationEntity->shouldReceive('resetSectionCompletion')->withNoArgs()
             ->twice();
 
         $irhpApplicationEntity->shouldReceive('isApplicationPathEnabled')
@@ -180,7 +180,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpApplicationEntity);
 
-        $irhpApplicationEntity->shouldReceive('getId')
+        $irhpApplicationEntity->shouldReceive('getId')->withNoArgs()
             ->times(2)
             ->andReturn(44);
 
@@ -196,7 +196,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($cmdData['dateReceived']);
 
-        $irhpApplicationEntity->shouldReceive('resetSectionCompletion')
+        $irhpApplicationEntity->shouldReceive('resetSectionCompletion')->withNoArgs()
             ->twice();
 
         $irhpApplicationEntity->shouldReceive('isApplicationPathEnabled')
@@ -273,7 +273,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpApplicationEntity);
 
-        $irhpApplicationEntity->shouldReceive('getId')
+        $irhpApplicationEntity->shouldReceive('getId')->withNoArgs()
             ->times(2)
             ->andReturn(34);
 
@@ -352,7 +352,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpApplicationEntity);
 
-        $irhpApplicationEntity->shouldReceive('getId')
+        $irhpApplicationEntity->shouldReceive('getId')->withNoArgs()
             ->times(2)
             ->andReturn(34);
 

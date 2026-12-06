@@ -39,7 +39,7 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStepEntity::class);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->shouldReceive('getTotalEmissionsCategoryPermitsRequired')
+        $irhpPermitApplication->shouldReceive('getTotalEmissionsCategoryPermitsRequired')->withNoArgs()
             ->once()
             ->andReturn($oldTotal)
             ->globally()
@@ -51,7 +51,7 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
             ->ordered();
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->expects('getFirstIrhpPermitApplication')
+        $irhpApplication->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $qaContext = m::mock(QaContext::class);

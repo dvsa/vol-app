@@ -36,7 +36,8 @@ final class EnvironmentalComplaintListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')
+            ->with([0 => 'case', 'complainantContactDetails' => ['person'], 'operatingCentres' => ['address']])->once()->andReturn('foo');
 
         $this->repoMap['Complaint']->expects('fetchList')
             ->with($query, m::type('integer'))

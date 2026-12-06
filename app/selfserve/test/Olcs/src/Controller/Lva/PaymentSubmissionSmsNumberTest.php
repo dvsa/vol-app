@@ -55,14 +55,14 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
             ]
         )->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $this->sut->shouldReceive('getApplicationId')->twice()->andReturn(7);
+        $this->sut->shouldReceive('getApplicationId')->withNoArgs()->twice()->andReturn(7);
     }
 
     private function refusal(): Response
     {
         $response = m::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(false);
-        $response->expects('getResult')->andReturn(['messages' => [self::KEY]]);
+        $response->shouldReceive('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getResult')->withNoArgs()->andReturn(['messages' => [self::KEY]]);
 
         return $response;
     }
@@ -95,7 +95,7 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
         $request = new Request();
         $request->setMethod('POST');
         $request->setPost(new Parameters(['version' => 3]));
-        $this->sut->shouldReceive('getRequest')->twice()->andReturn($request);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($request);
         $this->sut->expects('isButtonPressed')->with('customCancel')->andReturn(false);
         $this->sut->expects('getOutstandingFeeDataForApplication')->with(7)->andReturn([]);
         $this->sut->shouldReceive('handleCommand')
@@ -112,16 +112,16 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
         $request = new Request();
         $request->setMethod('POST');
         $request->setPost(new Parameters(['version' => 3]));
-        $this->sut->shouldReceive('getRequest')->twice()->andReturn($request);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($request);
         $this->sut->expects('isButtonPressed')->with('customCancel')->andReturn(false);
         $this->sut->expects('getOutstandingFeeDataForApplication')->with(7)->andReturn([]);
 
         $response = m::mock(Response::class);
-        $response->expects('isOk')->andReturn(false);
-        $response->expects('getResult')->andReturn(['messages' => ['something else']]);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getResult')->withNoArgs()->andReturn(['messages' => ['something else']]);
         $this->sut->shouldReceive('handleCommand')->once()->andReturn($response);
 
-        $this->flashMessengerHelper->shouldReceive('addUnknownError')->once();
+        $this->flashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once();
         $this->sut->shouldReceive('redirect->toRoute')
             ->once()
             ->with('lva-application', ['application' => 7])

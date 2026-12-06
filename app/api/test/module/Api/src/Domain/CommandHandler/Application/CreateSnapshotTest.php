@@ -67,11 +67,11 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation($isVariation);
         $application->setLicence($licence);
-        $application->expects('isGoods')
+        $application->expects('isGoods')->withNoArgs()
             ->andReturn($isGoods)
-            ->shouldReceive('isRealUpgrade')
+            ->shouldReceive('isRealUpgrade')->withNoArgs()
             ->andReturn($isRealUpgrade)
-            ->shouldReceive('isSpecialRestricted')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn($isSpecialRestricted);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -139,9 +139,9 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation(true);
         $application->setLicence($licence);
-        $application->expects('isGoods')
+        $application->expects('isGoods')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isRealUpgrade')->once()
+            ->shouldReceive('isRealUpgrade')->withNoArgs()->once()
             ->andReturn(true);
 
         $this->repoMap['Application']->expects('fetchUsingId')

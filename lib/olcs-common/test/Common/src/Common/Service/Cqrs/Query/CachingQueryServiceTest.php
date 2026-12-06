@@ -47,7 +47,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
 
         $this->mockQS = m::mock(QueryServiceInterface::class);
         $this->mockQS
-            ->shouldReceive('setRecoverHttpClientException')
+            ->shouldReceive('setRecoverHttpClientException')->with(false)
             ->shouldReceive('send')
             ->with($this->mockQuery)
             ->andReturn($this->mockResult);
@@ -104,7 +104,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $response->expects('getResult')->withNoArgs()->andReturn($cacheResult);
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException')->times(2);
+        $mockQS->expects('setRecoverHttpClientException')->with(false)->times(2);
         $mockQS->expects('send')->with($cacheCqrsQueryContainer)->andReturn($response);
 
         $sut = new CachingQueryService($mockQS, $this->mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
@@ -139,7 +139,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $response->expects('getStatusCode')->withNoArgs()->andReturn($httpFailureCode);
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException');
+        $mockQS->expects('setRecoverHttpClientException')->with(false);
         $mockQS->expects('send')->with($cqrsQueryContainer)->andReturn($response);
 
         $sut = new CachingQueryService($mockQS, $this->mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
@@ -221,7 +221,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException');
+        $mockQS->expects('setRecoverHttpClientException')->with(false);
         $mockQS->expects('send')->with($mockQuery)->andReturn($this->mockResult);
 
         $this->mockResult->expects('isOk')->withNoArgs()->andReturnTrue();
@@ -260,7 +260,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException');
+        $mockQS->expects('setRecoverHttpClientException')->with(false);
         $mockQS->expects('send')->with($mockQuery)->andReturn($this->mockResult);
 
         $this->mockResult->expects('isOk')->withNoArgs()->andReturnTrue();
@@ -322,7 +322,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException')->twice();
+        $mockQS->expects('setRecoverHttpClientException')->with(false)->twice();
 
         /**
          * The query is sent twice, but we only go once to the persistent cache
@@ -366,7 +366,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
-        $mockQS->expects('setRecoverHttpClientException');
+        $mockQS->expects('setRecoverHttpClientException')->with(false);
         $mockQS->expects('send')->with($mockQuery)->andReturn($this->mockResult);
 
         $mockCache = m::mock(CacheEncryptionService::class);

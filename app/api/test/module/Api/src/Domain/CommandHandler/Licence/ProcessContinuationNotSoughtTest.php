@@ -62,9 +62,9 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
 
         $licenceVehicles = [];
         $licence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getId')->times(7)
+            ->shouldReceive('getId')->withNoArgs()->times(7)
             ->andReturn($licenceId)
-            ->shouldReceive('isGoods')->once()
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(true)
             ->shouldReceive('setStatus')
             ->once()
@@ -72,7 +72,7 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
             ->shouldReceive('setCnsDate')
             ->with(m::type(DateTime::class))
             ->once()
-            ->shouldReceive('isNi')
+            ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(false)
             ->twice()
             ->getMock();
@@ -181,9 +181,9 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
         $licenceVehicles = ['LICENCE_VEHICLES'];
 
         $licence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getId')->times(7)
+            ->shouldReceive('getId')->withNoArgs()->times(7)
             ->andReturn($licenceId)
-            ->shouldReceive('isGoods')->once()
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('setStatus')
             ->once()
@@ -191,7 +191,7 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
             ->shouldReceive('setCnsDate')
             ->with(m::type(DateTime::class))
             ->once()
-            ->shouldReceive('isNi')
+            ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(true)
             ->twice()
             ->getMock();

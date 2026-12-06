@@ -39,7 +39,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
         $jsonContent = json_encode($content);
 
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->expects('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')->withNoArgs()
             ->andReturn($content);
 
         $this->mockVolGrabService->expects('replaceGrabs')
@@ -58,7 +58,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
     public function testRenderWithEmptyContent(): void
     {
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->expects('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')->withNoArgs()
             ->andReturn([]);
 
         $result = $this->sut->render($mockSection);
@@ -69,7 +69,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
     public function testRenderWithNullContent(): void
     {
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->expects('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')->withNoArgs()
             ->andReturn(null);
 
         $result = $this->sut->render($mockSection);
@@ -118,7 +118,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
         $replacedJson = json_encode($replacedContent);
 
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->expects('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')->withNoArgs()
             ->andReturn($content);
 
         $this->mockVolGrabService->shouldReceive('replaceGrabs')
@@ -145,7 +145,7 @@ final class ContentSectionRendererTest extends MockeryTestCase
         $jsonContent = json_encode($content);
 
         $mockSection = m::mock(LetterInstanceSection::class);
-        $mockSection->expects('getEffectiveContent')
+        $mockSection->expects('getEffectiveContent')->withNoArgs()
             ->andReturn($content);
 
         $this->mockVolGrabService->shouldReceive('replaceGrabs')

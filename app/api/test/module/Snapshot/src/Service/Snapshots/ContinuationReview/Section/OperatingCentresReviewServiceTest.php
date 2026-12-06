@@ -50,7 +50,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
         );
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOperatingCentres')
+            ->shouldReceive('getOperatingCentres')->withNoArgs()
             ->andReturn($licenceOperatingCentres)
             ->once()
             ->shouldReceive('canHaveTrailer')

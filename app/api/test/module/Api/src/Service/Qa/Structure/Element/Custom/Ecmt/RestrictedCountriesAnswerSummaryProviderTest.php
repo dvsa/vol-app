@@ -76,7 +76,7 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
 
         $countries = [$country1, $country2];
 
-        $this->irhpApplicationEntity->expects('getCountrys')
+        $this->irhpApplicationEntity->expects('getCountrys')->withNoArgs()
             ->andReturn($countries);
 
         $this->qaContext->expects('getAnswerValue')

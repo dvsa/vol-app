@@ -28,7 +28,7 @@ final class CqrsTraitTest extends MockeryTestCase
         $mockHttpResp = m::mock(HttpResponse::class);
 
         $this->mockCqrsResp = m::mock(Response::class);
-        $this->mockCqrsResp->shouldReceive('getHttpResponse')->andReturn($mockHttpResp);
+        $this->mockCqrsResp->shouldReceive('getHttpResponse')->withNoArgs()->andReturn($mockHttpResp);
 
         $this->mockFlashMsngr = m::mock(FlashMessengerHelperService::class);
 
@@ -39,7 +39,7 @@ final class CqrsTraitTest extends MockeryTestCase
     public function testShowApiMessagesFromResponseStream(): void
     {
         $mockCqrsResp = m::mock(Response::class)
-            ->expects('getHttpResponse')->andReturn(m::mock(HttpResponse\Stream::class))
+            ->expects('getHttpResponse')->withNoArgs()->andReturn(m::mock(HttpResponse\Stream::class))
             ->getMock();
 
         $this->sut->testShowApiMessagesFromResponse($mockCqrsResp);
@@ -58,10 +58,10 @@ final class CqrsTraitTest extends MockeryTestCase
             ->shouldReceive('addErrorMessage')->times(2)->with(m::anyOf('DEBUG: EXPECT', 'DEBUG: EXPECT2'));
 
         $this->mockCqrsResp
-            ->shouldReceive('getStatusCode')->once()->andReturn(200)
-            ->shouldReceive('getBody')->once()->andReturn('EXPECT_BODY')
-            ->shouldReceive('isOk')->once()->andReturn(false)
-            ->shouldReceive('getResult')->once()->andReturn($messages);
+            ->shouldReceive('getStatusCode')->withNoArgs()->once()->andReturn(200)
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn('EXPECT_BODY')
+            ->shouldReceive('isOk')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn($messages);
 
         $this->sut->testShowApiMessagesFromResponse($this->mockCqrsResp);
     }

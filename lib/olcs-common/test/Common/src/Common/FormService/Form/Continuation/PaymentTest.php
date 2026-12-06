@@ -51,7 +51,7 @@ final class PaymentTest extends MockeryTestCase
                         ->shouldReceive('setLabel')
                         ->with('back-to-fees')
                         ->once()
-                        ->shouldReceive('setAttribute')
+                        ->shouldReceive('setAttribute')->with('class', 'govuk-button govuk-button--secondary')
                         ->andReturn('class', 'govuk-button govuk-button--secondary')
                         ->once()
                         ->getMock()

@@ -29,7 +29,7 @@ final class EbsrSubmissionTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $ebsrSub = m::mock(EbsrSubmissionEntity::class)->makePartial();
-        $ebsrSub->expects('serialize')
+        $ebsrSub->expects('serialize')->with(['busReg' => ['status'], 0 => 'document'])
             ->andReturn(['foo']);
 
         $this->repoMap['EbsrSubmission']->expects('fetchUsingId')

@@ -91,7 +91,7 @@ final class FeeTypeTest extends RepositoryTestCase
 
     public function testFetchLatestNotFound(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('execute')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('execute')->withNoArgs()->andReturn([]);
 
         $this->expectException(NotFoundException::class);
 
@@ -100,7 +100,7 @@ final class FeeTypeTest extends RepositoryTestCase
 
     public function testFetchLatestOptionalReturnsNull(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('execute')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('execute')->withNoArgs()->andReturn([]);
 
         $this->assertNull(
             $this->sut->fetchLatest(new RefData('feeType'), new RefData('goodsOrPsv'), null, null, null, true),

@@ -40,10 +40,10 @@ final class TransactionUrlTest extends MockeryTestCase
 
         $this->mockRouteMatch = m::mock(\Laminas\Router\RouteMatch::class);
         $request
-            ->shouldReceive('getQuery')
+            ->shouldReceive('getQuery')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('toArray')
+                    ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn(['foo' => 'bar'])
                     ->getMock()
@@ -69,7 +69,7 @@ final class TransactionUrlTest extends MockeryTestCase
     public function testFormat(): void
     {
         $this->mockRouteMatch
-            ->expects('getMatchedRouteName')
+            ->expects('getMatchedRouteName')->withNoArgs()
             ->andReturn('licence/fee');
 
         $this->urlHelper

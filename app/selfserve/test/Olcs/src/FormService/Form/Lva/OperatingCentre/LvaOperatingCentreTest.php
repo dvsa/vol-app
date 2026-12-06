@@ -116,10 +116,10 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('get')->with('address')->andReturn($addressInputFilter);
 
-        $form->expects('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $radio = m::mock(ElementInterface::class)
-            ->shouldReceive('getValueOptions')
+            ->shouldReceive('getValueOptions')->withNoArgs()
             ->andReturn([])
             ->once()
             ->shouldReceive('setValueOptions')
@@ -219,12 +219,12 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $inputFilter = m::mock(InputFilterInterface::class);
         $inputFilter->expects('get')->with('address')->andReturn($addressInputFilter);
 
-        $form->expects('getInputFilter')->andReturn($inputFilter);
+        $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         // ... existing mocks ...
 
         $radio = m::mock(ElementInterface::class)
-            ->shouldReceive('getValueOptions')
+            ->shouldReceive('getValueOptions')->withNoArgs()
             ->andReturn([])
             ->once()
             ->shouldReceive('setValueOptions')

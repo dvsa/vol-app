@@ -93,11 +93,11 @@ final class GeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $licenceType, mixed $expected): void
     {
         $licence = m::mock(Licence::class);
-        $licence->expects('getLicNo')->andReturn('AB1234567');
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('AB1234567');
         $licence->shouldReceive('getLicenceType->getId')->andReturn($licenceType);
 
         $surrender = m::mock(Surrender::class);
-        $surrender->shouldReceive('getLicence')->twice()->andReturn($licence);
+        $surrender->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
 
         $this->setServices($surrender);
 

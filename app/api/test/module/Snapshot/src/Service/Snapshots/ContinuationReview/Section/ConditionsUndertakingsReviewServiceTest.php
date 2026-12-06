@@ -42,15 +42,15 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence
-            ->shouldReceive('getGroupedConditionsUndertakings')
+            ->shouldReceive('getGroupedConditionsUndertakings')->withNoArgs()
             ->andReturn(['foo'])
             ->once();
         $mockLicence
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn($isPsv)
             ->once();
         $mockLicence
-            ->expects('isRestricted')
+            ->expects('isRestricted')->withNoArgs()
             ->andReturn($isRestricted);
 
         $continuationDetail->setLicence($mockLicence);

@@ -24,8 +24,8 @@ final class OperatingCentreVariationRecordActionTest extends MockeryTestCase
         $mockTranslator = m::mock(\Laminas\I18n\Translator\TranslatorInterface::class);
 
         $this->table = m::mock(TableBuilder::class);
-        $this->table->expects('isInternalReadOnly')->andReturnFalse();
-        $this->table->expects('getTranslator')->andReturn($mockTranslator);
+        $this->table->expects('isInternalReadOnly')->withNoArgs()->andReturnFalse();
+        $this->table->expects('getTranslator')->withNoArgs()->andReturn($mockTranslator);
 
         $this->sut = new OperatingCentreVariationRecordAction($this->table);
     }

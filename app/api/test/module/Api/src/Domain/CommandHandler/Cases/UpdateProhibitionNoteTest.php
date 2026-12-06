@@ -40,7 +40,7 @@ final class UpdateProhibitionNoteTest extends AbstractCommandHandlerTestCase
 
         /** @var CasesEntity $cases */
         $cases = m::mock(CasesEntity::class)->makePartial();
-        $cases->shouldReceive('updateProhibitionNote')
+        $cases->shouldReceive('updateProhibitionNote')->with(null)
             ->once();
 
         $this->repoMap['Cases']->expects('fetchUsingId')

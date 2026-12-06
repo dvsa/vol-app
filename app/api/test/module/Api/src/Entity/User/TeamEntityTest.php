@@ -126,7 +126,7 @@ final class TeamEntityTest extends EntityTester
         $excludedTeams = [112];
 
         $trafficArea = m::mock(TrafficArea::class);
-        $trafficArea->expects('getIsNi')->times($niTimes)->andReturn($isNi);
+        $trafficArea->expects('getIsNi')->withNoArgs()->times($niTimes)->andReturn($isNi);
 
         $entity = new Entity();
         $entity->setId($teamId);

@@ -114,10 +114,10 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
         ];
 
         $communityLicencesResponse = m::mock()
-            ->expects('isOk')->andReturn(true)
-            ->shouldReceive('isClientError')->once()->andReturn(false)
-            ->shouldReceive('isServerError')->once()->andReturn(false)
-            ->shouldReceive('getResult')->once()->andReturn($communityLicencesResult)
+            ->expects('isOk')->withNoArgs()->andReturn(true)
+            ->shouldReceive('isClientError')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('isServerError')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn($communityLicencesResult)
             ->getMock();
 
         $capturedListQuery = null;
@@ -137,19 +137,21 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
         );
 
         $tableBuilder = m::mock(TableBuilder::class);
-        $tableBuilder->shouldReceive('getRows')->times(3)->andReturn([]);
+        $tableBuilder->shouldReceive('getRows')->withNoArgs()->times(3)->andReturn([]);
         $tableBuilder->shouldReceive('removeAction')->times(4);
 
         $tablePlugin = m::mock();
         $tablePlugin->expects('buildTable')->andReturn($tableBuilder);
-        $this->sut->expects('table')->andReturn($tablePlugin);
+        $this->sut->expects('table')->withNoArgs()->andReturn($tablePlugin);
 
         $urlPlugin = m::mock();
-        $urlPlugin->expects('fromRoute')->andReturn('/lva-licence/community_licences');
-        $this->sut->expects('url')->andReturn($urlPlugin);
+        $urlPlugin->expects('fromRoute')
+            ->with('lva-licence/community_licences', ['licence' => 123])->andReturn('/lva-licence/community_licences');
+        $this->sut->expects('url')->withNoArgs()->andReturn($urlPlugin);
 
         $filterForm = m::mock(Form::class);
-        $filterForm->shouldReceive('setAttribute')->once()->andReturnSelf();
+        $filterForm->shouldReceive('setAttribute')
+            ->with('action', '/lva-licence/community_licences')->once()->andReturnSelf();
         $filterForm->shouldReceive('setData')
             ->once()
             ->with(['status' => [
@@ -173,7 +175,7 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
             ->andReturnSelf();
 
         $formService = m::mock();
-        $formService->expects('getForm')->andReturn($form);
+        $formService->expects('getForm')->withNoArgs()->andReturn($form);
         $this->mockFormServiceManager->expects('get')
             ->with('lva-licence-community_licences')
             ->andReturn($formService);

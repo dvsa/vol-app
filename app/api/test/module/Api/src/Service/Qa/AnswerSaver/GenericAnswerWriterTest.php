@@ -102,7 +102,7 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->globally()
             ->ordered();
 
-        $this->question->expects('getQuestionType')
+        $this->question->expects('getQuestionType')->withNoArgs()
             ->andReturn($questionType);
 
         $this->genericAnswerProvider->expects('get')
@@ -121,9 +121,9 @@ final class GenericAnswerWriterTest extends MockeryTestCase
     {
         $questionText = m::mock(QuestionText::class);
 
-        $this->question->expects('getActiveQuestionText')
+        $this->question->expects('getActiveQuestionText')->withNoArgs()
             ->andReturn($questionText);
-        $this->question->expects('getQuestionType')
+        $this->question->expects('getQuestionType')->withNoArgs()
             ->andReturn($questionType);
 
         $this->genericAnswerProvider->expects('get')

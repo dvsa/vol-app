@@ -22,7 +22,8 @@ final class NotifyTestMailerFactoryTest extends MockeryTestCase
     public function testAdminTestSendsWriteNoNotifyMessageRows(): void
     {
         $client = m::mock(NotifyClient::class);
-        $client->shouldReceive('sendEmail')->once()->andReturn(['id' => 'notify-1']);
+        $client->shouldReceive('sendEmail')
+            ->with('admin@example.com', 'tpl-en', ['subject' => 'Test', 'body' => 'Hi'], '', null)->once()->andReturn(['id' => 'notify-1']);
 
         $recorder = m::mock(NotifyMessageRecorderInterface::class);
         $recorder->shouldNotReceive('recordEmail');

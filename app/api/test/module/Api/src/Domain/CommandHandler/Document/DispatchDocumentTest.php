@@ -112,7 +112,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->mockContactDetails->setEmailAddress('foo@bar.com');
-        $this->mockOrg->expects('getAdminOrganisationUsers')->andReturn([$this->mockOrgUser]);
+        $this->mockOrg->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn([$this->mockOrgUser]);
 
         $result1 = new Result();
         $result1->addId('document', self::DOC_ID);
@@ -210,7 +210,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->mockContactDetails->setEmailAddress('foo@bar.com');
-        $this->mockOrg->expects('getAdminOrganisationUsers')->andReturn([$this->mockOrgUser]);
+        $this->mockOrg->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn([$this->mockOrgUser]);
 
         $result1 = new Result();
         $result1->addId('document', self::DOC_ID);
@@ -315,7 +315,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockOrg->expects('getAdminOrganisationUsers')->andReturn([$this->mockOrgUser]);
+        $this->mockOrg->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn([$this->mockOrgUser]);
         $this->mockLic->setTranslateToWelsh('Y');
 
         $result1 = new Result();

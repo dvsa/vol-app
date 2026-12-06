@@ -79,10 +79,10 @@ final class DisqualifyUrlTest extends MockeryTestCase
         $this->permissionService->expects('isInternalReadOnly')->withNoArgs()->andReturnFalse();
 
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->shouldReceive('getMatchedRouteName')->withNoArgs()
             ->andReturn($routeMatch)
             ->once()
-            ->shouldReceive('getParams')
+            ->shouldReceive('getParams')->withNoArgs()
             ->andReturn($params)
             ->once();
 

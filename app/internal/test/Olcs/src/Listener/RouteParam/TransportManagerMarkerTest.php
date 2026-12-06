@@ -215,13 +215,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnApplicationTransportManagerMarker(): void
     {
         $mockApplicationService = m::mock()
-            ->shouldReceive('getMvcEvent')
+            ->shouldReceive('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getRouteMatch')
+                ->shouldReceive('getRouteMatch')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getMatchedRouteName')
+                    ->shouldReceive('getMatchedRouteName')->withNoArgs()
                     ->andReturn('lva-application')
                     ->once()
                     ->getMock()
@@ -262,13 +262,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnApplicationTransportManagerMarkerWithVariationRoute(): void
     {
         $mockApplicationService = m::mock()
-            ->shouldReceive('getMvcEvent')
+            ->shouldReceive('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getRouteMatch')
+                    ->shouldReceive('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getMatchedRouteName')
+                            ->shouldReceive('getMatchedRouteName')->withNoArgs()
                             ->andReturn('lva-variation')
                             ->once()
                             ->getMock()
@@ -309,13 +309,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnApplicationTransportManagerMarkerWithVariationRouteNoSiRequired(): void
     {
         $mockApplicationService = m::mock()
-            ->shouldReceive('getMvcEvent')
+            ->shouldReceive('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getRouteMatch')
+                    ->shouldReceive('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getMatchedRouteName')
+                            ->shouldReceive('getMatchedRouteName')->withNoArgs()
                             ->andReturn('lva-variation')
                             ->once()
                             ->getMock()
@@ -380,13 +380,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnApplicationTransportManagerMarkerWithVariationRouteQueryError(): void
     {
         $mockApplicationService = m::mock()
-            ->shouldReceive('getMvcEvent')
+            ->shouldReceive('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getRouteMatch')
+                    ->shouldReceive('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getMatchedRouteName')
+                            ->shouldReceive('getMatchedRouteName')->withNoArgs()
                             ->andReturn('lva-variation')
                             ->once()
                             ->getMock()

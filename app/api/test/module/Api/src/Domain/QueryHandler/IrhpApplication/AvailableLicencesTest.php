@@ -58,14 +58,14 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $orgId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->expects('getId')->andReturn($orgId);
+        $organisation->expects('getId')->withNoArgs()->andReturn($orgId);
 
         $identity = m::mock(IdentityInterface::class);
         $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
         $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 

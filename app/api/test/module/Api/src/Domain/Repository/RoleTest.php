@@ -43,7 +43,7 @@ final class RoleTest extends RepositoryTestCase
     public function testFetchOneByRole(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('foo');
+        $qb->stubbedQuery()->expects('getSingleResult')->with(1)->andReturn('foo');
 
         $this->assertSame('foo', $this->sut->fetchOneByRole('foo'));
 

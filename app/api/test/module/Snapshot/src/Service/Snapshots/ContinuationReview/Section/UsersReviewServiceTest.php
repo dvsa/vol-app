@@ -46,13 +46,13 @@ final class UsersReviewServiceTest extends MockeryTestCase
         $organisationUsers->add($this->aMockOrganisationUser('Test2 Test2', 'test2@test.com'));
 
         $mockOrganisation = m::mock(Licence::class)
-            ->shouldReceive('getOrganisationUsers')
+            ->shouldReceive('getOrganisationUsers')->withNoArgs()
             ->andReturn($organisationUsers)
             ->once()
             ->getMock();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn($mockOrganisation)
             ->once()
             ->getMock();
@@ -86,13 +86,13 @@ final class UsersReviewServiceTest extends MockeryTestCase
         $organisationUsers = new ArrayCollection();
 
         $mockOrganisation = m::mock(Licence::class)
-            ->shouldReceive('getOrganisationUsers')
+            ->shouldReceive('getOrganisationUsers')->withNoArgs()
             ->andReturn($organisationUsers)
             ->once()
             ->getMock();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn($mockOrganisation)
             ->once()
             ->getMock();
@@ -112,30 +112,30 @@ final class UsersReviewServiceTest extends MockeryTestCase
     public function aMockOrganisationUser(mixed $name, mixed $emailAddress): m\MockInterface
     {
         $mockPerson = m::mock()
-            ->shouldReceive('getFullName')
+            ->shouldReceive('getFullName')->withNoArgs()
             ->andReturn($name)
             ->once()
             ->getMock();
         $mockContactDetails = m::mock()
-            ->shouldReceive('getPerson')
+            ->shouldReceive('getPerson')->withNoArgs()
             ->andReturn($mockPerson)
             ->once()
-            ->shouldReceive('getEmailAddress')
+            ->shouldReceive('getEmailAddress')->withNoArgs()
             ->andReturn($emailAddress)
             ->once()
             ->getMock();
 
         $mockUser = m::mock()
-            ->shouldReceive('getContactDetails')
+            ->shouldReceive('getContactDetails')->withNoArgs()
             ->andReturn($mockContactDetails)
             ->twice()
-            ->shouldReceive('getRoles')
+            ->shouldReceive('getRoles')->withNoArgs()
             ->andReturn($this->mockRoles())
             ->once()
             ->getMock();
 
         return m::mock()
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser)
             ->once()
             ->getMock();
@@ -148,11 +148,11 @@ final class UsersReviewServiceTest extends MockeryTestCase
     {
         $mockRoles = new ArrayCollection();
         $mockRole1 = m::mock(Role::class)
-            ->expects('getRole')
+            ->expects('getRole')->withNoArgs()
             ->andReturn('role1')
             ->getMock();
         $mockRole2 = m::mock(Role::class)
-            ->expects('getRole')
+            ->expects('getRole')->withNoArgs()
             ->andReturn('role2')
             ->getMock();
         $mockRoles->add($mockRole1);

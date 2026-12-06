@@ -64,8 +64,8 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationId = 10001;
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('canBeSubmitted')->once()->andReturn(true);
-        $irhpApplication->shouldReceive('hasOutstandingFees')->once()->andReturn(true);
+        $irhpApplication->shouldReceive('canBeSubmitted')->withNoArgs()->once()->andReturn(true);
+        $irhpApplication->shouldReceive('hasOutstandingFees')->withNoArgs()->once()->andReturn(true);
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
@@ -73,8 +73,8 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         $fee->shouldReceive('getFeeType->isIrhpApplication')->withNoArgs()->andReturn(true);
         $fee->shouldReceive('getFeeType->isIrhpApplicationIssue')->withNoArgs()->andReturn(false);
         $fee->shouldReceive('getIrhpApplication')->withNoArgs()->twice()->andReturn($irhpApplication);
-        $fee->shouldReceive('getApplication')->times(3)->andReturnNull();
-        $fee->expects('getTask')->andReturnNull();
+        $fee->shouldReceive('getApplication')->withNoArgs()->times(3)->andReturnNull();
+        $fee->expects('getTask')->withNoArgs()->andReturnNull();
 
         $this->repoMap['Fee']->expects('fetchUsingId')
             ->with($command)
@@ -100,9 +100,9 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationId = 10001;
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('canBeSubmitted')->once()->andReturn(true);
-        $irhpApplication->shouldReceive('hasOutstandingFees')->once()->andReturn(false);
-        $irhpApplication->expects('getId')->andReturn($irhpApplicationId);
+        $irhpApplication->shouldReceive('canBeSubmitted')->withNoArgs()->once()->andReturn(true);
+        $irhpApplication->shouldReceive('hasOutstandingFees')->withNoArgs()->once()->andReturn(false);
+        $irhpApplication->expects('getId')->withNoArgs()->andReturn($irhpApplicationId);
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
@@ -110,8 +110,8 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         $fee->shouldReceive('getFeeType->isIrhpApplication')->withNoArgs()->andReturn(true);
         $fee->shouldReceive('getFeeType->isIrhpApplicationIssue')->withNoArgs()->andReturn(false);
         $fee->shouldReceive('getIrhpApplication')->withNoArgs()->twice()->andReturn($irhpApplication);
-        $fee->shouldReceive('getApplication')->times(3)->andReturnNull();
-        $fee->expects('getTask')->andReturnNull();
+        $fee->shouldReceive('getApplication')->withNoArgs()->times(3)->andReturnNull();
+        $fee->expects('getTask')->withNoArgs()->andReturnNull();
 
         $this->repoMap['Fee']->expects('fetchUsingId')
             ->with($command)
@@ -139,7 +139,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationId = 10001;
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->expects('isAwaitingFee')->andReturn(false);
+        $irhpApplication->expects('isAwaitingFee')->withNoArgs()->andReturn(false);
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
@@ -174,8 +174,8 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationId = 10001;
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->expects('isAwaitingFee')->andReturn(true);
-        $irhpApplication->expects('getId')->andReturn($irhpApplicationId);
+        $irhpApplication->expects('isAwaitingFee')->withNoArgs()->andReturn(true);
+        $irhpApplication->expects('getId')->withNoArgs()->andReturn($irhpApplicationId);
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
@@ -583,7 +583,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         $application->setInterimStatus($this->refData[Application::INTERIM_STATUS_INFORCE]);
 
         $application
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(true)
             ->twice()
             ->getMock();
@@ -627,7 +627,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         $application->setInterimStatus($this->refData[Application::INTERIM_STATUS_INFORCE]);
         $application->setInterimStatus($this->refData[Application::INTERIM_STATUS_INFORCE]);
 
-        $application->shouldReceive('isGoods')->twice()->andReturn(true);
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()->andReturn(true);
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
@@ -714,7 +714,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         $application->setInterimStatus($this->refData[Application::INTERIM_STATUS_GRANTED]);
 
         $application
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();

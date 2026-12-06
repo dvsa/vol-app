@@ -82,15 +82,15 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->withNoArgs()
             ->andReturn($periodNameKey);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->contactDetails->shouldReceive('getEmailAddress')->once()->withNoArgs()->andReturn($this->userEmail);
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(false);
         $this->userEntity->shouldReceive('getContactDetails')->once()->withNoArgs()->andReturn($this->contactDetails);
 
-        $irhpPermitApplication->expects('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->expects('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($euro6PermitsRequired);
 
         $this->mockedSmServices['translator']->shouldReceive('getLocale')
@@ -187,14 +187,14 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(true);
         $this->userEntity->shouldReceive('getContactDetails')->never();
 
-        $irhpPermitApplication->expects('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->expects('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($euro6PermitsRequired);
 
         $this->mockedSmServices['translator']->shouldReceive('getLocale')

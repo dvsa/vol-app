@@ -35,7 +35,7 @@ final class PreviousApplicationPublicationNoTest extends MockeryTestCase
         $publication = m::mock(PublicationLink::class);
         $publication->shouldReceive('getPublication->getPubType')->once()->andReturn($pubType);
         $publication->shouldReceive('getPublication->getPublicationNo')->once()->andReturn($currentPublicationNo);
-        $publication->shouldReceive('getTrafficArea')->once()->andReturn($trafficArea);
+        $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
         $publication->shouldReceive('getApplication->getStatus->getId')->andReturn($appStatus);
         $publication->shouldReceive('getApplication->getId')->once()->andReturn($appId);
 
@@ -72,7 +72,7 @@ final class PreviousApplicationPublicationNoTest extends MockeryTestCase
         $publication = m::mock(PublicationLink::class);
         $publication->shouldReceive('getPublication->getPubType')->once()->andReturn($pubType);
         $publication->shouldReceive('getPublication->getPublicationNo')->once()->andReturn($currentPublicationNo);
-        $publication->shouldReceive('getTrafficArea')->once()->andReturn($trafficArea);
+        $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
         $publication->shouldReceive('getApplication->getStatus->getId')->andReturn($appStatus);
         $publication->shouldReceive('getLicence->getId')->once()->andReturn($licId);
 

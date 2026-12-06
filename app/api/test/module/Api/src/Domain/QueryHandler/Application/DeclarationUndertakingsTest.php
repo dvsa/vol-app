@@ -38,7 +38,7 @@ final class DeclarationUndertakingsTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
-        $mockApplication->expects('isGoods')->andReturn(true);
+        $mockApplication->expects('isGoods')->withNoArgs()->andReturn(true);
 
         $data = [
             'foo' => 'bar',

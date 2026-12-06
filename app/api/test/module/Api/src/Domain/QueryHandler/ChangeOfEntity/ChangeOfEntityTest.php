@@ -39,7 +39,7 @@ final class ChangeOfEntityTest extends QueryHandlerTestCase
 
         $entity = m::mock(ChangeOfEntityEntity::class)->makePartial();
         $entity
-            ->expects('serialize')
+            ->expects('serialize')->with([])
             ->andReturn(['foo']);
 
         $this->repoMap['ChangeOfEntity']->expects('fetchUsingId')

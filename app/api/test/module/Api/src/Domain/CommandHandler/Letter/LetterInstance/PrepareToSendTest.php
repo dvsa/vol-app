@@ -31,11 +31,11 @@ final class PrepareToSendTest extends MockeryTestCase
     private function mockChoice(string $label, string $inputType): LetterInstanceChoice
     {
         $letterChoice = m::mock(LetterChoice::class);
-        $letterChoice->shouldReceive('getLabel')->andReturn($label);
-        $letterChoice->expects('getInputType')->andReturn($inputType);
+        $letterChoice->shouldReceive('getLabel')->withNoArgs()->andReturn($label);
+        $letterChoice->expects('getInputType')->withNoArgs()->andReturn($inputType);
 
         $instanceChoice = m::mock(LetterInstanceChoice::class);
-        $instanceChoice->expects('getLetterChoice')->andReturn($letterChoice);
+        $instanceChoice->expects('getLetterChoice')->withNoArgs()->andReturn($letterChoice);
 
         return $instanceChoice;
     }
@@ -45,11 +45,11 @@ final class PrepareToSendTest extends MockeryTestCase
         // VOL-7308: first/final is a letter *choice* within one letter type, so the
         // Docs & attachments description must carry the chosen variant.
         $letterType = m::mock(LetterType::class);
-        $letterType->expects('getName')->andReturn('GV - Incomplete app New/Var');
+        $letterType->expects('getName')->withNoArgs()->andReturn('GV - Incomplete app New/Var');
 
         $letterInstance = m::mock(LetterInstance::class);
-        $letterInstance->expects('getLetterType')->andReturn($letterType);
-        $letterInstance->expects('getLetterInstanceChoices')->andReturn(new ArrayCollection([
+        $letterInstance->expects('getLetterType')->withNoArgs()->andReturn($letterType);
+        $letterInstance->expects('getLetterInstanceChoices')->withNoArgs()->andReturn(new ArrayCollection([
             $this->mockChoice('First request', 'radio'),
             $this->mockChoice('Include urgent flag', 'checkbox'),
         ]));
@@ -63,11 +63,11 @@ final class PrepareToSendTest extends MockeryTestCase
     public function testDescriptionIsJustTypeNameWithoutRadioChoices(): void
     {
         $letterType = m::mock(LetterType::class);
-        $letterType->expects('getName')->andReturn('GV - Blank letter to operator');
+        $letterType->expects('getName')->withNoArgs()->andReturn('GV - Blank letter to operator');
 
         $letterInstance = m::mock(LetterInstance::class);
-        $letterInstance->expects('getLetterType')->andReturn($letterType);
-        $letterInstance->expects('getLetterInstanceChoices')->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterType')->withNoArgs()->andReturn($letterType);
+        $letterInstance->expects('getLetterInstanceChoices')->withNoArgs()->andReturn(new ArrayCollection());
 
         $this->assertSame('GV - Blank letter to operator', $this->buildDescription($letterInstance));
     }
@@ -75,8 +75,8 @@ final class PrepareToSendTest extends MockeryTestCase
     public function testDescriptionFallsBackWhenNoLetterType(): void
     {
         $letterInstance = m::mock(LetterInstance::class);
-        $letterInstance->expects('getLetterType')->andReturn(null);
-        $letterInstance->expects('getLetterInstanceChoices')->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterType')->withNoArgs()->andReturn(null);
+        $letterInstance->expects('getLetterInstanceChoices')->withNoArgs()->andReturn(new ArrayCollection());
 
         $this->assertSame('Letter', $this->buildDescription($letterInstance));
     }
@@ -93,8 +93,8 @@ final class PrepareToSendTest extends MockeryTestCase
     private function mockRequiresInputIssue(string $heading, bool $requiresInput, bool $edited): m\MockInterface
     {
         $issue = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstanceIssue::class);
-        $issue->expects('isInputPending')->andReturn($requiresInput && !$edited);
-        $issue->shouldReceive('getDisplayName')->andReturn($heading);
+        $issue->expects('isInputPending')->withNoArgs()->andReturn($requiresInput && !$edited);
+        $issue->shouldReceive('getDisplayName')->withNoArgs()->andReturn($heading);
 
         return $issue;
     }
@@ -104,11 +104,11 @@ final class PrepareToSendTest extends MockeryTestCase
         // VOL-7402: a section flagged "requires input" must be changed from its
         // default content before the letter can be sent.
         $letterInstance = m::mock(LetterInstance::class);
-        $letterInstance->expects('getLetterInstanceIssues')->andReturn(new ArrayCollection([
+        $letterInstance->expects('getLetterInstanceIssues')->withNoArgs()->andReturn(new ArrayCollection([
             $this->mockRequiresInputIssue('Financial evidence', true, false),
         ]));
-        $letterInstance->expects('getLetterInstanceSections')->andReturn(new ArrayCollection());
-        $letterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceSections')->withNoArgs()->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceTodos')->withNoArgs()->andReturn(new ArrayCollection());
 
         $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\ValidationException::class);
 
@@ -123,12 +123,12 @@ final class PrepareToSendTest extends MockeryTestCase
     public function testPrepareToSendAllowedWhenRequiredInputProvided(): void
     {
         $letterInstance = m::mock(LetterInstance::class);
-        $letterInstance->expects('getLetterInstanceIssues')->andReturn(new ArrayCollection([
+        $letterInstance->expects('getLetterInstanceIssues')->withNoArgs()->andReturn(new ArrayCollection([
             $this->mockRequiresInputIssue('Financial evidence', true, true),
             $this->mockRequiresInputIssue('Adverts', false, false),
         ]));
-        $letterInstance->expects('getLetterInstanceSections')->andReturn(new ArrayCollection());
-        $letterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceSections')->withNoArgs()->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceTodos')->withNoArgs()->andReturn(new ArrayCollection());
 
         $this->assertRequiredInput($letterInstance);
     }
@@ -136,17 +136,17 @@ final class PrepareToSendTest extends MockeryTestCase
     public function testPrepareToSendBlockedWhenRequiredInputSectionUnedited(): void
     {
         $sectionVersion = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterSectionVersion::class);
-        $sectionVersion->expects('getName')->andReturn('Introductory wording');
+        $sectionVersion->expects('getName')->withNoArgs()->andReturn('Introductory wording');
 
         $section = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstanceSection::class);
-        $section->expects('requiresInput')->andReturn(true);
-        $section->expects('hasBeenEdited')->andReturn(false);
-        $section->expects('getLetterSectionVersion')->andReturn($sectionVersion);
+        $section->expects('requiresInput')->withNoArgs()->andReturn(true);
+        $section->expects('hasBeenEdited')->withNoArgs()->andReturn(false);
+        $section->expects('getLetterSectionVersion')->withNoArgs()->andReturn($sectionVersion);
 
         $letterInstance = m::mock(LetterInstance::class);
-        $letterInstance->expects('getLetterInstanceIssues')->andReturn(new ArrayCollection());
-        $letterInstance->expects('getLetterInstanceSections')->andReturn(new ArrayCollection([$section]));
-        $letterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceIssues')->withNoArgs()->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceSections')->withNoArgs()->andReturn(new ArrayCollection([$section]));
+        $letterInstance->expects('getLetterInstanceTodos')->withNoArgs()->andReturn(new ArrayCollection());
 
         $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\ValidationException::class);
 
@@ -161,16 +161,16 @@ final class PrepareToSendTest extends MockeryTestCase
     private function mockRequiresInputTodo(?string $name, bool $requiresInput, bool $edited): m\MockInterface
     {
         $letterTodo = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterTodo::class);
-        $letterTodo->shouldReceive('getTodoKey')->andReturn('FI01');
+        $letterTodo->shouldReceive('getTodoKey')->withNoArgs()->andReturn('FI01');
 
         $todoVersion = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterTodoVersion::class);
-        $todoVersion->shouldReceive('getName')->andReturn($name);
-        $todoVersion->shouldReceive('getLetterTodo')->andReturn($letterTodo);
+        $todoVersion->shouldReceive('getName')->withNoArgs()->andReturn($name);
+        $todoVersion->shouldReceive('getLetterTodo')->withNoArgs()->andReturn($letterTodo);
 
         $todo = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstanceTodo::class);
-        $todo->expects('isInputPending')->andReturn($requiresInput && !$edited);
-        $todo->shouldReceive('isCustom')->andReturn(false);
-        $todo->shouldReceive('getLetterTodoVersion')->andReturn($todoVersion);
+        $todo->expects('isInputPending')->withNoArgs()->andReturn($requiresInput && !$edited);
+        $todo->shouldReceive('isCustom')->withNoArgs()->andReturn(false);
+        $todo->shouldReceive('getLetterTodoVersion')->withNoArgs()->andReturn($todoVersion);
 
         return $todo;
     }
@@ -178,9 +178,9 @@ final class PrepareToSendTest extends MockeryTestCase
     private function letterInstanceWithTodos(array $todos): m\MockInterface
     {
         $letterInstance = m::mock(LetterInstance::class);
-        $letterInstance->expects('getLetterInstanceIssues')->andReturn(new ArrayCollection());
-        $letterInstance->expects('getLetterInstanceSections')->andReturn(new ArrayCollection());
-        $letterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection($todos));
+        $letterInstance->expects('getLetterInstanceIssues')->withNoArgs()->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceSections')->withNoArgs()->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceTodos')->withNoArgs()->andReturn(new ArrayCollection($todos));
 
         return $letterInstance;
     }
@@ -255,9 +255,9 @@ final class PrepareToSendTest extends MockeryTestCase
         $issue = $this->otherIssue();
         $issue->setEditedHeading('Vehicle storage');
         $letterInstance = m::mock(LetterInstance::class);
-        $letterInstance->expects('getLetterInstanceIssues')->andReturn(new ArrayCollection([$issue]));
-        $letterInstance->expects('getLetterInstanceSections')->andReturn(new ArrayCollection());
-        $letterInstance->expects('getLetterInstanceTodos')->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceIssues')->withNoArgs()->andReturn(new ArrayCollection([$issue]));
+        $letterInstance->expects('getLetterInstanceSections')->withNoArgs()->andReturn(new ArrayCollection());
+        $letterInstance->expects('getLetterInstanceTodos')->withNoArgs()->andReturn(new ArrayCollection());
 
         $this->assertBlockedNaming($letterInstance, 'Vehicle storage');
     }

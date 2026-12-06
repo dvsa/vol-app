@@ -71,7 +71,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER);
 
         $this->mockRepo(\Dvsa\Olcs\Api\Domain\Repository\Document::class)
-            ->shouldReceive('fetchById')->twice()
+            ->shouldReceive('fetchById')->with('123')->twice()
             ->andReturn($document = $this->getMockDocument(true));
 
         $this->setIsValid('isOwner', [$document], true);
@@ -88,7 +88,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $org = $this->getMockOrganisation());
 
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')->twice()
+            ->shouldReceive('fetchById')->with('123')->twice()
             ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\Correspondence::class)
             ->expects('fetchList')
@@ -116,7 +116,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $org = $this->getMockOrganisation());
 
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')->times(3)
+            ->shouldReceive('fetchById')->with('123')->times(3)
             ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\Correspondence::class)
             ->expects('fetchList')
@@ -148,7 +148,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $org = $this->getMockOrganisation());
 
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')->twice()
+            ->shouldReceive('fetchById')->with('123')->twice()
             ->andReturn($this->getMockDocument(false));
         $this->mockRepo(Repository\Correspondence::class)
             ->expects('fetchList')
@@ -176,7 +176,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER);
 
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')->twice()
+            ->shouldReceive('fetchById')->with('123')->twice()
             ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\Correspondence::class)
             ->shouldReceive('fetchList')
@@ -199,7 +199,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_TRANSPORT_MANAGER_USER, null, $userId = 437924);
 
         $this->mockRepo(Repository\Document::class)
-            ->expects('fetchById')
+            ->expects('fetchById')->with('123')
             ->andReturn($document = $this->getMockDocument(true, $userId));
 
         $this->assertTrue($this->sut->isValid(static::DOCUMENT_ID));
@@ -214,7 +214,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_TRANSPORT_MANAGER_USER, null, 9000);
 
         $this->mockRepo(Repository\Document::class)
-            ->expects('fetchById')
+            ->expects('fetchById')->with('123')
             ->andReturn($document = $this->getMockDocument(true, 8999));
 
         $this->assertFalse($this->sut->isValid(static::DOCUMENT_ID));
@@ -240,7 +240,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
-                ->expects('getLocalAuthority')
+                ->expects('getLocalAuthority')->withNoArgs()
                 ->andReturn($mockLocalAuthority)
                 ->getMock()
             ]);
@@ -268,7 +268,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
-                    ->expects('getLocalAuthority')
+                    ->expects('getLocalAuthority')->withNoArgs()
                     ->andReturn($mockLocalAuthority)
                     ->getMock(),
                 m::mock(Entity\Ebsr\TxcInbox::class),
@@ -297,7 +297,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
-                    ->expects('getLocalAuthority')
+                    ->expects('getLocalAuthority')->withNoArgs()
                     ->andReturn($mockLocalAuthority)
                     ->getMock(),
                 m::mock(Entity\Ebsr\TxcInbox::class),
@@ -331,7 +331,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
-                    ->expects('getLocalAuthority')
+                    ->expects('getLocalAuthority')->withNoArgs()
                     ->andReturn($mockLocalAuthorityB)
                     ->getMock()
             ]);
@@ -359,7 +359,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
-                    ->expects('getLocalAuthority')
+                    ->expects('getLocalAuthority')->withNoArgs()
                     ->andReturn(null)
                     ->getMock()
             ]);
@@ -537,7 +537,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER);
 
         $this->mockRepo(\Dvsa\Olcs\Api\Domain\Repository\Document::class)
-            ->shouldReceive('fetchById')->times(3)
+            ->shouldReceive('fetchById')->with('123')->times(3)
             ->andReturn($document = $this->getMockDocument(
                 isExternal: false,
                 categoryId: Entity\System\Category::CATEGORY_LICENSING,
@@ -555,7 +555,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER);
 
         $this->mockRepo(\Dvsa\Olcs\Api\Domain\Repository\Document::class)
-            ->shouldReceive('fetchById')->times(3)
+            ->shouldReceive('fetchById')->with('123')->times(3)
             ->andReturn($document = $this->getMockDocument(
                 isExternal: false,
                 categoryId: Entity\System\Category::CATEGORY_LICENSING,
@@ -573,7 +573,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER);
 
         $this->mockRepo(\Dvsa\Olcs\Api\Domain\Repository\Document::class)
-            ->shouldReceive('fetchById')->twice()
+            ->shouldReceive('fetchById')->with('123')->twice()
             ->andReturn($document = $this->getMockDocument(
                 isExternal: false,
                 categoryId: Entity\System\Category::CATEGORY_LICENSING,

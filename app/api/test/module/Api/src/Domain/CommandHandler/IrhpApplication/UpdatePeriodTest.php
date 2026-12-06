@@ -73,7 +73,7 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
      */
     public function testHandleCommand(): void
     {
-        $this->irhpApplicationEntity->shouldReceive('getId')
+        $this->irhpApplicationEntity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($this->data['id']);
 
@@ -100,7 +100,7 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
             ->with($this->data['irhpPermitStock'])
             ->andReturn($this->irhpPermitWindowEntity);
 
-        $this->irhpPermitWindowEntity->shouldReceive('getId')
+        $this->irhpPermitWindowEntity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(5343);
 
@@ -180,11 +180,11 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn(3665);
 
-        $this->irhpPermitWindowEntity->shouldReceive('getId')
+        $this->irhpPermitWindowEntity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(5343);
 
-        $this->irhpPermitWindowEntity->shouldReceive('getId')
+        $this->irhpPermitWindowEntity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(6643);
 
@@ -268,7 +268,7 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn(3665);
 
-        $this->irhpPermitWindowEntity->shouldReceive('getId')
+        $this->irhpPermitWindowEntity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(5343);
 

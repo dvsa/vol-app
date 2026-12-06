@@ -26,12 +26,12 @@ final class OpenBusRegTest extends QueryHandlerTestCase
 
         $expected = [
             m::mock(BusRegSearchView::class)
-                ->shouldReceive('serialize')->once()->andReturn('foo')->getMock()
+                ->shouldReceive('serialize')->with([])->once()->andReturn('foo')->getMock()
         ];
 
         $this->repoMap['BusRegSearchView']->expects(
             'fetchActiveByLicence'
-        )->andReturn($expected);
+        )->with(null)->andReturn($expected);
 
         $this->assertEquals([
             'count' => 1,

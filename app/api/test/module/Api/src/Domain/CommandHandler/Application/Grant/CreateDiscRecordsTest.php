@@ -68,9 +68,9 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->expects('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getActiveVehicles')->once()
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn($activeVehicles);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -122,11 +122,11 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->expects('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isGoods')->once()
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getActiveVehicles')->once()
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn($activeVehicles);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -188,11 +188,11 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->expects('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isGoods')->once()
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getActiveVehicles')->once()
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn($activeVehicles);
 
         $this->repoMap['Application']->expects('fetchUsingId')

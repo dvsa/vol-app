@@ -93,13 +93,13 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $validatorChain = m::mock(ValidatorChain::class);
         $validatorChain->expects('attach');
-        $validatorChain->expects('getValidators')->andReturn([]);
+        $validatorChain->expects('getValidators')->withNoArgs()->andReturn([]);
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->twice()->andReturnSelf();
-        $inputFilter->expects('getValidatorChain')->andReturn($validatorChain);
+        $inputFilter->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
-        $this->form->expects('getInputFilter')->andReturn($inputFilter);
+        $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $mockTaElement->shouldReceive('get->setValueOptions')->with('POSSIBLE_TRAFFIC_AREAS')->once();
         $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once();

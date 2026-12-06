@@ -39,8 +39,8 @@ final class ModifyTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn(111);
-        $dto->expects('getApplication')->andReturn(123);
+        $dto->shouldReceive('getId')->withNoArgs()->andReturn(111);
+        $dto->expects('getApplication')->withNoArgs()->andReturn(123);
 
         $this->setIsValid('canAccessApplication', [123], $canAccessApplication);
         $this->setIsValid('canAccessLicenceVehicle', [111], $canAccess1);

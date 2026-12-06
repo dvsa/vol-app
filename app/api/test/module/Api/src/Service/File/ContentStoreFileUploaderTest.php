@@ -81,7 +81,7 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
         $file->setContent($expectContent);
 
         $response = m::mock(Response::class);
-        $response->expects('isSuccess')
+        $response->expects('isSuccess')->withNoArgs()
             ->andReturn(true);
 
         $this->mockContentStoreCli->shouldReceive('write')
@@ -106,9 +106,9 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
 
         $response = m::mock(Response::class);
         $response
-            ->shouldReceive('isSuccess')->once()->andReturn(false)
-            ->shouldReceive('getStatusCode')->twice()->andReturn(Response::STATUS_CODE_500)
-            ->shouldReceive('getBody')->once()->andReturn($respBody);
+            ->shouldReceive('isSuccess')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getStatusCode')->withNoArgs()->twice()->andReturn(Response::STATUS_CODE_500)
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn($respBody);
 
         $this->mockContentStoreCli->shouldReceive('write')
             ->once()
@@ -123,8 +123,8 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
 
         $response = m::mock(Response::class);
         $response
-            ->shouldReceive('isSuccess')->once()->andReturn(false)
-            ->shouldReceive('getStatusCode')->once()->andReturn(Response::STATUS_CODE_415);
+            ->shouldReceive('isSuccess')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getStatusCode')->withNoArgs()->once()->andReturn(Response::STATUS_CODE_415);
 
         $this->mockContentStoreCli->shouldReceive('write')
             ->once()

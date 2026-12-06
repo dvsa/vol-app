@@ -39,7 +39,8 @@ final class PublicationLinkListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')
+            ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn('foo');
 
         $this->repoMap['PublicationLink']->expects('fetchList')
             ->with($query, m::type('integer'))
@@ -60,13 +61,14 @@ final class PublicationLinkListTest extends QueryHandlerTestCase
         $query = Qry::create(['application' => 1]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')
+            ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn('foo');
 
         $mockApplication = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(2)
                 ->once()
                 ->getMock()

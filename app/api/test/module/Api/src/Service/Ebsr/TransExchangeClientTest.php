@@ -45,7 +45,7 @@ final class TransExchangeClientTest extends TestCase
 
         $mockRequest = m::mock(Request::class);
         $mockRequest->expects('setContent')->with($requestBody);
-        $mockRequest->expects('getHeaders')->andReturn(
+        $mockRequest->expects('getHeaders')->withNoArgs()->andReturn(
             m::mock(Headers::class)->expects('addHeaders')->with(
                 [
                     'X-Correlation-Id' => 'TEST_CORRELATION_ID'
@@ -53,11 +53,11 @@ final class TransExchangeClientTest extends TestCase
             )->getMock()
         );
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('getContent')->andReturn($responseContent);
-        $mockResponse->expects('toString')->andReturn($responseStringContent);
+        $mockResponse->expects('getContent')->withNoArgs()->andReturn($responseContent);
+        $mockResponse->expects('toString')->withNoArgs()->andReturn($responseStringContent);
         $mockClient = m::mock(RestClient::class);
-        $mockClient->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
-        $mockClient->expects('send')->andReturn($mockResponse);
+        $mockClient->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
+        $mockClient->expects('send')->withNoArgs()->andReturn($mockResponse);
         $mockParser = m::mock(ParseXmlString::class);
         $mockParser->shouldReceive('filter')->once()->with($responseContent)->andReturn($domDocument);
         $mockXsd = m::mock(Xsd::class);
@@ -93,7 +93,7 @@ final class TransExchangeClientTest extends TestCase
 
         $mockRequest = m::mock(Request::class);
         $mockRequest->expects('setContent')->with($requestBody);
-        $mockRequest->expects('getHeaders')->andReturn(
+        $mockRequest->expects('getHeaders')->withNoArgs()->andReturn(
             m::mock(Headers::class)->expects('addHeaders')->with(
                 [
                     'X-Correlation-Id' => 'TEST_CORRELATION_ID'
@@ -101,16 +101,16 @@ final class TransExchangeClientTest extends TestCase
             )->getMock()
         );
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('getContent')->andReturn($responseContent);
-        $mockResponse->expects('toString')->andReturn($responseStringContent);
+        $mockResponse->expects('getContent')->withNoArgs()->andReturn($responseContent);
+        $mockResponse->expects('toString')->withNoArgs()->andReturn($responseStringContent);
         $mockClient = m::mock(RestClient::class);
-        $mockClient->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
-        $mockClient->expects('send')->andReturn($mockResponse);
+        $mockClient->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
+        $mockClient->expects('send')->withNoArgs()->andReturn($mockResponse);
         $mockParser = m::mock(ParseXmlString::class);
         $mockParser->shouldReceive('filter')->once()->with($responseContent)->andReturn($domDocument);
         $mockXsd = m::mock(Xsd::class);
         $mockXsd->shouldReceive('isValid')->once()->with($domDocument)->andReturn(false);
-        $mockXsd->shouldReceive('getMessages')->once()->andReturn($errorMessages);
+        $mockXsd->shouldReceive('getMessages')->withNoArgs()->once()->andReturn($errorMessages);
         $mockFilter = m::mock(MapXmlFile::class);
         $sut = new TransExchangeClient($mockClient, $mockFilter, $mockParser, $mockXsd, "TEST_CORRELATION_ID");
         $this->assertEquals($result, $sut->makeRequest($requestBody));

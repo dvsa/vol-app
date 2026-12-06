@@ -25,9 +25,9 @@ final class NoOfPermitsFormTest extends TestCase
 
         $noOfPermitsForm = m::mock(NoOfPermitsForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $noOfPermitsForm->expects('callParentGetMessages')
+        $noOfPermitsForm->expects('callParentGetMessages')->withNoArgs()
             ->andReturn($existingErrorMessages);
-        $noOfPermitsForm->expects('callParentIsValid')
+        $noOfPermitsForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(false);
 
         $this->assertFalse($noOfPermitsForm->isValid());
@@ -37,7 +37,7 @@ final class NoOfPermitsFormTest extends TestCase
     public function testParentValidAllZeroFields(): void
     {
         $noOfPermitsForm = $this->createParentValidForm(false, false, false, false);
-        $noOfPermitsForm->expects('callParentGetMessages')
+        $noOfPermitsForm->expects('callParentGetMessages')->withNoArgs()
             ->andReturn([]);
 
         $this->assertFalse($noOfPermitsForm->isValid());
@@ -91,7 +91,7 @@ final class NoOfPermitsFormTest extends TestCase
             ->shouldAllowMockingProtectedMethods();
         $noOfPermitsForm->add($fieldsFieldset);
 
-        $noOfPermitsForm->expects('callParentIsValid')
+        $noOfPermitsForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(true);
 
         return $noOfPermitsForm;
@@ -100,9 +100,9 @@ final class NoOfPermitsFormTest extends TestCase
     private function createNoOfPermitsElementMock(string $name, $hasNonZeroValue): NoOfPermitsElement
     {
         $noOfPermitsElement = m::mock(NoOfPermitsElement::class);
-        $noOfPermitsElement->expects('getName')
+        $noOfPermitsElement->expects('getName')->withNoArgs()
             ->andReturn($name);
-        $noOfPermitsElement->shouldReceive('hasNonZeroValue')
+        $noOfPermitsElement->shouldReceive('hasNonZeroValue')->withNoArgs()
             ->andReturn($hasNonZeroValue);
 
         return $noOfPermitsElement;

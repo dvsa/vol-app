@@ -41,12 +41,12 @@ final class GoodsVehiclesExportTest extends QueryHandlerTestCase
         $mockListQb = m::mock(QueryBuilder::class);
 
         $mockLicEntity = m::mock(Entity\Application\Application::class)
-            ->shouldReceive('getId')->once()->andReturn(self::LICENCE_ID)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LICENCE_ID)
             ->getMock();
 
         $mockAppEntity = m::mock(Entity\Application\Application::class)
-            ->shouldReceive('getId')->once()->andReturn(self::APP_ID)
-            ->shouldReceive('getLicence')->once()->andReturn($mockLicEntity)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::APP_ID)
+            ->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLicEntity)
             ->getMock();
 
         $this->repoMap['Application']

@@ -36,7 +36,7 @@ final class FileProcessorTest extends TestCase
         touch($xmlFilename);
 
         $mockFile = m::mock(File::class);
-        $mockFile->expects('getContent')->andReturn($fileContent);
+        $mockFile->expects('getContent')->withNoArgs()->andReturn($fileContent);
 
         $mockFileUploader = m::mock(FileUploaderInterface::class);
         $mockFileUploader->expects('download')->with($fileIdentifier)->andReturn($mockFile);
@@ -77,7 +77,7 @@ final class FileProcessorTest extends TestCase
         touch(vfsStream::url('root/ebsr1.xml'));
 
         $mockFile = m::mock(File::class);
-        $mockFile->expects('getContent')->andReturn($fileContent);
+        $mockFile->expects('getContent')->withNoArgs()->andReturn($fileContent);
 
         $mockFileUploader = m::mock(FileUploaderInterface::class);
         $mockFileUploader->expects('download')->with($fileIdentifier)->andReturn($mockFile);
@@ -110,7 +110,7 @@ final class FileProcessorTest extends TestCase
         $extractDir = vfsStream::url('root');
 
         $mockFile = m::mock(File::class);
-        $mockFile->expects('getContent')->andReturn($fileContent);
+        $mockFile->expects('getContent')->withNoArgs()->andReturn($fileContent);
 
         $mockFileUploader = m::mock(FileUploaderInterface::class);
         $mockFileUploader->expects('download')->with($fileIdentifier)->andReturn($mockFile);
@@ -144,7 +144,7 @@ final class FileProcessorTest extends TestCase
         $exceptionMessage =
 
         $mockFile = m::mock(File::class);
-        $mockFile->expects('getContent')->andReturn($fileContent);
+        $mockFile->expects('getContent')->withNoArgs()->andReturn($fileContent);
 
         $mockFileUploader = m::mock(FileUploaderInterface::class);
         $mockFileUploader->expects('download')->with($fileIdentifier)->andReturn($mockFile);

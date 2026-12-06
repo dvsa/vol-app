@@ -26,7 +26,7 @@ final class LicenceWithCorrespondenceCdTest extends QueryHandlerTestCase
         $query = Qry::create($queryData);
 
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
-        $mockResult->shouldReceive('getTradingNames')->once()->andReturn([]);
+        $mockResult->shouldReceive('getTradingNames')->withNoArgs()->once()->andReturn([]);
         $this->repoMap['Licence']->expects('fetchUsingId')->with($query)->andReturn($mockResult);
 
         $result = $this->sut->handleQuery($query);

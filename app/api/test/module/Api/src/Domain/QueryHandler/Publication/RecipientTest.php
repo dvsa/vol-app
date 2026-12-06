@@ -36,7 +36,7 @@ final class RecipientTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->expects('serialize')
+                    ->expects('serialize')->with(['trafficAreas'])
                     ->andReturn(['foo'])
                     ->getMock()
             );

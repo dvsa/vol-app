@@ -58,6 +58,7 @@ final class ApplicationTest extends QueryHandlerTestCase
             SmsNumberCapture::class => new SmsNumberCapture($this->toggleService),
         ];
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+            ->with(Permission::SELFSERVE_USER, null)
             ->andReturnUsing(fn ($permission) => $permission === Permission::SELFSERVE_USER && $this->isExternal);
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
@@ -78,31 +79,31 @@ final class ApplicationTest extends QueryHandlerTestCase
             ->setId($applicationId)
             ->shouldReceive('getPublicationLinks')->with()->once()
                 ->andReturn(new \Doctrine\Common\Collections\ArrayCollection())
-            ->shouldReceive('getVariationCompletion')
+            ->shouldReceive('getVariationCompletion')->withNoArgs()
             ->andReturn(null)
             ->once()
-            ->shouldReceive('isPublishable')
+            ->shouldReceive('isPublishable')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getLicence')->times(3)
+            ->shouldReceive('getLicence')->withNoArgs()->times(3)
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(222)
                 ->once()
-                ->shouldReceive('getOrganisation')->twice()->andReturn(
+                ->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn(
                     m::mock(Organisation::class)
-                        ->shouldReceive('isMlh')
+                        ->shouldReceive('isMlh')->withNoArgs()
                         ->once()
                         ->andReturn(true)
-                        ->shouldReceive('getAllowedOperatorLocation')
+                        ->shouldReceive('getAllowedOperatorLocation')->withNoArgs()
                         ->once()
                         ->andReturn('GB')
                         ->getMock()
                 )
                 ->getMock()
             )
-            ->shouldReceive('isSpecialRestricted')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
@@ -178,41 +179,45 @@ final class ApplicationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 7, 'validateAppCompletion' => true]);
 
         $correspondenceCd = m::mock(ContactDetails::class);
-        $correspondenceCd->shouldReceive('getPhoneContacts')->andReturn(new \Doctrine\Common\Collections\ArrayCollection($smsNumber === null ? [] : [(new \Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact(new \Dvsa\Olcs\Api\Entity\System\RefData(\Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact::TYPE_SMS)))->setPhoneNumber($smsNumber)]));
+        $correspondenceCd->shouldReceive('getPhoneContacts')
+            ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection($smsNumber === null ? [] : [(new \Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact(new \Dvsa\Olcs\Api\Entity\System\RefData(\Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact::TYPE_SMS)))->setPhoneNumber($smsNumber)]));
 
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->expects('isMlh')->andReturn(false);
-        $organisation->expects('getAllowedOperatorLocation')->andReturn('GB');
+        $organisation->expects('isMlh')->withNoArgs()->andReturn(false);
+        $organisation->expects('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB');
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getId')->andReturn(211);
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($correspondenceCd);
-        $licence->shouldReceive('getOrganisation')->twice()->andReturn($organisation);
+        $licence->expects('getId')->withNoArgs()->andReturn(211);
+        $licence->shouldReceive('getCorrespondenceCd')->withNoArgs()->andReturn($correspondenceCd);
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisation);
 
         $completion = m::mock(ApplicationCompletion::class);
-        $completion->shouldReceive('getAddressesStatus')->andReturn(ApplicationCompletion::STATUS_COMPLETE);
+        $completion->shouldReceive('getAddressesStatus')
+            ->withNoArgs()->andReturn(ApplicationCompletion::STATUS_COMPLETE);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(7);
         $application->setIsVariation(false);
         $application->setStatus((new RefData())->setId($status));
-        $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('getApplicationCompletion')->andReturn($completion);
-        $application->expects('getPublicationLinks')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
-        $application->expects('getVariationCompletion')->andReturn(null);
-        $application->expects('isPublishable')->andReturn(false);
-        $application->expects('canCreateCase')->andReturn(false);
-        $application->expects('isSpecialRestricted')->andReturn(false);
+        $application->shouldReceive('getLicence')->withNoArgs()->andReturn($licence);
+        $application->shouldReceive('getApplicationCompletion')->withNoArgs()->andReturn($completion);
+        $application->expects('getPublicationLinks')
+            ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
+        $application->expects('getVariationCompletion')->withNoArgs()->andReturn(null);
+        $application->expects('isPublishable')->withNoArgs()->andReturn(false);
+        $application->expects('canCreateCase')->withNoArgs()->andReturn(false);
+        $application->expects('isSpecialRestricted')->withNoArgs()->andReturn(false);
         $application->expects('serialize')->andReturn([
             'applicationCompletion' => ['addressesStatus' => ApplicationCompletion::STATUS_COMPLETE, 'peopleStatus' => 2],
         ]);
 
         $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
-        $this->repoMap['Note']->expects('fetchForOverview')->andReturn(null);
-        $this->repoMap['SystemParameter']->expects('getDisableSelfServeCardPayments')->andReturn(false);
+        $this->repoMap['Note']->expects('fetchForOverview')->with(211)->andReturn(null);
+        $this->repoMap['SystemParameter']->expects('getDisableSelfServeCardPayments')->withNoArgs()->andReturn(false);
         $this->mockedSmServices['SectionAccessService']->expects('getAccessibleSections')->andReturn([]);
-        $this->mockedSmServices['FeesHelperService']->expects('getTotalOutstandingFeeAmountForApplication')->andReturn(0);
+        $this->mockedSmServices['FeesHelperService']->expects('getTotalOutstandingFeeAmountForApplication')
+            ->with(7)->andReturn(0);
         // a query, so nothing is written
         $this->commandHandler->shouldReceive('handleCommand')->never();
 

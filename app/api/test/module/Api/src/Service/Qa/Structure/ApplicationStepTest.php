@@ -40,11 +40,11 @@ final class ApplicationStepTest extends MockeryTestCase
         $this->validatorListRepresentation = ['validatorListRepresentation'];
 
         $this->element = m::mock(ElementInterface::class);
-        $this->element->shouldReceive('getRepresentation')
+        $this->element->shouldReceive('getRepresentation')->withNoArgs()
             ->andReturn($this->elementRepresentation);
 
         $this->validatorList = m::mock(ValidatorList::class);
-        $this->validatorList->shouldReceive('getRepresentation')
+        $this->validatorList->shouldReceive('getRepresentation')->withNoArgs()
             ->andReturn($this->validatorListRepresentation);
     }
 

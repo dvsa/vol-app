@@ -84,11 +84,11 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($id, \Doctrine\Orm\Query::HYDRATE_OBJECT, $version)
             ->andReturn(
                 m::mock(NonPiEntity::class)
-                    ->expects('setHearingType')
+                    ->expects('setHearingType')->with(null)
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
                     )
-                    ->shouldReceive('getId')->once()
+                    ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
                     ->shouldReceive('setCase')
                     ->with(m::type(Entity\Cases\Cases::class))->once()
@@ -112,7 +112,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     ->with($hearingDateTime)->once()
                     ->shouldReceive('setWitnessCount')
                     ->with($outputWitnesses)->once()
-                    ->shouldReceive('setOutcome')->once()
+                    ->shouldReceive('setOutcome')->with(null)->once()
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
                     )

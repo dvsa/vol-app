@@ -40,7 +40,7 @@ final class IrhpPermitTest extends RepositoryTestCase
     public function testGetPermitCount(?string $emissionsCategoryId, string $expectedExtra): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn(5);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn(5);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->assertSame(5, $this->sut->getPermitCount(1, $emissionsCategoryId));
@@ -66,7 +66,7 @@ final class IrhpPermitTest extends RepositoryTestCase
     public function testGetPermitCountByRange(): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn(5);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn(5);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->assertSame(5, $this->sut->getPermitCountByRange(1));
@@ -80,7 +80,7 @@ final class IrhpPermitTest extends RepositoryTestCase
     public function testGetEcmtAnnualPermitCountByLicenceAndStockEndYear(): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn(5);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn(5);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->assertSame(5, $this->sut->getEcmtAnnualPermitCountByLicenceAndStockEndYear(7, 2019));
@@ -102,7 +102,7 @@ final class IrhpPermitTest extends RepositoryTestCase
     public function testGetAssignedPermitNumbersByRange(): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getScalarResult')->andReturn([
+        $qb->stubbedQuery()->expects('getScalarResult')->withNoArgs()->andReturn([
             ['permitNumber' => 1],
             ['permitNumber' => 2],
         ]);
@@ -288,7 +288,7 @@ final class IrhpPermitTest extends RepositoryTestCase
         $rows = [['irhpPermitStockId' => 7, 'irhpPermitCount' => 8]];
 
         $dbalResult = m::mock(Result::class);
-        $dbalResult->expects('fetchAllAssociative')->andReturn($rows);
+        $dbalResult->expects('fetchAllAssociative')->withNoArgs()->andReturn($rows);
 
         $connection = m::mock(Connection::class);
         $connection->expects('executeQuery')

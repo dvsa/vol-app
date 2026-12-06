@@ -109,7 +109,8 @@ class QueryHandlerTestCase extends MockeryTestCase
         if (!isset($this->mockedSmServices[AuthorizationService::class])) {
             $sm->expects('get')->with(AuthorizationService::class)
                 ->andReturn(
-                    m::mock(AuthorizationService::class)->shouldReceive('isGranted')->andReturn(false)->getMock()
+                    m::mock(AuthorizationService::class)->shouldReceive('isGranted')
+                        ->with(Permission::INTERNAL_USER, null)->andReturn(false)->getMock()
                 );
         }
 

@@ -120,7 +120,7 @@ final class OrganisationTest extends MockeryTestCase
         $id = 1;
 
         $this->mockResponse
-            ->expects('isOk')
+            ->expects('isOk')->withNoArgs()
             ->andReturn(false);
 
         //  expect

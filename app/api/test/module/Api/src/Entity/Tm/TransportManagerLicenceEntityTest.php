@@ -126,7 +126,7 @@ final class TransportManagerLicenceEntityTest extends EntityTester
     {
         $mockOrg = m::mock(Entities\Organisation\Organisation::class);
 
-        $this->mockLic->shouldReceive('getOrganisation')->once()->andReturn($mockOrg);
+        $this->mockLic->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($mockOrg);
 
         $this->assertEquals($mockOrg, $this->sut->getRelatedOrganisation());
     }

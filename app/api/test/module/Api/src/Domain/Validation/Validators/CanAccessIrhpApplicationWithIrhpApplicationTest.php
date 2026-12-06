@@ -28,7 +28,7 @@ final class CanAccessIrhpApplicationWithIrhpApplicationTest extends AbstractVali
     public function testIsValid(mixed $isOwner, mixed $expected): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
-        $this->auth->expects('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(IrhpApplication::class);
 
         $repo = $this->mockRepo('IrhpApplication');

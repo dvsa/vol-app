@@ -70,10 +70,10 @@ final class SubmissionEntityTest extends EntityTester
     public function testIsNiLicenceCase(): void
     {
         $mockLicence = m::mock();
-        $mockLicence->expects('getNiFlag')->andReturn('Y');
+        $mockLicence->expects('getNiFlag')->withNoArgs()->andReturn('Y');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->expects('getLicence')->andReturn($mockLicence);
+        $case->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);
@@ -87,10 +87,10 @@ final class SubmissionEntityTest extends EntityTester
     public function testIsNotNiLicenceCase(): void
     {
         $mockLicence = m::mock();
-        $mockLicence->expects('getNiFlag')->andReturn('N');
+        $mockLicence->expects('getNiFlag')->withNoArgs()->andReturn('N');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->expects('getLicence')->andReturn($mockLicence);
+        $case->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);
@@ -104,12 +104,12 @@ final class SubmissionEntityTest extends EntityTester
     public function testIsNiApplicationCase(): void
     {
         $mockApplication = m::mock();
-        $mockApplication->expects('getNiFlag')->andReturn('Y');
+        $mockApplication->expects('getNiFlag')->withNoArgs()->andReturn('Y');
 
         $case = m::mock(CaseEntity::class)->makePartial();
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->expects('getApplication')->andReturn($mockApplication);
+        $case->expects('getApplication')->withNoArgs()->andReturn($mockApplication);
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);
@@ -123,12 +123,12 @@ final class SubmissionEntityTest extends EntityTester
     public function testIsNotNiApplicationCase(): void
     {
         $mockApplication = m::mock();
-        $mockApplication->expects('getNiFlag')->andReturn('N');
+        $mockApplication->expects('getNiFlag')->withNoArgs()->andReturn('N');
 
         $case = m::mock(CaseEntity::class)->makePartial();
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->expects('getApplication')->andReturn($mockApplication);
+        $case->expects('getApplication')->withNoArgs()->andReturn($mockApplication);
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);
@@ -146,7 +146,7 @@ final class SubmissionEntityTest extends EntityTester
         $case = m::mock(CaseEntity::class)->makePartial();
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->expects('getApplication')->andReturnNull();
+        $case->expects('getApplication')->withNoArgs()->andReturnNull();
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);

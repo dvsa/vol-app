@@ -110,7 +110,7 @@ final class IrhpCandidatePermitTest extends RepositoryTestCase
     public function testFetchCountInRangeWhereApplicationAwaitingFee(?int $count, int $expected): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn($count);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn($count);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->assertSame($expected, $this->sut->fetchCountInRangeWhereApplicationAwaitingFee(1));
@@ -128,7 +128,7 @@ final class IrhpCandidatePermitTest extends RepositoryTestCase
     public function testFetchCountInStockWhereApplicationAwaitingFee(?int $count, int $expected): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn($count);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn($count);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->assertSame(

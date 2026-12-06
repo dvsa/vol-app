@@ -39,7 +39,7 @@ final class DeletePublicationLinkTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('isNew')->once()->andReturn(true);
+        $publication->shouldReceive('isNew')->withNoArgs()->once()->andReturn(true);
 
         $publicationLink = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLink->setPublication($publication);
@@ -79,7 +79,7 @@ final class DeletePublicationLinkTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 34]);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('isNew')->once()->andReturn(false);
+        $publication->shouldReceive('isNew')->withNoArgs()->once()->andReturn(false);
 
         $publicationLink = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLink->setPublication($publication);

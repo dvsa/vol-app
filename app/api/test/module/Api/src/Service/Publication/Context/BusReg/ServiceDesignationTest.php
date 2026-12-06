@@ -28,14 +28,14 @@ Test the bus reg service designation filter')]
         $otherServices = new ArrayCollection();
 
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->expects('getServiceNo')->andReturn($serviceNo);
-        $busReg->expects('getOtherServices')->andReturn($otherServices);
+        $busReg->expects('getServiceNo')->withNoArgs()->andReturn($serviceNo);
+        $busReg->expects('getOtherServices')->withNoArgs()->andReturn($otherServices);
 
         $otherService = new BusRegOtherService($busReg, $otherServiceNo);
         $otherServices->add($otherService);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->expects('getBusReg')->andReturn($busReg);
+        $publication->expects('getBusReg')->withNoArgs()->andReturn($busReg);
 
         $sut = new ServiceDesignation(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
 

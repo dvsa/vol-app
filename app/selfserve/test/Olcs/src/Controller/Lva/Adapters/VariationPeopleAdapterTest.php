@@ -49,13 +49,13 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $this->mockResp = m::mock(Response::class);
-        $this->mockResp->shouldReceive('isOk')->andReturn(true);
+        $this->mockResp->shouldReceive('isOk')->withNoArgs()->andReturn(true);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestCanModify')]
     public function testCanModify(bool $isExceptionalOrg, bool $expect): void
     {
-        $this->sut->expects('isExceptionalOrganisation')->andReturn($isExceptionalOrg);
+        $this->sut->expects('isExceptionalOrganisation')->withNoArgs()->andReturn($isExceptionalOrg);
 
         $this->assertEquals($expect, $this->sut->canModify());
     }
@@ -85,8 +85,8 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
             ->with($expect, ['unit_TableData']);
 
         $this->sut
-            ->expects('getTableData')->andReturn(['unit_TableData'])
-            ->shouldReceive('useDeltas')->once()->andReturn($useDeltas);
+            ->expects('getTableData')->withNoArgs()->andReturn(['unit_TableData'])
+            ->shouldReceive('useDeltas')->withNoArgs()->once()->andReturn($useDeltas);
 
         $this->sut->createTable();
     }
@@ -110,7 +110,7 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
 
     public function testAlterFormForOrganisationCantModify(): void
     {
-        $this->sut->expects('canModify')->andReturn(false);
+        $this->sut->expects('canModify')->withNoArgs()->andReturn(false);
 
         $this->mockPplSrv->shouldReceive('lockOrganisationForm')
             ->once()
@@ -124,15 +124,16 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
     public function testAlterFormForOrganisationCanModify(): void
     {
         $this->sut
-            ->expects('canModify')->andReturn(true)
-            ->shouldReceive('getOrganisationType')->once()->andReturn(RefData::ORG_TYPE_REGISTERED_COMPANY);
+            ->expects('canModify')->withNoArgs()->andReturn(true)
+            ->shouldReceive('getOrganisationType')
+            ->withNoArgs()->once()->andReturn(RefData::ORG_TYPE_REGISTERED_COMPANY);
 
         $this->mockPplSrv->shouldReceive('lockOrganisationForm')->never();
 
         $this->mockTbl
             ->shouldReceive('getAction')->once()->with('add')
             ->shouldReceive('removeAction')->once()->with('add')
-            ->shouldReceive('addAction')->once();
+            ->shouldReceive('addAction')->with('add', ['label' => 'lva.section.title.add_director'])->once();
 
         $this->sut->alterFormForOrganisation($this->mockForm, $this->mockTbl);
     }
@@ -144,8 +145,8 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
             ->with($this->mockForm, 'unit_OrgType');
 
         $this->sut
-            ->expects('canModify')->andReturn(false)
-            ->shouldReceive('getOrganisationType')->once()->andReturn('unit_OrgType');
+            ->expects('canModify')->withNoArgs()->andReturn(false)
+            ->shouldReceive('getOrganisationType')->withNoArgs()->once()->andReturn('unit_OrgType');
 
         $this->sut->alterAddOrEditFormForOrganisation($this->mockForm);
     }
@@ -154,14 +155,14 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
     {
         $this->mockPplSrv->shouldReceive('lockPersonForm')->never();
 
-        $this->sut->shouldReceive('canModify')->once()->andReturn(true);
+        $this->sut->shouldReceive('canModify')->withNoArgs()->once()->andReturn(true);
         $this->sut->alterAddOrEditFormForOrganisation($this->mockForm);
     }
 
     public function testGetCreateCommand(): void
     {
         $this->sut
-            ->expects('getApplicationId')->andReturn(self::APP_ID)
+            ->expects('getApplicationId')->withNoArgs()->andReturn(self::APP_ID)
             ->shouldReceive('handleCommand')
             ->once()
             ->andReturnUsing(
@@ -182,7 +183,7 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
     public function testGetUpdateCommand(): void
     {
         $this->sut
-            ->expects('getApplicationId')->andReturn(self::APP_ID)
+            ->expects('getApplicationId')->withNoArgs()->andReturn(self::APP_ID)
             ->shouldReceive('handleCommand')
             ->once()
             ->andReturnUsing(
@@ -205,7 +206,7 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
     public function testGetDeleteCommand(): void
     {
         $this->sut
-            ->expects('getApplicationId')->andReturn(self::APP_ID)
+            ->expects('getApplicationId')->withNoArgs()->andReturn(self::APP_ID)
             ->shouldReceive('handleCommand')
             ->once()
             ->andReturnUsing(

@@ -460,13 +460,13 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $taskAlphaSplits->add($mockTaskAlphaSplit);
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getType')
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                 ->once()
-                ->shouldReceive('getName')
+                ->shouldReceive('getName')->withNoArgs()
                 ->andReturn('the 1company')
                 ->once()
                 ->getMock()
@@ -475,7 +475,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -505,13 +505,13 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $taskAlphaSplits = new ArrayCollection();
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                     ->once()
-                    ->shouldReceive('getName')
+                    ->shouldReceive('getName')->withNoArgs()
                     ->andReturn('company')
                     ->once()
                     ->getMock()
@@ -520,7 +520,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -547,10 +547,10 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $taskAlphaSplits = new ArrayCollection();
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn('foo')
                     ->once()
                     ->getMock()
@@ -559,7 +559,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -597,10 +597,10 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $organisationPersons = new ArrayCollection();
         $organisationPersons->add(
             m::mock(Person::class)
-            ->shouldReceive('getPerson')
+            ->shouldReceive('getPerson')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getFamilyName')
+                ->shouldReceive('getFamilyName')->withNoArgs()
                 ->andReturn('bar')
                 ->once()
                 ->getMock()
@@ -610,14 +610,14 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getType')
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn($orgType)
                 ->once()
                 ->getMock()
-                ->shouldReceive('getOrganisationPersons')
+                ->shouldReceive('getOrganisationPersons')->withNoArgs()
                 ->andReturn($organisationPersons)
                 ->once()
                 ->getMock()
@@ -626,7 +626,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -662,13 +662,13 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $taskAlphaSplits = new ArrayCollection([$otherTaskAlphaSplit, $mockTaskAlphaSplit]);
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getType')
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                 ->once()
-                ->shouldReceive('getName')
+                ->shouldReceive('getName')->withNoArgs()
                 ->andReturn('bar company')
                 ->once()
                 ->getMock()
@@ -677,7 +677,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -723,14 +723,14 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $organisationPersons = new ArrayCollection([$laterOrganisationPerson, $earlierOrganisationPerson]);
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getType')
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_PARTNERSHIP)
                 ->once()
                 ->getMock()
-                ->shouldReceive('getOrganisationPersons')
+                ->shouldReceive('getOrganisationPersons')->withNoArgs()
                 ->andReturn($organisationPersons)
                 ->once()
                 ->getMock()
@@ -739,7 +739,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -819,19 +819,19 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
     protected function mockLicence(mixed $operatorType = Licence::LICENCE_CATEGORY_PSV, bool $mockOrganisation = false): void
     {
         $this->mockLicence
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($operatorType)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getTrafficAreaForTaskAllocation')
+            ->shouldReceive('getTrafficAreaForTaskAllocation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('B')
                     ->once()
                     ->getMock()
@@ -841,10 +841,10 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
 
         if ($mockOrganisation) {
             $this->mockLicence
-                ->shouldReceive('getOrganisation')
+                ->shouldReceive('getOrganisation')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                        ->shouldReceive('isMlh')
+                        ->shouldReceive('isMlh')->withNoArgs()
                         ->andReturn(false)
                         ->once()
                         ->getMock()
@@ -862,10 +862,10 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($this->getData());
 
         $mockApp = m::mock()
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE)
                 ->once()
                 ->getMock()
@@ -877,28 +877,28 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $apps->add($mockApp);
 
         $this->mockLicence
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getTrafficAreaForTaskAllocation')
+            ->shouldReceive('getTrafficAreaForTaskAllocation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('B')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('isMlh')
+                    ->shouldReceive('isMlh')->withNoArgs()
                     ->andReturn(false)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getNewApplications')
+            ->shouldReceive('getNewApplications')->withNoArgs()
             ->andReturn($apps)
             ->once()
             ->getMock();

@@ -37,7 +37,7 @@ final class EventHistoryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 69]);
 
         $mockEventHistory = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['user' => ['contactDetails' => ['person']], 0 => 'eventHistoryType'])
             ->once()
             ->andReturn(
                 [
@@ -48,19 +48,19 @@ final class EventHistoryTest extends QueryHandlerTestCase
                     'eventHistoryDetails' => $details
                 ]
             )
-            ->shouldReceive('getEntityPk')
+            ->shouldReceive('getEntityPk')->withNoArgs()
             ->andReturn($entityPk)
             ->once()
-            ->shouldReceive('getEntityType')
+            ->shouldReceive('getEntityType')->withNoArgs()
             ->andReturn($entityType)
             ->once()
-            ->shouldReceive('getEntityVersion')
+            ->shouldReceive('getEntityVersion')->withNoArgs()
             ->andReturn($entityVersion)
             ->once()
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchUsingId')
             ->with($query)
@@ -97,7 +97,7 @@ final class EventHistoryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 69]);
 
         $mockEventHistory = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['user' => ['contactDetails' => ['person']], 0 => 'eventHistoryType'])
             ->once()
             ->andReturn(
                 [
@@ -108,19 +108,19 @@ final class EventHistoryTest extends QueryHandlerTestCase
                     'eventHistoryDetails' => []
                 ]
             )
-            ->shouldReceive('getEntityPk')
+            ->shouldReceive('getEntityPk')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getEntityType')
+            ->shouldReceive('getEntityType')->withNoArgs()
             ->andReturn('application')
             ->once()
-            ->shouldReceive('getEntityVersion')
+            ->shouldReceive('getEntityVersion')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
 
         $this->repoMap['EventHistory']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchUsingId')
             ->with($query)

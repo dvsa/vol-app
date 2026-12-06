@@ -38,7 +38,7 @@ final class LegacyOffenceListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockLegacyOffence = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();

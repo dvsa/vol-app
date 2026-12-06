@@ -47,7 +47,7 @@ final class FilesystemTest extends MockeryTestCase
             protected function getLock(string $path): LockInterface
             {
                 return m::mock(FlockStore::class, LockInterface::class)
-                    ->shouldReceive('acquire')
+                    ->shouldReceive('acquire')->with(true)
                     ->andThrow(LockConflictedException::class)
                     ->times(3)
                     ->getMock();

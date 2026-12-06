@@ -48,7 +48,7 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockTeam2 = m::mock(Team::class);
 
         $this->mockUser = m::mock(User::class);
-        $this->mockUser->shouldReceive('getTeam')->andReturn($this->mockTeam2);
+        $this->mockUser->shouldReceive('getTeam')->withNoArgs()->andReturn($this->mockTeam2);
 
         parent::setUp();
     }

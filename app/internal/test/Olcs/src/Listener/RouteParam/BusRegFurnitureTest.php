@@ -106,7 +106,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
             ->with('pageTitle')
             ->andReturn(
                 m::mock()
-                ->shouldReceive('set')
+                ->shouldReceive('set')->with('<a class="govuk-link" href="">111</a>/route no')
                 ->once()
                 ->getMock()
             )

@@ -31,7 +31,7 @@ final class RefDataListTest extends QueryHandlerTestCase
         $query = Query::create(['QUERY']);
 
         $refData = m::mock(RefDataEntity::class);
-        $refData->shouldReceive('serialize')->once()->andReturn('SERIALIZED');
+        $refData->shouldReceive('serialize')->with([])->once()->andReturn('SERIALIZED');
 
         $this->repoMap['RefData']->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->andReturn([$refData]);

@@ -24,7 +24,7 @@ final class SessionTimeoutWarningFactoryTest extends MockeryTestCase
 
         $mockInputFilter = m::mock(SessionTimeoutWarningFactoryConfigInputFilter::class)
             ->shouldIgnoreMissing();
-        $mockInputFilter->expects('isValid')->andReturn(true);
+        $mockInputFilter->expects('isValid')->withNoArgs()->andReturn(true);
 
         $mockInputFilter
             ->expects('getValue')

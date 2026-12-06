@@ -78,7 +78,7 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
         $this->validatorPluginManager->expects('get')->with(ValidateIf::class)->andReturn($validateIfValidator);
 
         $fileCountInput = m::mock(InputInterface::class);
-        $fileCountInput->expects('getValidatorChain')->andReturn(new ValidatorChain());
+        $fileCountInput->expects('getValidatorChain')->withNoArgs()->andReturn(new ValidatorChain());
 
         $uploadNowInput = m::mock(InputInterface::class);
         $uploadNowInput->expects('setRequired')->with(false);

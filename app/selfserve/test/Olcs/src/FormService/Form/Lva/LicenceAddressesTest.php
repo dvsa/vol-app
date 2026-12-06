@@ -101,7 +101,7 @@ final class LicenceAddressesTest extends MockeryTestCase
         $contact->shouldReceive('get')->with('phone_sms')->once()->andReturn($smsInput);
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->with('contact')->once()->andReturn($contact);
-        $mockForm->shouldReceive('getInputFilter')->once()->andReturn($inputFilter);
+        $mockForm->shouldReceive('getInputFilter')->withNoArgs()->once()->andReturn($inputFilter);
 
         // Required, so the label drops "(optional)".
         $smsElement = m::mock(\Laminas\Form\Element::class);

@@ -38,7 +38,8 @@ final class InterimRefundsTest extends QueryHandlerTestCase
 
         $expected = [
             m::mock(\Dvsa\Olcs\Api\Entity\Fee\Fee::class)
-                ->shouldReceive('serialize')->once()->andReturn('foo')->getMock()
+                ->shouldReceive('serialize')
+                ->with(['licence' => ['status', 'organisation'], 0 => 'feeTransactions'])->once()->andReturn('foo')->getMock()
         ];
 
         $this->repoMap['Fee']
@@ -85,7 +86,8 @@ final class InterimRefundsTest extends QueryHandlerTestCase
 
         $expected = [
             m::mock(\Dvsa\Olcs\Api\Entity\Fee\Fee::class)
-                ->shouldReceive('serialize')->once()->andReturn('foo')->getMock()
+                ->shouldReceive('serialize')
+                ->with(['licence' => ['status', 'organisation'], 0 => 'feeTransactions'])->once()->andReturn('foo')->getMock()
         ];
 
         $this->repoMap['Fee']

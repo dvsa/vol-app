@@ -42,14 +42,14 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
 
         $organisationId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->expects('getId')->andReturn($organisationId);
+        $organisation->expects('getId')->withNoArgs()->andReturn($organisationId);
 
         $identity = m::mock(IdentityInterface::class);
         $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
         $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 
@@ -60,10 +60,10 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
         $document2->setId(2);
 
         $ebsrSub1 = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSub1->shouldReceive('getDocument')->once()->andReturn($document1);
+        $ebsrSub1->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($document1);
 
         $ebsrSub2 = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSub2->shouldReceive('getDocument')->once()->andReturn($document2);
+        $ebsrSub2->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($document2);
 
         $searchResults = [
             0 => $ebsrSub1,
@@ -97,7 +97,7 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
         $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(true);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 

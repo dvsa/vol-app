@@ -62,12 +62,12 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitStock);
 
         $irhpPermitStock
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->once()
             ->andReturn(true);
 
         $irhpPermitStock
-            ->shouldReceive('getIrhpPermitJurisdictionQuotas')
+            ->shouldReceive('getIrhpPermitJurisdictionQuotas')->withNoArgs()
             ->once()
             ->andReturn(
                 new ArrayCollection(
@@ -95,7 +95,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->once();
 
         $irhpPermitStock
-            ->shouldReceive('getIrhpPermitSectorQuotas')
+            ->shouldReceive('getIrhpPermitSectorQuotas')->withNoArgs()
             ->once()
             ->andReturn(
                 new ArrayCollection(
@@ -163,7 +163,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitStock);
 
         $irhpPermitStock
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->once()
             ->andReturn(false);
 
@@ -199,12 +199,12 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $irhpPermitStock
-            ->shouldReceive('getIrhpPermitJurisdictionQuotas')
+            ->shouldReceive('getIrhpPermitJurisdictionQuotas')->withNoArgs()
             ->once()
             ->andReturn(new ArrayCollection([]));
 
         $irhpPermitStock
-            ->shouldReceive('getIrhpPermitSectorQuotas')
+            ->shouldReceive('getIrhpPermitSectorQuotas')->withNoArgs()
             ->once()
             ->andReturn(new ArrayCollection([]));
 

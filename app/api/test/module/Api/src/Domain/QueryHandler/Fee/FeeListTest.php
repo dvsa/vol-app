@@ -44,8 +44,8 @@ final class FeeListTest extends QueryHandlerTestCase
     {
         $query = Qry::create([]);
 
-        $fee1 = m::mock()->expects('serialize')->andReturn(['id' => 1])->getMock();
-        $fee2 = m::mock()->expects('serialize')->andReturn(['id' => 2])->getMock();
+        $fee1 = m::mock()->expects('serialize')->with([])->andReturn(['id' => 1])->getMock();
+        $fee2 = m::mock()->expects('serialize')->with([])->andReturn(['id' => 2])->getMock();
         $mockList = new \ArrayObject([$fee1, $fee2]);
 
         $this->repoMap['Fee']
@@ -92,8 +92,8 @@ final class FeeListTest extends QueryHandlerTestCase
         $licenceId = 7;
         $query = Qry::create(['licence' => $licenceId]);
 
-        $fee1 = m::mock()->expects('serialize')->andReturn(['id' => 1])->getMock();
-        $fee2 = m::mock()->expects('serialize')->andReturn(['id' => 2])->getMock();
+        $fee1 = m::mock()->expects('serialize')->with([])->andReturn(['id' => 1])->getMock();
+        $fee2 = m::mock()->expects('serialize')->with([])->andReturn(['id' => 2])->getMock();
         $mockList = new \ArrayObject([$fee1, $fee2]);
 
         $this->repoMap['Fee']
@@ -114,7 +114,7 @@ final class FeeListTest extends QueryHandlerTestCase
             ->with($licenceId)
             ->andReturn(
                 m::mock(Licence::class)
-                    ->expects('allowFeePayments')
+                    ->expects('allowFeePayments')->withNoArgs()
                     ->andReturn(false)
                     ->getMock()
             );
@@ -151,8 +151,8 @@ final class FeeListTest extends QueryHandlerTestCase
         $applicationId = 7;
         $query = Qry::create(['application' => $applicationId]);
 
-        $fee1 = m::mock()->expects('serialize')->andReturn(['id' => 1])->getMock();
-        $fee2 = m::mock()->expects('serialize')->andReturn(['id' => 2])->getMock();
+        $fee1 = m::mock()->expects('serialize')->with([])->andReturn(['id' => 1])->getMock();
+        $fee2 = m::mock()->expects('serialize')->with([])->andReturn(['id' => 2])->getMock();
         $mockList = new \ArrayObject([$fee1, $fee2]);
 
         $this->repoMap['Fee']
@@ -173,7 +173,7 @@ final class FeeListTest extends QueryHandlerTestCase
             ->with($applicationId)
             ->andReturn(
                 m::mock(Application::class)
-                    ->expects('allowFeePayments')
+                    ->expects('allowFeePayments')->withNoArgs()
                     ->andReturn(false)
                     ->getMock()
             );

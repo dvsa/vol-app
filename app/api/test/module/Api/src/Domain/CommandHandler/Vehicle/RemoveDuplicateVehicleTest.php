@@ -40,7 +40,7 @@ final class RemoveDuplicateVehicleTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setRemovalDate')
             ->with(m::type(DateTime::class))
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->twice()
             ->getMock();

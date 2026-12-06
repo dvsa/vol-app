@@ -78,7 +78,7 @@ final class CancelFeeTest extends AbstractCommandHandlerTestCase
         $fee->setId(863);
 
         $task = m::mock(TaskEntity::class);
-        $task->expects('getId')->andReturn(99);
+        $task->expects('getId')->withNoArgs()->andReturn(99);
         $fee->setTask($task);
 
         $this->repoMap['Fee']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($fee);

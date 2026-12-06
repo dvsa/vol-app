@@ -29,16 +29,19 @@ final class AlertListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
         $mockOrganisation = m::mock(Organisation::class);
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('serialize')->twice()->andReturn(['licNo' => 'test']);
-        $mockOrganisation->shouldReceive('getLicences')->twice()->andReturn([$mockLicence])->getMock();
-        $mockOrganisation->shouldReceive('serialize')->twice()->andReturn(['name' => 'test']);
+        $mockLicence->shouldReceive('serialize')
+            ->with(['licenceType' => ['description']])->twice()->andReturn(['licNo' => 'test']);
+        $mockOrganisation->shouldReceive('getLicences')->withNoArgs()->twice()->andReturn([$mockLicence])->getMock();
+        $mockOrganisation->shouldReceive('serialize')->with([])->twice()->andReturn(['name' => 'test']);
 
-        $alert1 = m::mock()->expects('serialize')->andReturn(['id' => 1])->getMock();
-        $alert2 = m::mock()->expects('serialize')->andReturn(['id' => 2])->getMock();
+        $alert1 = m::mock()->expects('serialize')
+            ->with(['reasons' => ['reasonType']])->andReturn(['id' => 1])->getMock();
+        $alert2 = m::mock()->expects('serialize')
+            ->with(['reasons' => ['reasonType']])->andReturn(['id' => 2])->getMock();
         $mockList = [$alert1, $alert2];
-        $alert1->shouldReceive('getOrganisation')->twice()
+        $alert1->shouldReceive('getOrganisation')->withNoArgs()->twice()
             ->andReturn($mockOrganisation);
-        $alert2->shouldReceive('getOrganisation')->twice()
+        $alert2->shouldReceive('getOrganisation')->withNoArgs()->twice()
             ->andReturn($mockOrganisation);
 
         $userData = [
@@ -58,7 +61,7 @@ final class AlertListTest extends QueryHandlerTestCase
             ->shouldReceive('fetchCount')
             ->with($query)->once()
             ->andReturn(2)
-            ->shouldReceive('getReasonValueOptions')
+            ->shouldReceive('getReasonValueOptions')->withNoArgs()
             ->once()
             ->andReturn(['foo' => 'bar']);
 

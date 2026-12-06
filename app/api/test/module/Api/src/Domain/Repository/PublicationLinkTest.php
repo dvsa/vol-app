@@ -83,7 +83,7 @@ final class PublicationLinkTest extends RepositoryTestCase
 
     public function testFetchSingleUnpublishedReturnsNullWhenNothingMatches(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $this->assertNull($this->sut->fetchSingleUnpublished(
             UnpublishedPi::create(['publication' => 123, 'publicationSection' => 456, 'pi' => 789]),
@@ -163,7 +163,7 @@ final class PublicationLinkTest extends RepositoryTestCase
     public function testFetchIneligiblePublicationLinks(): void
     {
         $publication = m::mock(PublicationEntity::class);
-        $publication->expects('getId')->andReturn(1);
+        $publication->expects('getId')->withNoArgs()->andReturn(1);
 
         $qb = $this->createRealQb()->willReturn(['RESULT']);
 

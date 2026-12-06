@@ -174,7 +174,7 @@ final class AvailableStocksTest extends QueryHandlerTestCase
             ->andReturn($ips1Year);
 
         $ipw1 = m::mock(IrhpPermitWindow::class);
-        $ipw1->expects('getIrhpPermitStock')
+        $ipw1->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($ips1);
 
         $irhpPermitWindows = [

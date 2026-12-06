@@ -212,7 +212,8 @@ final class PsvDiscPageTest extends m\Adapter\Phpunit\MockeryTestCase
         $data = array_fill(0, 12, $disc);
 
         $sysParamRepo = m::mock(SystemParameterRepo::class);
-        $sysParamRepo->shouldReceive('fetchIsEnabled')->twice()->andReturn(true);
+        $sysParamRepo->shouldReceive('fetchIsEnabled')
+            ->with(SystemParameter::PSV_DISC_PINNED_LAYOUT)->twice()->andReturn(true);
         $sysParamRepo->shouldReceive('fetchNumericValue')->times(4)
             ->andReturnUsing(static fn (string $key, int $default): int => $default);
 

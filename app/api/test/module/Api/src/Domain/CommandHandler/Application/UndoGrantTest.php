@@ -69,13 +69,13 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
-            ->expects('isGrantFee')
+            ->expects('isGrantFee')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isOutstanding')->once()
+            ->shouldReceive('isOutstanding')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isFullyOutstanding')->once()
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getId')->twice()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(333)
             ->getMock();
 
@@ -88,7 +88,7 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setTasks($tasks);
         $application
-            ->expects('getFees')
+            ->expects('getFees')->withNoArgs()
             ->andReturn($fees);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -150,7 +150,7 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setLicence($licence);
         $application->setTasks(new ArrayCollection([$task]));
-        $application->expects('getFees')->andReturn(new ArrayCollection());
+        $application->expects('getFees')->withNoArgs()->andReturn(new ArrayCollection());
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)

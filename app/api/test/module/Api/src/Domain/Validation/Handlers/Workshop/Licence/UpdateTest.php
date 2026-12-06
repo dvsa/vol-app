@@ -77,10 +77,10 @@ final class UpdateTest extends AbstractHandlerTestCase
 
         $workshops = $this->getWorkshops();
 
-        $workshops[0]->shouldReceive('getLicence')
+        $workshops[0]->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($licenceId)
                 ->once()
                 ->getMock()
@@ -123,10 +123,10 @@ final class UpdateTest extends AbstractHandlerTestCase
     public function mockGetLicenceFromApplication(mixed $licence, mixed $application): void
     {
         $mockApplication = m::mock(Application::class)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licence)
                     ->once()
                     ->getMock()

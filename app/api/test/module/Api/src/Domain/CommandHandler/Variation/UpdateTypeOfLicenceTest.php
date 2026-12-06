@@ -335,11 +335,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $licence->setGoodsOrPsv($this->refData[$existingGoodsOrPsv]);
 
         $fee = m::mock(Fee::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isVariationFee')->once()
+            ->shouldReceive('isVariationFee')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isFullyOutstanding')->once()
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
@@ -474,11 +474,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $licence->setGoodsOrPsv($this->refData[LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE]);
 
         $fee = m::mock(Fee::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isVariationFee')->once()
+            ->shouldReceive('isVariationFee')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isFullyOutstanding')->once()
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
@@ -581,11 +581,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $licence->setOperatingCentres($locs);
 
         $fee = m::mock(Fee::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isVariationFee')->once()
+            ->shouldReceive('isVariationFee')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isFullyOutstanding')->once()
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 

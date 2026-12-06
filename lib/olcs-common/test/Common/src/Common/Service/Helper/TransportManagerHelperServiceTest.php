@@ -86,7 +86,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
             'subCategory' => CategoryDataService::DOC_SUB_CATEGORY_TRANSPORT_MANAGER_CPC_OR_EXEMPTION
         ];
 
-        $this->dateHelper->shouldReceive('getDate')
+        $this->dateHelper->shouldReceive('getDate')->with('Y-m-d H:i:s')
             ->andReturn('2015-01-01 10:10:10')
             ->once();
 
@@ -200,10 +200,12 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
             ->once()
             ->with($previousLicences, $licenceTable, 'previousLicences');
 
-        $this->translationHelper->expects('translate')->andReturn('string');
-        $this->translationHelper->expects('translateReplace')->andReturn('string');
+        $this->translationHelper->expects('translate')
+            ->with('convictions-and-penalties-guidance-route-param')->andReturn('string');
+        $this->translationHelper->expects('translateReplace')
+            ->with('transport-manager.convictions-and-penalties.form.radio.hint', ['string'])->andReturn('string');
 
-        $this->urlHelper->expects('fromRoute')->andReturn('string');
+        $this->urlHelper->expects('fromRoute')->with('guides/guide', ['guide' => 'string'])->andReturn('string');
 
         $this->sut->alterPreviousHistoryFieldsetTm($fieldset, $tm);
     }
@@ -236,9 +238,9 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
             ->with(\Dvsa\Olcs\Transfer\Query\Tm\TransportManager::class)
             ->andReturn($this->query);
 
-        $mockResponse->expects('isOk')
+        $mockResponse->expects('isOk')->withNoArgs()
             ->andReturn(true);
-        $mockResponse->expects('getResult')
+        $mockResponse->expects('getResult')->withNoArgs()
             ->andReturn(['id' => $tmId, 'removedDate' => null]);
 
         $this->queryService->expects('send')
@@ -263,10 +265,12 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
             ->once()
             ->with($previousLicences, $licenceTable, 'previousLicences');
 
-        $this->translationHelper->expects('translate')->andReturn('string');
-        $this->translationHelper->expects('translateReplace')->andReturn('string');
+        $this->translationHelper->expects('translate')
+            ->with('convictions-and-penalties-guidance-route-param')->andReturn('string');
+        $this->translationHelper->expects('translateReplace')
+            ->with('transport-manager.convictions-and-penalties.form.radio.hint', ['string'])->andReturn('string');
 
-        $this->urlHelper->expects('fromRoute')->andReturn('string');
+        $this->urlHelper->expects('fromRoute')->with('guides/guide', ['guide' => 'string'])->andReturn('string');
 
         $this->sut->alterPreviousHistoryFieldset($fieldset, $tmId);
     }
@@ -285,9 +289,9 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
             ->with(\Dvsa\Olcs\Transfer\Query\PreviousConviction\GetList::class)
             ->andReturn($query);
 
-        $mockResponse->shouldReceive('isOk')
+        $mockResponse->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true);
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->shouldReceive('getResult')->withNoArgs()
             ->andReturn(['results' => $tableData]);
 
         $this->queryService->shouldReceive('send')
@@ -316,9 +320,9 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
             ->with(\Dvsa\Olcs\Transfer\Query\OtherLicence\GetList::class)
             ->andReturn($query);
 
-        $mockResponse->shouldReceive('isOk')
+        $mockResponse->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true);
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->shouldReceive('getResult')->withNoArgs()
             ->andReturn(['results' => $tableData]);
 
         $this->queryService->shouldReceive('send')

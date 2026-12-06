@@ -52,7 +52,7 @@ final class CheckboxTest extends MockeryTestCase
         ];
 
         $this->table
-            ->expects('getFieldset')
+            ->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset)
             ->shouldReceive('isRowDisabled')
             ->with($data)->once()
@@ -78,7 +78,7 @@ final class CheckboxTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
@@ -106,7 +106,7 @@ final class CheckboxTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->expects('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);

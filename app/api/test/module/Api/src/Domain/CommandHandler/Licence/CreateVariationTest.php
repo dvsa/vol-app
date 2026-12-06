@@ -103,7 +103,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $trafficArea = m::mock(TrafficArea::class)->makePartial();
         $trafficArea->expects('getIsNi')->withNoArgs()->andReturn(false);
         $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
-        $licence->expects('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
@@ -171,7 +171,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
 
-        $licence->expects('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
@@ -241,7 +241,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $trafficArea->expects('getIsNi')->withNoArgs()->andReturn(false);
         $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
 
-        $licence->expects('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
@@ -318,7 +318,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $trafficArea->expects('getIsNi')->withNoArgs()->andReturn(false);
         $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
 
-        $licence->expects('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
@@ -376,7 +376,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
 
-        $licence->expects('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
@@ -430,7 +430,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
 
-        $licence->expects('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
         $this->mockedSmServices[SlaCalculatorInterface::class]
             ->shouldNotReceive('applySla');
@@ -481,7 +481,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
 
-        $licence->expects('canHaveVariation')->andReturn(false);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(false);
 
         $this->mockedSmServices[SlaCalculatorInterface::class]
             ->shouldNotReceive('applySla');

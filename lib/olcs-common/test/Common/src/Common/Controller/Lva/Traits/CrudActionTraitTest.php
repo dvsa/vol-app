@@ -122,7 +122,7 @@ final class CrudActionTraitTest extends MockeryTestCase
         $childIdPrmName = $childIdPrmName ?: 'child_id';
 
         $this->sut
-            ->shouldReceive('getBaseRoute')
+            ->shouldReceive('getBaseRoute')->withNoArgs()
             ->times(
                 $route !== null
                 ? 0

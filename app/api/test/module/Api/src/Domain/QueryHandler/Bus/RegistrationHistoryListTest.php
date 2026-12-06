@@ -45,7 +45,7 @@ final class RegistrationHistoryListTest extends QueryHandlerTestCase
         $regListQuery = RegListQuery::create($regListQueryParams);
 
         $mockBusReg = m::mock(BusEntity::class);
-        $mockBusReg->expects('getRouteNo')->andReturn($routeNo);
+        $mockBusReg->expects('getRouteNo')->withNoArgs()->andReturn($routeNo);
         $mockBusReg->shouldReceive('getLicence->getId')->andReturn(9999);
 
         $this->repoMap['Bus']->expects('fetchUsingId')

@@ -27,13 +27,14 @@ Test the licence address filter')]
 
         $addressEntityMock = m::mock(AddressEntity::class);
         $contactDetailsEntityMock = m::mock(ContactDetailsEntity::class);
-        $contactDetailsEntityMock->shouldReceive('getAddress')->once()->andReturn($addressEntityMock);
+        $contactDetailsEntityMock->shouldReceive('getAddress')->withNoArgs()->once()->andReturn($addressEntityMock);
 
         $licenceEntityMock = m::mock(LicenceEntity::class);
-        $licenceEntityMock->shouldReceive('getCorrespondenceCd')->once()->andReturn($contactDetailsEntityMock);
+        $licenceEntityMock->shouldReceive('getCorrespondenceCd')
+            ->withNoArgs()->once()->andReturn($contactDetailsEntityMock);
 
         $publicationLink = m::mock(PublicationLink::class);
-        $publicationLink->shouldReceive('getLicence')->once()->andReturn($licenceEntityMock);
+        $publicationLink->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($licenceEntityMock);
 
         $mockAddressFormatter = m::mock(FormatAddress::class);
         $mockAddressFormatter->shouldReceive('format')->once()->andReturn($licenceAddress);
@@ -55,10 +56,10 @@ Test the licence address filter')]
     public function testProvideWithNoAddress(): void
     {
         $licenceEntityMock = m::mock(LicenceEntity::class);
-        $licenceEntityMock->shouldReceive('getCorrespondenceCd')->once()->andReturn(null);
+        $licenceEntityMock->shouldReceive('getCorrespondenceCd')->withNoArgs()->once()->andReturn(null);
 
         $publicationLink = m::mock(PublicationLink::class);
-        $publicationLink->expects('getLicence')->andReturn($licenceEntityMock);
+        $publicationLink->expects('getLicence')->withNoArgs()->andReturn($licenceEntityMock);
 
         $sut = new LicenceAddress(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
 
@@ -76,7 +77,7 @@ Test the licence address filter')]
     public function testProvideWithNoLicence(): void
     {
         $publicationLink = m::mock(PublicationLink::class);
-        $publicationLink->expects('getLicence')->andReturn(null);
+        $publicationLink->expects('getLicence')->withNoArgs()->andReturn(null);
 
         $sut = new LicenceAddress(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
 

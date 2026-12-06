@@ -75,7 +75,7 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($surrenderEntity);
 
-        $surrenderEntity->expects('getId')
+        $surrenderEntity->expects('getId')->withNoArgs()
             ->andReturn(5);
 
         $this->expectedSideEffect(
@@ -125,9 +125,9 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
             ->once();
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('setStatus')
+            ->shouldReceive('setStatus')->with(null)
             ->once()
-            ->shouldReceive('getId')->twice()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(1)
             ->getMock();
 

@@ -127,7 +127,7 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->with('operatingCentres')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                ->shouldReceive('getFieldsets')
+                ->shouldReceive('getFieldsets')->withNoArgs()
                 ->andReturn($fieldsets)
                 ->once()
                 ->getMock()

@@ -35,10 +35,10 @@ Test the previous hearing date filter')]
         $publication->shouldReceive('getPi->getId')->once()->andReturn($pi);
         $publication->shouldReceive('getPublication->getPubType')->once()->andReturn($pubType);
         $publication->shouldReceive('getPublication->getPublicationNo')->once()->andReturn($currentPublicationNo);
-        $publication->shouldReceive('getTrafficArea')->once()->andReturn($trafficArea);
+        $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
 
         $previousPublicationResult = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->withNoArgs()
             ->andReturn(['publication' => ['publicationNo' => $previousPublicationNo]])
             ->once()
             ->getMock();

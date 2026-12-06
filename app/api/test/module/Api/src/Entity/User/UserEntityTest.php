@@ -949,8 +949,8 @@ final class UserEntityTest extends EntityTester
         $outstandingApplications->add($mockApplication);
 
         $org = m::mock(OrganisationEntity::class)->makePartial();
-        $org->expects('getActiveLicences')->andReturn($activeLicences);
-        $org->expects('getOutstandingApplications')->andReturn($outstandingApplications);
+        $org->expects('getActiveLicences')->withNoArgs()->andReturn($activeLicences);
+        $org->expects('getOutstandingApplications')->with(true)->andReturn($outstandingApplications);
 
         $orgUser = new OrganisationUserEntity();
         $orgUser->setUser($user);
@@ -1104,7 +1104,7 @@ final class UserEntityTest extends EntityTester
 
         if (isset($isOrgEligibleForPermits)) {
             $org = m::mock(OrganisationEntity::class)->makePartial();
-            $org->expects('isEligibleForPermits')->andReturn($isOrgEligibleForPermits);
+            $org->expects('isEligibleForPermits')->withNoArgs()->andReturn($isOrgEligibleForPermits);
 
             $orgUser = new OrganisationUserEntity();
             $orgUser->setUser($user);

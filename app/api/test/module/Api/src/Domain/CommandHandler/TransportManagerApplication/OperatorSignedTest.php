@@ -57,22 +57,22 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['id' => 863, 'version' => 234]);
 
         $mockTransportManager = m::mock(TransportManager::class)
-            ->shouldReceive('getTmType')
+            ->shouldReceive('getTmType')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->shouldReceive('setTmType')
             ->with($this->refData[TransportManagerApplication::TYPE_EXTERNAL])
             ->once()
-            ->shouldReceive('getHomeCd')
+            ->shouldReceive('getHomeCd')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getEmailAddress')
+                ->shouldReceive('getEmailAddress')->withNoArgs()
                 ->andReturn('email1')
                 ->twice()
                 ->getMock()
             )
             ->twice()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(123)
             ->once()
             ->getMock();
@@ -111,22 +111,22 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['id' => 863]);
 
         $mockTransportManager = m::mock(TransportManager::class)
-            ->shouldReceive('getTmType')
+            ->shouldReceive('getTmType')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->shouldReceive('setTmType')
             ->with($this->refData[TransportManagerApplication::TYPE_EXTERNAL])
             ->once()
-            ->shouldReceive('getHomeCd')
+            ->shouldReceive('getHomeCd')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getEmailAddress')
+                    ->shouldReceive('getEmailAddress')->withNoArgs()
                     ->andReturnNull()
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->twice()
             ->getMock();

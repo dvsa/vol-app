@@ -32,7 +32,7 @@ final class RadioTest extends MockeryTestCase
     public function testSetValueOptions(): void
     {
         $idGenerator = m::mock(UniqidGenerator::class);
-        $idGenerator->shouldReceive('generateId')->twice()->andReturn('generated_id');
+        $idGenerator->shouldReceive('generateId')->withNoArgs()->twice()->andReturn('generated_id');
         $sut = new Radio(null, [], $idGenerator);
 
         $sut->setValueOptions(

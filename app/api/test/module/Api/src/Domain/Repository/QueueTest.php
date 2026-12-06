@@ -30,12 +30,13 @@ final class QueueTest extends RepositoryTestCase
     public function testGetNextItem(array $includeTypes, array $excludeTypes, string $expectedExtra): void
     {
         $item = m::mock(Entity::class);
-        $item->expects('incrementAttempts');
+        $item->expects('incrementAttempts')->withNoArgs();
         $item->expects('setStatus')->with(m::type(RefData::class));
 
         $qb = $this->createRealQb()->willReturn([$item]);
 
-        $this->em->expects('getReference')->andReturn(m::mock(RefData::class));
+        $this->em->expects('getReference')
+            ->with(RefData::class, 'que_sts_processing')->andReturn(m::mock(RefData::class));
         $this->sut->expects('save')->with($item);
 
         $this->assertSame($item, $this->sut->getNextItem($includeTypes, $excludeTypes));
@@ -93,7 +94,7 @@ final class QueueTest extends RepositoryTestCase
     public function testIsItemTypeQueued(array $results, bool $expected): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn($results);
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn($results);
 
         $this->assertSame($expected, $this->sut->isItemTypeQueued('t1'));
 
@@ -109,7 +110,7 @@ final class QueueTest extends RepositoryTestCase
     public function testIsItemInQueue(array $results, bool $expected): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn($results);
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn($results);
 
         $this->assertSame($expected, $this->sut->isItemInQueue(['t1'], ['s1']));
 
@@ -141,7 +142,7 @@ final class QueueTest extends RepositoryTestCase
         ];
 
         $result = m::mock(Result::class);
-        $result->expects('rowCount')->andReturn(2);
+        $result->expects('rowCount')->withNoArgs()->andReturn(2);
 
         $statement = m::mock(Statement::class);
         $statement->expects('bindValue')->with('status1', Entity::STATUS_QUEUED);
@@ -150,7 +151,7 @@ final class QueueTest extends RepositoryTestCase
         $statement->expects('bindValue')->with('status2', Entity::STATUS_QUEUED);
         $statement->expects('bindValue')->with('type2', Entity::TYPE_CNS);
         $statement->expects('bindValue')->with('options2', '{"id":3,"version":4}');
-        $statement->expects('executeQuery')->andReturn($result);
+        $statement->expects('executeQuery')->withNoArgs()->andReturn($result);
 
         $connection = m::mock(Connection::class);
         $connection->expects('prepare')

@@ -48,7 +48,7 @@ final class PreviousPublicationTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['publication'])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();

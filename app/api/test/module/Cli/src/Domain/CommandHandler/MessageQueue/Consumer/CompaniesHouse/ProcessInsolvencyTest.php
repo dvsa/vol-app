@@ -56,7 +56,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->expects('getActiveLicences')
+                        ->expects('getActiveLicences')->withNoArgs()
                         ->andReturn(new ArrayCollection([]))
                         ->getMock()
                 ]
@@ -86,7 +86,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->expects('getActiveLicences')
+                        ->expects('getActiveLicences')->withNoArgs()
                         ->andReturn(new ArrayCollection([$licence]))
                         ->getMock()
                 ]
@@ -97,7 +97,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->with($team)
             ->andReturn(
                 m::mock(TeamEntity::class)
-                    ->expects('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn(1)
                     ->getMock()
             );
@@ -128,7 +128,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->expects('getActiveLicences')
+                        ->expects('getActiveLicences')->withNoArgs()
                         ->andReturn(new ArrayCollection([$licence]))
                         ->getMock()
                 ]
@@ -138,7 +138,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->expects('fetchOneByName')
             ->andReturn(
                 m::mock(TeamEntity::class)
-                    ->expects('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn(1)
                     ->getMock()
             );
@@ -168,17 +168,17 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->expects('getActiveLicences')
+                        ->expects('getActiveLicences')->withNoArgs()
                         ->andReturn(new ArrayCollection([$licence]))
                         ->getMock()
                 ]
             )->getMock();
 
         $this->repoMap['Team']
-            ->expects('fetchOneByName')
+            ->expects('fetchOneByName')->with(ProcessInsolvency::NI_TEAMLEADER_TASK)
             ->andReturn(
                 m::mock(TeamEntity::class)
-                    ->expects('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn(1)
                     ->getMock()
             );
@@ -208,17 +208,17 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn(
                 [
                     m::mock(Organisation::class)
-                        ->expects('getActiveLicences')
+                        ->expects('getActiveLicences')->withNoArgs()
                         ->andReturn(new ArrayCollection([$licence]))
                         ->getMock()
                 ]
             )->getMock();
 
         $this->repoMap['Team']
-            ->expects('fetchOneByName')
+            ->expects('fetchOneByName')->with(ProcessInsolvency::NI_TEAMLEADER_TASK)
             ->andReturn(
                 m::mock(TeamEntity::class)
-                    ->expects('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn(1)
                     ->getMock()
             );
@@ -456,7 +456,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
     protected function getMockCompaniesHouseClient(): m\MockInterface
     {
         $mockClient = m::mock(CompaniesHouseClient::class);
-        $mockClient->shouldReceive('getInsolvencyDetails')
+        $mockClient->shouldReceive('getInsolvencyDetails')->with('1234')
             ->once()
             ->andReturn($this->mockInsolvencyDataResponse());
 
@@ -548,80 +548,80 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $mockOrgGBNoRegisteredUsers = self::getMockOrganisationWithUserEmails([]);
 
         $mockCorrespondenceDetailsGB = m::mock(ContactDetails::class)
-            ->shouldReceive('getEmailAddress')
+            ->shouldReceive('getEmailAddress')->withNoArgs()
             ->andReturn('gbcorrespondenceemail@example.com')
             ->getMock();
 
         $mockCorrespondenceDetailsNI = m::mock(ContactDetails::class)
-            ->shouldReceive('getEmailAddress')
+            ->shouldReceive('getEmailAddress')->withNoArgs()
             ->andReturn('nicorrespondenceemail@example.com')
             ->getMock();
 
         $mockCorrespondenceDetailsNoEmail = m::mock(ContactDetails::class)
-            ->shouldReceive('getEmailAddress')
+            ->shouldReceive('getEmailAddress')->withNoArgs()
             ->andReturnNull()
             ->getMock();
 
         $mockGBLicence = m::mock(Licence::class)
-            ->shouldReceive('isNi')
+            ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isRestricted')
+            ->shouldReceive('isRestricted')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getTranslateToWelsh')
+            ->shouldReceive('getTranslateToWelsh')->withNoArgs()
             ->andReturn('Y')
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()
             ->andReturn($mockCorrespondenceDetailsGB)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn($mockOrgGB)
             ->getMock();
 
         $mockNiLicence = m::mock(Licence::class)
-            ->shouldReceive('isNi')
+            ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(true)
             ->getMock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
-            ->shouldReceive('isRestricted')
+            ->shouldReceive('isRestricted')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('getTranslateToWelsh')
+            ->shouldReceive('getTranslateToWelsh')->withNoArgs()
             ->andReturn('N')
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()
             ->andReturn($mockCorrespondenceDetailsNI)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn($mockOrgNI)
             ->getMock();
 
         $mockGBLicenceNoRegisteredUsers = m::mock(Licence::class)
-            ->shouldReceive('isNi')
+            ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isRestricted')
+            ->shouldReceive('isRestricted')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
-            ->shouldReceive('getTranslateToWelsh')
+            ->shouldReceive('getTranslateToWelsh')->withNoArgs()
             ->andReturn('N')
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()
             ->andReturn($mockCorrespondenceDetailsGB)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn($mockOrgGBNoRegisteredUsers)
             ->getMock();
 
         $mockGBLicenceNoCorrespondenceEmail = m::mock(Licence::class)
-            ->shouldReceive('isNi')
+            ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(123)
-            ->shouldReceive('isRestricted')
+            ->shouldReceive('isRestricted')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('getTranslateToWelsh')
+            ->shouldReceive('getTranslateToWelsh')->withNoArgs()
             ->andReturn('N')
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()
             ->andReturn($mockCorrespondenceDetailsNoEmail)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn($mockOrgGBNoRegisteredUsers)
             ->getMock();
 
@@ -638,17 +638,17 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $mockUsers = array_map(
             static function ($emailAddress) {
                 $mockUserCD = m::Mock(ContactDetails::class)
-                    ->shouldReceive('getEmailAddress')
+                    ->shouldReceive('getEmailAddress')->withNoArgs()
                     ->andReturn($emailAddress)
                     ->getMock();
 
                 $mockUser = m::Mock(User::class)
-                    ->shouldReceive('getContactDetails')
+                    ->shouldReceive('getContactDetails')->withNoArgs()
                     ->andReturn($mockUserCD)
                     ->getMock();
 
                 return m::Mock(OrganisationUser::class)
-                    ->shouldReceive('getUser')
+                    ->shouldReceive('getUser')->withNoArgs()
                     ->andReturn($mockUser)
                     ->getMock();
             },
@@ -656,7 +656,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         );
 
         return (m::Mock(Organisation::class)
-            ->shouldReceive('getAdminOrganisationUsers')
+            ->shouldReceive('getAdminOrganisationUsers')->withNoArgs()
             ->andReturn(new ArrayCollection($mockUsers))
             ->getMock());
     }
@@ -730,10 +730,10 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
     {
         $mockCompany = m::mock(CHCompanyEntity::class);
         $mockCompany
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(123);
         $mockCompany
-            ->shouldReceive('getCompanyNumber')->times(3)
+            ->shouldReceive('getCompanyNumber')->withNoArgs()->times(3)
             ->andReturn('1234');
         $mockCompany
             ->expects('setInsolvencyProcessed')
@@ -742,7 +742,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->once();
 
         $this->repoMap['CompaniesHouseCompany']
-            ->shouldReceive('getLatestByCompanyNumber')
+            ->shouldReceive('getLatestByCompanyNumber')->with('1234')
             ->once()
             ->andReturn($mockCompany);
 

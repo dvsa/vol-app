@@ -57,7 +57,7 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->andReturn($licenceVehicle);
 
         $licenceVehicle
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn($id);
 
         $licenceVehicle
@@ -109,7 +109,7 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->andReturn($licenceVehicle);
 
         $licenceVehicle
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn($id);
 
         $licenceVehicle

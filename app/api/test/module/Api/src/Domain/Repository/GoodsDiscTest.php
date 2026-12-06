@@ -208,7 +208,7 @@ final class GoodsDiscTest extends RepositoryTestCase
     public function testUpdateExistingGoodsDiscs(): void
     {
         $application = m::mock(Application::class);
-        $application->shouldReceive('getId')->twice()->andReturn(1102);
+        $application->shouldReceive('getId')->withNoArgs()->twice()->andReturn(1102);
         $application->shouldReceive('getLicence->getId')->andReturn(321);
 
         $this->expectQueryWithData('Discs\CeaseGoodsDiscsForApplication', ['application' => 1102, 'licence' => 321]);
@@ -223,7 +223,7 @@ final class GoodsDiscTest extends RepositoryTestCase
     public function testCountForLicence(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn(1);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn(1);
 
         $this->assertSame(['discCount' => 1], $this->sut->countForLicence(1));
 
@@ -240,7 +240,7 @@ final class GoodsDiscTest extends RepositoryTestCase
     public function testCountForLicenceNoResult(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andThrow(new NoResultException());
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andThrow(new NoResultException());
 
         $this->assertSame(['discCount' => 0], $this->sut->countForLicence(1));
     }
@@ -248,7 +248,7 @@ final class GoodsDiscTest extends RepositoryTestCase
     public function testCountForLicenceRethrowsOtherExceptions(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andThrow(new \RuntimeException('boom'));
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andThrow(new \RuntimeException('boom'));
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('boom');

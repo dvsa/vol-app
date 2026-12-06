@@ -56,12 +56,12 @@ class IssueChangePlannerTest extends TestCase
         $issueTodos = [];
         foreach ($todoVersions as $todoVersion) {
             $issueTodo = m::mock(LetterIssueTodo::class)->makePartial();
-            $issueTodo->shouldReceive('getLetterTodoVersion')->andReturn($todoVersion);
+            $issueTodo->shouldReceive('getLetterTodoVersion')->withNoArgs()->andReturn($todoVersion);
             $issueTodos[] = $issueTodo;
         }
 
         $issueVersion = m::mock(LetterIssueVersion::class)->makePartial();
-        $issueVersion->shouldReceive('getLetterIssueTodos')->andReturn($issueTodos);
+        $issueVersion->shouldReceive('getLetterIssueTodos')->withNoArgs()->andReturn($issueTodos);
         $issueVersion->setLetterIssue($issue);
         $issueVersion->setHeading($heading);
 

@@ -78,10 +78,10 @@ final class InspectionRequestIdTest extends MockeryTestCase
             ->with($this->request)
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getMatchedRouteName')
+                    ->shouldReceive('getMatchedRouteName')->withNoArgs()
                     ->once()
                     ->andReturn($expectedRouteName)
-                    ->shouldReceive('getParams')
+                    ->shouldReceive('getParams')->withNoArgs()
                     ->andReturn(['application' => 3])
                     ->getMock()
             )

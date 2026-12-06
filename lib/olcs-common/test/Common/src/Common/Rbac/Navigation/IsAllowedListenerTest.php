@@ -78,11 +78,11 @@ final class IsAllowedListenerTest extends MockeryTestCase
         }
 
         $this->mockModuleOptions
-            ->shouldReceive('getProtectionPolicy')
+            ->shouldReceive('getProtectionPolicy')->withNoArgs()
             ->once()
             ->andReturn($policy)
             //
-            ->shouldReceive('getGuards')->once()
+            ->shouldReceive('getGuards')->withNoArgs()->once()
             ->andReturn(
                 [
                     \LmcRbacMvc\Guard\RoutePermissionsGuard::class => $rules,
@@ -92,7 +92,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
 
         /** @var Navigation\Page\Mvc $mockPage */
         $mockPage = m::mock(Navigation\Page\Mvc::class)->makePartial()
-            ->shouldReceive('getRoute')
+            ->shouldReceive('getRoute')->withNoArgs()
             ->once()
             ->andReturn($route)
             ->getMock();

@@ -92,7 +92,7 @@ final class PublicationGeneratorTest extends MockeryTestCase
         $mockCtxClass = m::mock();
         $mockCtxClass->expects('provide');
 
-        $this->mockCtxMngr->expects('get')->andReturn($mockCtxClass);
+        $this->mockCtxMngr->expects('get')->with('unit_CtxCls1')->andReturn($mockCtxClass);
 
         //  expect
         $this->expectException(\Exception::class);

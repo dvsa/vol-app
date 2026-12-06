@@ -30,7 +30,7 @@ final class GetRuleTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 9999]);
 
         $mockEntity = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['unit_Result'])
             ->getMock();

@@ -64,7 +64,7 @@ final class UpdateUnlicensedTest extends AbstractCommandHandlerTestCase
             ],
             TrafficAreaEntity::class => [
                 'N' => m::mock(TrafficAreaEntity::class)->makePartial()
-                ->expects('getIsNi')
+                ->expects('getIsNi')->withNoArgs()
                 ->andReturn(true)
                 ->getMock(),
             ],

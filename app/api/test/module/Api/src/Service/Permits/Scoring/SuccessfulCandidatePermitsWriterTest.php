@@ -83,7 +83,7 @@ final class SuccessfulCandidatePermitsWriterTest extends MockeryTestCase
         $irhpCandidatePermitRepo->shouldReceive('getRefDataReference')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)->twice()
             ->andReturn($euro6RefData);
-        $irhpCandidatePermitRepo->shouldReceive('flushAll')
+        $irhpCandidatePermitRepo->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
             ->ordered();

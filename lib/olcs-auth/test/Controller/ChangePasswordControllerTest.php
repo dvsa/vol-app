@@ -97,7 +97,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(false);
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(false);
 
         $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
@@ -145,8 +145,8 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(true);
-        $form->shouldReceive('getData')->once()->andReturn($post);
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 
         $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
@@ -187,8 +187,8 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(true);
-        $form->shouldReceive('getData')->once()->andReturn($post);
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 
         $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
@@ -229,8 +229,8 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(true);
-        $form->shouldReceive('getData')->once()->andReturn($post);
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 
         $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))

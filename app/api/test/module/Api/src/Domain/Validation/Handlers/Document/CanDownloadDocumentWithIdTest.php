@@ -23,7 +23,7 @@ final class CanDownloadDocumentWithIdTest extends AbstractHandlerTestCase
     public function testIsValid(mixed $canAccess, mixed $expected): void
     {
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->andReturn(76);
+        $dto->expects('getId')->withNoArgs()->andReturn(76);
 
         $this->setIsValid('canDownloadDocument', [76], $canAccess);
 

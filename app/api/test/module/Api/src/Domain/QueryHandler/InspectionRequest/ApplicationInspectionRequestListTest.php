@@ -39,10 +39,10 @@ final class ApplicationInspectionRequestListTest extends QueryHandlerTestCase
         $query = Query::create(['application' => 1]);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(2)
                 ->once()
                 ->getMock()
@@ -58,7 +58,7 @@ final class ApplicationInspectionRequestListTest extends QueryHandlerTestCase
 
         $inspectionRequests = new ArrayCollection();
         $inspectionRequest = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['reportType', 'requestType', 'resultType', 'licence', 'application'])
             ->andReturn(['foo'])
             ->once()
             ->getMock();

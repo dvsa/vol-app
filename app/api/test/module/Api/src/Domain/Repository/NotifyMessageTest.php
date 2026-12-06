@@ -144,7 +144,7 @@ final class NotifyMessageTest extends RepositoryTestCase
     private function connection(): m\MockInterface
     {
         $connection = m::mock(Connection::class);
-        $this->em->expects('getConnection')->andReturn($connection);
+        $this->em->expects('getConnection')->withNoArgs()->andReturn($connection);
 
         return $connection;
     }
@@ -158,7 +158,7 @@ final class NotifyMessageTest extends RepositoryTestCase
     public function testInsertQueuedSmsWritesBothRowsInsideASavepoint(): void
     {
         $connection = $this->connection();
-        $connection->expects('beginTransaction')->ordered();
+        $connection->expects('beginTransaction')->withNoArgs()->ordered();
         $connection->expects('insert')->ordered()->andReturnUsing(
             function (string $table, array $row): int {
                 $this->assertSame('notify_message', $table);
@@ -183,7 +183,7 @@ final class NotifyMessageTest extends RepositoryTestCase
                 return 1;
             }
         );
-        $connection->expects('lastInsertId')->ordered()->andReturn('555');
+        $connection->expects('lastInsertId')->withNoArgs()->ordered()->andReturn('555');
         $connection->expects('insert')->ordered()->andReturnUsing(
             function (string $table, array $row): int {
                 $this->assertSame('queue', $table);
@@ -204,7 +204,7 @@ final class NotifyMessageTest extends RepositoryTestCase
                 return 1;
             }
         );
-        $connection->expects('commit')->ordered();
+        $connection->expects('commit')->withNoArgs()->ordered();
         $connection->shouldNotReceive('rollBack');
 
         $id = $this->sut->insertQueuedSms(
@@ -221,7 +221,7 @@ final class NotifyMessageTest extends RepositoryTestCase
     {
         $connection = $this->connection();
         $connection->shouldReceive('beginTransaction', 'commit');
-        $connection->expects('lastInsertId')->andReturn('555');
+        $connection->expects('lastInsertId')->withNoArgs()->andReturn('555');
         $connection->expects('insert')->with('notify_message', m::any())->andReturn(1);
         $connection->expects('insert')->with('queue', m::on(fn(array $row) => $row['process_after_date'] === null))->andReturn(1);
 
@@ -233,11 +233,11 @@ final class NotifyMessageTest extends RepositoryTestCase
     {
         $failure = new \RuntimeException('Data too long');
         $connection = $this->connection();
-        $connection->expects('beginTransaction');
+        $connection->expects('beginTransaction')->withNoArgs();
         $connection->expects('insert')->with('notify_message', m::any())->andReturn(1);
-        $connection->expects('lastInsertId')->andReturn('555');
+        $connection->expects('lastInsertId')->withNoArgs()->andReturn('555');
         $connection->expects('insert')->with('queue', m::any())->andThrow($failure);
-        $connection->expects('rollBack');
+        $connection->expects('rollBack')->withNoArgs();
         $connection->shouldNotReceive('commit');
 
         try {
@@ -253,9 +253,9 @@ final class NotifyMessageTest extends RepositoryTestCase
     {
         $deadlock = new DeadlockException(self::driverError('Deadlock found'), null);
         $connection = $this->connection();
-        $connection->expects('beginTransaction');
+        $connection->expects('beginTransaction')->withNoArgs();
         $connection->expects('insert')->andThrow($deadlock);
-        $connection->expects('rollBack');
+        $connection->expects('rollBack')->withNoArgs();
 
         $this->expectExceptionObject($deadlock);
 
@@ -267,9 +267,9 @@ final class NotifyMessageTest extends RepositoryTestCase
     {
         $failure = new \RuntimeException('server gone away');
         $connection = $this->connection();
-        $connection->expects('beginTransaction');
+        $connection->expects('beginTransaction')->withNoArgs();
         $connection->expects('insert')->andThrow($failure);
-        $connection->expects('rollBack')->andThrow(new \RuntimeException('SAVEPOINT does not exist'));
+        $connection->expects('rollBack')->withNoArgs()->andThrow(new \RuntimeException('SAVEPOINT does not exist'));
 
         $this->expectExceptionObject($failure);
 

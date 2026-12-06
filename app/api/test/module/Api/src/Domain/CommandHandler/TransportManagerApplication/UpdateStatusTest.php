@@ -85,7 +85,7 @@ final class UpdateStatusTest extends AbstractCommandHandlerTestCase
         );
 
         $tma = m::mock(TmaEntity::class);
-        $tma->shouldReceive('getId')->once();
+        $tma->shouldReceive('getId')->withNoArgs()->once();
         $tma->shouldReceive('setTmApplicationStatus')->with($this->refData[TmaEntity::STATUS_INCOMPLETE])->once();
         $tma->shouldReceive('setOpDigitalSignature')->with(null)->once();
         $tma->shouldReceive('setOpSignatureType')->with(null)->once();

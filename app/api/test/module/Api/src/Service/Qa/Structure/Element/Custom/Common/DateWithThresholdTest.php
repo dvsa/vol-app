@@ -26,7 +26,7 @@ final class DateWithThresholdTest extends MockeryTestCase
         $formattedDateThresholdDateTime = '2020-03-02';
 
         $date = m::mock(DateElement::class);
-        $date->expects('getRepresentation')
+        $date->expects('getRepresentation')->withNoArgs()
             ->andReturn($dateRepresentation);
 
         $dateThresholdDateTime = m::mock(DateTime::class);

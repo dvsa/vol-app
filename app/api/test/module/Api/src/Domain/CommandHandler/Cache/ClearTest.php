@@ -62,7 +62,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
 
     private function givenSystemUser(bool $isSystemUser = true): void
     {
-        $this->currentUser->shouldReceive('isSystemUser')->andReturn($isSystemUser);
+        $this->currentUser->shouldReceive('isSystemUser')->withNoArgs()->andReturn($isSystemUser);
     }
 
     /**
@@ -102,7 +102,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->givenSystemUser();
 
         $this->redis
-            ->expects('dbSize')
+            ->expects('dbSize')->withNoArgs()
             ->andReturn(75);
 
         $this->redis->shouldNotReceive('flushDB');
@@ -126,12 +126,12 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->givenSystemUser();
 
         $this->redis
-            ->expects('dbSize')
+            ->expects('dbSize')->withNoArgs()
             ->twice()
             ->andReturn(75, 5);
 
         $this->redis
-            ->expects('flushDB')
+            ->expects('flushDB')->withNoArgs()
             ->andReturnTrue();
 
         $command = Command::create([
@@ -212,7 +212,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->givenSystemUser();
 
         $this->redis
-            ->expects('dbSize')
+            ->expects('dbSize')->withNoArgs()
             ->andThrow(new \RuntimeException('Redis unavailable'));
 
         $this->expectException(\RuntimeException::class);

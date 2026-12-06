@@ -33,7 +33,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
     {
         $this->container = m::mock(ContainerInterface::class);
         $this->mockResp = m::mock(Response::class);
-        $this->mockResp->shouldReceive('isOk')->andReturn(true);
+        $this->mockResp->shouldReceive('isOk')->withNoArgs()->andReturn(true);
 
         $this->sut = m::mock(AbstractPeopleAdapter::class, [$this->container])
             ->makePartial()
@@ -59,7 +59,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
     public function testHasInforceLicences(): void
     {
-        $this->mockResp->shouldReceive('getResult')->once()->andReturn(
+        $this->mockResp->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
             [
                 'application' => [],
                 'hasInforceLicences' => 'unit_EXPECT'
@@ -73,7 +73,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
     public function testIsExceptionalOrganisation(): void
     {
-        $this->mockResp->shouldReceive('getResult')->once()->andReturn(
+        $this->mockResp->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
             [
                 'application' => [],
                 'isExceptionalType' => 'unit_EXPECT'
@@ -87,7 +87,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
     public function testIsSoleTrader(): void
     {
-        $this->mockResp->shouldReceive('getResult')->once()->andReturn(
+        $this->mockResp->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
             [
                 'application' => [],
                 'isSoleTrader' => 'unit_EXPECT'
@@ -101,7 +101,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
     public function testIsPartnership(): void
     {
-        $this->mockResp->shouldReceive('getResult')
+        $this->mockResp->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -135,7 +135,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->sut->expects('getOrganisationType')
+        $this->sut->expects('getOrganisationType')->withNoArgs()
             ->andReturn($type)
             ->getMock();
 
@@ -179,7 +179,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestAlterFormForOrganisation')]
     public function testGetAddLabelTextForOrganisationReturnsAppropriateLabel($type, $expected): void
     {
-        $this->sut->expects('getOrganisationType')
+        $this->sut->expects('getOrganisationType')->withNoArgs()
             ->andReturn($type)
             ->getMock();
         $this->assertEquals($expected, $this->sut->getAddLabelTextForOrganisation());
@@ -197,7 +197,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
             ]
         ];
 
-        $this->sut->expects('getOrganisationType')
+        $this->sut->expects('getOrganisationType')->withNoArgs()
             ->andReturn($type)
             ->getMock();
 
@@ -236,7 +236,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
             ->andReturn([53]);
 
         $this->sut
-            ->expects('formatTableData')
+            ->expects('formatTableData')->with(null)
             ->andReturn(
                 [
                     [
@@ -261,6 +261,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
         $mockTableBuilder
             ->expects('prepareTable')
+            ->with('lva-people', [['id' => 39, 'status' => null], ['id' => 53, 'status' => 'new']])
             ->andReturnUsing(
                 function ($tableConfig, $tableData) use ($expected) {
                     $this->assertSame($expected, $tableData);

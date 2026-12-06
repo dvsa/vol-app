@@ -43,9 +43,9 @@ final class CloseTest extends AbstractCommandHandlerTestCase
         $command = CloseCmd::create($cmdData);
 
         $window = m::mock(PermitWindowEntity::class);
-        $window->expects('hasEnded')
+        $window->expects('hasEnded')->withNoArgs()
             ->andReturn(true);
-        $window->expects('getId')
+        $window->expects('getId')->withNoArgs()
             ->andReturn($windowId);
 
         $this->repoMap['IrhpPermitWindow']
@@ -54,11 +54,11 @@ final class CloseTest extends AbstractCommandHandlerTestCase
             ->andReturn($window);
 
         $irhpApp1 = m::mock(IrhpApplication::class);
-        $irhpApp1->expects('getId')
+        $irhpApp1->expects('getId')->withNoArgs()
             ->andReturn($irhpApp1Id);
 
         $irhpApp2 = m::mock(IrhpApplication::class);
-        $irhpApp2->expects('getId')
+        $irhpApp2->expects('getId')->withNoArgs()
             ->andReturn($irhpApp2Id);
 
         $this->repoMap['IrhpApplication']
@@ -111,7 +111,7 @@ final class CloseTest extends AbstractCommandHandlerTestCase
 
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
         $permitWindowEntity
-            ->expects('hasEnded')
+            ->expects('hasEnded')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['IrhpPermitWindow']

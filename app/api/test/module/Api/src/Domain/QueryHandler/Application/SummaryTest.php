@@ -50,13 +50,13 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(true);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(true);
-        $mockApplication->expects('getStatus')->andReturn($mockRefData);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn($mockRefData);
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
 
         $tm1 = m::mock(Entity\Tm\TransportManagerApplication::class)->makePartial();
@@ -74,9 +74,9 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(0);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(new \stdClass());
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(new \stdClass());
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -86,7 +86,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -119,15 +119,15 @@ final class SummaryTest extends QueryHandlerTestCase
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
-        $mockApplication->expects('isDigitallySigned')->andReturn(true);
+        $mockApplication->expects('isDigitallySigned')->withNoArgs()->andReturn(true);
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(true);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(true);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(true);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -147,9 +147,9 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(0);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(new \stdClass());
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(new \stdClass());
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -159,7 +159,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $this->mockAppRepo->shouldReceive('getRefdataReference->getId')
             ->once()
             ->andReturn('apsts_consideration');
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -190,15 +190,15 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(true);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(false);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(false);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -218,8 +218,8 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(0);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
         $docs = new ArrayCollection();
         $docs->add(m::mock());
@@ -261,16 +261,16 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->shouldReceive('isPsv')->twice()->andReturn(true);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(false);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(false);
+        $mockApplication->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn(true);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(false);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(false);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -290,8 +290,8 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(0);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
 
@@ -330,15 +330,15 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(true);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(false);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(false);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -358,8 +358,8 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(0);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -369,7 +369,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -400,15 +400,15 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(true);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(true);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(true);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -426,11 +426,11 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(0);
         $mockApplication->setAuthSignature(1);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -440,7 +440,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -471,17 +471,17 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_valid');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_valid');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
         $mockApplication->shouldReceive('getApplicationCompletion->getFinancialEvidenceStatus')
             ->andReturn(Entity\Application\Application::VARIATION_STATUS_UPDATED);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(true);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(true);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(true);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -501,9 +501,9 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(1);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -513,7 +513,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $this->mockAppRepo->shouldReceive('getRefdataReference->getId')
             ->once()
             ->andReturn('apsts_consideration');
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -544,7 +544,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_valid');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_valid');
 
         $added = $this->transportManagerApplication('A');
         $updated = $this->transportManagerApplication('U');
@@ -565,9 +565,9 @@ final class SummaryTest extends QueryHandlerTestCase
                     return ['foo' => 'bar'];
                 }
             );
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(false);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(false);
-        $mockApplication->expects('getStatus')->andReturn($mockRefData);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(false);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(false);
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn($mockRefData);
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
         $mockApplication->setId(111);
         $mockApplication->setWasAutoGranted(false);
@@ -575,9 +575,9 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(1);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn(new ArrayCollection([$added]));
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn(new ArrayCollection([$added]));
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -609,17 +609,17 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_valid');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_valid');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
         $mockApplication->shouldReceive('getApplicationCompletion->getFinancialEvidenceStatus')
             ->andReturn(Entity\Application\Application::VARIATION_STATUS_UNCHANGED);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(true);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(false);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(false);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -639,11 +639,11 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(1);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([$this->createStub(Entity\Cases\Cases::class), $this->createStub(Entity\Cases\Cases::class)]);
 
@@ -680,17 +680,17 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
         $mockApplication->shouldReceive('getApplicationCompletion->getFinancialEvidenceStatus')
             ->andReturn(Entity\Application\Application::VARIATION_STATUS_UNCHANGED);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(true);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(false);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(true);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(false);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -716,9 +716,9 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(1);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -727,7 +727,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $this->mockAppRepo->shouldReceive('getRefdataReference->getId')
             ->once()
             ->andReturn('apsts_consideration');
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -757,17 +757,17 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_valid');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_valid');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
         $mockApplication->shouldReceive('getApplicationCompletion->getFinancialEvidenceStatus')
             ->andReturn(Entity\Application\Application::VARIATION_STATUS_UNCHANGED);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(false);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(false);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(false);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(false);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -794,9 +794,9 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setAuthSignature(1);
         $mockApplication->shouldReceive('getLicenceType->getId')
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $mockApplication->expects('getTransportManagers')->andReturn($tms);
+        $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -805,7 +805,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $this->mockAppRepo->shouldReceive('getRefdataReference->getId')
             ->once()
             ->andReturn('apsts_consideration');
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -832,7 +832,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_valid');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_valid');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
@@ -848,11 +848,11 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setOperatingCentres(new ArrayCollection());
         $mockApplication->setTransportManagers(new ArrayCollection());
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
-        $mockApplication->expects('canAddOperatingCentresEvidence')->andReturn(false);
-        $mockApplication->expects('canAddFinancialEvidence')->andReturn(false);
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
+        $mockApplication->expects('canAddOperatingCentresEvidence')->withNoArgs()->andReturn(false);
+        $mockApplication->expects('canAddFinancialEvidence')->withNoArgs()->andReturn(false);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -865,7 +865,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -890,13 +890,13 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_valid');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_valid');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
-        $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
+        $mockApplication->expects('serialize')->with(['licence', 'status'])->andReturn(['foo' => 'bar']);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -914,7 +914,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_SPECIAL_RESTRICTED);
         $mockApplication->shouldReceive('getTransportManagers->matching')->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(new \stdClass());
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(new \stdClass());
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -924,7 +924,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -951,13 +951,13 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
-        $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
+        $mockApplication->expects('serialize')->with(['licence', 'status'])->andReturn(['foo' => 'bar']);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -975,7 +975,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_SPECIAL_RESTRICTED);
         $mockApplication->shouldReceive('getTransportManagers->matching')->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(new \stdClass());
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(new \stdClass());
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -985,7 +985,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('apsts_consideration');
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([$this->createStub(Entity\Cases\Cases::class), $this->createStub(Entity\Cases\Cases::class)]);
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
 
         $result = $this->sut->handleQuery($query);
@@ -1011,13 +1011,13 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
-        $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
+        $mockApplication->expects('serialize')->with(['licence', 'status'])->andReturn(['foo' => 'bar']);
 
-        $mockApplication->expects('getStatus')->andReturn(
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
@@ -1035,7 +1035,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_SPECIAL_RESTRICTED);
         $mockApplication->shouldReceive('getTransportManagers->matching')->andReturn($tms);
         $mockApplication->setDocuments(new ArrayCollection());
-        $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(new \stdClass());
+        $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(new \stdClass());
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -1047,7 +1047,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn(
             []
         );
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
 
         $result = $this->sut->handleQuery($query);
@@ -1073,13 +1073,13 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->shouldReceive('getId')->once()->andReturn('apsts_consideration');
+        $mockRefData->shouldReceive('getId')->withNoArgs()->once()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $application */
         $application = m::mock(Entity\Application\Application::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('getWasAutoGranted')->once()->andReturn(true);
-        $application->shouldReceive('getAutoGrantChangeSummary')->once()->andReturn([
+        $application->shouldReceive('getWasAutoGranted')->withNoArgs()->once()->andReturn(true);
+        $application->shouldReceive('getAutoGrantChangeSummary')->withNoArgs()->once()->andReturn([
             'messages' => [
                 'Operating centre removed',
                 'Vehicles reduced by 5'
@@ -1087,14 +1087,14 @@ final class SummaryTest extends QueryHandlerTestCase
             'vehicleReduction' => 5,
             'newTotal' => 10
         ]);
-        $application->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('getStatus')->once()->andReturn($mockRefData);
+        $application->shouldReceive('serialize')->with(['licence', 'status'])->once()->andReturn(['foo' => 'bar']);
+        $application->shouldReceive('getStatus')->withNoArgs()->once()->andReturn($mockRefData);
         $application->shouldReceive('getLicence->getId')->andReturn(1);
         $application->shouldReceive('getLicenceType->getId')->twice()->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $application->shouldReceive('getTransportManagers')->once()->andReturn(new ArrayCollection());
-        $application->shouldReceive('getLatestOutstandingApplicationFee')->once()->andReturn(null);
-        $application->shouldReceive('canAddOperatingCentresEvidence')->once()->andReturn(false);
-        $application->shouldReceive('canAddFinancialEvidence')->once()->andReturn(false);
+        $application->shouldReceive('getTransportManagers')->withNoArgs()->once()->andReturn(new ArrayCollection());
+        $application->shouldReceive('getLatestOutstandingApplicationFee')->withNoArgs()->once()->andReturn(null);
+        $application->shouldReceive('canAddOperatingCentresEvidence')->withNoArgs()->once()->andReturn(false);
+        $application->shouldReceive('canAddFinancialEvidence')->withNoArgs()->once()->andReturn(false);
         $application->setIsVariation(0);
         $application->setAuthSignature(1);
 
@@ -1135,21 +1135,21 @@ final class SummaryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRefData = m::mock(Entity\System\RefData::class);
-        $mockRefData->expects('getId')->andReturn('apsts_consideration');
+        $mockRefData->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
 
         /** @var Entity\Application\Application|m\MockInterface $application */
         $application = m::mock(Entity\Application\Application::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('getWasAutoGranted')->once()->andReturn(false);
-        $application->shouldReceive('getAutoGrantChangeSummary')->once()->andReturn([]);
-        $application->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('getStatus')->once()->andReturn($mockRefData);
+        $application->shouldReceive('getWasAutoGranted')->withNoArgs()->once()->andReturn(false);
+        $application->shouldReceive('getAutoGrantChangeSummary')->withNoArgs()->once()->andReturn([]);
+        $application->shouldReceive('serialize')->with(['licence', 'status'])->once()->andReturn(['foo' => 'bar']);
+        $application->shouldReceive('getStatus')->withNoArgs()->once()->andReturn($mockRefData);
         $application->shouldReceive('getLicence->getId')->andReturn(1);
         $application->shouldReceive('getLicenceType->getId')->twice()->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
-        $application->shouldReceive('getTransportManagers')->once()->andReturn(new ArrayCollection());
-        $application->shouldReceive('getLatestOutstandingApplicationFee')->once()->andReturn(null);
-        $application->shouldReceive('canAddOperatingCentresEvidence')->once()->andReturn(false);
-        $application->shouldReceive('canAddFinancialEvidence')->once()->andReturn(false);
+        $application->shouldReceive('getTransportManagers')->withNoArgs()->once()->andReturn(new ArrayCollection());
+        $application->shouldReceive('getLatestOutstandingApplicationFee')->withNoArgs()->once()->andReturn(null);
+        $application->shouldReceive('canAddOperatingCentresEvidence')->withNoArgs()->once()->andReturn(false);
+        $application->shouldReceive('canAddFinancialEvidence')->withNoArgs()->once()->andReturn(false);
         $application->setIsVariation(0);
         $application->setAuthSignature(1);
 

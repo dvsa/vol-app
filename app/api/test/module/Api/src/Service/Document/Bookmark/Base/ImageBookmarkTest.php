@@ -16,7 +16,7 @@ final class ImageBookmarkTest extends MockeryTestCase
         $name = 'unit_Name';
 
         $mockFs = m::mock();
-        $mockFs->expects('read')->andReturn(null);
+        $mockFs->expects('read')->with('/templates/Image/unit_Name.jpg')->andReturn(null);
 
         /** @var ImageBookmarkStub|m\MockInterface $sut */
         $sut = new ImageBookmarkStub();
@@ -34,7 +34,7 @@ final class ImageBookmarkTest extends MockeryTestCase
         $mockFs = m::mock();
         // The content store returns File|false (never null); a missing image must still raise,
         // not fatal on getContent() against a bool.
-        $mockFs->expects('read')->andReturn(false);
+        $mockFs->expects('read')->with('/templates/Image/unit_Name.jpg')->andReturn(false);
 
         $sut = new ImageBookmarkStub();
         $sut->setFileStore($mockFs);

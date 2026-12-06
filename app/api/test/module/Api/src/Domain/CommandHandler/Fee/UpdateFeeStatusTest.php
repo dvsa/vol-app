@@ -45,8 +45,8 @@ final class UpdateFeeStatusTest extends AbstractCommandHandlerTestCase
         ]);
 
         $mockFee = m::mock(Fee::class);
-        $mockFee->shouldReceive('setFeeStatus')->once();
-        $mockFee->shouldReceive('getId')->once()->andReturn(1);
+        $mockFee->shouldReceive('setFeeStatus')->with(null)->once();
+        $mockFee->shouldReceive('getId')->withNoArgs()->once()->andReturn(1);
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchById')

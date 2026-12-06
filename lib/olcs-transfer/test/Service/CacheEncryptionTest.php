@@ -56,9 +56,9 @@ final class CacheEncryptionTest extends MockeryTestCase
 
         $sut->setItem($this->cacheIdentifier, $encryptionMode, $unserialisedValue);
 
-        $getItem->expects('isHit')->andReturnTrue();
+        $getItem->expects('isHit')->withNoArgs()->andReturnTrue();
         $getItem
-            ->expects('get')
+            ->expects('get')->withNoArgs()
             ->andReturnUsing(static fn () => $storedValue);
 
         $this->assertEquals($unserialisedValue, $sut->getItem($this->cacheIdentifier, $encryptionMode));
@@ -79,8 +79,8 @@ final class CacheEncryptionTest extends MockeryTestCase
         $item = m::mock(CacheItemInterface::class);
 
         $cache->expects('getItem')->with($cacheKey)->andReturn($item);
-        $item->expects('isHit')->andReturnTrue();
-        $item->expects('get')->andReturn($serialisedValue);
+        $item->expects('isHit')->withNoArgs()->andReturnTrue();
+        $item->expects('get')->withNoArgs()->andReturn($serialisedValue);
 
         $sut = new CacheEncryption($cache, self::NODE_KEY, self::SHARED_KEY, self::NODE_SUFFIX);
 
@@ -95,7 +95,7 @@ final class CacheEncryptionTest extends MockeryTestCase
         $item = m::mock(CacheItemInterface::class);
 
         $cache->expects('getItem')->with($cacheKey)->andReturn($item);
-        $item->expects('isHit')->andReturnFalse();
+        $item->expects('isHit')->withNoArgs()->andReturnFalse();
 
         $sut = new CacheEncryption($cache, self::NODE_KEY, self::SHARED_KEY, self::NODE_SUFFIX);
 
@@ -319,9 +319,9 @@ final class CacheEncryptionTest extends MockeryTestCase
         $sut = new CacheEncryption($cache, self::NODE_KEY, self::SHARED_KEY, self::NODE_SUFFIX);
         $sut->setItem($this->cacheIdentifier, $encryptionMode, $originalValue);
 
-        $getItem->expects('isHit')->andReturnTrue();
+        $getItem->expects('isHit')->withNoArgs()->andReturnTrue();
         $getItem
-            ->expects('get')
+            ->expects('get')->withNoArgs()
             ->andReturnUsing(static fn () => $storedValue);
 
         $this->assertEquals($originalValue, $sut->getItem($this->cacheIdentifier, $encryptionMode));
@@ -336,11 +336,11 @@ final class CacheEncryptionTest extends MockeryTestCase
         $map = CacheEncryption::QUERY_MAP;
 
         foreach ($map as $dtoClass => $cacheIdentifier) {
-            $dto->expects('getDtoClassName')->andReturn($dtoClass);
+            $dto->expects('getDtoClassName')->withNoArgs()->andReturn($dtoClass);
             $this->assertEquals($cacheIdentifier, $sut->getCustomCacheIdentifierForCqrs($dto));
         }
 
-        $dto->expects('getDtoClassName')->andReturn('dto');
+        $dto->expects('getDtoClassName')->withNoArgs()->andReturn('dto');
 
         $sut = new CacheEncryption($cache, self::NODE_KEY, self::SHARED_KEY, self::NODE_SUFFIX);
         $this->assertNull($sut->getCustomCacheIdentifierForCqrs($dto));
@@ -350,7 +350,7 @@ final class CacheEncryptionTest extends MockeryTestCase
     {
         $cache = m::mock(CacheItemPoolInterface::class);
         $dto = m::mock(QueryContainerInterface::class);
-        $dto->expects('getDtoClassName')->andReturn('dto');
+        $dto->expects('getDtoClassName')->withNoArgs()->andReturn('dto');
 
         $sut = new CacheEncryption($cache, self::NODE_KEY, self::SHARED_KEY, self::NODE_SUFFIX);
         $this->assertNull($sut->getCustomCacheIdentifierForCqrs($dto));

@@ -86,7 +86,7 @@ final class WithdrawTest extends AbstractCommandHandlerTestCase
             ->andReturn($surrenderEntity);
 
         $taskEntity = m::mock(TaskEntity::class);
-        $taskEntity->shouldReceive('getId')
+        $taskEntity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(11);
 

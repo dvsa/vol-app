@@ -56,7 +56,7 @@ final class ApplicationStepTest extends QueryHandlerTestCase
 
         $selfservePageRepresentation = ['selfservePageRepresentation'];
 
-        $selfservePage->expects('getRepresentation')
+        $selfservePage->expects('getRepresentation')->withNoArgs()
             ->andReturn($selfservePageRepresentation);
 
         $this->assertEquals(

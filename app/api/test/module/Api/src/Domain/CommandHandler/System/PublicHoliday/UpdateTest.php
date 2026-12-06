@@ -39,7 +39,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockEntity = m::mock(Entity\System\PublicHoliday::class)->makePartial()
-            ->expects('getId')->andReturn($id)
+            ->expects('getId')->withNoArgs()->andReturn($id)
             ->getMock();
 
         $this->repoMap['PublicHoliday']

@@ -30,7 +30,8 @@ final class DetailsTest extends MockeryTestCase
     {
         $this->mockTranslator->shouldReceive(
             'translateReplace'
-        )->twice()->andReturn('__TEST__');
+        )
+            ->with('markup-lva-tmverify-details-checkanswer-answer-address', ['country' => '__TEST__'])->twice()->andReturn('__TEST__');
 
         $actual = $this->sut->populate([
             'application' => [
@@ -278,7 +279,8 @@ final class DetailsTest extends MockeryTestCase
     {
         $this->mockTranslator->shouldReceive(
             'translateReplace'
-        )->twice()->andReturn('__TEST__');
+        )
+            ->with('markup-lva-tmverify-details-checkanswer-answer-address', ['country' => '__TEST__'])->twice()->andReturn('__TEST__');
 
         $actual = $this->sut->populate(
             [

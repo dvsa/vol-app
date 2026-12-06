@@ -190,8 +190,8 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->expects('setStatus')
             ->with($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION))
             ->andReturnSelf()
-            ->shouldReceive('getCode')->andReturn('TEST CODE')
-            ->shouldReceive('isPublishable')->andReturn(true);
+            ->shouldReceive('getCode')->withNoArgs()->andReturn('TEST CODE')
+            ->shouldReceive('isPublishable')->withNoArgs()->andReturn(true);
 
         if ($hasS4) {
             $s4 = new Entity\Application\S4($this->mockApp, $this->mockLic);
@@ -435,7 +435,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->expects('setStatus')
             ->with($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION))
             ->andReturnSelf()
-            ->shouldReceive('getCode')->twice()
+            ->shouldReceive('getCode')->withNoArgs()->twice()
             ->andReturn('TEST CODE');
 
         $expectedTargetCompletionDate = clone $now;
@@ -566,7 +566,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->expects('setStatus')
             ->with($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION))
             ->andReturnSelf()
-            ->shouldReceive('getCode')->once()
+            ->shouldReceive('getCode')->withNoArgs()->once()
             ->andReturn('TEST CODE');
 
         $expectedTargetCompletionDate = clone $now;
@@ -685,7 +685,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->expects('setStatus')
             ->with($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION))
             ->andReturnSelf()
-            ->shouldReceive('getCode')
+            ->shouldReceive('getCode')->withNoArgs()
             ->andReturn($code);
 
         $s4 = new \Dvsa\Olcs\Api\Entity\Application\S4($application, $this->mockLic);
@@ -1066,7 +1066,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->setStatus($this->mapRefdata(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED));
 
         $this->mockApp
-            ->shouldReceive('canAutoGrant')
+            ->shouldReceive('canAutoGrant')->withNoArgs()
             ->once()
             ->andReturn(true)
             ->shouldReceive('setStatus')

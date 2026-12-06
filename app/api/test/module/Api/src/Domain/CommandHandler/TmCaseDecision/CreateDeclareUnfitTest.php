@@ -41,11 +41,11 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(2121)
-            ->shouldReceive('getTeam')->once()
+            ->shouldReceive('getTeam')->withNoArgs()->once()
             ->andReturn(
-                m::mock(UserEntity\Team::class)->expects('getId')->andReturn(442)->getMock()
+                m::mock(UserEntity\Team::class)->expects('getId')->withNoArgs()->andReturn(442)->getMock()
             )
             ->getMock();
 
@@ -92,7 +92,7 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $transportManager = m::mock(TransportManager::class)->makePartial();
         $transportManager->setId($transportManagerId);
 
-        $this->references[CasesEntity::class][11]->shouldReceive('getTransportManager')
+        $this->references[CasesEntity::class][11]->shouldReceive('getTransportManager')->withNoArgs()
             ->once()
             ->andReturn($transportManager);
 

@@ -29,10 +29,10 @@ final class VariationReasonsTest extends MockeryTestCase
     public function testProvide(ArrayCollection $variationReasons, mixed $expectedString): void
     {
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->expects('getVariationReasons')->andReturn($variationReasons);
+        $busReg->expects('getVariationReasons')->withNoArgs()->andReturn($variationReasons);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->expects('getBusReg')->andReturn($busReg);
+        $publication->expects('getBusReg')->withNoArgs()->andReturn($busReg);
 
         $sut = new VariationReasons(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
 

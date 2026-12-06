@@ -46,7 +46,7 @@ final class SuspendTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[CommunityLic::STATUS_SUSPENDED])
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();

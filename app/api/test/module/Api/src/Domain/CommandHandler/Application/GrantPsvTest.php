@@ -67,7 +67,7 @@ final class GrantPsvTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->setLicence($licence);
-        $application->expects('isSpecialRestricted')
+        $application->expects('isSpecialRestricted')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -148,7 +148,7 @@ final class GrantPsvTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->setLicence($licence);
-        $application->expects('isSpecialRestricted')
+        $application->expects('isSpecialRestricted')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')

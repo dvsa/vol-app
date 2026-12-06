@@ -55,13 +55,13 @@ final class CommandServiceTest extends MockeryTestCase
     protected function setUp(): void
     {
         $mockDto = m::mock(CommandInterface::class);
-        $mockDto->shouldReceive('getArrayCopy')->atMost(1)->andReturn([]);
+        $mockDto->shouldReceive('getArrayCopy')->withNoArgs()->atMost(1)->andReturn([]);
 
         $this->mockCmd = m::mock(CommandContainer::class);
         $this->mockCmd
-            ->shouldReceive('getRouteName')->atMost(1)->andReturn(self::ROUTE_NAME)
-            ->shouldReceive('getMethod')->atMost(1)->andReturn(self::METHOD)
-            ->shouldReceive('getDto')->atMost(1)->andReturn($mockDto);
+            ->shouldReceive('getRouteName')->withNoArgs()->atMost(1)->andReturn(self::ROUTE_NAME)
+            ->shouldReceive('getMethod')->withNoArgs()->atMost(1)->andReturn(self::METHOD)
+            ->shouldReceive('getDto')->withNoArgs()->atMost(1)->andReturn($mockDto);
 
         $this->mockRouter = m::mock(\Laminas\Router\RouteInterface::class)->makePartial();
         $this->mockClient = m::mock(\Laminas\Http\Client::class)->makePartial();
@@ -82,8 +82,9 @@ final class CommandServiceTest extends MockeryTestCase
 
     public function testSend404ErrorWithRoute(): void
     {
-        $this->mockCmd->shouldReceive('isValid')->once()->andReturn(true);
-        $this->mockRouter->expects('assemble')->andThrow(new RouterRuntimeException('err_message'));
+        $this->mockCmd->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $this->mockRouter->expects('assemble')
+            ->with([], ['name' => 'api/backend/api/aaa/bbb/POST'])->andThrow(new RouterRuntimeException('err_message'));
 
         $this->expectException(Exception::class);
         $this->sut->send($this->mockCmd);
@@ -92,10 +93,11 @@ final class CommandServiceTest extends MockeryTestCase
     public function testSend422(): void
     {
         $this->mockCmd
-            ->shouldReceive('isValid')->once()->andReturn(false)
-            ->shouldReceive('getMessages')->once()->andReturn(['EXPECT_MESSAGES']);
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getMessages')->withNoArgs()->once()->andReturn(['EXPECT_MESSAGES']);
 
-        $this->mockFlashMsgr->shouldReceive('addErrorMessage')->once()->andReturn('EXPECT_MESSAGES');
+        $this->mockFlashMsgr->shouldReceive('addErrorMessage')
+            ->with('DEBUG: EXPECT_MESSAGES')->once()->andReturn('EXPECT_MESSAGES');
 
         $actual = $this->sut->send($this->mockCmd);
 
@@ -104,15 +106,17 @@ final class CommandServiceTest extends MockeryTestCase
 
     public function testSend404(): void
     {
-        $this->mockCmd->shouldReceive('isValid')->once()->andReturn(true);
-        $this->mockRouter->shouldReceive('assemble')->once()->andReturn('unit_uri');
+        $this->mockCmd->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $this->mockRouter->shouldReceive('assemble')
+            ->with([], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $mockResp = m::mock(HttpResponse::class);
-        $mockResp->shouldReceive('getStatusCode')->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_404);
+        $mockResp->shouldReceive('getStatusCode')
+            ->withNoArgs()->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_404);
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn()
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $this->expectException(
             Exception\NotFoundException::class
@@ -122,16 +126,18 @@ final class CommandServiceTest extends MockeryTestCase
 
     public function testSend403(): void
     {
-        $this->mockCmd->shouldReceive('isValid')->once()->andReturn(true);
-        $this->mockRouter->shouldReceive('assemble')->once()->andReturn('unit_uri');
+        $this->mockCmd->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $this->mockRouter->shouldReceive('assemble')
+            ->with([], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $mockResp = m::mock(HttpResponse::class);
-        $mockResp->shouldReceive('getStatusCode')->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_403);
+        $mockResp->shouldReceive('getStatusCode')
+            ->withNoArgs()->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_403);
         $mockResp->shouldReceive('getBody')->with()->once()->andReturn('HTTP BODY');
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn()
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $this->expectException(Exception\AccessDeniedException::class);
         $this->sut->send($this->mockCmd);
@@ -139,16 +145,18 @@ final class CommandServiceTest extends MockeryTestCase
 
     public function testSend500(): void
     {
-        $this->mockCmd->shouldReceive('isValid')->once()->andReturn(true);
-        $this->mockRouter->shouldReceive('assemble')->once()->andReturn('unit_uri');
+        $this->mockCmd->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $this->mockRouter->shouldReceive('assemble')
+            ->with([], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $mockResp = m::mock(HttpResponse::class);
-        $mockResp->shouldReceive('getStatusCode')->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_500);
+        $mockResp->shouldReceive('getStatusCode')
+            ->withNoArgs()->atLeast()->times(1)->andReturn(HttpResponse::STATUS_CODE_500);
         $mockResp->shouldReceive('getBody')->with()->once()->andReturn('HTTP BODY');
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn()
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $this->expectException(Exception::class);
         $this->sut->send($this->mockCmd);
@@ -156,12 +164,13 @@ final class CommandServiceTest extends MockeryTestCase
 
     public function testSendOtherException(): void
     {
-        $this->mockCmd->shouldReceive('isValid')->once()->andReturn(true);
-        $this->mockRouter->shouldReceive('assemble')->once()->andReturn('unit_uri');
+        $this->mockCmd->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $this->mockRouter->shouldReceive('assemble')
+            ->with([], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn()
-            ->shouldReceive('send')->once()->andThrow(RuntimeException::class, 'ERROR');
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('send')->withNoArgs()->once()->andThrow(RuntimeException::class, 'ERROR');
 
         $this->expectException(Exception::class);
         $this->sut->send($this->mockCmd);
@@ -171,15 +180,16 @@ final class CommandServiceTest extends MockeryTestCase
     {
         $this->expectException(ResourceConflictException::class);
 
-        $this->mockCmd->shouldReceive('isValid')->once()->andReturn(true);
-        $this->mockRouter->shouldReceive('assemble')->once()->andReturn('unit_uri');
+        $this->mockCmd->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $this->mockRouter->shouldReceive('assemble')
+            ->with([], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $mockResp = m::mock(HttpResponse::class);
-        $mockResp->shouldReceive('getStatusCode')->once()->andReturn(HttpResponse::STATUS_CODE_409);
+        $mockResp->shouldReceive('getStatusCode')->withNoArgs()->once()->andReturn(HttpResponse::STATUS_CODE_409);
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn()
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $this->sut->send($this->mockCmd);
     }
@@ -191,13 +201,13 @@ final class CommandServiceTest extends MockeryTestCase
             'xfile' => new FileContent('unit_fileName', 'unit_mime'),
         ];
         $mockDto = m::mock(LoggerOmitContentInterface::class);
-        $mockDto->shouldReceive('getArrayCopy')->once()->andReturn($dtoData);
+        $mockDto->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn($dtoData);
 
         $mockCmd = m::mock(CommandContainer::class)
-            ->shouldReceive('getRouteName')->once()->andReturn(self::ROUTE_NAME)
-            ->shouldReceive('getMethod')->once()->andReturn(self::METHOD)
-            ->shouldReceive('getDto')->times(3)->andReturn($mockDto)
-            ->shouldReceive('isValid')->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn(self::ROUTE_NAME)
+            ->shouldReceive('getMethod')->withNoArgs()->once()->andReturn(self::METHOD)
+            ->shouldReceive('getDto')->withNoArgs()->times(3)->andReturn($mockDto)
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
             ->getMock();
 
         //  mock
@@ -220,20 +230,20 @@ final class CommandServiceTest extends MockeryTestCase
             ->shouldReceive('setMethod')->once()->with(self::METHOD);
 
         $mockAdapter = m::mock(LoggerOmitContentInterface::class)
-            ->shouldReceive('getShouldLogData')->once()->andReturn('shouldLog')
+            ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('shouldLog')
             ->shouldReceive('setShouldLogData')->once()->with(false)
             ->shouldReceive('setShouldLogData')->once()->with('shouldLog')
             ->getMock();
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
-            ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
+            ->shouldReceive('getStatusCode')->withNoArgs()->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
             ->shouldReceive('setFileUpload')->once()->with('unit_fileName', 'xfile', null, 'unit_mime')
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         //  call & check
         $actual = $this->sut->send($mockCmd);
@@ -252,15 +262,16 @@ final class CommandServiceTest extends MockeryTestCase
         $dto = UpdateUserLastLoginAt::create($dtoData);
 
         $mockCmd = m::mock(CommandContainer::class)
-            ->shouldReceive('getRouteName')->once()->andReturn(self::ROUTE_NAME)
-            ->shouldReceive('getMethod')->once()->andReturn(self::METHOD)
-            ->shouldReceive('getDto')->times(3)->andReturn($dto)
-            ->shouldReceive('isValid')->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn(self::ROUTE_NAME)
+            ->shouldReceive('getMethod')->withNoArgs()->once()->andReturn(self::METHOD)
+            ->shouldReceive('getDto')->withNoArgs()->times(3)->andReturn($dto)
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
             ->getMock();
 
         //  mock
         $this->mockRouter
-            ->shouldReceive('assemble')->once()->andReturn('unit_uri');
+            ->shouldReceive('assemble')
+            ->with(['secureToken' => 'exampleSecureToken'], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $headers = new Headers();
 
@@ -272,13 +283,13 @@ final class CommandServiceTest extends MockeryTestCase
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
-            ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
+            ->shouldReceive('getStatusCode')->withNoArgs()->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $actual = $this->sut->send($mockCmd);
 
@@ -298,15 +309,16 @@ final class CommandServiceTest extends MockeryTestCase
         $dto = UpdateUserLastLoginAt::create($dtoData);
 
         $mockCmd = m::mock(CommandContainer::class)
-            ->shouldReceive('getRouteName')->once()->andReturn(self::ROUTE_NAME)
-            ->shouldReceive('getMethod')->once()->andReturn(self::METHOD)
-            ->shouldReceive('getDto')->times(3)->andReturn($dto)
-            ->shouldReceive('isValid')->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn(self::ROUTE_NAME)
+            ->shouldReceive('getMethod')->withNoArgs()->once()->andReturn(self::METHOD)
+            ->shouldReceive('getDto')->withNoArgs()->times(3)->andReturn($dto)
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
             ->getMock();
 
         //  mock
         $this->mockRouter
-            ->shouldReceive('assemble')->once()->andReturn('unit_uri');
+            ->shouldReceive('assemble')
+            ->with(['secureToken' => 'exampleSecureToken'], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $headers = new Headers();
         $headers->addHeader(new Cookie(['secureToken' => 'someValueToBeOverridden']));
@@ -319,13 +331,13 @@ final class CommandServiceTest extends MockeryTestCase
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
-            ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
+            ->shouldReceive('getStatusCode')->withNoArgs()->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $actual = $this->sut->send($mockCmd);
 
@@ -343,15 +355,16 @@ final class CommandServiceTest extends MockeryTestCase
         $dto = UpdateUserLastLoginAt::create($dtoData);
 
         $mockCmd = m::mock(CommandContainer::class)
-            ->shouldReceive('getRouteName')->once()->andReturn(self::ROUTE_NAME)
-            ->shouldReceive('getMethod')->once()->andReturn(self::METHOD)
-            ->shouldReceive('getDto')->times(3)->andReturn($dto)
-            ->shouldReceive('isValid')->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn(self::ROUTE_NAME)
+            ->shouldReceive('getMethod')->withNoArgs()->once()->andReturn(self::METHOD)
+            ->shouldReceive('getDto')->withNoArgs()->times(3)->andReturn($dto)
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
             ->getMock();
 
         //  mock
         $this->mockRouter
-            ->shouldReceive('assemble')->once()->andReturn('unit_uri');
+            ->shouldReceive('assemble')
+            ->with(['secureToken' => null], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $headers = new Headers();
         $headers->addHeader(new Cookie(['secureToken' => 'theDefaultValue']));
@@ -364,13 +377,13 @@ final class CommandServiceTest extends MockeryTestCase
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
-            ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
+            ->shouldReceive('getStatusCode')->withNoArgs()->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $actual = $this->sut->send($mockCmd);
 
@@ -399,15 +412,16 @@ final class CommandServiceTest extends MockeryTestCase
         $dto = UpdateUserLastLoginAt::create($dtoData);
 
         $mockCmd = m::mock(CommandContainer::class)
-            ->shouldReceive('getRouteName')->once()->andReturn(self::ROUTE_NAME)
-            ->shouldReceive('getMethod')->once()->andReturn(self::METHOD)
-            ->shouldReceive('getDto')->times(3)->andReturn($dto)
-            ->shouldReceive('isValid')->once()->andReturn(true)
+            ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn(self::ROUTE_NAME)
+            ->shouldReceive('getMethod')->withNoArgs()->once()->andReturn(self::METHOD)
+            ->shouldReceive('getDto')->withNoArgs()->times(3)->andReturn($dto)
+            ->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true)
             ->getMock();
 
         //  mock
         $this->mockRouter
-            ->shouldReceive('assemble')->once()->andReturn('unit_uri');
+            ->shouldReceive('assemble')
+            ->with(['secureToken' => null], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $this->mockContainer
             ->expects('offsetGet')
@@ -419,18 +433,18 @@ final class CommandServiceTest extends MockeryTestCase
         $this->mockRequest
             ->shouldReceive('setUri')->once()->with('unit_uri')
             ->shouldReceive('setMethod')->once()->with(self::METHOD)
-            ->shouldReceive('getHeaders')->once()->andReturn($headers);
+            ->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($headers);
 
         $mockAdapter = m::mock(LoggerOmitContentInterface::class);
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()
-            ->shouldReceive('getStatusCode')->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
-            ->shouldReceive('getBody')->once()->andReturn('{"key":"EXPECTED"}')
+            ->shouldReceive('getStatusCode')->withNoArgs()->times(5)->andReturn(HttpResponse::STATUS_CODE_200)
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn('{"key":"EXPECTED"}')
             ->getMock();
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->once()->andReturn($mockAdapter)
-            ->shouldReceive('send')->once()->andReturn($mockResp);
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn($mockAdapter)
+            ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $actual = $this->sut->send($mockCmd);
 

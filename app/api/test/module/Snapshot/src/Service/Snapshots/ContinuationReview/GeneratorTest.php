@@ -128,7 +128,7 @@ final class GeneratorTest extends MockeryTestCase
         $mockLicence->expects('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceType)
                     ->once()
                     ->getMock()
@@ -136,7 +136,7 @@ final class GeneratorTest extends MockeryTestCase
         $mockLicence->expects('getVehicleType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($vehicleType)
                     ->once()
                     ->getMock()
@@ -146,16 +146,16 @@ final class GeneratorTest extends MockeryTestCase
         $mockLicence->expects('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn('org_typ_rc')
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getName')
+                    ->shouldReceive('getName')->withNoArgs()
                     ->andReturn('BAR LTD')
                     ->once()
                     ->getMock()

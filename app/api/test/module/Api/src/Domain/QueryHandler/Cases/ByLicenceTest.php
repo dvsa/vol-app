@@ -36,16 +36,16 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $query = Qry::create(['licence' => $licenceId]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
         $licence = m::mock();
         $organisation = m::mock();
-        $organisation->shouldReceive('serialize')->once()->andReturn('foo');
+        $organisation->shouldReceive('serialize')->withNoArgs()->once()->andReturn('foo');
 
         $licence
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->withNoArgs()
             ->once()
-            ->shouldReceive('getOrganisation')->once()
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturn($organisation);
 
         $this->repoMap['Licence']->expects('fetchById')

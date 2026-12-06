@@ -52,8 +52,9 @@ final class DocumentSearchTraitTest extends MockeryTestCase
             ];
 
         $mockEl = m::mock(\Laminas\Form\Element\Select::class);
-        $mockEl->shouldReceive('getValueOptions')->once()->andReturn($options);
+        $mockEl->shouldReceive('getValueOptions')->withNoArgs()->once()->andReturn($options);
         $mockEl->shouldReceive('setValueOptions')
+            ->with(['exists2' => 'exists2_NewVal', 'new1' => 'new Val', 'new2' => '', 'exists3' => 'exists3_Val'])
             ->once()
             ->andReturnUsing(
                 function ($arg) {
@@ -77,7 +78,7 @@ final class DocumentSearchTraitTest extends MockeryTestCase
         $mockRequest = m::mock(\Laminas\Http\Request::class);
         $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn(['query' => 'unit_Query']);
 
-        $this->sut->shouldReceive('getRequest')->once()->andReturn($mockRequest);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest);
 
         $this->assertEquals($expect, $this->sut->traitMapDocumentFilters($extra));
     }
@@ -169,7 +170,7 @@ final class DocumentSearchTraitTest extends MockeryTestCase
 
         //  call
         $this->sut
-            ->shouldReceive('getRequest')->once()->andReturn($mockRequest)
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
             ->shouldReceive('handleQuery')->once()->andReturn($mockDocumentListResponse);
 
         $this->sut->traitGetDocumentForm($filters);
@@ -216,7 +217,7 @@ final class DocumentSearchTraitTest extends MockeryTestCase
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
         $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn($query);
-        $this->sut->shouldReceive('getRequest')->once()->andReturn($mockRequest);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest);
 
         $filters = $this->sut->traitMapDocumentFilters($overrides);
 
@@ -230,7 +231,7 @@ final class DocumentSearchTraitTest extends MockeryTestCase
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
         $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn($query);
-        $this->sut->shouldReceive('getRequest')->once()->andReturn($mockRequest);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest);
 
         $filters = $this->sut->traitMapDocumentFilters($overrides);
 
@@ -241,7 +242,7 @@ final class DocumentSearchTraitTest extends MockeryTestCase
     {
         $mockRequest = m::mock(\Laminas\Http\Request::class);
         $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn(['hideUnsubmittedApplicationDocs' => 'N']);
-        $this->sut->shouldReceive('getRequest')->once()->andReturn($mockRequest);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest);
 
         $filters = $this->sut->traitMapDocumentFilters([]);
 

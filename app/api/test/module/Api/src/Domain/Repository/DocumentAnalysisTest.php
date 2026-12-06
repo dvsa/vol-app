@@ -55,7 +55,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
     public function testFetchByTokenReturnsNullWhenNoRowMatches(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturnNull();
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->with(1)->andReturnNull();
 
         $this->assertNull($this->sut->fetchByToken((new UuidV7())->toBinary()));
     }
@@ -67,7 +67,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
         $this->assertIsString($token);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturnNull();
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->with(1)->andReturnNull();
 
         $this->sut->fetchByToken($token);
 

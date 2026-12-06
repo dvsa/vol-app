@@ -32,31 +32,31 @@ final class LookupTest extends QueryHandlerTestCase
     private function licence(): m\MockInterface
     {
         $organisation = m::mock(OrganisationEntity::class)->makePartial();
-        $organisation->expects('getName')->andReturn('John Smith Haulage Ltd.');
+        $organisation->expects('getName')->withNoArgs()->andReturn('John Smith Haulage Ltd.');
 
         $goodsOrPsv = m::mock(RefData::class)->makePartial();
-        $goodsOrPsv->expects('getDescription')->andReturn('Goods');
+        $goodsOrPsv->expects('getDescription')->withNoArgs()->andReturn('Goods');
 
         $newStatus = m::mock(RefData::class)->makePartial();
-        $newStatus->shouldReceive('getDescription')->twice()->andReturn('Not submitted');
+        $newStatus->shouldReceive('getDescription')->withNoArgs()->twice()->andReturn('Not submitted');
 
         $older = m::mock(ApplicationEntity::class)->makePartial();
-        $older->expects('getId')->andReturn(1);
-        $older->expects('getStatus')->andReturn($newStatus);
-        $older->expects('getIsVariation')->andReturn(false);
+        $older->expects('getId')->withNoArgs()->andReturn(1);
+        $older->expects('getStatus')->withNoArgs()->andReturn($newStatus);
+        $older->expects('getIsVariation')->withNoArgs()->andReturn(false);
 
         $newer = m::mock(ApplicationEntity::class)->makePartial();
-        $newer->expects('getId')->andReturn(2);
-        $newer->expects('getStatus')->andReturn($newStatus);
-        $newer->expects('getIsVariation')->andReturn(true);
+        $newer->expects('getId')->withNoArgs()->andReturn(2);
+        $newer->expects('getStatus')->withNoArgs()->andReturn($newStatus);
+        $newer->expects('getIsVariation')->withNoArgs()->andReturn(true);
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->expects('getId')->andReturn(7);
-        $licence->expects('getLicNo')->andReturn('OB1234567');
-        $licence->expects('getOrganisation')->andReturn($organisation);
-        $licence->expects('getGoodsOrPsv')->andReturn($goodsOrPsv);
-        $licence->expects('isNi')->andReturn(false);
-        $licence->expects('getApplications')->andReturn(new ArrayCollection([$older, $newer]));
+        $licence->expects('getId')->withNoArgs()->andReturn(7);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('OB1234567');
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $licence->expects('isNi')->withNoArgs()->andReturn(false);
+        $licence->expects('getApplications')->withNoArgs()->andReturn(new ArrayCollection([$older, $newer]));
 
         return $licence;
     }
@@ -88,7 +88,7 @@ final class LookupTest extends QueryHandlerTestCase
 
     public function testApplicationsComeNewestFirstWithStatusAndVariationFlag(): void
     {
-        $this->repoMap['Licence']->expects('fetchByLicNoWithoutAdditionalData')
+        $this->repoMap['Licence']->expects('fetchByLicNoWithoutAdditionalData')->with('OB1234567')
             ->andReturn($this->licence());
 
         $result = $this->sut->handleQuery(Qry::create(['term' => 'OB1234567']));
@@ -101,7 +101,7 @@ final class LookupTest extends QueryHandlerTestCase
     public function testAMissIsFoundFalseNotAnError(): void
     {
         // This backs a typeahead: a half-typed licence number is the normal case, not a 404
-        $this->repoMap['Licence']->expects('fetchByLicNoWithoutAdditionalData')
+        $this->repoMap['Licence']->expects('fetchByLicNoWithoutAdditionalData')->with('OB99')
             ->andThrow(new NotFoundException());
 
         $result = $this->sut->handleQuery(Qry::create(['term' => 'OB99']));
@@ -113,26 +113,26 @@ final class LookupTest extends QueryHandlerTestCase
     public function testApplicationsAreCappedAtTheNewestTwentyFive(): void
     {
         $status = m::mock(RefData::class)->makePartial();
-        $status->shouldReceive('getDescription')->times(30)->andReturn('Valid');
+        $status->shouldReceive('getDescription')->withNoArgs()->times(30)->andReturn('Valid');
 
         $applications = [];
         for ($i = 1; $i <= 30; $i++) {
             $app = m::mock(ApplicationEntity::class)->makePartial();
-            $app->expects('getId')->andReturn($i);
-            $app->expects('getStatus')->andReturn($status);
-            $app->expects('getIsVariation')->andReturn(false);
+            $app->expects('getId')->withNoArgs()->andReturn($i);
+            $app->expects('getStatus')->withNoArgs()->andReturn($status);
+            $app->expects('getIsVariation')->withNoArgs()->andReturn(false);
             $applications[] = $app;
         }
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->expects('getId')->andReturn(7);
-        $licence->expects('getLicNo')->andReturn('OB1234567');
-        $licence->expects('getOrganisation')->andReturn(null);
-        $licence->expects('getGoodsOrPsv')->andReturn(null);
-        $licence->expects('isNi')->andReturn(false);
-        $licence->expects('getApplications')->andReturn(new ArrayCollection($applications));
+        $licence->expects('getId')->withNoArgs()->andReturn(7);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('OB1234567');
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn(null);
+        $licence->expects('getGoodsOrPsv')->withNoArgs()->andReturn(null);
+        $licence->expects('isNi')->withNoArgs()->andReturn(false);
+        $licence->expects('getApplications')->withNoArgs()->andReturn(new ArrayCollection($applications));
 
-        $this->repoMap['Licence']->expects('fetchByLicNoWithoutAdditionalData')->andReturn($licence);
+        $this->repoMap['Licence']->expects('fetchByLicNoWithoutAdditionalData')->with('OB1234567')->andReturn($licence);
 
         $result = $this->sut->handleQuery(Qry::create(['term' => 'OB1234567']));
 

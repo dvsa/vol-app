@@ -35,7 +35,7 @@ final class OrganisationTest extends RepositoryTestCase
     public function testFetchBusinessDetailsById(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->expects('getId')->andReturn(111);
+        $command->expects('getId')->withNoArgs()->andReturn(111);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([['foo' => 'bar']]);
@@ -55,9 +55,9 @@ final class OrganisationTest extends RepositoryTestCase
     public function testFetchBusinessDetailsByIdNotFound(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->expects('getId')->andReturn(111);
+        $command->expects('getId')->withNoArgs()->andReturn(111);
 
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn(null);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn(null);
 
         $this->expectException(NotFoundException::class);
 
@@ -98,7 +98,7 @@ final class OrganisationTest extends RepositoryTestCase
         $licence->shouldReceive('getStatus->getId')->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
 
         $organisation = m::mock(Entity::class);
-        $organisation->expects('getLicences')->andReturn([$licence]);
+        $organisation->expects('getLicences')->withNoArgs()->andReturn([$licence]);
 
         $qb = $this->createRealQb()->willReturn([$organisation]);
 
@@ -118,7 +118,7 @@ final class OrganisationTest extends RepositoryTestCase
         $licence->shouldReceive('getStatus->getId')->andReturn(LicenceEntity::LICENCE_STATUS_REVOKED);
 
         $organisation = m::mock(Entity::class);
-        $organisation->expects('getLicences')->andReturn([$licence]);
+        $organisation->expects('getLicences')->withNoArgs()->andReturn([$licence]);
 
         $this->createRealQb()->willReturn([$organisation]);
 
@@ -133,12 +133,12 @@ final class OrganisationTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         // A non-null cpid is resolved to a RefData reference before being bound.
-        $this->em->shouldReceive('getReference')->andReturn(m::mock(RefData::class));
+        $this->em->shouldReceive('getReference')->with(RefData::class, 'cpid_1')->andReturn(m::mock(RefData::class));
 
         $query = m::mock(CpidOrganisation::class)->makePartial();
-        $query->shouldReceive('getCpid')->andReturn($cpid);
-        $query->expects('getPage')->andReturn(1);
-        $query->expects('getLimit')->andReturn(10);
+        $query->shouldReceive('getCpid')->withNoArgs()->andReturn($cpid);
+        $query->expects('getPage')->withNoArgs()->andReturn(1);
+        $query->expects('getLimit')->withNoArgs()->andReturn(10);
 
         $this->sut->expects('fetchPaginatedList')->with($qb, Query::HYDRATE_OBJECT)->andReturn(['foo']);
         $this->sut->expects('fetchPaginatedCount')->with($qb)->andReturn(1);
@@ -161,7 +161,7 @@ final class OrganisationTest extends RepositoryTestCase
     public function testFetchAllByStatusForCpidExport(?string $status, string $expectedWhere): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('toIterable')->andReturn(['RESULTS']);
+        $qb->stubbedQuery()->expects('toIterable')->withNoArgs()->andReturn(['RESULTS']);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchAllByStatusForCpidExport($status));
 

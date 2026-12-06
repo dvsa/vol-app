@@ -60,7 +60,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->expects('getRemainingSpaces')
+        $licence->expects('getRemainingSpaces')->withNoArgs()
             ->andReturn(0);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -88,7 +88,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->expects('getRemainingSpaces')
+        $licence->expects('getRemainingSpaces')->withNoArgs()
             ->andReturn(1);
 
         $this->repoMap['Licence']->expects('fetchUsingId')

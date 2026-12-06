@@ -36,10 +36,10 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -58,10 +58,10 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -74,7 +74,7 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
     #[DataProvider('provideFetchListOptions')]
     public function testFetchListOptions(string $niFlag, string $goodsOrPsv): void
     {
-        $this->licenceDataService->shouldReceive('getId')
+        $this->licenceDataService->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(7)
             ->shouldReceive('fetchLicenceData')
@@ -109,10 +109,10 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             );
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();

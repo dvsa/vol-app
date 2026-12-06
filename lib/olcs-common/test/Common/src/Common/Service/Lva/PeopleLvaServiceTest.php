@@ -82,7 +82,7 @@ final class PeopleLvaServiceTest extends MockeryTestCase
         $form = m::mock(Form::class);
 
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('removeActions')
+        $table->shouldReceive('removeActions')->withNoArgs()
             ->once();
         $table->shouldReceive('removeColumn')
             ->with('select')
@@ -97,7 +97,7 @@ final class PeopleLvaServiceTest extends MockeryTestCase
         $form = m::mock(Form::class);
 
         $table = m::mock();
-        $table->shouldReceive('removeActions')
+        $table->shouldReceive('removeActions')->withNoArgs()
             ->once();
         $table->shouldReceive('removeColumn')
             ->with('select')->once();

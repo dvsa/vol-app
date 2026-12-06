@@ -32,7 +32,7 @@ final class ByTransportManagerTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
         $this->repoMap['Cases']->expects('fetchList')
             ->with($query, m::type('integer'))

@@ -28,8 +28,8 @@ final class ListDataTraitTest extends MockeryTestCase
 
     public function testGetListDataEnforcementArea(): void
     {
-        $this->mockResponse->expects('isOk')->andReturn(true);
-        $this->mockResponse->expects('getResult')->andReturn(
+        $this->mockResponse->expects('isOk')->withNoArgs()->andReturn(true);
+        $this->mockResponse->expects('getResult')->withNoArgs()->andReturn(
             [
                 'trafficAreaEnforcementAreas' => [
                     ['enforcementArea' => ['id' => 'V15', 'name' => 'Foo']],
@@ -45,7 +45,7 @@ final class ListDataTraitTest extends MockeryTestCase
 
     public function testGetListDataEnforcementAreaError(): void
     {
-        $this->mockResponse->expects('isOk')->andReturn(false);
+        $this->mockResponse->expects('isOk')->withNoArgs()->andReturn(false);
 
         $result = $this->sut->getListDataEnforcementArea('X');
 
@@ -54,7 +54,7 @@ final class ListDataTraitTest extends MockeryTestCase
 
     public function testGetListDataOptionsApiErr(): void
     {
-        $this->mockResponse->expects('isOk')->andReturn(false);
+        $this->mockResponse->expects('isOk')->withNoArgs()->andReturn(false);
 
         $this->assertEquals([], $this->sut->getListDataUser());
     }
@@ -71,8 +71,8 @@ final class ListDataTraitTest extends MockeryTestCase
         ];
 
         $this->mockResponse
-            ->shouldReceive('isOk')->once()->andReturn(true)
-            ->shouldReceive('getResult')->once()->andReturn($respResult);
+            ->shouldReceive('isOk')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn($respResult);
 
         $actual = $this->sut->getListDataUser(null, ['unit_Key' => 'unit_Val']);
 
@@ -88,7 +88,7 @@ final class ListDataTraitTest extends MockeryTestCase
      */
     public function testLinkedTemplatesListBothOldLettersAndOneNewEntryPerLetterType(): void
     {
-        $this->mockResponse->shouldReceive('getResult')->twice()->andReturn(
+        $this->mockResponse->shouldReceive('getResult')->withNoArgs()->twice()->andReturn(
             ['isEnabled' => true],
             ['results' => [
                 ['id' => 7, 'description' => 'GV - 1st request for supporting docs',
@@ -98,7 +98,7 @@ final class ListDataTraitTest extends MockeryTestCase
                 ['id' => 12, 'description' => 'A legacy RTF template'],
             ]]
         );
-        $this->mockResponse->expects('isOk')->andReturn(true);
+        $this->mockResponse->expects('isOk')->withNoArgs()->andReturn(true);
 
         $result = $this->sut->getListDataDocTemplates(9, 31, 'Please select');
 
@@ -116,7 +116,7 @@ final class ListDataTraitTest extends MockeryTestCase
 
     public function testDocTemplatesAreUntouchedWhenTheFeatureIsOff(): void
     {
-        $this->mockResponse->shouldReceive('getResult')->twice()->andReturn(
+        $this->mockResponse->shouldReceive('getResult')->withNoArgs()->twice()->andReturn(
             ['isEnabled' => false],
             ['results' => [
                 ['id' => 7, 'description' => 'GV - 1st request',
@@ -125,7 +125,7 @@ final class ListDataTraitTest extends MockeryTestCase
                     'letterType' => ['id' => 7, 'name' => 'First and Finals GB']],
             ]]
         );
-        $this->mockResponse->expects('isOk')->andReturn(true);
+        $this->mockResponse->expects('isOk')->withNoArgs()->andReturn(true);
 
         $result = $this->sut->getListDataDocTemplates(9, 31);
 

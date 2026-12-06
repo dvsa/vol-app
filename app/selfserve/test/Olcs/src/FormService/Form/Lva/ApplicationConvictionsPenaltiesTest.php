@@ -49,7 +49,7 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
     public function checkAlterForm(string $guidePath, string $guideName): void
     {
         $this->translator
-            ->expects('translate')
+            ->expects('translate')->with('convictions-and-penalties-guidance-route-param')
             ->andReturn($guideName);
 
         $this->urlHelper

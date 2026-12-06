@@ -148,7 +148,8 @@ final class AcceptDocumentAnalysisReviewTest extends AbstractCommandHandlerTestC
 
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')
             ->andReturn($this->analysis(Entity::STATUS_SUCCESS, $undecided));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->expects('recordInitialAssessmentStatus')
             ->with(5, AssessmentStatus::APPROVED, $this->user, 7)
             ->andReturn(1);
@@ -171,7 +172,8 @@ final class AcceptDocumentAnalysisReviewTest extends AbstractCommandHandlerTestC
         $command = Cmd::create(['id' => 5]);
 
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')->andReturn($this->analysis(Entity::STATUS_SUCCESS));
-        $this->normaliser->expects('fromStored')->andReturn($normalised);
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($normalised);
         $this->repoMap['DocumentAnalysis']->shouldNotReceive('recordInitialAssessmentStatus');
 
         $this->expectException(BadRequestException::class);
@@ -198,7 +200,8 @@ final class AcceptDocumentAnalysisReviewTest extends AbstractCommandHandlerTestC
         $command = Cmd::create(['id' => 5]);
 
         $this->repoMap['DocumentAnalysis']->expects('fetchUsingId')->andReturn($this->analysis(Entity::STATUS_SUCCESS));
-        $this->normaliser->expects('fromStored')->andReturn($this->normalisedResult('pass'));
+        $this->normaliser->expects('fromStored')
+            ->with(['version' => 1, 'rows' => ['stored' => 'payload']])->andReturn($this->normalisedResult('pass'));
         $this->repoMap['DocumentAnalysis']->expects('recordInitialAssessmentStatus')->andReturn(0);
 
         $this->expectException(BadRequestException::class);

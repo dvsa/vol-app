@@ -70,7 +70,7 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
             );
 
         $mockStatement
-            ->shouldReceive('execute')
+            ->shouldReceive('execute')->withNoArgs()
             ->once()
             ->globally()
             ->ordered();

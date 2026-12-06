@@ -169,7 +169,7 @@ final class PsvDiscTest extends RepositoryTestCase
     public function testCountForLicence(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn(4);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn(4);
 
         $this->assertSame(['discCount' => 4], $this->sut->countForLicence(7));
 
@@ -185,7 +185,7 @@ final class PsvDiscTest extends RepositoryTestCase
     public function testCountForLicenceNoResult(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andThrow(new NoResultException());
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andThrow(new NoResultException());
 
         $this->assertSame(['discCount' => 0], $this->sut->countForLicence(7));
     }
@@ -193,7 +193,7 @@ final class PsvDiscTest extends RepositoryTestCase
     public function testCountForLicenceRethrowsOtherExceptions(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andThrow(new \RuntimeException('boom'));
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andThrow(new \RuntimeException('boom'));
 
         $this->expectException(\RuntimeException::class);
 

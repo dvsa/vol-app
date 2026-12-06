@@ -77,7 +77,7 @@ final class UpdateUserLastLoginAtTest extends AbstractCommandHandlerTestCase
         $mockUser->setLastLoginAt(null);
 
         return m::mock(Identity::class)
-            ->expects('getUser')
+            ->expects('getUser')->withNoArgs()
             ->andReturn($mockUser)
             ->getMock();
     }

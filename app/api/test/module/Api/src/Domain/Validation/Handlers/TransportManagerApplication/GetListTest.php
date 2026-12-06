@@ -28,7 +28,7 @@ final class GetListTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getApplication')->twice()->andReturn(24);
+        $dto->shouldReceive('getApplication')->withNoArgs()->twice()->andReturn(24);
 
         $mockApplicationValidator = m::mock(CanAccessApplication::class);
         $this->validatorManager->setService('canAccessApplication', $mockApplicationValidator);
@@ -42,7 +42,7 @@ final class GetListTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getApplication')->twice()->andReturn(24);
+        $dto->shouldReceive('getApplication')->withNoArgs()->twice()->andReturn(24);
 
         $mockApplicationValidator = m::mock(CanAccessApplication::class);
         $this->validatorManager->setService('canAccessApplication', $mockApplicationValidator);
@@ -56,8 +56,8 @@ final class GetListTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getApplication')->andReturn(null);
-        $dto->shouldReceive('getUser')->twice()->andReturn(11);
+        $dto->expects('getApplication')->withNoArgs()->andReturn(null);
+        $dto->shouldReceive('getUser')->withNoArgs()->twice()->andReturn(11);
 
         $user = $this->mockUser();
         $user->shouldReceive('getId')->with()->once()->andReturn(11);
@@ -69,8 +69,8 @@ final class GetListTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getApplication')->andReturn(null);
-        $dto->shouldReceive('getUser')->twice()->andReturn(11);
+        $dto->expects('getApplication')->withNoArgs()->andReturn(null);
+        $dto->shouldReceive('getUser')->withNoArgs()->twice()->andReturn(11);
 
         $user = $this->mockUser();
         $user->shouldReceive('getId')->with()->once()->andReturn(12);
@@ -82,10 +82,10 @@ final class GetListTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getApplication')->andReturn(null);
-        $dto->expects('getUser')->andReturn(null);
+        $dto->expects('getApplication')->withNoArgs()->andReturn(null);
+        $dto->expects('getUser')->withNoArgs()->andReturn(null);
 
-        $this->auth->expects('isGranted')->andReturn(true);
+        $this->auth->expects('isGranted')->with('internal-user', null)->andReturn(true);
 
         $this->assertTrue($this->sut->isValid($dto));
     }
@@ -94,10 +94,10 @@ final class GetListTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getApplication')->andReturn(null);
-        $dto->expects('getUser')->andReturn(null);
+        $dto->expects('getApplication')->withNoArgs()->andReturn(null);
+        $dto->expects('getUser')->withNoArgs()->andReturn(null);
 
-        $this->auth->expects('isGranted')->andReturn(false);
+        $this->auth->expects('isGranted')->with('internal-user', null)->andReturn(false);
 
         $this->assertFalse($this->sut->isValid($dto));
     }

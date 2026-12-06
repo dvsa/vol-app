@@ -57,8 +57,8 @@ final class PeopleTest extends QueryHandlerTestCase
                 ]
             ]
         )->once()->andReturn(['SERIALIZED']);
-        $mockOrganisation->expects('isUnlicensed')->andReturn(false);
-        $mockOrganisation->expects('isMlh')->andReturn(true);
+        $mockOrganisation->expects('isUnlicensed')->withNoArgs()->andReturn(false);
+        $mockOrganisation->expects('isMlh')->withNoArgs()->andReturn(true);
 
         $this->repoMap['Organisation']->shouldReceive('fetchUsingId')->with($query)->once()
             ->andReturn($mockOrganisation);
@@ -81,7 +81,7 @@ final class PeopleTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 724]);
 
         $licence = m::mock(Licence::class);
-        $licence->expects('serialize')
+        $licence->expects('serialize')->with([])
             ->andReturn(['licence' => 'foo']);
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
@@ -100,10 +100,10 @@ final class PeopleTest extends QueryHandlerTestCase
                 ]
             ]
         )->once()->andReturn(['SERIALIZED']);
-        $mockOrganisation->expects('isUnlicensed')->andReturn(true);
+        $mockOrganisation->expects('isUnlicensed')->withNoArgs()->andReturn(true);
         $mockOrganisation->shouldReceive('getLicences->first')
             ->andReturn($licence);
-        $mockOrganisation->expects('isMlh')->andReturn(true);
+        $mockOrganisation->expects('isMlh')->withNoArgs()->andReturn(true);
 
         $this->repoMap['Organisation']->shouldReceive('fetchUsingId')->with($query)->once()
             ->andReturn($mockOrganisation);

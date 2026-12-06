@@ -24,7 +24,7 @@ final class LinkTest extends MockeryTestCase
         $this->sm = new ServiceManager();
 
         $table = m::mock(TableBuilder::class);
-        $table->expects('getServiceLocator')
+        $table->expects('getServiceLocator')->withNoArgs()
             ->andReturn($this->sm);
 
         $this->sut = new Link($table);

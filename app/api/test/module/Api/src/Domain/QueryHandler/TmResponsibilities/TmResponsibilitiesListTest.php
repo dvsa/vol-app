@@ -46,6 +46,7 @@ final class TmResponsibilitiesListTest extends QueryHandlerTestCase
 
         $mockLicence = m::mock(BundleSerializableInterface::class)
             ->shouldReceive('serialize')
+            ->with([0 => 'tmType', 'licence' => ['organisation', 'status'], 1 => 'transportManager'])
             ->once()
             ->andReturn('licence')
             ->getMock();

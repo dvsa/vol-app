@@ -38,7 +38,7 @@ final class FeeTypeTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 69]);
 
         $mockFeeType = m::mock(Entity::class)
-            ->shouldReceive('isShowQuantity')
+            ->shouldReceive('isShowQuantity')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
@@ -54,7 +54,7 @@ final class FeeTypeTest extends QueryHandlerTestCase
         $this->assertInstanceOf(Result::class, $result);
 
         $mockFeeType
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['id' => 69]);
 

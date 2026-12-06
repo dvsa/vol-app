@@ -232,17 +232,17 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $tableInputMock->expects('get')->with('rows')->andReturn($rowsInputMock);
 
         // Set up the rows input mock to return the validator chain mock
-        $rowsInputMock->expects('getValidatorChain')->andReturn($validatorChainMock);
+        $rowsInputMock->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChainMock);
 
         // Mock the behavior of the validator chain
         // For simplicity, assuming no validators are initially present
-        $validatorChainMock->expects('getValidators')->andReturn([]);
+        $validatorChainMock->expects('getValidators')->withNoArgs()->andReturn([]);
 
         // Expect the attach method to be called with an instance of TableRequiredValidator
         $validatorChainMock->expects('attach')->with(m::type(TableRequiredValidator::class));
 
         // Mock the form to return the input filter mock
-        $this->form->expects('getInputFilter')->andReturn($inputFilterMock);
+        $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilterMock);
 
         $form = $this->sut->getForm($params);
         $this->assertSame($this->form, $form);

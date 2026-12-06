@@ -65,7 +65,7 @@ final class GenericControllerTest extends TestCase
         $application = new Application();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($application);
@@ -89,7 +89,7 @@ final class GenericControllerTest extends TestCase
         $application = new Application();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('notReady')->andReturn($viewModel);
+        $mockResponse->expects('notReady')->with(null)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($application);
@@ -304,7 +304,7 @@ final class GenericControllerTest extends TestCase
         $application = new Application();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($application);
@@ -380,7 +380,7 @@ final class GenericControllerTest extends TestCase
         $ex = new Exception\NotReadyException('blargle');
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('notReady')->andReturn($viewModel);
+        $mockResponse->expects('notReady')->with(null)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($application);
@@ -455,7 +455,7 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($application);
@@ -663,7 +663,7 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($application);
@@ -920,7 +920,7 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($application);
@@ -1046,7 +1046,7 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
         $mockParams->expects('__invoke')->with('dto')->andReturn($application);

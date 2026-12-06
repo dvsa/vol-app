@@ -38,12 +38,12 @@ final class IrfoGvPermitTest extends QueryHandlerTestCase
         $fees = [m::mock(FeeEntity::class)];
 
         $irfoGvPermit = m::mock(IrfoGvPermitEntity::class)->makePartial();
-        $irfoGvPermit->expects('serialize')
+        $irfoGvPermit->expects('serialize')->with(['irfoGvPermitType'])
             ->andReturn(['foo'])
             ->shouldReceive('isApprovable')
             ->with($fees)->once()
             ->andReturn(true)
-            ->shouldReceive('isGeneratable')->once()
+            ->shouldReceive('isGeneratable')->withNoArgs()->once()
             ->andReturn(false);
 
         $this->repoMap['IrfoGvPermit']->expects('fetchUsingId')

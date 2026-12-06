@@ -31,7 +31,7 @@ final class CommunityLicenceTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockCommunityLic = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['id' => 111])
             ->once()
             ->getMock();

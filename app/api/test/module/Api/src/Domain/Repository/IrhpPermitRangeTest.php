@@ -28,7 +28,7 @@ final class IrhpPermitRangeTest extends RepositoryTestCase
     public function testGetCombinedRangeSizeWithoutEmissionsCategoryId(): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn(1002);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn(1002);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->assertSame(1002, $this->sut->getCombinedRangeSize(5));
@@ -41,7 +41,7 @@ final class IrhpPermitRangeTest extends RepositoryTestCase
     public function testGetCombinedRangeSizeWithEmissionsCategoryId(string $emissionsCategoryId): void
     {
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn(1002);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn(1002);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->assertSame(1002, $this->sut->getCombinedRangeSize(5, $emissionsCategoryId));
@@ -99,7 +99,7 @@ final class IrhpPermitRangeTest extends RepositoryTestCase
         $associations = [2 => 'RU', 3 => 'GR'];
 
         $dbalResult = m::mock(Result::class);
-        $dbalResult->expects('fetchAllAssociative')->andReturn($associations);
+        $dbalResult->expects('fetchAllAssociative')->withNoArgs()->andReturn($associations);
 
         $connection = m::mock(Connection::class);
         $connection->expects('executeQuery')

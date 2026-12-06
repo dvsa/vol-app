@@ -41,7 +41,7 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
     {
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('canBecomeSpecialRestricted')
+        $licence->shouldReceive('canBecomeSpecialRestricted')->withNoArgs()
             ->once()
             ->andReturn(true);
 
@@ -54,7 +54,7 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();

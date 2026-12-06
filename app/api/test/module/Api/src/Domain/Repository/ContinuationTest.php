@@ -20,7 +20,7 @@ final class ContinuationTest extends RepositoryTestCase
     public function testFetchWithTa(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn(['result']);
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn(['result']);
 
         $this->assertSame(['result'], $this->sut->fetchWithTa(1));
 

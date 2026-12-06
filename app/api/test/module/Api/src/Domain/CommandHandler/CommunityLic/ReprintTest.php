@@ -76,19 +76,19 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockCommunityLicence1 = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->once()
             ->andReturn($issueNo1)
             ->getMock();
 
         $mockCommunityLicence2 = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->once()
             ->andReturn($issueNo2)
             ->getMock();
@@ -131,7 +131,7 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(UpdateTotalCommunityLicencesCommand::class, ['id' => $licenceId], new Result());
 
         $mockLicence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getSerialNoPrefixFromTrafficArea')
+            ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn($serialNoPrefix)
             ->once()
             ->getMock();
@@ -212,10 +212,10 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->once()
             ->andReturn(999)
             ->getMock();
@@ -265,7 +265,7 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();

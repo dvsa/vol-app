@@ -110,7 +110,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')->twice()
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(true);
         $application->shouldReceive('getTrafficArea->getId')
             ->andReturn('TA');
@@ -172,7 +172,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')->twice()
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(false);
         $application->shouldReceive('getTrafficArea->getId')
             ->andReturn('TA');
@@ -230,7 +230,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')->twice()
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(false);
         $application->shouldReceive('getTrafficArea->getId')
             ->andReturn('TA');
@@ -299,7 +299,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
 
-        $application->shouldReceive('isGoods')->twice()
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(true);
         $application->shouldReceive('getTrafficArea->getId')
             ->andReturn('TA');

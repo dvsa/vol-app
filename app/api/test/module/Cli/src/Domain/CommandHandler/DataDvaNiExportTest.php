@@ -118,7 +118,7 @@ final class DataDvaNiExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataDvaNi']
-            ->shouldReceive('fetchNiOperatorLicences')
+            ->shouldReceive('fetchNiOperatorLicences')->withNoArgs()
             ->once()
             ->andReturn($this->mockDbalResult);
 

@@ -100,12 +100,12 @@ final class BusRegEntityTest extends EntityTester
     private function createFee(string $state): FeeEntity
     {
         $fee = m::mock(FeeEntity::class);
-        $fee->expects('isPaid')->andReturn($state === 'paid');
+        $fee->expects('isPaid')->withNoArgs()->andReturn($state === 'paid');
 
         if ($state === 'paid') {
             $fee->shouldReceive('isOutstanding')->never();
         } else {
-            $fee->expects('isOutstanding')->andReturn($state === 'outstanding');
+            $fee->expects('isOutstanding')->withNoArgs()->andReturn($state === 'outstanding');
         }
 
         return $fee;
@@ -160,7 +160,7 @@ final class BusRegEntityTest extends EntityTester
 
         /** @var Entity|m\MockInterface $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
-        $busReg->shouldReceive('isLatestVariation')->once()->andReturn($isLatestVariation);
+        $busReg->shouldReceive('isLatestVariation')->withNoArgs()->once()->andReturn($isLatestVariation);
         $busReg->setStatus($busRegStatus);
 
         $this->assertEquals($expected, $busReg->isReadOnly());
@@ -296,7 +296,7 @@ final class BusRegEntityTest extends EntityTester
     public function testIsEbsrRefresh(mixed $isDataRefresh): void
     {
         $ebsrSubmission = m::mock(EbsrSubmission::class);
-        $ebsrSubmission->shouldReceive('isDataRefresh')->once()->andReturn($isDataRefresh);
+        $ebsrSubmission->shouldReceive('isDataRefresh')->withNoArgs()->once()->andReturn($isDataRefresh);
 
         $submissions = new ArrayCollection([$ebsrSubmission]);
 
@@ -380,12 +380,12 @@ final class BusRegEntityTest extends EntityTester
 
         /** @var Entity|m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getRegNo')->once()->andReturn($regNo);
-        $sut->shouldReceive('getId')->once()->andReturn($id);
-        $sut->shouldReceive('getLicence')->once()->andReturn($licenceEntityMock);
-        $sut->shouldReceive('isScottishRules')->once()->andReturn(true);
-        $sut->shouldReceive('isReadOnly')->once()->andReturn(true);
-        $sut->shouldReceive('isFromEbsr')->once()->andReturn(true);
+        $sut->shouldReceive('getRegNo')->withNoArgs()->once()->andReturn($regNo);
+        $sut->shouldReceive('getId')->withNoArgs()->once()->andReturn($id);
+        $sut->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($licenceEntityMock);
+        $sut->shouldReceive('isScottishRules')->withNoArgs()->once()->andReturn(true);
+        $sut->shouldReceive('isReadOnly')->withNoArgs()->once()->andReturn(true);
+        $sut->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn(true);
 
         $result = $sut->getCalculatedValues();
 
@@ -428,7 +428,7 @@ final class BusRegEntityTest extends EntityTester
         foreach ($bundledGetters as $getter) {
             $testValue = new \stdClass();
             $expectedBundleValues[$getter] = $testValue;
-            $sut->shouldReceive($getter)->once()->andReturn($testValue);
+            $sut->shouldReceive($getter)->withNoArgs()->once()->andReturn($testValue);
         }
 
         $this->assertSame($expectedBundleValues, $sut->getCalculatedBundleValues());
@@ -632,8 +632,8 @@ final class BusRegEntityTest extends EntityTester
 
         /** @var m\Mock|LicenceEntity $licenceEntityMock */
         $licenceEntityMock = m::mock(LicenceEntity::class);
-        $licenceEntityMock->shouldReceive('getLatestBusRouteNo')->once()->andReturn($latestBusRouteNo);
-        $licenceEntityMock->shouldReceive('getLicNo')->once()->andReturn($licNo);
+        $licenceEntityMock->shouldReceive('getLatestBusRouteNo')->withNoArgs()->once()->andReturn($latestBusRouteNo);
+        $licenceEntityMock->shouldReceive('getLicNo')->withNoArgs()->once()->andReturn($licNo);
 
         $status = new RefDataEntity();
         $status->setId(Entity::STATUS_VAR);
@@ -1071,7 +1071,7 @@ final class BusRegEntityTest extends EntityTester
         $this->getAssertionsForCanMakeDecisionIsTrue();
 
         $shortNotice = m::mock(BusShortNoticeEntity::class)->makePartial();
-        $shortNotice->shouldReceive('reset')->once()->andReturnSelf();
+        $shortNotice->shouldReceive('reset')->withNoArgs()->once()->andReturnSelf();
         $this->entity->setShortNotice($shortNotice);
 
         foreach ($busRegData as $key => $value) {
@@ -1265,9 +1265,9 @@ final class BusRegEntityTest extends EntityTester
     {
         /** @var Entity|m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('canMakeDecision')->once()->andReturn(true);
-        $sut->shouldReceive('isGrantable')->once()->andReturn(true);
-        $sut->shouldReceive('getStatusForGrant')->once()->andReturn(Entity::STATUS_REGISTERED);
+        $sut->shouldReceive('canMakeDecision')->withNoArgs()->once()->andReturn(true);
+        $sut->shouldReceive('isGrantable')->withNoArgs()->once()->andReturn(true);
+        $sut->shouldReceive('getStatusForGrant')->withNoArgs()->once()->andReturn(Entity::STATUS_REGISTERED);
 
         $status = new RefDataEntity();
         $status->setId(Entity::STATUS_VAR);
@@ -1310,8 +1310,8 @@ final class BusRegEntityTest extends EntityTester
 
         /** @var Entity|m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('canMakeDecision')->once()->andReturn(true);
-        $sut->shouldReceive('isGrantable')->once()->andReturn(false);
+        $sut->shouldReceive('canMakeDecision')->withNoArgs()->once()->andReturn(true);
+        $sut->shouldReceive('isGrantable')->withNoArgs()->once()->andReturn(false);
 
         $status = new RefDataEntity();
         $status->setId(Entity::STATUS_REGISTERED);
@@ -1328,9 +1328,9 @@ final class BusRegEntityTest extends EntityTester
 
         /** @var Entity|m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('canMakeDecision')->once()->andReturn(true);
-        $sut->shouldReceive('isGrantable')->once()->andReturn(true);
-        $sut->shouldReceive('getStatusForGrant')->once()->andReturn(Entity::STATUS_CANCELLED);
+        $sut->shouldReceive('canMakeDecision')->withNoArgs()->once()->andReturn(true);
+        $sut->shouldReceive('isGrantable')->withNoArgs()->once()->andReturn(true);
+        $sut->shouldReceive('getStatusForGrant')->withNoArgs()->once()->andReturn(Entity::STATUS_CANCELLED);
 
         $status = new RefDataEntity();
         $status->setId(Entity::STATUS_REGISTERED);
@@ -2214,18 +2214,18 @@ final class BusRegEntityTest extends EntityTester
 
         /** @var m\Mock|PublicationEntity $publication2 */
         $publication2 = m::mock(PublicationEntity::class)->makePartial();
-        $publication2->shouldReceive('isNew')->once()->andReturn(false);
+        $publication2->shouldReceive('isNew')->withNoArgs()->once()->andReturn(false);
 
         /** @var m\Mock|PublicationEntity $publication3 */
         $publication3 = m::mock(PublicationEntity::class)->makePartial();
-        $publication3->shouldReceive('isNew')->once()->andReturn(true);
-        $publication3->shouldReceive('getPublicationNo')->once()->andReturn($pub3No);
+        $publication3->shouldReceive('isNew')->withNoArgs()->once()->andReturn(true);
+        $publication3->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($pub3No);
         $publication3->shouldReceive('getTrafficArea->getName')->once()->andReturn($pub3TrafficArea);
 
         /** @var m\Mock|PublicationEntity $publication4 */
         $publication4 = m::mock(PublicationEntity::class)->makePartial();
-        $publication4->shouldReceive('isNew')->once()->andReturn(true);
-        $publication4->shouldReceive('getPublicationNo')->once()->andReturn($pub4No);
+        $publication4->shouldReceive('isNew')->withNoArgs()->once()->andReturn(true);
+        $publication4->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($pub4No);
         $publication4->shouldReceive('getTrafficArea->getName')->once()->andReturn($pub4TrafficArea);
 
         //won't match due to section
@@ -2312,8 +2312,8 @@ final class BusRegEntityTest extends EntityTester
     {
         /** @var m\Mock|BusNoticePeriodEntity $standardRules */
         $standardRules = m::mock(BusNoticePeriodEntity::class);
-        $standardRules->shouldReceive('isScottishRules')->once()->andReturn(false);
-        $standardRules->shouldReceive('getStandardPeriod')->once()->andReturn(42);
+        $standardRules->shouldReceive('isScottishRules')->withNoArgs()->once()->andReturn(false);
+        $standardRules->shouldReceive('getStandardPeriod')->withNoArgs()->once()->andReturn(42);
         $standardRules->shouldReceive('getCancellationPeriod')->never();
 
         $busReg = new Entity();
@@ -2373,8 +2373,8 @@ final class BusRegEntityTest extends EntityTester
     {
         /** @var m\Mock|BusNoticePeriodEntity $standardRules */
         $standardRules = m::mock(BusNoticePeriodEntity::class);
-        $standardRules->shouldReceive('isScottishRules')->once()->andReturn(true);
-        $standardRules->shouldReceive('getStandardPeriod')->once()->andReturn(42);
+        $standardRules->shouldReceive('isScottishRules')->withNoArgs()->once()->andReturn(true);
+        $standardRules->shouldReceive('getStandardPeriod')->withNoArgs()->once()->andReturn(42);
         $standardRules->shouldReceive('getCancellationPeriod')->never();
 
         $busReg = new Entity();
@@ -2413,8 +2413,8 @@ final class BusRegEntityTest extends EntityTester
     public function testIsShortNoticeNewWalesRules(mixed $variationNo, mixed $receivedDate, mixed $effectiveDate, mixed $expected): void
     {
         $standardRules = m::mock(BusNoticePeriodEntity::class);
-        $standardRules->shouldReceive('isScottishRules')->once()->andReturn(false);
-        $standardRules->shouldReceive('getStandardPeriod')->once()->andReturn(56);
+        $standardRules->shouldReceive('isScottishRules')->withNoArgs()->once()->andReturn(false);
+        $standardRules->shouldReceive('getStandardPeriod')->withNoArgs()->once()->andReturn(56);
         $standardRules->shouldReceive('getCancellationPeriod')->never();
 
         $busReg = new Entity();
@@ -2465,9 +2465,9 @@ final class BusRegEntityTest extends EntityTester
     ): void {
         /** @var m\Mock|BusNoticePeriodEntity $scottishRules */
         $scottishRules = m::mock(BusNoticePeriodEntity::class);
-        $scottishRules->shouldReceive('isScottishRules')->once()->andReturn(true);
-        $scottishRules->shouldReceive('getStandardPeriod')->times($standardPeriodCalled)->andReturn(42);
-        $scottishRules->shouldReceive('getCancellationPeriod')->once()->andReturn(90);
+        $scottishRules->shouldReceive('isScottishRules')->withNoArgs()->once()->andReturn(true);
+        $scottishRules->shouldReceive('getStandardPeriod')->withNoArgs()->times($standardPeriodCalled)->andReturn(42);
+        $scottishRules->shouldReceive('getCancellationPeriod')->withNoArgs()->once()->andReturn(90);
 
         $parentBusReg = new Entity();
         $parentBusReg->setEffectiveDate($parentDate);
@@ -2511,7 +2511,7 @@ final class BusRegEntityTest extends EntityTester
     {
         /** @var m\Mock|BusNoticePeriodEntity $scottishRules */
         $scottishRules = m::mock(BusNoticePeriodEntity::class);
-        $scottishRules->shouldReceive('isScottishRules')->once()->andReturn(true);
+        $scottishRules->shouldReceive('isScottishRules')->withNoArgs()->once()->andReturn(true);
 
         $busReg = new Entity();
         $busReg->setVariationNo(1);
@@ -2659,7 +2659,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg = new Entity();
         /** @var m\Mock|LicenceEntity $mockLicence */
         $mockLicence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getRelatedOrganisation')
+            ->shouldReceive('getRelatedOrganisation')->withNoArgs()
             ->andReturn('foo')
             ->once()
             ->getMock();
@@ -2784,7 +2784,7 @@ final class BusRegEntityTest extends EntityTester
         /** @var Entity|m\Mock $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
         $busReg->setStatus(new RefData($status));
-        $busReg->shouldReceive('isLatestVariation')->andReturn($isLatestVariation);
+        $busReg->shouldReceive('isLatestVariation')->withNoArgs()->andReturn($isLatestVariation);
         $this->assertSame($expected, $busReg->canCreateCancellation());
     }
 
@@ -2839,7 +2839,7 @@ final class BusRegEntityTest extends EntityTester
     {
         /** @var Entity|m\Mock $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
-        $busReg->expects('isFromEbsr')->andReturn($isFromEbsr);
+        $busReg->expects('isFromEbsr')->withNoArgs()->andReturn($isFromEbsr);
         $this->assertSame($expected, $busReg->canRequestNewRouteMap());
     }
 
@@ -2861,7 +2861,7 @@ final class BusRegEntityTest extends EntityTester
         /** @var Entity|m\Mock $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
         $busReg->setStatus(new RefData($status));
-        $busReg->shouldReceive('isLatestVariation')->andReturn($isLatestVariation);
+        $busReg->shouldReceive('isLatestVariation')->withNoArgs()->andReturn($isLatestVariation);
         $this->assertSame($expected, $busReg->canRepublish());
     }
 
@@ -2896,7 +2896,7 @@ final class BusRegEntityTest extends EntityTester
         /** @var Entity|m\Mock $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
         $busReg->setStatus(new RefData($status));
-        $busReg->shouldReceive('isLatestVariation')->andReturn($isLatestVariation);
+        $busReg->shouldReceive('isLatestVariation')->withNoArgs()->andReturn($isLatestVariation);
         $this->assertSame($expected, $busReg->canCancelByAdmin());
     }
 
@@ -2931,7 +2931,7 @@ final class BusRegEntityTest extends EntityTester
         /** @var Entity|m\Mock $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
         $busReg->setStatus(new RefData($status));
-        $busReg->shouldReceive('isLatestVariation')->andReturn($isLatestVariation);
+        $busReg->shouldReceive('isLatestVariation')->withNoArgs()->andReturn($isLatestVariation);
         $this->assertSame($expected, $busReg->canResetRegistration());
     }
 
@@ -2974,7 +2974,7 @@ final class BusRegEntityTest extends EntityTester
         /** @var Entity|m\Mock $busReg */
         $busReg = m::mock(Entity::class)->makePartial();
         $busReg->setStatus(new RefData($status));
-        $busReg->shouldReceive('isLatestVariation')->andReturn($isLatestVariation);
+        $busReg->shouldReceive('isLatestVariation')->withNoArgs()->andReturn($isLatestVariation);
         $this->assertSame($expected, $busReg->canCreateVariation());
     }
 

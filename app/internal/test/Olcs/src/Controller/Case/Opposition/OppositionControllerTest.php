@@ -64,7 +64,7 @@ final class OppositionControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $sut->expects('getCaseWithOppositionDates')->andReturn($data);
+        $sut->expects('getCaseWithOppositionDates')->withNoArgs()->andReturn($data);
 
         $form = new \Laminas\Form\Form();
 

@@ -53,9 +53,9 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
         ];
 
         $range2Entity = m::mock(IrhpPermitRange::class);
-        $range2Entity->shouldReceive('getId')
+        $range2Entity->shouldReceive('getId')->withNoArgs()
             ->andReturn(45);
-        $range2Entity->shouldReceive('getFromNo')
+        $range2Entity->shouldReceive('getFromNo')->withNoArgs()
             ->andReturn(400);
 
         $this->range2 = [

@@ -73,8 +73,8 @@ final class SlaExceptionControllerTest extends MockeryTestCase
         $formHelper->shouldReceive('processAddressLookupForm')->with($form, $request)->andReturn(false)->once();
 
         $response = m::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(true)->once();
-        $response->shouldReceive('getResult')->andReturn([])->once();
+        $response->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once();
+        $response->shouldReceive('getResult')->withNoArgs()->andReturn([])->once();
 
         $controller->shouldReceive('handleCommand')
             ->with(m::on(function ($command) use ($caseId, $slaExceptionId): bool {

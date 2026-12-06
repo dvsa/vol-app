@@ -100,10 +100,10 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $identity = $this->identity();
-        $identity->expects('isAnonymous')->andReturnTrue();
+        $identity->expects('isAnonymous')->withNoArgs()->andReturnTrue();
 
         $this->identitySessionWithCachedIdentity($identity);
-        $this->tokenSession()->expects('isEmpty')->twice()->andReturnTrue();
+        $this->tokenSession()->expects('isEmpty')->withNoArgs()->twice()->andReturnTrue();
 
         $result = $this->sut->validateToken();
 
@@ -117,10 +117,10 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $identity = $this->identity();
-        $identity->expects('isAnonymous')->andReturnFalse();
+        $identity->expects('isAnonymous')->withNoArgs()->andReturnFalse();
 
         $this->identitySessionWithCachedIdentity($identity);
-        $this->tokenSession()->expects('isEmpty')->times(3)->andReturnTrue();
+        $this->tokenSession()->expects('isEmpty')->withNoArgs()->times(3)->andReturnTrue();
 
         $result = $this->sut->validateToken();
 
@@ -134,11 +134,11 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $identity = $this->identity();
-        $identity->expects('isAnonymous')->andReturnFalse();
+        $identity->expects('isAnonymous')->withNoArgs()->andReturnFalse();
 
         $this->identitySessionWithCachedIdentity($identity);
-        $this->tokenSession()->expects('isEmpty')->times(3)->andReturnFalse();
-        $this->tokenSession()->expects('read')->times(5)->andReturn([]);
+        $this->tokenSession()->expects('isEmpty')->withNoArgs()->times(3)->andReturnFalse();
+        $this->tokenSession()->expects('read')->withNoArgs()->times(5)->andReturn([]);
 
         $result = $this->sut->validateToken();
 
@@ -152,11 +152,11 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $identity = $this->identity();
-        $identity->expects('isAnonymous')->andReturnFalse();
+        $identity->expects('isAnonymous')->withNoArgs()->andReturnFalse();
 
         $this->identitySessionWithCachedIdentity($identity);
-        $this->tokenSession()->expects('isEmpty')->times(3)->andReturnFalse();
-        $this->tokenSession()->expects('read')->times(5)->andReturn($this->tokenExpired);
+        $this->tokenSession()->expects('isEmpty')->withNoArgs()->times(3)->andReturnFalse();
+        $this->tokenSession()->expects('read')->withNoArgs()->times(5)->andReturn($this->tokenExpired);
 
         $this->refreshTokenService()->expects('isRefreshRequired')
             ->with($this->tokenExpired['Token'])
@@ -175,12 +175,12 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $identity = $this->identity();
-        $identity->expects('isAnonymous')->andReturnFalse();
-        $identity->expects('getUsername')->andReturn($this->defaultLoginId);
+        $identity->expects('isAnonymous')->withNoArgs()->andReturnFalse();
+        $identity->expects('getUsername')->withNoArgs()->andReturn($this->defaultLoginId);
 
         $this->identitySessionWithCachedIdentity($identity);
-        $this->tokenSession()->expects('isEmpty')->times(3)->andReturnFalse();
-        $this->tokenSession()->expects('read')->times(6)->andReturn($this->tokenWrongUser);
+        $this->tokenSession()->expects('isEmpty')->withNoArgs()->times(3)->andReturnFalse();
+        $this->tokenSession()->expects('read')->withNoArgs()->times(6)->andReturn($this->tokenWrongUser);
 
         $this->refreshTokenService()->expects('isRefreshRequired')
             ->with($this->tokenWrongUser['Token'])
@@ -199,12 +199,12 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setupSut();
 
         $identity = $this->identity();
-        $identity->expects('isAnonymous')->andReturnFalse();
-        $identity->expects('getUsername')->andReturn($this->defaultLoginId);
+        $identity->expects('isAnonymous')->withNoArgs()->andReturnFalse();
+        $identity->expects('getUsername')->withNoArgs()->andReturn($this->defaultLoginId);
 
         $this->identitySessionWithCachedIdentity($identity);
-        $this->tokenSession()->expects('isEmpty')->times(3)->andReturnFalse();
-        $this->tokenSession()->expects('read')->times(6)->andReturn($this->tokenCorrectUser);
+        $this->tokenSession()->expects('isEmpty')->withNoArgs()->times(3)->andReturnFalse();
+        $this->tokenSession()->expects('read')->withNoArgs()->times(6)->andReturn($this->tokenCorrectUser);
 
         $this->refreshTokenService()->expects('isRefreshRequired')
             ->with($this->tokenCorrectUser['Token'])
@@ -233,7 +233,8 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $cacheService = $this->cacheService();
         $cacheService->allows('hasCustomItem')->andReturnTrue();
 
-        $cacheService->expects('getCustomItem')->andReturn(static::DATA_WITHOUT_ROLES)->once();
+        $cacheService->expects('getCustomItem')
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, '1')->andReturn(static::DATA_WITHOUT_ROLES)->once();
 
         // Execute
         $this->sut->getIdentity();
@@ -352,7 +353,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
 
         // Expectations
         $refreshService = $this->refreshTokenService();
-        $refreshService->expects('isRefreshRequired')->andReturnTrue();
+        $refreshService->expects('isRefreshRequired')->with(['refreshToken' => 'abc1234'])->andReturnTrue();
 
         $tokenSession->expects('write')->with([]);
 
@@ -459,7 +460,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     private function identity(): MockInterface
     {
         $identity = m::mock(User::class);
-        $identity->expects('getId')->times(3)->andReturn($this->defaultUserId);
+        $identity->expects('getId')->withNoArgs()->times(3)->andReturn($this->defaultUserId);
 
         $identity->expects('setUserType')->with($this->defaultUserType);
         $identity->expects('setUsername')->with($this->defaultLoginId);

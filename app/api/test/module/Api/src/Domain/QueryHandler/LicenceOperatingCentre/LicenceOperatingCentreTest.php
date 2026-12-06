@@ -124,7 +124,7 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
             ->andReturn(true);
 
         $mockedRole = m::mock(Role::class);
-        $mockedRole->expects('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
+        $mockedRole->expects('getRole')->withNoArgs()->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
 
         $this->setAuthUser($mockedRole);
         $result = $this->sut->handleQuery($query);
@@ -148,12 +148,13 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
         } else {
             $role = new ArrayCollection([$role]);
         }
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->andReturn(
-            m::mock(User::class)->expects('getRoles')->andReturn($role)->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+            m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn($role)->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn(
-            $mockedId
-        );
+        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')
+            ->withNoArgs()->once()->andReturn(
+                $mockedId
+            );
     }
 }

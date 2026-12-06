@@ -95,14 +95,14 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
+            ->shouldReceive('getLoginId')->withNoArgs()
             ->andReturn('bob')
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(2)
                 ->getMock()
             )
@@ -621,7 +621,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
     public function testApplicationWithoutSmsIsRefusedBeforeCpms(): void
     {
-        $this->repoMap['SystemParameter']->expects('getDisableSelfServeCardPayments')->andReturn(false);
+        $this->repoMap['SystemParameter']->expects('getDisableSelfServeCardPayments')->withNoArgs()->andReturn(false);
         $this->expectApplication(69, false, false);
         $this->setupIsExternalUser(true);
 
@@ -645,7 +645,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
     public function testApplicationGuardPasses(bool $toggle, bool $external, bool $variation): void
     {
         $this->toggleService->shouldReceive('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn($toggle);
-        $this->repoMap['SystemParameter']->expects('getDisableSelfServeCardPayments')->andReturn(false);
+        $this->repoMap['SystemParameter']->expects('getDisableSelfServeCardPayments')->withNoArgs()->andReturn(false);
         $this->expectApplication(69, $variation, false);
         if (!$variation) {
             $this->setupIsExternalUser($external);
@@ -1286,21 +1286,21 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $feeIds = [99];
         $fee1 = $this->getStubFee(99, 99.99);
         $fee1->setLicence(
-            m::mock(Licence::class)->shouldReceive('getId')->times(3)->andReturn(22)->getMock()
+            m::mock(Licence::class)->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(22)->getMock()
         );
         $fee1->setApplication(
-            m::mock(ApplicationEntity::class)->shouldReceive('getId')->twice()->andReturn(33)->getMock()
+            m::mock(ApplicationEntity::class)->shouldReceive('getId')->withNoArgs()->twice()->andReturn(33)->getMock()
         );
         $fee1->setBusReg(
-            m::mock(BusRegEntity::class)->expects('getId')->andReturn(44)->getMock()
+            m::mock(BusRegEntity::class)->expects('getId')->withNoArgs()->andReturn(44)->getMock()
         );
         if ($type === 'psv') {
             $fee1->setIrfoPsvAuth(
                 m::mock(PsvAuthEntity::class)
-                    ->expects('getOrganisation')
+                    ->expects('getOrganisation')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                        ->expects('getId')
+                        ->expects('getId')->withNoArgs()
                         ->andReturn($orgId)
                         ->getMock()
                     )
@@ -1309,10 +1309,10 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         } else {
             $fee1->setIrfoGvPermit(
                 m::mock(GvPermitEntity::class)
-                    ->expects('getOrganisation')
+                    ->expects('getOrganisation')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                        ->expects('getId')
+                        ->expects('getId')->withNoArgs()
                         ->andReturn($orgId)
                         ->getMock()
                     )
@@ -1515,14 +1515,14 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         // add an outstanding waive transaction
         $waive = m::mock(PaymentEntity::class);
         $waive->shouldReceive('getType->getId')->andReturn(PaymentEntity::TYPE_WAIVE);
-        $waive->shouldReceive('isOutstanding')->times(4)->andReturn(true);
-        $waive->expects('getId')->andReturn(123);
-        $waive->expects('getPaymentMethod')->andReturn($this->mapRefData(FeeEntity::METHOD_WAIVE));
-        $waive->expects('isPaid')->andReturn(false);
-        $waive->expects('getCreatedOn')->andReturn(new DateTime('2017-01-01'));
-        $waive->expects('isComplete')->andReturn(false);
+        $waive->shouldReceive('isOutstanding')->withNoArgs()->times(4)->andReturn(true);
+        $waive->expects('getId')->withNoArgs()->andReturn(123);
+        $waive->expects('getPaymentMethod')->withNoArgs()->andReturn($this->mapRefData(FeeEntity::METHOD_WAIVE));
+        $waive->expects('isPaid')->withNoArgs()->andReturn(false);
+        $waive->expects('getCreatedOn')->withNoArgs()->andReturn(new DateTime('2017-01-01'));
+        $waive->expects('isComplete')->withNoArgs()->andReturn(false);
         $waiveFeeTransaction = m::mock(FeePaymentEntity::class)
-            ->shouldReceive('getTransaction')->times(8)
+            ->shouldReceive('getTransaction')->withNoArgs()->times(8)
             ->andReturn($waive)
             ->getMock();
         $fee1->setFeeTransactions(new ArrayCollection([$waiveFeeTransaction]));
@@ -1704,28 +1704,28 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $transactionId = 10;
 
         $transaction = m::mock()
-            ->shouldReceive('isOutstanding')
+            ->shouldReceive('isOutstanding')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($transactionId)
             ->once()
-            ->shouldReceive('getPaymentMethod')
+            ->shouldReceive('getPaymentMethod')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(1)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('isPaid')
+            ->shouldReceive('isPaid')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
 
         $feeTransaction = m::mock()
-            ->shouldReceive('getTransaction')->times(3)
+            ->shouldReceive('getTransaction')->withNoArgs()->times(3)
             ->andReturn($transaction)
             ->getMock();
 
@@ -1739,16 +1739,16 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $feeTransactions->add($feeTransaction);
 
         $fee = m::mock(FeeEntity::class)
-            ->shouldReceive('hasOutstandingPayment')
+            ->shouldReceive('hasOutstandingPayment')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('hasOutstandingPaymentExcludeWaive')
+            ->shouldReceive('hasOutstandingPaymentExcludeWaive')->with(3600)
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getFeeTransactions')
+            ->shouldReceive('getFeeTransactions')->withNoArgs()
             ->andReturn($feeTransactions)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(99)
             ->once()
             ->getMock();
@@ -1802,16 +1802,16 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $feeIds = [99];
 
         $fee = m::mock(FeeEntity::class)
-            ->shouldReceive('hasOutstandingPayment')
+            ->shouldReceive('hasOutstandingPayment')->withNoArgs()
             ->andReturn(false)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(99)
             ->once()
-            ->shouldReceive('getFeeStatus')
+            ->shouldReceive('getFeeStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(FeeEntity::STATUS_PAID)
                 ->once()
                 ->getMock()

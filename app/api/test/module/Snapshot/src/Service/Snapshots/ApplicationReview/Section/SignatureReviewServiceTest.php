@@ -52,7 +52,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
             ->andReturn('markup-application_undertakings_signature-translated');
 
         $signatureType = m::mock(RefData::class);
-        $signatureType->expects('getId')
+        $signatureType->expects('getId')->withNoArgs()
             ->andReturn(RefData::SIG_PHYSICAL_SIGNATURE);
 
         $organisation = m::mock(Organisation::class);
@@ -75,16 +75,16 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     public function testDigitalSignature(): void
     {
         $signature = m::mock(DigitalSignature::class);
-        $signature->expects('getSignatureName')->andReturn('test-name');
-        $signature->expects('getDateOfBirth')->andReturn("2019-01-29");
-        $signature->expects('getCreatedOn')->andReturn("2019-01-29");
+        $signature->expects('getSignatureName')->withNoArgs()->andReturn('test-name');
+        $signature->expects('getDateOfBirth')->withNoArgs()->andReturn("2019-01-29");
+        $signature->expects('getCreatedOn')->with(true)->andReturn("2019-01-29");
 
         $this->translator->expects('translate')
             ->with('markup-signature-digital')
             ->andReturn('%s__%s__%s__translated');
 
         $signatureType = m::mock(RefData::class);
-        $signatureType->expects('getId')
+        $signatureType->expects('getId')->withNoArgs()
             ->andReturn(RefData::SIG_DIGITAL_SIGNATURE);
 
         $markup = $this->sut->getConfigFromData([

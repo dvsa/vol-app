@@ -37,7 +37,7 @@ final class PrinterTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 1]);
 
         $mockPrinter = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['result' => ['foo'], 'count' => 1])
             ->getMock();

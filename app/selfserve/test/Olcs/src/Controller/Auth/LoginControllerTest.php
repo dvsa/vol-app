@@ -350,9 +350,10 @@ final class LoginControllerTest extends MockeryTestCase
             )->andReturn($this->redirect());
 
         // Expect
-        $this->authChallengeContainerMock->expects('setChallengeName')->andReturnSelf();
-        $this->authChallengeContainerMock->expects('setChallengeSession')->andReturnSelf();
-        $this->authChallengeContainerMock->expects('setChallengedIdentity')->andReturnSelf();
+        $this->authChallengeContainerMock->expects('setChallengeName')
+            ->with(LoginController::CHALLENGE_NEW_PASSWORD_REQUIRED)->andReturnSelf();
+        $this->authChallengeContainerMock->expects('setChallengeSession')->with('challengeSession')->andReturnSelf();
+        $this->authChallengeContainerMock->expects('setChallengedIdentity')->with('username')->andReturnSelf();
 
         // Execute
         $this->sut->postAction($request, new RouteMatch([]), new Response());
@@ -545,7 +546,7 @@ final class LoginControllerTest extends MockeryTestCase
     protected function identity(bool $isAnonymous = true): m\LegacyMockInterface
     {
         $identity = m::mock(User::class);
-        $identity->shouldReceive('isAnonymous')->andReturn($isAnonymous);
+        $identity->shouldReceive('isAnonymous')->withNoArgs()->andReturn($isAnonymous);
         return $identity;
     }
 

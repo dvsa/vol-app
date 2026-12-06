@@ -23,7 +23,7 @@ abstract class AbstractDbQueryTestCase extends BaseAbstractDbQueryTestCase
     public function testExecuteWithException(mixed $inputParams, mixed $inputTypes, mixed $expectedParams, mixed $expectedTypes): void
     {
         $this->mockIdentityProvider
-            ->expects('getMasqueradedAsSystemUser')
+            ->expects('getMasqueradedAsSystemUser')->withNoArgs()
             ->andReturn(false);
 
         // add generic params
@@ -43,7 +43,7 @@ abstract class AbstractDbQueryTestCase extends BaseAbstractDbQueryTestCase
     public function testExecute(mixed $inputParams, mixed $inputTypes, mixed $expectedParams, mixed $expectedTypes): void
     {
         $this->mockIdentityProvider
-            ->expects('getMasqueradedAsSystemUser')
+            ->expects('getMasqueradedAsSystemUser')->withNoArgs()
             ->andReturn(false);
 
         // add generic params
@@ -63,7 +63,7 @@ abstract class AbstractDbQueryTestCase extends BaseAbstractDbQueryTestCase
     public function testExecuteAsSystemUser(mixed $inputParams, mixed $inputTypes, mixed $expectedParams, mixed $expectedTypes): void
     {
         $this->mockIdentityProvider
-            ->expects('getMasqueradedAsSystemUser')
+            ->expects('getMasqueradedAsSystemUser')->withNoArgs()
             ->andReturn(true);
 
         $user = m::mock(UserEntity::class)->makePartial();

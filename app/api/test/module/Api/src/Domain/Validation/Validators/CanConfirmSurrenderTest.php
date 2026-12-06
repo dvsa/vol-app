@@ -27,7 +27,7 @@ final class CanConfirmSurrenderTest extends AbstractValidatorsTestCase
         $entityId = 999;
 
         $statusEntity = m::mock(RefData::class);
-        $statusEntity->expects('getId')->andReturn($status);
+        $statusEntity->expects('getId')->withNoArgs()->andReturn($status);
 
         $surrenderEntity = m::mock(Surrender::class);
         $LicenceEntity = m::mock(Licence::class);
@@ -36,13 +36,13 @@ final class CanConfirmSurrenderTest extends AbstractValidatorsTestCase
 
         if ($this->dataName() === 'signed surrender') {
             $this->setIsGranted(Permission::INTERNAL_USER, false);
-            $this->auth->expects('getIdentity')->andReturn(null);
-            $repo2->shouldReceive('fetchById')->once()->andReturn($LicenceEntity);
+            $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
+            $repo2->shouldReceive('fetchById')->with(999)->once()->andReturn($LicenceEntity);
             $this->setIsValid('isOwner', [$surrenderEntity], true);
             $this->setIsValid('isOwner', [$LicenceEntity], true);
         }
 
-        $surrenderEntity->expects('getStatus')->andReturn($statusEntity);
+        $surrenderEntity->expects('getStatus')->withNoArgs()->andReturn($statusEntity);
         $repo->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrenderEntity);
 
         $this->assertSame($expected, $this->sut->isValid($entityId));

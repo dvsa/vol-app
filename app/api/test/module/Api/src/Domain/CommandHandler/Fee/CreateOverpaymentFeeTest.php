@@ -102,7 +102,7 @@ final class CreateOverpaymentFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn(['application' => '9', 'licence' => '7']);
 
         $this->repoMap['FeeType']
-            ->expects('fetchLatestForOverpayment')
+            ->expects('fetchLatestForOverpayment')->withNoArgs()
             ->andReturn($this->mapReference(FeeTypeEntity::class, 99));
 
         $expectedDtoData = [

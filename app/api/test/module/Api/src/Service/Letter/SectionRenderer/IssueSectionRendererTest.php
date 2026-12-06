@@ -41,9 +41,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $jsonContent = json_encode($content);
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->expects('getHeading')
+        $mockIssue->expects('getHeading')->withNoArgs()
             ->andReturn($heading);
-        $mockIssue->expects('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')->withNoArgs()
             ->andReturn($content);
 
         $this->mockVolGrabService->expects('replaceGrabs')
@@ -69,9 +69,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $heading = 'Test Issue Heading';
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->expects('getHeading')
+        $mockIssue->expects('getHeading')->withNoArgs()
             ->andReturn($heading);
-        $mockIssue->expects('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')->withNoArgs()
             ->andReturn(null);
 
         $result = $this->sut->render($mockIssue);
@@ -93,9 +93,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $jsonContent = json_encode($content);
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->expects('getHeading')
+        $mockIssue->expects('getHeading')->withNoArgs()
             ->andReturn(null);
-        $mockIssue->expects('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')->withNoArgs()
             ->andReturn($content);
 
         $this->mockVolGrabService->expects('replaceGrabs')
@@ -118,9 +118,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
     public function testRenderWithEmptyHeadingAndContent(): void
     {
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->expects('getHeading')
+        $mockIssue->expects('getHeading')->withNoArgs()
             ->andReturn('');
-        $mockIssue->expects('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')->withNoArgs()
             ->andReturn([]);
 
         $result = $this->sut->render($mockIssue);
@@ -174,9 +174,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $heading = 'Test <script>alert("xss")</script> Heading';
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->expects('getHeading')
+        $mockIssue->expects('getHeading')->withNoArgs()
             ->andReturn($heading);
-        $mockIssue->expects('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')->withNoArgs()
             ->andReturn(null);
 
         $result = $this->sut->render($mockIssue);
@@ -205,9 +205,9 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $replacedJson = json_encode($replacedContent);
 
         $mockIssue = m::mock(LetterInstanceIssue::class);
-        $mockIssue->expects('getHeading')
+        $mockIssue->expects('getHeading')->withNoArgs()
             ->andReturn($heading);
-        $mockIssue->expects('getEffectiveContent')
+        $mockIssue->expects('getEffectiveContent')->withNoArgs()
             ->andReturn($content);
 
         $this->mockVolGrabService->shouldReceive('replaceGrabs')
@@ -238,8 +238,10 @@ final class IssueSectionRendererTest extends MockeryTestCase
         $issue->setLetterIssueVersion($version);
         $issue->setEditedHeading('<b>x</b> & y');
         $issue->setEditedContentFromArray(['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Body']]]]);
-        $this->mockVolGrabService->expects('replaceGrabs')->andReturnUsing(fn(string $json): string => $json);
-        $this->mockConverterService->expects('convertJsonToHtml')->andReturn('<p>Body</p>');
+        $this->mockVolGrabService->expects('replaceGrabs')
+            ->with('{"blocks":[{"type":"paragraph","data":{"text":"Body"}}]}', [])->andReturnUsing(fn(string $json): string => $json);
+        $this->mockConverterService->expects('convertJsonToHtml')
+            ->with('{"blocks":[{"type":"paragraph","data":{"text":"Body"}}]}')->andReturn('<p>Body</p>');
 
         $result = $this->sut->render($issue);
 

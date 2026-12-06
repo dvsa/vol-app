@@ -60,7 +60,7 @@ final class DiscPrefixesTest extends QueryHandlerTestCase
             ->with($licenceType)
             ->andReturn('AB')
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();

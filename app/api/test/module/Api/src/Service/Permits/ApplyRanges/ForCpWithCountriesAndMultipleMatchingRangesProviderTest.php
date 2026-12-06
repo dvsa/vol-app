@@ -40,17 +40,17 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
     {
         $rangeEntity1Id = 47;
         $rangeEntity1 = m::mock(IrhpPermitRange::class);
-        $rangeEntity1->expects('getId')
+        $rangeEntity1->expects('getId')->withNoArgs()
             ->andReturn($rangeEntity1Id);
 
         $rangeEntity2Id = 49;
         $rangeEntity2 = m::mock(IrhpPermitRange::class);
-        $rangeEntity2->shouldReceive('getId')
+        $rangeEntity2->shouldReceive('getId')->withNoArgs()
             ->andReturn($rangeEntity2Id);
 
         $rangeEntity3Id = 55;
         $rangeEntity3 = m::mock(IrhpPermitRange::class);
-        $rangeEntity3->expects('getId')
+        $rangeEntity3->expects('getId')->withNoArgs()
             ->andReturn($rangeEntity3Id);
 
         $this->range1 = [

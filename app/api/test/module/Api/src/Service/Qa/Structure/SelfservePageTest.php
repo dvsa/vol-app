@@ -65,10 +65,10 @@ final class SelfservePageTest extends MockeryTestCase
 
         $questionTextRepresentation = ['questionTextRepresentation'];
 
-        $this->applicationStep->expects('getRepresentation')
+        $this->applicationStep->expects('getRepresentation')->withNoArgs()
             ->andReturn($applicationStepRepresentation);
 
-        $this->questionText->expects('getRepresentation')
+        $this->questionText->expects('getRepresentation')->withNoArgs()
             ->andReturn($questionTextRepresentation);
 
         $expectedRepresentation = [

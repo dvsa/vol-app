@@ -35,7 +35,7 @@ final class UndoCancelAllInterimFeesTest extends AbstractCommandHandlerTestCase
         $this->references = [
             FeeEntity::class => [
                 23 => m::mock(FeeEntity::class)
-                    ->shouldReceive('isCancelled')
+                    ->shouldReceive('isCancelled')->withNoArgs()
                     ->once()
                     ->andReturn(true)
                     ->shouldReceive('setFeeStatus')
@@ -43,7 +43,7 @@ final class UndoCancelAllInterimFeesTest extends AbstractCommandHandlerTestCase
                     ->once()
                     ->getMock(),
                 24 => m::mock(FeeEntity::class)
-                    ->shouldReceive('isCancelled')
+                    ->shouldReceive('isCancelled')->withNoArgs()
                     ->once()
                     ->andReturn(true)
                     ->shouldReceive('setFeeStatus')
@@ -51,7 +51,7 @@ final class UndoCancelAllInterimFeesTest extends AbstractCommandHandlerTestCase
                     ->once()
                     ->getMock(),
                 25 => m::mock(FeeEntity::class)
-                    ->shouldReceive('isCancelled')
+                    ->shouldReceive('isCancelled')->withNoArgs()
                     ->once()
                     ->andReturn(false)
                     ->getMock(),

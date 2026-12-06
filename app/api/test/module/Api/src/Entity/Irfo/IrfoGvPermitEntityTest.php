@@ -205,7 +205,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
         $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\BadRequestException::class);
 
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('isApprovable')->once()->andReturn(false);
+        $sut->shouldReceive('isApprovable')->with([])->once()->andReturn(false);
 
         $status = new RefData();
         $status->setId(Entity::STATUS_APPROVED);
@@ -218,7 +218,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
     public function testApprove(): void
     {
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('isApprovable')->once()->andReturn(true);
+        $sut->shouldReceive('isApprovable')->with([])->once()->andReturn(true);
 
         $status = new RefData();
         $status->setId(Entity::STATUS_PENDING);

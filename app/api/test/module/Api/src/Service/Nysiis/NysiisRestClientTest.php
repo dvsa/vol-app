@@ -51,7 +51,7 @@ final class NysiisRestClientTest extends MockeryTestCase
         $restResponse->setContent($outputJson);
 
         $restClient = $this->basicRestClient($inputJson);
-        $restClient->shouldReceive('send')->once()->andReturn($restResponse);
+        $restClient->shouldReceive('send')->withNoArgs()->once()->andReturn($restResponse);
 
         $sut = new NysiisRestClient($restClient);
         $this->assertEquals($returnedArray, $sut->makeRequest($volFirstName, $volFamilyName));
@@ -80,7 +80,7 @@ final class NysiisRestClientTest extends MockeryTestCase
         $inputJson = '{"volFirstName":"' . $volFirstName . '","volFamilyName":"' . $volFamilyName . '"}';
 
         $restClient = $this->basicRestClient($inputJson);
-        $restClient->shouldReceive('send')->once()->andReturn($response);
+        $restClient->shouldReceive('send')->withNoArgs()->once()->andReturn($response);
 
         $this->expectException(NysiisException::class);
 

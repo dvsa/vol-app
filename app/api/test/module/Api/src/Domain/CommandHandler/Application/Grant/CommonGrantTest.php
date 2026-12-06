@@ -51,12 +51,12 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
-        $licence->expects('isRestricted')->andReturn(false);
+        $licence->expects('isRestricted')->withNoArgs()->andReturn(false);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
-        $application->expects('isGoods')
+        $application->expects('isGoods')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -114,7 +114,7 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
-        $licence->expects('isRestricted')->andReturn(false);
+        $licence->expects('isRestricted')->withNoArgs()->andReturn(false);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
@@ -191,13 +191,13 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
-        $licence->expects('isRestricted')->andReturn(true);
+        $licence->expects('isRestricted')->withNoArgs()->andReturn(true);
         $licence->shouldReceive('setEstablishmentCd')->once()->with(null);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
-        $application->expects('isGoods')
+        $application->expects('isGoods')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -258,13 +258,13 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
-        $licence->expects('isRestricted')->andReturn(true);
+        $licence->expects('isRestricted')->withNoArgs()->andReturn(true);
         $licence->shouldReceive('setEstablishmentCd')->once()->with(null);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
-        $application->expects('isGoods')->andReturn(false);
+        $application->expects('isGoods')->withNoArgs()->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)

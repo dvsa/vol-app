@@ -40,7 +40,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
      */
     public function testFetchListOptionsNoLicence(): void
     {
-        $this->licenceDataService->shouldReceive('fetchLicenceData')
+        $this->licenceDataService->shouldReceive('fetchLicenceData')->withNoArgs()
             ->once()
             ->andReturn([]);
 
@@ -58,7 +58,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provideFetchListOptions')]
     public function testFetchListOptions(mixed $niFlag, mixed $goodsOrPsv, mixed $expectedList): void
     {
-        $this->licenceDataService->shouldReceive('fetchLicenceData')
+        $this->licenceDataService->shouldReceive('fetchLicenceData')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -79,7 +79,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
      */
     public function testFetchListOptionsNoData(): void
     {
-        $this->licenceDataService->shouldReceive('fetchLicenceData')
+        $this->licenceDataService->shouldReceive('fetchLicenceData')->withNoArgs()
             ->once()
             ->andReturn(
                 [

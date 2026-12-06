@@ -57,7 +57,7 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ],
             IrfoPsvAuthType::class => [
                 22 => m::mock(IrfoPsvAuthType::class)
-                ->shouldReceive('getSectionCode')
+                ->shouldReceive('getSectionCode')->withNoArgs()
                 ->once()
                 ->andReturn('SC')
                 ->getMock()
@@ -126,7 +126,7 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->references[FeeTypeEntity::class][1]->expects('getId')
+        $this->references[FeeTypeEntity::class][1]->expects('getId')->withNoArgs()
             ->andReturn(1);
 
         $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')
@@ -257,7 +257,7 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->references[FeeTypeEntity::class][1]->expects('getId')
+        $this->references[FeeTypeEntity::class][1]->expects('getId')->withNoArgs()
             ->andReturn(1);
 
         $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')

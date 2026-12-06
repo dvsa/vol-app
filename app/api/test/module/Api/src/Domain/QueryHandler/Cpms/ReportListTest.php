@@ -58,7 +58,7 @@ final class ReportListTest extends QueryHandlerTestCase
         ];
 
         $this->mockCpmsService
-            ->shouldReceive('getReportList')
+            ->shouldReceive('getReportList')->withNoArgs()
             ->once()
             ->andReturn($data);
 

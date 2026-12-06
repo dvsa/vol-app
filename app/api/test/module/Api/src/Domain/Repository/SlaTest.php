@@ -36,7 +36,7 @@ final class SlaTest extends RepositoryTestCase
         $sla = m::mock(Entity::class);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn($sla);
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn($sla);
 
         $this->assertSame($sla, $this->sut->fetchByCategoryFieldAndCompareTo('cat', 'fld', 'cmp'));
 

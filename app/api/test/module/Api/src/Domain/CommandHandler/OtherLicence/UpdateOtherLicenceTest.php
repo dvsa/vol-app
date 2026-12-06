@@ -43,10 +43,10 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateOtherLicence')
             ->with('123', 'foo', 'Y', '01/01/2015', '2', '01/01/2014')
             ->once()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()
                 ->getMock()

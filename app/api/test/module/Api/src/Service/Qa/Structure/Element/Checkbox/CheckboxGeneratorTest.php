@@ -57,11 +57,11 @@ final class CheckboxGeneratorTest extends MockeryTestCase
             ->andReturn($checkbox);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->expects('getDecodedOptionSource')
+        $applicationStepEntity->expects('getDecodedOptionSource')->withNoArgs()
             ->andReturn($options);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->expects('getApplicationStepEntity')
+        $elementGeneratorContext->expects('getApplicationStepEntity')->withNoArgs()
             ->andReturn($applicationStepEntity);
         $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()

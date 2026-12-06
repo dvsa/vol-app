@@ -44,7 +44,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->getMock();
 
         $mockLicence = m::mock()
-            ->shouldReceive('getOcForInspectionRequest')
+            ->shouldReceive('getOcForInspectionRequest')->withNoArgs()
             ->once()
             ->andReturn([$mockOperCentreEntity, $mockOperCentreEntity, $mockOperCentreEntity])
             ->getMock();
@@ -67,13 +67,13 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         $query = Query::create(['type' => 'application', 'identifier' => self::ID]);
 
         $mockOperCentreEntity = m::mock(Entity\Application\ApplicationOperatingCentre::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['address'])
             ->times(2)
             ->andReturn('SERIALIZED')
             ->getMock();
 
         $mockLicence = m::mock()
-            ->shouldReceive('getOcForInspectionRequest')
+            ->shouldReceive('getOcForInspectionRequest')->withNoArgs()
             ->once()
             ->andReturn([$mockOperCentreEntity, $mockOperCentreEntity])
             ->getMock();

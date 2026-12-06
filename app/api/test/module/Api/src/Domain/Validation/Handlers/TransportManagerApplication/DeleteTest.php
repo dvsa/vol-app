@@ -29,14 +29,14 @@ final class DeleteTest extends AbstractHandlerTestCase
     public function testIsValid(mixed $canAccess, mixed $expected, mixed $userId): void
     {
         $mockUser = $this->mockUser();
-        $mockUser->shouldReceive('getId')
+        $mockUser->shouldReceive('getId')->withNoArgs()
             ->andReturn($userId)
             ->once()
             ->getMock();
 
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getIds')->andReturn([19, 11, 2015]);
+        $dto->shouldReceive('getIds')->withNoArgs()->andReturn([19, 11, 2015]);
 
         $mockValidator = m::mock(CanAccessTransportManagerApplication::class);
         $this->validatorManager->setService('canAccessTransportManagerApplication', $mockValidator);

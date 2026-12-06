@@ -15,7 +15,7 @@ final class DateNotInFutureTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
     public function testIsValid($expected, $value)
     {
         $sut = \Mockery::mock(Sut::class)->makePartial()->shouldAllowMockingProtectedMethods();
-        $sut->expects('getNowDateTime')->andReturn(new \DateTime('2015-05-22 15:43'));
+        $sut->expects('getNowDateTime')->withNoArgs()->andReturn(new \DateTime('2015-05-22 15:43'));
 
         $this->assertSame($expected, $sut->isValid($value));
     }

@@ -43,7 +43,8 @@ final class CommunityLicenceReveiwServiceTest extends MockeryTestCase
         $mockEntity->shouldReceive('getCommunityLicenceDocumentStatus->getDescription')->once()->andReturn($args['commLicDescription']);
         $mockEntity->shouldReceive('getCommunityLicenceDocumentStatus->getId')->once()->andReturn($args['commLicStatus']);
         if ($this->dataName() !== 'community_licence_destroyed') {
-            $mockEntity->shouldReceive('getCommunityLicenceDocumentInfo')->once()->andReturn($args['commLicInfo']);
+            $mockEntity->shouldReceive('getCommunityLicenceDocumentInfo')
+                ->withNoArgs()->once()->andReturn($args['commLicInfo']);
         }
         $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));
     }

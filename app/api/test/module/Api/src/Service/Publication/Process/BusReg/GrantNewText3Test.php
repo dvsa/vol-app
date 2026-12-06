@@ -61,15 +61,15 @@ Test the Bus Reg GrantNewText3 filter')]
         ];
 
         $busRegMock = m::mock(BusRegEntity::class);
-        $busRegMock->expects('getStartPoint')->andReturn($startPoint);
-        $busRegMock->expects('getFinishPoint')->andReturn($finishPoint);
-        $busRegMock->expects('getEffectiveDate')->andReturn($effectiveDate);
-        $busRegMock->expects('getEndDate')->andReturn($endDate);
-        $busRegMock->expects('getVia')->andReturn($via);
-        $busRegMock->expects('getOtherDetails')->andReturn($otherDetails);
+        $busRegMock->expects('getStartPoint')->withNoArgs()->andReturn($startPoint);
+        $busRegMock->expects('getFinishPoint')->withNoArgs()->andReturn($finishPoint);
+        $busRegMock->expects('getEffectiveDate')->withNoArgs()->andReturn($effectiveDate);
+        $busRegMock->expects('getEndDate')->withNoArgs()->andReturn($endDate);
+        $busRegMock->expects('getVia')->withNoArgs()->andReturn($via);
+        $busRegMock->expects('getOtherDetails')->withNoArgs()->andReturn($otherDetails);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->expects('getBusReg')->andReturn($busRegMock);
+        $publicationLink->expects('getBusReg')->withNoArgs()->andReturn($busRegMock);
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
         $this->assertEquals($expectedString, $output->getText3());

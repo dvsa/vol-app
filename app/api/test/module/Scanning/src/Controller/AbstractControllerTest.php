@@ -30,7 +30,7 @@ final class AbstractControllerTest extends MockeryTestCase
         $this->response = m::mock(\Laminas\Http\Response::class)->makePartial();
 
         $this->sut = m::mock(\Dvsa\Olcs\Scanning\Controller\AbstractController::class)->makePartial();
-        $this->sut->expects('getResponse')
+        $this->sut->expects('getResponse')->withNoArgs()
             ->andReturn($this->response);
 
         Logger::setLogger(new \Psr\Log\NullLogger());
@@ -41,7 +41,7 @@ final class AbstractControllerTest extends MockeryTestCase
         $this->response->expects('setStatusCode')
             ->with($code)
             ->andReturnSelf()
-            ->shouldReceive('getHeaders')->once()
+            ->shouldReceive('getHeaders')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
                 ->expects('addHeaderLine')

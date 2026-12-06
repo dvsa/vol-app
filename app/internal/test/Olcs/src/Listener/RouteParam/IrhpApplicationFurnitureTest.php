@@ -106,7 +106,8 @@ final class IrhpApplicationFurnitureTest extends TestCase
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->getMock()
+                m::mock()->shouldReceive('set')
+                    ->with(['id' => RefData::PERMIT_APP_STATUS_UNDER_CONSIDERATION])->once()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
@@ -133,7 +134,7 @@ final class IrhpApplicationFurnitureTest extends TestCase
             ->shouldReceive('getContainer')->once()
             ->with('pageTitle')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()
+                m::mock()->shouldReceive('set')->with('<a class="govuk-link" href="app">AB1234567</a>/2')->once()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()

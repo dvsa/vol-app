@@ -26,7 +26,7 @@ final class UploadEvidenceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('isNotValidProvider')]
     public function testIsNotValid($value, $expected, $context)
     {
-        $this->sut->expects('getTranslator')
+        $this->sut->expects('getTranslator')->withNoArgs()
             ->andReturn(
                 m::mock()
                     ->shouldReceive('translate')

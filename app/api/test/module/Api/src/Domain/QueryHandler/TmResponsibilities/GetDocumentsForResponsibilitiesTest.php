@@ -47,10 +47,10 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
         );
 
         $tmApplicationMock = m::mock()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(3)
                 ->once()
                 ->getMock()
@@ -66,7 +66,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ->getMock();
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn('RESULT')
             ->getMock();
@@ -98,10 +98,10 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
         );
 
         $tmLicenceMock = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(3)
                 ->once()
                 ->getMock()
@@ -117,7 +117,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ->getMock();
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn('RESULT')
             ->getMock();

@@ -34,10 +34,10 @@ final class FeeUrlExternalTest extends MockeryTestCase
         $this->mockRouteMatch = m::mock(\Laminas\Router\RouteMatch::class);
 
         $request
-            ->shouldReceive('getQuery')
+            ->shouldReceive('getQuery')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('toArray')
+                    ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn(['foo' => 'bar'])
                     ->getMock()
@@ -69,7 +69,7 @@ final class FeeUrlExternalTest extends MockeryTestCase
     public function testFormat($data, $routeMatch, $expectedRoute, $expectedRouteParams, $expectedLink, $expectedUrl): void
     {
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->shouldReceive('getMatchedRouteName')->withNoArgs()
             ->andReturn($routeMatch);
 
         $this->urlHelper

@@ -155,7 +155,7 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->expects('isPrinted')
+        $oldPermit->expects('isPrinted')->withNoArgs()
             ->andReturn(false);
 
         $this->sut->handleCommand($command);
@@ -192,7 +192,7 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->expects('isPrinted')
+        $oldPermit->expects('isPrinted')->withNoArgs()
             ->andReturn(true);
 
         $this->sut->shouldReceive('handleQuery')

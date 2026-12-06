@@ -41,11 +41,11 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         $this->expectedSideEffect(Compare::class, ['companyNumber' => 1234], $compareResult);
 
         $mockCompany = m::mock(CHCompanyEntity::class);
-        $mockCompany->expects('getInsolvencyProcessed')
+        $mockCompany->expects('getInsolvencyProcessed')->withNoArgs()
             ->andReturn(0);
 
         $this->repoMap['CompaniesHouseCompany']
-            ->shouldReceive('getLatestByCompanyNumber')
+            ->shouldReceive('getLatestByCompanyNumber')->with('1234')
             ->once()
             ->andReturn($mockCompany);
 
@@ -66,11 +66,11 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         $this->expectedSideEffect(Compare::class, ['companyNumber' => 1234], $compareResult);
 
         $mockCompany = m::mock(CHCompanyEntity::class);
-        $mockCompany->expects('getInsolvencyProcessed')
+        $mockCompany->expects('getInsolvencyProcessed')->withNoArgs()
             ->andReturn(1);
 
         $this->repoMap['CompaniesHouseCompany']
-            ->shouldReceive('getLatestByCompanyNumber')
+            ->shouldReceive('getLatestByCompanyNumber')->with('1234')
             ->once()
             ->andReturn($mockCompany);
 
@@ -91,11 +91,11 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         $this->expectedSideEffect(Compare::class, ['companyNumber' => 1234], $compareResult);
 
         $mockCompany = m::mock(CHCompanyEntity::class);
-        $mockCompany->expects('getInsolvencyProcessed')
+        $mockCompany->expects('getInsolvencyProcessed')->withNoArgs()
             ->andReturn(0);
 
         $this->repoMap['CompaniesHouseCompany']
-            ->shouldReceive('getLatestByCompanyNumber')
+            ->shouldReceive('getLatestByCompanyNumber')->with('1234')
             ->once()
             ->andReturn($mockCompany);
 

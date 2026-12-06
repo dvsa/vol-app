@@ -37,7 +37,7 @@ final class CpidOrganisationTest extends QueryHandlerTestCase
         $query = Qry::create(['cpid' => 1]);
 
         $mockCpid = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();

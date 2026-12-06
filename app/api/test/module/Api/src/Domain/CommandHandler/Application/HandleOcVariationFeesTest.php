@@ -70,7 +70,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
@@ -84,7 +84,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ->andReturn($application);
 
         $application
-            ->expects('hasApplicationFee')
+            ->expects('hasApplicationFee')->withNoArgs()
             ->andReturn(false);
 
         $data = [
@@ -130,7 +130,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -181,7 +181,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
@@ -195,7 +195,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ->andReturn($application);
 
         $application
-            ->expects('hasApplicationFee')
+            ->expects('hasApplicationFee')->withNoArgs()
             ->andReturn(true);
 
         $result = $this->sut->handleCommand($command);
@@ -258,7 +258,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('hasAuthTrailersIncrease')
             ->withNoArgs()
             ->andReturn($hasAuthTrailersIncrease)
-            ->shouldReceive('hasApplicationFee')->once()
+            ->shouldReceive('hasApplicationFee')->withNoArgs()->once()
             ->andReturn(false);
 
         $this->expectedSideEffect(
@@ -370,7 +370,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ->andReturn($application);
 
         $application
-            ->expects('hasApplicationFee')
+            ->expects('hasApplicationFee')->withNoArgs()
             ->andReturn(false);
 
         $data = [
@@ -434,7 +434,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ->andReturn($application);
 
         $application
-            ->expects('hasApplicationFee')
+            ->expects('hasApplicationFee')->withNoArgs()
             ->andReturn(false);
 
         $data = [
@@ -659,13 +659,13 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('hasApplicationFee')->once()
+            ->shouldReceive('hasApplicationFee')->withNoArgs()->once()
             ->andReturn(false)
             ->getMock();
 
@@ -712,10 +712,10 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();

@@ -73,9 +73,9 @@ final class SweepStaleDocumentAnalysisTest extends TestCase
         // Regression test: getCreatedOn() (without $asDateTime=true) can return the raw
         // stored value rather than a \DateTime, which previously caused errors
         $staleAnalysis = m::mock(DocAnalysisEntity::class);
-        $staleAnalysis->expects('getTokenString')->andReturn('abc123');
-        $staleAnalysis->expects('getApplication')->andReturn(null);
-        $staleAnalysis->expects('getDocument')->andReturn(null);
+        $staleAnalysis->expects('getTokenString')->withNoArgs()->andReturn('abc123');
+        $staleAnalysis->expects('getApplication')->withNoArgs()->andReturn(null);
+        $staleAnalysis->expects('getDocument')->withNoArgs()->andReturn(null);
         $staleAnalysis->expects('getCreatedOn')->with(true)->andReturn(new \DateTimeImmutable('-2 hours'));
 
         $this->analysisRepo->shouldReceive('fetchStalePending')->once()->andReturn([$staleAnalysis]);

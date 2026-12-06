@@ -27,16 +27,16 @@ final class OrganisationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class)->makePartial();
-        $mockOrganisation->expects('serialize')->andReturn(['foo' => 'bar']);
+        $mockOrganisation->expects('serialize')->with(['disqualifications'])->andReturn(['foo' => 'bar']);
         $mockOrganisation->shouldReceive('getDisqualifications->count')->andReturn(2);
-        $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->andReturn('GB')->once();
+        $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB')->once();
         $mockOrganisation->expects('hasOperatorAdmin')->withNoArgs()->andReturnTrue();
 
         $mockTa = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(1)
-            ->shouldReceive('getName')
+            ->shouldReceive('getName')->withNoArgs()
             ->once()
             ->andReturn('foo')
             ->getMock();
@@ -67,16 +67,16 @@ final class OrganisationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class)->makePartial();
-        $mockOrganisation->expects('serialize')->andReturn(['foo' => 'bar']);
+        $mockOrganisation->expects('serialize')->with(['disqualifications'])->andReturn(['foo' => 'bar']);
         $mockOrganisation->shouldReceive('getDisqualifications->count')->andReturn(0);
-        $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->andReturn('GB')->once();
+        $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB')->once();
         $mockOrganisation->expects('hasOperatorAdmin')->withNoArgs()->andReturnFalse();
 
         $mockTa = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(1)
-            ->shouldReceive('getName')
+            ->shouldReceive('getName')->withNoArgs()
             ->once()
             ->andReturn('foo')
             ->getMock();

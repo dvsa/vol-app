@@ -70,10 +70,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             });
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -96,10 +96,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -124,7 +124,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -164,14 +164,14 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
     {
         // Test with SLA Exception entity objects
         $entity1 = m::mock(SlaExceptionEntity::class);
-        $entity1->expects('getId')->andReturn(1);
-        $entity1->expects('getSlaDescription')->andReturn('Standard Processing');
-        $entity1->expects('getSlaExceptionDescription')->andReturn('Complex Case Extension');
+        $entity1->expects('getId')->withNoArgs()->andReturn(1);
+        $entity1->expects('getSlaDescription')->withNoArgs()->andReturn('Standard Processing');
+        $entity1->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Complex Case Extension');
 
         $entity2 = m::mock(SlaExceptionEntity::class);
-        $entity2->expects('getId')->andReturn(2);
-        $entity2->expects('getSlaDescription')->andReturn('Standard Processing');
-        $entity2->expects('getSlaExceptionDescription')->andReturn('Holiday Period Extension');
+        $entity2->expects('getId')->withNoArgs()->andReturn(2);
+        $entity2->expects('getSlaDescription')->withNoArgs()->andReturn('Standard Processing');
+        $entity2->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Holiday Period Extension');
 
         $entityData = [$entity1, $entity2];
 
@@ -199,10 +199,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -239,10 +239,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -269,10 +269,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -300,14 +300,14 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
     public function testFormatDataWithEntities(): void
     {
         $entity1 = m::mock(SlaExceptionEntity::class);
-        $entity1->expects('getId')->andReturn(1);
-        $entity1->expects('getSlaDescription')->andReturn('Standard Processing');
-        $entity1->expects('getSlaExceptionDescription')->andReturn('Complex Case Extension');
+        $entity1->expects('getId')->withNoArgs()->andReturn(1);
+        $entity1->expects('getSlaDescription')->withNoArgs()->andReturn('Standard Processing');
+        $entity1->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Complex Case Extension');
 
         $entity2 = m::mock(SlaExceptionEntity::class);
-        $entity2->expects('getId')->andReturn(2);
-        $entity2->expects('getSlaDescription')->andReturn('Fast Track Processing');
-        $entity2->expects('getSlaExceptionDescription')->andReturn('Emergency Exception');
+        $entity2->expects('getId')->withNoArgs()->andReturn(2);
+        $entity2->expects('getSlaDescription')->withNoArgs()->andReturn('Fast Track Processing');
+        $entity2->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Emergency Exception');
 
         $entityData = [$entity1, $entity2];
 

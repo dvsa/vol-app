@@ -67,7 +67,7 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
         $mockOrganisation->shouldReceive('getLicences->first->getId')->andReturn($licenceId);
-        $mockOrganisation->expects('serialize')->andReturn(['id' => $organisationId]);
+        $mockOrganisation->expects('serialize')->with([])->andReturn(['id' => $organisationId]);
 
         $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($query)
@@ -91,11 +91,11 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
             ->andReturn(
                 [
                     m::mock(CaseEntity::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['id' => 1])
                         ->getMock(),
                     m::mock(CaseEntity::class)
-                        ->expects('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['id' => 2])
                         ->getMock(),
                 ]

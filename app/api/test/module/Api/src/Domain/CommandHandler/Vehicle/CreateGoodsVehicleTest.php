@@ -91,7 +91,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $activeVehicles = new ArrayCollection();
         $activeVehicles->add($licenceVehicle);
 
-        $this->mockLic->expects('getActiveVehicles')->andReturn($activeVehicles);
+        $this->mockLic->expects('getActiveVehicles')->with(true)->andReturn($activeVehicles);
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with(self::VRM)->once()->andReturn([]);
         $this->repoMap['Licence']->expects('fetchById')->with(self::LIC_ID)->andReturn($this->mockLic);
@@ -136,7 +136,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         /** @var Licence $otherLicence1 */
@@ -175,7 +175,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $this->repoMap['Licence']->expects('fetchById')
@@ -230,7 +230,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         /** @var Licence $otherLicence1 */
@@ -291,7 +291,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         /** @var Licence $otherLicence1 */
@@ -346,7 +346,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $otherLicences = [];
@@ -423,7 +423,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->twice()->andReturn([]);
@@ -506,7 +506,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $otherLicences = [$licence];
@@ -593,7 +593,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->expects('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->twice()->andReturn([]);
@@ -616,7 +616,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             );
 
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
-        $licenceVehicle->shouldReceive('updateDuplicateMark')->once();
+        $licenceVehicle->shouldReceive('updateDuplicateMark')->withNoArgs()->once();
 
         $licenceVehicles = new ArrayCollection();
         $licenceVehicles->add($licenceVehicle);
@@ -681,16 +681,16 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $activeVehicle = m::mock()
-            ->shouldReceive('getVehicle')
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getVrm')
+                ->shouldReceive('getVrm')->withNoArgs()
                 ->andReturn('FOO')
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(null)
             ->once()
             ->getMock();
@@ -850,8 +850,8 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $licenceVehicle = m::mock()
-            ->shouldReceive('getApplication')->andReturn($this->mockApp)->once()
-            ->shouldReceive('getVehicle')->andReturn($this->mockVehicle)->once()
+            ->shouldReceive('getApplication')->withNoArgs()->andReturn($this->mockApp)->once()
+            ->shouldReceive('getVehicle')->withNoArgs()->andReturn($this->mockVehicle)->once()
             ->getMock();
 
         $activeVehicles = new ArrayCollection();
@@ -895,25 +895,25 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $activeVehicles = new ArrayCollection();
 
         $licenceVehicle = m::mock()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(888)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getVehicle')
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('ABC123')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getSpecifiedDate')
+            ->shouldReceive('getSpecifiedDate')->withNoArgs()
             ->andReturn('01/01/2017')
             ->once()
             ->getMock();

@@ -70,7 +70,7 @@ final class ConditionUndertakingTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getCase')->andReturn(1);
+        $query->expects('getCase')->withNoArgs()->andReturn(1);
 
         $this->sut->applyListFilters($qb, $query);
 
@@ -202,7 +202,7 @@ final class ConditionUndertakingTest extends RepositoryTestCase
     public function testHasLightGoodsVehicleUndertakings(int $count, bool $expected): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn($count);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn($count);
 
         $this->assertSame($expected, $this->sut->hasLightGoodsVehicleUndertakings(7));
 

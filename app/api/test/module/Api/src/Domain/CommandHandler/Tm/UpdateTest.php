@@ -140,10 +140,10 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setEmailAddress')
             ->with($data['emailAddress'])
             ->once()
-            ->shouldReceive('getVersion')
+            ->shouldReceive('getVersion')->withNoArgs()
             ->andReturn(5)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($data['homeCdId'])
             ->once()
             ->getMock();
@@ -166,7 +166,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 null
             )
             ->once()
-            ->shouldReceive('getId')->twice()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id)
             ->getMock();
 

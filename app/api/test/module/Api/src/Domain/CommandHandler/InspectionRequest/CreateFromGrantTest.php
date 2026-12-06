@@ -141,13 +141,13 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
 
         $enforcementArea = 'EA-N';
         $mockApplication = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getEnforcementArea')
+                    ->shouldReceive('getEnforcementArea')->withNoArgs()
                     ->andReturn(
                         m::mock(EnforcementArea::class)
-                            ->expects('getId')
+                            ->expects('getId')->withNoArgs()
                             ->andReturn($enforcementArea)
                             ->getMock()
                     )
@@ -195,7 +195,7 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockOperatingCentre = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($ocId)
             ->once()
             ->getMock();
@@ -203,20 +203,20 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
         $operatingCentres = [$mockOperatingCentre];
 
         $mockApplication = m::mock()
-            ->shouldReceive('getOcForInspectionRequest')
+            ->shouldReceive('getOcForInspectionRequest')->withNoArgs()
             ->andReturn($operatingCentres)
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
                     ->getMock()
-                    ->shouldReceive('getEnforcementArea')
+                    ->shouldReceive('getEnforcementArea')->withNoArgs()
                     ->andReturn(
                         m::mock(EnforcementArea::class)
-                            ->expects('getId')
+                            ->expects('getId')->withNoArgs()
                             ->andReturn($enforcementArea)
                             ->getMock()
                     )

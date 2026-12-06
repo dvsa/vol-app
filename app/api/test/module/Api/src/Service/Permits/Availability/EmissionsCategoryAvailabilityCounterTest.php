@@ -70,7 +70,7 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
         $emissionsCategoryId = RefData::EMISSIONS_CATEGORY_EURO5_REF;
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getAllocationMode')
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_EMISSIONS_CATEGORIES);
 
         $this->connection->expects('getTransactionIsolation')
@@ -129,7 +129,7 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
         $emissionsCategoryId = RefData::EMISSIONS_CATEGORY_EURO5_REF;
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getAllocationMode')
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_CANDIDATE_PERMITS);
 
         $this->connection->expects('getTransactionIsolation')

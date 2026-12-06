@@ -234,7 +234,7 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
             ->ordered();
 
         $mockStatement
-            ->shouldReceive('closeCursor')
+            ->shouldReceive('closeCursor')->withNoArgs()
             ->once()
             ->ordered();
     }

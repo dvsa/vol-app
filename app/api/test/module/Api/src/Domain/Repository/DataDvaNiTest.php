@@ -29,7 +29,7 @@ final class DataDvaNiTest extends MockeryTestCase
         $this->mockResult = m::mock(Result::class);
 
         $this->mockStmt = m::mock(Statement::class);
-        $this->mockStmt->expects('executeQuery')->andReturn($this->mockResult);
+        $this->mockStmt->expects('executeQuery')->withNoArgs()->andReturn($this->mockResult);
 
         $this->mockConn = m::mock(Connection::class);
         $this->mockConn->shouldReceive('close')->withNoArgs();

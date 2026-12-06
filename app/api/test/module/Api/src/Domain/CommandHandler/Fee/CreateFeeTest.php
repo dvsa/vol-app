@@ -105,9 +105,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->expects('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')->once()
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false);
 
         /** @var FeeEntity $savedFee */
@@ -163,13 +163,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->expects('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')->once()
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')->once()
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn(123.45);
 
         $this->mapReference(Application::class, 22)
@@ -222,13 +222,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->expects('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')->once()
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')->once()
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('123.45');
 
         $this->mapReference(BusReg::class, 44)
@@ -283,13 +283,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->expects('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')->once()
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')->once()
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('123.45');
 
         /** @var FeeEntity $savedFee */
@@ -340,13 +340,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->expects('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')->once()
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')->once()
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')->once()
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('123.45');
 
         /** @var FeeEntity $savedFee */
@@ -396,9 +396,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 101)
-            ->expects('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getDescription')->once()
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type');
 
         /** @var FeeEntity $savedFee */
@@ -441,7 +441,7 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
     public function testValidateMiscFeeType(): void
     {
         $feeType = m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->once()
             ->andReturn(true)
             ->getMock();
@@ -454,10 +454,10 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
     public function testValidateAdjustmentFeeType(): void
     {
         $feeType = m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()
             ->once()
             ->andReturn(true)
             ->getMock();
@@ -470,10 +470,10 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
     public function testValidateNoLinkedEntity(): void
     {
         $feeType = m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();
@@ -488,10 +488,10 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
     public function testValidateIrfoBoth(): void
     {
         $feeType = m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();
@@ -523,9 +523,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 101)
-            ->expects('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getDescription')->once()
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type');
 
         /** @var FeeEntity $savedFee */

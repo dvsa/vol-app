@@ -56,7 +56,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
     {
         $form = m::mock(\Laminas\Form\Form::class);
 
-        $form->expects('getData')
+        $form->expects('getData')->withNoArgs()
             ->andReturn(['data' => ['foo' => 'bar']]);
 
         $this->assertEquals(['foo' => 'bar'], $this->sut->getDataFromForm($form));
@@ -70,9 +70,9 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $result = ['id' => ['application' => 111]];
 
         $response = m::mock();
-        $response->expects('isOk')
+        $response->expects('isOk')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getResult')->once()
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn($result);
 
         $commandContainer = m::mock(CommandContainerInterface::class);
@@ -112,10 +112,10 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
             ->with('CreateVariation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->expects('isPost')
+        $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(false);
 
-        $this->dateHelper->expects('getDate')
+        $this->dateHelper->expects('getDate')->withNoArgs()
             ->andReturn('2014-01-02');
 
         $mockForm->shouldReceive('setData')
@@ -139,9 +139,9 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
             ->with('CreateVariation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->expects('isPost')
+        $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getPost')->once()
+            ->shouldReceive('getPost')->withNoArgs()->once()
             ->andReturn($postData);
 
         $mockForm->shouldReceive('setData')

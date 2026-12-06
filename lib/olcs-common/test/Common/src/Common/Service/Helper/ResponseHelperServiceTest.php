@@ -37,11 +37,11 @@ final class ResponseHelperServiceTest extends MockeryTestCase
 
         /** @var TableBuilder $table */
         $table = m::mock(TableBuilder::class)
-            ->shouldReceive('getColumns')->once()->andReturn($dummyColumns)
+            ->shouldReceive('getColumns')->withNoArgs()->once()->andReturn($dummyColumns)
             ->shouldReceive('removeColumn')->once()->with('action')
             ->shouldReceive('removeColumn')->once()->with('action2')
             ->shouldReceive('setContentType')->once()->with(TableBuilder::CONTENT_TYPE_CSV)
-            ->shouldReceive('render')->once()->andReturn($body)
+            ->shouldReceive('render')->withNoArgs()->once()->andReturn($body)
             ->getMock();
 
         $mockHeaders = m::mock()
@@ -55,7 +55,7 @@ final class ResponseHelperServiceTest extends MockeryTestCase
 
         /** @var \Laminas\Http\Response|m\MockInterface $response */
         $response = m::mock(\Laminas\Http\Response::class)
-            ->shouldReceive('getHeaders')->once()->andReturn($mockHeaders)
+            ->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($mockHeaders)
             ->shouldReceive('setContent')->with($body)->once()
             ->getMock();
 

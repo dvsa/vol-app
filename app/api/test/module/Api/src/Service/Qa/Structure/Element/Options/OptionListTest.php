@@ -67,10 +67,10 @@ final class OptionListTest extends MockeryTestCase
             'hint' => self::ITEM_2_HINT,
         ];
 
-        $this->option1->expects('getRepresentation')
+        $this->option1->expects('getRepresentation')->withNoArgs()
             ->andReturn($option1Representation);
 
-        $this->option2->expects('getRepresentation')
+        $this->option2->expects('getRepresentation')->withNoArgs()
             ->andReturn($option2Representation);
 
         $expectedRepresentation = [

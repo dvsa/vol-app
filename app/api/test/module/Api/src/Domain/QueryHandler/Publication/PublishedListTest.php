@@ -48,7 +48,8 @@ final class PublishedListTest extends QueryHandlerTestCase
         $serializedResult = 'foo';
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn($serializedResult);
+        $mockResult->shouldReceive('serialize')
+            ->with(['trafficArea', 'document'])->once()->andReturn($serializedResult);
 
         $queryResult = [
             'results' => [0 => $mockResult],

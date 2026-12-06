@@ -186,7 +186,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testIsFailure(mixed $submissionStatusString, mixed $expectedResult): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
@@ -218,7 +218,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testIsSubmitted(mixed $submissionStatusString, mixed $expectedResult): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
@@ -250,7 +250,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testIsSuccess(mixed $submissionStatusString, mixed $expectedResult): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
@@ -282,7 +282,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testIsBeingProcessed(mixed $submissionStatusString, mixed $expectedResult): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
@@ -315,7 +315,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testGetErrorsWithNoFailure(mixed $submissionStatusString): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
@@ -353,7 +353,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
 
         $entity = $this->instantiate(Entity::class);
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn(Entity::FAILED_STATUS);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn(Entity::FAILED_STATUS);
 
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
         $entity->setEbsrSubmissionResult(json_encode($errors));
@@ -368,7 +368,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
     {
         $entity = $this->instantiate(Entity::class);
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn(Entity::FAILED_STATUS);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn(Entity::FAILED_STATUS);
 
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
         $entity->setEbsrSubmissionResult('error as a string');
@@ -382,7 +382,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testGetCalculatedBundleValues(): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->times(4)->andReturn(Entity::PROCESSED_STATUS);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->times(4)->andReturn(Entity::PROCESSED_STATUS);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);

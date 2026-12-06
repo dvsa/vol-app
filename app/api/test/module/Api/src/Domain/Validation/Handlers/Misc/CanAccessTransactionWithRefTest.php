@@ -34,7 +34,7 @@ final class CanAccessTransactionWithRefTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getReference')->andReturn('OLCS-12345');
+        $dto->expects('getReference')->withNoArgs()->andReturn('OLCS-12345');
 
         $this->setIsValid('canAccessTransaction', ['OLCS-12345'], $isValid);
 

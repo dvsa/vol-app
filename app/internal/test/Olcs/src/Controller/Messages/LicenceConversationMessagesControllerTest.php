@@ -93,7 +93,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
     {
         $sut->expects('handleCommand')->never();
         $this->placeholder->expects('setPlaceholder')->with('open-reply', true);
-        $sut->expects('renderConversation')->andReturn('VIEW');
+        $sut->expects('renderConversation')->withNoArgs()->andReturn('VIEW');
     }
 
     private function uploadCommandFor(string $fileName): Upload

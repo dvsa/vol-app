@@ -79,10 +79,10 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(222);
-        $licence->expects('canHaveCommunityLicences')
+        $licence->expects('canHaveCommunityLicences')->withNoArgs()
             ->andReturn(true);
 
-        $licence->expects('getCommunityLics')
+        $licence->expects('getCommunityLics')->withNoArgs()
             ->andReturn($communityLics);
 
         /** @var ApplicationEntity $application */
@@ -148,10 +148,10 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(222);
-        $licence->expects('canHaveCommunityLicences')
+        $licence->expects('canHaveCommunityLicences')->withNoArgs()
             ->andReturn(false);
 
-        $licence->expects('getCommunityLics')
+        $licence->expects('getCommunityLics')->withNoArgs()
             ->andReturn($communityLics);
 
         $licence->shouldReceive('setTotCommunityLicences')

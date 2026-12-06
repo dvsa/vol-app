@@ -58,27 +58,27 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
         );
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
-        $irhpPermitType->expects('getId')
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $country = m::mock(CountryEntity::class);
-        $country->shouldReceive('getId')
+        $country->shouldReceive('getId')->withNoArgs()
             ->andReturn($countryId)
-            ->shouldReceive('isMorocco')
+            ->shouldReceive('isMorocco')->withNoArgs()
             ->andReturn($countryId === CountryEntity::ID_MOROCCO);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->expects('getId')
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId)
-            ->shouldReceive('getIrhpPermitType')->once()
+            ->shouldReceive('getIrhpPermitType')->withNoArgs()->once()
             ->andReturn($irhpPermitType)
-            ->shouldReceive('getCountry')
+            ->shouldReceive('getCountry')->withNoArgs()
             ->andReturn($country)
             ->shouldReceive('getPermitCategory->getId')
             ->andReturn($permitCategoryId);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->expects('getId')
+        $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId)
             ->shouldReceive('getOrganisation->getId')
             ->andReturn($orgId);
@@ -90,9 +90,10 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
             ->andReturn($licence);
 
         $irhpPermit = m::mock(IrhpPermitEntity::class);
-        $irhpPermit->shouldReceive('getIrhpPermitApplication')->twice()->andReturn($irhpPermitApplication);
-        $irhpPermit->expects('getId')->andReturn($irhpPermitId);
-        $irhpPermit->expects('getPermitNumber')->andReturn($permitNo);
+        $irhpPermit->shouldReceive('getIrhpPermitApplication')
+            ->withNoArgs()->twice()->andReturn($irhpPermitApplication);
+        $irhpPermit->expects('getId')->withNoArgs()->andReturn($irhpPermitId);
+        $irhpPermit->expects('getPermitNumber')->withNoArgs()->andReturn($permitNo);
 
         $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId, Query::HYDRATE_OBJECT)
@@ -600,7 +601,7 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
         );
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
-        $irhpPermitType->expects('getId')
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
@@ -608,7 +609,7 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitType);
 
         $irhpPermit = m::mock(IrhpPermitEntity::class);
-        $irhpPermit->expects('getIrhpPermitApplication')->andReturn($irhpPermitApplication);
+        $irhpPermit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
 
         $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId, Query::HYDRATE_OBJECT)

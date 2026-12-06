@@ -44,22 +44,22 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
         $application->expects('serialize')
             ->with([])
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(222)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(0)
             ->once()
-            ->shouldReceive('getActiveLicenceVehiclesCount')
+            ->shouldReceive('getActiveLicenceVehiclesCount')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
@@ -69,7 +69,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
             ->andReturn($application);
 
         $mockList = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['vehicle'])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();

@@ -42,8 +42,8 @@ final class ClearForOrganisationTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($commandParams);
 
         $mockOrg = m::mock(OrganisationEntity::class);
-        $mockOrg->expects('getId')->andReturn($orgId);
-        $mockOrg->expects('getName')->andReturn($orgName);
+        $mockOrg->expects('getId')->withNoArgs()->andReturn($orgId);
+        $mockOrg->expects('getName')->withNoArgs()->andReturn($orgName);
         $mockOrg = $this->expectedOrganisationCacheClear($mockOrg);
 
         $this->repoMap['Organisation']->expects('fetchById')->with($orgId)->andReturn($mockOrg);

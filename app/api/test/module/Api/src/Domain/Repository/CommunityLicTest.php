@@ -29,7 +29,7 @@ final class CommunityLicTest extends RepositoryTestCase
     public function testFetchOfficeCopy(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchOfficeCopy(1));
 
@@ -155,7 +155,7 @@ final class CommunityLicTest extends RepositoryTestCase
     public function testCountActiveByLicenceId(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn('4');
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn('4');
 
         $this->assertSame(4, $this->sut->countActiveByLicenceId(7));
 

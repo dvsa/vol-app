@@ -27,7 +27,7 @@ final class CanAccessTransactionTest extends AbstractValidatorsTestCase
     public function testIsValidId(): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
-        $this->auth->expects('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(Transaction::class);
 
         $repo = $this->mockRepo('Transaction');
@@ -41,7 +41,7 @@ final class CanAccessTransactionTest extends AbstractValidatorsTestCase
     public function testIsValidReference(): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
-        $this->auth->expects('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(Transaction::class);
 
         $repo = $this->mockRepo('Transaction');

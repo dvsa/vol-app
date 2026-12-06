@@ -49,14 +49,14 @@ final class AbstractVariationControllerTest extends MockeryTestCase
     public function testIndexAction($conditional): void
     {
         // Mocks
-        $this->mockTranslationHelper->expects('translate')
+        $this->mockTranslationHelper->expects('translate')->with('markup-licence-changes-confirmation-text')
             ->andReturn('sometext');
 
         $mockRequest = m::mock();
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         // Expectations
-        $this->sut->expects('getRequest')
+        $this->sut->expects('getRequest')->withNoArgs()
             ->andReturn($mockRequest)
             ->shouldReceive('render')
             ->with(
@@ -90,7 +90,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         // Expectations
-        $this->sut->expects('getRequest')
+        $this->sut->expects('getRequest')->withNoArgs()
             ->andReturn($mockRequest)
             ->shouldReceive('params')
             ->with('licence')->once()
@@ -99,7 +99,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
             ->with('redirectRoute')->once()
             ->andReturnNull();
 
-        $mockForm->expects('isValid')
+        $mockForm->expects('isValid')->withNoArgs()
             ->andReturn(true);
 
         $this->mockProcessingCreateVariation->expects('getForm')
@@ -112,7 +112,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
             ->with(123, $formData)->once()
             ->andReturn(321);
 
-        $mockRequest->expects('isPost')
+        $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(true);
 
         $this->sut->shouldReceive('redirect->toRouteAjax')
@@ -131,15 +131,15 @@ final class AbstractVariationControllerTest extends MockeryTestCase
     {
         yield [
             static function ($mockRequest) {
-                $mockRequest->expects('isPost')
+                $mockRequest->expects('isPost')->withNoArgs()
                     ->andReturn(false);
             }
         ];
         yield [
             static function ($mockRequest, $mockForm) {
-                $mockRequest->expects('isPost')
+                $mockRequest->expects('isPost')->withNoArgs()
                     ->andReturn(true);
-                $mockForm->expects('isValid')
+                $mockForm->expects('isValid')->withNoArgs()
                     ->andReturn(false);
             }
         ];

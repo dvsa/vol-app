@@ -150,17 +150,17 @@ final class RefDataTest extends RefDataTestCase
             );
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->languagePreferenceService->shouldReceive('getPreference')
+        $this->languagePreferenceService->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('en');
 
@@ -177,14 +177,14 @@ final class RefDataTest extends RefDataTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->languagePreferenceService->shouldReceive('getPreference')
+        $this->languagePreferenceService->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('en');
 

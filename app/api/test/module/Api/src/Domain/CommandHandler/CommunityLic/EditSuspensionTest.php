@@ -100,10 +100,10 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateCommunityLicSuspension')
             ->with($mockCommunityLicence, $startDate, '3016-01-01')
             ->once()
-            ->shouldReceive('getCommunityLicSuspensionReasons')
+            ->shouldReceive('getCommunityLicSuspensionReasons')->withNoArgs()
             ->andReturn(['foo'])
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
@@ -222,7 +222,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
             ->once();
 
         $mockCommunityLicSuspension = m::mock(CommunityLicSuspensionEntity::class)
-            ->shouldReceive('getCommunityLicSuspensionReasons')
+            ->shouldReceive('getCommunityLicSuspensionReasons')->withNoArgs()
             ->andReturn(['foo'])
             ->once()
             ->getMock();

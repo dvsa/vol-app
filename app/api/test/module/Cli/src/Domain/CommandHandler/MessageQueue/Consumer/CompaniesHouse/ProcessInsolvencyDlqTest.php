@@ -43,7 +43,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
             ->times(4);
 
         $this->repoMap['MessageFailures']
-            ->shouldReceive('flushAll')
+            ->shouldReceive('flushAll')->withNoArgs()
             ->once();
 
         $this->repoMap['Organisation']
@@ -83,11 +83,11 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
             ->times(2);
 
         $this->repoMap['MessageFailures']
-            ->shouldReceive('flushAll')
+            ->shouldReceive('flushAll')->withNoArgs()
             ->once();
 
         $this->repoMap['Organisation']
-            ->shouldReceive('getByCompanyOrLlpNo')
+            ->shouldReceive('getByCompanyOrLlpNo')->with('0000')
             ->andReturn([m::mock(Organisation::class)])
             ->times(2)
             ->getMock();

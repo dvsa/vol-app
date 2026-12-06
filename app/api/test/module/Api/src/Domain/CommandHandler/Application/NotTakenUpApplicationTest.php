@@ -70,7 +70,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $trafficArea->setId('TA');
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')->times(3)
+            ->shouldReceive('getId')->withNoArgs()->times(3)
             ->andReturn(123)
             ->shouldReceive('getTrafficArea')->with()->once()->andReturn($trafficArea)
             ->getMock();
@@ -84,22 +84,22 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn(
                 [
                     m::mock(TransportManagerApplication::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(1)
                         ->getMock(),
                     m::mock(TransportManagerApplication::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(2)
                         ->getMock(),
                 ]
             );
 
-        $application->shouldReceive('getCurrentInterimStatus')
+        $application->shouldReceive('getCurrentInterimStatus')->withNoArgs()
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->once()
-            ->shouldReceive('isGoods')->times(3)
+            ->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
@@ -191,7 +191,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $trafficArea->setId('TA');
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')->times(3)
+            ->shouldReceive('getId')->withNoArgs()->times(3)
             ->andReturn(123)
             ->shouldReceive('getTrafficArea')->with()->once()->andReturn($trafficArea)
             ->getMock();
@@ -205,22 +205,22 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn(
                 [
                     m::mock(TransportManagerApplication::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(1)
                         ->getMock(),
                     m::mock(TransportManagerApplication::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(2)
                         ->getMock(),
                 ]
             );
 
-        $application->shouldReceive('getCurrentInterimStatus')
+        $application->shouldReceive('getCurrentInterimStatus')->withNoArgs()
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->once()
-            ->shouldReceive('isGoods')->times(3)
+            ->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());

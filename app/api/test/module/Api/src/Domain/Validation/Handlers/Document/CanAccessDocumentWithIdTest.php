@@ -34,7 +34,7 @@ final class CanAccessDocumentWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->andReturn(76);
+        $dto->expects('getId')->withNoArgs()->andReturn(76);
 
         $this->setIsValid('canAccessDocument', [76], $canAccess);
 

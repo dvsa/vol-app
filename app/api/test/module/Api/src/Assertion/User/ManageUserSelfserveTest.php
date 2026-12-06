@@ -42,11 +42,11 @@ final class ManageUserSelfserveTest extends MockeryTestCase
         mixed $expected
     ): void {
         $currentUser = m::mock(User::class);
-        $currentUser->shouldReceive('getUserType')->andReturn($currentUserType);
+        $currentUser->shouldReceive('getUserType')->withNoArgs()->andReturn($currentUserType);
         $currentUser->shouldReceive('getPartnerContactDetails->getId')->andReturn($currentUserEntityId);
 
         $user = m::mock(User::class);
-        $user->shouldReceive('getUserType')->andReturn($userType);
+        $user->shouldReceive('getUserType')->withNoArgs()->andReturn($userType);
         $user->shouldReceive('getPartnerContactDetails->getId')->andReturn($userEntityId);
 
         $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
@@ -77,11 +77,11 @@ final class ManageUserSelfserveTest extends MockeryTestCase
         mixed $expected
     ): void {
         $currentUser = m::mock(User::class);
-        $currentUser->shouldReceive('getUserType')->andReturn($currentUserType);
+        $currentUser->shouldReceive('getUserType')->withNoArgs()->andReturn($currentUserType);
         $currentUser->shouldReceive('getLocalAuthority->getId')->andReturn($currentUserEntityId);
 
         $user = m::mock(User::class);
-        $user->shouldReceive('getUserType')->andReturn($userType);
+        $user->shouldReceive('getUserType')->withNoArgs()->andReturn($userType);
         $user->shouldReceive('getLocalAuthority->getId')->andReturn($userEntityId);
 
         $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);

@@ -96,11 +96,11 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->with($user)
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($transactionId)
             ->getMock();
 
-        $fee->shouldReceive('getOutstandingWaiveTransaction')
+        $fee->shouldReceive('getOutstandingWaiveTransaction')->withNoArgs()
             ->once()
             ->andReturn($transaction);
 
@@ -160,7 +160,7 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($fee);
 
-        $fee->shouldReceive('getOutstandingWaiveTransaction')
+        $fee->shouldReceive('getOutstandingWaiveTransaction')->withNoArgs()
             ->once()
             ->andReturn(false);
 

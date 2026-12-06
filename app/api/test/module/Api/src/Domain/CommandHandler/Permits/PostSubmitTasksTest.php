@@ -41,7 +41,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommandForIrhpWithoutAppSubmittedEmail(): void
     {
-        $this->irhpApplication->expects('getAppSubmittedEmailCommand')
+        $this->irhpApplication->expects('getAppSubmittedEmailCommand')->withNoArgs()
             ->andReturn(null);
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
@@ -80,7 +80,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommandForIrhpWithAppSubmittedEmail(): void
     {
-        $this->irhpApplication->expects('getAppSubmittedEmailCommand')
+        $this->irhpApplication->expects('getAppSubmittedEmailCommand')->withNoArgs()
             ->andReturn(SendEcmtShortTermAppSubmittedCmd::class);
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')

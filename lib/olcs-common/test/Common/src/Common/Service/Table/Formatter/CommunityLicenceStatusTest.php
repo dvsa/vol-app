@@ -30,14 +30,14 @@ final class CommunityLicenceStatusTest extends MockeryTestCase
         $this->sut = new CommunityLicenceStatus($this->urlHelper, $router, $request);
 
         $mockRouteMatch = m::mock(\Laminas\Router\RouteMatch::class)
-            ->expects('getMatchedRouteName')
+            ->expects('getMatchedRouteName')->withNoArgs()
             ->andReturn('route')
             ->getMock();
 
-        $request->shouldReceive('getQuery')
+        $request->shouldReceive('getQuery')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('toArray')
+                    ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn(['foo' => 'bar'])
                     ->getMock()

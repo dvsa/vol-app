@@ -38,11 +38,11 @@ class AbstractControllerTest extends MockeryTestCase
         $allowed = !$toggleAware || $enabled;
         if ($allowed) {
             $view = new ViewModel();
-            $sut->shouldReceive('maybeTranslateForNi')->once();
-            $sut->shouldReceive('indexAction')->once()->andReturn($view);
+            $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once();
+            $sut->shouldReceive('indexAction')->withNoArgs()->once()->andReturn($view);
             $sut->shouldNotReceive('notFoundAction');
             if (!$skipPreDispatch) {
-                $sut->shouldReceive('preDispatch')->once()->andReturnNull();
+                $sut->shouldReceive('preDispatch')->withNoArgs()->once()->andReturnNull();
             } else {
                 $sut->shouldNotReceive('preDispatch');
             }
@@ -88,8 +88,8 @@ class AbstractControllerTest extends MockeryTestCase
         $redirect = new Response();
         $redirect->setStatusCode(302);
         $sut->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturnTrue();
-        $sut->shouldReceive('maybeTranslateForNi')->once();
-        $sut->shouldReceive('preDispatch')->once()->andReturn($redirect);
+        $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once();
+        $sut->shouldReceive('preDispatch')->withNoArgs()->once()->andReturn($redirect);
         $sut->shouldNotReceive('indexAction');
 
         self::assertSame($redirect, $sut->onDispatch($event));

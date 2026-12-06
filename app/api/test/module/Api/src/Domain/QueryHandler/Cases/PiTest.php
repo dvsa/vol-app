@@ -54,7 +54,7 @@ final class PiTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $pi = m::mock(PiEntity::class);
-        $pi->shouldReceive('flattenSlaTargetDates')->once()->andReturn([]);
+        $pi->shouldReceive('flattenSlaTargetDates')->withNoArgs()->once()->andReturn([]);
 
         $this->repoMap['Pi']
             ->expects('fetchUsingCase')

@@ -37,8 +37,8 @@ final class CloseCaseTest extends AbstractCommandHandlerTestCase
         $command = CloseCmd::Create(['id' => $case]);
 
         $mockCase = m::mock(CasesEntity::class);
-        $mockCase->shouldReceive('close')->once()->andReturnSelf();
-        $mockCase->shouldReceive('getId')->once()->andReturn($case);
+        $mockCase->shouldReceive('close')->withNoArgs()->once()->andReturnSelf();
+        $mockCase->shouldReceive('getId')->withNoArgs()->once()->andReturn($case);
 
         $this->repoMap['Cases']
             ->shouldReceive('fetchUsingId')

@@ -53,8 +53,8 @@ final class UserForgotUsernameControllerTest extends TestCase
     public function testIndexActionForGet(): void
     {
         $mockRequest = m::mock();
-        $mockRequest->expects('isPost')->andReturn(false);
-        $this->sut->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
 
@@ -73,8 +73,8 @@ final class UserForgotUsernameControllerTest extends TestCase
     public function testIndexActionForPostWithCancel(): void
     {
         $mockRequest = m::mock();
-        $mockRequest->expects('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
 
@@ -104,13 +104,13 @@ final class UserForgotUsernameControllerTest extends TestCase
         ];
 
         $mockRequest = m::mock();
-        $mockRequest->expects('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
         $mockForm->shouldReceive('setData')->once()->with($postData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($postData);
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
         $this->mockformHelper
             ->shouldReceive('createFormWithRequest')
@@ -121,23 +121,23 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
         $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $result = [
             'messages' => ['USERNAME_REMINDER_SENT_SINGLE']
         ];
 
         $response = m::mock('stdClass');
-        $response->expects('isOk')->andReturn(true);
-        $response->expects('getResult')->andReturn($result);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($result);
         $this->sut->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-forgot-username.page.check-email.title')
             ->once();
-        $this->sut->expects('placeholder')->andReturn($placeholder);
+        $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $view = $this->sut->indexAction();
 
@@ -155,13 +155,13 @@ final class UserForgotUsernameControllerTest extends TestCase
         ];
 
         $mockRequest = m::mock();
-        $mockRequest->expects('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
         $mockForm->shouldReceive('setData')->once()->with($postData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($postData);
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
         $this->mockformHelper
             ->shouldReceive('createFormWithRequest')
@@ -172,23 +172,23 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
         $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $result = [
             'messages' => ['USERNAME_REMINDER_SENT_MULTIPLE']
         ];
 
         $response = m::mock('stdClass');
-        $response->expects('isOk')->andReturn(true);
-        $response->expects('getResult')->andReturn($result);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($result);
         $this->sut->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-forgot-username.page.ask-admin.title')
             ->once();
-        $this->sut->expects('placeholder')->andReturn($placeholder);
+        $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $view = $this->sut->indexAction();
 
@@ -206,13 +206,13 @@ final class UserForgotUsernameControllerTest extends TestCase
         ];
 
         $mockRequest = m::mock();
-        $mockRequest->expects('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
         $mockForm->shouldReceive('setData')->once()->with($postData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($postData);
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
         $mockForm->shouldReceive('get')->with('fields')->once()->andReturnSelf();
         $mockForm->shouldReceive('get')->with('emailAddress')->once()->andReturnSelf();
         $mockForm->shouldReceive('setMessages')->with(['ERR_FORGOT_USERNAME_NOT_FOUND'])->once()->andReturnSelf();
@@ -226,16 +226,16 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
         $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $result = [
             'messages' => ['ERR_USERNAME_NOT_FOUND']
         ];
 
         $response = m::mock('stdClass');
-        $response->expects('isOk')->andReturn(true);
-        $response->expects('getResult')->andReturn($result);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($result);
         $this->sut->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 
         $view = $this->sut->indexAction();
@@ -254,13 +254,13 @@ final class UserForgotUsernameControllerTest extends TestCase
         ];
 
         $mockRequest = m::mock();
-        $mockRequest->expects('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->twice()->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
         $mockForm->shouldReceive('setData')->once()->with($postData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($postData);
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
         $this->mockformHelper
             ->shouldReceive('createFormWithRequest')
@@ -271,11 +271,11 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
         $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $response = m::mock('stdClass');
-        $response->expects('isOk')->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
         $this->sut->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 
         $this->mockflashMessengerHelper

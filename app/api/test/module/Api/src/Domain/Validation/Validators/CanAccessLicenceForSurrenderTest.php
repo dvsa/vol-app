@@ -31,7 +31,7 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
         $entityId = 111;
 
         $this->setIsGranted($permission, true);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->shouldReceive('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(Licence::class);
 
         switch ($this->dataName()) {

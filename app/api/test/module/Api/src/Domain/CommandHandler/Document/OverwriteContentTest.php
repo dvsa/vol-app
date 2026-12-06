@@ -37,8 +37,8 @@ final class OverwriteContentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => $documentId, 'content' => $content]);
 
         $document = m::mock(DocumentEntity::class)->makePartial();
-        $document->expects('getIdentifier')->andReturn($identifier);
-        $document->expects('getId')->andReturn($documentId);
+        $document->expects('getIdentifier')->withNoArgs()->andReturn($identifier);
+        $document->expects('getId')->withNoArgs()->andReturn($documentId);
 
         $this->repoMap['Document']->shouldReceive('fetchById')
             ->with($documentId)
@@ -46,7 +46,7 @@ final class OverwriteContentTest extends AbstractCommandHandlerTestCase
             ->andReturn($document);
 
         $response = m::mock();
-        $response->expects('isSuccess')->andReturn(true);
+        $response->expects('isSuccess')->withNoArgs()->andReturn(true);
 
         $this->mockedSmServices['ContentStore']->shouldReceive('update')
             ->once()
@@ -76,7 +76,7 @@ final class OverwriteContentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => $documentId, 'content' => $content]);
 
         $document = m::mock(DocumentEntity::class)->makePartial();
-        $document->expects('getIdentifier')->andReturn($identifier);
+        $document->expects('getIdentifier')->withNoArgs()->andReturn($identifier);
 
         $this->repoMap['Document']->shouldReceive('fetchById')
             ->with($documentId)
@@ -84,7 +84,7 @@ final class OverwriteContentTest extends AbstractCommandHandlerTestCase
             ->andReturn($document);
 
         $response = m::mock();
-        $response->expects('isSuccess')->andReturn(false);
+        $response->expects('isSuccess')->withNoArgs()->andReturn(false);
 
         $this->mockedSmServices['ContentStore']->shouldReceive('update')
             ->once()

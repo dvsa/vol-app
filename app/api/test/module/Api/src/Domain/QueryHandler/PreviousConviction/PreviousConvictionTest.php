@@ -37,7 +37,7 @@ final class PreviousConvictionTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $mockPreviousConviction = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();

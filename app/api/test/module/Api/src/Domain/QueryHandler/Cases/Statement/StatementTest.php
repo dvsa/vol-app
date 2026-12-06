@@ -69,7 +69,7 @@ final class StatementTest extends QueryHandlerTestCase
 
         /** @var m\Mock|User $caseworker */
         $caseworker = m::mock(User::class)
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn('DUMMY_USER_ID')
             ->getMock();
 
@@ -89,7 +89,7 @@ final class StatementTest extends QueryHandlerTestCase
     protected function createMockStatement(mixed $query, mixed $caseworker): mixed
     {
         $statement = m::mock(StatementEntity::class);
-        $statement->expects('getAssignedCaseworker')->andReturn($caseworker);
+        $statement->expects('getAssignedCaseworker')->withNoArgs()->andReturn($caseworker);
         $statement->expects('serialize')
             ->andReturn(['DUMMY_STATEMENT_KEY' => 'DUMMY_STATEMENT_VALUE']);
 

@@ -66,12 +66,12 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     {
         $date = new \DateTime("2019-01-29");
         $signature = m::mock(DigitalSignature::class);
-        $signature->expects('getSignatureName')->andReturn('test-name');
-        $signature->expects('getDateOfBirth')->andReturn($date);
-        $signature->expects('getCreatedOn')->andReturn($date);
+        $signature->expects('getSignatureName')->withNoArgs()->andReturn('test-name');
+        $signature->expects('getDateOfBirth')->withNoArgs()->andReturn($date);
+        $signature->expects('getCreatedOn')->with(true)->andReturn($date);
 
         $surrender = $this->mockSurrender(RefData::SIG_DIGITAL_SIGNATURE);
-        $surrender->expects('getDigitalSignature')->andReturn($signature);
+        $surrender->expects('getDigitalSignature')->withNoArgs()->andReturn($signature);
 
         $this->translator->expects('translate')
             ->with('markup-signature-digital')
@@ -86,9 +86,9 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     protected function mockSurrender(mixed $signatureType): mixed
     {
         $refData = m::mock(RefData::class);
-        $refData->expects('getId')->andReturn($signatureType);
+        $refData->expects('getId')->withNoArgs()->andReturn($signatureType);
         $surrender = m::mock(Surrender::class);
-        $surrender->expects('getSignatureType')->andReturn($refData);
+        $surrender->expects('getSignatureType')->withNoArgs()->andReturn($refData);
 
         return $surrender;
     }

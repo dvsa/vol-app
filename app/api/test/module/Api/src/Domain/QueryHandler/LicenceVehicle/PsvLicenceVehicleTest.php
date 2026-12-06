@@ -49,13 +49,13 @@ final class PsvLicenceVehicleTest extends QueryHandlerTestCase
 
         /** @var Entity\Licence\LicenceVehicle $licenceVehicle */
         $licenceVehicle = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();
-        $licenceVehicle->shouldReceive('serialize')
+        $licenceVehicle->shouldReceive('serialize')->with(['vehicle', 'licence'])
             ->once()
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('getVehicle')->once()
+            ->shouldReceive('getVehicle')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()
                 ->getMock()

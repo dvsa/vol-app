@@ -28,7 +28,7 @@ final class CountryTest extends RepositoryTestCase
         ];
 
         $qb = $this->newRealQb();
-        $qb->stubbedQuery()->expects('getScalarResult')->andReturn($idsAndDescriptions);
+        $qb->stubbedQuery()->expects('getScalarResult')->withNoArgs()->andReturn($idsAndDescriptions);
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($qb);
 
         $this->assertSame($idsAndDescriptions, $this->sut->fetchIdsAndDescriptions());

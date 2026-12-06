@@ -59,13 +59,13 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
             ->andReturn($deviationSourceValues);
 
         $stockStatus = m::mock(RefData::class);
-        $stockStatus->expects('getId')
+        $stockStatus->expects('getId')->withNoArgs()
             ->andReturn($stockStatusId);
-        $stockStatus->expects('getDescription')
+        $stockStatus->expects('getDescription')->withNoArgs()
             ->andReturn($stockStatusDescription);
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->expects('getStatus')
+        $stock->expects('getStatus')->withNoArgs()
             ->andReturn($stockStatus);
 
         $this->repoMap['IrhpPermitStock']->expects('fetchById')
@@ -107,7 +107,7 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
                 ];
             });
 
-        $this->sut->shouldReceive('getQueryHandler')->twice()
+        $this->sut->shouldReceive('getQueryHandler')->withNoArgs()->twice()
             ->andReturn($queryHandler);
 
         $expectedResult = [

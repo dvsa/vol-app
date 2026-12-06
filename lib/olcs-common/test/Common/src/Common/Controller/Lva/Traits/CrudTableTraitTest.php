@@ -56,14 +56,14 @@ final class CrudTableTraitTest extends MockeryTestCase
             ->andReturn('redirect')
             ->getMock();
 
-        $this->sut->expects('getIdentifierIndex')
+        $this->sut->expects('getIdentifierIndex')->withNoArgs()
             ->andReturn('application')
-            ->shouldReceive('getIdentifier')->once()
+            ->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(123)
             ->shouldReceive('isButtonPressed')
             ->with('addAnother')->once()
             ->andReturn(true)
-            ->shouldReceive('redirect')->once()
+            ->shouldReceive('redirect')->withNoArgs()->once()
             ->andReturn($redirectMock)
             ->shouldReceive('params')
             ->with('action')->once()
@@ -92,16 +92,16 @@ final class CrudTableTraitTest extends MockeryTestCase
             ->andReturn('redirect')
             ->getMock();
 
-        $this->sut->shouldReceive('getBaseRoute')->once()->andReturn($route);
+        $this->sut->shouldReceive('getBaseRoute')->withNoArgs()->once()->andReturn($route);
 
-        $this->sut->expects('getIdentifierIndex')
+        $this->sut->expects('getIdentifierIndex')->withNoArgs()
             ->andReturn('application')
-            ->shouldReceive('getIdentifier')->once()
+            ->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(123)
             ->shouldReceive('isButtonPressed')
             ->with('addAnother')->once()
             ->andReturn(false)
-            ->shouldReceive('redirect')->once()
+            ->shouldReceive('redirect')->withNoArgs()->once()
             ->andReturn($redirectMock)
             ->shouldReceive('params')
             ->with('action')->once()
@@ -120,14 +120,14 @@ final class CrudTableTraitTest extends MockeryTestCase
     public function testDeleteAction(): void
     {
         $request = m::mock()
-            ->expects('isPost')
+            ->expects('isPost')->withNoArgs()
             ->andReturn(false)
             ->getMock();
 
         $form = m::mock();
 
         $this->sut
-            ->shouldReceive('getRequest')->once()->andReturn($request)
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($request)
             ->shouldReceive('render')
             ->with('delete', $form, ['sectionText' => 'delete.confirmation.text'])->once()
             ->andReturn($this->response);
@@ -148,7 +148,7 @@ final class CrudTableTraitTest extends MockeryTestCase
         $route = 'unit_Route';
         $queryParams = ['unit_queryParams'];
 
-        $this->mockFlashMessengerHelper->expects('addSuccessMessage');
+        $this->mockFlashMessengerHelper->expects('addSuccessMessage')->with('section.delete.fake-section');
 
         $redirectMock = m::mock()
             ->expects('toRouteAjax')
@@ -165,21 +165,21 @@ final class CrudTableTraitTest extends MockeryTestCase
             ->getMock();
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
-        $mockRequest->expects('isPost')->andReturn(true);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $mockRequest->shouldReceive('getQuery->toArray')->andReturn($queryParams);
 
         $this->sut
-            ->shouldReceive('getBaseRoute')->once()->andReturn($route)
-            ->shouldReceive('getRequest')->once()->andReturn($mockRequest)
-            ->shouldReceive('getIdentifierIndex')->once()
+            ->shouldReceive('getBaseRoute')->withNoArgs()->once()->andReturn($route)
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
+            ->shouldReceive('getIdentifierIndex')->withNoArgs()->once()
             ->andReturn('application')
-            ->shouldReceive('getIdentifier')->once()
+            ->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(123)
             ->shouldReceive('params')
             ->with('action')->once()
             ->andReturn('delete')
-            ->shouldReceive('delete')->once()
-            ->shouldReceive('redirect')->once()
+            ->shouldReceive('delete')->withNoArgs()->once()
+            ->shouldReceive('redirect')->withNoArgs()->once()
             ->andReturn($redirectMock);
 
         $this->assertSame(

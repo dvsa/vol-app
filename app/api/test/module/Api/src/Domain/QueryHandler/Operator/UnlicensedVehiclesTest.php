@@ -68,8 +68,8 @@ final class UnlicensedVehiclesTest extends QueryHandlerTestCase
             ->with($lvQuery, Query::HYDRATE_OBJECT)->once()
             ->andReturn(
                 [
-                    m::mock()->expects('serialize')->andReturn(['id' => 1])->getMock(),
-                    m::mock()->expects('serialize')->andReturn(['id' => 2])->getMock(),
+                    m::mock()->expects('serialize')->with(['vehicle'])->andReturn(['id' => 1])->getMock(),
+                    m::mock()->expects('serialize')->with(['vehicle'])->andReturn(['id' => 2])->getMock(),
                 ]
             )
             ->shouldReceive('fetchPaginatedCount')
@@ -78,12 +78,12 @@ final class UnlicensedVehiclesTest extends QueryHandlerTestCase
 
         $goodsOrPsv = m::mock(RefData::class);
         $goodsOrPsv
-            ->expects('serialize')
+            ->expects('serialize')->withNoArgs()
             ->andReturn(['id' => 'lcat_psv']);
         $licence
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn($licenceId)
-            ->shouldReceive('getGoodsOrPsv')->once()
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()->once()
             ->andReturn($goodsOrPsv);
 
         $result = $this->sut->handleQuery($query);

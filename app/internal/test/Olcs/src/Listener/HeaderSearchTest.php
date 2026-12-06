@@ -119,11 +119,11 @@ final class HeaderSearchTest extends TestCase
         $userObject = new User();
         $userObject->setUserData($userData);
 
-        $this->mockAuthService->expects('getIdentity')
+        $this->mockAuthService->expects('getIdentity')->withNoArgs()
             ->andReturn($userObject);
 
         $mockElement = \Mockery::mock();
-        $mockHsForm->shouldReceive('get')->andReturn($mockElement);
+        $mockHsForm->shouldReceive('get')->with('index')->andReturn($mockElement);
         $mockHsForm->shouldReceive('bind')->once();
 
         $mockElement->shouldReceive('setValueOptions')->times($setTimes)->withAnyArgs()->andReturn();
@@ -135,7 +135,7 @@ final class HeaderSearchTest extends TestCase
 
         /** @var \Laminas\Mvc\MvcEvent | m\MockInterface $mockEvent */
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
-        $mockEvent->expects('getRouteMatch')->andReturnSelf();
+        $mockEvent->expects('getRouteMatch')->withNoArgs()->andReturnSelf();
         $mockEvent->expects('getParam')->with('index')->andReturn($index);
 
         $this->sut->__invoke($this->mockSm, HeaderSearch::class);

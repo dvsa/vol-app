@@ -30,7 +30,7 @@ final class SubmissionResultTest extends MockeryTestCase
         $sut = new SubmissionResult();
 
         $ebsrSub = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSub->shouldReceive('getSubmittedDate')->once()->andReturn($submissionDate);
+        $ebsrSub->shouldReceive('getSubmittedDate')->withNoArgs()->once()->andReturn($submissionDate);
 
         $errors = ['errors'];
 

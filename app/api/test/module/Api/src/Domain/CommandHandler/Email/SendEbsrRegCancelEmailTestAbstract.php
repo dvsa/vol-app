@@ -79,21 +79,21 @@ abstract class SendEbsrRegCancelEmailTestAbstract extends AbstractCommandHandler
         $command = $cmdClass::create(['id' => $ebsrSubmissionId]);
 
         $busRegEntity = m::mock(BusRegEntity::class);
-        $busRegEntity->shouldReceive('getRegNo')->times(2)->andReturn($regNo);
-        $busRegEntity->shouldReceive('getStartPoint')->once()->andReturn($startPoint);
-        $busRegEntity->shouldReceive('getFinishPoint')->once()->andReturn($endPoint);
-        $busRegEntity->shouldReceive('getEffectiveDate')->once()->andReturn($effectiveDate);
-        $busRegEntity->shouldReceive('getLocalAuthoritys')->times(2)->andReturn(new ArrayCollection());
-        $busRegEntity->shouldReceive('getFormattedServiceNumbers')->once()->andReturn($serviceNumbers);
-        $busRegEntity->shouldReceive('getPublicationSectionForGrantEmail')->once()->andReturn(26);
+        $busRegEntity->shouldReceive('getRegNo')->withNoArgs()->times(2)->andReturn($regNo);
+        $busRegEntity->shouldReceive('getStartPoint')->withNoArgs()->once()->andReturn($startPoint);
+        $busRegEntity->shouldReceive('getFinishPoint')->withNoArgs()->once()->andReturn($endPoint);
+        $busRegEntity->shouldReceive('getEffectiveDate')->withNoArgs()->once()->andReturn($effectiveDate);
+        $busRegEntity->shouldReceive('getLocalAuthoritys')->withNoArgs()->times(2)->andReturn(new ArrayCollection());
+        $busRegEntity->shouldReceive('getFormattedServiceNumbers')->withNoArgs()->once()->andReturn($serviceNumbers);
+        $busRegEntity->shouldReceive('getPublicationSectionForGrantEmail')->withNoArgs()->once()->andReturn(26);
         $busRegEntity->shouldReceive('getPublicationLinksForGrantEmail')->once()->andReturn($publicationInfo);
 
         $ebsrSubmissionEntity = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmissionEntity->shouldReceive('getId')->twice()->andReturn($ebsrSubmissionId);
-        $ebsrSubmissionEntity->expects('getSubmittedDate')->andReturn($submittedDate);
-        $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->once()->andReturn($orgEmail);
-        $ebsrSubmissionEntity->shouldReceive('getBusReg')->once()->andReturn($busRegEntity);
-        $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->andReturn($submissionResult);
+        $ebsrSubmissionEntity->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubmissionId);
+        $ebsrSubmissionEntity->expects('getSubmittedDate')->withNoArgs()->andReturn($submittedDate);
+        $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->withNoArgs()->once()->andReturn($orgEmail);
+        $ebsrSubmissionEntity->shouldReceive('getBusReg')->withNoArgs()->once()->andReturn($busRegEntity);
+        $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);
         $ebsrSubmissionEntity->shouldReceive('getOrganisation->getAdminEmailAddresses')->andReturn($orgAdminEmails);
 
         $this->repoMap['EbsrSubmission']

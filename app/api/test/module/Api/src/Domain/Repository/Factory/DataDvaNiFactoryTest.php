@@ -16,7 +16,7 @@ final class DataDvaNiFactoryTest extends MockeryTestCase
     public function testInvoke(): void
     {
         $mockConn = m::mock(\Doctrine\DBAL\Connection::class)
-            ->expects('close')
+            ->expects('close')->withNoArgs()
             ->getMock();
 
         $container = m::mock(ContainerInterface::class)

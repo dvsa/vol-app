@@ -135,9 +135,9 @@ final class GeneratorTest extends MockeryTestCase
         $this->application->setIsVariation(true);
         $this->application->setNiFlag('Y');
         $this->application->setApplicationCompletion($appCompletion);
-        $this->application->expects('isGoods')
+        $this->application->expects('isGoods')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')->once()
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('serialize')
             ->once()
@@ -227,9 +227,9 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->application->setIsVariation(false);
         $this->application->setNiFlag('Y');
-        $this->application->expects('isGoods')
+        $this->application->expects('isGoods')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')->once()
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('serialize')
             ->once()
@@ -329,9 +329,9 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->application->setIsVariation(false);
         $this->application->setNiFlag('Y');
-        $this->application->expects('isGoods')
+        $this->application->expects('isGoods')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')->once()
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('serialize')
             ->once()
@@ -409,9 +409,9 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->application->setIsVariation(false);
         $this->application->setNiFlag('Y');
-        $this->application->expects('isGoods')->andReturn(true);
-        $this->application->expects('isSpecialRestricted')->andReturn(false);
-        $this->application->expects('isOperatingSmallPsvAsPartOfLarge')->andReturn(false);
+        $this->application->expects('isGoods')->withNoArgs()->andReturn(true);
+        $this->application->expects('isSpecialRestricted')->withNoArgs()->andReturn(false);
+        $this->application->expects('isOperatingSmallPsvAsPartOfLarge')->withNoArgs()->andReturn(false);
         $this->application->shouldReceive('serialize')
             ->once()
             ->andReturnUsing(
@@ -456,8 +456,8 @@ final class GeneratorTest extends MockeryTestCase
         $organisation->shouldReceive('getType->getId')->andReturn(Organisation::ORG_TYPE_LLP);
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getOrganisation')->andReturn($organisation);
-        $licence->expects('isNi')->andReturn(true);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('isNi')->withNoArgs()->andReturn(true);
 
         $this->application->setSignatureType($signatureType);
         $this->application->setDigitalSignature(null);

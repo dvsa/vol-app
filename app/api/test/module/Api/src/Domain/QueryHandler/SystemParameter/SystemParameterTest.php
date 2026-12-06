@@ -40,7 +40,7 @@ final class SystemParameterTest extends QueryHandlerTestCase
             ->andReturnFalse();
 
         $mockSystemParameter = m::mock(SysParamEntity::class)
-            ->expects('serialize')
+            ->expects('serialize')->with([])
             ->andReturn($result)
             ->getMock();
 

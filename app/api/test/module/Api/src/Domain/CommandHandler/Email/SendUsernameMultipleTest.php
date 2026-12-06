@@ -74,7 +74,7 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->expects('getAdminOrganisationUsers')
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()
             ->andReturn([$orgUser1, $orgUser2]);
 
         /** @var Licence $licence */

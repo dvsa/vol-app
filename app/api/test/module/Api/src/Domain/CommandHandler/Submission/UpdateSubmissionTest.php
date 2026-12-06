@@ -47,7 +47,7 @@ final class UpdateSubmissionTest extends AbstractCommandHandlerTestCase
         $mockSubmissionGenerator = m::mock(SubmissionGenerator::class);
         $mockSubmissionGenerator
             ->expects('generateSubmission')
-            ->andReturn(m::mock(SubmissionEntity::class)->expects('getId')->andReturn(111)->getMock());
+            ->andReturn(m::mock(SubmissionEntity::class)->expects('getId')->withNoArgs()->andReturn(111)->getMock());
 
         $this->mockedSmServices = [
             'config' => $this->submissionConfig,

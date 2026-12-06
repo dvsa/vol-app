@@ -113,7 +113,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasOtherLicences'] === 'N') {
             $otherLicence = m::mock(OtherLicence::class);
             $this->repoMap['OtherLicence']
-                ->expects('fetchForTransportManagerApplication')
+                ->expects('fetchForTransportManagerApplication')->with(863)
                 ->andReturn([$otherLicence]);
             $this->repoMap['OtherLicence']
                 ->expects('delete')
@@ -122,7 +122,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasPreviousLicences'] === 'N') {
             $previousLicence = m::mock(OtherLicence::class);
             $this->repoMap['OtherLicence']
-                ->expects('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$previousLicence]);
             $this->repoMap['OtherLicence']
                 ->expects('delete')
@@ -131,7 +131,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasOtherEmployment'] === 'N') {
             $otherEmployment = m::mock(TmEmployment::class);
             $this->repoMap['TmEmployment']
-                ->expects('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$otherEmployment]);
             $this->repoMap['TmEmployment']
                 ->expects('delete')
@@ -140,7 +140,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasConvictions'] === 'N') {
             $previousConviction = m::mock(PreviousConviction::class);
             $this->repoMap['PreviousConviction']
-                ->expects('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$previousConviction]);
             $this->repoMap['PreviousConviction']
                 ->expects('delete')
@@ -470,7 +470,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
 
-        $this->acquiredRightsServiceMock->shouldReceive('isCheckEnabled')->once()->andReturn(true);
+        $this->acquiredRightsServiceMock->shouldReceive('isCheckEnabled')->withNoArgs()->once()->andReturn(true);
         $this->acquiredRightsServiceMock->expects('verifyAcquiredRightsByReference')->andReturn(new ApplicationReference(
             '6fcf9551-ade4-4b48-b078-6db59559a182',
             'ABC1234',
@@ -570,7 +570,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
 
-        $this->acquiredRightsServiceMock->shouldReceive('isCheckEnabled')->twice()->andReturn(false);
+        $this->acquiredRightsServiceMock->shouldReceive('isCheckEnabled')->withNoArgs()->twice()->andReturn(false);
         $this->acquiredRightsServiceMock->shouldNotReceive('verifyAcquiredRightsByReference');
 
         $result = $this->sut->handleCommand($command);
@@ -663,7 +663,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
 
-        $this->acquiredRightsServiceMock->shouldReceive('isCheckEnabled')->twice()->andReturn(false);
+        $this->acquiredRightsServiceMock->shouldReceive('isCheckEnabled')->withNoArgs()->twice()->andReturn(false);
 
         $result = $this->sut->handleCommand($command);
 

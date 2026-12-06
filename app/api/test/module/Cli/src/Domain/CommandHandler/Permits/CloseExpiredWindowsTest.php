@@ -35,11 +35,11 @@ final class CloseExpiredWindowsTest extends AbstractCommandHandlerTestCase
         $command = CloseExpiredWindowsCmd::create($params);
 
         $w1 = m::mock(PermitWindowEntity::class);
-        $w1->expects('getId')
+        $w1->expects('getId')->withNoArgs()
             ->andReturn($w1Id);
 
         $w2 = m::mock(PermitWindowEntity::class);
-        $w2->expects('getId')
+        $w2->expects('getId')->withNoArgs()
             ->andReturn($w2Id);
 
         $this->repoMap['IrhpPermitWindow']

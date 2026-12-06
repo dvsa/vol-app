@@ -34,7 +34,7 @@ final class CanPayOutstandingFeesTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getOrganisationId')->twice()->andReturn('34');
+        $dto->shouldReceive('getOrganisationId')->withNoArgs()->twice()->andReturn('34');
 
         $this->setIsValid('canAccessOrganisation', [34], $isValid);
 
@@ -51,8 +51,8 @@ final class CanPayOutstandingFeesTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getOrganisationId')->andReturn(null);
-        $dto->shouldReceive('getApplicationId')->twice()->andReturn(34);
+        $dto->expects('getOrganisationId')->withNoArgs()->andReturn(null);
+        $dto->shouldReceive('getApplicationId')->withNoArgs()->twice()->andReturn(34);
 
         $this->setIsValid('canAccessApplication', [34], $isValid);
 
@@ -69,9 +69,9 @@ final class CanPayOutstandingFeesTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getOrganisationId')->andReturn(null);
-        $dto->expects('getApplicationId')->andReturn(null);
-        $dto->shouldReceive('getIrhpApplication')->twice()->andReturn(2);
+        $dto->expects('getOrganisationId')->withNoArgs()->andReturn(null);
+        $dto->expects('getApplicationId')->withNoArgs()->andReturn(null);
+        $dto->shouldReceive('getIrhpApplication')->withNoArgs()->twice()->andReturn(2);
 
         $this->setIsValid('canAccessIrhpApplicationWithId', [2], $isValid);
 
@@ -88,10 +88,10 @@ final class CanPayOutstandingFeesTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getOrganisationId')->andReturn(null);
-        $dto->expects('getApplicationId')->andReturn(null);
-        $dto->expects('getIrhpApplication')->andReturn(null);
-        $dto->shouldReceive('getFeeIds')->twice()->andReturn([34, 56]);
+        $dto->expects('getOrganisationId')->withNoArgs()->andReturn(null);
+        $dto->expects('getApplicationId')->withNoArgs()->andReturn(null);
+        $dto->expects('getIrhpApplication')->withNoArgs()->andReturn(null);
+        $dto->shouldReceive('getFeeIds')->withNoArgs()->twice()->andReturn([34, 56]);
 
         $this->setIsValid('canAccessFee', [34], $isValid);
         $this->setIsValid('canAccessFee', [56], $isValid);
@@ -103,10 +103,10 @@ final class CanPayOutstandingFeesTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getOrganisationId')->andReturn(null);
-        $dto->expects('getApplicationId')->andReturn(null);
-        $dto->expects('getIrhpApplication')->andReturn(null);
-        $dto->shouldReceive('getFeeIds')->twice()->andReturn([34, 56, 76]);
+        $dto->expects('getOrganisationId')->withNoArgs()->andReturn(null);
+        $dto->expects('getApplicationId')->withNoArgs()->andReturn(null);
+        $dto->expects('getIrhpApplication')->withNoArgs()->andReturn(null);
+        $dto->shouldReceive('getFeeIds')->withNoArgs()->twice()->andReturn([34, 56, 76]);
 
         $this->setIsValid('canAccessFee', [34], false);
         $this->setIsValid('canAccessFee', [56], true);
@@ -119,10 +119,10 @@ final class CanPayOutstandingFeesTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getOrganisationId')->andReturn(null);
-        $dto->expects('getApplicationId')->andReturn(null);
-        $dto->expects('getIrhpApplication')->andReturn(null);
-        $dto->expects('getFeeIds')->andReturn(null);
+        $dto->expects('getOrganisationId')->withNoArgs()->andReturn(null);
+        $dto->expects('getApplicationId')->withNoArgs()->andReturn(null);
+        $dto->expects('getIrhpApplication')->withNoArgs()->andReturn(null);
+        $dto->expects('getFeeIds')->withNoArgs()->andReturn(null);
 
         $this->assertFalse($this->sut->isValid($dto));
     }

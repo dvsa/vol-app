@@ -29,7 +29,7 @@ final class PublicInquiryDefinitionTest extends AbstractPublicInquiryDataTestCas
 
     public function testFetchListOptionsWithGroups(): void
     {
-        $this->licenceDataService->shouldReceive('getId')
+        $this->licenceDataService->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturnNull()
             ->shouldReceive('fetchLicenceData')

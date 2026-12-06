@@ -69,7 +69,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->getLicenceFromApplication();
-        $licence->expects('getId')->andReturn(123);
+        $licence->expects('getId')->withNoArgs()->andReturn(123);
 
         $dto = Cmd::create($data);
 
@@ -77,10 +77,10 @@ final class ModifyTest extends AbstractHandlerTestCase
 
         $workshops = $this->getWorkshops();
 
-        $workshops[0]->shouldReceive('getLicence')
+        $workshops[0]->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($licenceId)
                 ->once()
                 ->getMock()
@@ -102,7 +102,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         $licence = m::mock(Licence::class);
 
         $application = m::mock(Application::class);
-        $application->expects('getLicence')->andReturn($licence)->getMock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence)->getMock();
 
         $mockApplicationRepo = $this->mockRepo('Application');
         $mockApplicationRepo->expects('fetchById')->with(222)->andReturn($application)->getMock();

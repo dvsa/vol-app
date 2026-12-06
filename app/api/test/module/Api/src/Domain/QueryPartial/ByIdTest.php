@@ -31,7 +31,7 @@ final class ByIdTest extends QueryPartialTestCase
         $id = 111;
         $expr = \Mockery::mock(\Doctrine\ORM\Query\Expr\Comparison::class);
 
-        $this->qb->expects('getRootAliases')
+        $this->qb->expects('getRootAliases')->withNoArgs()
             ->andReturn(['a'])
             ->shouldReceive('andWhere')
             ->once()

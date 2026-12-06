@@ -73,22 +73,22 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->andReturn(2)
             ->once()
-            ->shouldReceive('getSerialNoPrefixFromTrafficArea')
+            ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()
             ->getMock();
 
         $mockApplication = m::mock()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(10)
             ->once()
-            ->shouldReceive('getInterimStatus')
+            ->shouldReceive('getInterimStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(ApplicationEntity::INTERIM_STATUS_REQUESTED)
                 ->once()
                 ->getMock()
@@ -97,7 +97,7 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(2)
             ->andReturn($mockApplication)
             ->twice()
             ->getMock();
@@ -112,10 +112,10 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         $communityLic = null;
 
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchValidLicences')
+            ->shouldReceive('fetchValidLicences')->with(1)
             ->andReturn([$mockLicence])
             ->once()
-            ->shouldReceive('fetchOfficeCopy')
+            ->shouldReceive('fetchOfficeCopy')->with(1)
             ->andReturn(null)
             ->once()
             ->shouldReceive('save')
@@ -183,22 +183,22 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->andReturn(2)
             ->once()
-            ->shouldReceive('getSerialNoPrefixFromTrafficArea')
+            ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()
             ->getMock();
 
         $mockApplication = m::mock()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(10)
             ->once()
-            ->shouldReceive('getInterimStatus')
+            ->shouldReceive('getInterimStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(ApplicationEntity::INTERIM_STATUS_INFORCE)
                 ->once()
                 ->getMock()
@@ -207,7 +207,7 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(2)
             ->andReturn($mockApplication)
             ->twice()
             ->getMock();
@@ -221,10 +221,10 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         $communityLic = null;
 
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchValidLicences')
+            ->shouldReceive('fetchValidLicences')->with(1)
             ->andReturn([$mockLicence])
             ->once()
-            ->shouldReceive('fetchOfficeCopy')
+            ->shouldReceive('fetchOfficeCopy')->with(1)
             ->andReturn(null)
             ->once()
             ->shouldReceive('save')
@@ -303,13 +303,13 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $mockApplication = m::mock()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getInterimStatus')
+            ->shouldReceive('getInterimStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(ApplicationEntity::INTERIM_STATUS_REQUESTED)
                 ->once()
                 ->getMock()
@@ -319,13 +319,13 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchValidLicences')
+            ->shouldReceive('fetchValidLicences')->with(1)
             ->andReturn(['licence'])
             ->once()
             ->getMock();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(2)
             ->andReturn($mockApplication)
             ->twice()
             ->getMock();

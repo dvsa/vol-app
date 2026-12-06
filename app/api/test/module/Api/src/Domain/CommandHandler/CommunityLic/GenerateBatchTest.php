@@ -68,14 +68,14 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn($isPsv)
             ->twice()
-            ->shouldReceive('isLgv')
+            ->shouldReceive('isLgv')->withNoArgs()
             ->andReturn($isLgv)
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn($niFlag)
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn(1)
             ->getMock();
 
@@ -160,21 +160,21 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->expects('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(1)
             ->getMock();
 
         $mockApplication = m::mock()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn($isPsv)
             ->twice()
-            ->shouldReceive('isLgv')
+            ->shouldReceive('isLgv')->withNoArgs()
             ->andReturn($isLgv)
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn($niFlag)
-            ->shouldReceive('getId')->once()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn(2)
-            ->shouldReceive('getLicence')->once()
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn($mockLicence)
             ->getMock();
 

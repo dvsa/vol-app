@@ -34,7 +34,7 @@ final class ByIdsTest extends QueryPartialTestCase
 
         $expr = m::mock(\Doctrine\ORM\Query\Expr\Func::class);
 
-        $this->qb->expects('getRootAliases')
+        $this->qb->expects('getRootAliases')->withNoArgs()
             ->andReturn(['a'])
             ->shouldReceive('andWhere')
             ->once()

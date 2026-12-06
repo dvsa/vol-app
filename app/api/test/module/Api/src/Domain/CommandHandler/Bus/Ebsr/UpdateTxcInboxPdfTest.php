@@ -72,7 +72,7 @@ final class UpdateTxcInboxPdfTest extends AbstractCommandHandlerTestCase
 
         /** @var TxcInboxEntity $txcInbox */
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('getTxcInboxs')
+        $busReg->shouldReceive('getTxcInboxs')->withNoArgs()
             ->once()
             ->andReturn(new ArrayCollection([$txcInbox]));
 

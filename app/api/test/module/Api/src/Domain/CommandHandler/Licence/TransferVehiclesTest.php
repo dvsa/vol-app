@@ -75,7 +75,7 @@ final class TransferVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var Licence $targetLicence */
         $targetLicence = m::mock(Licence::class)->makePartial();
         $targetLicence->updateTotAuthHgvVehicles(10);
-        $targetLicence->expects('getActiveVehiclesCount')
+        $targetLicence->expects('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(10);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -121,9 +121,9 @@ final class TransferVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var Licence $targetLicence */
         $targetLicence = m::mock(Licence::class)->makePartial();
         $targetLicence->updateTotAuthHgvVehicles(10);
-        $targetLicence->expects('getActiveVehiclesCount')
+        $targetLicence->expects('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(5)
-            ->shouldReceive('getActiveVehicles')->once()
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn($licenceVehicles);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -178,9 +178,9 @@ final class TransferVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var Licence $targetLicence */
         $targetLicence = m::mock(Licence::class)->makePartial();
         $targetLicence->updateTotAuthHgvVehicles(10);
-        $targetLicence->expects('getActiveVehiclesCount')
+        $targetLicence->expects('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(5)
-            ->shouldReceive('getActiveVehicles')->once()
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn($licenceVehicles);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -233,15 +233,15 @@ final class TransferVehiclesTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $sourceLicence */
         $sourceLicence = m::mock(Licence::class)->makePartial();
-        $sourceLicence->expects('getLicenceVehicles')
+        $sourceLicence->expects('getLicenceVehicles')->withNoArgs()
             ->andReturn(new ArrayCollection([$licenceVehicle3, $licenceVehicle1, $licenceVehicle2]));
 
         /** @var Licence $targetLicence */
         $targetLicence = m::mock(Licence::class)->makePartial();
         $targetLicence->updateTotAuthHgvVehicles(10);
-        $targetLicence->expects('getActiveVehiclesCount')
+        $targetLicence->expects('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(5)
-            ->shouldReceive('getActiveVehicles')->once()
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn([]);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
@@ -323,15 +323,15 @@ final class TransferVehiclesTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $sourceLicence */
         $sourceLicence = m::mock(Licence::class)->makePartial();
-        $sourceLicence->expects('getLicenceVehicles')
+        $sourceLicence->expects('getLicenceVehicles')->withNoArgs()
             ->andReturn(new ArrayCollection([$licenceVehicle1]));
 
         /** @var Licence $targetLicence */
         $targetLicence = m::mock(Licence::class)->makePartial();
         $targetLicence->updateTotAuthHgvVehicles(10);
-        $targetLicence->expects('getActiveVehiclesCount')
+        $targetLicence->expects('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(5)
-            ->shouldReceive('getActiveVehicles')->once()
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn([]);
 
         $this->repoMap['Licence']->expects('fetchUsingId')

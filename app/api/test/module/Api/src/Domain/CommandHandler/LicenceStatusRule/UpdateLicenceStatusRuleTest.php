@@ -56,7 +56,7 @@ final class UpdateLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceEntity::class));
 
         $this->repoMap['LicenceStatusRule']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(null)
             ->once()
             ->andReturn(
                 m::mock(LicenceStatusRule::class)
@@ -64,9 +64,9 @@ final class UpdateLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
                     ->once()
                     ->shouldReceive('setEndDate')
                     ->once()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->once()
-                    ->shouldReceive('getLicence')
+                    ->shouldReceive('getLicence')->withNoArgs()
                     ->once()
                     ->andReturn(
                         m::mock(LicenceEntity::class)

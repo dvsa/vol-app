@@ -73,12 +73,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         ];
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->expects('isEcmtShortTerm')->andReturn($isEcmtShortTerm);
-        $irhpPermitType->shouldReceive('isEcmtAnnual')->andReturn($isEcmtAnnual);
-        $irhpPermitType->expects('isBilateral')->andReturn($isBilateral);
+        $irhpPermitType->expects('isEcmtShortTerm')->withNoArgs()->andReturn($isEcmtShortTerm);
+        $irhpPermitType->shouldReceive('isEcmtAnnual')->withNoArgs()->andReturn($isEcmtAnnual);
+        $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn($isBilateral);
 
         $stock = m::mock(IrhpPermitStock::class)->makePartial();
-        $stock->expects('getIrhpPermitType')->andReturn($irhpPermitType);
+        $stock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
 
         $command = UpdateCmd::create($cmdData);
 
@@ -104,7 +104,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             )
             ->andReturn(m::mock(IrhpPermitRange::class));
 
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);
 
@@ -197,15 +197,15 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCmd::create($cmdData);
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->expects('isEcmtShortTerm')->andReturn(false);
-        $irhpPermitType->expects('isEcmtAnnual')->andReturn(false);
-        $irhpPermitType->expects('isBilateral')->andReturn(true);
+        $irhpPermitType->expects('isEcmtShortTerm')->withNoArgs()->andReturn(false);
+        $irhpPermitType->expects('isEcmtAnnual')->withNoArgs()->andReturn(false);
+        $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn(true);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getIrhpPermitType')->andReturn($irhpPermitType);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->expects('fetchById')
+            ->expects('fetchById')->with(1)
             ->andReturn($irhpPermitStock);
 
         $this->repoMap['IrhpPermitRange']
@@ -248,14 +248,14 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCmd::create($cmdData);
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->expects('isEcmtShortTerm')->andReturn($isEcmtShortTerm);
-        $irhpPermitType->shouldReceive('isEcmtAnnual')->andReturn($isEcmtAnnual);
+        $irhpPermitType->expects('isEcmtShortTerm')->withNoArgs()->andReturn($isEcmtShortTerm);
+        $irhpPermitType->shouldReceive('isEcmtAnnual')->withNoArgs()->andReturn($isEcmtAnnual);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->expects('getIrhpPermitType')->andReturn($irhpPermitType);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->expects('fetchById')
+            ->expects('fetchById')->with(1)
             ->andReturn($irhpPermitStock);
 
         $entity = m::mock(PermitRangeEntity::class);

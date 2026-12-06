@@ -34,9 +34,9 @@ final class TeamPrinterTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['result']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getSubCategory')->andReturn($subCategory);
-        $query->shouldReceive('getUser')->andReturn($user);
-        $query->expects('getTeam')->andReturn(3);
+        $query->shouldReceive('getSubCategory')->withNoArgs()->andReturn($subCategory);
+        $query->shouldReceive('getUser')->withNoArgs()->andReturn($user);
+        $query->expects('getTeam')->withNoArgs()->andReturn(3);
 
         $this->assertSame(['result'], $this->sut->fetchByDetails($query));
 
@@ -89,7 +89,7 @@ final class TeamPrinterTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getTeam')->andReturn($team);
+        $query->shouldReceive('getTeam')->withNoArgs()->andReturn($team);
 
         $this->assertNull($this->sut->applyListFilters($qb, $query));
 

@@ -348,7 +348,7 @@ final class PublicationLinkEntityTest extends EntityTester
     private function getPublicationMock(mixed $canGenerate): mixed
     {
         $publicationMock = m::mock(PublicationEntity::class);
-        $publicationMock->shouldReceive('canGenerate')->once()->andReturn($canGenerate);
+        $publicationMock->shouldReceive('canGenerate')->withNoArgs()->once()->andReturn($canGenerate);
 
         return $publicationMock;
     }

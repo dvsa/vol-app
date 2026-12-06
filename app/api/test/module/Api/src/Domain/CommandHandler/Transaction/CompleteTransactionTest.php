@@ -73,22 +73,22 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
         $fee1 = m::mock(Fee::class);
         $fee2 = m::mock(Fee::class);
 
-        $fee1->expects('getIrhpApplication')
+        $fee1->expects('getIrhpApplication')->withNoArgs()
             ->andReturn([]);
-        $fee2->expects('getIrhpApplication')
+        $fee2->expects('getIrhpApplication')->withNoArgs()
             ->andReturn([]);
 
         $payment = m::mock(PaymentEntity::class)->makePartial();
         $payment->setId($paymentId);
         $payment->setReference($guid);
         $payment
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->times(3)
             ->andReturn(
                 $this->refData[PaymentEntity::STATUS_OUTSTANDING],
                 $this->refData[PaymentEntity::STATUS_PAID]
             )
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->once()
             ->andReturn([$fee1, $fee2]);
 
@@ -169,27 +169,27 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
 
         $irhpApplication = m::mock(IrhpApplication::class);
 
-        $fee1->shouldReceive('getIrhpApplication')->twice()
+        $fee1->shouldReceive('getIrhpApplication')->withNoArgs()->twice()
             ->andReturn($irhpApplication);
-        $fee2->expects('getIrhpApplication')
+        $fee2->expects('getIrhpApplication')->withNoArgs()
             ->andReturn([]);
 
-        $irhpApplication->expects('canBeSubmitted')
+        $irhpApplication->expects('canBeSubmitted')->withNoArgs()
             ->andReturn(true);
 
-        $irhpApplication->expects('getId')
+        $irhpApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $payment = m::mock(PaymentEntity::class)->makePartial();
         $payment->setId($paymentId);
         $payment->setReference($guid);
         $payment
-            ->shouldReceive('getStatus')->times(3)
+            ->shouldReceive('getStatus')->withNoArgs()->times(3)
             ->andReturn(
                 $this->refData[PaymentEntity::STATUS_OUTSTANDING],
                 $this->refData[PaymentEntity::STATUS_PAID]
             )
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->once()
             ->andReturn([$fee1, $fee2]);
 
@@ -269,29 +269,29 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
 
         $irhpApplication = m::mock(IrhpApplication::class);
 
-        $fee1->shouldReceive('getIrhpApplication')->twice()
+        $fee1->shouldReceive('getIrhpApplication')->withNoArgs()->twice()
             ->andReturn($irhpApplication);
-        $fee2->expects('getIrhpApplication')
+        $fee2->expects('getIrhpApplication')->withNoArgs()
             ->andReturn([]);
 
-        $irhpApplication->expects('canBeSubmitted')
+        $irhpApplication->expects('canBeSubmitted')->withNoArgs()
             ->andReturn(false);
-        $irhpApplication->expects('isAwaitingFee')
+        $irhpApplication->expects('isAwaitingFee')->withNoArgs()
             ->andReturn(true);
 
-        $irhpApplication->expects('getId')
+        $irhpApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $payment = m::mock(PaymentEntity::class)->makePartial();
         $payment->setId($paymentId);
         $payment->setReference($guid);
         $payment
-            ->shouldReceive('getStatus')->times(3)
+            ->shouldReceive('getStatus')->withNoArgs()->times(3)
             ->andReturn(
                 $this->refData[PaymentEntity::STATUS_OUTSTANDING],
                 $this->refData[PaymentEntity::STATUS_PAID]
             )
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->once()
             ->andReturn([$fee1, $fee2]);
 

@@ -38,7 +38,7 @@ final class ProviderTest extends TestCase
     public function testGetTokenRefreshesExpiredToken(): void
     {
         $oauthProvider = m::mock(AbstractProvider::class);
-        $oauthProvider->shouldReceive('getAccessToken')
+        $oauthProvider->shouldReceive('getAccessToken')->with('client_credentials', ['scope' => 'a-scope'])
             ->twice()
             ->andReturn($this->token('token-1', time() - 10), $this->token('token-2', time() + 3600));
 
@@ -51,7 +51,7 @@ final class ProviderTest extends TestCase
     public function testGetTokenRefreshesWithinExpiryMargin(): void
     {
         $oauthProvider = m::mock(AbstractProvider::class);
-        $oauthProvider->shouldReceive('getAccessToken')
+        $oauthProvider->shouldReceive('getAccessToken')->with('client_credentials', ['scope' => 'a-scope'])
             ->twice()
             ->andReturn($this->token('token-1', time() + 30), $this->token('token-2', time() + 3600));
 
@@ -64,7 +64,7 @@ final class ProviderTest extends TestCase
     public function testGetTokenTreatsNullExpiryAsNonExpiring(): void
     {
         $oauthProvider = m::mock(AbstractProvider::class);
-        $oauthProvider->shouldReceive('getAccessToken')
+        $oauthProvider->shouldReceive('getAccessToken')->with('client_credentials', ['scope' => 'a-scope'])
             ->once()
             ->andReturn($this->token('token-1', null));
 
@@ -77,7 +77,7 @@ final class ProviderTest extends TestCase
     public function testFetchFailureIsRethrown(): void
     {
         $oauthProvider = m::mock(AbstractProvider::class);
-        $oauthProvider->expects('getAccessToken')
+        $oauthProvider->expects('getAccessToken')->with('client_credentials', ['scope' => 'a-scope'])
             ->andThrow(new IdentityProviderException('bad credentials', 401, ''));
 
         $sut = new Provider($oauthProvider, 'a-scope', 'a-service');
@@ -89,8 +89,8 @@ final class ProviderTest extends TestCase
     private function token(string $value, ?int $expires): AccessTokenInterface
     {
         $token = m::mock(AccessTokenInterface::class);
-        $token->shouldReceive('getToken')->andReturn($value);
-        $token->shouldReceive('getExpires')->andReturn($expires);
+        $token->shouldReceive('getToken')->withNoArgs()->andReturn($value);
+        $token->shouldReceive('getExpires')->withNoArgs()->andReturn($expires);
         return $token;
     }
 }

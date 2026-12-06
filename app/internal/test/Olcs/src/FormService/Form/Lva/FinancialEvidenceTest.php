@@ -83,10 +83,10 @@ final class FinancialEvidenceTest extends MockeryTestCase
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();
-        $inputFilter->shouldReceive('setRequired')->twice();
-        $inputFilter->expects('getValidatorChain')->andReturn($validatorChain);
+        $inputFilter->shouldReceive('setRequired')->with(false)->twice();
+        $inputFilter->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
-        $mockForm->expects('getInputFilter')->andReturn($inputFilter);
+        $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->shouldReceive('get->setLabel')->once();

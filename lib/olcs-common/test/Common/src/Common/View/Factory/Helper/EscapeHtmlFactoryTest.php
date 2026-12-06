@@ -16,7 +16,7 @@ final class EscapeHtmlFactoryTest extends TestCase
     public function testInvoke(): void
     {
         $container = m::mock(ContainerInterface::class);
-        $container->expects('get')
+        $container->expects('get')->with('HtmlPurifier')
             ->andReturnUsing(
                 static function ($class) {
                     $map = [

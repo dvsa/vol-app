@@ -45,16 +45,16 @@ final class LicenceChecklistTest extends QueryHandlerTestCase
         ];
 
         $mockLicence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getConditionUndertakings')
+            ->shouldReceive('getConditionUndertakings')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('getOcPendingChanges')
+            ->shouldReceive('getOcPendingChanges')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getTmPendingChanges')
+            ->shouldReceive('getTmPendingChanges')->withNoArgs()
             ->andReturn(2)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->shouldReceive('canHaveTrailer')
@@ -73,7 +73,7 @@ final class LicenceChecklistTest extends QueryHandlerTestCase
 
         /** @var ContinuationDetailEntity $continuationDetail */
         $mockContinuationDetail = m::mock(ContinuationDetailEntity::class)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence)
             ->once()
             ->shouldReceive('serialize')->once()
@@ -242,13 +242,13 @@ final class LicenceChecklistTest extends QueryHandlerTestCase
     public function testHandleQueryOnlyIncludesSpecifiedVehicles(): void
     {
         $mockLicence = m::mock(LicenceEntity::class);
-        $mockLicence->shouldReceive('getConditionUndertakings')->once()->andReturn([]);
-        $mockLicence->shouldReceive('getOcPendingChanges')->once()->andReturn(1);
-        $mockLicence->shouldReceive('getTmPendingChanges')->once()->andReturn(2);
-        $mockLicence->shouldReceive('getId')->once()->andReturn(1);
-        $mockLicence->shouldReceive('canHaveTrailer')->once()->andReturn(true);
-        $mockLicence->shouldReceive('getApplicableAuthProperties')->once()->andReturn([]);
-        $mockLicence->shouldReceive('isVehicleTypeMixedWithLgv')->once()->andReturn(false);
+        $mockLicence->shouldReceive('getConditionUndertakings')->withNoArgs()->once()->andReturn([]);
+        $mockLicence->shouldReceive('getOcPendingChanges')->withNoArgs()->once()->andReturn(1);
+        $mockLicence->shouldReceive('getTmPendingChanges')->withNoArgs()->once()->andReturn(2);
+        $mockLicence->shouldReceive('getId')->withNoArgs()->once()->andReturn(1);
+        $mockLicence->shouldReceive('canHaveTrailer')->withNoArgs()->once()->andReturn(true);
+        $mockLicence->shouldReceive('getApplicableAuthProperties')->withNoArgs()->once()->andReturn([]);
+        $mockLicence->shouldReceive('isVehicleTypeMixedWithLgv')->withNoArgs()->once()->andReturn(false);
 
         $specified = new LicenceVehicle($mockLicence, new Vehicle());
         $specified->setSpecifiedDate('2020-01-01');
@@ -261,7 +261,7 @@ final class LicenceChecklistTest extends QueryHandlerTestCase
 
         $matching = null;
         $mockContinuationDetail = m::mock(ContinuationDetailEntity::class);
-        $mockContinuationDetail->shouldReceive('getLicence')->once()->andReturn($mockLicence);
+        $mockContinuationDetail->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLicence);
         $mockContinuationDetail->shouldReceive('serialize')->once()->andReturnUsing(
             function (array $bundle) use ($specified, $unspecified, $removed, &$matching) {
                 $this->assertInstanceOf(Criteria::class, $bundle['licence']['licenceVehicles']['criteria']);

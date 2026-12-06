@@ -230,7 +230,7 @@ final class UpdateOppositionTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($opposition)
             ->once()
-            ->shouldReceive('generateRefdataArrayCollection')->once()
+            ->shouldReceive('generateRefdataArrayCollection')->with(['ogf_env', 'ogf_parking'])->once()
             ->shouldReceive('save')
             ->with(m::type(OppositionEntity::class))
             ->once();

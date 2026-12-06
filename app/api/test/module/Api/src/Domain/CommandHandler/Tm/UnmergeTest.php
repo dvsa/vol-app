@@ -91,41 +91,43 @@ final class UnmergeTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManager']->shouldReceive('fetchById')->with(3)->once()->andReturn($mockTm);
 
-        $this->repoMap['TransportManagerApplication']->shouldReceive('disableSoftDeleteable')->twice();
+        $this->repoMap['TransportManagerApplication']->shouldReceive('disableSoftDeleteable')
+            ->with(['TransportManagerApplication'])->twice();
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchById')->with(12)->once()
             ->andReturn($mockEntity);
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchById')->with(13)->once()
             ->andReturn($mockEntity);
 
-        $this->repoMap['TransportManagerLicence']->shouldReceive('disableSoftDeleteable')->twice();
+        $this->repoMap['TransportManagerLicence']->shouldReceive('disableSoftDeleteable')
+            ->with(['TransportManagerLicence'])->twice();
         $this->repoMap['TransportManagerLicence']->shouldReceive('fetchById')->with(14)->once()
             ->andReturn($mockEntity);
         $this->repoMap['TransportManagerLicence']->shouldReceive('fetchById')->with(15)->once()
             ->andReturn($mockEntity);
 
-        $this->repoMap['Cases']->shouldReceive('disableSoftDeleteable')->twice();
+        $this->repoMap['Cases']->shouldReceive('disableSoftDeleteable')->with(['Cases'])->twice();
         $this->repoMap['Cases']->shouldReceive('fetchById')->with(16)->once()->andReturn($mockEntity);
         $this->repoMap['Cases']->shouldReceive('fetchById')->with(17)->once()->andReturn($mockEntity);
 
-        $this->repoMap['Document']->shouldReceive('disableSoftDeleteable')->twice();
+        $this->repoMap['Document']->shouldReceive('disableSoftDeleteable')->with(['Document'])->twice();
         $this->repoMap['Document']->shouldReceive('fetchById')->with(18)->once()->andReturn($mockEntity);
         $this->repoMap['Document']->shouldReceive('fetchById')->with(19)->once()->andReturn($mockEntity);
 
-        $this->repoMap['Task']->shouldReceive('disableSoftDeleteable')->times(3);
+        $this->repoMap['Task']->shouldReceive('disableSoftDeleteable')->with(['Task'])->times(3);
         $this->repoMap['Task']->shouldReceive('fetchById')->with(20)->once()->andReturn($mockEntity);
         $this->repoMap['Task']->shouldReceive('fetchById')->with(21)->once()->andReturn($mockEntity);
         $this->repoMap['Task']->shouldReceive('fetchById')->with(22)->once()
             ->andReturnNull()->andThrow(Exception\NotFoundException::class)->andReturnNull();
 
-        $this->repoMap['Note']->shouldReceive('disableSoftDeleteable')->twice();
+        $this->repoMap['Note']->shouldReceive('disableSoftDeleteable')->with(['Note'])->twice();
         $this->repoMap['Note']->shouldReceive('fetchById')->with(22)->once()->andReturn($mockEntity);
         $this->repoMap['Note']->shouldReceive('fetchById')->with(23)->once()->andReturn($mockEntity);
 
-        $this->repoMap['EventHistory']->shouldReceive('disableSoftDeleteable')->twice();
+        $this->repoMap['EventHistory']->shouldReceive('disableSoftDeleteable')->with(['EventHistory'])->twice();
         $this->repoMap['EventHistory']->shouldReceive('fetchById')->with(24)->once()->andReturn($mockEntity);
         $this->repoMap['EventHistory']->shouldReceive('fetchById')->with(25)->once()->andReturn($mockEntity);
 
-        $this->repoMap['User']->shouldReceive('disableSoftDeleteable')->twice();
+        $this->repoMap['User']->shouldReceive('disableSoftDeleteable')->with(['User'])->twice();
         $this->repoMap['User']->shouldReceive('fetchById')->with(26)->once()->andReturn($mockEntity);
         $this->repoMap['User']->shouldReceive('fetchById')->with(27)->once()->andReturn($mockEntity);
 

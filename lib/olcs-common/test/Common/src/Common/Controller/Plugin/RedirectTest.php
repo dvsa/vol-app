@@ -45,7 +45,7 @@ final class RedirectTest extends MockeryTestCase
         $mockController->shouldReceive('getRequest->isXmlHttpRequest')
             ->andReturn(false);
 
-        $this->sut->expects('getController')
+        $this->sut->expects('getController')->withNoArgs()
             ->andReturn($mockController)
             ->shouldReceive('toRoute')
             ->with($route, $params, $options, false)->once()
@@ -82,13 +82,13 @@ final class RedirectTest extends MockeryTestCase
             );
 
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
-        $mockEvent->expects('getResponse')
+        $mockEvent->expects('getResponse')->withNoArgs()
             ->andReturn($mockResponse);
 
-        $mockController->expects('getEvent')
+        $mockController->expects('getEvent')->withNoArgs()
             ->andReturn($mockEvent);
 
-        $this->sut->shouldReceive('getController')->twice()
+        $this->sut->shouldReceive('getController')->withNoArgs()->twice()
             ->andReturn($mockController);
 
         $this->assertEquals($mockResponse, $this->sut->toRouteAjax($route, $params, $options));

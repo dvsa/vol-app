@@ -29,7 +29,7 @@ final class PreviousLicencePublicationNoTest extends MockeryTestCase
 
         $publicationLink = m::mock(PublicationLink::class);
         $publicationLink->shouldReceive('getPublication->getPubType')->once()->andReturn($pubType);
-        $publicationLink->shouldReceive('getTrafficArea')->once()->andReturn($trafficArea);
+        $publicationLink->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
         $publicationLink->shouldReceive('getPublication->getPublicationNo')->once()->andReturn($currentPublicationNo);
         $publicationLink->shouldReceive('getLicence->getId')->with()->once()->andReturn(1510);
 

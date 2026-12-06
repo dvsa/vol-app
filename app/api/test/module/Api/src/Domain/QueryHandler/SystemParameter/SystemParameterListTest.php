@@ -37,7 +37,7 @@ final class SystemParameterListTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 1]);
 
         $mockSystemParameter = m::mock();
-        $mockSystemParameter->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockSystemParameter->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
         $this->repoMap['SystemParameter']
             ->shouldReceive('fetchList')

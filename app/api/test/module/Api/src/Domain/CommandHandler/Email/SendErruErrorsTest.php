@@ -75,14 +75,14 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
         $command = SendErruErrorsCmd::create(['id' => $requestFailureId]);
 
         $documentEntity = m::mock(Document::class);
-        $documentEntity->shouldReceive('getFilename')->once()->andReturn($documentFilename);
-        $documentEntity->shouldReceive('getId')->once()->andReturn($documentId);
+        $documentEntity->shouldReceive('getFilename')->withNoArgs()->once()->andReturn($documentFilename);
+        $documentEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $requestFailureEntity = m::mock(ErruRequestFailure::class);
-        $requestFailureEntity->shouldReceive('getDocument')->once()->andReturn($documentEntity);
-        $requestFailureEntity->shouldReceive('getErrors')->once()->andReturn($errorJson);
-        $requestFailureEntity->shouldReceive('getInput')->once()->andReturn($inputJson);
-        $requestFailureEntity->shouldReceive('getId')->once()->andReturn($requestFailureId);
+        $requestFailureEntity->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($documentEntity);
+        $requestFailureEntity->shouldReceive('getErrors')->withNoArgs()->once()->andReturn($errorJson);
+        $requestFailureEntity->shouldReceive('getInput')->withNoArgs()->once()->andReturn($inputJson);
+        $requestFailureEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($requestFailureId);
 
         $this->repoMap['ErruRequestFailure']
             ->shouldReceive('fetchUsingId')
@@ -136,14 +136,14 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
         $command = SendErruErrorsCmd::create(['id' => $requestFailureId]);
 
         $documentEntity = m::mock(Document::class);
-        $documentEntity->shouldReceive('getFilename')->once()->andReturn($documentFilename);
-        $documentEntity->shouldReceive('getId')->once()->andReturn($documentId);
+        $documentEntity->shouldReceive('getFilename')->withNoArgs()->once()->andReturn($documentFilename);
+        $documentEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $requestFailureEntity = m::mock(ErruRequestFailure::class);
-        $requestFailureEntity->shouldReceive('getDocument')->once()->andReturn($documentEntity);
-        $requestFailureEntity->shouldReceive('getErrors')->once()->andReturn($errorJson);
-        $requestFailureEntity->shouldReceive('getInput')->once()->andReturn([]);
-        $requestFailureEntity->shouldReceive('getId')->once()->andReturn($requestFailureId);
+        $requestFailureEntity->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($documentEntity);
+        $requestFailureEntity->shouldReceive('getErrors')->withNoArgs()->once()->andReturn($errorJson);
+        $requestFailureEntity->shouldReceive('getInput')->withNoArgs()->once()->andReturn([]);
+        $requestFailureEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($requestFailureId);
 
         $this->repoMap['ErruRequestFailure']
             ->shouldReceive('fetchUsingId')

@@ -22,7 +22,7 @@ final class GetDbValueTest extends RepositoryTestCase
         $this->sut->setEntity(Application::class);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn(['RESULTS']);
+        $qb->stubbedQuery()->expects('getSingleResult')->with(1)->andReturn(['RESULTS']);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchOneEntityByX('id', [0 => 'arg']));
 

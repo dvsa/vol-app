@@ -45,7 +45,7 @@ final class ApplicationBusinessDetailsReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetConfigFromData')]
     public function testGetConfigFromData(mixed $data, mixed $expected): void
     {
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->shouldReceive('translate')->with('review-none-added')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );

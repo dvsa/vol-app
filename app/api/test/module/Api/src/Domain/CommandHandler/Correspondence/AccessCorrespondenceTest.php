@@ -46,11 +46,11 @@ final class AccessCorrespondenceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['Correspondence']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1, 1)
             ->once()
             ->andReturn(
                 m::mock(CorrespondenceInbox::class)
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->once()
                     ->shouldReceive('setAccessed')
                     ->with('Y')

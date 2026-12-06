@@ -43,7 +43,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
-        $mockedPasswordService->shouldReceive('generatePassword')->andReturn('abcdef123456');
+        $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('abcdef123456');
 
         $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
 
@@ -82,18 +82,19 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             'permission' => UserEntity::PERMISSION_ADMIN,
         ];
 
-        $this->mockedAdapter->shouldReceive('register')->once()->byDefault();
+        $this->mockedAdapter->shouldReceive('register')
+            ->with('login_id', 'abcdef123456', 'test1@test.me')->once()->byDefault();
 
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once();
 
         $this->repoMap['User']
@@ -279,13 +280,13 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once();
 
         /** @var TeamEntity $user */
@@ -317,13 +318,13 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([m::mock(UserEntity::class)])
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once();
 
         $this->sut->handleCommand($command);
@@ -363,20 +364,20 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             'permission' => UserEntity::PERMISSION_ADMIN,
         ];
 
-        $this->mockedAdapter->shouldReceive('register')
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andThrow(ClientException::class);
 
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once();
 
         $this->repoMap['User']

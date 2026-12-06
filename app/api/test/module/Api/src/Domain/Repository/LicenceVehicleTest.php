@@ -179,7 +179,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
     public function testFetchDuplicates(bool $checkWarningSeedDate, string $expectedExtra): void
     {
         $licence = m::mock(LicenceEntity::class);
-        $licence->expects('getId')->andReturn(7);
+        $licence->expects('getId')->withNoArgs()->andReturn(7);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(['RESULTS']);
@@ -272,7 +272,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
     public function testVehicleCounts(string $method, string $expectedWhere): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn('4');
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn('4');
 
         $this->assertSame(4, $this->sut->{$method}(7));
 
@@ -322,7 +322,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
     public function testFetchForExport(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('toIterable')->andReturn(['RESULTS']);
+        $qb->stubbedQuery()->expects('toIterable')->withNoArgs()->andReturn(['RESULTS']);
 
         // The sub-select is built off the EntityManager directly.
         $this->em->expects('createQueryBuilder')->withNoArgs()->andReturn($this->newRealQb());
@@ -356,7 +356,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
         $entity = $licence;
         if ($forApplication) {
             $entity = m::mock(ApplicationEntity::class)->makePartial();
-            $entity->expects('getLicence')->andReturn($licence);
+            $entity->expects('getLicence')->withNoArgs()->andReturn($licence);
         }
 
         $this->assertCount(
@@ -430,11 +430,11 @@ final class LicenceVehicleTest extends RepositoryTestCase
         $vehicle->shouldReceive('getVehicle->getVrm')->andReturn('ABC123');
 
         $application = m::mock(ApplicationEntity::class);
-        $application->expects('getLicenceVehicles')->andReturn([$vehicle]);
+        $application->expects('getLicenceVehicles')->withNoArgs()->andReturn([$vehicle]);
         $application->shouldReceive('getLicence->getId')->andReturn(7);
 
         $statement = m::mock();
-        $statement->expects('rowCount')->andReturn(2);
+        $statement->expects('rowCount')->withNoArgs()->andReturn(2);
         $this->expectQueryWithData(
             'LicenceVehicle\MarkDuplicateVrmsForLicence',
             ['vrms' => ['ABC123'], 'licence' => 7],
@@ -448,7 +448,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
     public function testClearSpecifiedDateAndInterimApp(): void
     {
         $application = m::mock(ApplicationEntity::class);
-        $application->expects('getId')->andReturn(1);
+        $application->expects('getId')->withNoArgs()->andReturn(1);
         $application->shouldReceive('getLicence->getId')->andReturn(7);
 
         $this->expectQueryWithData(
@@ -469,7 +469,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
     public function testClearVehicleSection26(): void
     {
         $statement = m::mock();
-        $statement->expects('rowCount')->andReturn(3);
+        $statement->expects('rowCount')->withNoArgs()->andReturn(3);
         $this->expectQueryWithData(
             'LicenceVehicle\ClearVehicleSection26',
             ['licence' => 7],

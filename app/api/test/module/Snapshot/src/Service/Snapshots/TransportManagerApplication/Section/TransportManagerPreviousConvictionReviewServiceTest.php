@@ -52,7 +52,7 @@ final class TransportManagerPreviousConvictionReviewServiceTest extends MockeryT
     {
         $tma = self::createTransportManagerApplications()[$tmaKey];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->shouldReceive('translate')->with('tm-review-previous-conviction-none')
             ->andReturnUsing(
                 fn($string) => $string . '-translated'
             );

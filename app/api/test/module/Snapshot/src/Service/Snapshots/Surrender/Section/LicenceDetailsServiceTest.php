@@ -36,28 +36,28 @@ final class LicenceDetailsServiceTest extends MockeryTestCase
     public function testGetConfigFromData(): void
     {
         $organisation = m::mock(Organisation::class);
-        $organisation->expects('getName')->andReturn('OrgName');
+        $organisation->expects('getName')->withNoArgs()->andReturn('OrgName');
 
         $address = m::mock(Address::class);
-        $address->expects('getAddressLine1')->andReturn('Address Line 1');
-        $address->expects('getAddressLine2')->andReturn('Address Line 2');
-        $address->expects('getAddressLine3')->andReturn('Address Line 3');
-        $address->expects('getAddressLine4')->andReturn('Address Line 4');
-        $address->expects('getTown')->andReturn('Town');
-        $address->expects('getPostcode')->andReturn('Postcode');
-        $address->expects('getCountryCode')->andReturn(null);
+        $address->expects('getAddressLine1')->withNoArgs()->andReturn('Address Line 1');
+        $address->expects('getAddressLine2')->withNoArgs()->andReturn('Address Line 2');
+        $address->expects('getAddressLine3')->withNoArgs()->andReturn('Address Line 3');
+        $address->expects('getAddressLine4')->withNoArgs()->andReturn('Address Line 4');
+        $address->expects('getTown')->withNoArgs()->andReturn('Town');
+        $address->expects('getPostcode')->withNoArgs()->andReturn('Postcode');
+        $address->expects('getCountryCode')->withNoArgs()->andReturn(null);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->expects('getAddress')->andReturn($address);
+        $contactDetails->expects('getAddress')->withNoArgs()->andReturn($address);
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getLicNo')->andReturn('ABC12345');
-        $licence->expects('getOrganisation')->andReturn($organisation);
-        $licence->expects('getTradingName')->andReturn('Trading Name');
-        $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('ABC12345');
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('getTradingName')->withNoArgs()->andReturn('Trading Name');
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($contactDetails);
 
         $surrender = m::mock(Surrender::class);
-        $surrender->expects('getLicence')->andReturn($licence);
+        $surrender->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $markup = $this->sut->getConfigFromData($surrender);
 

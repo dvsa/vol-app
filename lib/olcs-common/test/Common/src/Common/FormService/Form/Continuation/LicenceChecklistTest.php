@@ -181,7 +181,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                     ->with('peopleCheckbox')
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getLabel')
+                            ->shouldReceive('getLabel')->withNoArgs()
                             ->andReturn('label.')
                             ->once()
                             ->shouldReceive('setLabel')
@@ -246,7 +246,7 @@ final class LicenceChecklistTest extends MockeryTestCase
             ->andReturn(m::mock()->expects('get')->with('smsNumber')->andReturn(
                 m::mock()->shouldReceive('setLabel')->with('contact-number-sms')->once()->getMock()
             )->getMock())
-            ->shouldReceive('getInputFilter')->once()
+            ->shouldReceive('getInputFilter')->withNoArgs()->once()
             ->andReturn($this->smsInputFilter())
             ->getMock();
 

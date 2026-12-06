@@ -65,8 +65,8 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $mockBusReg = m::mock(Entity\Bus\BusReg::class);
         $mockBusReg->shouldReceive('getLicence->getId')->once()->andReturn(self::LIC_ID);
         $mockBusReg->shouldReceive('getStatus->getId')->once()->andReturn('unit_StatusNotFound');
-        $mockBusReg->shouldReceive('getId')->once()->andReturn(self::BUS_REG_ID);
-        $mockBusReg->shouldReceive('isShortNoticeRefused')->once()->andReturn(false);
+        $mockBusReg->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::BUS_REG_ID);
+        $mockBusReg->shouldReceive('isShortNoticeRefused')->withNoArgs()->once()->andReturn(false);
 
         $this->repoMap['Bus']
             ->shouldReceive('fetchUsingId')->with($cmd)->once()->andReturn($mockBusReg);
@@ -86,12 +86,12 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $mockBusReg = m::mock(Entity\Bus\BusReg::class);
         $mockBusReg->shouldReceive('getLicence->getId')->once()->andReturn(self::LIC_ID);
         $mockBusReg->shouldReceive('getStatus->getId')->times(2)->andReturn($status);
-        $mockBusReg->shouldReceive('getId')->once()->andReturn(self::BUS_REG_ID);
-        $mockBusReg->shouldReceive('isShortNoticeRefused')->times(2)->andReturn($isShortNoticeRefused);
-        $mockBusReg->shouldReceive('isFromEbsr')->once()->andReturn($isFromEbsr);
+        $mockBusReg->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::BUS_REG_ID);
+        $mockBusReg->shouldReceive('isShortNoticeRefused')->withNoArgs()->times(2)->andReturn($isShortNoticeRefused);
+        $mockBusReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn($isFromEbsr);
 
         if ($isVariation !== null) {
-            $mockBusReg->shouldReceive('isVariation')->times(2)->andReturn($isVariation);
+            $mockBusReg->shouldReceive('isVariation')->withNoArgs()->times(2)->andReturn($isVariation);
         }
 
         $this->repoMap['Bus']

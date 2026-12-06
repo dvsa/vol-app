@@ -52,24 +52,24 @@ final class NotTakenUpListTest extends QueryHandlerTestCase
         $query = Qry::create(['date' => '2015-01-01']);
 
         $mockTrafficArea = m::mock(TrafficAreaEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($trafficAreaId)
             ->once()
             ->getMock();
 
         $this->repoMap['TrafficArea']
-            ->shouldReceive('fetchAll')
+            ->shouldReceive('fetchAll')->withNoArgs()
             ->andReturn([$mockTrafficArea])
             ->once();
 
         $mockApplication = m::mock()
-            ->expects('getLicence')
+            ->expects('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getTrafficArea')
+                ->shouldReceive('getTrafficArea')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($trafficAreaId)
                     ->once()
                     ->getMock()
@@ -77,16 +77,16 @@ final class NotTakenUpListTest extends QueryHandlerTestCase
                 ->once()
                 ->getMock()
             )
-            ->shouldReceive('getGrantedDate')
+            ->shouldReceive('getGrantedDate')->withNoArgs()
             ->andReturn('2014-12-01')
             ->once()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['id' => 999])
             ->getMock();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchForNtu')
+            ->shouldReceive('fetchForNtu')->withNoArgs()
             ->andReturn([$mockApplication])
             ->once();
 

@@ -37,8 +37,8 @@ final class ReopenCaseTest extends AbstractCommandHandlerTestCase
         $command = ReopenCmd::Create(['id' => $case]);
 
         $mockCase = m::mock(CasesEntity::class);
-        $mockCase->shouldReceive('reopen')->once()->andReturnSelf();
-        $mockCase->shouldReceive('getId')->once()->andReturn($case);
+        $mockCase->shouldReceive('reopen')->withNoArgs()->once()->andReturnSelf();
+        $mockCase->shouldReceive('getId')->withNoArgs()->once()->andReturn($case);
 
         $this->repoMap['Cases']
             ->shouldReceive('fetchUsingId')

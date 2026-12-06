@@ -49,7 +49,7 @@ final class StoreSubmissionSnapshotTest extends AbstractCommandHandlerTestCase
         $case->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $submission->shouldReceive('getSubmissionType->getDescription')->andReturn('DESC');
-        $submission->expects('getCase')->andReturn($case);
+        $submission->expects('getCase')->withNoArgs()->andReturn($case);
 
         $this->repoMap['Submission']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($submission);
 

@@ -42,13 +42,13 @@ final class BusinessDetailsReviewServiceTest extends MockeryTestCase
         $tradingNames = new ArrayCollection();
 
         $tradingName1 = m::mock()
-            ->shouldReceive('getName')
+            ->shouldReceive('getName')->withNoArgs()
             ->andReturn('bar1')
             ->once()
             ->getMock();
 
         $tradingName2 = m::mock()
-            ->shouldReceive('getName')
+            ->shouldReceive('getName')->withNoArgs()
             ->andReturn('bar2')
             ->once()
             ->getMock();
@@ -57,28 +57,28 @@ final class BusinessDetailsReviewServiceTest extends MockeryTestCase
         $tradingNames->add($tradingName2);
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                         ->once()
                         ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getCompanyOrLlpNo')
+                    ->shouldReceive('getCompanyOrLlpNo')->withNoArgs()
                     ->andReturn('12345678')
                     ->once()
-                    ->shouldReceive('getName')
+                    ->shouldReceive('getName')->withNoArgs()
                     ->andReturn('Foo Ltd')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getTradingNames')
+            ->shouldReceive('getTradingNames')->withNoArgs()
             ->andReturn($tradingNames)
             ->once()
             ->getMock();

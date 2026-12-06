@@ -34,11 +34,11 @@ final class SafetyTest extends QueryHandlerTestCase
         $this->mockRepo('Licence', Repository\Licence::class);
         $this->mockRepo('Workshop', Repository\Workshop::class);
 
-        $this->repoMap['Licence']->expects('getCategoryReference')
+        $this->repoMap['Licence']->expects('getCategoryReference')->with(9)
             ->andReturnUsing(
                 fn($category) => $category
             )
-            ->shouldReceive('getSubCategoryReference')->once()
+            ->shouldReceive('getSubCategoryReference')->with(190)->once()
             ->andReturnUsing(
                 fn($category) => $category
             );
@@ -52,7 +52,7 @@ final class SafetyTest extends QueryHandlerTestCase
         $licence = m::mock(BundleSerializableInterface::class);
 
         $mockSafetyDocument = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['DOCUMENT'])
             ->once()
             ->getMock();
@@ -60,13 +60,13 @@ final class SafetyTest extends QueryHandlerTestCase
         $licence->expects('canHaveTrailer')
             ->withNoArgs()
             ->andReturn($canHaveTrailer)
-            ->shouldReceive('getLicenceDocuments')
+            ->shouldReceive('getLicenceDocuments')->with(9, 190)
             ->andReturn([$mockSafetyDocument])
             ->once()
-            ->shouldReceive('getTotAuthTrailers')
+            ->shouldReceive('getTotAuthTrailers')->withNoArgs()
             ->andReturn(0)
             ->once()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();

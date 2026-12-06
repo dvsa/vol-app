@@ -69,7 +69,7 @@ final class ContinuationDetailTest extends RepositoryTestCase
     public function testFetchOngoingForLicence(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchOngoingForLicence(7));
 
@@ -139,7 +139,7 @@ final class ContinuationDetailTest extends RepositoryTestCase
         $withoutFee = $this->continuationDetailWithFee('OTHER', FeeEntity::STATUS_OUTSTANDING);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getResult')->andReturn([$withFee, $withoutFee]);
+        $qb->stubbedQuery()->expects('getResult')->with(1)->andReturn([$withFee, $withoutFee]);
 
         $result = $this->sut->fetchChecklistReminders(['B'], null, null);
 
@@ -182,7 +182,7 @@ final class ContinuationDetailTest extends RepositoryTestCase
     public function testFetchWithLicence(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchWithLicence(1));
 

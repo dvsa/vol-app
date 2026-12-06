@@ -110,14 +110,14 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testProcessWithGetRequestAndNoLoadCallback(): void
     {
-        $this->mockRequest->shouldReceive('isPost')->twice()->andReturn(false);
+        $this->mockRequest->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(false);
 
         $this->assertFalse($this->sut->process());
     }
 
     public function testProcessWithGetRequestPopulatesFileCount(): void
     {
-        $this->mockRequest->shouldReceive('isPost')->twice()->andReturn(false);
+        $this->mockRequest->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(false);
 
         $this->sut->setCountSelector('my-hidden-field');
         $this->sut->setSelector('my-files');
@@ -153,7 +153,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testProcessWithGetRequestAndNotCallableLoadCallback(): void
     {
-        $this->mockRequest->expects('isPost')->andReturn(false);
+        $this->mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
 
         $this->sut->setLoadCallback(true); // not callable... obviously
 
@@ -196,9 +196,9 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         ];
 
         $this->mockRequest
-            ->shouldReceive('isPost')->twice()->andReturn(true)
-            ->shouldReceive('getPost')->once()->andReturn($postData)
-            ->shouldReceive('getFiles')->once()->andReturn($fileData);
+            ->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true)
+            ->shouldReceive('getPost')->withNoArgs()->once()->andReturn($postData)
+            ->shouldReceive('getFiles')->withNoArgs()->once()->andReturn($fileData);
 
         $this->sut->setSelector('my-file');
         $this->sut->setUploadCallback(
@@ -252,9 +252,9 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         ];
 
         $this->mockRequest
-            ->shouldReceive('isPost')->twice()->andReturn(true)
-            ->shouldReceive('getPost')->once()->andReturn($postData)
-            ->shouldReceive('getFiles')->once()->andReturn($fileData);
+            ->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true)
+            ->shouldReceive('getPost')->withNoArgs()->once()->andReturn($postData)
+            ->shouldReceive('getFiles')->withNoArgs()->once()->andReturn($fileData);
 
         $this->mockForm
             ->shouldReceive('setMessages')
@@ -316,9 +316,9 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         ];
 
         $this->mockRequest
-            ->shouldReceive('isPost')->twice()->andReturn(true)
-            ->shouldReceive('getPost')->once()->andReturn($postData)
-            ->shouldReceive('getFiles')->once()->andReturn($fileData);
+            ->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true)
+            ->shouldReceive('getPost')->withNoArgs()->once()->andReturn($postData)
+            ->shouldReceive('getFiles')->withNoArgs()->once()->andReturn($fileData);
 
         $this->mockForm->shouldReceive('setMessages')
             ->once()
@@ -373,9 +373,9 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         ];
 
         $this->mockRequest
-            ->shouldReceive('isPost')->twice()->andReturn(true)
-            ->shouldReceive('getPost')->once()->andReturn($postData)
-            ->shouldReceive('getFiles')->once()->andReturn($fileData);
+            ->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true)
+            ->shouldReceive('getPost')->withNoArgs()->once()->andReturn($postData)
+            ->shouldReceive('getFiles')->withNoArgs()->once()->andReturn($fileData);
 
         $this->mockForm->shouldReceive('setMessages')
             ->once()
@@ -440,9 +440,9 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             ]
         ];
         $this->mockRequest
-            ->shouldReceive('isPost')->twice()->andReturn(true)
-            ->shouldReceive('getPost')->once()->andReturn($postData)
-            ->shouldReceive('getFiles')->once()->andReturn($fileData);
+            ->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true)
+            ->shouldReceive('getPost')->withNoArgs()->once()->andReturn($postData)
+            ->shouldReceive('getFiles')->withNoArgs()->once()->andReturn($fileData);
 
         $this->sut->setSelector('my-file');
         $this->sut->setUploadCallback(
@@ -484,9 +484,9 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         ];
 
         $this->mockRequest
-            ->shouldReceive('isPost')->twice()->andReturn(true)
-            ->shouldReceive('getPost')->once()->andReturn($postData)
-            ->shouldReceive('getFiles')->once()->andReturn($fileData);
+            ->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true)
+            ->shouldReceive('getPost')->withNoArgs()->once()->andReturn($postData)
+            ->shouldReceive('getFiles')->withNoArgs()->once()->andReturn($fileData);
 
         $this->mockForm
             ->shouldReceive('setMessages')
@@ -531,7 +531,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testProcessWithPostAndFileDeletions(): void
     {
-        $this->mockRequest->shouldReceive('isPost')->twice()->andReturn(true);
+        $this->mockRequest->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true);
 
         $postData = [
             'my-file' => [
@@ -544,15 +544,15 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockRequest->expects('getPost')
+        $this->mockRequest->expects('getPost')->withNoArgs()
             ->andReturn($postData);
 
         $fieldset = m::mock(ElementInterface::class);
-        $fieldset->expects('getName')
+        $fieldset->expects('getName')->withNoArgs()
             ->andReturn('file1');
 
         $listElement = m::mock(ElementInterface::class);
-        $listElement->expects('getFieldsets')
+        $listElement->expects('getFieldsets')->withNoArgs()
             ->andReturn([$fieldset])
             ->getMock()
             ->expects('remove')
@@ -574,7 +574,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         $this->sut->setCountSelector('my-hidden-field');
 
         $fileCountfield = m::mock(ElementInterface::class)
-            ->expects('getValue')->andReturn('3')
+            ->expects('getValue')->withNoArgs()->andReturn('3')
             ->shouldReceive('setValue')->with(2)->once()
             ->getMock();
 
@@ -593,7 +593,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testProcessWithPostAndFileDeletionsWithNoDeletionsToDelete(): void
     {
-        $this->mockRequest->shouldReceive('isPost')->twice()->andReturn(true);
+        $this->mockRequest->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true);
 
         $postData = [
             'my-file' => [
@@ -606,11 +606,11 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockRequest->expects('getPost')
+        $this->mockRequest->expects('getPost')->withNoArgs()
             ->andReturn($postData);
 
         $listElement = m::mock('\stdClass');
-        $listElement->expects('getFieldsets')
+        $listElement->expects('getFieldsets')->withNoArgs()
             ->andReturn([]);
 
         $element = m::mock(ElementInterface::class);
@@ -624,20 +624,20 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             }
         );
 
-        $this->mockForm->expects('get')->andReturn($element);
+        $this->mockForm->expects('get')->with('my-file')->andReturn($element);
 
         $this->assertEquals(false, $this->sut->process());
     }
 
     public function testProcessWithPostAndFileDeletionsWithNoList(): void
     {
-        $this->mockRequest->shouldReceive('isPost')->twice()->andReturn(true);
+        $this->mockRequest->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true);
 
         $postData = [
             'my-file' => []
         ];
 
-        $this->mockRequest->expects('getPost')
+        $this->mockRequest->expects('getPost')->withNoArgs()
             ->andReturn($postData);
 
         $this->sut->setSelector('my-file');
@@ -655,9 +655,9 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
     public function testProcessWithEmptyPostAndFiles(): void
     {
         $this->mockRequest
-            ->shouldReceive('isPost')->twice()->andReturn(true)
-            ->shouldReceive('getPost')->once()->andReturn([])
-            ->shouldReceive('getFiles')->once()->andReturn(null);
+            ->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true)
+            ->shouldReceive('getPost')->withNoArgs()->once()->andReturn([])
+            ->shouldReceive('getFiles')->withNoArgs()->once()->andReturn(null);
 
         $this->mockForm
             ->shouldReceive('setMessages')

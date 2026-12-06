@@ -386,10 +386,10 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
 
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->shouldReceive('handleQuery')->once()->andReturn($mockQryResult);
-        $mockQryResult->shouldReceive('isEmpty')->once()->andReturn(false);
+        $mockQryResult->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
-        $mockQryResult->shouldReceive('getObject')->once()->andReturn($resultObj);
-        $resultObj->shouldReceive('getParamValue')->once()->andReturn('im-an-address@email.com');
+        $mockQryResult->shouldReceive('getObject')->withNoArgs()->once()->andReturn($resultObj);
+        $resultObj->shouldReceive('getParamValue')->withNoArgs()->once()->andReturn('im-an-address@email.com');
 
         $result = new Result();
         $data = [
@@ -450,10 +450,10 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
 
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->expects('handleQuery')->andReturn($mockQryResult);
-        $mockQryResult->expects('isEmpty')->andReturn(false);
+        $mockQryResult->expects('isEmpty')->withNoArgs()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
-        $mockQryResult->expects('getObject')->andReturn($resultObj);
-        $resultObj->expects('getParamValue')->andReturn('im-an-address@email.com');
+        $mockQryResult->expects('getObject')->withNoArgs()->andReturn($resultObj);
+        $resultObj->expects('getParamValue')->withNoArgs()->andReturn('im-an-address@email.com');
 
         $this->expectedSideEffect(SendEmail::class, [
             'to' => 'im-an-address@email.com',
@@ -669,10 +669,10 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
 
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->shouldReceive('handleQuery')->once()->andReturn($mockQryResult);
-        $mockQryResult->shouldReceive('isEmpty')->once()->andReturn(false);
+        $mockQryResult->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
-        $mockQryResult->shouldReceive('getObject')->once()->andReturn($resultObj);
-        $resultObj->shouldReceive('getParamValue')->once()->andReturn('im-another-address@email.com');
+        $mockQryResult->shouldReceive('getObject')->withNoArgs()->once()->andReturn($resultObj);
+        $resultObj->shouldReceive('getParamValue')->withNoArgs()->once()->andReturn('im-another-address@email.com');
 
         $result = $this->sut->handleCommand($command);
 
@@ -718,7 +718,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
     {
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->shouldReceive('handleQuery')->once()->andReturn($mockQryResult);
-        $mockQryResult->shouldReceive('isEmpty')->once()->andReturn(true);
+        $mockQryResult->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);
 
         $inspectionRequestId = 189781;
         $inspectionRequest = [

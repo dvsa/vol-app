@@ -30,7 +30,7 @@ final class GetListTest extends QueryHandlerTestCase
         $query = Query::create(['sort' => 'displayOrder', 'order' => 'ASC']);
 
         $letterIssueTypeEntity = m::mock(LetterIssueTypeEntity::class);
-        $letterIssueTypeEntity->shouldReceive('serialize')->once()->andReturn([
+        $letterIssueTypeEntity->shouldReceive('serialize')->with([])->once()->andReturn([
             'id' => 1,
             'name' => 'Adverts',
             'code' => 'AD',

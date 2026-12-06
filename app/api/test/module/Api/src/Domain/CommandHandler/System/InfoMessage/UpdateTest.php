@@ -55,7 +55,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with(true)->once()
             ->andReturnSelf()
             //
-            ->shouldReceive('getId')->once()->andReturn($id)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn($id)
             ->getMock();
 
         $this->repoMap['SystemInfoMessage']

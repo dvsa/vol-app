@@ -141,7 +141,7 @@ final class UserTest extends RepositoryTestCase
     public function testFetchForTma(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchForTma(1));
 
@@ -161,7 +161,7 @@ final class UserTest extends RepositoryTestCase
     public function testFetchIdentity(string $method, mixed $value, string $column, string $parameter): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->{$method}($value));
 
@@ -238,7 +238,7 @@ final class UserTest extends RepositoryTestCase
     public function testUserCounts(string $method, mixed $arg, string $expectedDql, string $parameter): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn('result');
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn('result');
 
         $this->assertSame('result', $this->sut->{$method}($arg));
 
@@ -291,7 +291,7 @@ final class UserTest extends RepositoryTestCase
         $this->expectSoftDeleteableToggled();
 
         $this->sut->shouldReceive('fetchByLoginId')->times(3)->andReturn([m::mock(UserEntity::class)])
-            ->shouldReceive('fetchByLoginId')->once()->andReturn([]);
+            ->shouldReceive('fetchByLoginId')->with('unitLogin-D')->once()->andReturn([]);
 
         $suffix = fn($base, $idx) => $base . '-' . chr(65 + $idx);
 
@@ -303,10 +303,10 @@ final class UserTest extends RepositoryTestCase
         $team = m::mock(Entity\User\Team::class);
         $role = m::mock(RoleEntity::class);
 
-        $this->em->expects('getReference')->andReturn($team);
+        $this->em->expects('getReference')->with(\Dvsa\Olcs\Api\Entity\User\Team::class, 1)->andReturn($team);
 
         $roleRepo = m::mock();
-        $roleRepo->expects('fetchOneByRole')->andReturn($role);
+        $roleRepo->expects('fetchOneByRole')->with('r1')->andReturn($role);
 
         $serviceManager = m::mock(\Dvsa\Olcs\Api\Domain\RepositoryServiceManager::class);
         $serviceManager->expects('get')->with('Role')->andReturn($roleRepo);

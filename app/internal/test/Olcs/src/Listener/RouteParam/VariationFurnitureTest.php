@@ -74,7 +74,7 @@ final class VariationFurnitureTest extends TestCase
         $event = new Event(null, $routeParam);
 
         $response = m::mock();
-        $response->expects('isOk')->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
 
         $this->mockQuerySender->shouldReceive('send')->once()
             ->with(m::type(VariationQry::class))
@@ -160,8 +160,8 @@ final class VariationFurnitureTest extends TestCase
         ];
 
         $response = m::mock();
-        $response->expects('isOk')->andReturn(true);
-        $response->expects('getResult')->andReturn($data);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($data);
 
         $this->mockQuerySender->shouldReceive('send')->once()
             ->with(m::type(VariationQry::class))

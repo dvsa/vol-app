@@ -98,9 +98,9 @@ final class ConversationsControllerTest extends TestCase
                                     );
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->expects('isOk')
+        $mockResponse->expects('isOk')->withNoArgs()
                      ->andReturn(true);
-        $mockResponse->expects('getResult')
+        $mockResponse->expects('getResult')->withNoArgs()
                      ->andReturn(
                          [
                              'extra' => [
@@ -156,7 +156,7 @@ final class ConversationsControllerTest extends TestCase
                 ->once()
                 ->with('conversations');
 
-        $this->sut->shouldReceive('params')
+        $this->sut->shouldReceive('params')->withNoArgs()
                   ->andReturn($this->mockParams);
         $this->sut->shouldReceive('plugin')
                   ->with('handleQuery')
@@ -220,7 +220,7 @@ final class ConversationsControllerTest extends TestCase
                 ->with('conversations')
                 ->andReturn('/back/route');
 
-        $this->mockUser->shouldReceive('getUserData')
+        $this->mockUser->shouldReceive('getUserData')->withNoArgs()
                        ->once()
                        ->andReturn(
                            [
@@ -277,18 +277,18 @@ final class ConversationsControllerTest extends TestCase
                        ->with([]);
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->shouldReceive('isPost')->withNoArgs()
                     ->once()
                     ->andReturn(true);
-        $mockRequest->shouldReceive('getPost')
+        $mockRequest->shouldReceive('getPost')->withNoArgs()
                     ->once()
                     ->andReturn([]);
 
-        $this->sut->shouldReceive('getRequest')
+        $this->sut->shouldReceive('getRequest')->withNoArgs()
                   ->twice()
                   ->andReturn($mockRequest);
 
-        $this->mockForm->shouldReceive('isValid')
+        $this->mockForm->shouldReceive('isValid')->withNoArgs()
                        ->once()
                        ->andReturn(false);
 
@@ -335,7 +335,7 @@ final class ConversationsControllerTest extends TestCase
         $mockUrl = m::mock(Url::class);
         $mockUrl->shouldReceive('fromRoute')->once()->with('conversations')->andReturn('/back/route');
 
-        $this->mockUser->shouldReceive('getUserData')
+        $this->mockUser->shouldReceive('getUserData')->withNoArgs()
                        ->once()
                        ->andReturn([
                            'organisationUsers' => [
@@ -435,7 +435,7 @@ final class ConversationsControllerTest extends TestCase
     public function testReply(): void
     {
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->shouldReceive('isPost')->withNoArgs()
                     ->once()
                     ->andReturn(true);
         $mockRequest->shouldReceive('getPost')
@@ -464,12 +464,12 @@ final class ConversationsControllerTest extends TestCase
                          ->withNoArgs()
                          ->andReturn(['a' => 'b']);
 
-        $this->sut->shouldReceive('getRequest')
+        $this->sut->shouldReceive('getRequest')->withNoArgs()
                   ->times(5)
                   ->andReturn($mockRequest);
 
         $mockCommandReturn = m::mock(Response::class);
-        $mockCommandReturn->shouldReceive('isOk')
+        $mockCommandReturn->shouldReceive('isOk')->withNoArgs()
                           ->once()
                           ->andReturn(true);
 
@@ -491,7 +491,7 @@ final class ConversationsControllerTest extends TestCase
         $mockFormElement->shouldReceive('setValue')
                         ->once()
                         ->with('1');
-        $mockFormElement->shouldReceive('getValue')
+        $mockFormElement->shouldReceive('getValue')->withNoArgs()
                         ->once()
                         ->andReturn('abc');
 
@@ -543,7 +543,7 @@ final class ConversationsControllerTest extends TestCase
             ->andReturn($this->mockUploadHelper);
 
         $this->mockUploadHelper
-            ->shouldReceive('setSelector')
+            ->shouldReceive('setSelector')->with('form-actions->file')
             ->once()
             ->andReturn($this->mockUploadHelper);
 
@@ -573,7 +573,7 @@ final class ConversationsControllerTest extends TestCase
             ->never();
 
         $this->mockUploadHelper
-            ->shouldReceive('process')
+            ->shouldReceive('process')->withNoArgs()
             ->once()
             ->andReturn(false);
 
@@ -582,7 +582,7 @@ final class ConversationsControllerTest extends TestCase
                   ->with('redirect')
                   ->andReturn($mockRedirect);
 
-        $this->mockUser->shouldReceive('getUserData')
+        $this->mockUser->shouldReceive('getUserData')->withNoArgs()
                        ->once()
                        ->andReturn(
                            [

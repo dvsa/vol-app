@@ -47,7 +47,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpPermitWindow);
 
-        $irhpPermitWindow->shouldReceive('canBeDeleted')->once()->andReturn(true);
+        $irhpPermitWindow->shouldReceive('canBeDeleted')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['IrhpPermitWindow']
             ->expects('delete')
@@ -83,7 +83,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpPermitWindow);
 
-        $irhpPermitWindow->shouldReceive('canBeDeleted')->once()->andReturn(false);
+        $irhpPermitWindow->shouldReceive('canBeDeleted')->withNoArgs()->once()->andReturn(false);
 
         $this->repoMap['IrhpPermitWindow']
             ->shouldReceive('delete')
@@ -109,7 +109,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpPermitWindow);
 
-        $irhpPermitWindow->shouldReceive('canBeDeleted')->once()->andReturn(true);
+        $irhpPermitWindow->shouldReceive('canBeDeleted')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['IrhpPermitWindow']
             ->expects('delete')

@@ -45,11 +45,11 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => $licenceId]);
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->expects('getActiveCommunityLicences')->andReturn(new ArrayCollection(['one']));
-        $licence->expects('getActiveVariations')->andReturn(new ArrayCollection(['one']));
+        $licence->expects('getActiveCommunityLicences')->withNoArgs()->andReturn(new ArrayCollection(['one']));
+        $licence->expects('getActiveVariations')->withNoArgs()->andReturn(new ArrayCollection(['one']));
         $licence->expects('getOngoingIrhpApplications')->withNoArgs()->andReturn(new ArrayCollection(['one']));
         $licence->expects('hasValidCertificateOfRoadworthinessApplications')->withNoArgs()->andReturnTrue();
-        $licence->expects('serialize')->andReturn(['foo' => 'bar']);
+        $licence->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
@@ -93,11 +93,11 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => $licenceId]);
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->expects('getActiveCommunityLicences')->andReturn(new ArrayCollection([]));
-        $licence->expects('getActiveVariations')->andReturn(new ArrayCollection([]));
+        $licence->expects('getActiveCommunityLicences')->withNoArgs()->andReturn(new ArrayCollection([]));
+        $licence->expects('getActiveVariations')->withNoArgs()->andReturn(new ArrayCollection([]));
         $licence->expects('getOngoingIrhpApplications')->withNoArgs()->andReturn(new ArrayCollection([]));
         $licence->expects('hasValidCertificateOfRoadworthinessApplications')->withNoArgs()->andReturnFalse();
-        $licence->expects('serialize')->andReturn(['foo' => 'bar']);
+        $licence->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)

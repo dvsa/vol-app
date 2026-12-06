@@ -107,10 +107,10 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')->once()
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn($results)
             ->getMock();
 
@@ -128,7 +128,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();

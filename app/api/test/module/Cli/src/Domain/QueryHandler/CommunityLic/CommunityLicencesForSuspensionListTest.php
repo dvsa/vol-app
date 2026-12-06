@@ -32,7 +32,7 @@ final class CommunityLicencesForSuspensionListTest extends QueryHandlerTestCase
         $query = Qry::create(['date' => $now]);
 
         $mockComLic = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn('result')
             ->getMock();

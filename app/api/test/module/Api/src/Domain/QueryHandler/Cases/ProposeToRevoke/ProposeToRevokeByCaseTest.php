@@ -51,7 +51,7 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
             ->andReturn($proposeToRevokeEntity);
 
         $proposeToRevokeEntity
-            ->expects('getSlaTargetDates')
+            ->expects('getSlaTargetDates')->withNoArgs()
             ->andReturn(
                 [
                     $this->createSlaTargetDate('dummySlaProperty1', 'DUMMY-SLA-VAL-1'),
@@ -122,7 +122,7 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
     {
         $mock = m::mock(SlaTargetDate::class);
         $mock->shouldReceive('getSla->getField')->andReturn($name);
-        $mock->expects('getTargetDate')->andReturn($targetDate);
+        $mock->expects('getTargetDate')->withNoArgs()->andReturn($targetDate);
         return $mock;
     }
 }

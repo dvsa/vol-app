@@ -43,7 +43,7 @@ final class OperatorLicenceReviewServiceTest extends MockeryTestCase
 
         $mockEntity->shouldReceive('getLicenceDocumentStatus->getDescription')->andReturn($args['licDocDescription']);
         $mockEntity->shouldReceive('getLicenceDocumentStatus->getId')->andReturn($args['licDocStatus']);
-        $mockEntity->shouldReceive('getLicenceDocumentInfo')->andReturn($args['licDocInfo']);
+        $mockEntity->shouldReceive('getLicenceDocumentInfo')->withNoArgs()->andReturn($args['licDocInfo']);
         $mockEntity->shouldReceive('getLicence->getLicenceType->getId')->andReturn($args['licType']);
 
         $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));

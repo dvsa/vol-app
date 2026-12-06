@@ -43,7 +43,7 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $this->irhpApplication->expects('getFirstIrhpPermitApplication')
+        $this->irhpApplication->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
 
         $this->apggCandidatePermitFactory = m::mock(ApggCandidatePermitFactory::class);

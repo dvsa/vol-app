@@ -133,9 +133,9 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $tasks = [
-            m::mock(TaskEntity::class)->makePartial()->expects('getIsClosed')
+            m::mock(TaskEntity::class)->makePartial()->expects('getIsClosed')->withNoArgs()
                 ->andReturn('N')->shouldReceive('setIsClosed')->with('Y')->once()->getMock(),
-            m::mock(TaskEntity::class)->makePartial()->expects('getIsClosed')
+            m::mock(TaskEntity::class)->makePartial()->expects('getIsClosed')->withNoArgs()
                 ->andReturn('Y')->getMock()
         ];
 

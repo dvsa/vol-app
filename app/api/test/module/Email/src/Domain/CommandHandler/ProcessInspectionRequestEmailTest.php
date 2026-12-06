@@ -76,7 +76,7 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
 
         $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
 
-        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')
+        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn($emails);
 
@@ -110,7 +110,7 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
 
         $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
 
-        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')
+        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn($emails);
 
@@ -131,7 +131,7 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
 
         $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
 
-        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')
+        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn($emails);
 
@@ -152,7 +152,7 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
 
         $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
 
-        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')
+        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn($emails);
 
@@ -166,7 +166,7 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
 
         $this->mockedSmServices['ImapService']->shouldReceive('connect')->once()->with('inspection_request');
 
-        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')
+        $this->mockedSmServices['ImapService']->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn($emails);
 

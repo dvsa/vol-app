@@ -41,11 +41,11 @@ final class FeeCreatorTest extends MockeryTestCase
         $outstandingIssueFee2Id = 78;
 
         $outstandingIssueFee1 = m::mock(FeeEntity::class);
-        $outstandingIssueFee1->expects('getId')
+        $outstandingIssueFee1->expects('getId')->withNoArgs()
             ->andReturn($outstandingIssueFee1Id);
 
         $outstandingIssueFee2 = m::mock(FeeEntity::class);
-        $outstandingIssueFee2->expects('getId')
+        $outstandingIssueFee2->expects('getId')->withNoArgs()
             ->andReturn($outstandingIssueFee2Id);
 
         $outstandingIssueFees = [
@@ -54,11 +54,11 @@ final class FeeCreatorTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->expects('getId')
+        $irhpApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getLicence->getId')
             ->andReturn($licenceId);
-        $irhpApplication->expects('getOutstandingIrfoPermitFees')
+        $irhpApplication->expects('getOutstandingIrfoPermitFees')->withNoArgs()
             ->andReturn($outstandingIssueFees);
 
         $currentDateTime = m::mock(DateTime::class);
@@ -67,9 +67,9 @@ final class FeeCreatorTest extends MockeryTestCase
             ->andReturn($currentDateFormatted);
 
         $feeType = m::mock(FeeTypeEntity::class);
-        $feeType->expects('getId')
+        $feeType->expects('getId')->withNoArgs()
             ->andReturn($feeTypeId);
-        $feeType->expects('getDescription')
+        $feeType->expects('getDescription')->withNoArgs()
             ->andReturn($feeTypeDescription);
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
@@ -117,7 +117,7 @@ final class FeeCreatorTest extends MockeryTestCase
             ->once();
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
-        $currentDateTimeFactory->expects('create')
+        $currentDateTimeFactory->expects('create')->withNoArgs()
             ->andReturn($currentDateTime);
 
         $feeCreator = new FeeCreator(

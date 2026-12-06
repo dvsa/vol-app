@@ -45,13 +45,13 @@ final class ByApplicationToOrganisationTest extends QueryHandlerTestCase
         $mockLicence = m::mock(LicenceEntity::class);
 
         $mockOrganisation = m::mock(OrganisationEntity::class);
-        $mockOrganisation->shouldReceive('getId')->once()->andReturn(1);
+        $mockOrganisation->shouldReceive('getId')->withNoArgs()->once()->andReturn(1);
 
         $this->repoMap[Repository\Application::class]->expects('fetchWithLicence')
             ->with(1)
             ->andReturn($mockApplication);
-        $mockApplication->expects('getLicence')->andReturn($mockLicence);
-        $mockLicence->expects('getOrganisation')->andReturn($mockOrganisation);
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
+        $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($mockOrganisation);
 
         $this->queryHandler->shouldReceive('handleQuery')->with(m::on(
             function ($argument) {

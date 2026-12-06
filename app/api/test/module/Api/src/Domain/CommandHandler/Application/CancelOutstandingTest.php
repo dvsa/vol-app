@@ -40,15 +40,15 @@ final class CancelOutstandingTest extends AbstractCommandHandlerTestCase
         $this->references = [
             FeeEntity::class => [
                 23 => m::mock(FeeEntity::class)
-                    ->expects('isFullyOutstanding')
+                    ->expects('isFullyOutstanding')->withNoArgs()
                     ->andReturn(true)
                     ->getMock(),
                 24 => m::mock(FeeEntity::class)
-                    ->expects('isFullyOutstanding')
+                    ->expects('isFullyOutstanding')->withNoArgs()
                     ->andReturn(true)
                     ->getMock(),
                 25 => m::mock(FeeEntity::class)
-                    ->expects('isFullyOutstanding')
+                    ->expects('isFullyOutstanding')->withNoArgs()
                     ->andReturn(false)
                     ->getMock(),
             ]

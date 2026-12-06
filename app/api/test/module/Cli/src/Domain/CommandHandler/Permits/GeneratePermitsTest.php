@@ -71,11 +71,11 @@ final class GeneratePermitsTest extends AbstractCommandHandlerTestCase
         $command = GeneratePermits::create($cmdData);
 
         $this->mockTransationMngr
-            ->shouldReceive('beginTransaction')
+            ->shouldReceive('beginTransaction')->withNoArgs()
             ->times(2)
-            ->shouldReceive('commit')
+            ->shouldReceive('commit')->withNoArgs()
             ->once()
-            ->shouldReceive('rollback')
+            ->shouldReceive('rollback')->withNoArgs()
             ->once();
 
         $this->expectedSideEffect(
@@ -151,11 +151,11 @@ final class GeneratePermitsTest extends AbstractCommandHandlerTestCase
         $command = GeneratePermits::create($cmdData);
 
         $this->mockTransationMngr
-            ->shouldReceive('beginTransaction')
+            ->shouldReceive('beginTransaction')->withNoArgs()
             ->times(2)
-            ->shouldReceive('commit')
+            ->shouldReceive('commit')->withNoArgs()
             ->once()
-            ->shouldReceive('rollback')
+            ->shouldReceive('rollback')->withNoArgs()
             ->once();
 
         $this->expectedSideEffect(
@@ -219,11 +219,11 @@ final class GeneratePermitsTest extends AbstractCommandHandlerTestCase
         $command = GeneratePermits::create($cmdData);
 
         $this->mockTransationMngr
-            ->shouldReceive('beginTransaction')
+            ->shouldReceive('beginTransaction')->withNoArgs()
             ->times(2)
-            ->shouldReceive('commit')
+            ->shouldReceive('commit')->withNoArgs()
             ->once()
-            ->shouldReceive('rollback')
+            ->shouldReceive('rollback')->withNoArgs()
             ->once();
 
         $this->expectedSideEffect(
@@ -294,9 +294,9 @@ final class GeneratePermitsTest extends AbstractCommandHandlerTestCase
         $command = GeneratePermits::create($cmdData);
 
         $this->mockTransationMngr
-            ->shouldReceive('beginTransaction')
+            ->shouldReceive('beginTransaction')->withNoArgs()
             ->once()
-            ->shouldReceive('commit')
+            ->shouldReceive('commit')->withNoArgs()
             ->once()
             ->shouldReceive('rollback')
             ->never();
@@ -405,9 +405,9 @@ final class GeneratePermitsTest extends AbstractCommandHandlerTestCase
         $command = GeneratePermits::create($cmdData);
 
         $this->mockTransationMngr
-            ->shouldReceive('beginTransaction')
+            ->shouldReceive('beginTransaction')->withNoArgs()
             ->once()
-            ->shouldReceive('commit')
+            ->shouldReceive('commit')->withNoArgs()
             ->once()
             ->shouldReceive('rollback')
             ->never();
@@ -484,9 +484,9 @@ final class GeneratePermitsTest extends AbstractCommandHandlerTestCase
         $command = GeneratePermits::create($cmdData);
 
         $this->mockTransationMngr
-            ->shouldReceive('beginTransaction')
+            ->shouldReceive('beginTransaction')->withNoArgs()
             ->once()
-            ->shouldReceive('commit')
+            ->shouldReceive('commit')->withNoArgs()
             ->once()
             ->shouldReceive('rollback')
             ->never();
