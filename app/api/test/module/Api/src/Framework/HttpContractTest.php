@@ -6,24 +6,21 @@ namespace Dvsa\OlcsTest\Api\Framework;
 
 use Doctrine\ORM\OptimisticLockException;
 use Dvsa\Contracts\Auth\Exceptions\InvalidTokenException;
-use Dvsa\Contracts\Auth\OAuthClientInterface;
 use Dvsa\Olcs\Api\Domain\Command\Result;
-use Dvsa\Olcs\Api\Domain\CommandHandlerManager;
 use Dvsa\Olcs\Api\Domain\Exception\ForbiddenException;
 use Dvsa\Olcs\Api\Domain\Exception\NotFoundException;
 use Dvsa\Olcs\Api\Domain\Exception\NotReadyException;
 use Dvsa\Olcs\Api\Domain\Exception\RestResponseException;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Domain\Exception\VersionConflictException;
-use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
-use Dvsa\Olcs\Api\Domain\Repository\User as UserRepository;
-use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
-use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\Olcs\Db\Service\Search\Search;
 use Dvsa\Olcs\Transfer\Command\Cases\PresidingTc\Create as CreatePresidingTc;
 use Dvsa\Olcs\Transfer\Command\Cases\PresidingTc\Delete as DeletePresidingTc;
 use Dvsa\Olcs\Transfer\Command\Cases\PresidingTc\Update as UpdatePresidingTc;
 use Dvsa\Olcs\Transfer\Command\Cases\Si\ComplianceEpisode;
+use Dvsa\Olcs\Transfer\Command\ConditionUndertaking\DeleteList as DeleteConditionUndertakingList;
+use Dvsa\Olcs\Transfer\Command\Irfo\RenewIrfoPsvAuth;
+use Dvsa\Olcs\Transfer\Query\Bus\RegistrationHistoryList;
 use Dvsa\Olcs\Transfer\Query\Cases\PresidingTc\GetList as PresidingTcList;
 use Dvsa\Olcs\Transfer\Query\Licence\Licence;
 use Dvsa\OlcsTest\Api\Framework\Support\FrameworkTestCase;
@@ -32,11 +29,12 @@ use Dvsa\OlcsTest\Api\Framework\Support\HttpKernel;
 use Dvsa\OlcsTest\Api\Framework\Support\JsonSnapshot;
 use Dvsa\OlcsTest\Api\Framework\Support\LegacyJsonResult;
 use Dvsa\OlcsTest\Api\Framework\Support\MvcHttpKernel;
+use Dvsa\OlcsTest\Api\Framework\Support\StandIns;
 use Firebase\JWT\ExpiredException;
 use GuzzleHttp\Psr7\ServerRequest;
-use Laminas\Http\Response\Stream;
+use GuzzleHttp\Psr7\UploadedFile;
+use GuzzleHttp\Psr7\Utils;
 use Laminas\ServiceManager\ServiceManager;
-use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Monolog\LogRecord;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -62,6 +60,7 @@ final class HttpContractTest extends FrameworkTestCase
     private const string SNAPSHOT_DIR = __DIR__ . '/snapshots/http';
     private const string UPDATE_COMMAND = 'UPDATE_SNAPSHOTS=1 vendor/bin/phpunit --filter HttpContractTest';
     private const string HOST = 'http://olcs-backend';
+    private const string SCAN_FIXTURE = __DIR__ . '/fixtures/scan.pdf';
 
     /**
      * What Common\Service\Cqrs\RequestFactory puts on every frontend request
@@ -71,13 +70,6 @@ final class HttpContractTest extends FrameworkTestCase
         'Content-Type' => 'application/json',
         'X-Correlation-Id' => 'framework-test-correlation-id',
     ];
-
-    /**
-     * Shaped only as the api checks before decoding (`Bearer x.y.z`); the decoding itself is mocked. Not
-     * base64 JSON, so it reads as a placeholder to people and to secret scanning: this repository is
-     * public, and a JWT-shaped test value raises a GitHub secret scanning alert.
-     */
-    private const string TOKEN = 'framework-test.not-a-real.token';
 
     #[DataProvider('cases')]
     public function testResponseMatchesSnapshot(ServerRequestInterface $request, ?\Closure $configure): void
@@ -124,10 +116,10 @@ final class HttpContractTest extends FrameworkTestCase
         $licence = self::get('/api/licence/101/?dto=' . urlencode(Licence::class));
         $list = self::get('/api/presiding-tc/?dto=' . urlencode(PresidingTcList::class) . '&sort=id&order=ASC');
 
-        yield 'query single result' => [$licence, self::query(Licence::class, ['id' => 101, 'licNo' => 'OB1234567'])];
+        yield 'query single result' => [$licence, StandIns::query(Licence::class, ['id' => 101, 'licNo' => 'OB1234567'])];
 
         // The exact bytes of the JSON encoding: slashes, HTML characters, quotes, non-ASCII, empty array vs object
-        yield 'query result encoding' => [$licence, self::query(Licence::class, [
+        yield 'query result encoding' => [$licence, StandIns::query(Licence::class, [
             'text' => "Café <b>&'\"/\\ ✓",
             'emptyList' => [],
             'emptyObject' => new \stdClass(),
@@ -136,40 +128,48 @@ final class HttpContractTest extends FrameworkTestCase
             'nested' => ['a' => [1, 2]],
         ])];
 
-        yield 'query legacy JsonSerializable result' => [$licence, self::query(Licence::class, new LegacyJsonResult())];
+        yield 'query legacy JsonSerializable result' => [$licence, StandIns::query(Licence::class, new LegacyJsonResult())];
 
-        yield 'query list result' => [$list, self::query(PresidingTcList::class, [
+        yield 'query list result' => [$list, StandIns::query(PresidingTcList::class, [
             'result' => [['id' => 1], ['id' => 2]],
             'count' => 2,
             'count-unfiltered' => 5,
             'extraKey' => 'carried in extra',
         ])];
 
-        yield 'query list result without counts' => [$list, self::query(PresidingTcList::class, ['result' => [['id' => 1]]])];
+        yield 'query list result without counts' => [$list, StandIns::query(PresidingTcList::class, ['result' => [['id' => 1]]])];
 
         // A list query that returns something without 'result' is answered as a single result
-        yield 'query list answered as single result' => [$list, self::query(PresidingTcList::class, ['id' => 7])];
+        yield 'query list answered as single result' => [$list, StandIns::query(PresidingTcList::class, ['id' => 7])];
 
-        yield 'query stream from a list query' => [$list, self::query(PresidingTcList::class, self::stream())];
-        yield 'query stream from a single query' => [$licence, self::query(Licence::class, self::stream())];
+        yield 'query stream from a list query' => [$list, StandIns::query(PresidingTcList::class, StandIns::stream())];
+        yield 'query stream from a single query' => [$licence, StandIns::query(Licence::class, StandIns::stream())];
 
-        yield 'query not found' => [$licence, self::query(Licence::class, new NotFoundException())];
-        yield 'query not ready' => [$licence, self::query(Licence::class, (new NotReadyException('Busy'))->setRetryAfter(30))];
-        yield 'query forbidden' => [$licence, self::query(Licence::class, new ForbiddenException())];
-        yield 'query domain exception' => [$licence, self::query(Licence::class, new ValidationException(['field' => ['ERR_X' => 'Is wrong']]))];
-        yield 'query rest response exception' => [$licence, self::query(Licence::class, new RestResponseException('Teapot', 418))];
-        yield 'query unexpected exception' => [$licence, self::query(Licence::class, new \RuntimeException('Something broke'))];
+        yield 'query not found' => [$licence, StandIns::query(Licence::class, new NotFoundException())];
+        yield 'query not ready' => [$licence, StandIns::query(Licence::class, (new NotReadyException('Busy'))->setRetryAfter(30))];
+        yield 'query forbidden' => [$licence, StandIns::query(Licence::class, new ForbiddenException())];
+        yield 'query domain exception' => [$licence, StandIns::query(Licence::class, new ValidationException(['field' => ['ERR_X' => 'Is wrong']]))];
+        yield 'query rest response exception' => [$licence, StandIns::query(Licence::class, new RestResponseException('Teapot', 418))];
+        yield 'query unexpected exception' => [$licence, StandIns::query(Licence::class, new \RuntimeException('Something broke'))];
 
         // Not an \Exception, so GenericController does not catch it: laminas-mvc's dispatch-error handling does
-        yield 'query unexpected error' => [$licence, self::query(Licence::class, new \TypeError('Something broke harder'))];
+        yield 'query unexpected error' => [$licence, StandIns::query(Licence::class, new \TypeError('Something broke harder'))];
 
-        yield 'query list not found' => [$list, self::query(PresidingTcList::class, new NotFoundException())];
-        yield 'query list forbidden' => [$list, self::query(PresidingTcList::class, new ForbiddenException())];
-        yield 'query list unexpected exception' => [$list, self::query(PresidingTcList::class, new \RuntimeException('List broke'))];
+        yield 'query list not found' => [$list, StandIns::query(PresidingTcList::class, new NotFoundException())];
+        yield 'query list forbidden' => [$list, StandIns::query(PresidingTcList::class, new ForbiddenException())];
+        yield 'query list unexpected exception' => [$list, StandIns::query(PresidingTcList::class, new \RuntimeException('List broke'))];
+
+        // With no id in the route, laminas-mvc takes the id from the query string and calls get(), not getList(),
+        // so the list comes back unreshaped. The frontends send ?id= to 29 routes whose query has an id.
+        yield 'query list with an id in the query string' => [
+            self::get('/api/bus/registration-history-list/?id=101&sort=id&order=ASC&dto=' . urlencode(RegistrationHistoryList::class)),
+            StandIns::query(RegistrationHistoryList::class, ['result' => [['id' => 1], ['id' => 2]], 'count' => 2]),
+        ];
     }
 
     /**
-     * GenericController::create(), update() and delete()
+     * GenericController::create(), update(), delete(), and replaceList() and deleteList() for a PUT or DELETE
+     * whose route has no id
      *
      * @return iterable<string, array{ServerRequestInterface, ?\Closure}>
      */
@@ -181,17 +181,25 @@ final class HttpContractTest extends FrameworkTestCase
 
         $result = (new Result())->addId('presidingTc', 7)->addMessage('Presiding TC saved');
 
-        yield 'command create' => [$create, self::command(CreatePresidingTc::class, $result)];
-        yield 'command update' => [$update, self::command(UpdatePresidingTc::class, $result)];
-        yield 'command delete' => [$delete, self::command(DeletePresidingTc::class, $result)];
+        yield 'command create' => [$create, StandIns::command(CreatePresidingTc::class, $result)];
+        yield 'command update' => [$update, StandIns::command(UpdatePresidingTc::class, $result)];
+        yield 'command delete' => [$delete, StandIns::command(DeletePresidingTc::class, $result)];
 
-        yield 'command create forbidden' => [$create, self::command(CreatePresidingTc::class, new ForbiddenException())];
-        yield 'command create domain exception' => [$create, self::command(CreatePresidingTc::class, new ValidationException(['name' => ['ERR' => 'Taken']]))];
-        yield 'command create unexpected exception' => [$create, self::command(CreatePresidingTc::class, new \RuntimeException('Create broke'))];
-        yield 'command update version conflict' => [$update, self::command(UpdatePresidingTc::class, new VersionConflictException())];
-        yield 'command update optimistic lock' => [$update, self::command(UpdatePresidingTc::class, new OptimisticLockException('Locked', null))];
-        yield 'command update not found' => [$update, self::command(UpdatePresidingTc::class, new NotFoundException())];
-        yield 'command delete not found' => [$delete, self::command(DeletePresidingTc::class, new NotFoundException())];
+        yield 'command create forbidden' => [$create, StandIns::command(CreatePresidingTc::class, new ForbiddenException())];
+        yield 'command create domain exception' => [$create, StandIns::command(CreatePresidingTc::class, new ValidationException(['name' => ['ERR' => 'Taken']]))];
+        yield 'command create unexpected exception' => [$create, StandIns::command(CreatePresidingTc::class, new \RuntimeException('Create broke'))];
+        yield 'command update version conflict' => [$update, StandIns::command(UpdatePresidingTc::class, new VersionConflictException())];
+        yield 'command update optimistic lock' => [$update, StandIns::command(UpdatePresidingTc::class, new OptimisticLockException('Locked', null))];
+        yield 'command update not found' => [$update, StandIns::command(UpdatePresidingTc::class, new NotFoundException())];
+        yield 'command delete not found' => [$delete, StandIns::command(DeletePresidingTc::class, new NotFoundException())];
+
+        $replaceList = self::json('PUT', '/api/irfo/psv-auth/renew/', ['ids' => [1, 2]]);
+        $deleteList = self::json('DELETE', '/api/condition-undertaking/', ['ids' => [1, 2]]);
+
+        yield 'command replace list' => [$replaceList, StandIns::command(RenewIrfoPsvAuth::class, $result)];
+        yield 'command replace list not found' => [$replaceList, StandIns::command(RenewIrfoPsvAuth::class, new NotFoundException())];
+        yield 'command delete list' => [$deleteList, StandIns::command(DeleteConditionUndertakingList::class, $result)];
+        yield 'command delete list not found' => [$deleteList, StandIns::command(DeleteConditionUndertakingList::class, new NotFoundException())];
     }
 
     /**
@@ -210,7 +218,27 @@ final class HttpContractTest extends FrameworkTestCase
             'Content-Type' => 'application/x-www-form-urlencoded',
         ], 'name=Framework+Test&user=3'))->withParsedBody(['name' => 'Framework Test', 'user' => '3']);
 
-        yield 'form-encoded command' => [$form, self::command(CreatePresidingTc::class, (new Result())->addId('presidingTc', 7))];
+        yield 'form-encoded command' => [$form, StandIns::command(CreatePresidingTc::class, (new Result())->addId('presidingTc', 7))];
+
+        // PHP parses a form body into $_POST for POST only, and that is where the listener reads it from
+        yield 'form-encoded update' => [
+            new ServerRequest('PUT', self::HOST . '/api/presiding-tc/7/', [
+                'Accept' => 'application/json',
+                'Content-Type' => 'application/x-www-form-urlencoded',
+            ], 'id=7&version=2&name=Framework+Test&user=3'),
+            null,
+        ];
+
+        yield 'JSON command with a charset' => [
+            self::json('POST', '/api/presiding-tc/', ['name' => 'Framework Test', 'user' => 3])
+                ->withHeader('Content-Type', 'application/json; charset=utf-8'),
+            StandIns::command(CreatePresidingTc::class, (new Result())->addId('presidingTc', 7)),
+        ];
+
+        yield 'command without a content type' => [
+            self::json('POST', '/api/presiding-tc/', ['name' => 'Framework Test', 'user' => 3])->withoutHeader('Content-Type'),
+            null,
+        ];
 
         $episode = static fn(string $xml): ServerRequestInterface => new ServerRequest(
             'POST',
@@ -221,8 +249,8 @@ final class HttpContractTest extends FrameworkTestCase
 
         // The one external caller: XmlController answers with a bare status, never a body
         yield 'xml command not xml' => [$episode('not xml'), null];
-        yield 'xml command accepted' => [$episode('<?xml version="1.0"?><episode/>'), self::command(ComplianceEpisode::class, new Result())];
-        yield 'xml command rejected' => [$episode('<?xml version="1.0"?><episode/>'), self::command(ComplianceEpisode::class, new ValidationException(['xml' => ['bad']]))];
+        yield 'xml command accepted' => [$episode('<?xml version="1.0"?><episode/>'), StandIns::command(ComplianceEpisode::class, new Result())];
+        yield 'xml command rejected' => [$episode('<?xml version="1.0"?><episode/>'), StandIns::command(ComplianceEpisode::class, new ValidationException(['xml' => ['bad']]))];
     }
 
     /**
@@ -245,20 +273,20 @@ final class HttpContractTest extends FrameworkTestCase
         $licence = '/api/licence/101/?dto=' . urlencode(Licence::class);
 
         yield 'bearer token identifies the user' => [
-            self::get($licence, ['Authorization' => 'Bearer ' . self::TOKEN]),
-            self::identity(['username' => 'usr611'], 'usr611'),
+            self::get($licence, ['Authorization' => 'Bearer ' . StandIns::TOKEN]),
+            StandIns::identity(['username' => 'usr611'], 'usr611'),
         ];
 
         // RefreshTokens relies on an expired token still reaching the api, as the anonymous user
         yield 'expired bearer token is anonymous' => [
-            self::get($licence, ['Authorization' => 'Bearer ' . self::TOKEN]),
-            self::identity(new InvalidTokenException('Expired', 0, new ExpiredException('Expired')), null),
+            self::get($licence, ['Authorization' => 'Bearer ' . StandIns::TOKEN]),
+            StandIns::identity(new InvalidTokenException('Expired', 0, new ExpiredException('Expired')), null),
         ];
 
-        // Thrown while bootstrapping, so no response is produced: public/index.php's handlers take over
+        // Thrown while bootstrapping, so no response is produced here: ServedHttpTest shows what the client gets
         yield 'invalid bearer token' => [
-            self::get($licence, ['Authorization' => 'Bearer ' . self::TOKEN]),
-            self::identity(new InvalidTokenException('Bad signature'), null, false),
+            self::get($licence, ['Authorization' => 'Bearer ' . StandIns::TOKEN]),
+            StandIns::identity(new InvalidTokenException('Bad signature'), null, false),
         ];
 
         // Rejected before the token is decoded, also while bootstrapping
@@ -286,6 +314,26 @@ final class HttpContractTest extends FrameworkTestCase
                 ->withParsedBody([]),
             null,
         ];
+
+        // A document is accepted only after is_uploaded_file() agrees PHP received it, which no in-process
+        // request can satisfy: these stop at or before that check, and ServedHttpTest sends real uploads.
+        // Given a PSR-7 UploadedFileInterface instead of a $_FILES entry, UploadFile skips that check.
+        $scan = static fn(array $files): ServerRequestInterface => (new ServerRequest(
+            'POST',
+            self::HOST . '/scanning/document',
+            ['Content-Type' => 'multipart/form-data; boundary=x'],
+            ''
+        ))->withParsedBody(['description' => '5'])->withUploadedFiles($files);
+
+        yield 'scanning document without an image' => [$scan([]), null];
+        yield 'scanning document upload failed' => [
+            $scan(['image' => new UploadedFile(Utils::streamFor(''), 0, UPLOAD_ERR_PARTIAL, 'scan.pdf', 'application/pdf')]),
+            null,
+        ];
+        yield 'scanning document not uploaded by PHP' => [
+            $scan(['image' => new UploadedFile(Utils::tryFopen(self::SCAN_FIXTURE, 'rb'), 19, UPLOAD_ERR_OK, 'scan.pdf', 'application/pdf')]),
+            null,
+        ];
     }
 
     private function kernel(): HttpKernel
@@ -310,92 +358,6 @@ final class HttpContractTest extends FrameworkTestCase
     private static function json(string $method, string $path, array $data): ServerRequestInterface
     {
         return new ServerRequest($method, self::HOST . $path, self::FRONTEND_HEADERS, json_encode($data, JSON_THROW_ON_ERROR));
-    }
-
-    private static function stream(): Stream
-    {
-        $body = fopen('php://memory', 'w+b');
-        assert($body !== false);
-        fwrite($body, '%PDF-framework-test');
-        rewind($body);
-
-        $stream = new Stream();
-        $stream->setStream($body);
-        $stream->setStatusCode(200);
-        $stream->getHeaders()->addHeaders([
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="framework-test.pdf"',
-        ]);
-
-        return $stream;
-    }
-
-    /**
-     * The query handler answers with $outcome, or throws it
-     */
-    private static function query(string $dto, mixed $outcome): \Closure
-    {
-        return static function (ServiceManager $serviceManager) use ($dto, $outcome): void {
-            $manager = m::mock(QueryHandlerManager::class);
-            $expectation = $manager->expects('handleQuery')->with(m::type($dto));
-            $outcome instanceof \Throwable ? $expectation->andThrow($outcome) : $expectation->andReturn($outcome);
-
-            $serviceManager->setService('QueryHandlerManager', $manager);
-        };
-    }
-
-    /**
-     * The command handler answers with $outcome, or throws it
-     */
-    private static function command(string $dto, Result|\Throwable $outcome): \Closure
-    {
-        return static function (ServiceManager $serviceManager) use ($dto, $outcome): void {
-            $manager = m::mock(CommandHandlerManager::class);
-            $expectation = $manager->expects('handleCommand')->with(m::type($dto));
-            $outcome instanceof \Throwable ? $expectation->andThrow($outcome) : $expectation->andReturn($outcome);
-
-            $serviceManager->setService('CommandHandlerManager', $manager);
-        };
-    }
-
-    /**
-     * The token decodes to $claims (or throws them); the query then reports who it ran as
-     *
-     * @param array<string, string>|\Throwable $claims
-     */
-    private static function identity(array|\Throwable $claims, ?string $loginId, bool $reachesHandler = true): \Closure
-    {
-        return static function (ServiceManager $serviceManager) use ($claims, $loginId, $reachesHandler): void {
-            $client = m::mock(OAuthClientInterface::class);
-            $decode = $client->expects('decodeToken')->with(self::TOKEN);
-            $claims instanceof \Throwable ? $decode->andThrow($claims) : $decode->andReturn($claims);
-            $serviceManager->setService(OAuthClientInterface::class, $client);
-
-            if ($loginId !== null) {
-                $user = new User('pid', User::USER_TYPE_OPERATOR);
-                $user->setLoginId($loginId);
-
-                $users = m::mock(UserRepository::class);
-                $users->expects('fetchEnabledIdentityByLoginId')->with($loginId)->andReturn($user);
-
-                $repositories = $serviceManager->get('RepositoryServiceManager');
-                assert($repositories instanceof RepositoryServiceManager);
-                $repositories->setAllowOverride(true);
-                $repositories->setService('User', $users);
-            }
-
-            if (!$reachesHandler) {
-                return;
-            }
-
-            $manager = m::mock(QueryHandlerManager::class);
-            $manager->expects('handleQuery')->with(m::type(Licence::class))->andReturnUsing(
-                static fn(): array => [
-                    'ranAs' => $serviceManager->get(AuthorizationService::class)->getIdentity()->getUser()->getLoginId(),
-                ]
-            );
-            $serviceManager->setService('QueryHandlerManager', $manager);
-        };
     }
 
     /**
