@@ -106,7 +106,6 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     {
         if (!$this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $adapter = m::mock(ValidatableAdapterInterface::class);
-            $adapter->shouldIgnoreMissing();
             $this->serviceManager->setService(ValidatableAdapterInterface::class, $adapter);
         }
 

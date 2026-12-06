@@ -39,7 +39,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         $mockFile = m::mock(DsFile::class);
 
-        $logger = m::mock(\Psr\Log\LoggerInterface::class)->shouldIgnoreMissing();
+        $logger = m::mock(\Psr\Log\LoggerInterface::class);
 
         Logger::setLogger($logger);
     }

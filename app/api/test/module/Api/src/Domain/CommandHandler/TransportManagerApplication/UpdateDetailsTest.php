@@ -37,7 +37,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
 
     public function setUp(): void
     {
-        $this->acquiredRightsServiceMock = m::mock(AcquiredRightsService::class)->shouldIgnoreMissing();
+        $this->acquiredRightsServiceMock = m::mock(AcquiredRightsService::class);
         $this->sut = new CommandHandler\TransportManagerApplication\UpdateDetails($this->acquiredRightsServiceMock);
         $this->mockRepo('TransportManagerApplication', TransportManagerApplicationRepo::class);
         $this->mockRepo('ContactDetails', ContactDetailsRepo::class);

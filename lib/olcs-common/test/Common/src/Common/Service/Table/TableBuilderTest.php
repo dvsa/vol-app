@@ -3757,7 +3757,6 @@ final class TableBuilderTest extends MockeryTestCase
         $sut = $this->getConcreteTableBuilder();
 
         $urlPlugin = m::mock(Url::class);
-        $urlPlugin->shouldIgnoreMissing('');
 
         $sut->loadParams(['url' => $urlPlugin]);
         return $sut;

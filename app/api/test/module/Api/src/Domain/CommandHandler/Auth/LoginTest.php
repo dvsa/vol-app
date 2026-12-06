@@ -55,7 +55,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     public function handleCommandUpdatesUserLastLoginAtWhenAuthenticationIsSuccessful(): void
     {
         // Expectations
-        $user = m::mock(User::class)->shouldIgnoreMissing()->byDefault();
+        $user = m::mock(User::class)->byDefault();
         $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(true);
@@ -395,7 +395,6 @@ final class LoginTest extends AbstractCommandHandlerTestCase
             $mockUser = m::mock(User::class)->shouldIgnoreMissing();
             $mockUser->allows('isDisabled')->andReturn(false)->byDefault();
             $repoMock->allows('fetchByLoginId')->andReturns([$mockUser])->byDefault();
-            $repoMock->shouldIgnoreMissing();
             $this->repoMap['User'] = $repoMock;
         }
 
@@ -409,7 +408,6 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         if (!$this->serviceManager->has(AuthenticationServiceInterface::class)) {
             $authenticationService = m::mock(AuthenticationServiceInterface::class);
-            $authenticationService->shouldIgnoreMissing();
             $authenticationService->allows('authenticate')->andReturns(new \Laminas\Authentication\Result(1, true))->byDefault();
             $this->serviceManager->setService(AuthenticationServiceInterface::class, $authenticationService);
         }

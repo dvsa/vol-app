@@ -76,8 +76,8 @@ final class InterimTest extends QueryHandlerTestCase
         $updated = $this->operatingCentre('U');
         $deleted = $this->operatingCentre('D');
 
-        $notRemoved = new LicenceVehicle(m::mock(Licence::class)->shouldIgnoreMissing(), new Vehicle());
-        $removed = new LicenceVehicle(m::mock(Licence::class)->shouldIgnoreMissing(), new Vehicle());
+        $notRemoved = new LicenceVehicle(m::mock(Licence::class), new Vehicle());
+        $removed = new LicenceVehicle(m::mock(Licence::class), new Vehicle());
         $removed->setRemovalDate('2026-01-02T03:04:05+0000');
 
         $ocs = null;

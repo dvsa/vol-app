@@ -129,7 +129,6 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
     protected function setUpRequest(?string $url = null, ?array $input = null): Request
     {
         $uri = m::mock(Http::class);
-        $uri->shouldIgnoreMissing($uri);
 
         $request = new Request();
         $request->setUri($uri);

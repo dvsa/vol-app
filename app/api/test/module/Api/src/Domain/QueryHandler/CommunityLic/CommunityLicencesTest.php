@@ -50,8 +50,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             ->shouldReceive('getTotCommunityLicences')->withNoArgs()
             ->andReturn(2)
             ->once()
-            ->getMock()
-            ->shouldIgnoreMissing();
+            ->getMock();
 
         $mockLicence->expects('getId')->withNoArgs()->andReturn(1);
 

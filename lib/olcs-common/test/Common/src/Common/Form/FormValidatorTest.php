@@ -74,7 +74,6 @@ final class FormValidatorTest extends MockeryTestCase
     protected function form(): MockInterface
     {
         $instance = Mockery::mock(Form::class);
-        $instance->shouldIgnoreMissing();
         return $instance;
     }
 
