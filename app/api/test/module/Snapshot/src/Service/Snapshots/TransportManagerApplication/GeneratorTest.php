@@ -190,7 +190,6 @@ final class GeneratorTest extends MockeryTestCase
         $licence = $this->mockLicence($organisation);
 
         $application = $this->mockApplication($licence);
-        $application->shouldReceive('isVariation')->andReturn(false);
         /** @var TransportManagerApplication $tma */
         $tma = m::mock(TransportManagerApplication::class);
         $tma->expects('getApplication')->andReturn($application);
@@ -239,7 +238,6 @@ final class GeneratorTest extends MockeryTestCase
         $licence = $this->mockLicence($organisation);
 
         $application = $this->mockApplication($licence);
-        $application->shouldReceive('isVariation')->andReturn(false);
         /** @var TransportManagerApplication $tma */
         $tma = m::mock(TransportManagerApplication::class);
         $tma->expects('getApplication')->andReturn($application);

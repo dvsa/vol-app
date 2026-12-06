@@ -438,7 +438,6 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(Application::class);
         $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getId')->andReturn(234);
         $application->shouldReceive('getLicence->getOrganisation')->with()->once()
             ->andReturn($organisation);
         $application->expects('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));

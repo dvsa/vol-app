@@ -11,8 +11,6 @@ use Common\Service\Helper\FormHelperService;
 use Common\Service\Helper\GuidanceHelperService;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Script\ScriptFactory;
-use Dvsa\Olcs\Transfer\Command\User\CreateUserSelfserve;
-use Dvsa\Olcs\Transfer\Command\User\UpdateUserSelfserve;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use Laminas\Form\Element;
 use Laminas\Form\ElementInterface;
@@ -218,8 +216,6 @@ final class UserControllerTest extends MockeryTestCase
 
         $this->mockParams->expects('fromRoute')->with('id', null)->andReturn($id);
 
-        $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')->andReturnNull();
-
         $this->mockForm->expects('setData')->with($this->sut->formatLoadData($rawEditData))// happy path.
             ->shouldReceive('unsetValueOption')->with('tm')->once()
             ->shouldReceive('get')->with('main')->once()->andReturnSelf();
@@ -255,10 +251,6 @@ final class UserControllerTest extends MockeryTestCase
         ];
 
         $this->mockResponse->expects('isOk')->andReturn(true);
-
-        $this->sut->shouldReceive('handleQuery')
-            ->with(m::type(UpdateUserSelfserve::class))
-            ->andReturn($this->mockResponse);
 
         $this->mockRequest->shouldReceive('isPost')->twice()->andReturn(true); // true to simulate form submission
         $this->mockRequest->expects('getPost')->andReturn($rawEditData);
@@ -300,10 +292,6 @@ final class UserControllerTest extends MockeryTestCase
         ];
 
         $this->mockResponse->expects('isOk')->andReturn(true);
-
-        $this->sut->shouldReceive('handleQuery')
-            ->with(m::type(CreateUserSelfserve::class))
-            ->andReturn($this->mockResponse);
 
         $this->mockRequest->shouldReceive('isPost')->twice()->andReturn(true); // true to simulate form submission
         $this->mockRequest->expects('getPost')->andReturn($rawEditData);
@@ -382,8 +370,6 @@ final class UserControllerTest extends MockeryTestCase
 
         $this->mockParams->expects('fromRoute')->with('id', null)->andReturn($id);
 
-        $this->mockFlashMessengerHelper->shouldReceive('addSuccessMessage')->andReturnNull();
-
         $mockFieldSet = m::mock(ElementInterface::class);
         $mockElementForename = m::mock(Element::class);
         $mockFieldSet->shouldReceive('get')->with('forename')->once()->andReturn($mockElementForename);
@@ -395,8 +381,7 @@ final class UserControllerTest extends MockeryTestCase
 
         $this->mockForm
             ->expects('setData')->with($this->sut->formatLoadData($rawEditData))// happy path.
-            ->shouldReceive('get')->with('main')->twice()->andReturn($mockFieldSet)
-            ->shouldReceive('get')->with('permission')->andReturn(null);
+            ->shouldReceive('get')->with('main')->twice()->andReturn($mockFieldSet);
 
         $this->mockFormHelper
             ->expects('createFormWithRequest')

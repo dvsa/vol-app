@@ -37,7 +37,6 @@ final class CanConfirmSurrenderTest extends AbstractValidatorsTestCase
         if ($this->dataName() === 'signed surrender') {
             $this->setIsGranted(Permission::INTERNAL_USER, false);
             $this->auth->expects('getIdentity')->andReturn(null);
-            $repo2->shouldReceive('get')->with('Licence');
             $repo2->shouldReceive('fetchById')->once()->andReturn($LicenceEntity);
             $this->setIsValid('isOwner', [$surrenderEntity], true);
             $this->setIsValid('isOwner', [$LicenceEntity], true);

@@ -315,18 +315,6 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $application
             ->expects('isGoods')
             ->withNoArgs()
-            ->andReturnFalse()
-            ->shouldReceive('hasHgvAuthorisationIncreased')
-            ->withNoArgs()
-            ->andReturn($hasHgvAuthorisationIncreased)
-            ->shouldReceive('hasLgvAuthorisationIncreased')
-            ->withNoArgs()
-            ->andReturnFalse()
-            ->shouldReceive('hasAuthTrailersIncrease')
-            ->withNoArgs()
-            ->andReturnFalse()
-            ->shouldReceive('hasApplicationFee')
-            ->withNoArgs()
             ->andReturnFalse();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingFeesByApplicationId')
@@ -514,10 +502,6 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
-
-        $application
-            ->shouldReceive('hasApplicationFee')
-            ->andReturn(false);
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingFeesByApplicationId')
             ->with(111)
@@ -734,8 +718,6 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('isVariation')
             ->andReturn(true)
             ->once()
-            ->shouldReceive('hasApplicationFee')
-            ->andReturn(false)
             ->getMock();
 
         $application->setOperatingCentres($aocs);

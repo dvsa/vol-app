@@ -63,7 +63,6 @@ final class IsLicenceSurrenderableTest extends AbstractValidatorsTestCase
         $licenceRepo->expects('fetchById')->with($licenceId)->andReturn($licence);
 
         $surrenderRepo = $this->mockRepo('Surrender');
-        $surrenderRepo->shouldReceive('fetchByLicenceId')->with($licenceId)->andReturn($existingSurrender);
 
         $applicationRepo = $this->mockRepo('Application');
         $applicationRepo->expects('fetchOpenApplicationsForLicence')->with($licenceId)->andReturn($openApplications);

@@ -15,7 +15,6 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Service\Submission\SubmissionGenerator;
 use Dvsa\Olcs\Api\Domain\CommandHandlerManager;
 use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
-use Dvsa\Olcs\Api\Domain\Repository\TransactionManagerInterface;
 use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
 use Doctrine\ORM\Query;
 use Dvsa\Olcs\Api\Rbac\IdentityProviderInterface;
@@ -63,7 +62,6 @@ final class FilterSubmissionSectionsTest extends AbstractCommandHandlerTestCase
 
         $sm = m::mock(ContainerInterface::class);
         $sm->expects('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
-        $sm->shouldReceive('get')->with('TransactionManager')->andReturn(m::mock(TransactionManagerInterface::class));
         $sm->expects('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
         $sm->expects('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
         $sm->expects('get')->with('config')->andReturn($this->submissionConfig);

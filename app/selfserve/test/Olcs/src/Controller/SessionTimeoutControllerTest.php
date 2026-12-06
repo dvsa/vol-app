@@ -130,7 +130,6 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
     {
         $uri = m::mock(Http::class);
         $uri->shouldIgnoreMissing($uri);
-        $uri->shouldReceive('toString')->andReturn($url ?? 'foobarbaz');
 
         $request = new Request();
         $request->setUri($uri);

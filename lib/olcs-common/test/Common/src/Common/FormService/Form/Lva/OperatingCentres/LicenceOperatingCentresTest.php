@@ -13,7 +13,6 @@ use Common\FormService\FormServiceManager;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Table\TableBuilder;
 use Common\Service\Table\TableFactory;
-use Laminas\Form\ElementInterface;
 use Laminas\InputFilter\Input;
 use Laminas\InputFilter\InputFilter;
 use Laminas\Validator\ValidatorChain;
@@ -110,65 +109,12 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
             ->once()
             ->with($this->form, 'dataTrafficArea');
 
-        $this->translator->shouldReceive('translateReplace')
-            ->with('current-authorisation-hint', [10])
-            ->andReturn('current-authorisation-hint-10')
-            ->shouldReceive('translateReplace')
-            ->with('current-authorisation-hint', [11])
-            ->andReturn('current-authorisation-hint-11')
-            ->shouldReceive('translateReplace')
-            ->with('current-authorisation-hint', [12])
-            ->andReturn('current-authorisation-hint-12');
-
         $data = m::mock(Form::class);
         $data->shouldReceive('has')
-            ->with('totAuthLgvVehiclesFieldset')
-            ->andReturn(true)
-            ->shouldReceive('has')
-            ->with('totAuthHgvVehiclesFieldset')
-            ->andReturn(true)
-            ->shouldReceive('has')
-            ->with('totAuthTrailersFieldset')
-            ->andReturn(true)
-            ->shouldReceive('has')
             ->with('totCommunityLicencesFieldset')->once()
-            ->andReturn(true)
-            ->shouldReceive('get')
-            ->with('totAuthLgvVehiclesFieldset')
-            ->andReturn(
-                m::mock(Fieldset::class)
-                    ->shouldReceive('get')
-                    ->with('totAuthLgvVehicles')
-                    ->andReturn(
-                        m::mock(ElementInterface::class)->shouldReceive('setOption')->with('hint-below', 'current-authorisation-hint-10')->getMock()
-                    )
-                    ->getMock()
-            )
-            ->shouldReceive('get')
-            ->with('totAuthHgvVehiclesFieldset')
-            ->andReturn(
-                m::mock(Fieldset::class)
-                    ->shouldReceive('get')
-                    ->with('totAuthHgvVehicles')
-                    ->andReturn(
-                        m::mock(ElementInterface::class)->shouldReceive('setOption')->with('hint-below', 'current-authorisation-hint-11')->getMock()
-                    )
-                    ->getMock()
-            )
-            ->shouldReceive('get')
-            ->with('totAuthTrailersFieldset')
-            ->andReturn(
-                m::mock(ElementInterface::class)
-                    ->shouldReceive('get')
-                    ->with('totAuthTrailers')
-                    ->andReturn(
-                        m::mock(ElementInterface::class)->shouldReceive('setOption')->with('hint-below', 'current-authorisation-hint-12')->getMock()
-                    )
-                    ->getMock()
-            );
+            ->andReturn(true);
 
         $lockedElement = m::mock(Element::class);
-        $lockedElement->shouldReceive('setOption')->with('hint-below', 'current-authorisation-hint-0')->getMock();
 
         $data->expects('get')
             ->with('totCommunityLicencesFieldset')

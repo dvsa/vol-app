@@ -120,8 +120,6 @@ final class FeeTest extends QueryHandlerTestCase
                     ->andReturn(true)
                     ->shouldReceive('isWaive')->once()
                     ->andReturn(true)
-                    ->shouldReceive('isMigrated')
-                    ->andReturn(true)
                     ->getMock()
             )
             ->getMock();
@@ -240,8 +238,6 @@ final class FeeTest extends QueryHandlerTestCase
                 ->andReturn($id)
                 ->shouldReceive('isOutstanding')
                 ->andReturn(false)
-                ->shouldReceive('isWaive')
-                ->andReturn(false)
                 ->shouldReceive('getCreatedOn')->once()
                 ->andReturn($created)
                 ->shouldReceive('getCompletedDate')->once()
@@ -260,9 +256,6 @@ final class FeeTest extends QueryHandlerTestCase
             $transaction
                 ->expects('getDisplayAmount')
                 ->andReturn('DISPLAY_AMOUNT');
-            $transaction
-                ->shouldReceive('isAdjustment')
-                ->andReturn(false);
         }
 
         $feeTransaction = m::mock(FeeTransactionEntity::class)

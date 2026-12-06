@@ -400,9 +400,6 @@ final class IrhpPermitStockEntityTest extends EntityTester
             '2019-02-01'
         );
 
-        $irhpPermitType->shouldReceive('getId')
-            ->andReturn(3);
-
         $this->assertEquals(
             $statusDescription,
             $stock->getStatusDescription()
@@ -428,9 +425,6 @@ final class IrhpPermitStockEntityTest extends EntityTester
             '2019-01-01',
             '2019-02-01'
         );
-
-        $irhpPermitType->shouldReceive('getId')
-            ->andReturn(3);
 
         $stock->setIrhpPermitRanges($data['irhpPermitRanges']);
         $stock->setIrhpPermitWindows($data['irhpPermitWindows']);
@@ -1528,8 +1522,6 @@ final class IrhpPermitStockEntityTest extends EntityTester
             '2019-01-01',
             '2019-02-01'
         );
-        $irhpPermitType->shouldReceive('getId')
-            ->andReturn(3);
         return($irhpStockEntity);
     }
 
@@ -1582,15 +1574,9 @@ final class IrhpPermitStockEntityTest extends EntityTester
 
         $criteria = m::mock(RangeMatchingCriteriaInterface::class);
         $criteria->expects('matches')->with($range1)->andReturn(false);
-        $criteria->shouldReceive('matches')->with($range2)->andReturn(true);
         $criteria->expects('matches')->with($range3)->andReturn(true);
-        $criteria->shouldReceive('matches')->with($range4)->andReturn(false);
-        $criteria->shouldReceive('matches')->with($range5)->andReturn(true);
         $criteria->expects('matches')->with($range6)->andReturn(true);
         $criteria->expects('matches')->with($range7)->andReturn(false);
-        $criteria->shouldReceive('matches')->with($range8)->andReturn(true);
-        $criteria->shouldReceive('matches')->with($range9)->andReturn(false);
-        $criteria->shouldReceive('matches')->with($range10)->andReturn(false);
 
         $irhpPermitRanges = new ArrayCollection(
             [$range1, $range2, $range3, $range4, $range5, $range6, $range7, $range8, $range9, $range10]
@@ -1692,8 +1678,6 @@ final class IrhpPermitStockEntityTest extends EntityTester
             ->andReturn(false);
 
         $range3 = m::mock(IrhpPermitRange::class);
-        $range3->shouldReceive('hasCountries')
-            ->andReturn(true);
 
         $ranges = new ArrayCollection([$range1, $range2, $range3]);
 

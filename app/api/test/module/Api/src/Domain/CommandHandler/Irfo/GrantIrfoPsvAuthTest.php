@@ -301,17 +301,13 @@ final class GrantIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')
-            ->andReturn($this->references[FeeTypeEntity::class][1]);
-
         $irfoPsvAuth = $this->generatePsvAuth($data);
 
         $feeType = new FeeTypeEntity();
         $fee = new FeeEntity($feeType, 0, $this->refData[FeeEntity::STATUS_OUTSTANDING]);
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
-            ->andReturn($irfoPsvAuth)
-            ->shouldReceive('save');
+            ->andReturn($irfoPsvAuth);
 
         $this->repoMap['Fee']->expects('fetchApplicationFeeByPsvAuthId')
             ->andReturn($fee);

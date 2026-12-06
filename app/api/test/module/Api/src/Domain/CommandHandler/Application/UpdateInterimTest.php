@@ -1389,9 +1389,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
-            ->andReturn($application)
-            ->shouldReceive('save')
-            ->with($application);
+            ->andReturn($application);
 
         $result = $this->sut->handleCommand($command);
 

@@ -87,8 +87,7 @@ final class HeaderSearchTest extends TestCase
         $mockForm = new \Laminas\Form\Form();
 
         $this->mockSearchSrv
-            ->expects('setIndex')->with($index)
-            ->shouldReceive('getFilters')->with([]);
+            ->expects('setIndex')->with($index);
 
         $sff = new SearchFilterFieldset();
         $sff->setName('filter');
@@ -137,7 +136,6 @@ final class HeaderSearchTest extends TestCase
         /** @var \Laminas\Mvc\MvcEvent | m\MockInterface $mockEvent */
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
         $mockEvent->expects('getRouteMatch')->andReturnSelf();
-        $mockEvent->shouldReceive('getParams')->andReturn($params);
         $mockEvent->expects('getParam')->with('index')->andReturn($index);
 
         $this->sut->__invoke($this->mockSm, HeaderSearch::class);

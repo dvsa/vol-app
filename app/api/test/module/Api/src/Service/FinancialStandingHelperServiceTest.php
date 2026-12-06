@@ -246,10 +246,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
 
     public function testGetAdditionalVehicleRateNull(): void
     {
-        $mockRatesRepo = m::mock()
-            ->shouldReceive('fetchRatesInEffect')
-            ->andReturn([])
-            ->getMock();
+        $mockRatesRepo = m::mock();
 
         $this->assertNull(
             $this->createService()->getAdditionalVehicleRate(null, null, null)
@@ -258,10 +255,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
 
     public function testGetFirstVehicleRateNull(): void
     {
-        $mockRatesRepo = m::mock()
-            ->shouldReceive('fetchRatesInEffect')
-            ->andReturn([])
-            ->getMock();
+        $mockRatesRepo = m::mock();
 
         $this->assertNull(
             $this->createService()->getFirstVehicleRate(null, null, null)
@@ -364,9 +358,6 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $application3 = m::mock(Entity\Application\Application::class)->makePartial()->setId(2)->setIsVariation(true);
         $application3->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $application3->shouldReceive('getLicenceType->getId')->andReturn(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL);
-        $application3->shouldReceive('getTotAuthVehicles')->andReturn(5);
-        $application3->shouldReceive('getTotAuthHgvVehiclesZeroCoalesced')->andReturn(5);
-        $application3->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')->andReturn(0);
 
         $licence1 = m::mock(Entity\Licence\Licence::class)->makePartial()->setId(1);
         $licence1->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_PSV);
@@ -707,9 +698,6 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
             ->andReturnFalse();
 
         $activeApplication2 = m::mock(Application::class);
-        $activeApplication2->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn(78);
         $activeApplication2->expects('isVariation')
             ->withNoArgs()
             ->andReturnTrue();

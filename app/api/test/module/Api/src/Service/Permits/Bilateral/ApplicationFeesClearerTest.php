@@ -66,9 +66,6 @@ final class ApplicationFeesClearerTest extends MockeryTestCase
             ->ordered();
 
         $fee3 = m::mock(Fee::class);
-        $fee3->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn($fee3Id);
         $fee3->shouldReceive('removeIrhpPermitApplicationAssociation')
             ->withNoArgs()
             ->once()

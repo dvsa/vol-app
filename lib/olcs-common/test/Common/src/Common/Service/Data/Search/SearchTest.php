@@ -100,7 +100,6 @@ final class SearchTest extends MockeryTestCase
         $this->tableService->expects('buildTable')->andReturn('table');
 
         $mockRequest = m::mock(HttpRequest::class);
-        $mockRequest->shouldReceive('getPost')->withNoArgs()->andReturn(null);
 
         $this->sut->setData('results', ['results']);
         $this->sut->setIndex('application');
@@ -116,7 +115,6 @@ final class SearchTest extends MockeryTestCase
         $this->tableService->expects('buildTable')->andReturn('table');
 
         $mockRequest = m::mock(HttpRequest::class);
-        $mockRequest->shouldReceive('getPost')->withNoArgs()->andReturn(null);
 
         $this->sut->setData('results', false);
         $this->sut->setIndex('application');

@@ -26,10 +26,8 @@ final class VirtualDirectoryTest extends MockeryTestCase
     public function getChildrenReturnsChildren(): void
     {
         $child1 = Mockery::mock(INode::class);
-        $child1->shouldReceive('getName')->andReturn('child1');
 
         $child2 = Mockery::mock(INode::class);
-        $child2->shouldReceive('getName')->andReturn('child2');
 
         $sut = new VirtualDirectory('parent', [$child1, $child2]);
 

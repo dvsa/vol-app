@@ -66,7 +66,6 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         $irhpApplication = m::mock(IrhpApplication::class);
         $irhpApplication->shouldReceive('canBeSubmitted')->once()->andReturn(true);
         $irhpApplication->shouldReceive('hasOutstandingFees')->once()->andReturn(true);
-        $irhpApplication->shouldReceive('getId')->andReturn($irhpApplicationId);
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
@@ -141,7 +140,6 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 10001;
         $irhpApplication = m::mock(IrhpApplication::class);
         $irhpApplication->expects('isAwaitingFee')->andReturn(false);
-        $irhpApplication->shouldReceive('getId')->andReturn($irhpApplicationId);
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);

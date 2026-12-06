@@ -63,10 +63,7 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         // Internal user
         $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
-            ->andReturn(true)
-            ->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(false);
+            ->andReturn(true);
 
         $goodsOrPsv = m::mock(RefData::class)->makePartial();
         $goodsOrPsv->setId(LicenceEntity::LICENCE_CATEGORY_PSV);

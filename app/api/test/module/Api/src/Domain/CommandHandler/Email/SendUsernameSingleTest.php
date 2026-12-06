@@ -70,10 +70,6 @@ final class SendUsernameSingleTest extends AbstractCommandHandlerTestCase
         $licence->setLicNo($licNo);
         $licence->setTranslateToWelsh(true);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
-            ->with($licNo)
-            ->andReturn($licence);
-
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')
             ->once()
             ->with(

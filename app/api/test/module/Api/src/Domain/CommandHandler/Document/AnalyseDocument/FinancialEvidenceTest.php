@@ -10,7 +10,6 @@ use DateTimeImmutable;
 use Dvsa\Olcs\Api\Domain\Command\Document\AnalyseFinancialEvidence;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Document\AnalyseDocument\FinancialEvidence;
 use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
-use Dvsa\Olcs\Api\Domain\Repository\TransactionManagerInterface;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Document as DocumentRepo;
 use Dvsa\Olcs\Api\Domain\Repository\DocumentAnalysis as DocumentAnalysisRepo;
@@ -91,7 +90,6 @@ final class FinancialEvidenceTest extends TestCase
             'idp' => ['dedupe_success_window_hours' => 24],
         ]);
         $container->expects('get')->with('RepositoryServiceManager')->andReturn($repoManager);
-        $container->shouldReceive('get')->with('TransactionManager')->andReturn(m::mock(TransactionManagerInterface::class));
         $container->expects('get')->with('CommandHandlerManager')->andReturn(m::mock(CommandHandlerManager::class));
         $container->expects('get')->with('QueryHandlerManager')->andReturn(m::mock(QueryHandlerManager::class));
         $container->expects('get')->with(IdentityProviderInterface::class)->andReturn(m::mock(IdentityProviderInterface::class));

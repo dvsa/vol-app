@@ -30,7 +30,6 @@ final class CanAccessFeeWithIdTest extends AbstractHandlerTestCase
     {
         $id = 1;
         $dto = m::mock(FeeQuery::class);
-        $dto->shouldReceive('getId')->andReturn($id);
         $dto->shouldReceive('getLicence')->once()->andReturn(null);
         $dto->shouldReceive('getApplication')->once()->andReturn(null);
 

@@ -26,10 +26,6 @@ final class SubmissionSectionTableTest extends TestCase
 
         $mockViewHelper = m::mock(SubmissionSectionTable::class);
 
-        $mockViewHelper->shouldReceive('__invoke');
-        $mockView->shouldReceive('plugin')->andReturn($mockViewHelper);
-        $mockView->shouldReceive('render');
-
         $sut->setView($mockView);
 
         $mockTableBuilder = m::mock(\Common\Service\Table\TableFactory::class);

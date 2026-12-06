@@ -61,12 +61,8 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
-        $irhpApplication->shouldReceive('getPermitsRequired')
-            ->andReturn(17);
         $irhpApplication->shouldReceive('storeFeesRequired')
             ->once()
             ->globally()
@@ -194,8 +190,6 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
         $irhpApplication->shouldReceive('storeFeesRequired')
@@ -330,8 +324,6 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn($irhpPermitTypeId);
         $irhpApplication->shouldReceive('storeFeesRequired')
@@ -401,8 +393,6 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
         $irhpApplication->shouldReceive('storeFeesRequired')
@@ -501,8 +491,6 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('getIrhpPermitType->getId')
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
         $irhpApplication->shouldReceive('storeFeesRequired')

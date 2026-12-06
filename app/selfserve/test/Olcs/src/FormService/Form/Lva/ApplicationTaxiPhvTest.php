@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace OlcsTest\FormService\Form\Lva;
 
-use Common\Form\Elements\InputFilters\Lva\BackToApplicationActionLink;
 use Laminas\Form\ElementInterface;
 use Laminas\Form\Form;
 use Olcs\FormService\Form\Lva\ApplicationTaxiPhv;
@@ -43,20 +42,13 @@ final class ApplicationTaxiPhvTest extends MockeryTestCase
     public function testGetForm(): void
     {
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->with('save');
-        $formActions->shouldReceive('remove')->with('saveAndContinue');
         $formActions->expects('remove')->with('cancel');
-
-        $formActions->shouldReceive('add')->with(m::type(BackToApplicationActionLink::class));
 
         $form = m::mock(Form::class);
         $this->mockAlterButtons($form, $this->formHelper, $formActions);
         $form->expects('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()->with('Lva\TaxiPhv')
             ->andReturn($form);

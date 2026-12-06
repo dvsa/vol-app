@@ -86,7 +86,6 @@ final class GenerationContextTest extends QueryHandlerTestCase
         $case = m::mock(CasesEntity::class)->makePartial();
         $case->setId(333);
         $case->expects('getLicence')->andReturn($this->licence(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE, true));
-        $case->shouldReceive('getApplication')->andReturnNull();
 
         $this->repoMap['Cases']->shouldReceive('fetchById')->with(333)->once()->andReturn($case);
 

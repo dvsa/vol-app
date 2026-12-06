@@ -246,7 +246,6 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $command = Command::create($data);
 
         $licence = $this->mapReference(Licence::class, $licenceId);
-        $licence->shouldReceive('getNiFlag')->andReturn('Y');
 
         $continuationDetail = new ContinuationDetail();
         $continuationDetail

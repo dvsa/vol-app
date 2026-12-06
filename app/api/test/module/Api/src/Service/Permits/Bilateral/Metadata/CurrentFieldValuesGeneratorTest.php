@@ -32,9 +32,6 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $this->irhpPermitStock->shouldReceive('getPeriodNameKey')
-            ->withNoArgs()
-            ->andReturn(self::PERIOD_NAME_KEY);
 
         $this->currentFieldValuesGenerator = new CurrentFieldValuesGenerator();
     }

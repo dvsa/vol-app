@@ -55,11 +55,6 @@ final class UpdateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
 
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing EDITED')
-            ->andReturn('testing EDITED');
-
         /** @var SubmissionSectionCommentEntity $savedSubmissionSectionComment */
         $submissionSectionComment = m::mock(SubmissionSectionCommentEntity::class)->makePartial();
         $submissionSectionComment->setId(1);
@@ -117,11 +112,6 @@ final class UpdateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
         ];
 
         $command = Cmd::create($commandData);
-
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with($comment)
-            ->andReturn($comment ?? '');
 
         $this->expectedSideEffect(DeleteSubmissionSectionComment::class, ['id' => 1], new Result());
 

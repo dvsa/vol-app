@@ -92,7 +92,6 @@ final class UpdateImpoundingTest extends AbstractCommandHandlerTestCase
 
         /** @var ImpoundingEntity $impounding */
         $impounding = m::mock(ImpoundingEntity::class);
-        $impounding->shouldReceive('getId')->andReturn(99);
         $impounding->expects('update')->with(
             $this->refData['impt_hearing'],
             m::type(ArrayCollection::class),

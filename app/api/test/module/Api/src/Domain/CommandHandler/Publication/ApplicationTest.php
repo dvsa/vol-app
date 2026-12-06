@@ -96,17 +96,14 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getId')->andReturn($licenceId);
 
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->andReturn($licenceMock);
         $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
         $applicationMock->shouldReceive('getStatus->getId')->andReturn($appStatus);
         $applicationMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
-        $applicationMock->shouldReceive('getId')->andReturn($id);
         $applicationMock->shouldReceive('isNew')->twice()->andReturn(true);
 
         $this->repoMap['Application']->expects('fetchUsingId')->andReturn($applicationMock);
@@ -149,17 +146,14 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getId')->andReturn($licenceId);
 
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->andReturn($licenceMock);
         $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
         $applicationMock->shouldReceive('getStatus->getId')->andReturn('foo');
         $applicationMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
-        $applicationMock->shouldReceive('getId')->andReturn($id);
         $applicationMock->expects('isNew')->andReturn(false);
 
         $this->repoMap['Application']->expects('fetchUsingId')->andReturn($applicationMock);
@@ -202,18 +196,14 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getId')->andReturn($licenceId);
 
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->andReturn($licenceMock);
         $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
         $applicationMock->shouldReceive('getStatus->getId')->andReturn('foo');
         $applicationMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
-        $applicationMock->shouldReceive('getId')->andReturn($id);
-        $applicationMock->shouldReceive('isNew')->andReturn(false);
 
         $s4 = new \Dvsa\Olcs\Api\Entity\Application\S4($applicationMock, $licenceMock);
         $s4->setIsTrueS4('Y');
@@ -259,18 +249,14 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getId')->andReturn($licenceId);
 
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->andReturn($licenceMock);
         $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
         $applicationMock->shouldReceive('getStatus->getId')->andReturn('foo');
         $applicationMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
-        $applicationMock->shouldReceive('getId')->andReturn($id);
-        $applicationMock->shouldReceive('isNew')->andReturn(false);
 
         $s4 = new \Dvsa\Olcs\Api\Entity\Application\S4($applicationMock, $licenceMock);
         $s4->setIsTrueS4('N');

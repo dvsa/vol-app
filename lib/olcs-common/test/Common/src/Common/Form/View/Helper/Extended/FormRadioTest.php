@@ -39,11 +39,7 @@ final class FormRadioTest extends MockeryTestCase
 
         $renderer = m::mock(\Laminas\View\Renderer\RendererInterface::class);
         $formCollection = m::mock(FormCollection::class);
-        $formCollection->shouldReceive('setReadOnly');
-        $renderer->shouldReceive('formCollection')->andReturn($formCollection);
         $formRow = m::mock(FormRow::class);
-        $formRow->shouldReceive('__invoke')->andReturn('child_row');
-        $renderer->shouldReceive('plugin')->andReturn($formRow);
         $sut->setView($renderer);
 
         $element = new MultiCheckbox();

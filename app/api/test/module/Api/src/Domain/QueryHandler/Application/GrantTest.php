@@ -68,7 +68,6 @@ final class GrantTest extends QueryHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
-        $application->shouldReceive('isVariation')->with()->andReturn(true);
         $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
         $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)

@@ -73,7 +73,6 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $mockElement = m::mock(Element::class);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel');
@@ -144,7 +143,6 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $mockElement = m::mock(Element::class);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel');

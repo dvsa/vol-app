@@ -424,7 +424,6 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
     public function testARequestLetterWhoseWriterHasBeenDeletedStillGetsItsTask(): void
     {
         $writer = m::mock(Entity\User\User::class);
-        $writer->shouldReceive('getId')->andReturn(291);
         $writer->expects('getTeam')->andThrow(
             \Doctrine\ORM\EntityNotFoundException::fromClassNameAndIdentifier(Entity\User\User::class, ['id' => '291'])
         );

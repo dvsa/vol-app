@@ -50,7 +50,6 @@ final class ApplicationTest extends MockeryTestCase
         $mockQueryService->shouldReceive('send')->with('QUERY')->once()->andReturn($mockResult);
 
         $mockMarkerService = m::mock(MarkerService::class);
-        $mockMarkerService->shouldReceive('addData')->with('organisation', $applicationData['licence']['organisation']);
 
         $mockApplicationService = m::mock()->expects('setId')->with($id)->getMock();
         $this->sut->setApplicationService($mockApplicationService);
@@ -239,9 +238,6 @@ final class ApplicationTest extends MockeryTestCase
 
         $mockNavigationService = m::mock(Navigation::class);
         $mockNavigationService->shouldReceive('findOneById')
-            ->with('application_case')
-            ->andReturn($mockApplicationCaseNavigationService);
-        $mockNavigationService->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
                 m::mock()
@@ -365,9 +361,6 @@ final class ApplicationTest extends MockeryTestCase
         $mockApplicationCaseNavigationService->shouldReceive('setVisible')->times($expectedCallsNo)->with(false);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->shouldReceive('findOneById')
-            ->with('application_case')
-            ->andReturn($mockApplicationCaseNavigationService);
         $mockNavigationService->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(

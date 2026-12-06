@@ -196,7 +196,6 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
 
         $response = m::mock('stdClass');
         $response->expects('getResult')->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
-        $response->shouldReceive('getStatusCode')->andReturn(201);
         $sut->expects('handleCommand')->andReturn($response);
 
         $this->store->shouldReceive('recordOutcome')->once()->with('', self::USER, self::SUCCESS);

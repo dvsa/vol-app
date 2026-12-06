@@ -235,9 +235,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
-        $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
-            ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\TxcInbox::class)
             ->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
@@ -266,9 +263,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
-        $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
-            ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\TxcInbox::class)
             ->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
@@ -277,10 +271,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
                     ->expects('getLocalAuthority')
                     ->andReturn($mockLocalAuthority)
                     ->getMock(),
-                m::mock(Entity\Ebsr\TxcInbox::class)
-                    ->shouldReceive('getLocalAuthority')
-                    ->andReturn($mockLocalAuthority)
-                    ->getMock(),
+                m::mock(Entity\Ebsr\TxcInbox::class),
             ]);
 
         $this->assertTrue($this->sut->isValid(static::DOCUMENT_ID));
@@ -301,9 +292,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
-        $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
-            ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\TxcInbox::class)
             ->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
@@ -312,10 +300,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
                     ->expects('getLocalAuthority')
                     ->andReturn($mockLocalAuthority)
                     ->getMock(),
-                m::mock(Entity\Ebsr\TxcInbox::class)
-                    ->shouldReceive('getLocalAuthority')
-                    ->andReturn(null)
-                    ->getMock(),
+                m::mock(Entity\Ebsr\TxcInbox::class),
             ]);
 
         $this->assertTrue($this->sut->isValid(static::DOCUMENT_ID));
@@ -341,9 +326,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthorityA);
 
-        $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
-            ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\TxcInbox::class)
             ->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
@@ -372,9 +354,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
-        $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
-            ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\TxcInbox::class)
             ->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
@@ -403,9 +382,6 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
-        $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
-            ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\TxcInbox::class)
             ->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)

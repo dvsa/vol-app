@@ -103,7 +103,6 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $form = m::mock();
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
         $form->shouldReceive('get')->with('form-actions')->times(5)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
@@ -138,7 +137,6 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
             )
             ->getMock();
 
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('cancel');
         $formActions->shouldReceive('get')

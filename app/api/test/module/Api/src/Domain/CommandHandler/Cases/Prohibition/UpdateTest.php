@@ -76,17 +76,11 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     ->expects('setProhibitionType')
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
-                            ->shouldReceive('getId')
-                            ->andReturn('pro_t_si')
-                            ->getMock()
                     )
 
                     // Get ID
                     ->shouldReceive('getId')->once()
                     ->andReturn($id)
-
-                    ->shouldReceive('setProhibitionDate')
-                    ->with("Yes")
 
                     ->shouldReceive('setProhibitionDate')
                     ->with(m::type(\DateTime::class))->once()
@@ -96,9 +90,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
                     ->shouldReceive('setIsTrailer')
                     ->with("N")->once()
-
-                    ->shouldReceive('setImposedAt')
-                    ->with("test imposed at")
 
                     ->getMock()
             )

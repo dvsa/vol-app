@@ -35,8 +35,6 @@ abstract class AbstractCallEntityMethodTestCase extends AbstractCommandHandlerTe
             ->andReturn($entityId);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
-            ->andReturn($entityId);
 
         $this->repoMap[$this->repoServiceName]->shouldReceive('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)

@@ -530,9 +530,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(false)
-            ->shouldReceive('getIdentity')
-            ->andReturn($this->getMockIdentity());
+            ->andReturn(false);
 
         $this->repoMap['User']
             ->shouldReceive('fetchById')
@@ -556,9 +554,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity')
-            ->andReturn($this->getMockIdentity());
+            ->andReturn(true);
 
         $command = Cmd::create($data);
 

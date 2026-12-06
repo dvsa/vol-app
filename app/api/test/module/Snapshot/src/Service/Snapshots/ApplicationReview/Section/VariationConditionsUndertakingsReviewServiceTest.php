@@ -185,11 +185,6 @@ final class VariationConditionsUndertakingsReviewServiceTest extends MockeryTest
             ->with(['foo2' => 'bar4'], 'variation', 'undertakings', 'deleted')->once()
             ->andReturn('2BAR4');
 
-        $this->mockTranslator->shouldReceive('translate')
-            ->andReturnUsing(
-                fn($string) => $string . '-translated'
-            );
-
         $this->assertEquals($expected, $this->sut->getConfigFromData($inputData));
     }
 }

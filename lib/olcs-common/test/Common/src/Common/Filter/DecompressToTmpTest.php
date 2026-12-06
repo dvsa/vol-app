@@ -33,7 +33,6 @@ final class DecompressToTmpTest extends MockeryTestCase
 
         $mockFilter = m::mock(Decompress::class);
         $mockFilter->expects('filter')->with($filename)->andReturn($filePath);
-        $mockFilter->shouldReceive('setTarget')->with($extractDir);
 
         $mockFileSystem = m::mock(\Common\Filesystem\Filesystem::class);
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);

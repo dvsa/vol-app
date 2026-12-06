@@ -15,7 +15,6 @@ use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Common\Form\Model\Form\Lva\Fieldset\ConvictionsPenaltiesData;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Form\Elements\InputFilters\ActionLink;
-use Laminas\Form\Element;
 
 final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
 {
@@ -63,12 +62,6 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
             ->andReturn($guidePath);
 
         $dataTable = m::mock(ConvictionsPenaltiesData::class);
-        $dataTable
-            ->shouldReceive('add')
-            ->with(
-                \Hamcrest\Matchers::anInstanceOf(Element::class),
-                \Hamcrest\Matchers::hasKeyValuePair('priority', \Hamcrest\Matchers::integerValue())
-            );
 
         $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
         $ConvictionsReadMoreLink
@@ -79,7 +72,6 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
         $form
-            ->shouldReceive('get')->with('data')->andReturn($dataTable)
             ->shouldReceive('get')->with('convictionsReadMoreLink')->once()->andReturn(
                 $ConvictionsReadMoreLink
             )->getMock();

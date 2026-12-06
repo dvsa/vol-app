@@ -152,7 +152,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class)->makePartial();
         $mockCd = m::mock(ContactDetails::class);
-        $mockCd->shouldReceive('getEmailAddress')->andReturn('test@test.com');
         $user->setContactDetails($mockCd);
 
         $this->repoMap['User']->shouldReceive('fetchForTma')->with(234)->once()->andReturn($user);

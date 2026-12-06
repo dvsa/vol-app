@@ -112,7 +112,6 @@ final class BusTest extends AbstractCommandHandlerTestCase
         $busMock->expects('getLicence')->andReturn($licenceMock);
         $busMock->shouldReceive('getRevertStatus->getId')->andReturn($revertStatus);
         $busMock->expects('getTrafficAreas')->andReturn($trafficAreas);
-        $busMock->shouldReceive('getRegNo')->andReturn($regNo);
         $busMock->expects('getIsShortNotice')->andReturn($shortNotice);
 
         $this->repoMap['Bus']->expects('fetchUsingId')->andReturn($busMock);
@@ -145,10 +144,6 @@ final class BusTest extends AbstractCommandHandlerTestCase
         $publicationLinkMock->expects('getId')->andReturn($publicationLinkId);
         $publicationLinkMock->shouldReceive('getPoliceDatas->clear')->once()->andReturnSelf();
 
-        $this->mockedSmServices[PublicationGenerator::class]
-            ->shouldReceive('createPublication')
-            ->andReturn($publicationLinkMock);
-
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
@@ -162,7 +157,6 @@ final class BusTest extends AbstractCommandHandlerTestCase
         $busMock->expects('getLicence')->andReturn($licenceMock);
         $busMock->shouldReceive('getRevertStatus->getId')->andReturn($revertStatus);
         $busMock->expects('getTrafficAreas')->andReturn($licenceTrafficAreas);
-        $busMock->shouldReceive('getRegNo')->andReturn($regNo);
         $busMock->expects('getId')->andReturn($id);
         $busMock->expects('getIsShortNotice')->andReturn($shortNotice);
 

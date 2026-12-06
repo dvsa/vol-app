@@ -38,9 +38,6 @@ final class WithdrawUnpaidIrhpTest extends AbstractCommandHandlerTestCase
 
         $irhpApplication1Id = 455;
         $irhpApplication1 = m::mock(IrhpApplication::class);
-        $irhpApplication1->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn($irhpApplication1Id);
         $irhpApplication1->expects('issueFeeOverdue')
             ->with($daysToPayIssueFee)
             ->andReturn(false);
@@ -56,9 +53,6 @@ final class WithdrawUnpaidIrhpTest extends AbstractCommandHandlerTestCase
 
         $irhpApplication3Id = 467;
         $irhpApplication3 = m::mock(IrhpApplication::class);
-        $irhpApplication3->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn($irhpApplication3Id);
         $irhpApplication3->expects('issueFeeOverdue')
             ->with($daysToPayIssueFee)
             ->andReturn(false);

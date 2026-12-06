@@ -66,8 +66,6 @@ final class BusServiceControllerTest extends MockeryTestCase
 
         $mockForm = m::mock(\Laminas\Form\Form::class);
         $mockForm->expects('get')->with('conditions')->andReturn($mockConditionsFieldset);
-        $mockForm->shouldReceive('hasAttribute')->with('action')->andReturnNull();
-        $mockForm->shouldReceive('setAttribute')->with('action', '');
 
         $this->formHelper->expects('createForm')->with($type)->andReturn($mockForm);
         $this->formHelper->expects('setFormActionFromRequest')->with(
@@ -152,7 +150,6 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->andReturn($params);
 
         $mockFieldset = m::mock(\Laminas\Form\Element::class);
-        $mockFieldset->shouldReceive('get')->with('fields')->andReturn($mockFieldset);
         $mockFieldset->shouldReceive('remove')
             ->times($opNotifiedLaPteRemoved ? 1 : 0)
             ->with('opNotifiedLaPte');

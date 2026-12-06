@@ -41,7 +41,6 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
         $mockQb = m::mock(\Doctrine\ORM\QueryBuilder::class);
         /** @var Entity\Application\Application|m\MockInterface $application */
         $application = m::mock(Entity\Application\Application::class);
-        $application->shouldReceive('hasPsvBreakdown')->andReturn(false);
         $application->expects('serialize')
             ->with([])
             ->andReturn(['foo' => 'bar'])

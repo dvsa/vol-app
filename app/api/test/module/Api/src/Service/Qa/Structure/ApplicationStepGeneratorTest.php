@@ -36,8 +36,6 @@ final class ApplicationStepGeneratorTest extends MockeryTestCase
         $elementContainer = 'element-container';
 
         $question = m::mock(Question::class);
-        $question->shouldReceive('getId')
-            ->andReturn($questionId);
         $question->shouldReceive('getActiveQuestionText->getQuestionShortKey')
             ->withNoArgs()
             ->andReturn($questionShortKey);

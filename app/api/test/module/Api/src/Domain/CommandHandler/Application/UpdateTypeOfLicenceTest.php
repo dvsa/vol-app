@@ -131,12 +131,6 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $application = self::getApplication(null, null, null);
 
         // Expectations
-        $application->shouldReceive('updateTypeOfLicence')
-            ->with(
-                'Y',
-                $this->mapRefData(Licence::LICENCE_CATEGORY_PSV),
-                $this->mapRefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL)
-            );
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
             ->once()
@@ -286,13 +280,6 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL),
                 $this->mapRefData(RefData::APP_VEHICLE_TYPE_PSV),
                 0
-            )
-            ->shouldReceive('getLicence')
-            ->andReturn(
-                m::mock(Licence::class)
-                ->shouldReceive('getId')
-                ->andReturn(222)
-                ->getMock()
             );
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')

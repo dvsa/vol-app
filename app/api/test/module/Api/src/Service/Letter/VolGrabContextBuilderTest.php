@@ -88,7 +88,6 @@ class VolGrabContextBuilderTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(10);
-        $licence->shouldReceive('isNi')->andReturn(true);
 
         $instance = new LetterInstance();
         $instance->setLicence($licence);

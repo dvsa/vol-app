@@ -431,8 +431,6 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $candidatePermit2 = m::mock(IrhpCandidatePermit::class)->makePartial();
         $candidatePermit2->setSuccessful(false);
         $candidatePermit2->setWanted(true);
-        $candidatePermit2->shouldReceive('getAssignedEmissionsCategory')
-            ->andReturn($euro5EmissionsCategory);
 
         $candidatePermit3 = m::mock(IrhpCandidatePermit::class)->makePartial();
         $candidatePermit3->setSuccessful(true);
@@ -443,8 +441,6 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $candidatePermit4 = m::mock(IrhpCandidatePermit::class)->makePartial();
         $candidatePermit4->setSuccessful(false);
         $candidatePermit4->setWanted(true);
-        $candidatePermit4->shouldReceive('getAssignedEmissionsCategory')
-            ->andReturn($euro6EmissionsCategory);
 
         $candidatePermit5 = m::mock(IrhpCandidatePermit::class)->makePartial();
         $candidatePermit5->setSuccessful(true);
@@ -932,9 +928,6 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->andReturn($applicationPathLockedOn);
 
         $question = m::mock(Question::class);
-        $question->shouldReceive('getFormControlType')
-            ->withNoArgs()
-            ->andReturn($formControlType);
         $question->expects('isCustom')
             ->withNoArgs()
             ->andReturn($isCustom);

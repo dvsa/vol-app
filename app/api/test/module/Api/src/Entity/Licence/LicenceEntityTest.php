@@ -950,8 +950,6 @@ final class LicenceEntityTest extends EntityTester
                         ->makePartial()
                         ->expects('getIsCompliance')
                         ->andReturn(1)
-                        ->shouldReceive('isOpen')
-                        ->andReturn(true)
                         ->getMock()
                 ]
             );

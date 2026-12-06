@@ -56,7 +56,6 @@ final class CanAccessLicenceOperatingCentreTest extends AbstractValidatorsTestCa
         $entity = m::mock(LicenceOperatingCentre::class);
 
         $repo = $this->mockRepo('LicenceOperatingCentre');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

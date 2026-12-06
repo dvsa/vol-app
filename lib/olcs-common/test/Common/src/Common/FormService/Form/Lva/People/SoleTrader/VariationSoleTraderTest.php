@@ -85,7 +85,6 @@ final class VariationSoleTraderTest extends MockeryTestCase
             ->once()
             ->with($form);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
         $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
@@ -117,7 +116,6 @@ final class VariationSoleTraderTest extends MockeryTestCase
             ->once()
             ->with($form);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
         $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()

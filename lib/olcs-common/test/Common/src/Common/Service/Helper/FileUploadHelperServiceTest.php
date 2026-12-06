@@ -611,10 +611,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
         $listElement = m::mock('\stdClass');
         $listElement->expects('getFieldsets')
-            ->andReturn([])
-            ->getMock()
-            ->shouldReceive('remove')
-            ->with('file1');
+            ->andReturn([]);
 
         $element = m::mock(ElementInterface::class);
         $element->expects('get')

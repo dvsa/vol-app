@@ -44,7 +44,6 @@ final class OutstandingFeesTest extends QueryHandlerTestCase
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class)
             ->expects('getId')
             ->andReturn($organisationId)
-            ->shouldReceive('serialize')
             ->getMock();
 
         $fees = [
@@ -79,8 +78,6 @@ final class OutstandingFeesTest extends QueryHandlerTestCase
     {
         return m::mock()
             ->expects('serialize')
-            ->shouldReceive('getId')
-            ->andReturn($feeId)
             ->getMock();
     }
 }

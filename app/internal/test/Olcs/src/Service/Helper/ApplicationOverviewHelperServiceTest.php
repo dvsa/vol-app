@@ -86,10 +86,7 @@ final class ApplicationOverviewHelperServiceTest extends MockeryTestCase
             ->andReturn('INTERIM_URL')
             ->shouldReceive('fromRoute')
             ->with('lva-application/change-of-entity', ['application' => 69])->once()
-            ->andReturn('CHANGE_OF_ENTITY_URL')
-            ->shouldReceive('fromRoute')
-            ->with('licence/grace-periods', ['licence' => 123])
-            ->andReturn('GRACE_PERIOD_URL');
+            ->andReturn('CHANGE_OF_ENTITY_URL');
 
         $this->assertEquals(
             $expectedViewData,

@@ -250,7 +250,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpPermitType->expects('isEcmtShortTerm')->andReturn($isEcmtShortTerm);
         $irhpPermitType->shouldReceive('isEcmtAnnual')->andReturn($isEcmtAnnual);
-        $irhpPermitType->shouldReceive('isBilateral')->andReturn($isBilateral);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitStock->expects('getIrhpPermitType')->andReturn($irhpPermitType);

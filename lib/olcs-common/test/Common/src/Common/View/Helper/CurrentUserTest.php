@@ -350,7 +350,6 @@ final class CurrentUserTest extends MockeryTestCase
     public function testIsInternalUser(): void
     {
         $mockAuthService = m::mock(AuthorizationService::class);
-        $mockAuthService->shouldReceive('getIdentity')->andReturn(new User());
         $mockAuthService->expects('isGranted')
             ->with('internal-user')
             ->andReturn(true);

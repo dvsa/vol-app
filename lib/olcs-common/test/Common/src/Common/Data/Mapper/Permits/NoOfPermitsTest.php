@@ -67,13 +67,6 @@ final class NoOfPermitsTest extends TestCase
 
         $for2021Html = 'Number of permits for 2021<br>You cannot request any more permits. All 12 have been issued.';
 
-        $this->translationHelperService->shouldReceive('translateReplace')
-            ->with(
-                'permits.page.multilateral.no-of-permits.guidance',
-                [12]
-            )
-            ->andReturn($translatedGuidanceText);
-
         $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.no-of-permits.multiple-issued',
@@ -319,13 +312,6 @@ final class NoOfPermitsTest extends TestCase
         $for2018Html = 'Number of permits for 2018<br>You cannot request any more permits. All 12 have been issued.';
         $for2019Html = 'Number of permits for 2019<br>You cannot request any more permits. All 12 have been issued.';
         $for2020Html = 'Number of permits for 2020<br>You cannot request any more permits. All 12 have been issued.';
-
-        $this->translationHelperService->shouldReceive('translateReplace')
-            ->with(
-                'permits.page.multilateral.no-of-permits.guidance',
-                [12]
-            )
-            ->andReturn($translatedGuidanceText);
 
         $this->translationHelperService->expects('translateReplace')
             ->with(

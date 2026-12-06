@@ -44,8 +44,6 @@ final class RestrictedCountriesFieldsetPopulatorTest extends MockeryTestCase
             ->once();
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('getName')
-            ->andReturn($fieldsetName);
         $fieldset->shouldReceive('setOption')
             ->with('radio-element', 'restrictedCountries')
             ->once();

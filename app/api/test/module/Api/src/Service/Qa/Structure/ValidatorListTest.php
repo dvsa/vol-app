@@ -51,9 +51,6 @@ final class ValidatorListTest extends MockeryTestCase
 
         $this->validator2 = m::mock(Validator::class);
         $this->validator2->shouldReceive('hasRule')
-            ->with($this->validator1Rule)
-            ->andReturn(false);
-        $this->validator2->shouldReceive('hasRule')
             ->with($this->validator2Rule)
             ->andReturn(true);
         $this->validator2->shouldReceive('hasRule')

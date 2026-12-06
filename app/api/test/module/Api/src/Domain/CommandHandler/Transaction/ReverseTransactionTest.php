@@ -68,10 +68,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $this->refData = [
             TransactionEntity::STATUS_COMPLETE,
             FeeEntity::STATUS_OUTSTANDING => m::mock(RefData::class)
-                ->makePartial()
-                ->shouldReceive('getDescription')
-                ->andReturn('Outstanding')
-                ->getMock(),
+                ->makePartial(),
             FeeEntity::METHOD_REVERSAL,
             FeeEntity::METHOD_CHEQUE,
             FeeEntity::METHOD_CASH,
@@ -138,10 +135,6 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
             ->andReturn('2345')
             ->shouldReceive('getPayerName')->once()
             ->andReturn('Bob');
-
-        $fee
-            ->shouldReceive('isBalancingFee')
-            ->andReturn(false);
 
         $ft1 = $this->mapReference(FeeTransactionEntity::class, 101);
         $ft1

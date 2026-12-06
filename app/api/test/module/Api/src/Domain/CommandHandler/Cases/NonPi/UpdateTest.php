@@ -87,9 +87,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     ->expects('setHearingType')
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
-                            ->shouldReceive('getId')
-                            ->andReturn('non_pi_type_off_proc')
-                            ->getMock()
                     )
                     ->shouldReceive('getId')->once()
                     ->andReturn($id)
@@ -118,9 +115,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('setOutcome')->once()
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
-                            ->shouldReceive('getId')
-                            ->andReturn('non_pio_nfa')
-                            ->getMock()
                     )
                     ->getMock()
             )

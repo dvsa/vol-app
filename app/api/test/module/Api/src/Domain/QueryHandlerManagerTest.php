@@ -104,7 +104,6 @@ final class QueryHandlerManagerTest extends MockeryTestCase
         $query = m::mock(QueryInterface::class)->makePartial();
 
         $mockService = m::mock();
-        $mockService->shouldReceive('handleQuery')->with($query)->andReturn(['response']);
 
         $this->sut->setService($query::class, $mockService);
 

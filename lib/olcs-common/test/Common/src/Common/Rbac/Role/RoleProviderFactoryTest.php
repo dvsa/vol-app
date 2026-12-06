@@ -18,7 +18,6 @@ final class RoleProviderFactoryTest extends TestCase
         $mockQuerySender = m::mock(QuerySender::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('getServiceLocator')->andReturnSelf();
         $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
 
         $sut = new RoleProviderFactory();

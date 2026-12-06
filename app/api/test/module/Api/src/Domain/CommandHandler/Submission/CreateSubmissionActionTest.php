@@ -63,11 +63,6 @@ final class CreateSubmissionActionTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing')
-            ->andReturn('testing');
-
         /** @var SubmissionActionEntity $savedSubmissionAction */
         $savedSubmissionAction = null;
 
@@ -123,11 +118,6 @@ final class CreateSubmissionActionTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = Cmd::create($data);
-
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing')
-            ->andReturn('testing');
 
         $this->sut->handleCommand($command);
     }

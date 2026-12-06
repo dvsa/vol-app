@@ -451,8 +451,6 @@ final class GeneratorTest extends MockeryTestCase
     private function mockSignatureSection(): void
     {
         $signatureType = m::mock(RefData::class);
-        $signatureType->shouldReceive('getId')
-            ->andReturn(RefData::SIG_PHYSICAL_SIGNATURE);
 
         $organisation = m::mock(Organisation::class);
         $organisation->shouldReceive('getType->getId')->andReturn(Organisation::ORG_TYPE_LLP);

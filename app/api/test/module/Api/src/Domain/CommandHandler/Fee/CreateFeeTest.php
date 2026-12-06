@@ -108,9 +108,7 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ->expects('isMiscellaneous')
             ->andReturn(false)
             ->shouldReceive('isAdjustment')->once()
-            ->andReturn(false)
-            ->shouldReceive('getDescription')
-            ->andReturn('some fee type');
+            ->andReturn(false);
 
         /** @var FeeEntity $savedFee */
         $savedFee = null;

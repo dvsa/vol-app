@@ -425,9 +425,6 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
 
-        $organisation->shouldReceive('hasInforceLicences')
-            ->andReturn(false);
-
         $command = Cmd::create($data);
 
         $this->repoMap['Organisation']->expects('fetchUsingId')

@@ -40,7 +40,6 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
 
         /** @var Entity\Licence\Licence|m\MockInterface $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
-        $licence->shouldReceive('hasPsvBreakdown')->andReturn(false);
         $licence->shouldReceive('getOtherActiveLicences->isEmpty')->andReturn(true);
         $licence->expects('serialize')
             ->with(['organisation'])

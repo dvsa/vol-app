@@ -57,7 +57,6 @@ final class CompanySearchTest extends MockeryTestCase
     {
         $mockHelperService = m::mock(FormHelperService::class);
         $data = [];
-        $mockHelperService->shouldReceive('processCompanyNumberLookupForm')->andReturn($data);
         $form = new Form();
 
         $data = [
@@ -82,7 +81,6 @@ final class CompanySearchTest extends MockeryTestCase
     {
         $mockHelperService = m::mock(FormHelperService::class);
         $data = [];
-        $mockHelperService->shouldReceive('processCompanyNumberLookupForm')->andReturn($data);
         $form = new Form();
 
         $data = [

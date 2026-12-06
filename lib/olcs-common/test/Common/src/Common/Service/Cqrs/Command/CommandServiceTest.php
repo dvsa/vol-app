@@ -84,7 +84,6 @@ final class CommandServiceTest extends MockeryTestCase
     {
         $this->mockCmd->shouldReceive('isValid')->once()->andReturn(true);
         $this->mockRouter->expects('assemble')->andThrow(new RouterRuntimeException('err_message'));
-        $this->mockFlashMsgr->shouldReceive('addErrorMessage')->with('DEBUG: err_message');
 
         $this->expectException(Exception::class);
         $this->sut->send($this->mockCmd);

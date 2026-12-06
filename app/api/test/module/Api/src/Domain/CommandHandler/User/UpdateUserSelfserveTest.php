@@ -55,10 +55,7 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $mockPasswordService = m::mock(PasswordService::class)
-            ->shouldReceive('generatePassword')
-            ->andReturn('GENERATED_PASSWORD')
-            ->getMock();
+        $mockPasswordService = m::mock(PasswordService::class);
 
         $this->mockAuthAdapter = m::mock(ValidatableAdapterInterface::class);
 
@@ -255,7 +252,6 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $contactType = m::mock(RefData::class);
-        $contactType->shouldReceive('getId')->andReturn('ct_user');
 
         /** @var ContactDetailsEntity $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();

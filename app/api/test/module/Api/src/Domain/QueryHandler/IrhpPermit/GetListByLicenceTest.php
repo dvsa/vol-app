@@ -310,10 +310,6 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
 
         $bundledIrhpPermits = [];
 
-        $this->sut->shouldReceive('resultList')
-            ->with($irhpPermits, $expectedBundle)
-            ->andReturn($bundledIrhpPermits);
-
         $this->mockedSmServices['PermitsCommonRangeBasedRestrictedCountriesProvider']
             ->shouldReceive('getList')
             ->never();

@@ -54,10 +54,6 @@ final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
             ->andReturn('PSV421-restricted-translated [%s]');
 
         $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_PSV421-Standard')
-            ->andReturn('PSV421-standard-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
             ->with('markup-application_undertakings_PSV421-declare')
             ->andReturn('PSV421-declare-translated');
 
@@ -66,20 +62,12 @@ final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
             ->andReturn('GV79-auth-lgv-translated [%s]');
 
         $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV79-auth-other')
-            ->andReturn('GV79-auth-other-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
             ->with('markup-application_undertakings_GV79-NI-auth-other')
             ->andReturn('GV79-NI-auth-other-translated');
 
         $this->mockTranslator->shouldReceive('translate')
             ->with('markup-application_undertakings_GV79')
             ->andReturn('GV79-translated [%s]');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV79-Standard')
-            ->andReturn('GV79-standard-translated [%s]');
 
         $this->mockTranslator->shouldReceive('translate')
             ->with('markup-application_undertakings_GV79-declare')

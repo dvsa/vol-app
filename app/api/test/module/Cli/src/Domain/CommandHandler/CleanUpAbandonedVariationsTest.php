@@ -60,7 +60,6 @@ final class CleanUpAbandonedVariationsTest extends AbstractCommandHandlerTestCas
         $response = $this->sut->handleCommand(Command::create([]));
 
         $deleteCommand = m::mock(DeleteVariation::class);
-        $deleteCommand->shouldReceive('handleCommand');
 
         $expected = [
             'id' => [

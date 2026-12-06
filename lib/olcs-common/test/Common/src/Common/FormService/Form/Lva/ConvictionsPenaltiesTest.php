@@ -10,7 +10,6 @@ use Common\FormService\Form\Lva\ConvictionsPenalties;
 use Common\RefData;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Helper\UrlHelperService;
-use Hamcrest\Matchers;
 use Laminas\Form\Element;
 use Laminas\Form\Element\Radio;
 use Laminas\Form\ElementInterface;
@@ -59,12 +58,6 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
             ->andReturn($guidePath);
 
         $dataTable = m::mock(ConvictionsPenaltiesData::class);
-        $dataTable
-            ->shouldReceive('add')
-            ->with(
-                Matchers::anInstanceOf(Element::class),
-                Matchers::hasKeyValuePair('priority', Matchers::integerValue())
-            );
 
         $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
         $ConvictionsReadMoreLink
@@ -74,7 +67,6 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
             )->getMock();
 
         $this->mockedForm
-            ->shouldReceive('get')->with('data')->andReturn($dataTable)
             ->shouldReceive('get')->with('convictionsReadMoreLink')->andReturn(
                 $ConvictionsReadMoreLink
             )->getMock();
@@ -138,7 +130,6 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
                 ->shouldReceive('getAttribute')->with('class')->twice()->andReturn('')
                 ->shouldReceive('setAttribute')->with('class', ' five-eights')->once()
                 ->getMock()
-                ->shouldReceive('getAttribute')->with('class')->andReturn('')
                 ->shouldReceive('setAttribute')
                 ->with('class', ' director-change')->once()
                 ->getMock()

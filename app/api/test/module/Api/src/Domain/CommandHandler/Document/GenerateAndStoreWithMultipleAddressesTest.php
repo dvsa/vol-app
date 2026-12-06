@@ -18,7 +18,6 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Api\Entity\Licence\LicenceOperatingCentre;
 use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
-use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Service\Document\DocumentGenerator;
 use Dvsa\Olcs\Api\Service\Document\NamingService;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
@@ -158,7 +157,6 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
             $mockPractitioner->expects('getName')->andReturn($practitioner['name']);
             $mockPractitioner->expects('getAddressLine1')->andReturn($practitioner['addressLine1']);
             $mockPractitioner->expects('getAddressLine2')->andReturn($practitioner['addressLine2']);
-            $mockPractitioner->shouldReceive('getAddressLine3')->andReturn($practitioner['addressLine3']);
             $mockPractitioner->expects('getLocality')->andReturn($practitioner['locality']);
             $mockPractitioner->expects('getPostalCode')->andReturn($practitioner['postalCode']);
             $mockPractitioners[] = $mockPractitioner;
@@ -221,34 +219,6 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
             $mockLicence->shouldReceive('getCorrespondenceCd')->andReturn(
                 $this->addressProvider('correspondenceAddress', $noCorrespondanceAddress)['correspondenceAddress']
             )->getMock()
-                ->shouldReceive('getEstablishmentCd')
-                ->andReturn(
-                    $this->addressProvider('establishmentAddress')['establishmentAddress']
-                )
-                ->getMock()
-                ->shouldReceive('getTransportConsultantCd')
-                ->andReturn(
-                    $this->addressProvider('transportConsultantAddress')['transportConsultantAddress']
-                )
-                ->getMock()
-                ->shouldReceive('getOrganisation')
-                ->andReturn(
-                    m::mock(Organisation::class)->shouldReceive('getContactDetails')->andReturn(
-                        $this->addressProvider('registeredAddress')['registeredAddress']
-                    )->getMock()
-                )
-                ->getMock()
-        );
-        $mockLicence->shouldReceive('getOperatingCentres')->andReturn(
-            [
-                m::mock(LicenceOperatingCentre::class)->shouldReceive('getOperatingCentre')->andReturn(
-                    m::mock(OperatingCentre::class)->shouldReceive('getAddress')->andReturn(
-                        m::mock(Address::class)->shouldReceive('serialize')->andReturn(
-                            $this->addressProvider('operatingCentreAddress')['operatingCentreAddress']->getAddress()->serialize()
-                        )->getMock()
-                    )->getMock()
-                )->getMock()
-            ]
         );
     }
 

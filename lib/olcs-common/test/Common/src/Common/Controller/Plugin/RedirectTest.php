@@ -89,9 +89,7 @@ final class RedirectTest extends MockeryTestCase
             ->andReturn($mockEvent);
 
         $this->sut->shouldReceive('getController')->twice()
-            ->andReturn($mockController)
-            ->shouldReceive('toRoute')
-            ->with($route, $params, [], false);
+            ->andReturn($mockController);
 
         $this->assertEquals($mockResponse, $this->sut->toRouteAjax($route, $params, $options));
     }

@@ -32,13 +32,11 @@ final class VariationTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
 
         $this->mockedSmServices = [
             'FeesHelperService' => m::mock(),
             'SectionAccessService' => m::mock(),
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
             \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture::class => new \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture(
                 m::mock(\Dvsa\Olcs\Api\Service\Toggle\ToggleService::class)
                     ->expects('isEnabled')->andReturn(false)->getMock()
@@ -135,12 +133,6 @@ final class VariationTest extends QueryHandlerTestCase
     protected function getMockFee(mixed $amount): mixed
     {
         $mock = m::mock(FeeEntity::class)->makePartial();
-        $mock
-            ->setGrossAmount($amount)
-            ->shouldReceive('getOutstandingAmount')
-            ->andReturn($amount)
-            ->shouldReceive('serialize')
-            ->andReturn(['amount' => $amount]);
         return $mock;
     }
 }

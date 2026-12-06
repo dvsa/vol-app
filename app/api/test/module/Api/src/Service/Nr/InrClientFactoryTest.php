@@ -51,7 +51,6 @@ final class InrClientFactoryTest extends TestCase
         $mockSl = m::mock(ContainerInterface::class);
 
         $mockSl->expects('get')->with('config')->andReturn($config);
-        $mockSl->shouldReceive('get')->with(RestClient::class)->andReturn($restClient);
         $mockSl->expects('build')->with(Provider::class, $oauth2)->andReturn($mockTokenProvider);
 
         $sut = new InrClientFactory();

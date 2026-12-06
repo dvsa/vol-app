@@ -216,9 +216,6 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
             ->andReturn($paymentDeadlineNumDays);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('calculateTotalPermitsRequired')
-            ->withNoArgs()
-            ->andReturn($permitsRequired);
         $irhpPermitApplication->expects('countPermitsAwarded')
             ->withNoArgs()
             ->andReturn($permitsAwarded);
@@ -243,10 +240,6 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
 
         $paidFee = m::mock(Fee::class)->makePartial();
         $paidFee->setFeeStatus(new RefData(Fee::STATUS_PAID));
-        $paidFee->shouldReceive('isEcmtIssuingFee')->withNoArgs()->andReturn(true);
-        $paidFee->shouldReceive('getFeeTypeAmount')->withNoArgs()->andReturn(999);
-        $paidFee->shouldReceive('getOutstandingAmount')->withNoArgs()->andReturn(999);
-        $paidFee->shouldReceive('getInvoicedDateTime')->withNoArgs()->andReturn(new DateTime('1 January 2018'));
 
         $fee = m::mock(Fee::class)->makePartial();
         $fee->setFeeStatus($outstandingStatus);

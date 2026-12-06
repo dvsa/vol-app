@@ -475,10 +475,6 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             'feeRequired' => 'N'
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
-            ->andReturn(false);
-
         $command = \Dvsa\Olcs\Transfer\Command\Licence\CreateVariation::create($data);
 
         /** @var m\Mock|LicenceEntity $licence */

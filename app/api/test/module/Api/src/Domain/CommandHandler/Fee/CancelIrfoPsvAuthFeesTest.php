@@ -72,10 +72,6 @@ final class CancelIrfoPsvAuthFeesTest extends AbstractCommandHandlerTestCase
                     ->setFeeStatus(new RefDataEntity(FeeEntity::STATUS_PAID))
                     ->setFeeType(
                         m::mock(FeeTypeEntity::class)
-                            ->shouldReceive('getFeeType')
-                            ->andReturnSelf()
-                            ->shouldReceive('getId')
-                            ->andReturn(RefDataEntity::FEE_TYPE_IRFOPSVANN)->getMock()
                     ),
             ]
         ];

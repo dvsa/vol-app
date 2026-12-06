@@ -42,10 +42,6 @@ final class SummaryTest extends QueryHandlerTestCase
             ->zeroOrMoreTimes()
             ->andReturnUsing(
                 fn($category) => $category
-            )
-            ->shouldReceive('getSubCategoryReference')
-            ->andReturnUsing(
-                fn($category) => $category
             );
     }
 
@@ -228,13 +224,6 @@ final class SummaryTest extends QueryHandlerTestCase
         $docs = new ArrayCollection();
         $docs->add(m::mock());
 
-        $mockApplication->shouldReceive('getApplicationDocuments')
-            ->with(
-                Entity\System\Category::CATEGORY_APPLICATION,
-                Entity\System\Category::DOC_SUB_CATEGORY_FINANCIAL_EVIDENCE_DIGITAL
-            )
-            ->andReturn($docs);
-
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
             ->with($query)
@@ -304,9 +293,6 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->expects('getTransportManagers')->andReturn($tms);
         $mockApplication->expects('getLatestOutstandingApplicationFee')->andReturn(null);
 
-        $mockApplication->shouldReceive('getStatus')->andReturn(
-            $mockRefData
-        );
         $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
@@ -909,8 +895,6 @@ final class SummaryTest extends QueryHandlerTestCase
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->shouldReceive('canAddOperatingCentresEvidence')->andReturn(false);
-        $mockApplication->shouldReceive('canAddFinancialEvidence')->andReturn(false);
 
         $mockApplication->expects('getStatus')->andReturn(
             $mockRefData
@@ -972,8 +956,6 @@ final class SummaryTest extends QueryHandlerTestCase
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->shouldReceive('canAddOperatingCentresEvidence')->andReturn(false);
-        $mockApplication->shouldReceive('canAddFinancialEvidence')->andReturn(false);
 
         $mockApplication->expects('getStatus')->andReturn(
             $mockRefData
@@ -1034,8 +1016,6 @@ final class SummaryTest extends QueryHandlerTestCase
         /** @var Entity\Application\Application|m\MockInterface $mockApplication */
         $mockApplication = m::mock(Entity\Application\Application::class)->makePartial();
         $mockApplication->expects('serialize')->andReturn(['foo' => 'bar']);
-        $mockApplication->shouldReceive('canAddOperatingCentresEvidence')->andReturn(false);
-        $mockApplication->shouldReceive('canAddFinancialEvidence')->andReturn(false);
 
         $mockApplication->expects('getStatus')->andReturn(
             $mockRefData

@@ -39,10 +39,8 @@ final class TaxiPhvTest extends MockeryTestCase
     public function testGetForm(): void
     {
         $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->with('save');
         $formActions->expects('remove')->with('cancel');
 
         $form = m::mock(\Common\Form\Form::class);

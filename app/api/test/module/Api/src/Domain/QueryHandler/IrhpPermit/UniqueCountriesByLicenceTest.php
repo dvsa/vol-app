@@ -31,9 +31,6 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
         $licenceId = 797;
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL;
 
-        $this->query->shouldReceive('getLicence')
-            ->withNoArgs()
-            ->andReturn($licenceId);
         $this->query->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);

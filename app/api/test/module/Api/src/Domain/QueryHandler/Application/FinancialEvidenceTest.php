@@ -57,10 +57,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
 
         $query = Qry::create(['id' => $applicationId]);
 
-        $mockGoodsOrPsv = m::mock()
-            ->shouldReceive('getId')
-            ->andReturn($goodsOrPsv)
-            ->getMock();
+        $mockGoodsOrPsv = m::mock();
 
         $mockDocument = m::mock()
             ->shouldReceive('serialize')
@@ -79,8 +76,6 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             ->once()
             ->shouldReceive('getTotAuthVehicles')->once()
             ->andReturn($totAuthVehicles)
-            ->shouldReceive('getGoodsOrPsv')
-            ->andReturn($mockGoodsOrPsv)
             ->shouldReceive('getOtherActiveLicencesForOrganisation')->once()
             ->andReturn(
                 array_filter(

@@ -88,9 +88,6 @@ final class StockLicenceMaxPermittedCounterTest extends MockeryTestCase
         $totAuthVehicles = 12;
         $totAuthVehiclesTimesTwo = 24;
 
-        $this->irhpPermitType->shouldReceive('isEcmtAnnual')
-            ->withNoArgs()
-            ->andReturnFalse();
         $this->irhpPermitType->shouldReceive('isEcmtShortTerm')
             ->withNoArgs()->twice()
             ->andReturnTrue();

@@ -38,7 +38,6 @@ final class SearchTest extends MockeryTestCase
         $this->sut = new SearchService($this->mockClient, $this->mockAuthSrv, $this->mockSPRepo);
 
         $this->mockAuthSrv->shouldReceive('getIdentity->getUser')->andReturn($this->mockUser);
-        $this->mockUser->shouldReceive('getUser')->andReturnSelf();
 
         $mockedSmServices = [
             AuthorizationService::class => $this->mockAuthSrv,
@@ -320,10 +319,6 @@ final class SearchTest extends MockeryTestCase
     {
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(true);
 
-        $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
-
         $this->mockClient->expects('search')->andReturnUsing(
             function (array $params) {
                 $this->assertSame('licence', $params['index']);
@@ -351,7 +346,6 @@ final class SearchTest extends MockeryTestCase
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
             ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->expectException(
@@ -514,10 +508,6 @@ final class SearchTest extends MockeryTestCase
     public function testSearchWithAnEmptyResponseReturnsNoResults(): void
     {
         $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(true);
-
-        $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
 
         $this->mockClient->expects('search')->andReturn([]);
 

@@ -36,7 +36,6 @@ Test the bus reg text 2 filter')]
         ];
 
         $tradingName = m::mock(TradingNameEntity::class);
-        $tradingName->shouldReceive('getName')->andReturn($organisationTradingName1);
         $tradingName2 = m::mock(TradingNameEntity::class);
         $tradingName2->expects('getName')->andReturn($organisationTradingName2);
         $tradingNames = new ArrayCollection([$tradingName, $tradingName2]);
@@ -46,7 +45,6 @@ Test the bus reg text 2 filter')]
         $organisationMock->expects('getTradingNames')->andReturn($tradingNames);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getOrganisation')->andReturn($organisationMock);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
         $publicationLink->shouldReceive('getLicence->getOrganisation')->andReturn($organisationMock);

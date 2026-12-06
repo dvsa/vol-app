@@ -37,12 +37,9 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
-        $currentUser->shouldReceive('isSoleTrader')->andReturn(false);
 
         $this->mockedSmServices = [
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
@@ -70,7 +67,6 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
         $mockOrganisation->shouldReceive('getLicences->first->getId')->andReturn($licenceId);
-        $mockOrganisation->shouldReceive('getCalculatedBundleValues')->andReturn([]);
         $mockOrganisation->expects('serialize')->andReturn(['id' => $organisationId]);
 
         $this->repoMap['Organisation']->expects('fetchUsingId')

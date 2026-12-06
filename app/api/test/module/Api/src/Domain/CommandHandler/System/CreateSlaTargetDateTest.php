@@ -65,8 +65,6 @@ final class CreateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $command = Command::create($params);
 
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
-            ->andReturnSelf();
 
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
             ->shouldReceive('getIdentity->getUser')
@@ -127,8 +125,6 @@ final class CreateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $command = Command::create($params);
 
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
-            ->andReturnSelf();
 
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
             ->shouldReceive('getIdentity->getUser')

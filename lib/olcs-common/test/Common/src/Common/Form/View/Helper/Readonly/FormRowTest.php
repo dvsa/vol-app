@@ -81,13 +81,11 @@ final class FormRowTest extends MockeryTestCase
         $mockRemoveIfReadOnly = m::mock(\Laminas\Form\ElementInterface::class);
         $mockRemoveIfReadOnly
             ->shouldReceive('getAttribute')->with('type')->andReturnNull()
-            ->shouldReceive('getAttribute')->with('class')->andReturnNull('unit_CssClass')
             ->shouldReceive('getOption')->with('remove_if_readonly')->andReturn(true);
 
         $mockText = m::mock(\Laminas\Form\ElementInterface::class);
         $mockText
             ->shouldReceive('getAttribute')->with('type')->andReturn('textarea')
-            ->shouldReceive('getAttribute')->with('class')->andReturnNull()
             ->shouldReceive('getLabel')->andReturn('Label')
             ->shouldReceive('getValue')->andReturn('Value')
             ->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
@@ -98,12 +96,10 @@ final class FormRowTest extends MockeryTestCase
             ->shouldReceive('getLabel')->andReturn('Label')
             ->shouldReceive('getValue')->andReturn('Value')
             ->shouldReceive('getLabelOption')->andReturn(false)
-            ->shouldReceive('getAttribute')->andReturn(false)
             ->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
 
         $mockHtmlTranslated = m::mock(\Common\Form\Elements\Types\HtmlTranslated::class);
         $mockHtmlTranslated
-            ->shouldReceive('getValue')->andReturn('<b>text</b>')
             ->shouldReceive('getAttribute')->andReturn('html-translated')
             ->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull()
             ->shouldReceive('getLabel')->andReturn('')
@@ -124,17 +120,11 @@ final class FormRowTest extends MockeryTestCase
             ],
         ];
         $mockTableBuilder = m::mock(\Common\Service\Table\TableBuilder::class);
-        $mockTableBuilder
-            ->shouldReceive('setDisabled')->with(true)
-            ->shouldReceive('getColumns')->andReturn($columns)
-            ->shouldReceive('setColumns')->with($newColumns);
 
         $mockTable = m::mock(Elements\Types\Table::class);
         $mockTable
             ->shouldReceive('getAttribute')->with('type')->andReturnNull()
-            ->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull()
-            ->shouldReceive('getTable')->andReturn($mockTableBuilder)
-            ->shouldReceive('render')->andReturn('<table></table>');
+            ->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
 
         return [
             [
@@ -158,7 +148,6 @@ final class FormRowTest extends MockeryTestCase
             ],
             'htmlTranslatedNoLabel' => [
                 'element' => m::mock(\Common\Form\Elements\Types\HtmlTranslated::class)
-                        ->shouldReceive('getValue')->andReturn('<b>text</b>')
                         ->shouldReceive('getAttribute')->andReturn('unit_CssClass')
                         ->shouldReceive('getOption')->andReturnNull()
                         ->shouldReceive('getLabel')->andReturn(null)

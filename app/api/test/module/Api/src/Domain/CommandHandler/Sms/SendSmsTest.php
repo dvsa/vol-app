@@ -274,7 +274,6 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $m = $this->message();
         $m->setStatus($this->refData[NotifyMessage::STATUS_CREATED]);
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
         $this->transport->shouldNotReceive('send');
         $this->messageRepo->shouldNotReceive('save');
 

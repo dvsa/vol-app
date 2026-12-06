@@ -70,7 +70,6 @@ final class LogErrorTest extends TestCase
     {
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldReceive('getParam')->atLeast()->once()->with('exception')->andReturn(null);
-        $mockEvent->shouldReceive('getParam')->with('exceptionNoLog')->andReturn(null);
 
         $sut = new LogError();
         $sut->onDispatchError($mockEvent);

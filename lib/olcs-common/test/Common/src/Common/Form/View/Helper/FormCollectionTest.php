@@ -196,8 +196,6 @@ final class FormCollectionTest extends MockeryTestCase
     public function testReadOnly(): void
     {
         $mockElement = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockElement->shouldReceive('getOption')->with('hint')->andReturnNull();
-        $mockElement->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
 
         $mockHelper = m::mock(\Common\Form\View\Helper\Readonly\FormRow::class);
         $mockHelper->expects('__invoke')->with($mockElement)->andReturn('element');
@@ -209,18 +207,15 @@ final class FormCollectionTest extends MockeryTestCase
 
         $mockFieldset = m::mock(\Laminas\Form\FieldsetInterface::class);
         $mockFieldset->expects('getMessages')->andReturn([]);
-        $mockFieldset->shouldReceive('getAttribute')->with('class')->andReturn('unit_CssClass');
         $mockFieldset->expects('getAttributes')->andReturn([]);
         $mockFieldset->expects('getIterator')->andReturn($iterator);
         $mockFieldset->expects('getOption')->with('readonly')->andReturn(true);
         $mockFieldset->expects('getOption')->with('hint')->andReturnNull();
         $mockFieldset->shouldReceive('getOption')->with('hintClass')->andReturnNull()->once();
-        $mockFieldset->shouldReceive('getOption')->with('hintFormat')->andReturnNull();
         $mockFieldset->expects('getOption')->with('remove_if_readonly')->andReturnNull();
 
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);
-        $mockView->shouldReceive('formCollection')->andReturn($mockHelper);
         $mockView->expects('plugin')->with('readonlyformrow')->andReturn($mockHelper);
         $mockView->expects('plugin')->with(FormFieldset::class)->andReturn($mockFieldsetHlpr);
 
@@ -320,13 +315,13 @@ final class FormCollectionTest extends MockeryTestCase
     {
         $mockView = m::mock(PhpRenderer::class);
         $mockView->shouldReceive('plugin')->with('formrow')->once()->andReturn(
-            m::mock(Helper\AbstractHelper::class)->shouldReceive('render')->getMock()
+            m::mock(Helper\AbstractHelper::class)
         );
         $mockView->shouldReceive('plugin')->with('escapehtml')->once()->andReturn(
-            m::mock(Helper\AbstractHelper::class)->shouldReceive('render')->getMock()
+            m::mock(Helper\AbstractHelper::class)
         );
         $mockView->shouldReceive('plugin')->with('escapehtmlattr')->once()->andReturn(
-            m::mock(Helper\AbstractHelper::class)->shouldReceive('render')->getMock()
+            m::mock(Helper\AbstractHelper::class)
         );
         $mockView->shouldReceive('plugin')->with('formRadioHorizontal')->once()->andReturn(
             static fn() => "formRadioHorizontal MARKUP"

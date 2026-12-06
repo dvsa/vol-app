@@ -75,9 +75,6 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $docCollection = new ArrayCollection();
 
-        $this->documentRepo->shouldReceive('fetchUnlinkedOcDocumentsForEntity')->with($entity)
-            ->andReturn($docCollection);
-
         if (!empty($expected)) {
             $this->expectException(ValidationException::class);
             $this->expectExceptionMessage(var_export($expected, true));
@@ -172,7 +169,6 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $entity = m::mock(Application::class)->makePartial();
         $entity->setIsVariation(true);
         $entity->setNiFlag('N');
-        $entity->shouldReceive('getTrafficArea')->andReturn(null);
 
         $command = CreateOperatingCentre::create($commandData);
 

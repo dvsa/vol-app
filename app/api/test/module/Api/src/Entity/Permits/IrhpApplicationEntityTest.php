@@ -1994,10 +1994,6 @@ final class IrhpApplicationEntityTest extends EntityTester
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetSectionCompletionBilateral')]
     public function testGetSectionCompletionBilateral(mixed $data, mixed $expected): void
     {
-        $this->sut->shouldReceive('canBeSubmitted')
-            ->withNoArgs()
-            ->andReturn($data['canBeSubmitted']);
-
         $this->sut->expects('getBilateralCountriesAndStatuses')
             ->withNoArgs()
             ->andReturn($data['countries']);
@@ -2907,8 +2903,6 @@ final class IrhpApplicationEntityTest extends EntityTester
         $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpPermitType->expects('isEcmtShortTerm')
             ->andReturn(true);
-        $irhpPermitType->shouldReceive('isEcmtAnnual')
-            ->andReturn(false);
 
         $irhpApplication = m::mock(Entity::class)->makePartial();
         $irhpApplication->setIrhpPermitType($irhpPermitType);
@@ -3288,7 +3282,6 @@ final class IrhpApplicationEntityTest extends EntityTester
     {
         $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn(true);
-        $irhpPermitType->shouldReceive('isMultilateral')->withNoArgs()->andReturn(false);
 
         $this->sut->setIrhpPermitType($irhpPermitType);
 
@@ -3499,7 +3492,6 @@ final class IrhpApplicationEntityTest extends EntityTester
         $questionText->shouldReceive('getQuestion->getQuestionType->getId')->withNoArgs()->andReturn($prefix . '-type');
 
         $question = m::mock(Question::class)->makePartial();
-        $question->shouldReceive('getQuestion')->withNoArgs()->andReturn($question);
         $question->shouldReceive('getActiveQuestionText')->with($createdOn)->andReturn($questionText);
         $question->expects('getSlug')->withNoArgs()->andReturn($prefix . '-slug');
         $question->shouldReceive('isCustom')->withNoArgs()->andReturn(false);

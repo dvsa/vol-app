@@ -204,11 +204,6 @@ final class LicenceTest extends QueryHandlerTestCase
 
         $licence->setCorrespondenceCd($contactDetails);
 
-        $licence
-            ->setId($licenceId)
-            ->shouldReceive('serialize')
-            ->andReturn(['foo' => 'bar']);
-
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);

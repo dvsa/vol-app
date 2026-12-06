@@ -36,7 +36,6 @@ final class LicenceTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
 
         $this->repoMap['LicenceVehicle']->expects('fetchActiveVehicleCount')
             ->with(111)

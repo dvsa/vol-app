@@ -58,9 +58,7 @@ final class EnabledSectionTraitTest extends MockeryTestCase
                 ->expects('camelToUnderscore')
                 ->with('typeOfLicence')->andReturn('type_of_licence')
                 ->shouldReceive('camelToUnderscore')
-                ->with('businessType')->andReturn('business_type')
-                ->shouldReceive('camelToUnderscore')
-                ->with('undertakings')->andReturn('undertakings');
+                ->with('businessType')->andReturn('business_type');
 
         $result = $this->sut->setEnabledAndCompleteFlagOnSections($sections, $completions);
 

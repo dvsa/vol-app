@@ -229,9 +229,6 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
 
-        $this->references[ApplicationEntity::class][1]->shouldReceive('getLicence')
-            ->andReturn($this->references[LicenceEntity::class][7]);
-
         $this->repoMap['Impounding']->expects('fetchUsingId')->andReturn($impoundingMock);
         $this->repoMap['TrafficArea']->expects('fetchAll')->andReturn($allTrafficAreas);
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
@@ -325,9 +322,6 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLinkMock->shouldReceive('getId')->times(5)->andReturn(1);
         $publicationLinkMock->shouldReceive('getPoliceDatas->clear')->times(4)->andReturnSelf();
-
-        $this->references[ApplicationEntity::class][1]->shouldReceive('getLicence')
-            ->andReturn($this->references[LicenceEntity::class][7]);
 
         $this->repoMap['Impounding']->expects('fetchUsingId')->andReturn($impoundingMock);
         $this->repoMap['TrafficArea']->expects('fetchAll')->andReturn($allTrafficAreas);

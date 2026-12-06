@@ -13,7 +13,6 @@ namespace Dvsa\OlcsTest\Api\Domain\QueryHandler\Licence;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficAreaEnforcementArea;
-use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity\EnforcementArea\EnforcementArea;
 use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
@@ -40,7 +39,6 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
 
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class)
@@ -76,10 +74,6 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         $this->repoMap['LicenceOperatingCentre']->expects('fetchByLicenceIdForOperatingCentres')
             ->with(111, $query)
             ->andReturn(['a', 'b']);
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(true);
 
         $this->repoMap['TrafficArea']->expects('getValueOptions')
             ->andReturn(['foo' => 'bar']);
@@ -149,10 +143,6 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         $this->repoMap['LicenceOperatingCentre']->expects('fetchByLicenceIdForOperatingCentres')
             ->with(111, $query)
             ->andReturn(['a', 'b']);
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(true);
 
         $this->repoMap['TrafficArea']->expects('getValueOptions')
             ->andReturn(['foo' => 'bar']);

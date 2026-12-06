@@ -44,7 +44,6 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
 
         // Mock PI entity
         $mockPi = m::mock(PiEntity::class);
-        $mockPi->shouldReceive('getId')->andReturn($piId);
 
         // Mock Case entity
         $mockCase = m::mock(CaseEntity::class);
@@ -152,7 +151,6 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
 
         // Mock Case entity without public inquiry
         $mockCase = m::mock(CaseEntity::class);
-        $mockCase->shouldReceive('getId')->andReturn($caseId);
         $mockCase->expects('getPublicInquiry')->andReturn(null); // No PI
 
         // Set up references
@@ -196,11 +194,9 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
 
         // Mock PI entity
         $mockPi = m::mock(PiEntity::class);
-        $mockPi->shouldReceive('getId')->andReturn($piId);
 
         // Mock Case entity
         $mockCase = m::mock(CaseEntity::class);
-        $mockCase->shouldReceive('getId')->andReturn($caseId);
         $mockCase->expects('getPublicInquiry')->andReturn($mockPi);
 
         // Set up references
@@ -260,7 +256,6 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
 
         // Mock PI entity
         $mockPi = m::mock(PiEntity::class);
-        $mockPi->shouldReceive('getId')->andReturn($piId);
 
         // Mock Case entity
         $mockCase = m::mock(CaseEntity::class);

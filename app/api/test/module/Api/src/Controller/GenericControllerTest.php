@@ -288,7 +288,6 @@ final class GenericControllerTest extends TestCase
 
         $mockSl = m::mock(PluginManager::class)
             ->expects('get')->with('params', null)->andReturn($mockParams)
-            ->shouldReceive('get')->with('QueryHandlerManager')->andReturn($this->queryHandlerManager)
             ->shouldReceive('get')->with('response', null)->once()->andReturn($mockResponse)
             ->shouldReceive('setController')->times(3)
             ->getMock();

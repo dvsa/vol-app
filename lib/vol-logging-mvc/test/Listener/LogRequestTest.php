@@ -183,9 +183,6 @@ final class LogRequestTest extends TestCase
         );
 
         $mockRouteMatch = m::mock(RouteMatch::class);
-        $mockEvent->shouldReceive('getRouteMatch')->andReturn($mockRouteMatch);
-        $mockRequest->shouldReceive('getUri')->andReturn('uri');
-        $mockRouteMatch->shouldReceive('getMatchedRouteName')->andReturn('route-name');
 
         $sut = new LogRequest();
         $sut->setLogger($mockLog);
@@ -195,7 +192,6 @@ final class LogRequestTest extends TestCase
     public function testConsoleOnDispatchEnd(): void
     {
         $mockRequest = m::mock(CliLoggableInterface::class);
-        $mockRequest->shouldReceive('getScriptPath')->andReturn('file.php');
 
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldNotReceive('getResponse');

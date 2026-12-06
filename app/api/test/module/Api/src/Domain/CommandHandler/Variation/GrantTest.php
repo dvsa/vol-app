@@ -626,9 +626,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(new RefData(ApplicationEntity::INTERIM_STATUS_REQUESTED));
         $application->setId($command->getId());
-        $application->shouldReceive('setStatus')->with();
         $application->expects('isPublishable')->andReturnFalse();
-        $application->shouldReceive('isNew')->andReturnFalse();
         $mockLicenceType = m::mock();
         $application->expects('getLicenceType')->andReturn($mockLicenceType);
         $licence = m::mock(Licence::class);

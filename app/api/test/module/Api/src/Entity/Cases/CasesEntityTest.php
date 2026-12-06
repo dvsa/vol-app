@@ -60,7 +60,6 @@ final class CasesEntityTest extends EntityTester
         $incorrectLicenceId = 99;
 
         $postedLicence = m::mock(LicenceEntity::class);
-        $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
         $applicationLicence->expects('getId')->andReturn($correctLicenceId);
@@ -557,13 +556,9 @@ final class CasesEntityTest extends EntityTester
         $incorrectLicenceId = 99;
 
         $postedLicence = m::mock(LicenceEntity::class);
-        $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
-        $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(true);
-        $application->shouldReceive('getLicence')->andReturn($applicationLicence);
 
         $sut = m::mock(Entity::class)->makePartial();
 
@@ -675,10 +670,8 @@ final class CasesEntityTest extends EntityTester
         $incorrectLicenceId = 99;
 
         $postedLicence = m::mock(LicenceEntity::class);
-        $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
-        $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
         $application->expects('canCreateCase')->andReturn(true);
         $application->expects('getLicence')->andReturn($applicationLicence);
@@ -713,10 +706,8 @@ final class CasesEntityTest extends EntityTester
         $incorrectLicenceId = 99;
 
         $postedLicence = m::mock(LicenceEntity::class);
-        $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
-        $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
         $application->expects('canCreateCase')->andReturn(true);
         $application->expects('getLicence')->andReturn($applicationLicence);

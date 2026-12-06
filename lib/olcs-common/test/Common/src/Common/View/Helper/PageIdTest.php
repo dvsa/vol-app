@@ -28,8 +28,6 @@ final class PageIdTest extends MockeryTestCase
         $action = 'someaction';
         $routeMatchName = 'foo/bar';
         $routeMatch = m::mock(RouteMatch::class);
-        $routeMatch->shouldReceive('getMatchedRouteName')->andReturn($routeMatchName);
-        $routeMatch->shouldReceive('getParam')->with('action')->andReturn($action);
 
         $this->sut = new PageId($routeMatchName, $action);
     }
@@ -37,8 +35,6 @@ final class PageIdTest extends MockeryTestCase
     public function testInvoke(): void
     {
         $routeMatch = m::mock(RouteMatch::class);
-        $routeMatch->shouldReceive('getMatchedRouteName')->andReturn('foo/bar');
-        $routeMatch->shouldReceive('getParam')->with('action')->andReturn('someaction');
 
         $sm = m::mock(ContainerInterface::class);
         $sm->shouldReceive('get->getMvcEvent->getRouteMatch')

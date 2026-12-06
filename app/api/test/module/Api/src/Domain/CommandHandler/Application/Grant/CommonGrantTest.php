@@ -192,7 +192,6 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
         $licence->expects('isRestricted')->andReturn(true);
-        $licence->shouldReceive('isPsv')->andReturn(false);
         $licence->shouldReceive('setEstablishmentCd')->once()->with(null);
 
         /** @var ApplicationEntity $application */
@@ -260,7 +259,6 @@ final class CommonGrantTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(333);
         $licence->expects('isRestricted')->andReturn(true);
-        $licence->shouldReceive('isPsv')->andReturn(true);
         $licence->shouldReceive('setEstablishmentCd')->once()->with(null);
 
         /** @var ApplicationEntity $application */

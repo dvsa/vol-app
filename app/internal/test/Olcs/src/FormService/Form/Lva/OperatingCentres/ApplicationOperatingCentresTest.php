@@ -48,8 +48,6 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             ->willReturnMap([['Table', $this->tableBuilder]]);
 
         $fsm = m::mock(FormServiceManager::class)->makePartial();
-        $fsm->shouldReceive('getServiceLocator')
-            ->andReturn($serviceManager);
 
         $this->form = m::mock(Form::class);
 

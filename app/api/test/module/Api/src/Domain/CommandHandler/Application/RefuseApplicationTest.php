@@ -450,7 +450,6 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(new RefData(Application::INTERIM_STATUS_REQUESTED));
         $application->setId($command->getId());
-        $application->shouldReceive('setStatus')->with();
         $application->expects('isPublishable')->andReturnFalse();
         $application->shouldReceive('isNew')->twice()->andReturnFalse();
 

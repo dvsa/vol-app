@@ -457,8 +457,6 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
-            ->andReturnNull();
         $irhpApplication->expects('getIrhpPermitApplications')
             ->andReturn($irhpPermitApplications);
         $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
@@ -590,14 +588,10 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $irhpPermitApplication1Id = 57;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getId')
-            ->andReturn($irhpPermitApplication1Id);
 
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication1]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
-            ->andReturnNull();
         $irhpApplication->expects('getIrhpPermitApplications')
             ->andReturn($irhpPermitApplications);
         $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')

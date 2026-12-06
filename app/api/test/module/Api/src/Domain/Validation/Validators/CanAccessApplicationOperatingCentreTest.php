@@ -56,7 +56,6 @@ final class CanAccessApplicationOperatingCentreTest extends AbstractValidatorsTe
         $entity = m::mock(ApplicationOperatingCentre::class);
 
         $repo = $this->mockRepo('ApplicationOperatingCentre');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

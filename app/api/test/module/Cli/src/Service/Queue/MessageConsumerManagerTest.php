@@ -26,15 +26,6 @@ final class MessageConsumerManagerTest extends MockeryTestCase
     {
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
-            ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
-                    return $sm;
-                }
-            );
-
         $sm = $sm;
 
         $this->sut = new MessageConsumerManager($sm);
