@@ -109,11 +109,8 @@ final class PiSlaExceptionEntityTest extends EntityTester
     public function testJsonSerialization(): void
     {
         $pi = m::mock(PiEntity::class);
-        $pi->shouldReceive('getId')->andReturn(1);
 
         $slaException = m::mock(SlaExceptionEntity::class);
-        $slaException->shouldReceive('getId')->andReturn(2);
-        $slaException->shouldReceive('getDescription')->andReturn('Test Exception');
 
         $entity = new Entity($pi, $slaException);
 
@@ -129,10 +126,8 @@ final class PiSlaExceptionEntityTest extends EntityTester
     public function testBundleSerialization(): void
     {
         $pi = m::mock(PiEntity::class);
-        $pi->shouldReceive('serialize')->andReturn(['id' => 1]);
 
         $slaException = m::mock(SlaExceptionEntity::class);
-        $slaException->shouldReceive('serialize')->andReturn(['id' => 2, 'description' => 'Test Exception']);
 
         $entity = new Entity($pi, $slaException);
 

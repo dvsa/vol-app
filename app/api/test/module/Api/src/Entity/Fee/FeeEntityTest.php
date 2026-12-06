@@ -1317,14 +1317,8 @@ final class FeeEntityTest extends EntityTester
      */
     public static function canRefundProvider(): array
     {
-        $nonMiscFeeType = static fn () => m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
-            ->andReturn(false)
-            ->getMock();
-        $miscFeeType = static fn () => m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
-            ->andReturn(true)
-            ->getMock();
+        $nonMiscFeeType = static fn () => m::mock(FeeType::class);
+        $miscFeeType = static fn () => m::mock(FeeType::class);
 
         $outstanding = new RefData(Entity::STATUS_OUTSTANDING);
         $paid        = new RefData(Entity::STATUS_PAID);
@@ -1388,9 +1382,7 @@ final class FeeEntityTest extends EntityTester
             ->expects('getTransaction')
             ->andReturn($txn2)
             ->shouldReceive('isRefundedOrReversed')->once()
-            ->andReturn(true)
-            ->shouldReceive('getReversedFeeTransaction')
-            ->andReturn(null);
+            ->andReturn(true);
 
         $reversingFeeTransaction = m::mock(FeeTransaction::class);
         $reversingFeeTransaction

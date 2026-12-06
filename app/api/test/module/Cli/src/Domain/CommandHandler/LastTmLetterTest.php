@@ -453,9 +453,7 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
     public function mockCorrespondenceCd(m\MockInterface $licence, mixed $dataProvider): void
     {
         $correspondenceCdWithNullEmail = m::mock(ContactDetails::class);
-        $correspondenceCdWithNullEmail->shouldReceive('getEmailAddress')->andReturn(null);
         $correspondenceCdWithEmail = m::mock(ContactDetails::class);
-        $correspondenceCdWithEmail ->shouldReceive('getEmailAddress')->andReturn("test@email.com");
 
         $correspondenceCd = $dataProvider['licence']['correspondenceCd'];
 
@@ -558,7 +556,6 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
         $licence->shouldReceive('isPsv')->andReturn($dataProvider['licence']['isPsv']);
         $licence->shouldReceive('getOrganisation->getAllowEmail')
             ->andReturn($dataProvider['licence']['organisation']['allowEmail']);
-        $licence->shouldReceive('serialize')->with($licenceBundle)->andReturn([]);
 
         return $licence;
     }
@@ -581,12 +578,9 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
                 $tmlEntity1->expects('getTransportManager')->andReturn($tm1);
 
                 $tmlEntity2 = m::mock(TransportManagerLicence::class);
-                $tmlEntity2->shouldReceive('getId')->andReturn(6);
                 $tmlEntity2->shouldReceive('setLastTmLetterDate')->once();
 
                 $tm2 = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-                $tm2->shouldReceive('getId')->andReturn(2);
-                $tmlEntity2->shouldReceive('getTransportManager')->andReturn($tm2);
 
                 $tmlRepo
                     ->shouldReceive('fetchRemovedTmForLicence')

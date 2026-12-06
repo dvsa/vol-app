@@ -40,9 +40,7 @@ final class LicencePsvVehiclesTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('saveAndContinue');
-        $formActions->shouldReceive('remove')->with('saveAndContinue');
         $formActions->expects('has')->with('cancel');
-        $formActions->shouldReceive('remove')->with('cancel');
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(

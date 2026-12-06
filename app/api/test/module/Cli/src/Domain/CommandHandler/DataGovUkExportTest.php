@@ -82,7 +82,6 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockS3client = m::mock(S3Client::class);
         $this->mockedSmServices[S3Client::class] = $this->mockS3client;
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with(S3Client::class)->andReturn($this->mockS3client);
 
         $this->sut = new DataGovUkExport();
 
@@ -243,41 +242,12 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($this->mockDbalResult);
 
-        $this->mockedSmServices['DocumentNamingService']
-            ->shouldReceive('generateName')
-            ->with(
-                'PsvOperatorList',
-                'csv',
-                $this->categoryReferences[Category::CATEGORY_REPORT],
-                $this->subCategoryReferences[SubCategory::REPORT_SUB_CATEGORY_PSV]
-            )
-            ->andReturn($this->tmpPath . '/' . $fileName);
-
         /** @var File|m\mock $contentStoreFile */
         $contentStoreFile = m::mock(File::class);
-        $contentStoreFile->shouldReceive('getContent')
-            ->andReturn(
-                '"Licence number",col1,col2' . PHP_EOL .
-                'areaName1,val11,"v""\'-/\\,"' . PHP_EOL .
-                'areaName2,val21,val22' . PHP_EOL .
-                'areaName1,val31,val32' . PHP_EOL .
-                ''
-            );
-        $contentStoreFile->shouldReceive('getResource')
-            ->andReturn($this->tmpPath . '/' . $fileName);
-        $contentStoreFile->shouldReceive('getMimeType')
-            ->andReturn('text/csv');
-        $contentStoreFile->shouldReceive('getSize')
-            ->andReturn(98);
-        $contentStoreFile->shouldReceive('getIdentifier')
-            ->andReturn($fileName);
 
         // Upload file
         $this->mockedSmServices['FileUploader']
             ->shouldAllowMockingMethod('upload');
-
-        $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')->andReturn($contentStoreFile);
 
         // Create document in database
         $documentData['description'] = 'PSV Operator list';

@@ -64,9 +64,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($languageEntity);
 
-        $entity->shouldReceive('getId')
-            ->andReturn(55);
-
         $this->repoMap['TranslationKeyText']
             ->shouldReceive('save')
             ->with(m::type(TranslationKeyTextEntity::class))

@@ -93,10 +93,7 @@ final class PrepareToSendTest extends MockeryTestCase
     private function mockRequiresInputIssue(string $heading, bool $requiresInput, bool $edited): m\MockInterface
     {
         $issue = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstanceIssue::class);
-        $issue->shouldReceive('requiresInput')->andReturn($requiresInput);
-        $issue->shouldReceive('hasBeenEdited')->andReturn($edited);
         $issue->expects('isInputPending')->andReturn($requiresInput && !$edited);
-        $issue->shouldReceive('getHeading')->andReturn($heading);
         $issue->shouldReceive('getDisplayName')->andReturn($heading);
 
         return $issue;
@@ -171,8 +168,6 @@ final class PrepareToSendTest extends MockeryTestCase
         $todoVersion->shouldReceive('getLetterTodo')->andReturn($letterTodo);
 
         $todo = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstanceTodo::class);
-        $todo->shouldReceive('requiresInput')->andReturn($requiresInput);
-        $todo->shouldReceive('hasBeenEdited')->andReturn($edited);
         $todo->expects('isInputPending')->andReturn($requiresInput && !$edited);
         $todo->shouldReceive('isCustom')->andReturn(false);
         $todo->shouldReceive('getLetterTodoVersion')->andReturn($todoVersion);

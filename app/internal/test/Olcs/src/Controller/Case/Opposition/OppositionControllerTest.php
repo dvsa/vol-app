@@ -143,7 +143,6 @@ final class OppositionControllerTest extends MockeryTestCase
             ]
         )->andReturn('redirectResponse');
 
-        $mockPluginManager->shouldReceive('get')->with('redirect')->andReturn($mockRedirect);
         $this->sut->setPluginManager($mockPluginManager);
 
         $this->assertEquals('redirectResponse', $this->sut->generateAction());

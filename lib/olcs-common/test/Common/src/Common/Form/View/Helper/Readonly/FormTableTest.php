@@ -42,25 +42,12 @@ final class FormTableTest extends TestCase
         //need tests for Select, TextArea
 
         $mockHidden = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockHidden->shouldReceive('getAttribute')->with('type')->andReturn('hidden');
 
         $mockRemoveIfReadOnly = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockRemoveIfReadOnly->shouldReceive('getAttribute')->with('type')->andReturnNull();
-        $mockRemoveIfReadOnly->shouldReceive('getOption')->with('remove_if_readonly')->andReturn(true);
 
         $mockText = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockText->shouldReceive('getAttribute')->with('type')->andReturn('textarea');
-        $mockText->shouldReceive('getLabel')->andReturn('Label');
-        $mockText->shouldReceive('getValue')->andReturn('Value');
-        $mockText->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
 
         $mockSelect = m::mock(\Laminas\Form\Element\Select::class);
-        $mockSelect->shouldReceive('getAttribute')->with('type')->andReturn('select');
-        $mockSelect->shouldReceive('getLabel')->andReturn('Label');
-        $mockSelect->shouldReceive('getValue')->andReturn('Value');
-        $mockSelect->shouldReceive('getLabelOption')->andReturn(false);
-        $mockSelect->shouldReceive('getAttribute')->andReturn(false);
-        $mockSelect->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
 
         $columns = [
             0 => [
@@ -78,7 +65,6 @@ final class FormTableTest extends TestCase
         ];
 
         $mockTableBuilder = m::mock(\Common\Service\Table\TableBuilder::class);
-        $mockTableBuilder->shouldReceive('setDisabled')->with(true);
         $mockTableBuilder->shouldReceive('getColumns')->andReturn($columns);
         $mockTableBuilder->shouldReceive('setColumns')->with($newColumns);
 

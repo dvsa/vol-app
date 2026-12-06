@@ -324,8 +324,6 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $case->setId($caseId);
         $case->expects('getLicence')
             ->andReturn($licence);
-        $case->shouldReceive('getApplication')
-            ->andReturn(null);
 
         $this->repoMap['Cases']->shouldReceive('fetchById')
             ->with($caseId)
@@ -455,8 +453,6 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         // Create a LetterSection with a default variant (all null conditions)
         $defaultVariant = m::mock(LetterSectionVariantEntity::class)->makePartial();
-        $defaultVariant->shouldReceive('isDefault')->andReturn(true);
-        $defaultVariant->shouldReceive('matchesContext')->andReturn(true);
         $defaultVariant->expects('getCurrentVersion')->andReturn($sectionVersion);
 
         $section = m::mock(LetterSectionEntity::class)->makePartial();
@@ -594,7 +590,6 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $section = m::mock(LetterSectionEntity::class)->makePartial();
         $section->expects('explainVariantForContext')->andReturn($this->variantResolution(null));
         $section->expects('getName')->andReturn('Introductory wording');
-        $section->shouldReceive('getSectionKey')->andReturn('intro_wording');
 
         $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
         $typeSection->expects('getLetterSection')->andReturn($section);
@@ -796,7 +791,6 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId($licenceId);
         $licence->expects('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn($goodsOrPsv);
         $licence->shouldReceive('isNi')->twice()->andReturn(true);
 
         // Set up application with isVariation and goodsOrPsv

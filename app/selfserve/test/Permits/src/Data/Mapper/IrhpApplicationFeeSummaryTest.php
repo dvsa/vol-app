@@ -12,7 +12,6 @@ use Common\View\Helper\Status as StatusFormatter;
 use Mockery as m;
 use Permits\Data\Mapper\EcmtNoOfPermits;
 use Permits\Data\Mapper\IrhpApplicationFeeSummary;
-use Permits\View\Helper\IrhpApplicationSection;
 use RuntimeException;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
@@ -1089,14 +1088,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
                 'markup-ecmt-fee-successful-hint',
                 [$totalPermitsAwarded, $totalPermitsRequired]
             )->once()
-            ->andReturn('translated-markup-ecmt-fee-successful-hint')
-            ->shouldReceive('translate')
-            ->with('permits.page.view.permit.restrictions')
-            ->andReturn('UNPAID_PERMITS_LABEL');
-
-        $this->urlHelperService->shouldReceive('fromRoute')
-            ->with(IrhpApplicationSection::ROUTE_UNPAID_PERMITS, [], [], true)
-            ->andReturn('UNPAID_PERMITS_URL');
+            ->andReturn('translated-markup-ecmt-fee-successful-hint');
 
         $inputData = [
             'application' => [

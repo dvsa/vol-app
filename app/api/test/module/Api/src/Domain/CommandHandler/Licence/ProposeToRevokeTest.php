@@ -48,7 +48,6 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $mockTeam->expects('getId')->andReturn(123);
 
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getRoles')->andReturn(new ArrayCollection([]));
         $mockUser->expects('getId')->andReturn(291);
         $mockUser->expects('getTeam')->andReturn($mockTeam)->getMock();
 
@@ -64,12 +63,11 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $organisation->expects('getAdminOrganisationUsers')->andReturn(new ArrayCollection([]));
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getId')->andReturn(7)->getMock();
         $licence->expects('getTranslateToWelsh')->andReturn(true);
         $licence->expects('getOrganisation')->andReturn($organisation);
         $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
 
-        $document = m::mock(Document::class)->shouldReceive('getId')->andReturn(10)->getMock();
+        $document = m::mock(Document::class);
         $document->expects('getDescription')->andReturn('Test Document');
 
         $this->repoMap['Licence']->expects('fetchById')->andReturn($licence);
@@ -154,7 +152,6 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $mockTeam->expects('getId')->andReturn(123);
 
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getRoles')->andReturn(new ArrayCollection([]));
         $mockUser->expects('getId')->andReturn(291);
         $mockUser->expects('getTeam')->andReturn($mockTeam)->getMock();
 
@@ -190,12 +187,11 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $organisation->expects('getAdminOrganisationUsers')->andReturn(new ArrayCollection($mockUsers));
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getId')->andReturn(7)->getMock();
         $licence->expects('getTranslateToWelsh')->andReturn(true);
         $licence->expects('getOrganisation')->andReturn($organisation);
         $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
 
-        $document = m::mock(Document::class)->shouldReceive('getId')->andReturn(10)->getMock();
+        $document = m::mock(Document::class);
         $document->expects('getDescription')->andReturn('Test Document');
 
         $this->repoMap['Licence']->expects('fetchById')->andReturn($licence);
@@ -277,7 +273,6 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $mockTeam->expects('getId')->andReturn(123);
 
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getRoles')->andReturn(new ArrayCollection([]));
         $mockUser->expects('getId')->andReturn(291);
         $mockUser->expects('getTeam')->andReturn($mockTeam)->getMock();
 
@@ -293,12 +288,11 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $organisation->expects('getAdminOrganisationUsers')->andReturn(new ArrayCollection([]));
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getId')->andReturn(7)->getMock();
         $licence->expects('getTranslateToWelsh')->andReturn(true);
         $licence->expects('getOrganisation')->andReturn($organisation);
         $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
 
-        $document = m::mock(Document::class)->shouldReceive('getId')->andReturn(10)->getMock();
+        $document = m::mock(Document::class);
         $document->expects('getDescription')->andReturn('Test Document');
 
         $this->repoMap['Licence']->expects('fetchById')->andReturn($licence);
@@ -378,7 +372,6 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $mockTeam->expects('getId')->andReturn(123);
 
         $mockUser = m::mock(User::class);
-        $mockUser->shouldReceive('getRoles')->andReturn(new ArrayCollection([]));
         $mockUser->expects('getId')->andReturn(291);
         $mockUser->expects('getTeam')->andReturn($mockTeam)->getMock();
 
@@ -394,12 +387,11 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $organisation->expects('getAdminOrganisationUsers')->andReturn(new ArrayCollection([]));
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getId')->andReturn(7)->getMock();
         $licence->expects('getTranslateToWelsh')->andReturn(true);
         $licence->expects('getOrganisation')->andReturn($organisation);
         $licence->expects('getCorrespondenceCd')->andReturn($contactDetails);
 
-        $document = m::mock(Document::class)->shouldReceive('getId')->andReturn(10)->getMock();
+        $document = m::mock(Document::class);
         $document->expects('getDescription')->andReturn('Test Document');
 
         $this->repoMap['Licence']->expects('fetchById')->andReturn($licence);

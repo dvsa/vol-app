@@ -33,8 +33,6 @@ final class SmsTemplateControllerTest extends MockeryTestCase
                 m::mock(Navigation::class),
             ]
         )->makePartial()->shouldAllowMockingProtectedMethods();
-
-        $this->sut->shouldReceive('params')->andReturn($this->params);
     }
 
     public function testIsATemplateController(): void
@@ -45,9 +43,6 @@ final class SmsTemplateControllerTest extends MockeryTestCase
     public function testListForcesSmsFormat(): void
     {
         // A format in the query string must not be able to widen the list beyond SMS.
-        $this->params->shouldReceive('fromQuery')->with('emailTemplateCategory')->andReturn(null);
-        $this->params->shouldReceive('fromQuery')->with('format', '')->andReturn('html');
-        $this->params->shouldReceive('fromQuery')->with('format')->andReturn('html');
 
         $result = $this->sut->modifyListQueryParameters([]);
 

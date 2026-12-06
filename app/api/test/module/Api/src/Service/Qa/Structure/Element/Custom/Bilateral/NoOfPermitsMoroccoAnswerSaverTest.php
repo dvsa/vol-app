@@ -34,9 +34,6 @@ final class NoOfPermitsMoroccoAnswerSaverTest extends MockeryTestCase
         ];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getDefaultBilateralRequired')
-            ->withNoArgs()
-            ->andReturn($defaultBilateralRequired);
 
         $applicationStep = m::mock(ApplicationStep::class);
 
@@ -59,10 +56,6 @@ final class NoOfPermitsMoroccoAnswerSaverTest extends MockeryTestCase
             IrhpPermitApplication::BILATERAL_CABOTAGE_REQUIRED => null,
             IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED => $oldPermitsRequired,
         ];
-
-        $irhpPermitApplication->shouldReceive('getBilateralRequired')
-            ->withNoArgs()
-            ->andReturn($bilateralRequired);
 
         $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData)

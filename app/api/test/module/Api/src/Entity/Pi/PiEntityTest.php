@@ -526,7 +526,6 @@ final class PiEntityTest extends EntityTester
         $piHearings = new ArrayCollection([$piHearing]);
 
         $writtenOutcome = m::mock(RefData::class);
-        $writtenOutcome->shouldReceive('getId')->andReturn(null);
 
         $this->entity->setClosedDate($closedDate);
         $this->entity->setPiHearings($piHearings);

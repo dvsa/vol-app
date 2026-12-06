@@ -319,8 +319,6 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
         $removedTm1->shouldReceive('setLastTmFirstEmailDate')->once();
 
         $removedTm2 = m::mock(TransportManagerLicence::class);
-        $removedTm2->shouldReceive('getId')->andReturn(11);
-        $removedTm2->shouldReceive('getTransportManager')->andReturn($tm);
         $removedTm2->shouldReceive('setLastTmFirstEmailDate')->once();
 
         $tmlRepo->shouldReceive('fetchRemovedTmForLicence')
@@ -365,8 +363,6 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
             ->andReturn($dataProvider['licence']['organisation']['allowEmail']);
         $licence->shouldReceive('getOrganisation->getName')
             ->andReturn($dataProvider['licence']['organisation']['name']);
-
-        $licence->shouldReceive('serialize')->with($licenceBundle)->andReturn([]);
     }
 
     private function mockCorrespondenceCd(m\MockInterface $licence, array $dataProvider): void

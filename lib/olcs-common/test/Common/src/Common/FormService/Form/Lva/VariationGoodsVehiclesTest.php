@@ -28,8 +28,6 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
         $authService = m::mock(AuthorizationService::class);
         $sm = m::mock(\Laminas\ServiceManager\ServiceManager::class);
         $this->formHelper = m::mock(\Common\Service\Helper\FormHelperService::class);
-        $this->formHelper->shouldReceive('getServiceLocator')
-            ->andReturn($sm);
 
         $this->formService = m::mock(\Common\FormService\FormServiceManager::class)->makePartial();
 
@@ -86,11 +84,6 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
 
         $mockTableElement->shouldReceive('get->getValue')
             ->andReturn(10);
-
-        $mockValidator->shouldReceive('setRows')
-            ->with([10])
-            ->shouldReceive('setCrud')
-            ->with(true);
 
         $form = $this->sut->getForm($mockTable, $isCrudPressed);
 

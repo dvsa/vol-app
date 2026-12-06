@@ -70,10 +70,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
                 ->shouldReceive('getDescription')
                 ->andReturn('FEE PAID')
                 ->getMock(),
-            FeeEntity::METHOD_CARD_ONLINE => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
-                ->andReturn('CARD')
-                ->getMock(),
+            FeeEntity::METHOD_CARD_ONLINE => m::mock(RefData::class),
             PaymentEntity::TYPE_PAYMENT,
         ];
 
@@ -91,8 +88,6 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
-            ->andReturn('bob')
             ->shouldReceive('getId')
             ->andReturn(1)
             ->shouldReceive('getTeam')

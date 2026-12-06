@@ -119,8 +119,6 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
             ->with(Permission::OPERATOR_USER, null)->andReturnFalse();
         $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturnTrue();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturnTrue();
 
         $this->mockedSmServices[AuthorizationService::class]
             ->expects('getIdentity')

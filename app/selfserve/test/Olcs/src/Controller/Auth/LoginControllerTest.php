@@ -146,7 +146,6 @@ final class LoginControllerTest extends MockeryTestCase
         $this->setUpSut();
         // Expect
         $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs()->twice();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
         // Execute
         $result = $this->sut->indexAction();
 
@@ -160,7 +159,6 @@ final class LoginControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs()->twice();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
         // Execute
         $result = $this->sut->indexAction();
         $form = $result->getVariable('form');

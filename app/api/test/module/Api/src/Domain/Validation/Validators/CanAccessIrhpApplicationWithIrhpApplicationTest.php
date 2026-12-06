@@ -49,7 +49,6 @@ final class CanAccessIrhpApplicationWithIrhpApplicationTest extends AbstractVali
         $entity = m::mock(IrhpApplication::class);
 
         $repo = $this->mockRepo('IrhpApplication');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

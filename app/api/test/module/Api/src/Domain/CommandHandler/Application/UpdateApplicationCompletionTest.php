@@ -48,10 +48,6 @@ final class UpdateApplicationCompletionTest extends AbstractCommandHandlerTestCa
     {
         $command = Cmd::create(['id' => 111, 'section' => 'typeOfLicence']);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(false);
-
         /** @var ApplicationCompletion $applicationCompletion */
         $applicationCompletion = m::mock(ApplicationCompletion::class)->makePartial();
 

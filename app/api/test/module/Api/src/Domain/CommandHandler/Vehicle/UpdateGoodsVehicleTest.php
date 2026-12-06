@@ -99,10 +99,6 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
         $licenceVehicle->setRemovalDate(new \DateTime());
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
-            ->andReturn(true);
-
         $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle);

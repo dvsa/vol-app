@@ -9,7 +9,6 @@ use Doctrine\ORM\QueryBuilder;
 use Dvsa\Olcs\Api\Domain\QueryHandler\Licence\Vehicles;
 use Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle;
 use Dvsa\Olcs\Api\Entity\System\RefData;
-use Dvsa\Olcs\Api\Entity\User\Permission;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
@@ -50,12 +49,6 @@ final class VehiclesTest extends QueryHandlerTestCase
         ];
 
         // Internal user
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
-            ->andReturn(true)
-            ->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(false);
 
         $goodsOrPsv = m::mock(RefData::class)->makePartial();
         $goodsOrPsv->setId(LicenceEntity::LICENCE_CATEGORY_PSV);

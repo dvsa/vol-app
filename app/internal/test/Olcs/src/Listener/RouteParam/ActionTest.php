@@ -49,9 +49,6 @@ final class ActionTest extends TestCase
         $event = new Event(null, $routeParam);
 
         $mockRouter = m::mock(RouteStackInterface::class);
-        $mockRouter->shouldReceive('assemble')
-            ->with(['action' => $action])
-            ->andReturn('http://anything/');
 
         $mockContainer = m::mock(Container::class);
         $mockContainer->expects('set')->with($action);

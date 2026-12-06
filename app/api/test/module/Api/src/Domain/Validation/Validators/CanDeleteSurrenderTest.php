@@ -48,7 +48,6 @@ final class CanDeleteSurrenderTest extends AbstractValidatorsTestCase
             $this->setIsGranted(Permission::INTERNAL_USER, false);
             $this->auth->expects('getIdentity')->andReturn(null);
             $this->setIsValid('isOwner', [$LicenceEntity], true);
-            $LicenceRepo->shouldReceive('get')->with('Licence');
             $LicenceRepo->shouldReceive('fetchById')->once()->andReturn($LicenceEntity);
         }
 

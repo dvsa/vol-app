@@ -56,21 +56,9 @@ final class ByApplicationTest extends QueryHandlerTestCase
             ->andReturn($licence)
             ->getMock();
 
-        $application
-            ->shouldReceive('getLicence')
-            ->andReturn($licence);
-
         $this->repoMap['Application']->expects('fetchById')
             ->with($applicationId)
             ->andReturn($application);
-
-        $this->repoMap['Cases']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
-            ->andReturn([$mockResult]);
-
-        $this->repoMap['Cases']->shouldReceive('fetchCount')
-            ->with($query)
-            ->andReturn(2);
 
         $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(

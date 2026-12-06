@@ -108,8 +108,6 @@ final class InspectionRequestTest extends RepositoryTestCase
     public function testFetchPage(): void
     {
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(1);
-        $query->shouldReceive('getLicence')->andReturn(1);
 
         $qb = $this->createRealQb();
 

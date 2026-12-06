@@ -27,9 +27,6 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
     {
         $this->sm = $this->createStub(ServiceLocatorInterface::class);
         $this->formHelper = m::mock(\Common\Service\Helper\FormHelperService::class);
-        $this->formHelper
-            ->shouldReceive('getServiceLocator')
-            ->andReturn($this->sm);
         $this->formService = m::mock(\Common\FormService\FormServiceManager::class)->makePartial();
 
         $this->sut = new LicenceGoodsVehicles($this->formHelper, m::mock(AuthorizationService::class), $this->formService);
@@ -83,11 +80,6 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
 
         $mockTableElement->shouldReceive('get->getValue')
             ->andReturn(10);
-
-        $mockValidator->shouldReceive('setRows')
-            ->with([10])
-            ->shouldReceive('setCrud')
-            ->with(true);
 
         $form = $this->sut->getForm($mockTable, $isCrudPressed);
 

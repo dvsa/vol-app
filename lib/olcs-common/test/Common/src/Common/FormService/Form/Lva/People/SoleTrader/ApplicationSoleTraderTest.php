@@ -31,10 +31,6 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $mockApplicationService = m::mock(Application::class);
 
-        $fsl->shouldReceive('get')
-            ->with('lva-application')
-            ->andReturn($mockApplicationService);
-
         $this->sut = new Sut($this->formHelper, $authService, $this->peopleLvaService);
     }
 
@@ -76,7 +72,6 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
         $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
@@ -104,7 +99,6 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
         $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()

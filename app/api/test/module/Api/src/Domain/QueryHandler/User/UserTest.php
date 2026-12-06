@@ -100,7 +100,6 @@ final class UserTest extends QueryHandlerTestCase
         $userId = 100;
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->andReturn($userId);
-        $mockUser->shouldReceive('getPid')->andReturn('pid');
         $mockUser->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
         $mockUser->shouldReceive('getUserType')->once()->andReturn('internal');
         $mockUser->shouldReceive('getLastLoginAt')->once()->andReturnNull();
@@ -150,7 +149,6 @@ final class UserTest extends QueryHandlerTestCase
         $userId = 100;
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->andReturn($userId);
-        $mockUser->shouldReceive('getPid')->andReturn('pid');
         $mockUser->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
         $mockUser->shouldReceive('getUserType')->once()->andReturn('internal');
         $mockUser->shouldReceive('getLastLoginAt')->once()->andReturnNull();

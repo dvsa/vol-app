@@ -65,9 +65,6 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplication);
-        $elementGeneratorContext->shouldReceive('getApplicationStepEntity')
-            ->withNoArgs()
-            ->andReturn($applicationStep);
         $elementGeneratorContext->expects('getQaContext')
             ->withNoArgs()
             ->andReturn($qaContext);

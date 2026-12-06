@@ -45,7 +45,7 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
     public function testHandleCommand(): void
     {
         $data = [
-            'licence' => m::mock(Licence::class)->shouldReceive('getId')->getMock()
+            'licence' => m::mock(Licence::class)
         ];
 
         $command = Cmd::create($data);

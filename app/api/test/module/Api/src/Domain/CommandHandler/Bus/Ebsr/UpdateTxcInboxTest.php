@@ -63,9 +63,7 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
         $txcInbox = m::mock(TxcInboxEntity::class);
         $txcInbox->shouldReceive('setFileRead')
             ->with('Y')
-            ->once()
-            ->shouldReceive('getId')
-            ->andReturn($id);
+            ->once();
 
         $this->repoMap['TxcInbox']->expects('fetchByIdsForLocalAuthority')
             ->with($command->getIds(), $localAuthorityId, Query::HYDRATE_OBJECT)

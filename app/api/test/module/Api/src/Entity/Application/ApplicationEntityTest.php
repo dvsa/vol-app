@@ -4603,8 +4603,6 @@ final class ApplicationEntityTest extends EntityTester
             static fn () => m::mock()
                 ->expects('isNewApplicationFee')
                 ->andReturn(true)
-                ->shouldReceive('isVariationFee')
-                ->andReturn(false)
                 ->shouldReceive('isCancelled')->once()
                 ->andReturn(true)
                 ->getMock(),
@@ -4614,8 +4612,6 @@ final class ApplicationEntityTest extends EntityTester
             static fn () => m::mock()
                 ->expects('isNewApplicationFee')
                 ->andReturn(true)
-                ->shouldReceive('isVariationFee')
-                ->andReturn(false)
                 ->shouldReceive('isCancelled')->once()
                 ->andReturn(false)
                 ->getMock(),

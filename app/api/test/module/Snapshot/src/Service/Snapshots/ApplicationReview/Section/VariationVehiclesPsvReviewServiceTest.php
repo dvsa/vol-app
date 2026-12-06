@@ -54,11 +54,6 @@ final class VariationVehiclesPsvReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetConfigFromData')]
     public function testGetConfigFromData(mixed $data, mixed $expected): void
     {
-        $this->mockTranslator->shouldReceive('translate')
-            ->andReturnUsing(
-                fn($string) => $string . '-translated'
-            );
-
         $this->mockVehiclesPsv->expects('getConfigFromData')
             ->with($data, [])
             ->andReturn('MAINITEMS');

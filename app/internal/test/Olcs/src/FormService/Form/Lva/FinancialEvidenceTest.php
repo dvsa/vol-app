@@ -80,7 +80,6 @@ final class FinancialEvidenceTest extends MockeryTestCase
 
         $validatorChain = m::mock(ValidatorChain::class);
         $validatorChain->expects('attach');
-        $validatorChain->shouldReceive('getValidators')->andReturn([]);
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();

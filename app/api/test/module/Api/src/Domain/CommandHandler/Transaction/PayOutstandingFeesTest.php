@@ -690,16 +690,10 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         $fee1->setApplication(
             m::mock(ApplicationEntity::class)
-                ->shouldReceive('getId')
-                ->andReturn($applicationId)
-                ->getMock()
         );
 
         $fee1->setLicence(
             m::mock(LicenceEntity::class)
-                ->shouldReceive('getId')
-                ->andReturn($licenceId)
-                ->getMock()
         );
 
         $data = [
@@ -781,16 +775,6 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
                     100 => '0.01',
                 ]
             );
-
-        $this->mockFeesHelperService
-            ->shouldReceive('getOverpaymentAmount')
-            ->with('100.00', [$fee1])
-            ->andReturn('0.01');
-
-        $this->mockFeesHelperService
-            ->shouldReceive('sortFeesByInvoiceDate')
-            ->with([$fee1])
-            ->andReturn([$fee1]);
 
         $this->repoMap['Fee']
             ->shouldReceive('save')

@@ -132,8 +132,6 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($this->form, 'data->guidance')
             ->once()
-            ->shouldReceive('remove')
-            ->with($dataFieldset, '-psv', FormHelperService::ALTER_LABEL_APPEND)
             ->shouldReceive('alterElementLabel')
             ->once()
             ->with($permission, '-psv', FormHelperService::ALTER_LABEL_APPEND);

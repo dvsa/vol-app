@@ -151,14 +151,6 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
         $application->setGoodsOrPsv($this->refData[LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE]);
         $application->setLicence($licence);
 
-        $this->repoMap['LicenceNoGen']->shouldReceive('save')
-            ->with(m::type(LicenceNoGenEntity::class))
-            ->andReturnUsing(
-                function (LicenceNoGenEntity $licNoGen) {
-                    $licNoGen->setId(12345678);
-                }
-            );
-
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application)
@@ -196,14 +188,6 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setGoodsOrPsv($this->refData[LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE]);
         $application->setLicence($licence);
-
-        $this->repoMap['LicenceNoGen']->shouldReceive('save')
-            ->with(m::type(LicenceNoGenEntity::class))
-            ->andReturnUsing(
-                function (LicenceNoGenEntity $licNoGen) {
-                    $licNoGen->setId(12345678);
-                }
-            );
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)

@@ -43,9 +43,5 @@ final class AbstractBusinessTypeControllerTest extends AbstractLvaControllerTest
                 ->makePartial()
                 ->shouldAllowMockingProtectedMethods();
         }
-
-        $this->sut
-            ->shouldReceive('getRequest')
-            ->andReturn($this->request);
     }
 }

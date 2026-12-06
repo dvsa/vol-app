@@ -567,14 +567,10 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn(false)
             ->shouldReceive('isRestricted')
             ->andReturn(true)
-            ->shouldReceive('isNi')
-            ->andReturn(false)
             ->shouldReceive('getId')
             ->andReturn(1)
             ->shouldReceive('isPsv')
             ->andReturn(true)
-            ->shouldReceive('isRestricted')
-            ->andReturn(false)
             ->shouldReceive('getTranslateToWelsh')
             ->andReturn('Y')
             ->shouldReceive('getCorrespondenceCd')
@@ -584,10 +580,6 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->getMock();
 
         $mockNiLicence = m::mock(Licence::class)
-            ->shouldReceive('isNi')
-            ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')
-            ->andReturn(true)
             ->shouldReceive('isNi')
             ->andReturn(true)
             ->getMock()
@@ -608,14 +600,8 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn(true)
             ->shouldReceive('isRestricted')
             ->andReturn(true)
-            ->shouldReceive('isNi')
-            ->andReturn(false)
             ->shouldReceive('getId')
             ->andReturn(1)
-            ->shouldReceive('isPsv')
-            ->andReturn(true)
-            ->shouldReceive('isRestricted')
-            ->andReturn(false)
             ->shouldReceive('getTranslateToWelsh')
             ->andReturn('N')
             ->shouldReceive('getCorrespondenceCd')
@@ -629,12 +615,6 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn(true)
             ->shouldReceive('getId')
             ->andReturn(123)
-            ->shouldReceive('isNi')
-            ->andReturn(false)
-            ->shouldReceive('getId')
-            ->andReturn(1)
-            ->shouldReceive('isPsv')
-            ->andReturn(true)
             ->shouldReceive('isRestricted')
             ->andReturn(false)
             ->shouldReceive('getTranslateToWelsh')
@@ -755,9 +735,6 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         $mockCompany
             ->shouldReceive('getCompanyNumber')->times(3)
             ->andReturn('1234');
-        $mockCompany
-            ->shouldReceive('getCompanyStatus')
-            ->andReturn('TEST');
         $mockCompany
             ->expects('setInsolvencyProcessed')
             ->with(true);

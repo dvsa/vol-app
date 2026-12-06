@@ -165,10 +165,7 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
             ->andReturn($id)
             ->getMock();
 
-        $mockExisting = m::mock(Entity::class)
-            ->shouldReceive('getId')
-            ->andReturn(99)
-            ->getMock();
+        $mockExisting = m::mock(Entity::class);
 
         $this->repoMap['FinancialStandingRate']
             ->shouldReceive('fetchUsingId')

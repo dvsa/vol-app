@@ -56,7 +56,6 @@ final class CanAccessOrganisationTest extends AbstractValidatorsTestCase
         $entity = m::mock(Organisation::class);
 
         $repo = $this->mockRepo('Organisation');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

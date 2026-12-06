@@ -102,11 +102,6 @@ final class LicenceConditionsUndertakingsReviewServiceTest extends MockeryTestCa
             ->with(['foo' => 'bar4'], 'application', 'undertakings', 'added')->once()
             ->andReturn('BAR4');
 
-        $this->mockTranslator->shouldReceive('translate')
-            ->andReturnUsing(
-                fn($string) => $string . '-translated'
-            );
-
         $this->assertEquals($expected, $this->sut->getConfigFromData($inputData));
     }
 }

@@ -143,8 +143,6 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $oc = $this->mapReference(OperatingCentre::class, 1);
         $licence = $this->mapReference(Licence::class, 22);
 
-        $licence->shouldReceive('isUnderConsideration')->andReturn(true);
-
         $data = [
             'operatingCentre' => $oc,
             'licence' => $licence,

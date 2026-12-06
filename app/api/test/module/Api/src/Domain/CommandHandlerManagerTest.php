@@ -140,7 +140,6 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $command = m::mock(CommandInterface::class)->makePartial();
 
         $mockService = m::mock();
-        $mockService->shouldReceive('handleCommand')->with($command)->andReturn(['response']);
 
         $this->sut->setService($command::class, $mockService);
 

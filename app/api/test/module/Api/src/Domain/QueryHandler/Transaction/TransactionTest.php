@@ -202,8 +202,6 @@ final class TransactionTest extends QueryHandlerTestCase
     {
 
         $fee = m::mock(Fee::class)
-            ->shouldReceive('getAmount')
-            ->andReturn($amount)
             ->shouldReceive('serialize')
             ->andReturn(
                 [

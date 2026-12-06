@@ -206,7 +206,6 @@ final class VariationControllerTraitTest extends MockeryTestCase
     protected function setupGetApplicationData(mixed $applicationData): void
     {
         $mockResponse = m::mock();
-        $mockResponse->shouldReceive('isNotFound')->andReturn(false);
         $mockResponse->expects('isOk')->andReturn(true);
         $mockResponse->expects('getResult')->andReturn($applicationData);
 

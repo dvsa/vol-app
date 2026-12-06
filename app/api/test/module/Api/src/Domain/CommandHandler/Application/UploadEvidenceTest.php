@@ -258,7 +258,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(10);
         $application
-            ->shouldReceive('get')
             ->shouldReceive('getApplicationDocuments')
             ->with(
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
@@ -369,7 +368,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(10);
         $application
-            ->shouldReceive('get')
             ->shouldReceive('getApplicationDocuments')
             ->with(
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
@@ -437,7 +435,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity|m\Mock $application */
         $application = m::mock(ApplicationEntity::class);//->makePartial();
         $application
-            ->shouldReceive('get')
             ->shouldReceive('getApplicationDocuments')
             ->with(
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
@@ -468,7 +465,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
 
         $application->setId(10);
         $application
-            ->shouldReceive('get')
             ->shouldReceive('getApplicationDocuments')
             ->with(
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],

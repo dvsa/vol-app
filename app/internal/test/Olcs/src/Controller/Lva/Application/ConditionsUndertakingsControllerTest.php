@@ -65,26 +65,13 @@ final class ConditionsUndertakingsControllerTest extends AbstractLvaControllerTe
             $mockNavigation
             ]
         );
-
-        $this->sut->shouldReceive('setAdapter');
     }
 
     public function testIndexActionWithGet(): void
     {
         $mockForm = m::mock(Form::class);
 
-        $mockForm->shouldReceive('get')
-            ->with('table')
-            ->andReturn('form');
-
-        $this->mockLvaAdapter->shouldReceive('getTableData')
-            ->with(7)
-            ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('alterTable')
-            ->with(m::mock())
-            ->shouldReceive('getTableName')
-            ->andReturn('lva-conditions-undertakings')
-            ->shouldReceive('attachMainScripts')->once();
+        $this->mockLvaAdapter->shouldReceive('attachMainScripts')->once();
 
         $this->sut->expects('getForm')
             ->andReturn($mockForm);

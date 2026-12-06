@@ -142,11 +142,6 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $postcodeSearchInputFilter = $this->createMock(BaseInputFilter::class);
         $postcodeSearchInputFilter->method('getInputs')->willReturn([]);
 
-        $addressInputFilter
-            ->shouldReceive('get')
-            ->with('searchPostcode')
-            ->andReturn($postcodeSearchInputFilter);
-
         $form->expects('getInputFilter')
             ->andReturn(
                 m::mock(InputFilterInterface::class)

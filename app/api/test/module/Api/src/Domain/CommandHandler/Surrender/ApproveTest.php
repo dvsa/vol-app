@@ -90,7 +90,6 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
 
         $surrenderEntity = m::mock(Surrender::class);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')->andReturn($licenceEntity);
         $this->repoMap['Surrender']->expects('fetchOneByLicenceId')->andReturn($surrenderEntity);
 
         $surrenderEntity->expects('getEcmsChecked')->andReturn(true);

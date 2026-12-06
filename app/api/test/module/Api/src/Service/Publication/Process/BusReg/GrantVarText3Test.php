@@ -53,7 +53,6 @@ final class GrantVarText3Test extends MockeryTestCase
         $busRegMock->expects('getStartPoint')->andReturn($startPoint);
         $busRegMock->expects('getFinishPoint')->andReturn($finishPoint);
         $busRegMock->expects('getEffectiveDate')->andReturn($effectiveDate);
-        $busRegMock->shouldReceive('getVariationReasons')->andReturn($variationReasons);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
         $publicationLink->expects('getBusReg')->andReturn($busRegMock);

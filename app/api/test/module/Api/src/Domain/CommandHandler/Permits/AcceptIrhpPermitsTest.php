@@ -41,8 +41,6 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 54;
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->shouldReceive('proceedToIssuing')
             ->with($this->refData[IrhpInterface::STATUS_ISSUING])
             ->once()
@@ -84,8 +82,6 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 54;
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->expects('proceedToIssuing')
             ->with($this->refData[IrhpInterface::STATUS_ISSUING])
             ->andThrow(new ForbiddenException());

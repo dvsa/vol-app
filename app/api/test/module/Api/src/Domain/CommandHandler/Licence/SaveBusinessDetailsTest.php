@@ -167,10 +167,6 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setNatureOfBusiness')->with('unit_NoB')->once()
             ->shouldReceive('setContactDetails')->once()->andReturnUsing(
                 function () {
-                    m::mock(Repository\Licence::class)
-                        ->shouldReceive('getReference')
-                        ->with(Entity\ContactDetails\ContactDetails::class, self::CONTACT_DETAILS_ID)
-                        ->getMock();
                 }
             );
 

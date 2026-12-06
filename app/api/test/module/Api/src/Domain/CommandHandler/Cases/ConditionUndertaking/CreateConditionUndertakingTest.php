@@ -99,11 +99,6 @@ final class CreateConditionUndertakingTest extends AbstractCommandHandlerTestCas
         $caseEntity = m::mock(CasesEntity::class)->makePartial();
         $caseEntity->setLicence($licenceEntity);
 
-        $this->repoMap['OperatingCentre']
-            ->shouldReceive('fetchById')
-            ->with(16)
-            ->andReturn($operatingCentreEntity);
-
         $this->repoMap['Licence']
             ->expects('fetchById')
             ->with(7)
@@ -174,11 +169,6 @@ final class CreateConditionUndertakingTest extends AbstractCommandHandlerTestCas
         /** @var CasesEntity $caseEntity */
         $caseEntity = m::mock(CasesEntity::class)->makePartial();
         $caseEntity->setLicence($licenceEntity);
-
-        $this->repoMap['OperatingCentre']
-            ->shouldReceive('fetchById')
-            ->with(16)
-            ->andReturn($operatingCentreEntity);
 
         $this->repoMap['Licence']
             ->expects('fetchById')

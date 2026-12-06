@@ -93,10 +93,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->andReturn($feesHelper)
             ->shouldReceive('get')
             ->with('config')->once()
-            ->andReturn($config)
-            ->shouldReceive('get')
-            ->with('identity')
-            ->andReturn($this->identity);
+            ->andReturn($config);
 
         $sut = new CpmsV2HelperService();
         return $sut->__invoke($sm, CpmsV2HelperService::class);
@@ -139,8 +136,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->shouldReceive('put')
             ->once()
             ->with('/api/gateway/' . $ref . '/complete', ApiService::SCOPE_CARD, $data)
-            ->andReturn('EXPECTED')
-            ->shouldReceive('getIdenity')->andReturn(4);
+            ->andReturn('EXPECTED');
 
         $this->assertEquals('EXPECTED', $this->sut->handleResponse($ref, $data, $mockFee));
     }
@@ -1227,18 +1223,11 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->shouldReceive('getOrganisation')
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
-                    ->andReturn(99)
-                    ->getMock()
             )
             ->shouldReceive('getId')->twice()
             ->andReturn(101)
             ->shouldReceive('isBalancingFee')->once()
             ->andReturn(false)
-            ->shouldReceive('getInvoiceLineNo')
-            ->andReturn('LINE_NO')
-            ->shouldReceive('getAmount')
-            ->andReturn('200.00')
             ->shouldReceive('getOutstandingAmount')->once()
             ->andReturn('0.00')
             ->shouldReceive('getInvoicedDate')->once()
@@ -1413,10 +1402,6 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->andReturn(101)
             ->shouldReceive('isBalancingFee')->once()
             ->andReturn(false)
-            ->shouldReceive('getInvoiceLineNo')
-            ->andReturn('LINE_NO')
-            ->shouldReceive('getAmount')
-            ->andReturn('200.00')
             ->shouldReceive('getOutstandingAmount')->once()
             ->andReturn('0.00')
             ->shouldReceive('getInvoicedDate')->once()
@@ -1554,18 +1539,11 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->shouldReceive('getOrganisation')
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
-                    ->andReturn(99)
-                    ->getMock()
             )
             ->shouldReceive('getId')->times(4)
             ->andReturn(101)
             ->shouldReceive('isBalancingFee')->twice()
             ->andReturn(false)
-            ->shouldReceive('getInvoiceLineNo')
-            ->andReturn('LINE_NO')
-            ->shouldReceive('getAmount')
-            ->andReturn('200.00')
             ->shouldReceive('getOutstandingAmount')->twice()
             ->andReturn('0.00')
             ->shouldReceive('getInvoicedDate')->twice()
@@ -1696,7 +1674,6 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $fee
             ->expects('getFeeTransactionsForRefund')
             ->andReturn([])
-            ->shouldReceive('getOrganisation')
             ->shouldReceive('getCustomerNameForInvoice')
             ->andReturn('foo')
             ->twice()
@@ -1819,18 +1796,11 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->shouldReceive('getOrganisation')
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
-                    ->andReturn(99)
-                    ->getMock()
             )
             ->shouldReceive('getId')->times(4)
             ->andReturn(101)
             ->shouldReceive('isBalancingFee')->twice()
             ->andReturn(false)
-            ->shouldReceive('getInvoiceLineNo')
-            ->andReturn('LINE_NO')
-            ->shouldReceive('getAmount')
-            ->andReturn('200.00')
             ->shouldReceive('getOutstandingAmount')->twice()
             ->andReturn('0.00')
             ->shouldReceive('getInvoicedDate')->twice()

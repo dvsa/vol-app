@@ -48,8 +48,6 @@ final class TxcInboxListTest extends QueryHandlerTestCase
     private function getCurrentUser(mixed $localAuthorityId = null, mixed $organisationId = null): m\MockInterface
     {
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
-            ->andReturnSelf();
 
         if (!empty($localAuthorityId)) {
             $localAuthority = new \Dvsa\Olcs\Api\Entity\Bus\LocalAuthority();

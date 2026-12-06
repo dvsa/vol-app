@@ -170,34 +170,17 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
     {
         $fieldset = m::mock(\Laminas\Form\Fieldset::class);
         $hasConvictions = m::mock(\Laminas\Form\Fieldset::class);
-        $hasConvictions->shouldReceive('unsetValueOption')->with('Y');
-        $hasConvictions->shouldReceive('unsetValueOption')->with('N');
         $hasConvictions->expects('setOption')->with('hint', 'string');
         $convictions = m::mock(\Laminas\Form\Fieldset::class);
-        $convictions->shouldReceive('removeAttribute')->with('class');
         $hasPreviousLicences = m::mock(\Laminas\Form\Fieldset::class);
-        $hasPreviousLicences->shouldReceive('unsetValueOption')->with('Y');
-        $hasPreviousLicences->shouldReceive('unsetValueOption')->with('N');
         $previousLicences = m::mock(\Laminas\Form\Fieldset::class);
-        $previousLicences->shouldReceive('removeAttribute')->with('class');
         $fieldset->expects('get')->with('hasConvictions')->andReturn($hasConvictions);
         $fieldset->expects('get')->with('convictions')->andReturn($convictions);
         $fieldset->expects('get')->with('previousLicences')->andReturn($previousLicences);
-        $fieldset->shouldReceive('get')->with('hasPreviousLicences')->andReturn($hasPreviousLicences);
 
         $mockResponse = m::mock();
 
         // Expectations
-        $this->transferAnnotationBuilder->shouldReceive('createQuery')
-            ->with(\Dvsa\Olcs\Transfer\Query\Tm\TransportManager::class)
-            ->andReturn($this->query);
-
-        $mockResponse->shouldReceive('isOk')
-            ->andReturn(true);
-
-        $this->queryService->shouldReceive('send')
-            ->with($this->query)
-            ->andReturn($mockResponse);
 
         $tm = [
             'previousConvictions' => [

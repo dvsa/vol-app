@@ -28,7 +28,6 @@ final class SqsClientFactoryTest extends TestCase
             ->andReturnUsing(
                 function ($alias, $service) use ($sm) {
                     $sm->expects('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
                     return $sm;
                 }
             );

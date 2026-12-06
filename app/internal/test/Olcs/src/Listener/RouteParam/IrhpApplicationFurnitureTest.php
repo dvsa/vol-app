@@ -99,7 +99,6 @@ final class IrhpApplicationFurnitureTest extends TestCase
         $irhpApplication = array_merge($irhpAppData, $data);
 
         $mockUrl = m::mock(UrlHelperService::class);
-        $mockUrl->shouldReceive('__invoke');
 
         $this->onIrhpPermitSetup($irhpApplication);
 
@@ -202,9 +201,6 @@ final class IrhpApplicationFurnitureTest extends TestCase
 
         $this->sut->setNavigationService($mockNavigation);
         $this->sut->setSidebarNavigationService($mockSidebarNavigation);
-
-        $mockViewHelperManager->shouldReceive('get')
-            ->with('Url');
 
         $this->sut->setViewHelperManager($mockViewHelperManager);
 

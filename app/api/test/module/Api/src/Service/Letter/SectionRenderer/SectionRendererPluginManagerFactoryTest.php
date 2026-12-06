@@ -16,10 +16,6 @@ final class SectionRendererPluginManagerFactoryTest extends MockeryTestCase
     public function testInvoke(): void
     {
         $mockContainer = m::mock(ContainerInterface::class);
-        $mockContainer->shouldReceive('get')
-            ->with('config')
-            ->andReturn([])
-            ->getMock();
 
         $factory = new SectionRendererPluginManagerFactory();
         $result = $factory->__invoke($mockContainer, SectionRendererPluginManager::class);

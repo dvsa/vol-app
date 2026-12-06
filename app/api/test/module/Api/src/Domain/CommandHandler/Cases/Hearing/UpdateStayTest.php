@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Cases\Hearing;
 
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Query;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Cases\Hearing\UpdateStay;
@@ -50,11 +49,6 @@ final class UpdateStayTest extends AbstractCommandHandlerTestCase
         $mockAppeal = m::mock(AppealEntity::class);
         $mockCase = m::mock(CasesEntity::class)->makePartial();
         $mockStay = m::mock(StayEntity::class)->makePartial();
-        $mockCase->shouldReceive('getAppeals')
-            ->andReturn(new ArrayCollection([$mockAppeal]));
-
-        $mockCase->shouldReceive('getStays')
-            ->andReturn(new ArrayCollection([$mockStay]));
 
         $this->references = [
             CasesEntity::class => [

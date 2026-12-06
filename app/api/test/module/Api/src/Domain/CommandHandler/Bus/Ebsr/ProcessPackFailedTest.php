@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Bus\Ebsr;
 
 use Dvsa\Olcs\Api\Domain\Command\Bus\Ebsr\ProcessPackFailed as ProcessPackFailedCmd;
-use Dvsa\Olcs\Api\Domain\Command\Bus\Ebsr\ProcessPackTransaction as ProcessPackTransactionCmd;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Bus\Ebsr\ProcessPackFailed;
 use Dvsa\Olcs\Api\Entity\Doc\Document;
@@ -30,11 +29,6 @@ final class ProcessPackFailedTest extends ProcessPackTestCase
         ];
 
         $command = ProcessPackFailedCmd::create($cmdData);
-
-        $this->commandHandler
-            ->shouldReceive('handleCommand')
-            ->with(ProcessPackTransactionCmd::class, false)
-            ->andReturn(new Result());
 
         $this->commandHandler
             ->expects('handleCommand')

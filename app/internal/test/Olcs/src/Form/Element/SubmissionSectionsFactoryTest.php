@@ -51,8 +51,6 @@ final class SubmissionSectionsFactoryTest extends MockeryTestCase
             ->andReturn($mockParamsPlugin);
 
         $mockHiddenElement = m::mock(\Laminas\Form\Element\Hidden::class);
-        $mockServiceLocator->shouldReceive('get')->with('Hidden')
-            ->andReturn($mockHiddenElement);
         $mockHiddenElement->expects('setValue')->with($transportManagerId);
         $mockDynamicSelectElement = m::mock(\Common\Form\Element\DynamicSelect::class);
         $mockDynamicSelectElement->expects('setOptions')->with(m::type('array'));

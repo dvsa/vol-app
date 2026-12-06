@@ -126,16 +126,8 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('getRefDataReference')
-            ->with(FeeTypeEntity::FEE_TYPE_IRFOPSVAPP)
-            ->andReturn($this->refData['fee-type-ref-data']);
-
         $this->references[FeeTypeEntity::class][1]->expects('getId')
             ->andReturn(1);
-
-        $this->references[IrfoPsvAuthType::class][22]->shouldReceive('getIrfoFeeType')
-            ->with()
-            ->andReturn($this->refData['fee-type-ref-data']);
 
         $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')
             ->andReturn($this->references[FeeTypeEntity::class][1]);
@@ -265,16 +257,8 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('getRefDataReference')
-            ->with(FeeTypeEntity::FEE_TYPE_IRFOPSVAPP)
-            ->andReturn($this->refData['fee-type-ref-data']);
-
         $this->references[FeeTypeEntity::class][1]->expects('getId')
             ->andReturn(1);
-
-        $this->references[IrfoPsvAuthType::class][22]->shouldReceive('getIrfoFeeType')
-            ->with()
-            ->andReturn($this->refData['fee-type-ref-data']);
 
         $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')
             ->andReturn($this->references[FeeTypeEntity::class][1]);

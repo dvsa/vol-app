@@ -79,9 +79,6 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
             ->with('specifiedDate')
             ->andReturn($mockSpecifiedDate);
 
-        $this->formHelper->shouldReceive('enableDateElement')
-            ->with($mockSpecifiedDate);
-
         // <<-- END SUT::alterForm
 
         $this->formHelper->expects('remove')
@@ -145,9 +142,6 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
         $mockLicenceVehicle->shouldReceive('get')
             ->with('specifiedDate')->twice()
             ->andReturn($mockSpecifiedDate);
-
-        $this->formHelper->shouldReceive('enableDateElement')
-            ->with($mockSpecifiedDate);
 
         // <<-- END SUT::alterForm
 
@@ -216,9 +210,6 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('removalDate')->twice()
             ->andReturn($mockRemovalDate);
-
-        $this->formHelper->shouldReceive('enableDateElement')
-            ->with($mockSpecifiedDate);
 
         // <<-- END SUT::alterForm
 

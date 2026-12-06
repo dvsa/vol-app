@@ -133,13 +133,8 @@ final class DashboardControllerTest extends MockeryTestCase
             ->once()
             ->andReturn(['applications' => ['apps'], 'variations' => ['vars'], 'licences' => ['lics']]);
 
-        $this->sut->shouldReceive('getCurrentOrganisationId')
-            ->with()
-            ->andReturn($organisationId);
-
         $dashboardDataResponse = m::mock(QueryResponse::class);
         $dashboardDataResponse->shouldIgnoreMissing();
-        $dashboardDataResponse->shouldReceive('getResult')->andReturn($dashboardData);
 
         $reportToggleResponse = m::mock(QueryResponse::class);
         $reportToggleResponse->shouldIgnoreMissing();

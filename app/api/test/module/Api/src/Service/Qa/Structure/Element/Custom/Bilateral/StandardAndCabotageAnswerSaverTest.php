@@ -49,9 +49,6 @@ final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
         $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
-        $this->qaContext->shouldReceive('getQaEntity')
-            ->withNoArgs()
-            ->andReturn($irhpPermitApplication);
 
         $this->namedAnswerFetcher = m::mock(NamedAnswerFetcher::class);
 

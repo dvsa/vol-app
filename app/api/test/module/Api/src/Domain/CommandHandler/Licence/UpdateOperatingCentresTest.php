@@ -189,7 +189,6 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->shouldReceive('isPsv')->twice()->andReturn(true);
-        $licence->shouldReceive('canHaveLargeVehicles')->andReturn(true);
         $licence->setOperatingCentres($locs);
 
         $this->repoMap['Licence']->expects('fetchUsingId')

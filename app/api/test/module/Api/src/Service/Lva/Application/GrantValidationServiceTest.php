@@ -91,10 +91,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
             ->andReturn(null);
 
         $application->expects('isGoods')
-            ->andReturn(true)
-            ->shouldReceive('serialize')
-            ->with([])
-            ->andReturn(['foo' => 'bar']);
+            ->andReturn(true);
 
         $application->expects('getS4s')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
         $application->expects('getOverrideOoo')->andReturn('Y');
@@ -163,10 +160,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         $application->expects('isGoods')
             ->andReturn(true)
             ->shouldReceive('isSpecialRestricted')->once()
-            ->andReturn(true)
-            ->shouldReceive('serialize')
-            ->with([])
-            ->andReturn(['foo' => 'bar']);
+            ->andReturn(true);
 
         $application->expects('getS4s')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
         $application->expects('getOverrideOoo')->andReturn('Y');
@@ -206,10 +200,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         $application->expects('isGoods')
             ->andReturn(false)
             ->shouldReceive('isSpecialRestricted')->twice()
-            ->andReturn(true)
-            ->shouldReceive('serialize')
-            ->with([])
-            ->andReturn(['foo' => 'bar']);
+            ->andReturn(true);
 
         $application->expects('getS4s')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
         $application->expects('getOverrideOoo')->andReturn('Y');
@@ -264,12 +255,6 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         $application->expects('getFees')
             ->andReturn($fees);
-
-        $application->shouldReceive('isGoods')
-            ->andReturn(true)
-            ->shouldReceive('serialize')
-            ->with([])
-            ->andReturn(['foo' => 'bar']);
 
         $application->expects('getS4s')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
         $application->expects('getOverrideOoo')->andReturn('Y');
@@ -328,12 +313,6 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         $application->expects('getFees')
             ->andReturn($fees);
-
-        $application->shouldReceive('isGoods')
-            ->andReturn(true)
-            ->shouldReceive('serialize')
-            ->with([])
-            ->andReturn(['foo' => 'bar']);
 
         $application->expects('getS4s')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
         $application->expects('getOverrideOoo')->andReturn('Y');

@@ -40,9 +40,6 @@ final class ByIdTest extends QueryPartialTestCase
             ->shouldReceive('setParameter')
             ->once()
             ->with('byId', 111)
-            ->andReturnSelf()
-            ->shouldReceive('setMaxResults')
-            ->with(1)
             ->andReturnSelf();
 
         $this->qb->shouldReceive('expr->eq')

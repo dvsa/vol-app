@@ -664,14 +664,6 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
 
         $this->acquiredRightsServiceMock->shouldReceive('isCheckEnabled')->twice()->andReturn(false);
-        $this->acquiredRightsServiceMock->shouldReceive('verifyAcquiredRightsByReference')->andReturn(new ApplicationReference(
-            '6fcf9551-ade4-4b48-b078-6db59559a182',
-            'ABC1234',
-            ApplicationReference::APPLICATION_STATUS_SUBMITTED,
-            new \DateTimeImmutable(),
-            new \DateTimeImmutable(),
-            null,
-        ));
 
         $result = $this->sut->handleCommand($command);
 

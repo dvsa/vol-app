@@ -433,7 +433,6 @@ final class UserRegistrationControllerTest extends TestCase
 
         $response = m::mock('stdClass');
         $response->expects('isOk')->andReturn(false);
-        $response->shouldReceive('isNotFound')->andReturn(false);
         $response->expects('getResult')->andReturn(['messages' => ['licenceNumber' => 'err']]);
         $this->sut->expects('handleQuery')->with(m::type(LicenceByNumberDto::class))->andReturn($response);
 

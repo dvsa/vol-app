@@ -88,8 +88,6 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->expects('canCreateOrReplaceApplicationFee')
             ->andReturn(true);
         $irhpApplication->expects('getOutstandingApplicationFees')
@@ -166,8 +164,6 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 47;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
         $irhpApplication->expects('canCreateOrReplaceApplicationFee')
             ->andReturn(false);
 

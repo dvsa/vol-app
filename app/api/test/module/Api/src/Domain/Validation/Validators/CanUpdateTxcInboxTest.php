@@ -68,21 +68,12 @@ final class CanUpdateTxcInboxTest extends AbstractValidatorsTestCase
                 ->andReturn($canUpdate);
         }
         $repo = $this->mockRepo('TxcInbox');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
 
         $this->assertEquals($expected, $this->sut->isValid(111));
     }
 
     public function testIsValidWithOtherUsers(): void
     {
-        $this->auth->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)
-            ->andReturn(false);
-        $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
-            ->andReturn(false);
-
-        $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
-            ->andReturn(false);
-
         $this->assertFalse($this->sut->isValid(null));
     }
 

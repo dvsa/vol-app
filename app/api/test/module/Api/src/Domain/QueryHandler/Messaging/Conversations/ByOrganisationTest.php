@@ -9,7 +9,6 @@ use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\QueryBuilder;
 use Dvsa\Olcs\Api\Domain\QueryHandler\Messaging\Conversations\ByOrganisation;
 use Dvsa\Olcs\Api\Domain\Repository;
-use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Transfer\Query\Messaging\Conversations\ByOrganisation as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
@@ -25,14 +24,7 @@ final class ByOrganisationTest extends QueryHandlerTestCase
 
         $this->mockedSmServices = [
             'SectionAccessService' => m::mock(),
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')
-                ->with(Permission::SELFSERVE_USER, null)
-                ->andReturn(true)
-                ->shouldReceive('isGranted')
-                ->with(Permission::INTERNAL_USER, null)
-                ->andReturn(false)
-                ->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
 
         $this->mockedSmServices[AuthorizationService::class]

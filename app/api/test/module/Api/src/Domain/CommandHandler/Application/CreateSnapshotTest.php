@@ -142,9 +142,7 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
         $application->expects('isGoods')
             ->andReturn(true)
             ->shouldReceive('isRealUpgrade')->once()
-            ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')
-            ->andReturn(false);
+            ->andReturn(true);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)

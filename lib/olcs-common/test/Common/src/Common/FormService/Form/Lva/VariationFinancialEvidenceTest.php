@@ -48,7 +48,6 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $sm->setService('Helper\Url', $this->urlHelper);
         $sm->setService('Helper\Translation', $this->translator);
 
-        $fsm->shouldReceive('getServiceLocator')->andReturn($sm);
         $this->sut = new VariationFinancialEvidence(
             $this->formHelper,
             $authService,

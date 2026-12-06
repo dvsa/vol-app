@@ -111,16 +111,6 @@ final class CreateApplicationFeeTest extends AbstractCommandHandlerTestCase
         $feeType->setDescription('DESC');
         $feeType->setFixedValue(10.5);
 
-        $this->repoMap['FeeType']->shouldReceive('fetchLatest')
-            ->with(
-                $this->refData[$feeTypeFeeType],
-                $this->refData[Licence::LICENCE_CATEGORY_GOODS_VEHICLE],
-                $this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL],
-                m::type('\DateTime'),
-                $this->references[TrafficArea::class][TrafficArea::NORTHERN_IRELAND_TRAFFIC_AREA_CODE]
-            )
-            ->andReturn($feeType);
-
         $this->repoMap['Application']
             ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)

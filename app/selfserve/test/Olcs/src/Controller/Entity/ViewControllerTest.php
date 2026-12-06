@@ -97,7 +97,6 @@ final class ViewControllerTest extends MockeryTestCase
 
         //  mock plugins
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->shouldReceive('isNotFound')->andReturn(false);
         $mockQueryHandler->expects('isClientError')->andReturn(false);
         $mockQueryHandler->expects('isServerError')->andReturn(false);
         $mockQueryHandler->expects('isOk')->andReturn(true);
@@ -195,7 +194,6 @@ final class ViewControllerTest extends MockeryTestCase
 
         //  mock plugins
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->shouldReceive('isNotFound')->andReturn(false);
         $mockQueryHandler->expects('isClientError')->andReturn(false);
         $mockQueryHandler->expects('isServerError')->andReturn(false);
         $mockQueryHandler->expects('isOk')->andReturn(true);
@@ -276,7 +274,6 @@ final class ViewControllerTest extends MockeryTestCase
 
         //  mock plugins
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->shouldReceive('isNotFound')->andReturn(false);
         $mockQueryHandler->expects('isClientError')->andReturn(false);
         $mockQueryHandler->expects('isServerError')->andReturn(false);
         $mockQueryHandler->expects('isOk')->andReturn(true);
@@ -392,7 +389,6 @@ final class ViewControllerTest extends MockeryTestCase
 
         //  mock plugins
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->shouldReceive('isNotFound')->andReturn(false);
         $mockQueryHandler->expects('isClientError')->andReturn(false);
         $mockQueryHandler->expects('isServerError')->andReturn(false);
         $mockQueryHandler->expects('isOk')->andReturn(true);

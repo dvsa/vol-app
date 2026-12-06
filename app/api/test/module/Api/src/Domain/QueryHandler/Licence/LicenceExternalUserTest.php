@@ -32,7 +32,6 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
 
         $this->mockedSmServices = [
             'SectionAccessService' => m::mock(),
@@ -40,9 +39,6 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
                 ->expects('isGranted')
                 ->with(\Dvsa\Olcs\Api\Entity\User\Permission::SELFSERVE_USER, null)
                 ->andReturn(true)
-                ->shouldReceive('isGranted')
-                ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)
-                ->andReturn(false)
                 ->getMock(),
         ];
 

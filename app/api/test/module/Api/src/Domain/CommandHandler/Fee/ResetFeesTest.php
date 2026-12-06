@@ -38,10 +38,7 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Fee', Repository\FeeType::class);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
-            ->andReturn('bob')
-            ->getMock();
+        $mockUser = m::mock(UserEntity::class);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('getIdentity->getUser')

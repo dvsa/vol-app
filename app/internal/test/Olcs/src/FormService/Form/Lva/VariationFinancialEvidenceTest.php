@@ -47,8 +47,6 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
             ['Helper\Translation', $this->translator],
         ]);
 
-        $fsm->shouldReceive('getServiceLocator')->andReturn($serviceManager);
-
         $this->sut = new VariationFinancialEvidence(
             $this->formHelper,
             m::mock(\LmcRbacMvc\Service\AuthorizationService::class),
@@ -82,7 +80,6 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
 
         $validatorChain = m::mock(ValidatorChain::class);
         $validatorChain->expects('attach');
-        $validatorChain->shouldReceive('getValidators')->andReturn([]);
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();

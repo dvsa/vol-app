@@ -602,9 +602,6 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             new Result()
         );
 
-        $this->mockedSmServices['FinancialStandingHelperService']->shouldReceive('getFinanceCalculationForOrganisation')
-            ->andReturn(10);
-
         $this->expectedSideEffect(
             CreateTaskCmd::class,
             [],
@@ -721,9 +718,6 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->mockedSmServices['FinancialStandingHelperService']->shouldReceive('getFinanceCalculationForOrganisation')
-            ->andReturn(10);
 
         $this->expectedSideEffect(
             CreateTaskCmd::class,
@@ -942,7 +936,6 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     private function getGoodsLicence(mixed $licenceId, mixed $type = LicenceEntity::LICENCE_TYPE_STANDARD_NATIONAL): mixed
     {
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getId')->withNoArgs()->andReturn(9999);
         $licence = new LicenceEntity($organisation, new RefData());
         $licence->setId($licenceId);
         $licence->setLicenceType($this->refData[$type]);

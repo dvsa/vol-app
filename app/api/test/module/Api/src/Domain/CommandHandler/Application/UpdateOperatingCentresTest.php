@@ -506,7 +506,6 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->shouldReceive('isPsv')->twice()->andReturn(true);
         $application->expects('canHaveCommunityLicences')->andReturn(true);
-        $application->shouldReceive('canHaveLargeVehicles')->andReturn(true);
         $application->setOperatingCentres($aocs);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -612,7 +611,6 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->shouldReceive('isPsv')->twice()->andReturn(true);
         $application->expects('canHaveCommunityLicences')->andReturn(true);
-        $application->shouldReceive('canHaveLargeVehicles')->andReturn(true);
         $application->expects('getTrafficArea')->andReturn('anything');
         $application->setOperatingCentres($aocs);
 

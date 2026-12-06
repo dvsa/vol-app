@@ -128,14 +128,6 @@ final class ConfirmTest extends TestCase
         $mockForm = m::mock(\Laminas\Form\Form::class);
         $mockForm->expects('setData')->withAnyArgs()->andReturn($mockForm);
         $mockForm->expects('isValid')->andReturn(true);
-        $mockForm
-            ->shouldReceive('get')
-            ->andReturn(
-                m::mock()
-                    ->shouldReceive('setValue')
-                    ->with('custom')
-                    ->getMock()
-            );
 
         $mockParams = m::mock('\StdClass[fromPost]');
         $mockParams
@@ -151,7 +143,6 @@ final class ConfirmTest extends TestCase
         $this->sut->expects('getForm')->with('Confirm')->andReturn($mockForm);
         $this->sut->expects('getRequest')->andReturn($mockRequest);
         $this->sut->shouldReceive('params')->twice()->andReturn($mockParams);
-        $this->sut->shouldReceive('setTerminal')->andReturn(true);
 
         $plugin->setController($this->sut);
         $result = $plugin->__invoke('some message', true, 'custom');

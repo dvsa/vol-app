@@ -316,10 +316,6 @@ final class OperatingCentreTest extends MockeryTestCase
             ->with('ERR_OC_PC_TA_GB', ['__TEST__'])
             ->andReturn('translated');
 
-        $mockTranslatorService->shouldReceive('translateReplace')
-            ->with('ERR_TA_PSV_SR_EXTERNAL', ['Foo'])
-            ->andReturn('translated 2');
-
         if ($location === OperatingCentre::LOC_INTERNAL) {
             $mockTranslatorService->shouldReceive('translate')->with('ERR_OC_PC_TA_GB-confirm')->once();
             $mockTranslatorService->shouldReceive('translate')->with('ERR_OC_PC_TA_GB-internalwarning')->once();

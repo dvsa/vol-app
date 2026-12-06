@@ -32,7 +32,6 @@ abstract class AbstractCompaniesHouseConsumerTestCase extends AbstractCommandHan
 
         $sm = m::mock(ContainerInterface::class);
         $sm->expects('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
-        $sm->shouldReceive('get')->with('TransactionManager')->andReturn($this->mockTransationMngr);
         $sm->expects('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
         $sm->expects('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
         $sm->expects('get')->with(IdentityProviderInterface::class)->andReturn($this->identityProvider);

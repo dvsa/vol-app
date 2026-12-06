@@ -149,10 +149,6 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(true);
-
         $result = new Result();
         $result->setFlag('isDirty', false);
         $result->setFlag('smsChanged', true);

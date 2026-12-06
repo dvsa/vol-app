@@ -464,10 +464,6 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[PasswordService::class]
-            ->shouldReceive('generatePassword')
-            ->andReturn('password');
-
         $this->mockedSmServices[ValidatableAdapterInterface::class]
             ->expects('resetPassword');
 
@@ -532,16 +528,11 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->with('login_id', 'email', 'test1@test.me')
             ->once();
 
-        $this->mockedSmServices[PasswordService::class]
-            ->shouldReceive('generatePassword')
-            ->andReturn('password');
-
         $this->mockedSmServices[ValidatableAdapterInterface::class]
             ->expects('resetPassword');
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
-        $contactDetails->shouldReceive('ssetId');
         $contactDetails->shouldReceive('getEmailAddress')->times(3)->andReturn('test1@test.me');
 
         $licId = 123;
@@ -641,10 +632,6 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             );
 
         $this->expectedUserCacheClear([$userId]);
-
-        $this->mockedSmServices[PasswordService::class]
-            ->shouldReceive('generatePassword')
-            ->andReturn('password');
 
         $result = $this->sut->handleCommand($command);
 
@@ -805,9 +792,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(false)
-            ->shouldReceive('getIdentity')
-            ->andReturn($this->getMockIdentity());
+            ->andReturn(false);
 
         $this->repoMap['User']
             ->shouldReceive('fetchById')

@@ -2740,7 +2740,6 @@ final class TableBuilderTest extends MockeryTestCase
 
         $this->mockFormatterPluginManager->expects('has')->with(Date::class)->andReturn(true);
         $mockDateFormatter = m::mock(Date::class)->makePartial();
-        $mockDateFormatter->shouldReceive('format')->with(date('Y-m-d'))->andReturn(date('d/m/Y'));
         $this->mockFormatterPluginManager->expects('get')->with(Date::class)->andReturn($mockDateFormatter);
 
         $table->renderBodyColumn($row, $column);
@@ -2782,7 +2781,6 @@ final class TableBuilderTest extends MockeryTestCase
 
         $this->mockFormatterPluginManager->expects('has')->with(Date::class)->andReturn(true);
         $mockDateFormatter = m::mock(Date::class)->makePartial();
-        $mockDateFormatter->shouldReceive('format')->with(date('Y-m-d'))->andReturn(date('d/m/Y'));
         $this->mockFormatterPluginManager->expects('get')->with(Date::class)->andReturn($mockDateFormatter);
 
         $table->renderBodyColumn($row, $column);
@@ -3206,9 +3204,6 @@ final class TableBuilderTest extends MockeryTestCase
         $row = [];
 
         $mockAuthService = m::mock(Permission::class);
-        $mockAuthService->shouldReceive('isGranted')
-            ->with(m::type('string'))
-            ->andReturn(true);
         $mockTranslatorService = m::mock(Translator::class);
 
         // Setup
@@ -3238,9 +3233,6 @@ final class TableBuilderTest extends MockeryTestCase
         ];
 
         $mockAuthService = m::mock(Permission::class);
-        $mockAuthService->shouldReceive('isGranted')
-            ->with(m::type('string'))
-            ->andReturn(true);
         $mockTranslatorService = m::mock(Translator::class);
 
         // Setup
@@ -3343,9 +3335,6 @@ final class TableBuilderTest extends MockeryTestCase
             ]
         ];
         $mockAuthService = m::mock(Permission::class);
-        $mockAuthService->shouldReceive('isGranted')
-            ->with(m::type('string'))
-            ->andReturn(true);
 
         $mockTranslator = m::mock(Translator::class);
         $mockTranslator->expects('translate')
@@ -3428,9 +3417,6 @@ final class TableBuilderTest extends MockeryTestCase
         ];
 
         $mockTranslator = m::mock(Translator::class);
-        $mockTranslator->shouldReceive('translate')
-            ->with(m::type('string'))
-            ->andReturn('foo');
 
         $mockPermissionService = m::mock(Permission::class);
         $mockPermissionService->expects('isInternalReadOnly')

@@ -95,10 +95,6 @@ final class ElasticSearchTest extends MockeryTestCase
     public function testProcessSearchData(): void
     {
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setAttribute')->with(
-            'action',
-            m::type('string')
-        );
         $mockForm->shouldReceive('setData')->with(m::type('array'))->twice();
         $mockForm->expects('getObject')->andReturn($this->getMockSearchObjectArray());
         $mockForm->expects('isValid')->andReturn(true);
@@ -117,11 +113,6 @@ final class ElasticSearchTest extends MockeryTestCase
     public function testGetSearchForm(): void
     {
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setAttribute')->with(
-            'action',
-            m::type('string')
-        );
-        $mockForm->shouldReceive('setData');
 
         $mockContainer = m::mock(Container::class);
         $mockContainer->expects('getValue')->andReturn($mockForm);

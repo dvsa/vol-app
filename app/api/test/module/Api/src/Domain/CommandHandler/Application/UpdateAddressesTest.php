@@ -372,9 +372,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setEnforcementArea')
             ->never();
 
-        $application->shouldReceive('getId')
-            ->andReturn(123)
-            ->shouldReceive('getLicence')->once()
+        $application->shouldReceive('getLicence')->once()
             ->andReturn($licence)
             ->shouldReceive('isNew')->once()
             ->andReturn(true)

@@ -33,8 +33,6 @@ final class PageTitleTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerInvoke')]
     public function testInvoke($pageTitlePlaceholder, $matchedRouteName, $keyToTranslate): void
     {
-        $this->routeMatch->shouldReceive('getMatchedRouteName')->andReturn($matchedRouteName);
-        $this->routeMatch->shouldReceive('getParam')->with('action')->andReturn('someaction');
         $this->translate->shouldReceive('__invoke')->with($keyToTranslate)->andReturn('translated');
 
         $this->placeholder->expects('getContainer')->with('pageTitle')->andReturn($pageTitlePlaceholder);
@@ -44,7 +42,6 @@ final class PageTitleTest extends MockeryTestCase
 
         /** @var ContainerInterface | m\MockInterface $sm */
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('Application')->andReturn($app);
 
         $sut = new PageTitle($this->translate, $this->placeholder, $matchedRouteName, 'someaction');
 

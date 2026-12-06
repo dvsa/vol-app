@@ -255,7 +255,6 @@ final class AddressesReviewServiceTest extends MockeryTestCase
         $contact->expects('getPhoneContactType')->andReturn($type);
         $contact->shouldReceive('getPhoneNumber')->andReturn($number);
         $contact->expects('getLastModifiedOn')->andReturn(new \DateTime($modifiedOn));
-        $contact->shouldReceive('getCreatedOn')->andReturn(null);
         $contact->expects('getId')->andReturn($id);
 
         return $contact;

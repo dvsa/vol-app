@@ -118,9 +118,6 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         $ft3
             ->shouldReceive('getTransaction->getReference')
             ->andReturn('payment_ref_3');
-        $ft3
-            ->shouldReceive('getAmount')
-            ->andReturn('1.00');
 
         $fee = $this->mapReference(FeeEntity::class, $feeId);
         $fee->setFeeTransactions(new ArrayCollection([$ft1, $ft2, $ft3]));

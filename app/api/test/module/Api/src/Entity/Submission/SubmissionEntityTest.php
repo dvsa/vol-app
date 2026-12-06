@@ -107,7 +107,6 @@ final class SubmissionEntityTest extends EntityTester
         $mockApplication->expects('getNiFlag')->andReturn('Y');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getLicence')->andReturnNull();
 
         $case = m::mock(CaseEntity::class)->makePartial();
         $case->expects('getApplication')->andReturn($mockApplication);
@@ -127,7 +126,6 @@ final class SubmissionEntityTest extends EntityTester
         $mockApplication->expects('getNiFlag')->andReturn('N');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getLicence')->andReturnNull();
 
         $case = m::mock(CaseEntity::class)->makePartial();
         $case->expects('getApplication')->andReturn($mockApplication);
@@ -144,10 +142,8 @@ final class SubmissionEntityTest extends EntityTester
     public function testIsNiTransportManagerCase(): void
     {
         $mockApplication = m::mock();
-        $mockApplication->shouldReceive('getNiFlag')->andReturn('N');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getLicence')->andReturnNull();
 
         $case = m::mock(CaseEntity::class)->makePartial();
         $case->expects('getApplication')->andReturnNull();

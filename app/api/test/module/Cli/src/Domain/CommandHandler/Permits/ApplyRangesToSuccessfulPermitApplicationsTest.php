@@ -210,8 +210,6 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
             ->andReturn($id);
         $range->expects('getSize')
             ->andReturn($size);
-        $range->shouldReceive('getFromNo')
-            ->andReturn($fromNo);
         $range->expects('getCountrys')
             ->andReturn($persistentCollection);
         $range->shouldReceive('getEmissionsCategory->getId')

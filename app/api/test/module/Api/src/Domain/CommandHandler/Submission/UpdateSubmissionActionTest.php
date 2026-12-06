@@ -60,11 +60,6 @@ final class UpdateSubmissionActionTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing')
-            ->andReturn('testing');
-
         /** @var SubmissionActionEntity $savedSubmissionAction */
         $submissionAction = m::mock(SubmissionActionEntity::class)->makePartial();
         $submissionAction->setId(1);
@@ -124,11 +119,6 @@ final class UpdateSubmissionActionTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = Cmd::create($data);
-
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing')
-            ->andReturn('testing');
 
         /** @var SubmissionActionEntity $savedSubmissionAction */
         $submissionAction = m::mock(SubmissionActionEntity::class)->makePartial();

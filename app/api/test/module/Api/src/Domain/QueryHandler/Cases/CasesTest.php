@@ -35,11 +35,9 @@ final class CasesTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
 
         $this->mockedSmServices = [
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
@@ -60,13 +58,11 @@ final class CasesTest extends QueryHandlerTestCase
         $mockLicence->expects('getId')->andReturn($licenceId);
 
         $mockTransportManager = m::mock(TransportManagerEntity::class);
-        $mockTransportManager->shouldReceive('getId')->andReturn($tmId);
 
         $mockCase = m::mock(CasesEntity::class);
         $mockCase->expects('serialize')->andReturn(['SERIALIZED']);
         $mockCase->expects('getCaseType')->andReturn($caseType);
         $mockCase->expects('getLicence')->andReturn($mockLicence);
-        $mockCase->shouldReceive('getTransportManager')->andReturn($mockTransportManager);
 
         $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
         $this->repoMap['Note']->expects('fetchForOverview')
@@ -97,18 +93,15 @@ final class CasesTest extends QueryHandlerTestCase
         $mockLicence->expects('getId')->andReturn($licenceId);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
-        $mockApplication->shouldReceive('getId')->andReturn($applicationId);
         $mockApplication->expects('getLicence')->andReturn($mockLicence);
 
         $mockTransportManager = m::mock(TransportManagerEntity::class);
-        $mockTransportManager->shouldReceive('getId')->andReturn($tmId);
 
         $mockCase = m::mock(CasesEntity::class);
         $mockCase->expects('serialize')->andReturn(['SERIALIZED']);
         $mockCase->expects('getCaseType')->andReturn($caseType);
         $mockCase->expects('getApplication')
             ->andReturn($mockApplication);
-        $mockCase->shouldReceive('getTransportManager')->andReturn($mockTransportManager);
 
         $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
         $this->repoMap['Note']->expects('fetchForOverview')

@@ -181,9 +181,6 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
         $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData, 'restrictedCountries')
             ->andReturn($restrictedCountries);
-        $this->namedAnswerFetcher->shouldReceive('fetch')
-            ->with($this->applicationStep, $postData, 'yesContent')
-            ->andReturn($selectedRestrictedCountries);
 
         $this->irhpApplication->shouldReceive('updateCountries')
             ->with($this->arrayCollection)

@@ -50,7 +50,6 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->shouldReceive('get')->with('Document')->once()->andReturn($this->document)
             ->shouldReceive('get')->with('QueryHandlerManager')->once()->andReturn($this->queryHandlerManager)
             ->shouldReceive('get')->with('FileUploader')->once()->andReturn($this->fileUploader)
-            ->shouldReceive('get')->with('DocumentNamingService')->andReturn($namingService)
             ->shouldReceive('get')->with('RepositoryServiceManager')->once()->andReturn(
                 m::mock()->expects('get')->with('Document')->andReturn($this->documentRepo)->getMock()
             )
@@ -189,9 +188,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
 
         $this->document->expects('getBookmarkQueries')
             ->with('file', ['y' => 1])
-            ->andReturn($query)
-            ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2]);
+            ->andReturn($query);
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -213,9 +210,6 @@ final class DocumentGeneratorTest extends MockeryTestCase
 
         $this->contentStore->expects('read')
             ->with('x')
-            ->andReturn(null)
-            ->shouldReceive('read')
-            ->with('/templates/x.rtf')
             ->andReturn(null)
             ->shouldReceive('read')
             ->with('/templates/GB/x.rtf')->once()
@@ -258,9 +252,6 @@ final class DocumentGeneratorTest extends MockeryTestCase
 
         $this->contentStore->expects('read')
             ->with('x')
-            ->andReturn(null)
-            ->shouldReceive('read')
-            ->with('/templates/x.rtf')
             ->andReturn(null)
             ->shouldReceive('read')
             ->with('/templates/NI/x.rtf')->once()

@@ -40,11 +40,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $formHelper = m::mock(FormHelperService::class);
 
         $mockTranslator = m::mock(TranslationHelperService::class);
-        $mockTranslator->shouldReceive('translate')
-            ->andReturnUsing(
-                fn($string) => 'translated-' . $string
-            )
-            ->shouldReceive('translateReplace')->once()
+        $mockTranslator->shouldReceive('translateReplace')->once()
             ->andReturnUsing(
                 fn($string, $vars) => 'translated-' . $string . '-' . implode('-', $vars)
             );
@@ -111,12 +107,10 @@ final class LvaOperatingCentreTest extends MockeryTestCase
 
         // Mock the collection of inputs for searchPostcode
         $inputsCollection = m::mock(CollectionInputFilter::class);
-        $inputsCollection->shouldReceive('getInputs')->andReturn([m::mock(InputInterface::class)]);
 
         // Mock the InputFilter for address
         $addressInputFilter = m::mock(InputFilterInterface::class);
         $addressInputFilter->expects('get')->with('postcode')->andReturn($postcodeInput);
-        $addressInputFilter->shouldReceive('get')->with('searchPostcode')->andReturn($inputsCollection);
 
         // Mock the main InputFilter
         $inputFilter = m::mock(InputFilterInterface::class);
@@ -216,12 +210,10 @@ final class LvaOperatingCentreTest extends MockeryTestCase
 
         // Mock the collection of inputs for searchPostcode
         $inputsCollection = m::mock(CollectionInputFilter::class);
-        $inputsCollection->shouldReceive('getInputs')->andReturn([m::mock(InputInterface::class)]);
 
         // Mock the InputFilter for address
         $addressInputFilter = m::mock(InputFilterInterface::class);
         $addressInputFilter->expects('get')->with('postcode')->andReturn($postcodeInput);
-        $addressInputFilter->shouldReceive('get')->with('searchPostcode')->andReturn($inputsCollection);
 
         // Mock the main InputFilter
         $inputFilter = m::mock(InputFilterInterface::class);

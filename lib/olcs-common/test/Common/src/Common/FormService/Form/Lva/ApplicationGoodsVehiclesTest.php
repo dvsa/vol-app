@@ -65,11 +65,6 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
         $mockTableElement->shouldReceive('get->getValue')
             ->andReturn(10);
 
-        $mockValidator->shouldReceive('setRows')
-            ->with([10])
-            ->shouldReceive('setCrud')
-            ->with(true);
-
         $form = $this->sut->getForm($mockTable, $isCrudPressed);
 
         $this->assertSame($mockForm, $form);

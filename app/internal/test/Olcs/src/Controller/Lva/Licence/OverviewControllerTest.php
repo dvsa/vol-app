@@ -282,8 +282,6 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
 
         $this->mockFormHelper
             ->shouldReceive('remove')
-            ->with($form, 'details->reviewDate')
-            ->shouldReceive('remove')
             ->with($form, 'details->translateToWelsh')->once();
 
         $this->mockTcAreaSelect($form);
@@ -396,8 +394,6 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->andReturn(true);
 
         $this->mockFormHelper
-            ->shouldReceive('remove')
-            ->with($form, 'details->reviewDate')
             ->shouldReceive('remove')
             ->with($form, 'details->translateToWelsh')->once();
 

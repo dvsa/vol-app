@@ -188,16 +188,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
         $irhpPermitType->shouldReceive('isBilateral')
             ->withNoArgs()->times(6)
-            ->andReturn(true)
-            ->shouldReceive('isMultilateral')
-            ->withNoArgs()
-            ->andReturn(false)
-            ->shouldReceive('isEcmtShortTerm')
-            ->withNoArgs()
-            ->andReturn(false)
-            ->shouldReceive('isEcmtRemoval')
-            ->withNoArgs()
-            ->andReturn(false);
+            ->andReturn(true);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
         $irhpPermitStock->shouldReceive('getIrhpPermitType')
@@ -454,13 +445,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn(false)
             ->shouldReceive('isMultilateral')
             ->withNoArgs()->times(3)
-            ->andReturn(true)
-            ->shouldReceive('isEcmtShortTerm')
-            ->withNoArgs()
-            ->andReturn(false)
-            ->shouldReceive('isEcmtRemoval')
-            ->withNoArgs()
-            ->andReturn(false);
+            ->andReturn(true);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
         $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType')
@@ -594,10 +579,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn(false)
             ->shouldReceive('isEcmtShortTerm')
             ->withNoArgs()->times(3)
-            ->andReturn(true)
-            ->shouldReceive('isEcmtRemoval')
-            ->withNoArgs()
-            ->andReturn(false);
+            ->andReturn(true);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
         $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType')

@@ -230,9 +230,6 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $command->expects('getId')
             ->andReturn($irhpApplicationId);
 
-        $command->shouldReceive('getIrhpPermitStock')
-            ->andReturn(22);
-
         $result = $this->sut->handleCommand($command);
 
         $this->assertSame($openWindow1, $windowsWithCreatedIrhpPermitApplications[0]);

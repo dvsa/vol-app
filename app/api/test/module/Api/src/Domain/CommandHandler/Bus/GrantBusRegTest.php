@@ -121,8 +121,6 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
             ->setStatus($status)
             ->shouldReceive('canMakeDecision')->once()->andReturn(true)
             ->shouldReceive('isGrantable')->once()->andReturn(true)
-            ->shouldReceive('getEbsrSubmissions')->andReturn(new ArrayCollection())
-            ->shouldReceive('getLocalAuthoritys')->andReturn([1, 2, 3])
             ->shouldReceive('getOpenTaskIds')->once()->andReturn($taskIds);
 
         $this->repoMap['Bus']

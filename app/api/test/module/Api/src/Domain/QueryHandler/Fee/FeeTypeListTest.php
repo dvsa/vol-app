@@ -398,10 +398,6 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             ->withNoArgs()->once()
             ->andReturn($feeTypeRefData)
             //
-            ->shouldReceive('getVatRate')
-            ->withNoArgs()
-            ->andReturn(0)
-            //
             ->getMock();
     }
 }

@@ -65,7 +65,6 @@ final class ApplicationPeopleTest extends MockeryTestCase
     public function testGetFormAndCannotModify(): void
     {
         $formActions = m::mock(Form::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel');
@@ -102,7 +101,6 @@ final class ApplicationPeopleTest extends MockeryTestCase
     public function testGetFormPartnership(): void
     {
         $formActions = m::mock(Form::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel');

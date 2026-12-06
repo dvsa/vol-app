@@ -54,7 +54,6 @@ Test the hearing text1 filter')]
         $personName = $personForename . ' ' . $personFamilyName;
 
         $tradingName = m::mock(TradingNameEntity::class);
-        $tradingName->shouldReceive('getName')->andReturn($organisationTradingName);
         $tradingName2 = m::mock(TradingNameEntity::class);
         $tradingName2->expects('getName')->andReturn($organisationTradingName2);
         $tradingNames = new ArrayCollection([$tradingName, $tradingName2]);

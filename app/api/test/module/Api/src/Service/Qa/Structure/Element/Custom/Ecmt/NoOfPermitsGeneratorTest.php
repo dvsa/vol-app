@@ -57,9 +57,6 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
         $irhpPermitStock->expects('getId')
             ->withNoArgs()
             ->andReturn($stockId);
-        $irhpPermitStock->shouldReceive('getValidityYear')
-            ->withNoArgs()
-            ->andReturn($validityYear);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
         $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')

@@ -131,7 +131,6 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 
         $busRegistration = m::mock(BusRegEntity::class);
         $busRegistration->shouldReceive('getId')->times(24)->andReturn(1);
-        $busRegistration->shouldReceive('getRegNo')->andReturn(1);
 
         $licence = m::mock(LicenceEntity::class);
         $licence->shouldReceive('getId')->times(20)->andReturn(1);
@@ -197,7 +196,6 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 
         $busRegistration = m::mock(BusRegEntity::class);
         $busRegistration->shouldReceive('getId')->times(24)->andReturn(1);
-        $busRegistration->shouldReceive('getRegNo')->andReturn(1);
 
         $licence = m::mock(LicenceEntity::class);
         $licence->shouldReceive('getId')->times(20)->andReturn(1);
