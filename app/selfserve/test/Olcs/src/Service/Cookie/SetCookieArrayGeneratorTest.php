@@ -42,20 +42,20 @@ final class SetCookieArrayGeneratorTest extends MockeryTestCase
         $cookie = m::mock(Cookie::class);
 
         $deleteCookieNamesProvider = m::mock(DeleteCookieNamesProvider::class);
-        $deleteCookieNamesProvider->shouldReceive('getNames')
+        $deleteCookieNamesProvider->expects('getNames')
             ->with($preferences, $cookie)
             ->andReturn($cookieNames);
 
         $preferencesSetCookieGenerator = m::mock(PreferencesSetCookieGenerator::class);
-        $preferencesSetCookieGenerator->shouldReceive('generate')
+        $preferencesSetCookieGenerator->expects('generate')
             ->with($preferences)
             ->andReturn($preferencesSetCookie);
 
         $deleteSetCookieGenerator = m::mock(DeleteSetCookieGenerator::class);
-        $deleteSetCookieGenerator->shouldReceive('generate')
+        $deleteSetCookieGenerator->expects('generate')
             ->with($cookieName1)
             ->andReturn($deleteSetCookie1);
-        $deleteSetCookieGenerator->shouldReceive('generate')
+        $deleteSetCookieGenerator->expects('generate')
             ->with($cookieName2)
             ->andReturn($deleteSetCookie2);
 

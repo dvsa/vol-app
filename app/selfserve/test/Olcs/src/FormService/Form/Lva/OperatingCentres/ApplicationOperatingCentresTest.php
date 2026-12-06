@@ -51,7 +51,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $fsm = m::mock(FormServiceManager::class);
 
-        $fsm->shouldReceive('get')
+        $fsm->expects('get')
             ->with('lva-application')
             ->andReturn($lvaApplication);
 
@@ -94,54 +94,54 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $totCommunityLicences = m::mock(ElementInterface::class);
 
         $data = m::mock(ElementInterface::class);
-        $data->shouldReceive('has')
+        $data->expects('has')
             ->with('totCommunityLicencesFieldset')
             ->andReturn(true)
             ->shouldReceive('get')
-            ->with('totCommunityLicencesFieldset')
-            ->andReturn(m::mock(ElementInterface::class)->shouldReceive('get')->with('totCommunityLicences')->andReturn($totCommunityLicences)->getMock());
+            ->with('totCommunityLicencesFieldset')->once()
+            ->andReturn(m::mock(ElementInterface::class)->expects('get')->with('totCommunityLicences')->andReturn($totCommunityLicences)->getMock());
 
         $this->form->shouldReceive('get')
-            ->with('data')
+            ->with('data')->twice()
             ->andReturn($data);
 
         $this->mockFormHelper->shouldReceive('alterElementLabel')
             ->once()
             ->with($totCommunityLicences, '-external-app', FormHelperService::ALTER_LABEL_APPEND);
 
-        $this->form->shouldReceive('has')
+        $this->form->expects('has')
             ->with('dataTrafficArea')
             ->andReturn(true);
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('dataTrafficArea')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                ->shouldReceive('remove')
+                ->expects('remove')
                 ->with('enforcementArea')
                 ->getMock()
             );
 
         $rowsInput = m::mock(InputInterface::class);
         $validatorChain = m::mock(ValidatorChain::class);
-        $rowsInput->shouldReceive('getValidatorChain')->andReturn($validatorChain);
+        $rowsInput->shouldReceive('getValidatorChain')->twice()->andReturn($validatorChain);
 
         // Simulate the getValidators method to return an array without the TableRequiredValidator initially
-        $validatorChain->shouldReceive('getValidators')->andReturn([]);
+        $validatorChain->expects('getValidators')->andReturn([]);
 
         // Expect the attach method to be called with TableRequiredValidator
-        $validatorChain->shouldReceive('attach')->with(m::type(TableRequiredValidator::class));
+        $validatorChain->shouldReceive('attach')->with(m::type(TableRequiredValidator::class))->twice();
 
         // Mock the 'table' input filter to return the mocked 'rows' input
         $tableInputFilter = m::mock(InputFilterInterface::class);
-        $tableInputFilter->shouldReceive('get')->with('rows')->andReturn($rowsInput);
+        $tableInputFilter->shouldReceive('get')->with('rows')->twice()->andReturn($rowsInput);
 
         // Mock the main form's input filter to return the mocked 'table' input filter
         $formInputFilter = m::mock(InputFilterInterface::class);
-        $formInputFilter->shouldReceive('get')->with('table')->andReturn($tableInputFilter);
+        $formInputFilter->shouldReceive('get')->with('table')->twice()->andReturn($tableInputFilter);
 
         // Attach this input filter to the form
-        $this->form->shouldReceive('getInputFilter')->andReturn($formInputFilter);
+        $this->form->shouldReceive('getInputFilter')->twice()->andReturn($formInputFilter);
 
         $this->mockAlterButtons($this->form, $this->mockFormHelper);
 
@@ -165,7 +165,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             ->with('schedule41')
             ->once()
             ->shouldReceive('getColumns')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($columns)
             ->shouldReceive('setColumns')
             ->with(
@@ -179,27 +179,27 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $tableElement = m::mock(Table::class);
         $tableElement->shouldReceive('getTable')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($table);
 
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('get')
-            ->with('table')
+            ->with('table')->twice()
             ->andReturn($tableElement);
 
         $this->form->shouldReceive('has')
-            ->with('table')
+            ->with('table')->twice()
             ->andReturnTrue();
 
         $this->form->shouldReceive('get')
-            ->with('table')
+            ->with('table')->times(3)
             ->andReturn($fieldset);
 
-        $this->tableBuilder->shouldReceive('prepareTable')
+        $this->tableBuilder->expects('prepareTable')
             ->with('lva-operating-centres', $data, [])
             ->andReturn($table);
 
-        $this->mockFormHelper->shouldReceive('populateFormTable')
+        $this->mockFormHelper->expects('populateFormTable')
             ->with($fieldset, $table);
 
         return $tableElement;

@@ -153,7 +153,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('/');
         $routeMatch = new RouteMatch([]);
 
-        $this->urlHelperMock->shouldReceive('fromRoute')->andReturn('licence/vehicle/list/GET');
+        $this->urlHelperMock->shouldReceive('fromRoute')->twice()->andReturn('licence/vehicle/list/GET');
 
         // Execute
         $result = $this->sut->indexAction($request, $routeMatch);
@@ -191,8 +191,8 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $licenceQueryMatcher = IsInstanceOf::anInstanceOf(Licence::class);
         $licenceQueryResponse = m::mock(QueryResponse::class);
         $licenceQueryResponse->shouldIgnoreMissing();
-        $licenceQueryResponse->shouldReceive('getResult')->andReturn($licenceData);
-        $this->queryHandlerMock->shouldReceive('__invoke')->with($licenceQueryMatcher)->andReturn($licenceQueryResponse);
+        $licenceQueryResponse->expects('getResult')->andReturn($licenceData);
+        $this->queryHandlerMock->expects('__invoke')->with($licenceQueryMatcher)->andReturn($licenceQueryResponse);
 
         // Execute
         $result = $this->sut->indexAction($request, $routeMatch);
@@ -231,7 +231,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         // Define Expectations
         $queryMatcher = IsArrayContainingKeyValuePair::hasKeyValuePair('format', 'csv');
         $optionsMatcher = IsArrayContainingKeyValuePair::hasKeyValuePair('query', $queryMatcher);
-        $this->urlHelperMock->shouldReceive('fromRoute')->with('licence/vehicle/list/GET', $routeParams, $optionsMatcher)->andReturn($expectedUrl);
+        $this->urlHelperMock->expects('fromRoute')->with('licence/vehicle/list/GET', $routeParams, $optionsMatcher)->andReturn($expectedUrl);
 
         // Execute
         $result = $this->sut->indexAction($request, $routeMatch);
@@ -253,7 +253,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         // Define Expectations
         $queryMatcher = IsArrayContainingKey::hasKeyInArray('includeRemoved');
         $optionsMatcher = IsArrayContainingKeyValuePair::hasKeyValuePair('query', $queryMatcher);
-        $this->urlHelperMock->shouldReceive('fromRoute')->with('licence/vehicle/list/GET', $routeParams, $optionsMatcher)->andReturn($expectedUrl);
+        $this->urlHelperMock->expects('fromRoute')->with('licence/vehicle/list/GET', $routeParams, $optionsMatcher)->andReturn($expectedUrl);
 
         // Execute
         $result = $this->sut->indexAction($request, $routeMatch);
@@ -794,8 +794,8 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('/');
         $routeMatch = new RouteMatch([]);
         $mockForm = $this->setUpForm();
-        $mockForm->shouldReceive('getData')->andReturn(['ocrsCheckbox' => $expected = 'Y']);
-        $this->formHelperMock->shouldReceive('createForm')->andReturn($mockForm);
+        $mockForm->expects('getData')->andReturn(['ocrsCheckbox' => $expected = 'Y']);
+        $this->formHelperMock->shouldReceive('createForm')->twice()->andReturn($mockForm);
 
         // Define Expectations
         $this->commandHandlerMock
@@ -816,8 +816,8 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('/');
         $routeMatch = new RouteMatch([]);
         $mockForm = $this->setUpForm();
-        $mockForm->shouldReceive('isValid')->andReturnFalse();
-        $this->formHelperMock->shouldReceive('createForm')->andReturn($mockForm);
+        $mockForm->expects('isValid')->andReturnFalse();
+        $this->formHelperMock->shouldReceive('createForm')->twice()->andReturn($mockForm);
 
         // Define Expectations
         $updateVehicleCommandMatcher = IsInstanceOf::anInstanceOf(UpdateVehicles::class);

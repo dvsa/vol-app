@@ -43,11 +43,11 @@ final class IrhpFeeTest extends TestCase
             ->once();
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('SubmitButton')
             ->andReturn($submit);
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('Submit')
             ->andReturn($fieldset);
 

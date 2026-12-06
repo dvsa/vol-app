@@ -81,7 +81,7 @@ final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
             'guidance' => $guidanceTranslatedText
         ];
 
-        $this->translateableTextHandler->shouldReceive('translate')
+        $this->translateableTextHandler->expects('translate')
             ->with($this->guidanceTranslateableText)
             ->andReturn($guidanceTranslatedText);
 
@@ -104,7 +104,7 @@ final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
             ]
         ];
 
-        $this->translateableTextHandler->shouldReceive('translate')
+        $this->translateableTextHandler->expects('translate')
             ->with($this->additionalGuidanceTranslateableText)
             ->andReturn($additionalGuidanceTranslatedText);
 

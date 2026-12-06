@@ -18,13 +18,13 @@ final class DeleteCookieNamesProviderTest extends MockeryTestCase
         $cookie = m::mock(Cookie::class);
 
         $preferences = m::mock(Preferences::class);
-        $preferences->shouldReceive('isActive')
+        $preferences->expects('isActive')
             ->with('settings')
             ->andReturn(false);
-        $preferences->shouldReceive('isActive')
+        $preferences->expects('isActive')
             ->with('analytics')
             ->andReturn(true);
-        $preferences->shouldReceive('isActive')
+        $preferences->expects('isActive')
             ->with('other')
             ->andReturn(false);
 
@@ -40,7 +40,7 @@ final class DeleteCookieNamesProviderTest extends MockeryTestCase
         ];
 
         $settingsCookieNamesProvider = m::mock(CookieNamesProviderInterface::class);
-        $settingsCookieNamesProvider->shouldReceive('getNames')
+        $settingsCookieNamesProvider->expects('getNames')
             ->with($cookie)
             ->andReturn($settingsCookieNames);
 
@@ -58,7 +58,7 @@ final class DeleteCookieNamesProviderTest extends MockeryTestCase
         ];
 
         $otherCookieNamesProvider = m::mock(CookieNamesProviderInterface::class);
-        $otherCookieNamesProvider->shouldReceive('getNames')
+        $otherCookieNamesProvider->expects('getNames')
             ->with($cookie)
             ->andReturn($otherCookieNames);
 

@@ -63,9 +63,9 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $result = ['id' => ['application' => 111]];
 
         $response = m::mock();
-        $response->shouldReceive('isOk')
+        $response->expects('isOk')
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->once()
             ->andReturn($result);
 
         $commandContainer = m::mock(CommandContainerInterface::class);
@@ -101,22 +101,22 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('GenericConfirmation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')
             ->andReturn(false);
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(Element::class)
-                ->shouldReceive('get')
+                ->expects('get')
                 ->with('submit')
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('setLabel')
+                    ->expects('setLabel')
                     ->with('save.continue.button')
                     ->getMock()
                 )->getMock()
@@ -135,26 +135,26 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('GenericConfirmation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')
             ->andReturn(true)
-            ->shouldReceive('getPost')
+            ->shouldReceive('getPost')->once()
             ->andReturn($postData);
 
-        $mockForm->shouldReceive('setData')
+        $mockForm->expects('setData')
             ->with($postData)
             ->shouldReceive('get')
-            ->with('form-actions')
+            ->with('form-actions')->once()
             ->andReturn(
                 m::mock(Element::class)
-                ->shouldReceive('get')
+                ->expects('get')
                 ->with('submit')
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('setLabel')
+                    ->expects('setLabel')
                     ->with('save.continue.button')
                     ->getMock()
                 )->getMock()

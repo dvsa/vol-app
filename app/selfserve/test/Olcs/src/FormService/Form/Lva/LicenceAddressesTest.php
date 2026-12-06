@@ -57,7 +57,7 @@ final class LicenceAddressesTest extends MockeryTestCase
         $consultantAddress->expects('useNamesAsIds')->withNoArgs()->andReturnNull();
         $mockForm->expects('get')->with('consultantAddress')->andReturn($consultantAddress);
         $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper
             ->shouldReceive('createForm')

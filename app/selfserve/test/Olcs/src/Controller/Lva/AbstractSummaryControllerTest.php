@@ -62,7 +62,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
         $this->sut
             ->shouldReceive('getIdentifier')->with()->once()->andReturn(712)
             ->shouldReceive('handleQuery')->once()->andReturn(
-                m::mock()->shouldReceive('getResult')->andReturn($applicationData)->getMock()
+                m::mock()->expects('getResult')->andReturn($applicationData)->getMock()
             )
             ->shouldReceive('render')->once()->andReturnUsing(
                 function ($view) use ($isNi) {
@@ -131,7 +131,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
         $this->sut
             ->shouldReceive('getIdentifier')->with()->once()->andReturn(712)
             ->shouldReceive('handleQuery')->once()->andReturn(
-                m::mock()->shouldReceive('getResult')->andReturn($applicationData)->getMock()
+                m::mock()->expects('getResult')->andReturn($applicationData)->getMock()
             )
             ->shouldReceive('render')->once()->andReturnUsing(
                 function ($view) use ($expected) {

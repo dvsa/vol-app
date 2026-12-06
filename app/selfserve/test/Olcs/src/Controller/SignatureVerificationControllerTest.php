@@ -75,7 +75,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         $response = m::mock('stdClass');
         $response->shouldReceive('getResult')->andReturn(['flags' => $flags]);
         $response->shouldReceive('getStatusCode')->andReturn(201);
-        $this->sut->shouldReceive('handleCommand')
+        $this->sut->expects('handleCommand')
             ->with(m::type(ProcessAuthResponse::class))
             ->andReturn($response);
     }
@@ -84,7 +84,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     {
         $redirect = m::mock();
         $redirect->shouldReceive('toUrl')->once()->with($url)->andReturn(new Response());
-        $this->sut->shouldReceive('redirect')->andReturn($redirect);
+        $this->sut->expects('redirect')->andReturn($redirect);
     }
 
     #[Test]
@@ -180,30 +180,30 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         (new ReflectionClass(Sut::class))->getProperty('replayStore')->setValue($sut, $this->store);
 
         $request = m::mock();
-        $request->shouldReceive('getQuery')->with('code')->andReturn(['injected']);
-        $request->shouldReceive('getQuery')->with('state')->andReturn('a.b.c');
-        $request->shouldReceive('getQuery')->with('error')->andReturnNull();
-        $request->shouldReceive('getQuery')->with('errorDescription')->andReturnNull();
-        $sut->shouldReceive('getRequest')->andReturn($request);
+        $request->shouldReceive('getQuery')->with('code')->twice()->andReturn(['injected']);
+        $request->expects('getQuery')->with('state')->andReturn('a.b.c');
+        $request->expects('getQuery')->with('error')->andReturnNull();
+        $request->expects('getQuery')->with('errorDescription')->andReturnNull();
+        $sut->shouldReceive('getRequest')->times(5)->andReturn($request);
 
         $currentUser = m::mock();
-        $currentUser->shouldReceive('getUserData')->andReturn(['id' => self::USER]);
-        $sut->shouldReceive('currentUser')->andReturn($currentUser);
+        $currentUser->expects('getUserData')->andReturn(['id' => self::USER]);
+        $sut->expects('currentUser')->andReturn($currentUser);
 
         // '' rather than the string 'Array', which would collide across requests.
         $this->store->shouldReceive('claim')->once()->with('', self::USER)
             ->andReturn(CallbackClaim::claimed());
 
         $response = m::mock('stdClass');
-        $response->shouldReceive('getResult')->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
+        $response->expects('getResult')->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
         $response->shouldReceive('getStatusCode')->andReturn(201);
-        $sut->shouldReceive('handleCommand')->andReturn($response);
+        $sut->expects('handleCommand')->andReturn($response);
 
         $this->store->shouldReceive('recordOutcome')->once()->with('', self::USER, self::SUCCESS);
 
         $redirect = m::mock();
         $redirect->shouldReceive('toUrl')->once()->with(self::SUCCESS)->andReturn(new Response());
-        $sut->shouldReceive('redirect')->andReturn($redirect);
+        $sut->expects('redirect')->andReturn($redirect);
 
         $sut->indexAction();
     }

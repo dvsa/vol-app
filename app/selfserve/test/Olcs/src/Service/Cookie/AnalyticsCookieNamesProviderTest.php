@@ -35,7 +35,7 @@ final class AnalyticsCookieNamesProviderTest extends MockeryTestCase
     public function setUp(): void
     {
         $this->cookie = m::mock(Cookie::class);
-        $this->cookie->shouldReceive('getArrayCopy')
+        $this->cookie->expects('getArrayCopy')
             ->andReturn($this->cookieContents);
     }
 

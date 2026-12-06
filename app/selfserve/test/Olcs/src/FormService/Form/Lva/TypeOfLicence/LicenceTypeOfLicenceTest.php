@@ -47,7 +47,7 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->with('Lva\TypeOfLicence')
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, $removeElement)
+            ->with($mockForm, $removeElement)->once()
             ->getMock();
 
         $this->fsm->shouldReceive('get')

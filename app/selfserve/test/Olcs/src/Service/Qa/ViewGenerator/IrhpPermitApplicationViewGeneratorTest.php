@@ -51,15 +51,15 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
         ];
 
         $routeMatch = m::mock(RouteMatch::class);
-        $routeMatch->shouldReceive('getParams')
+        $routeMatch->expects('getParams')
             ->withNoArgs()
             ->andReturn($currentUriParams);
-        $routeMatch->shouldReceive('getMatchedRouteName')
+        $routeMatch->expects('getMatchedRouteName')
             ->withNoArgs()
             ->andReturn($matchedRouteName);
 
         $mvcEvent = m::mock(MvcEvent::class);
-        $mvcEvent->shouldReceive('getRouteMatch')
+        $mvcEvent->expects('getRouteMatch')
             ->withNoArgs()
             ->andReturn($routeMatch);
 
@@ -97,12 +97,12 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
         $currentUriParams = ['id' => 100007];
 
         $routeMatch = m::mock(RouteMatch::class);
-        $routeMatch->shouldReceive('getParams')
+        $routeMatch->expects('getParams')
             ->withNoArgs()
             ->andReturn($currentUriParams);
 
         $mvcEvent = m::mock(MvcEvent::class);
-        $mvcEvent->shouldReceive('getRouteMatch')
+        $mvcEvent->expects('getRouteMatch')
             ->withNoArgs()
             ->andReturn($routeMatch);
 
@@ -134,7 +134,7 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
         $redirect->shouldReceive('getController->params->fromRoute')
             ->withNoArgs()
             ->andReturn($routeParams);
-        $redirect->shouldReceive('toRoute')
+        $redirect->expects('toRoute')
             ->with(IrhpApplicationSection::ROUTE_APPLICATION_OVERVIEW, $routeParams, [])
             ->andReturn($response);
 
@@ -174,7 +174,7 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
         $redirect->shouldReceive('getController->params->fromRoute')
             ->withNoArgs()
             ->andReturn($routeParams);
-        $redirect->shouldReceive('toRoute')
+        $redirect->expects('toRoute')
             ->with(IrhpApplicationSection::ROUTE_CANCEL_APPLICATION, $expectedRouteParams, $expectedRouteOptions)
             ->andReturn($response);
 

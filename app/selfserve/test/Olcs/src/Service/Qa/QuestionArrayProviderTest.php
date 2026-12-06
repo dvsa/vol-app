@@ -52,7 +52,7 @@ final class QuestionArrayProviderTest extends MockeryTestCase
             ]
         ];
 
-        $this->formattedTranslateableTextParametersGenerator->shouldReceive('generate')
+        $this->formattedTranslateableTextParametersGenerator->expects('generate')
             ->with($questionParameters)
             ->andReturn($formattedQuestionParameters);
 
