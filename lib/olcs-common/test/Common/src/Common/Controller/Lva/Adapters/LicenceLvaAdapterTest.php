@@ -31,11 +31,11 @@ final class LicenceLvaAdapterTest extends MockeryTestCase
     {
         $mockForm = m::mock(Form::class);
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                ->shouldReceive('remove')
+                ->expects('remove')
                 ->with('saveAndContinue')
                 ->getMock()
             );

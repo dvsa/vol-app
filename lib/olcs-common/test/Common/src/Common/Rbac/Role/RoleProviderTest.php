@@ -47,15 +47,15 @@ final class RoleProviderTest extends TestCase
         ];
 
         $mockResponse = m::mock();
-        $mockResponse->shouldReceive('isOk')->andReturn(true);
-        $mockResponse->shouldReceive('getResult')->andReturn(
+        $mockResponse->expects('isOk')->andReturn(true);
+        $mockResponse->expects('getResult')->andReturn(
             [
                 'results' => $resultsData
             ]
         );
 
         $mockQueryService = m::mock(QuerySender::class);
-        $mockQueryService->shouldReceive('send')->andReturn($mockResponse);
+        $mockQueryService->expects('send')->andReturn($mockResponse);
 
         $sut = new RoleProvider($mockQueryService);
         $result = $sut->getRoles(['role1', 'role3']);
@@ -80,10 +80,10 @@ final class RoleProviderTest extends TestCase
         $this->expectException('RuntimeException');
 
         $mockResponse = m::mock();
-        $mockResponse->shouldReceive('isOk')->andReturn(false);
+        $mockResponse->expects('isOk')->andReturn(false);
 
         $mockQueryService = m::mock(QuerySender::class);
-        $mockQueryService->shouldReceive('send')->andReturn($mockResponse);
+        $mockQueryService->expects('send')->andReturn($mockResponse);
 
         $sut = new RoleProvider($mockQueryService);
         $sut->getRoles([]);

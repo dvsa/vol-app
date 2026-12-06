@@ -76,7 +76,7 @@ final class PermitUsageFieldsetPopulatorTest extends MockeryTestCase
             ]
         ];
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with($expectedTranslationKey)
             ->andReturn('Translated option caption');
 
@@ -98,11 +98,11 @@ final class PermitUsageFieldsetPopulatorTest extends MockeryTestCase
             ->once();
 
         $submitFieldset = m::mock(Fieldset::class);
-        $submitFieldset->shouldReceive('get')
+        $submitFieldset->expects('get')
             ->with('SubmitButton')
             ->andReturn($submitButton);
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('Submit')
             ->andReturn($submitFieldset);
 

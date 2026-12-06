@@ -86,9 +86,9 @@ final class DashboardTmActionLinkTest extends MockeryTestCase
             ->with('dashboard.tm-applications.table.aria.' . $expectTextKey, [323])
             ->andReturn('ARIA');
 
-        $this->viewHelperManager->shouldReceive('get')->with('translateReplace')->andReturn($mockTranslateReplace);
+        $this->viewHelperManager->expects('get')->with('translateReplace')->andReturn($mockTranslateReplace);
 
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with(
                 (
                     $isVariation

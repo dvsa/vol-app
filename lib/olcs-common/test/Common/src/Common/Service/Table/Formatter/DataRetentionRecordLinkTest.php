@@ -221,13 +221,13 @@ final class DataRetentionRecordLinkTest extends TestCase
             ->with($statusArray)
             ->andReturn($statusLabel);
 
-        $this->viewHelperManager->shouldReceive('get')->with('status')->andReturn($mockStatusHelper);
+        $this->viewHelperManager->expects('get')->with('status')->andReturn($mockStatusHelper);
     }
 
     private function getUrlHelperMock(): void
     {
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'licence-no',
                 ['licNo' => self::LIC_NO],

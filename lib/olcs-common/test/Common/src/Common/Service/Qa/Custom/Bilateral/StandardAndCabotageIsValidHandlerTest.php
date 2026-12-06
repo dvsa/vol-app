@@ -32,15 +32,15 @@ final class StandardAndCabotageIsValidHandlerTest extends MockeryTestCase
         ];
 
         $qaForm = m::mock(QaForm::class);
-        $qaForm->shouldReceive('getQuestionFieldsetData')
+        $qaForm->expects('getQuestionFieldsetData')
             ->withNoArgs()
             ->andReturn($questionFieldsetData);
-        $qaForm->shouldReceive('getApplicationStep')
+        $qaForm->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep);
 
         $standardAndCabotageSubmittedAnswerGenerator = m::mock(StandardAndCabotageSubmittedAnswerGenerator::class);
-        $standardAndCabotageSubmittedAnswerGenerator->shouldReceive('generate')
+        $standardAndCabotageSubmittedAnswerGenerator->expects('generate')
             ->with($qaForm)
             ->andReturn($submittedAnswerValue);
 

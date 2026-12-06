@@ -46,7 +46,7 @@ final class SystemParameterLinkTest extends TestCase
         ];
 
         $this->urlHelper
-                    ->shouldReceive('fromRoute')
+                    ->expects('fromRoute')
                     ->with(
                         'admin-dashboard/admin-system-parameters',
                         [

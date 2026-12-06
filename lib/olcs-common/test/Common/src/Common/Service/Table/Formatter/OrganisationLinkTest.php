@@ -47,7 +47,7 @@ final class OrganisationLinkTest extends TestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'operator/business-details',
                 [

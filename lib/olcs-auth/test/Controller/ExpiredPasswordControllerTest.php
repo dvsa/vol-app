@@ -90,7 +90,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $form->expects('getInputFilter')
             ->andReturn($inputFilter);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
@@ -184,7 +184,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $inputFilter->expects('remove')->with('oldPassword');
         $form->expects('getInputFilter')->andReturn($inputFilter);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
@@ -246,7 +246,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $inputFilter->expects('remove')->with('oldPassword');
         $form->expects('getInputFilter')->andReturn($inputFilter);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
@@ -282,7 +282,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $inputFilter->expects('remove')->with('oldPassword');
         $form->expects('getInputFilter')->andReturn($inputFilter);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
@@ -477,7 +477,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $inputFilter->shouldReceive('remove')->once()->with('oldPassword');
         $form->shouldReceive('getInputFilter')->once()->andReturn($inputFilter);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with(ChangePasswordForm::class)
             ->andReturn($form);
 
@@ -510,7 +510,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
                 ]
             ]);
 
-        $this->commandSender->shouldReceive('send')
+        $this->commandSender->expects('send')
             ->andReturn($mockResponse);
 
         /** @var Request $request */

@@ -24,7 +24,7 @@ final class XmlTest extends TestCase
         $xmlString = 'xml string';
 
         $xmlSecurityValidator = m::mock(XmlSecurityValidator::class);
-        $xmlSecurityValidator->shouldReceive('scan')
+        $xmlSecurityValidator->expects('scan')
             ->with($xmlString, m::type(\DOMDocument::class))
             ->andThrow(RuntimeException::class);
 
@@ -42,7 +42,7 @@ final class XmlTest extends TestCase
         $xmlString = 'xml string';
 
         $xmlSecurityValidator = m::mock(XmlSecurityValidator::class);
-        $xmlSecurityValidator->shouldReceive('scan')->with($xmlString, m::type(\DOMDocument::class))->andReturn(true);
+        $xmlSecurityValidator->expects('scan')->with($xmlString, m::type(\DOMDocument::class))->andReturn(true);
 
         $sut = new XmlValidator();
         $sut->setSecurityValidator($xmlSecurityValidator);
@@ -58,7 +58,7 @@ final class XmlTest extends TestCase
         $xmlString = 'xml string';
 
         $xmlSecurityValidator = m::mock(XmlSecurityValidator::class);
-        $xmlSecurityValidator->shouldReceive('scan')->with($xmlString, m::type(\DOMDocument::class))->andReturn(false);
+        $xmlSecurityValidator->expects('scan')->with($xmlString, m::type(\DOMDocument::class))->andReturn(false);
 
         $sut = new XmlValidator();
         $sut->setSecurityValidator($xmlSecurityValidator);

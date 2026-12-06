@@ -36,8 +36,8 @@ final class LogErrorTest extends TestCase
         $mockRequestId->shouldReceive('getIdentifier')->once()->andReturn('IDENTIFIER');
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with(LogException::class)->andReturn($mockHelper);
-        $mockSl->shouldReceive('get')->with(RequestId::class)->andReturn($mockRequestId);
+        $mockSl->expects('get')->with(LogException::class)->andReturn($mockHelper);
+        $mockSl->expects('get')->with(RequestId::class)->andReturn($mockRequestId);
 
         $sut = new LogError();
         $service = $sut->__invoke($mockSl, LogError::class);
@@ -53,12 +53,12 @@ final class LogErrorTest extends TestCase
         $params = ['controller' => 'index', 'action' => 'index'];
 
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->shouldReceive('getParam')->with('exception')->andReturn($exception);
-        $mockEvent->shouldReceive('getParam')->with('exceptionNoLog')->andReturn(null);
+        $mockEvent->shouldReceive('getParam')->with('exception')->twice()->andReturn($exception);
+        $mockEvent->expects('getParam')->with('exceptionNoLog')->andReturn(null);
         $mockEvent->shouldReceive('getRouteMatch->getParams')->atLeast()->once()->andReturn($params);
 
         $mockHelper = m::mock(LogException::class);
-        $mockHelper->shouldReceive('logException')->with($exception, ['data' => $params]);
+        $mockHelper->expects('logException')->with($exception, ['data' => $params]);
 
         $sut = new LogError();
         $sut->setLogExceptionHelper($mockHelper);
@@ -82,7 +82,7 @@ final class LogErrorTest extends TestCase
 
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldReceive('getParam')->atLeast()->once()->with('exception')->andReturn($exception);
-        $mockEvent->shouldReceive('getParam')->with('exceptionNoLog')->andReturn(true);
+        $mockEvent->expects('getParam')->with('exceptionNoLog')->andReturn(true);
 
         $sut = new LogError();
         $sut->onDispatchError($mockEvent);

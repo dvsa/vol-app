@@ -48,7 +48,7 @@ final class NoteUrlTest extends MockeryTestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 null,
                 ['action' => 'edit', 'id' => $data['id']],

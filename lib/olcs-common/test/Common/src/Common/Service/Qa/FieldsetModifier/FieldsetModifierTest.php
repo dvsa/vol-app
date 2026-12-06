@@ -22,7 +22,7 @@ final class FieldsetModifierTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
 
         $fieldsetModifierImplementation1 = m::mock(FieldsetModifierInterface::class);
-        $fieldsetModifierImplementation1->shouldReceive('shouldModify')
+        $fieldsetModifierImplementation1->expects('shouldModify')
             ->with($fieldset)
             ->andReturn(true);
         $fieldsetModifierImplementation1->shouldReceive('modify')
@@ -32,12 +32,12 @@ final class FieldsetModifierTest extends MockeryTestCase
             ->ordered();
 
         $fieldsetModifierImplementation2 = m::mock(FieldsetModifierInterface::class);
-        $fieldsetModifierImplementation2->shouldReceive('shouldModify')
+        $fieldsetModifierImplementation2->expects('shouldModify')
             ->with($fieldset)
             ->andReturn(false);
 
         $fieldsetModifierImplementation3 = m::mock(FieldsetModifierInterface::class);
-        $fieldsetModifierImplementation3->shouldReceive('shouldModify')
+        $fieldsetModifierImplementation3->expects('shouldModify')
             ->with($fieldset)
             ->andReturn(true);
         $fieldsetModifierImplementation3->shouldReceive('modify')

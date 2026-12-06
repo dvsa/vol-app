@@ -112,7 +112,7 @@ final class FinancialEvidenceTest extends MockeryTestCase
             ->with('evidence')
             ->andReturn($evidenceFieldset);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialEvidence', $request)
             ->andReturn($mockForm)
             ->shouldReceive('remove')

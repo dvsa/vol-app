@@ -200,7 +200,7 @@ final class FormCollectionTest extends MockeryTestCase
         $mockElement->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
 
         $mockHelper = m::mock(\Common\Form\View\Helper\Readonly\FormRow::class);
-        $mockHelper->shouldReceive('__invoke')->with($mockElement)->andReturn('element');
+        $mockHelper->expects('__invoke')->with($mockElement)->andReturn('element');
 
         $mockFieldsetHlpr = m::mock(\Common\Form\View\Helper\Readonly\FormFieldset::class)->makePartial();
 
@@ -208,21 +208,21 @@ final class FormCollectionTest extends MockeryTestCase
         $iterator->insert($mockElement);
 
         $mockFieldset = m::mock(\Laminas\Form\FieldsetInterface::class);
-        $mockFieldset->shouldReceive('getMessages')->andReturn([]);
+        $mockFieldset->expects('getMessages')->andReturn([]);
         $mockFieldset->shouldReceive('getAttribute')->with('class')->andReturn('unit_CssClass');
-        $mockFieldset->shouldReceive('getAttributes')->andReturn([]);
-        $mockFieldset->shouldReceive('getIterator')->andReturn($iterator);
-        $mockFieldset->shouldReceive('getOption')->with('readonly')->andReturn(true);
-        $mockFieldset->shouldReceive('getOption')->with('hint')->andReturnNull();
+        $mockFieldset->expects('getAttributes')->andReturn([]);
+        $mockFieldset->expects('getIterator')->andReturn($iterator);
+        $mockFieldset->expects('getOption')->with('readonly')->andReturn(true);
+        $mockFieldset->expects('getOption')->with('hint')->andReturnNull();
         $mockFieldset->shouldReceive('getOption')->with('hintClass')->andReturnNull()->once();
         $mockFieldset->shouldReceive('getOption')->with('hintFormat')->andReturnNull();
-        $mockFieldset->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
+        $mockFieldset->expects('getOption')->with('remove_if_readonly')->andReturnNull();
 
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);
         $mockView->shouldReceive('formCollection')->andReturn($mockHelper);
-        $mockView->shouldReceive('plugin')->with('readonlyformrow')->andReturn($mockHelper);
-        $mockView->shouldReceive('plugin')->with(FormFieldset::class)->andReturn($mockFieldsetHlpr);
+        $mockView->expects('plugin')->with('readonlyformrow')->andReturn($mockHelper);
+        $mockView->expects('plugin')->with(FormFieldset::class)->andReturn($mockFieldsetHlpr);
 
         $sut = new FormCollectionViewHelper();
         $sut->setView($mockView);
@@ -260,7 +260,7 @@ final class FormCollectionTest extends MockeryTestCase
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock($viewHelper->getView())->makePartial();
         $mockView
-            ->shouldReceive('translate')->andReturnUsing(
+            ->shouldReceive('translate')->twice()->andReturnUsing(
                 static fn($arg) => '_TRANSL_' . $arg
             );
         $viewHelper->setView($mockView);

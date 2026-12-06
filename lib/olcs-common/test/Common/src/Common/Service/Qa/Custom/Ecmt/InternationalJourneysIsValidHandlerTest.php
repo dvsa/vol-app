@@ -26,7 +26,7 @@ final class InternationalJourneysIsValidHandlerTest extends MockeryTestCase
         ];
 
         $qaForm = m::mock(QaForm::class);
-        $qaForm->shouldReceive('getQuestionFieldsetData')
+        $qaForm->expects('getQuestionFieldsetData')
             ->withNoArgs()
             ->andReturn($questionFieldsetData);
 

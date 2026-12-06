@@ -36,7 +36,7 @@ final class LastLoginServiceTest extends MockeryTestCase
     public function testCommandIsInstantiatedWithToken(): void
     {
         $this->commandSender
-            ->shouldReceive('send')
+            ->expects('send')
             ->with(
                 m::on(function ($command) {
                     $this->assertInstanceOf(UpdateUserLastLoginAt::class, $command);

@@ -131,7 +131,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
             ->with('totAuthTrailersFieldset')
             ->andReturn(true)
             ->shouldReceive('has')
-            ->with('totCommunityLicencesFieldset')
+            ->with('totCommunityLicencesFieldset')->once()
             ->andReturn(true)
             ->shouldReceive('get')
             ->with('totAuthLgvVehiclesFieldset')
@@ -170,11 +170,11 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
         $lockedElement = m::mock(Element::class);
         $lockedElement->shouldReceive('setOption')->with('hint-below', 'current-authorisation-hint-0')->getMock();
 
-        $data->shouldReceive('get')
+        $data->expects('get')
             ->with('totCommunityLicencesFieldset')
             ->andReturn(
                 m::mock(Fieldset::class)
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('totCommunityLicences')
                     ->andReturn(
                         $lockedElement
@@ -187,10 +187,10 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
             ->once();
 
         $this->form->shouldReceive('get')
-            ->with('data')
+            ->with('data')->twice()
             ->andReturn($data);
 
-        $this->mockFormHelper->shouldReceive('disableElement')
+        $this->mockFormHelper->expects('disableElement')
             ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences');
 
         $form = $this->sut->getForm($params);
@@ -210,7 +210,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
             ->with('schedule41')
             ->once()
             ->shouldReceive('getColumns')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($columns)
             ->shouldReceive('setColumns')
             ->with(
@@ -223,28 +223,28 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
             ->once();
 
         $tableElement = m::mock(Table::class);
-        $tableElement->shouldReceive('getTable')
+        $tableElement->expects('getTable')
             ->withNoArgs()
             ->andReturn($table);
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('table')
             ->andReturn($tableElement);
 
-        $this->form->shouldReceive('has')
+        $this->form->expects('has')
             ->with('table')
             ->andReturnTrue();
 
         $this->form->shouldReceive('get')
-            ->with('table')
+            ->with('table')->twice()
             ->andReturn($fieldset);
 
-        $this->tableBuilder->shouldReceive('prepareTable')
+        $this->tableBuilder->expects('prepareTable')
             ->with('lva-operating-centres', $data, [])
             ->andReturn($table);
 
-        $this->mockFormHelper->shouldReceive('populateFormTable')
+        $this->mockFormHelper->expects('populateFormTable')
             ->with($fieldset, $table);
 
         return $tableElement;

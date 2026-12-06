@@ -68,7 +68,7 @@ final class BusRegNumberLinkTest extends MockeryTestCase
 
         $this->statusHelper->shouldReceive('__invoke')->times($isTxcApp)->with($statusInput)->andReturn($expectedOutputStatus);
         $this->viewHelperManager->shouldReceive('get')->with('status')->times($isTxcApp)->andReturn($this->statusHelper);
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with(BusRegNumberLink::URL_ROUTE, ['busRegId' => $id], [], true)
             ->andReturn($url);
 

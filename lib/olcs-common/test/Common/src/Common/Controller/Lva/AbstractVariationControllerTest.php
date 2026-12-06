@@ -49,24 +49,24 @@ final class AbstractVariationControllerTest extends MockeryTestCase
     public function testIndexAction($conditional): void
     {
         // Mocks
-        $this->mockTranslationHelper->shouldReceive('translate')
+        $this->mockTranslationHelper->expects('translate')
             ->andReturn('sometext');
 
         $mockRequest = m::mock();
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         // Expectations
-        $this->sut->shouldReceive('getRequest')
+        $this->sut->expects('getRequest')
             ->andReturn($mockRequest)
             ->shouldReceive('render')
             ->with(
                 'create-variation-confirmation',
                 $mockForm,
                 ['sectionText' => 'sometext']
-            )
+            )->once()
             ->andReturn('RENDER');
 
-        $this->mockProcessingCreateVariation->shouldReceive('getForm')
+        $this->mockProcessingCreateVariation->expects('getForm')
             ->with($mockRequest)
             ->andReturn($mockForm);
 
@@ -90,29 +90,29 @@ final class AbstractVariationControllerTest extends MockeryTestCase
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         // Expectations
-        $this->sut->shouldReceive('getRequest')
+        $this->sut->expects('getRequest')
             ->andReturn($mockRequest)
             ->shouldReceive('params')
-            ->with('licence')
+            ->with('licence')->once()
             ->andReturn(123)
             ->shouldReceive('params')
-            ->with('redirectRoute')
+            ->with('redirectRoute')->once()
             ->andReturnNull();
 
-        $mockForm->shouldReceive('isValid')
+        $mockForm->expects('isValid')
             ->andReturn(true);
 
-        $this->mockProcessingCreateVariation->shouldReceive('getForm')
+        $this->mockProcessingCreateVariation->expects('getForm')
             ->with($mockRequest)
             ->andReturn($mockForm)
             ->shouldReceive('getDataFromForm')
-            ->with($mockForm)
+            ->with($mockForm)->once()
             ->andReturn($formData)
             ->shouldReceive('createVariation')
-            ->with(123, $formData)
+            ->with(123, $formData)->once()
             ->andReturn(321);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')
             ->andReturn(true);
 
         $this->sut->shouldReceive('redirect->toRouteAjax')
@@ -131,15 +131,15 @@ final class AbstractVariationControllerTest extends MockeryTestCase
     {
         yield [
             static function ($mockRequest) {
-                $mockRequest->shouldReceive('isPost')
+                $mockRequest->expects('isPost')
                     ->andReturn(false);
             }
         ];
         yield [
             static function ($mockRequest, $mockForm) {
-                $mockRequest->shouldReceive('isPost')
+                $mockRequest->expects('isPost')
                     ->andReturn(true);
-                $mockForm->shouldReceive('isValid')
+                $mockForm->expects('isValid')
                     ->andReturn(false);
             }
         ];

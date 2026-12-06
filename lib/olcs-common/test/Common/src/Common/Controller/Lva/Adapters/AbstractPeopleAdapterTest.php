@@ -135,7 +135,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->sut->shouldReceive('getOrganisationType')
+        $this->sut->expects('getOrganisationType')
             ->andReturn($type)
             ->getMock();
 
@@ -179,7 +179,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestAlterFormForOrganisation')]
     public function testGetAddLabelTextForOrganisationReturnsAppropriateLabel($type, $expected): void
     {
-        $this->sut->shouldReceive('getOrganisationType')
+        $this->sut->expects('getOrganisationType')
             ->andReturn($type)
             ->getMock();
         $this->assertEquals($expected, $this->sut->getAddLabelTextForOrganisation());
@@ -197,7 +197,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
             ]
         ];
 
-        $this->sut->shouldReceive('getOrganisationType')
+        $this->sut->expects('getOrganisationType')
             ->andReturn($type)
             ->getMock();
 
@@ -221,22 +221,22 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
         $mockTableBuilder = m::mock(TableBuilder::class);
 
         $this->container
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('Table')
             ->andReturn($mockTableBuilder);
 
         $this->container
-            ->shouldReceive('get')
+            ->expects('get')
             ->with(LaminasSessionFlashMessenger::class)
             ->andReturn($mockFM);
 
         $mockFM
-            ->shouldReceive('getMessages')
+            ->expects('getMessages')
             ->with(AbstractController::FLASH_MESSENGER_CREATED_PERSON_NAMESPACE)
             ->andReturn([53]);
 
         $this->sut
-            ->shouldReceive('formatTableData')
+            ->expects('formatTableData')
             ->andReturn(
                 [
                     [
@@ -260,7 +260,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
         ];
 
         $mockTableBuilder
-            ->shouldReceive('prepareTable')
+            ->expects('prepareTable')
             ->andReturnUsing(
                 function ($tableConfig, $tableData) use ($expected) {
                     $this->assertSame($expected, $tableData);

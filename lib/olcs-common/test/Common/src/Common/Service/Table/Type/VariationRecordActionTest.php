@@ -45,7 +45,7 @@ final class VariationRecordActionTest extends MockeryTestCase
                 ->andReturn('TRSLTD_STATUS');
         }
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')
             ->andReturn('table');
 
         $data = [

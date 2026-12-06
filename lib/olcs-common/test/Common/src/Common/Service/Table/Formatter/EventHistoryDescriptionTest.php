@@ -59,7 +59,7 @@ final class EventHistoryDescriptionTest extends MockeryTestCase
         $expectedOutput
     ): void {
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRouteName, $expectedUrlParams, [], true)
             ->andReturn($expectedUrl)
             ->getMock();

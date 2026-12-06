@@ -69,16 +69,16 @@ final class AbstractFactoryTest extends MockeryTestCase
     {
         $config['service_api_mapping']['endpoints']['backend'] = 'http://olcs-backend';
 
-        $this->mockTranslator->shouldReceive('getLocale')->withNoArgs()->andReturn('en-ts');
+        $this->mockTranslator->expects('getLocale')->withNoArgs()->andReturn('en-ts');
 
-        $this->mockRequest->shouldReceive('getCookie')->andReturn(new Cookie(['secureToken' => 'abad1dea']));
+        $this->mockRequest->expects('getCookie')->andReturn(new Cookie(['secureToken' => 'abad1dea']));
 
-        $this->mockSession->shouldReceive('read')->andReturn(['AccessToken' => 'abc123']);
+        $this->mockSession->expects('read')->andReturn(['AccessToken' => 'abc123']);
 
-        $this->mockSl->shouldReceive('get')->with('Config')->andReturn($config);
-        $this->mockSl->shouldReceive('get')->with('translator')->andReturn($this->mockTranslator);
-        $this->mockSl->shouldReceive('get')->with('Request')->andReturn($this->mockRequest);
-        $this->mockSl->shouldReceive('get')->with(Session::class)->andReturn($this->mockSession);
+        $this->mockSl->expects('get')->with('Config')->andReturn($config);
+        $this->mockSl->expects('get')->with('translator')->andReturn($this->mockTranslator);
+        $this->mockSl->expects('get')->with('Request')->andReturn($this->mockRequest);
+        $this->mockSl->expects('get')->with(Session::class)->andReturn($this->mockSession);
 
         $client = ($this->sut)($this->mockSl, 'Olcs\RestService\TaskType');
         $this->assertEquals('olcs-backend', $client->url->getHost());
@@ -112,16 +112,16 @@ final class AbstractFactoryTest extends MockeryTestCase
             ],
         ];
 
-        $this->mockTranslator->shouldReceive('getLocale')->withNoArgs()->andReturn('en-ts');
+        $this->mockTranslator->expects('getLocale')->withNoArgs()->andReturn('en-ts');
 
-        $this->mockRequest->shouldReceive('getCookie')->andReturn(new Cookie(['secureToken' => 'abad1dea']));
+        $this->mockRequest->expects('getCookie')->andReturn(new Cookie(['secureToken' => 'abad1dea']));
 
-        $this->mockSession->shouldReceive('read')->andReturn(['AccessToken' => 'abc123']);
+        $this->mockSession->expects('read')->andReturn(['AccessToken' => 'abc123']);
 
-        $this->mockSl->shouldReceive('get')->with('Config')->andReturn($config);
-        $this->mockSl->shouldReceive('get')->with('translator')->andReturn($this->mockTranslator);
-        $this->mockSl->shouldReceive('get')->with('Request')->andReturn($this->mockRequest);
-        $this->mockSl->shouldReceive('get')->with(Session::class)->andReturn($this->mockSession);
+        $this->mockSl->expects('get')->with('Config')->andReturn($config);
+        $this->mockSl->expects('get')->with('translator')->andReturn($this->mockTranslator);
+        $this->mockSl->expects('get')->with('Request')->andReturn($this->mockRequest);
+        $this->mockSl->expects('get')->with(Session::class)->andReturn($this->mockSession);
 
         $client = ($this->sut)($this->mockSl, 'myapi\\some-resource');
         $this->assertEquals('external-api', $client->url->getHost());

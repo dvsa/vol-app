@@ -45,8 +45,8 @@ final class LicenceChecklistTest extends MockeryTestCase
     private function smsInputFilter()
     {
         $input = m::mock()->shouldReceive('setRequired')->with(true)->once()->getMock();
-        return m::mock()->shouldReceive('get')->with('smsNumber')->andReturn(
-            m::mock()->shouldReceive('get')->with('smsNumber')->andReturn($input)->getMock()
+        return m::mock()->expects('get')->with('smsNumber')->andReturn(
+            m::mock()->expects('get')->with('smsNumber')->andReturn($input)->getMock()
         )->getMock();
     }
 
@@ -242,11 +242,11 @@ final class LicenceChecklistTest extends MockeryTestCase
             )
             ->twice()
             ->shouldReceive('get')
-            ->with('smsNumber')
-            ->andReturn(m::mock()->shouldReceive('get')->with('smsNumber')->andReturn(
+            ->with('smsNumber')->once()
+            ->andReturn(m::mock()->expects('get')->with('smsNumber')->andReturn(
                 m::mock()->shouldReceive('setLabel')->with('contact-number-sms')->once()->getMock()
             )->getMock())
-            ->shouldReceive('getInputFilter')
+            ->shouldReceive('getInputFilter')->once()
             ->andReturn($this->smsInputFilter())
             ->getMock();
 

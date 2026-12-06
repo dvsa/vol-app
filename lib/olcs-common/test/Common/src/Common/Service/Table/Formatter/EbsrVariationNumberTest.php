@@ -95,7 +95,7 @@ final class EbsrVariationNumberTest extends MockeryTestCase
 
         $statusHelper = m::mock(Status::class);
 
-        $this->viewHelperManager->shouldReceive('get')
+        $this->viewHelperManager->expects('get')
             ->with('status')
             ->andReturn($statusHelper);
 

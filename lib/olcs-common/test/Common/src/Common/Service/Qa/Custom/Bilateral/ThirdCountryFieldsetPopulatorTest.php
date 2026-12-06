@@ -35,7 +35,7 @@ final class ThirdCountryFieldsetPopulatorTest extends MockeryTestCase
         $form = m::mock(Form::class);
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.bilaterals.third-country.no-blurb')
             ->andReturn($thirdCountryNoBlurb);
 
@@ -45,7 +45,7 @@ final class ThirdCountryFieldsetPopulatorTest extends MockeryTestCase
         ];
 
         $standardYesNoValueOptionsGenerator = m::mock(StandardYesNoValueOptionsGenerator::class);
-        $standardYesNoValueOptionsGenerator->shouldReceive('generate')
+        $standardYesNoValueOptionsGenerator->expects('generate')
             ->withNoArgs()
             ->andReturn($standardYesNoValueOptions);
 

@@ -39,17 +39,17 @@ final class LicenceTaxiPhvTest extends MockeryTestCase
     public function testGetForm(): void
     {
         $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldReceive('has')->with('cancel')->twice()->andReturn(true);
 
-        $formActions->shouldReceive('remove')->with('save');
-        $formActions->shouldReceive('remove')->with('saveAndContinue');
-        $formActions->shouldReceive('remove')->with('cancel');
+        $formActions->expects('remove')->with('save');
+        $formActions->expects('remove')->with('saveAndContinue');
+        $formActions->shouldReceive('remove')->with('cancel')->twice();
 
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(4)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()->with('Lva\TaxiPhv')
             ->andReturn($form);

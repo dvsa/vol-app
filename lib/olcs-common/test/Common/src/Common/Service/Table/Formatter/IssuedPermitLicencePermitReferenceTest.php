@@ -35,7 +35,7 @@ final class IssuedPermitLicencePermitReferenceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormatLinkToIssuedPermits')]
     public function testFormatLinkToIssuedPermits($row, $expectedOutput): void
     {
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with('licence/irhp-application/irhp-permits', ['irhpAppId' => $row['id'], 'licence' => $row['licenceId'], 'permitTypeId' => $row['typeId']])
             ->andReturn('http://internal/licence/' . $row['licenceId'] . '/irhp-application/' . $row['id'] . '/' . $row['typeId'] . '/irhp-permits/');
 
@@ -102,7 +102,7 @@ final class IssuedPermitLicencePermitReferenceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormatLinkToApplication')]
     public function testFormatLinkToApplication($row, $expectedOutput): void
     {
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with('licence/irhp-application/application', ['licence' => $row['licenceId'], 'action' => 'edit', 'irhpAppId' => $row['id']])
             ->andReturn('http://internal/licence/' . $row['licenceId'] . '/irhp-application/edit/' . $row['id'] . '/');
 

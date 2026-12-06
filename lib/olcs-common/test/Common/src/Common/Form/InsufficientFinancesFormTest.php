@@ -88,14 +88,14 @@ final class InsufficientFinancesFormTest extends TestCase
         $this->sut->add($insufficientFinancesFieldset);
 
         $uploadContentInput = m::mock(ElementInterface::class);
-        $uploadContentInput->shouldReceive('get')->with('fileCount')->andReturn($fileCountInput);
+        $uploadContentInput->shouldReceive('get')->with('fileCount')->twice()->andReturn($fileCountInput);
 
         $yesContentInput = m::mock(ElementInterface::class);
-        $yesContentInput->shouldReceive('get')->with('radio')->andReturn($radioInput);
-        $yesContentInput->shouldReceive('get')->with('uploadContent')->andReturn($uploadContentInput);
+        $yesContentInput->expects('get')->with('radio')->andReturn($radioInput);
+        $yesContentInput->shouldReceive('get')->with('uploadContent')->twice()->andReturn($uploadContentInput);
 
         $insufficientFinancesInput = m::mock(ElementInterface::class);
-        $insufficientFinancesInput->shouldReceive('get')->with('yesContent')->andReturn($yesContentInput);
+        $insufficientFinancesInput->expects('get')->with('yesContent')->andReturn($yesContentInput);
         $insufficientFinancesInput->shouldReceive('get')->with('yesNo')->andReturn($yesNoInput);
 
         $inputFilter = m::mock(InputFilter::class)->makePartial();

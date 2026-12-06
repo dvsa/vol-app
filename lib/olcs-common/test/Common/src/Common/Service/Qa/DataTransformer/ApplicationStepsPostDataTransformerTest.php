@@ -59,15 +59,15 @@ final class ApplicationStepsPostDataTransformerTest extends MockeryTestCase
         ];
 
         $fieldset72DataTransformer = m::mock(DataTransformerInterface::class);
-        $fieldset72DataTransformer->shouldReceive('getTransformed')
+        $fieldset72DataTransformer->expects('getTransformed')
             ->with($preTransformedFieldset72PostData)
             ->andReturn($postTransformedFieldset72PostData);
 
         $dataTransformerProvider = m::mock(DataTransformerProvider::class);
-        $dataTransformerProvider->shouldReceive('getTransformer')
+        $dataTransformerProvider->expects('getTransformer')
             ->with($fieldset43Slug)
             ->andReturnNull();
-        $dataTransformerProvider->shouldReceive('getTransformer')
+        $dataTransformerProvider->expects('getTransformer')
             ->with($fieldset72Slug)
             ->andReturn($fieldset72DataTransformer);
 

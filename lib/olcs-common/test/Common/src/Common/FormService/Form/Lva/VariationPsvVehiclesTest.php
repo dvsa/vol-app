@@ -32,9 +32,9 @@ final class VariationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(false);
+        $mockForm->shouldReceive('has')->with('form-actions')->times(3)->andReturn(false);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with($this->formName)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
@@ -50,20 +50,20 @@ final class VariationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
     public function testGetForm(): void
     {
         $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('cancel');
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->times(3)->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with($this->formName)
             ->andReturn($mockForm)
             ->shouldReceive('remove')

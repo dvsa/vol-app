@@ -78,7 +78,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $request = m::mock(\Laminas\Http\Request::class);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
 
         $uploadNowRadioElement = m::mock(ElementInterface::class);
@@ -127,7 +127,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         ->with('form-actions')
         ->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialEvidence', $request)
             ->andReturn($mockForm)
             ->shouldReceive('remove')

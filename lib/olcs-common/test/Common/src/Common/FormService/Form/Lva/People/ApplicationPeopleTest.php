@@ -33,12 +33,12 @@ final class ApplicationPeopleTest extends MockeryTestCase
     public function testGetForm(): void
     {
         $formActions = m::mock(\Common\Form\Form::class);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('cancel');
 
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\People')

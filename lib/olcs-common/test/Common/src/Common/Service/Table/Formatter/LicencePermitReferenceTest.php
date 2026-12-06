@@ -54,7 +54,7 @@ final class LicencePermitReferenceTest extends MockeryTestCase
             ->with('permits/valid', ['licence' => 200, 'type' => $row['typeId']])
             ->andReturn('http://selfserve/permits/valid/105');
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('dashboard-table-permit-application-ref')
             ->andReturn('Reference number');
 

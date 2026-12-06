@@ -37,7 +37,7 @@ final class DashboardApplicationLinkTest extends MockeryTestCase
     {
         $value = reset($expectedParams);
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRoute, $expectedParams)
             ->andReturn($expectedRoute . '/' . $value)
             ->getMock();

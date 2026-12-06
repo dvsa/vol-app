@@ -45,10 +45,10 @@ final class VariationBusinessDetailsTest extends MockeryTestCase
         $this->fsl->setService('lva-variation', $mockLva);
 
         // Expectations
-        $mockLva->shouldReceive('alterForm')
+        $mockLva->expects('alterForm')
             ->with($mockForm);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\BusinessDetails')
             ->andReturn($mockForm);
 

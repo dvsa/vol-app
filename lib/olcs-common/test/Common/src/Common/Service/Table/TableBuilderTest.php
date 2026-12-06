@@ -1139,7 +1139,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $mockContentHelper = m::mock(\Common\Service\Table\ContentHelper::class);
         $mockContentHelper
-            ->shouldReceive('replaceContent')
+            ->expects('replaceContent')
             ->with('{{[elements/actionButton]}}', m::any())
             ->andReturnUsing(
                 static fn($content, $details) => $details['name']
@@ -1191,7 +1191,7 @@ final class TableBuilderTest extends MockeryTestCase
         $mockContentHelper = m::mock(\Common\Service\Table\ContentHelper::class);
         $mockContentHelper
             ->shouldReceive('replaceContent')
-            ->with('{{[elements/actionButton]}}', m::any())
+            ->with('{{[elements/actionButton]}}', m::any())->twice()
             ->andReturnUsing(
                 static fn($content, $details) => $details['name']
             );
@@ -1552,7 +1552,7 @@ final class TableBuilderTest extends MockeryTestCase
                 static fn($content, $details) => key($details) . '-' . current($details)
             );
         $mockContentHelper
-            ->shouldReceive('replaceContent')
+            ->expects('replaceContent')
             ->with(
                 '{{[elements/moreActions]}}',
                 [
@@ -2738,10 +2738,10 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->mockFormatterPluginManager->shouldReceive('has')->with(Date::class)->andReturn(true);
+        $this->mockFormatterPluginManager->expects('has')->with(Date::class)->andReturn(true);
         $mockDateFormatter = m::mock(Date::class)->makePartial();
         $mockDateFormatter->shouldReceive('format')->with(date('Y-m-d'))->andReturn(date('d/m/Y'));
-        $this->mockFormatterPluginManager->shouldReceive('get')->with(Date::class)->andReturn($mockDateFormatter);
+        $this->mockFormatterPluginManager->expects('get')->with(Date::class)->andReturn($mockDateFormatter);
 
         $table->renderBodyColumn($row, $column);
     }
@@ -2780,10 +2780,10 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->mockFormatterPluginManager->shouldReceive('has')->with(Date::class)->andReturn(true);
+        $this->mockFormatterPluginManager->expects('has')->with(Date::class)->andReturn(true);
         $mockDateFormatter = m::mock(Date::class)->makePartial();
         $mockDateFormatter->shouldReceive('format')->with(date('Y-m-d'))->andReturn(date('d/m/Y'));
-        $this->mockFormatterPluginManager->shouldReceive('get')->with(Date::class)->andReturn($mockDateFormatter);
+        $this->mockFormatterPluginManager->expects('get')->with(Date::class)->andReturn($mockDateFormatter);
 
         $table->renderBodyColumn($row, $column);
     }
@@ -3348,7 +3348,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->andReturn(true);
 
         $mockTranslator = m::mock(Translator::class);
-        $mockTranslator->shouldReceive('translate')
+        $mockTranslator->expects('translate')
             ->with($message)
             ->andReturn($message);
 
@@ -3433,7 +3433,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->andReturn('foo');
 
         $mockPermissionService = m::mock(Permission::class);
-        $mockPermissionService->shouldReceive('isInternalReadOnly')
+        $mockPermissionService->expects('isInternalReadOnly')
             ->withNoArgs()
             ->andReturnTrue()
             ->getMock();

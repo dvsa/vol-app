@@ -18,7 +18,7 @@ final class CacheEncryptionFactoryTest extends MockeryTestCase
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage(CacheEncryptionFactory::MISSING_CONFIG);
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn([]);
+        $mockSl->expects('get')->with('Config')->andReturn([]);
 
         $sut = new CacheEncryptionFactory();
         $sut->__invoke($mockSl, CacheEncryption::class);
@@ -39,8 +39,8 @@ final class CacheEncryptionFactoryTest extends MockeryTestCase
         $cache = m::mock(CacheItemPoolInterface::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn($config);
-        $mockSl->shouldReceive('get')->with('default-cache')->andReturn($cache);
+        $mockSl->expects('get')->with('Config')->andReturn($config);
+        $mockSl->expects('get')->with('default-cache')->andReturn($cache);
 
         $sut = new CacheEncryptionFactory();
         $service = $sut->__invoke($mockSl, CacheEncryption::class);

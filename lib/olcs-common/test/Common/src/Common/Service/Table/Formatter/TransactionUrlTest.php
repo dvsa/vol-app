@@ -51,7 +51,7 @@ final class TransactionUrlTest extends MockeryTestCase
             ->once();
 
         $router
-            ->shouldReceive('match')
+            ->expects('match')
             ->with($request)
             ->andReturn($this->mockRouteMatch)
             ->getMock();
@@ -69,11 +69,11 @@ final class TransactionUrlTest extends MockeryTestCase
     public function testFormat(): void
     {
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->expects('getMatchedRouteName')
             ->andReturn('licence/fee');
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'licence/fee/transaction',
                 ['transaction' => 1],

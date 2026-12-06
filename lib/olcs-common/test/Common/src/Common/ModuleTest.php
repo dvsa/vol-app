@@ -53,12 +53,12 @@ final class ModuleTest extends MockeryTestCase
 
         $this->mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
         $this->mockEvent
-            ->shouldReceive('getRequest')->andReturn($this->mockReq);
+            ->expects('getRequest')->andReturn($this->mockReq);
     }
 
     public function testValidateCsrfTokenNotPost(): void
     {
-        $this->mockReq->shouldReceive('isPost')->andReturn(false);
+        $this->mockReq->expects('isPost')->andReturn(false);
 
         $this->mockEvent->shouldReceive('getApplication')->never();
 
@@ -68,7 +68,7 @@ final class ModuleTest extends MockeryTestCase
     public function testValidateCsrfTokenWitelisted(): void
     {
         $this->mockReq
-            ->shouldReceive('isPost')->andReturn(true)
+            ->expects('isPost')->andReturn(true)
             ->shouldReceive('getPost')->never();
         $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_whitelisted_path');
 
@@ -79,7 +79,7 @@ final class ModuleTest extends MockeryTestCase
 
     public function testValidateCsrfTokenEmptyPost(): void
     {
-        $this->mockReq->shouldReceive('isPost')->andReturn(false);
+        $this->mockReq->expects('isPost')->andReturn(false);
         $this->mockReq->shouldReceive('getPost->count')->never();
 
         $this->mockEvent->shouldReceive('getApplication')->never();
@@ -93,7 +93,7 @@ final class ModuleTest extends MockeryTestCase
         $hash = $validator->getHash();
 
         $mockParams = m::mock(\Laminas\Stdlib\Parameters::class)
-            ->shouldReceive('count')->andReturn(1)
+            ->expects('count')->andReturn(1)
             ->getMock();
 
         $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_NOT_whitelisted_path');
@@ -111,10 +111,10 @@ final class ModuleTest extends MockeryTestCase
     {
         $mockFlashHlp = m::mock(\Common\Service\Helper\FlashMessengerHelperService::class);
         $mockFlashHlp->shouldReceive('addErrorMessage')->once()->with('csrf-message');
-        $this->mockSm->shouldReceive('get')->with('Helper\FlashMessenger')->andReturn($mockFlashHlp);
+        $this->mockSm->expects('get')->with('Helper\FlashMessenger')->andReturn($mockFlashHlp);
 
         $mockParams = m::mock(\Laminas\Stdlib\Parameters::class)
-            ->shouldReceive('count')->andReturn(1)
+            ->expects('count')->andReturn(1)
             ->getMock();
 
         $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_NOT_whitelisted_host');

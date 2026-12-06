@@ -77,7 +77,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
     {
         $form = m::mock(Form::class);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -99,7 +99,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $form->shouldReceive('setData')->once();
         $form->shouldReceive('isValid')->once()->andReturn(false);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -122,7 +122,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -131,7 +131,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $request->setMethod('POST');
         $request->setPost(new \Laminas\Stdlib\Parameters($post));
 
-        $this->redirect->shouldReceive('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
+        $this->redirect->expects('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
 
         $this->assertEquals('REDIRECT', $this->sut->indexAction());
     }
@@ -148,7 +148,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $form->shouldReceive('isValid')->once()->andReturn(true);
         $form->shouldReceive('getData')->once()->andReturn($post);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -167,13 +167,13 @@ final class ChangePasswordControllerTest extends MockeryTestCase
             ]
         ]);
 
-        $this->commandSender->shouldReceive('send')->andReturn($result);
+        $this->commandSender->expects('send')->andReturn($result);
 
         $this->flashMessenger->shouldReceive('addSuccessMessage')
             ->with('auth.change-password.success')
             ->once();
 
-        $this->redirect->shouldReceive('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
+        $this->redirect->expects('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
 
         $this->assertEquals('REDIRECT', $this->sut->indexAction());
     }
@@ -190,7 +190,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $form->shouldReceive('isValid')->once()->andReturn(true);
         $form->shouldReceive('getData')->once()->andReturn($post);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -210,7 +210,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
             ]
         ]);
 
-        $this->commandSender->shouldReceive('send')->andReturn($result);
+        $this->commandSender->expects('send')->andReturn($result);
 
         $result = $this->sut->indexAction();
 
@@ -232,7 +232,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $form->shouldReceive('isValid')->once()->andReturn(true);
         $form->shouldReceive('getData')->once()->andReturn($post);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -246,7 +246,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $result = new Response($response);
 
-        $this->commandSender->shouldReceive('send')->andReturn($result);
+        $this->commandSender->expects('send')->andReturn($result);
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(sprintf(ChangePasswordController::MESSAGE_BASE, ChangePasswordController::MESSAGE_RESULT_NOT_OK));

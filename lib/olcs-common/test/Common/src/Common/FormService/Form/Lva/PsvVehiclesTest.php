@@ -27,7 +27,7 @@ final class PsvVehiclesTest extends AbstractLvaFormServiceTestCase
     {
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with($this->formName)
             ->andReturn($mockForm)
             ->shouldReceive('remove')

@@ -123,18 +123,18 @@ final class NoOfPermitsBothFieldsetPopulatorTest extends MockeryTestCase
             ->once();
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt.number-of-permits.hint')
             ->andReturn($translatedHint);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt.number-of-permits.both.inset.supplement')
             ->andReturn($translatedInsetSupplement);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt.number-of-permits.caption')
             ->andReturn($translatedCaption);
 
         $noOfPermitsBaseInsetTextGenerator = m::mock(NoOfPermitsBaseInsetTextGenerator::class);
-        $noOfPermitsBaseInsetTextGenerator->shouldReceive('generate')
+        $noOfPermitsBaseInsetTextGenerator->expects('generate')
             ->with($options, '%s<br><br>')
             ->andReturn($baseInsetText);
 

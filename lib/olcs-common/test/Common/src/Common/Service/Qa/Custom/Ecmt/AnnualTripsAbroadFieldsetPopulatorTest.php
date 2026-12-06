@@ -74,10 +74,10 @@ final class AnnualTripsAbroadFieldsetPopulatorTest extends MockeryTestCase
             ->ordered();
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('markup-ecmt-trips-hint')
             ->andReturn('<p>paragraph 1</p><p>paragraph</p>');
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt.annual-trips-abroad.guidance')
             ->andReturn('Trips abroad guidance');
 

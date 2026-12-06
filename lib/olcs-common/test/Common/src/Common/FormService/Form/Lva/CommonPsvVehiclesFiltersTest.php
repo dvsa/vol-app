@@ -30,7 +30,7 @@ final class CommonPsvVehiclesFiltersTest extends MockeryTestCase
         $mockForm = m::mock();
 
         $this->formHelper
-            ->shouldReceive('createForm')->with('Lva\PsvVehicleFilter', false)->andReturn($mockForm)
+            ->expects('createForm')->with('Lva\PsvVehicleFilter', false)->andReturn($mockForm)
             ->shouldReceive('remove')->once()->with($mockForm, 'vrm')
             ->shouldReceive('remove')->once()->with($mockForm, 'specified')
             ->shouldReceive('remove')->once()->with($mockForm, 'disc')

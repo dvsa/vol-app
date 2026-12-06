@@ -26,7 +26,7 @@ final class FileControllerTest extends TestCase
         $this->mockParams = m::mock(Plugin\Params::class . '[fromRoute, fromQuery]');
 
         $this->sut = m::mock(FileController::class . '[handleQuery, params, notFoundAction]');
-        $this->sut->shouldReceive('params')->withNoArgs()->andReturn($this->mockParams);
+        $this->sut->shouldReceive('params')->withNoArgs()->times(3)->andReturn($this->mockParams);
     }
 
     public function testDownloadOk(): void
@@ -153,7 +153,7 @@ final class FileControllerTest extends TestCase
         $identifier = '8999';
 
         $this->mockParams->expects('fromRoute')->with('identifier')->andReturn($identifier);
-        $this->mockParams->shouldReceive('fromQuery')->withAnyArgs()->andReturn(null);
+        $this->mockParams->shouldReceive('fromQuery')->withAnyArgs()->twice()->andReturn(null);
 
         $mockResp = m::mock(Response::class);
         $mockResp->expects('isOk')->withNoArgs()->andReturn(false);

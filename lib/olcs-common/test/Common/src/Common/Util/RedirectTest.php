@@ -23,7 +23,7 @@ final class RedirectTest extends MockeryTestCase
 
     public function testToRoute(): void
     {
-        $this->redirectPlugin->shouldReceive('toRoute')
+        $this->redirectPlugin->expects('toRoute')
             ->with('foo', ['foo' => 'bar'], ['cake' => 'bar'], true)->andReturnSelf();
 
         $this->sut->toRoute('foo', ['foo' => 'bar'], ['cake' => 'bar'], true);
@@ -32,7 +32,7 @@ final class RedirectTest extends MockeryTestCase
 
     public function testToRouteDefaults(): void
     {
-        $this->redirectPlugin->shouldReceive('toRoute')
+        $this->redirectPlugin->expects('toRoute')
             ->with(null, [], [], false)->andReturnSelf();
 
         $this->sut->toRoute();
@@ -41,7 +41,7 @@ final class RedirectTest extends MockeryTestCase
 
     public function testToRouteAjax(): void
     {
-        $this->redirectPlugin->shouldReceive('toRouteAjax')
+        $this->redirectPlugin->expects('toRouteAjax')
             ->with('foo', ['foo' => 'bar'], ['cake' => 'bar'], true)->andReturnSelf();
 
         $this->sut->toRouteAjax('foo', ['foo' => 'bar'], ['cake' => 'bar'], true);
@@ -50,7 +50,7 @@ final class RedirectTest extends MockeryTestCase
 
     public function testToRouteAjaxDefaults(): void
     {
-        $this->redirectPlugin->shouldReceive('toRouteAjax')
+        $this->redirectPlugin->expects('toRouteAjax')
             ->with(null, [], [], false)->andReturnSelf();
 
         $this->sut->toRouteAjax();
@@ -59,7 +59,7 @@ final class RedirectTest extends MockeryTestCase
 
     public function testRefresh(): void
     {
-        $this->redirectPlugin->shouldReceive('toRoute')
+        $this->redirectPlugin->expects('toRoute')
             ->with(null, [], [], true)->andReturnSelf();
 
         $this->sut->refresh();
@@ -68,7 +68,7 @@ final class RedirectTest extends MockeryTestCase
 
     public function testRefreshAjax(): void
     {
-        $this->redirectPlugin->shouldReceive('toRouteAjax')
+        $this->redirectPlugin->expects('toRouteAjax')
             ->with(null, [], [], true)->andReturnSelf();
 
         $this->sut->refreshAjax();

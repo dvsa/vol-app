@@ -43,7 +43,7 @@ final class ValidateIfTest extends MockeryTestCase
         $mockValidator = m::mock(\Laminas\Validator\NotEmpty::class);
 
         $mockValidatorPluginManager = m::mock(\Laminas\Validator\ValidatorPluginManager::class);
-        $mockValidatorPluginManager->shouldReceive('get')->with('NotEmpty', [])->andReturn($mockValidator);
+        $mockValidatorPluginManager->expects('get')->with('NotEmpty', [])->andReturn($mockValidator);
 
         $sut = new ValidateIf();
         $sut->setValidatorPluginManager($mockValidatorPluginManager);
@@ -117,7 +117,7 @@ final class ValidateIfTest extends MockeryTestCase
     public function testIsValidInjecttPost(): void
     {
         $mockValidatorChain = m::mock(\Laminas\Validator\ValidatorChain::class);
-        $mockValidatorChain->shouldReceive('isValid')->with('XXX', ['bar' => 'VALUE'])->andReturn(true);
+        $mockValidatorChain->expects('isValid')->with('XXX', ['bar' => 'VALUE'])->andReturn(true);
 
         $_POST = ['foo' => ['bar' => 'VALUE']];
 

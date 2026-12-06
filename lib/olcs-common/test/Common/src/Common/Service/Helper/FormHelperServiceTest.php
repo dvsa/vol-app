@@ -86,33 +86,27 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testAlterElementLabelWithAppend(): void
     {
-        self::expectNotToPerformAssertions();
-
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('getLabel')->andReturn('My label');
-        $element->shouldReceive('setLabel')->with('My labelAppended label');
+        $element->expects('getLabel')->andReturn('My label');
+        $element->expects('setLabel')->with('My labelAppended label');
 
         $this->sut->alterElementLabel($element, 'Appended label', 1);
     }
 
     public function testAlterElementLabelWithNoType(): void
     {
-        self::expectNotToPerformAssertions();
-
         $element = m::mock(ElementInterface::class);
         $element->shouldReceive('getLabel')->andReturn('My label');
-        $element->shouldReceive('setLabel')->with('Replaced label');
+        $element->expects('setLabel')->with('Replaced label');
 
         $this->sut->alterElementLabel($element, 'Replaced label');
     }
 
     public function testAlterElementLabelWithPrepend(): void
     {
-        self::expectNotToPerformAssertions();
-
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('getLabel')->andReturn('My label');
-        $element->shouldReceive('setLabel')->with('Prepended labelMy label');
+        $element->expects('getLabel')->andReturn('My label');
+        $element->expects('setLabel')->with('Prepended labelMy label');
 
         $this->sut->alterElementLabel($element, 'Prepended label', 2);
     }
@@ -135,7 +129,7 @@ final class FormHelperServiceTest extends MockeryTestCase
         // against a minimal form model and the resulting form is inspected directly.
         $formClass = \stdClass::class;
 
-        $this->mockAuthSrv->shouldReceive('isGranted')->with('internal-user')->andReturn(false);
+        $this->mockAuthSrv->expects('isGranted')->with('internal-user')->andReturn(false);
 
         $config = [
             'csrf' => [
@@ -177,7 +171,7 @@ final class FormHelperServiceTest extends MockeryTestCase
         // against a minimal form model and the resulting form is inspected directly.
         $formClass = \stdClass::class;
 
-        $this->mockAuthSrv->shouldReceive('isGranted')->with('internal-user')->andReturn(false);
+        $this->mockAuthSrv->expects('isGranted')->with('internal-user')->andReturn(false);
 
         $form = $this->sut->createForm($formClass, false, false);
 
@@ -190,22 +184,22 @@ final class FormHelperServiceTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
 
         $request = m::mock(\Laminas\Http\Request::class);
-        $request->shouldReceive('getPost')
+        $request->expects('getPost')
             ->andReturn([])
             ->shouldReceive('isPost')
             ->andReturn(false);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('remove')
+        $element->expects('remove')
             ->with('addresses')
             ->shouldReceive('remove')
-            ->with('select');
+            ->with('select')->once();
 
         $fieldset = m::mock(\Common\Form\Elements\Types\Address::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->expects('getName')
             ->andReturn('address')
             ->shouldReceive('get')
-            ->with('searchPostcode')
+            ->with('searchPostcode')->twice()
             ->andReturn($element);
 
         $form->shouldReceive('getFieldsets')
@@ -219,16 +213,16 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testProcessAddressLookupWithAddressSelected(): void
     {
-        $this->mockDataAddress->shouldReceive('getAddressForUprn')
+        $this->mockDataAddress->expects('getAddressForUprn')
             ->with(['address1'])
             ->andReturn('address_1234');
 
-        $this->mockHlpAddr->shouldReceive('formatPostalAddress')
+        $this->mockHlpAddr->expects('formatPostalAddress')
             ->with('address_1234')
             ->andReturn('formatted1');
 
         $request = m::mock(\Laminas\Http\Request::class);
-        $request->shouldReceive('getPost')
+        $request->expects('getPost')
             ->andReturn(
                 [
                     'address' => [
@@ -243,16 +237,16 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn(true);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('remove')
+        $element->expects('remove')
             ->with('addresses')
             ->shouldReceive('remove')
-            ->with('select');
+            ->with('select')->once();
 
         $fieldset = m::mock(\Common\Form\Elements\Types\Address::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->expects('getName')
             ->andReturn('address')
             ->shouldReceive('get')
-            ->with('searchPostcode')
+            ->with('searchPostcode')->twice()
             ->andReturn($element);
 
         $form = m::mock(\Laminas\Form\Form::class);
@@ -262,7 +256,7 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->shouldReceive('setData')
             ->with(
                 ['address' => 'formatted1']
-            );
+            )->once();
 
         $this->assertTrue(
             $this->sut->processAddressLookupForm($form, $request)
@@ -271,17 +265,17 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testProcessNestedAddressLookupWithAddressSelected(): void
     {
-        $this->mockDataAddress->shouldReceive('getAddressForUprn')
+        $this->mockDataAddress->expects('getAddressForUprn')
             ->with(['address1'])
             ->andReturn('address_1234');
 
-        $this->mockHlpAddr->shouldReceive('formatPostalAddress')
+        $this->mockHlpAddr->expects('formatPostalAddress')
             ->with('address_1234')
             ->andReturn('formatted1');
 
         /** @var \Laminas\Http\Request | m\MockInterface $mockReq */
         $mockReq = m::mock(\Laminas\Http\Request::class);
-        $mockReq->shouldReceive('getPost')
+        $mockReq->expects('getPost')
             ->andReturn(
                 [
                     'top-level' => [
@@ -299,22 +293,22 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn(true);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('remove')
+        $element->expects('remove')
             ->with('addresses')
             ->shouldReceive('remove')
-            ->with('select');
+            ->with('select')->once();
 
         $fieldset = m::mock(\Common\Form\Elements\Types\Address::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->expects('getName')
             ->andReturn('address')
             ->shouldReceive('get')
-            ->with('searchPostcode')
+            ->with('searchPostcode')->twice()
             ->andReturn($element);
 
         $topFieldset = m::mock(Fieldset::class);
-        $topFieldset->shouldReceive('getName')
+        $topFieldset->expects('getName')
             ->andReturn('top-level')
-            ->shouldReceive('getFieldsets')
+            ->shouldReceive('getFieldsets')->once()
             ->andReturn([$fieldset]);
 
         /** @var \Laminas\Form\FormInterface | m\MockInterface $mockForm */
@@ -330,7 +324,7 @@ final class FormHelperServiceTest extends MockeryTestCase
                         'foo' => 'bar'
                     ]
                 ]
-            );
+            )->once();
 
         $this->assertTrue(
             $this->sut->processAddressLookupForm($mockForm, $mockReq)
@@ -339,17 +333,17 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testProcessAddressLookupWithPostcodeSearch(): void
     {
-        $this->mockDataAddress->shouldReceive('getAddressesForPostcode')
+        $this->mockDataAddress->expects('getAddressesForPostcode')
             ->andReturn(['address1', 'address2']);
 
-        $this->mockHlpAddr->shouldReceive('formatAddressesForSelect')
+        $this->mockHlpAddr->expects('formatAddressesForSelect')
             ->with(['address1', 'address2'])
             ->andReturn(['formatted1', 'formatted2']);
 
         $form = m::mock(\Laminas\Form\Form::class);
 
         $request = m::mock(\Laminas\Http\Request::class);
-        $request->shouldReceive('getPost')
+        $request->expects('getPost')
             ->andReturn(
                 [
                     'address' => [
@@ -364,19 +358,19 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn(true);
 
         $addressElement = m::mock(ElementInterface::class);
-        $addressElement->shouldReceive('setValueOptions')
+        $addressElement->expects('setValueOptions')
             ->with(['formatted1', 'formatted2']);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('get')
+        $element->expects('get')
             ->with('addresses')
             ->andReturn($addressElement);
 
         $fieldset = m::mock(\Common\Form\Elements\Types\Address::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->expects('getName')
             ->andReturn('address')
             ->shouldReceive('get')
-            ->with('searchPostcode')
+            ->with('searchPostcode')->once()
             ->andReturn($element);
 
         $form->shouldReceive('getFieldsets')
@@ -390,17 +384,17 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testProcessNestedAddressLookupWithPostcodeSearch(): void
     {
-        $this->mockDataAddress->shouldReceive('getAddressesForPostcode')
+        $this->mockDataAddress->expects('getAddressesForPostcode')
             ->andReturn(['address1', 'address2']);
 
-        $this->mockHlpAddr->shouldReceive('formatAddressesForSelect')
+        $this->mockHlpAddr->expects('formatAddressesForSelect')
             ->with(['address1', 'address2'])
             ->andReturn(['formatted1', 'formatted2']);
 
         $form = m::mock(\Laminas\Form\Form::class);
 
         $request = m::mock(\Laminas\Http\Request::class);
-        $request->shouldReceive('getPost')
+        $request->expects('getPost')
             ->andReturn(
                 [
                     'deeply' => [
@@ -422,31 +416,31 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn(true);
 
         $addressElement = m::mock(ElementInterface::class);
-        $addressElement->shouldReceive('setValueOptions')
+        $addressElement->expects('setValueOptions')
             ->with(['formatted1', 'formatted2']);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('get')
+        $element->expects('get')
             ->with('addresses')
             ->andReturn($addressElement);
 
         $fieldset = m::mock(\Common\Form\Elements\Types\Address::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->expects('getName')
             ->andReturn('address')
             ->shouldReceive('get')
-            ->with('searchPostcode')
+            ->with('searchPostcode')->once()
             ->andReturn($element);
 
         $topFieldset = m::mock(Fieldset::class);
-        $topFieldset->shouldReceive('getName')
+        $topFieldset->expects('getName')
             ->andReturn('deeply')
-            ->shouldReceive('getFieldsets')
+            ->shouldReceive('getFieldsets')->once()
             ->andReturn(
                 [
                     m::mock(Fieldset::class)
-                        ->shouldReceive('getName')
+                        ->expects('getName')
                         ->andReturn('nested')
-                        ->shouldReceive('getFieldsets')
+                        ->shouldReceive('getFieldsets')->once()
                         ->andReturn([$fieldset])
                         ->getMock()
                 ]
@@ -463,13 +457,13 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testProcessAddressLookupWithEmptyAddresses(): void
     {
-        $this->mockDataAddress->shouldReceive('getAddressesForPostcode')
+        $this->mockDataAddress->expects('getAddressesForPostcode')
             ->andReturn([]);
 
         $form = m::mock(\Laminas\Form\Form::class);
 
         $request = m::mock(\Laminas\Http\Request::class);
-        $request->shouldReceive('getPost')
+        $request->expects('getPost')
             ->andReturn(
                 [
                     'address' => [
@@ -488,20 +482,20 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->with(['formatted1', 'formatted2']);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('remove')
+        $element->expects('remove')
             ->with('addresses')
             ->getMock()
-            ->shouldReceive('remove')
+            ->expects('remove')
             ->with('select')
             ->getMock()
-            ->shouldReceive('setMessages')
+            ->expects('setMessages')
             ->with(['postcode.error.no-addresses-found']);
 
         $fieldset = m::mock(\Common\Form\Elements\Types\Address::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->expects('getName')
             ->andReturn('address')
             ->shouldReceive('get')
-            ->with('searchPostcode')
+            ->with('searchPostcode')->times(3)
             ->andReturn($element);
 
         $form->shouldReceive('getFieldsets')
@@ -518,7 +512,7 @@ final class FormHelperServiceTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
 
         $request = m::mock(\Laminas\Http\Request::class);
-        $request->shouldReceive('getPost')
+        $request->expects('getPost')
             ->andReturn(
                 [
                     'address' => [
@@ -533,20 +527,20 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn(true);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('remove')
+        $element->expects('remove')
             ->with('addresses')
             ->getMock()
-            ->shouldReceive('remove')
+            ->expects('remove')
             ->with('select')
             ->getMock()
-            ->shouldReceive('setMessages')
+            ->expects('setMessages')
             ->with(['Please enter a postcode']);
 
         $fieldset = m::mock(\Common\Form\Elements\Types\Address::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->expects('getName')
             ->andReturn('address')
             ->shouldReceive('get')
-            ->with('searchPostcode')
+            ->with('searchPostcode')->times(3)
             ->andReturn($element);
 
         $form->shouldReceive('getFieldsets')
@@ -560,13 +554,13 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testProcessAddressLookupServiceUnavailable(): void
     {
-        $this->mockDataAddress->shouldReceive('getAddressesForPostcode')
+        $this->mockDataAddress->expects('getAddressesForPostcode')
             ->andThrow(new \Exception('fail'));
 
         $form = m::mock(\Laminas\Form\Form::class);
 
         $request = m::mock(\Laminas\Http\Request::class);
-        $request->shouldReceive('getPost')
+        $request->expects('getPost')
             ->andReturn(
                 [
                     'address' => [
@@ -581,10 +575,10 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn(true);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('remove')
+        $element->expects('remove')
             ->with('addresses')
             ->getMock()
-            ->shouldReceive('remove')
+            ->expects('remove')
             ->with('select')
             ->getMock()
             ->shouldReceive('setMessages')
@@ -592,10 +586,10 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->with(['postcode.error.not-available']);
 
         $fieldset = m::mock(\Common\Form\Elements\Types\Address::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->expects('getName')
             ->andReturn('address')
             ->shouldReceive('get')
-            ->with('searchPostcode')
+            ->with('searchPostcode')->times(3)
             ->andReturn($element);
 
         $form->shouldReceive('getFieldsets')
@@ -609,27 +603,25 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testDisableElementWithNestedSelector(): void
     {
-        self::expectNotToPerformAssertions();
-
         $form = m::mock(\Laminas\Form\Form::class);
 
         $validator = m::mock(ElementInterface::class);
         $validator->shouldReceive('setAllowEmpty')
             ->with(true)
             ->shouldReceive('setRequired')
-            ->with(false);
+            ->with(false)->once();
 
         $filter = m::mock(InputFilter::class);
-        $filter->shouldReceive('get')
+        $filter->expects('get')
             ->with('foo')
             ->andReturnSelf()
             ->getMock()
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('bar')
             ->andReturn($validator);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('setAttribute')
+        $element->expects('setAttribute')
             ->with('disabled', 'disabled');
 
         $fieldset = m::mock(Fieldset::class);
@@ -637,14 +629,14 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->with('bar')
             ->andReturn($element);
 
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->andReturn($filter)
             ->getMock()
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('foo')
             ->andReturnSelf()
             ->getMock()
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('bar')
             ->andReturn($element);
 
@@ -657,10 +649,10 @@ final class FormHelperServiceTest extends MockeryTestCase
         $validator->shouldReceive('setAllowEmpty')
             ->with(true)
             ->shouldReceive('setRequired')
-            ->with(false);
+            ->with(false)->once();
 
         $filter = m::mock(InputFilter::class);
-        $filter->shouldReceive('get')
+        $filter->expects('get')
             ->with('bar')
             ->andReturn($validator);
 
@@ -671,13 +663,13 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->times(3)
             ->with('disabled', 'disabled');
 
-        $element->shouldReceive('getDayElement')
+        $element->expects('getDayElement')
             ->andReturn($subElement)
             ->getMock()
-            ->shouldReceive('getMonthElement')
+            ->expects('getMonthElement')
             ->andReturn($subElement)
             ->getMock()
-            ->shouldReceive('getYearElement')
+            ->expects('getYearElement')
             ->andReturn($subElement);
 
         $fieldset = m::mock(Fieldset::class);
@@ -686,10 +678,10 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn($element);
 
         $form = m::mock(\Laminas\Form\Form::class);
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->andReturn($filter)
             ->getMock()
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('bar')
             ->andReturn($element);
 
@@ -705,13 +697,13 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->times(3)
             ->with('disabled', 'disabled');
 
-        $element->shouldReceive('getDayElement')
+        $element->expects('getDayElement')
             ->andReturn($subElement)
             ->getMock()
-            ->shouldReceive('getMonthElement')
+            ->expects('getMonthElement')
             ->andReturn($subElement)
             ->getMock()
-            ->shouldReceive('getYearElement')
+            ->expects('getYearElement')
             ->andReturn($subElement);
 
         $this->sut->disableDateElement($element);
@@ -750,22 +742,22 @@ final class FormHelperServiceTest extends MockeryTestCase
     {
         $form = m::mock(\Laminas\Form\Form::class);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturnSelf()
             ->getMock()
-            ->shouldReceive('remove')
+            ->expects('remove')
             ->with('bar');
 
         $filter = m::mock(InputFilter::class);
-        $filter->shouldReceive('get')
+        $filter->expects('get')
             ->with('foo')
             ->andReturnSelf()
             ->getMock()
-            ->shouldReceive('remove')
+            ->expects('remove')
             ->with('bar');
 
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->andReturn($filter);
 
         $this->assertEquals(
@@ -782,32 +774,32 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->with('disabled', 'disabled');
 
         $dateElement = m::mock(DateSelect::class);
-        $dateElement->shouldReceive('getDayElement')
+        $dateElement->expects('getDayElement')
             ->andReturn($subElement)
             ->getMock()
-            ->shouldReceive('getMonthElement')
+            ->expects('getMonthElement')
             ->andReturn($subElement)
             ->getMock()
-            ->shouldReceive('getYearElement')
+            ->expects('getYearElement')
             ->andReturn($subElement);
 
         $element = m::mock(\Laminas\Form\Element::class);
-        $element->shouldReceive('setAttribute')
+        $element->expects('setAttribute')
             ->with('disabled', 'disabled');
 
         $form = m::mock(\Laminas\Form\Form::class);
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('getElements')
+        $fieldset->expects('getElements')
             ->andReturn([$dateElement])
             ->getMock()
-            ->shouldReceive('getFieldsets')
+            ->expects('getFieldsets')
             ->andReturn([]);
 
-        $form->shouldReceive('getElements')
+        $form->expects('getElements')
             ->andReturn([$element])
             ->getMock()
-            ->shouldReceive('getFieldsets')
+            ->expects('getFieldsets')
             ->andReturn([$fieldset]);
 
         $this->sut->disableElements($form);
@@ -815,19 +807,17 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testDisableValidation(): void
     {
-        self::expectNotToPerformAssertions();
-
         $input = m::mock(Input::class);
         $input->shouldReceive('setAllowEmpty')
             ->with(true)
             ->getMock()
-            ->shouldReceive('setRequired')
+            ->expects('setRequired')
             ->with(false)
             ->getMock()
-            ->shouldReceive('setValidatorChain');
+            ->expects('setValidatorChain');
 
         $filter = m::mock(InputFilter::class);
-        $filter->shouldReceive('getInputs')
+        $filter->expects('getInputs')
             ->andReturn([$input]);
 
         $this->sut->disableValidation($filter);
@@ -840,14 +830,14 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->with(true)
             ->andReturnSelf()
             ->getMock()
-            ->shouldReceive('setRequired')
+            ->expects('setRequired')
             ->with(false)
             ->andReturnSelf()
             ->getMock()
-            ->shouldReceive('setValidatorChain');
+            ->expects('setValidatorChain');
 
         $filter = m::mock(InputFilter::class);
-        $filter->shouldReceive('get')
+        $filter->expects('get')
             ->with('foo')
             ->andReturn($input)
             ->getMock()
@@ -855,31 +845,31 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn(true)
             ->once()
             ->shouldReceive('get')
-            ->with('fieldset')
+            ->with('fieldset')->once()
             ->andReturnSelf();
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('getValue')
+        $element->expects('getValue')
             ->andReturn('');
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('getName')
+        $fieldset->shouldReceive('getName')->twice()
             ->andReturn('fieldset')
             ->getMock()
-            ->shouldReceive('getFieldsets')
+            ->expects('getFieldsets')
             ->andReturn([])
             ->getMock()
-            ->shouldReceive('getElements')
+            ->expects('getElements')
             ->andReturn([]);
 
         $form = m::mock(\Laminas\Form\Form::class);
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->andReturn($filter)
             ->getMock()
-            ->shouldReceive('getElements')
+            ->expects('getElements')
             ->andReturn(['foo' => $element])
             ->getMock()
-            ->shouldReceive('getFieldsets')
+            ->expects('getFieldsets')
             ->andReturn([$fieldset]);
 
         $this->sut->disableEmptyValidation($form);
@@ -887,23 +877,21 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testDisableEmptyValidationOnElement(): void
     {
-        self::expectNotToPerformAssertions();
-
         $input = m::mock(Input::class);
         $input->shouldReceive('setAllowEmpty')
             ->with(true)
             ->andReturnSelf()
             ->shouldReceive('setRequired')
-            ->with(false)
+            ->with(false)->once()
             ->andReturnSelf()
             ->shouldReceive('setValidatorChain');
 
         $filter = m::mock(InputFilter::class);
-        $filter->shouldReceive('get')
+        $filter->expects('get')
             ->with('foo')
             ->andReturn($input)
             ->shouldReceive('get')
-            ->with('fieldset')
+            ->with('fieldset')->once()
             ->andReturnSelf();
 
         $element = m::mock(ElementInterface::class);
@@ -915,10 +903,10 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->andReturn($element);
 
         $form = m::mock(\Laminas\Form\Form::class);
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->andReturn($filter)
             ->shouldReceive('get')
-            ->with('fieldset')
+            ->with('fieldset')->once()
             ->andReturn($fieldset);
 
         $this->sut->disableEmptyValidationOnElement($form, 'fieldset->foo');
@@ -926,26 +914,24 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testPopulateFormTable(): void
     {
-        self::expectNotToPerformAssertions();
-
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('getRows')
+        $table->expects('getRows')
             ->andReturn([1, 2, 3, 4]);
 
         $tableInput = m::mock(ElementInterface::class);
-        $tableInput->shouldReceive('setTable')
+        $tableInput->expects('setTable')
             ->with($table, 'fieldset');
 
         $rowInput = m::mock(ElementInterface::class);
-        $rowInput->shouldReceive('setValue')
+        $rowInput->expects('setValue')
             ->with(4);
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('table')
             ->andReturn($tableInput)
             ->getMock()
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('rows')
             ->andReturn($rowInput);
 
@@ -954,29 +940,27 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testLockElement(): void
     {
-        self::expectNotToPerformAssertions();
-
         $this->mockTransSrv
-            ->shouldReceive('translate')->with('message')->andReturn('translated')
-            ->shouldReceive('translate')->with('label')->andReturn('label');
+            ->expects('translate')->with('message')->andReturn('translated')
+            ->shouldReceive('translate')->with('label')->once()->andReturn('label');
 
-        $this->mockRenderer->shouldReceive('render')
+        $this->mockRenderer->expects('render')
             ->andReturn('template');
 
         $element = m::mock(\Laminas\Form\Element::class);
-        $element->shouldReceive('getLabel')
+        $element->expects('getLabel')
             ->andReturn('label')
             ->getMock()
-            ->shouldReceive('setLabel')
+            ->expects('setLabel')
             ->with('labeltemplate')
             ->getMock()
-            ->shouldReceive('setLabelOption')
+            ->expects('setLabelOption')
             ->with('disable_html_escape', true)
             ->getMock()
-            ->shouldReceive('getLabelAttributes')
+            ->expects('getLabelAttributes')
             ->andReturn(['foo' => 'bar'])
             ->getMock()
-            ->shouldReceive('setLabelAttributes')
+            ->expects('setLabelAttributes')
             ->with(
                 [
                     'foo' => 'bar',
@@ -989,25 +973,24 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testRemoveFieldList(): void
     {
-        self::expectNotToPerformAssertions();
         $form = m::mock(\Laminas\Form\Form::class);
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('foo')
             ->andReturnSelf()
             ->getMock()
-            ->shouldReceive('remove')
+            ->expects('remove')
             ->with('bar');
 
         $filter = m::mock(InputFilter::class);
-        $filter->shouldReceive('get')
+        $filter->expects('get')
             ->with('foo')
             ->andReturnSelf()
             ->getMock()
-            ->shouldReceive('remove')
+            ->expects('remove')
             ->with('bar');
 
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->andReturn($filter);
 
         $this->sut->removeFieldList($form, 'foo', ['bar']);
@@ -1016,8 +999,6 @@ final class FormHelperServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('companyProfileProvider')]
     public function testProcessCompanyLookupValidData($companyProfile, $expected): void
     {
-        self::expectNotToPerformAssertions();
-
         $form = m::mock(\Laminas\Form\Form::class);
 
         $data = [
@@ -1025,25 +1006,25 @@ final class FormHelperServiceTest extends MockeryTestCase
                 $companyProfile
             ]
         ];
-        $nameElement = m::mock(ElementInterface::class)->shouldReceive('setValue')
+        $nameElement = m::mock(ElementInterface::class)->expects('setValue')
             ->with($expected['name'])
             ->getMock();
 
-        $fieldset = m::mock(ElementInterface::class)->shouldReceive('get')
+        $fieldset = m::mock(ElementInterface::class)->expects('get')
             ->with('name')
             ->andReturn($nameElement)
             ->getMock();
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('data')
             ->andReturn($fieldset);
 
         $addressFieldset = m::mock(ElementInterface::class);
         foreach ($expected['address'] as $key => $value) {
-            $addressFieldset->shouldReceive('get')
+            $addressFieldset->expects('get')
                 ->with($key)
                 ->andReturn(
-                    m::mock(ElementInterface::class)->shouldReceive('setValue')->with($value)->getMock()
+                    m::mock(ElementInterface::class)->expects('setValue')->with($value)->getMock()
                 );
         }
 
@@ -1143,21 +1124,18 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testProcessCompanyLookupInvalidData(): void
     {
-        self::expectNotToPerformAssertions();
         $form = $this->createMockFormForCompanyErrors('company_number.search_no_results.error', 'data');
         $this->sut->processCompanyNumberLookupForm($form, [], 'data', 'registeredAddress');
     }
 
     public function testSetCompanyNotFoundError(): void
     {
-        self::expectNotToPerformAssertions();
         $form = $this->createMockFormForCompanyErrors('company_number.search_no_results.error', 'data');
         $this->sut->setCompanyNotFoundError($form, 'data');
     }
 
     public function testSetInvalidCompanyNumberErrors(): void
     {
-        self::expectNotToPerformAssertions();
         $form = $this->createMockFormForCompanyErrors('company_number.length.validation.error', 'data');
         $this->sut->setInvalidCompanyNumberErrors($form, 'data');
     }
@@ -1168,9 +1146,9 @@ final class FormHelperServiceTest extends MockeryTestCase
         $translated = $message . '_TRANSLATED';
 
         $this->mockTransSrv
-            ->shouldReceive('translate')->with($message)->andReturn($translated);
+            ->expects('translate')->with($message)->andReturn($translated);
 
-        $companyNumberElement = m::mock(ElementInterface::class)->shouldReceive('setMessages')
+        $companyNumberElement = m::mock(ElementInterface::class)->expects('setMessages')
             ->with([
                 'company_number' => [
                     $translated
@@ -1178,12 +1156,12 @@ final class FormHelperServiceTest extends MockeryTestCase
             ])
             ->getMock();
 
-        $fieldset = m::mock(ElementInterface::class)->shouldReceive('get')
+        $fieldset = m::mock(ElementInterface::class)->expects('get')
             ->with('companyNumber')
             ->andReturn($companyNumberElement)
             ->getMock();
 
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('data')
             ->andReturn($fieldset);
 
@@ -1193,7 +1171,7 @@ final class FormHelperServiceTest extends MockeryTestCase
     public function testSetFormActionFromRequestWhenFormHasAction(): void
     {
         $form = m::mock(Form::class)
-            ->shouldReceive('hasAttribute')
+            ->expects('hasAttribute')
             ->with('action')
             ->andReturn(true)
             ->getMock();
@@ -1207,14 +1185,12 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testSetFormActionFromRequest(): void
     {
-        self::expectNotToPerformAssertions();
-
         $form = m::mock(Form::class)
-            ->shouldReceive('hasAttribute')
+            ->expects('hasAttribute')
             ->with('action')
             ->andReturn(false)
             ->shouldReceive('setAttribute')
-            ->with('action', 'URI?QUERY')
+            ->with('action', 'URI?QUERY')->once()
             ->getMock();
 
         $request = m::mock(Request::class);
@@ -1230,17 +1206,15 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testSetFormActionFromRequestWithNoQuery(): void
     {
-        self::expectNotToPerformAssertions();
-
         $form = m::mock(Form::class)
-            ->shouldReceive('getAttribute')
+            ->expects('getAttribute')
             ->with('method')
             ->andReturn('POST')
             ->shouldReceive('hasAttribute')
-            ->with('action')
+            ->with('action')->once()
             ->andReturn(false)
             ->shouldReceive('setAttribute')
-            ->with('action', 'URI/ ')
+            ->with('action', 'URI/ ')->once()
             ->getMock();
 
         $request = m::mock(Request::class);
@@ -1256,8 +1230,6 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testRemoveOptionWithoutOption(): void
     {
-        self::expectNotToPerformAssertions();
-
         $index = 'blap';
 
         $options = [
@@ -1267,7 +1239,7 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         /** @var Select|\Mockery\MockInterface $element */
         $element = m::mock(Select::class);
-        $element->shouldReceive('getValueOptions')
+        $element->expects('getValueOptions')
             ->andReturn($options);
 
         $this->sut->removeOption($element, $index);
@@ -1275,8 +1247,6 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testRemoveOptionWithOption(): void
     {
-        self::expectNotToPerformAssertions();
-
         $index = 'foo';
 
         $options = [
@@ -1286,18 +1256,16 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         /** @var Select|\Mockery\MockInterface $element */
         $element = m::mock(Select::class);
-        $element->shouldReceive('getValueOptions')
+        $element->expects('getValueOptions')
             ->andReturn($options)
             ->shouldReceive('setValueOptions')
-            ->with(['bar' => 'baz']);
+            ->with(['bar' => 'baz'])->once();
 
         $this->sut->removeOption($element, $index);
     }
 
     public function testSetCurrentOptionWithoutCurrentOption(): void
     {
-        self::expectNotToPerformAssertions();
-
         $index = 'blap';
 
         $options = [
@@ -1307,7 +1275,7 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         /** @var Select|\Mockery\MockInterface $element */
         $element = m::mock(Select::class);
-        $element->shouldReceive('getValueOptions')
+        $element->expects('getValueOptions')
             ->andReturn($options);
 
         $this->sut->setCurrentOption($element, $index);
@@ -1315,11 +1283,9 @@ final class FormHelperServiceTest extends MockeryTestCase
 
     public function testSetCurrentOptionWithCurrentOption(): void
     {
-        self::expectNotToPerformAssertions();
-
         $this->mockTransSrv
-            ->shouldReceive('translate')->with('current.option.suffix')->andReturn('(current)')
-            ->shouldReceive('translate')->with('baz')->andReturn('baz-translated');
+            ->expects('translate')->with('current.option.suffix')->andReturn('(current)')
+            ->shouldReceive('translate')->with('baz')->once()->andReturn('baz-translated');
 
         $index = 'bar';
 
@@ -1330,21 +1296,19 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         /** @var Select|\Mockery\MockInterface $element */
         $element = m::mock(Select::class);
-        $element->shouldReceive('getValueOptions')
+        $element->expects('getValueOptions')
             ->andReturn($options)
             ->shouldReceive('setValueOptions')
-            ->with(['foo' => 'bar', 'bar' => 'baz-translated (current)']);
+            ->with(['foo' => 'bar', 'bar' => 'baz-translated (current)'])->once();
 
         $this->sut->setCurrentOption($element, $index);
     }
 
     public function testSetCurrentOptionWithArrayOption(): void
     {
-        self::expectNotToPerformAssertions();
-
         $this->mockTransSrv
-            ->shouldReceive('translate')->with('current.option.suffix')->andReturn('(current)')
-            ->shouldReceive('translate')->with('foo')->andReturn('foo-translated');
+            ->expects('translate')->with('current.option.suffix')->andReturn('(current)')
+            ->shouldReceive('translate')->with('foo')->once()->andReturn('foo-translated');
 
         $index = 'index_a';
 
@@ -1355,7 +1319,7 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         /** @var Select|\Mockery\MockInterface $element */
         $element = m::mock(Select::class);
-        $element->shouldReceive('getValueOptions')
+        $element->expects('getValueOptions')
             ->andReturn($options)
             ->shouldReceive('setValueOptions')
             ->with([
@@ -1363,7 +1327,7 @@ final class FormHelperServiceTest extends MockeryTestCase
                     'label' => 'foo-translated (current)'
                 ],
                 'index_b' => 'bar'
-            ]);
+            ])->once();
 
         $this->sut->setCurrentOption($element, $index);
     }
@@ -1374,11 +1338,11 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
 
-        $sut->shouldReceive('createForm')
+        $sut->expects('createForm')
             ->with('MyForm')
             ->andReturn($form)
             ->shouldReceive('setFormActionFromRequest')
-            ->with($form, 'request');
+            ->with($form, 'request')->once();
 
         $this->assertEquals(
             $form,
@@ -1395,13 +1359,13 @@ final class FormHelperServiceTest extends MockeryTestCase
         $element = m::mock(ElementInterface::class);
         $filter = m::mock(InputFilter::class);
 
-        $form->shouldReceive('getInputFilter')->andReturn($filter);
+        $form->expects('getInputFilter')->andReturn($filter);
 
-        $filter->shouldReceive('get')->with('myelement')->andReturn($element);
+        $filter->expects('get')->with('myelement')->andReturn($element);
 
-        $element->shouldReceive('getValidatorChain')->andReturn(
+        $element->expects('getValidatorChain')->andReturn(
             m::mock(ValidatorChain::class)
-                ->shouldReceive('getValidators')
+                ->expects('getValidators')
                 ->andReturn(
                     [
                         ['instance' => $validator],
@@ -1422,13 +1386,13 @@ final class FormHelperServiceTest extends MockeryTestCase
         $element = m::mock(ElementInterface::class);
         $filter = m::mock(InputFilter::class);
 
-        $form->shouldReceive('getInputFilter')->andReturn($filter);
+        $form->expects('getInputFilter')->andReturn($filter);
 
-        $filter->shouldReceive('get')->with('myelement')->andReturn($element);
+        $filter->expects('get')->with('myelement')->andReturn($element);
 
-        $element->shouldReceive('getValidatorChain')->andReturn(
+        $element->expects('getValidatorChain')->andReturn(
             m::mock(ValidatorChain::class)
-                ->shouldReceive('getValidators')
+                ->expects('getValidators')
                 ->andReturn([])
                 ->getMock()
         );
@@ -1460,7 +1424,7 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->once()
             ->with('foo')
             ->andReturnSelf()
-            ->shouldReceive('getValidatorChain')
+            ->shouldReceive('getValidatorChain')->once()
             ->andReturn($mockValidatorChain);
 
         $mockValidatorChain->shouldReceive('attach')
@@ -1477,9 +1441,9 @@ final class FormHelperServiceTest extends MockeryTestCase
         $today = m::mock('\DateTime');
 
         // expectations
-        $field->shouldReceive('getValue')->andReturn('--');
-        $this->mockHlpDate->shouldReceive('getDateObject')->andReturn($today);
-        $field->shouldReceive('setValue')->with($today);
+        $field->expects('getValue')->andReturn('--');
+        $this->mockHlpDate->expects('getDateObject')->andReturn($today);
+        $field->expects('setValue')->with($today);
 
         $this->assertEquals($field, $this->sut->setDefaultDate($field));
     }
@@ -1490,7 +1454,7 @@ final class FormHelperServiceTest extends MockeryTestCase
         $field = m::mock(ElementInterface::class);
 
         // expectations
-        $field->shouldReceive('getValue')->andReturn('2015-04-09');
+        $field->expects('getValue')->andReturn('2015-04-09');
         $field->shouldReceive('setValue')->never();
 
         $this->assertEquals($field, $this->sut->setDefaultDate($field));

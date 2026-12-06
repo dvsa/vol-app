@@ -67,10 +67,10 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 
         $id = 1;
 
-        $this->applicationDataService->shouldReceive('getId')
+        $this->applicationDataService->shouldReceive('getId')->twice()
             ->andReturn($id)
             ->shouldReceive('fetchOperatingCentreData')
-            ->with($id)
+            ->with($id)->once()
             ->andReturn($mockData);
 
         $output = $this->sut->fetchListOptions($context, $useGroups);
@@ -103,10 +103,10 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 
         $id = 1;
 
-        $this->applicationDataService->shouldReceive('getId')
+        $this->applicationDataService->shouldReceive('getId')->twice()
             ->andReturn($id)
             ->shouldReceive('fetchOperatingCentreData')
-            ->with($id)
+            ->with($id)->once()
             ->andReturn($mockData);
 
         $this->sut->setOutputType(ApplicationOperatingCentre::OUTPUT_TYPE_PARTIAL);

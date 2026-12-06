@@ -47,7 +47,7 @@ final class InternalLicenceNumberLinkTest extends TestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'lva-licence',
                 [

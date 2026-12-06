@@ -52,7 +52,7 @@ final class BailOutListenerTest extends MockeryTestCase
 
         $e = m::mock(MvcEvent::class);
 
-        $e->shouldReceive('getParam')
+        $e->expects('getParam')
             ->with('exception')
             ->andReturn($ex);
 
@@ -62,15 +62,15 @@ final class BailOutListenerTest extends MockeryTestCase
     public function testOnDispatchError(): void
     {
         $ex = m::mock(BailOutException::class);
-        $ex->shouldReceive('getResponse')
+        $ex->expects('getResponse')
             ->andReturn('foo');
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('setResult')
+        $e->expects('setResult')
             ->with('foo')
             ->andReturn('Result');
 
-        $e->shouldReceive('getParam')
+        $e->expects('getParam')
             ->with('exception')
             ->andReturn($ex);
 

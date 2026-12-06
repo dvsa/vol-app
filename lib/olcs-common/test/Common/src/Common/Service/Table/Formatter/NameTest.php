@@ -111,7 +111,7 @@ final class NameTest extends MockeryTestCase
             ]
         ];
 
-        $this->dataHelper->shouldReceive('fetchNestedData')
+        $this->dataHelper->expects('fetchNestedData')
             ->with($data, 'foo->name')
             ->andReturn($data['foo']['name']);
 

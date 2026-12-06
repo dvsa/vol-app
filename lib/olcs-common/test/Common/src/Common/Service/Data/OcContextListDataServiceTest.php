@@ -60,7 +60,7 @@ final class OcContextListDataServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->applicationOperatingCentreDataService->shouldReceive('fetchListOptions')->andReturn($applicationOperatingCentres);
+        $this->applicationOperatingCentreDataService->expects('fetchListOptions')->andReturn($applicationOperatingCentres);
         $appOptions = $this->sut->fetchListOptions('application', $useGroups);
 
         $this->assertEquals($applicationOperatingCentres, $appOptions);
@@ -76,7 +76,7 @@ final class OcContextListDataServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->licenceOperatingCentreDataService->shouldReceive('fetchListOptions')->andReturn($licenceOperatingCentres);
+        $this->licenceOperatingCentreDataService->expects('fetchListOptions')->andReturn($licenceOperatingCentres);
         $lOptions = $this->sut->fetchListOptions('licence', $useGroups);
 
         $this->assertEquals($licenceOperatingCentres, $lOptions);

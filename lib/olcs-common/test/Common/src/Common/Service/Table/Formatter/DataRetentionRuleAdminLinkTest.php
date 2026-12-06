@@ -39,7 +39,7 @@ final class DataRetentionRuleAdminLinkTest extends TestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'admin-dashboard/admin-data-retention/rule-admin',
                 ['action' => 'edit', 'id' => 1]

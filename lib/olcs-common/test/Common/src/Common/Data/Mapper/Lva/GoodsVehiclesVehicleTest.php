@@ -42,7 +42,7 @@ final class GoodsVehiclesVehicleTest extends MockeryTestCase
 
         // Mock the VehicleDiscNo
         $mockVehicleDiscNo = m::mock(VehicleDiscNo::class);
-        $mockVehicleDiscNo->shouldReceive('format')
+        $mockVehicleDiscNo->expects('format')
             ->with([
                 'bar' => 'foo',
                 'version' => 1,

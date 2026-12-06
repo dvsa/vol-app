@@ -72,7 +72,7 @@ final class DisqualifyUrlTest extends MockeryTestCase
         $mockParams = m::mock(ParametersInterface::class);
         $mockParams->expects('toArray')->withNoArgs()->andReturn(['foo' => 'bar']);
 
-        $this->request->shouldReceive('getQuery')->withNoArgs()->andReturn($mockParams);
+        $this->request->expects('getQuery')->withNoArgs()->andReturn($mockParams);
 
         $this->router->expects('match')->with($this->request)->andReturn($this->mockRouteMatch);
 
@@ -88,7 +88,7 @@ final class DisqualifyUrlTest extends MockeryTestCase
 
         if ($expectedRoute !== null) {
             $this->urlHelper
-                ->shouldReceive('fromRoute')
+                ->expects('fromRoute')
                 ->with($expectedRoute, $expectedRouteParams, ['query' => ['foo' => 'bar']], true)
                 ->andReturn('the_url');
         }

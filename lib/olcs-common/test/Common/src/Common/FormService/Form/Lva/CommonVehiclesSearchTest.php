@@ -29,7 +29,7 @@ final class CommonVehiclesSearchTest extends MockeryTestCase
     {
         $mockForm = m::mock();
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\VehicleSearch', false)
             ->andReturn($mockForm);
 

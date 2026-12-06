@@ -122,39 +122,39 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
     public function testAlterFormChangesLabelsForDirectorVariationType(): void
     {
         $heading = 'selfserve-app-subSection-previous-history-criminal-conviction-hasConv';
-        $this->mockedForm->shouldReceive('get')->with('data')->andReturn(
+        $this->mockedForm->expects('get')->with('data')->andReturn(
             m::mock(Fieldset::class)
-                ->shouldReceive('get')
+                ->expects('get')
                 ->with('question')
                 ->andReturn(
                     m::mock(Radio::class)
-                        ->shouldReceive('setLabel')
+                        ->expects('setLabel')
                         ->with('')->getMock()
                 )->getMock()
-                ->shouldReceive('getLabel')
+                ->expects('getLabel')
                 ->andReturn($heading)
                 ->getMock()
-                ->shouldReceive('setLabel')->with($heading . '-' . RefData::ORG_TYPE_RC . "-dc")
-                ->shouldReceive('getAttribute')->with('class')->andReturn('')
-                ->shouldReceive('setAttribute')->with('class', ' five-eights')
+                ->expects('setLabel')->with($heading . '-' . RefData::ORG_TYPE_RC . "-dc")
+                ->shouldReceive('getAttribute')->with('class')->twice()->andReturn('')
+                ->shouldReceive('setAttribute')->with('class', ' five-eights')->once()
                 ->getMock()
                 ->shouldReceive('getAttribute')->with('class')->andReturn('')
                 ->shouldReceive('setAttribute')
-                ->with('class', ' director-change')
+                ->with('class', ' director-change')->once()
                 ->getMock()
         )->getMock();
-        $this->mockedForm->shouldReceive('get')
+        $this->mockedForm->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(Fieldset::class)
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('saveAndContinue')->andReturn(
-                        m::mock(Element::class)->shouldReceive('setLabel')
+                        m::mock(Element::class)->expects('setLabel')
                             ->with('Submit details')->getMock()
                     )->getMock()
             )->getMock();
 
-        $this->mockedForm->shouldReceive('remove')->with('convictionsConfirmation')
+        $this->mockedForm->expects('remove')->with('convictionsConfirmation')
             ->getMock();
 
         $this->formHelper

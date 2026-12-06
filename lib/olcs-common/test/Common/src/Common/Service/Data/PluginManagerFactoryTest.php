@@ -23,7 +23,7 @@ final class PluginManagerFactoryTest extends MockeryTestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn($config);
+        $mockSl->expects('get')->with('Config')->andReturn($config);
         $mockSl->shouldIgnoreMissing();
 
         $sut = new PluginManagerFactory();

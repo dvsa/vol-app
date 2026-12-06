@@ -40,7 +40,7 @@ final class SystemInfoMessageLinkTest extends TestCase
         $data['id'] = self::ID;
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'admin-dashboard/admin-system-info-message',
                 [

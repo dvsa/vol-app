@@ -55,12 +55,10 @@ final class LanguageListenerTest extends MockeryTestCase
 
     public function testOnRoute(): void
     {
-        self::expectNotToPerformAssertions();
-
         $request = m::mock();
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('getRequest')
+        $e->expects('getRequest')
             ->andReturn($request);
 
         $this->sut->onRoute($e);
@@ -69,12 +67,12 @@ final class LanguageListenerTest extends MockeryTestCase
     public function testOnRouteWithHttpRequest(): void
     {
         $request = m::mock(Request::class);
-        $request->shouldReceive('getQuery')
+        $request->expects('getQuery')
             ->with('lang')
             ->andReturn(null);
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('getRequest')
+        $e->expects('getRequest')
             ->andReturn($request);
 
         $this->languagePref->shouldReceive('getPreference')
@@ -91,12 +89,12 @@ final class LanguageListenerTest extends MockeryTestCase
     public function testOnRouteWithHttpRequestWithLang(): void
     {
         $request = m::mock(Request::class);
-        $request->shouldReceive('getQuery')
+        $request->expects('getQuery')
             ->with('lang')
             ->andReturn('cy');
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('getRequest')
+        $e->expects('getRequest')
             ->andReturn($request);
 
         $this->languagePref->shouldReceive('setPreference')
@@ -116,12 +114,12 @@ final class LanguageListenerTest extends MockeryTestCase
     public function testOnRouteWithHttpRequestWithLangWithException(): void
     {
         $request = m::mock(Request::class);
-        $request->shouldReceive('getQuery')
+        $request->expects('getQuery')
             ->with('lang')
             ->andReturn('cy');
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('getRequest')
+        $e->expects('getRequest')
             ->andReturn($request);
 
         $this->languagePref->shouldReceive('setPreference')

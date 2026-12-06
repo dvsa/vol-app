@@ -52,7 +52,7 @@ final class SystemInfoMessagesTest extends MockeryTestCase
             ->andReturn($data)
             //
             ->shouldReceive('isOk')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($isOk);
 
         $this->mockQuerySrv->shouldReceive('send')
