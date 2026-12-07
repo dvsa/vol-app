@@ -84,6 +84,8 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation->shouldReceive('getType->getId')
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);
 
+        $organisation->shouldReceive('getCompaniesHouseNumber')->twice()->andReturn('12345678', null);
+        $organisation->shouldReceive('unlinkPeopleFromCompaniesHouse')->once();
         $organisation->shouldReceive('setCompanyOrLlpNo')->once()->with(null);
         $organisation->shouldReceive('setContactDetails')->once()->with(null);
         $organisation->shouldReceive('setType')->once()

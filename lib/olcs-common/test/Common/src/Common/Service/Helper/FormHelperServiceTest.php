@@ -1535,4 +1535,67 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         $this->assertEquals(['b' => 'B', 'c' => 'C'], $select->getValueOptions());
     }
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpLockPersonFromCompaniesHouse')]
+    public function testLockPersonFromCompaniesHouse(bool $lockTitle, bool $lockBirthMonth): void
+    {
+        $this->mockTransSrv->shouldReceive('translate')->andReturnUsing(static fn($key) => $key);
+        $this->mockRenderer->shouldReceive('render')->andReturn('[locked]');
+
+        $fieldset = new Fieldset('data');
+        foreach (['forename', 'familyName', 'otherName'] as $name) {
+            $fieldset->add((new \Laminas\Form\Element\Text($name))->setLabel($name));
+        }
+        $fieldset->add((new Select('title'))->setLabel('title'));
+        $fieldset->add((new DateSelect('birthDate'))->setLabel('dob'));
+
+        $form = new \Laminas\Form\Form();
+        $form->add($fieldset);
+
+        $dataFilter = new InputFilter();
+        foreach (['title', 'forename', 'familyName', 'otherName', 'birthDate'] as $name) {
+            $dataFilter->add((new Input($name))->setRequired(true));
+        }
+        // As the real form declares it: a NotEmpty that only treats empty arrays as empty
+        $dataFilter->get('birthDate')->getValidatorChain()
+            ->attach(new \Laminas\Validator\NotEmpty(\Laminas\Validator\NotEmpty::EMPTY_ARRAY));
+        $dataFilter->get('birthDate')->setRequired(false);
+        $form->setInputFilter((new InputFilter())->add($dataFilter, 'data'));
+
+        $this->sut->lockPersonFromCompaniesHouse($form, $lockTitle, $lockBirthMonth);
+
+        foreach (['forename', 'familyName', 'otherName'] as $name) {
+            $this->assertSame('readonly', $fieldset->get($name)->getAttribute('readonly'));
+            $this->assertNull($fieldset->get($name)->getAttribute('disabled'));
+            $this->assertSame($name . '[locked]', $fieldset->get($name)->getLabel());
+            $this->assertFalse($dataFilter->get($name)->isRequired());
+        }
+
+        $this->assertSame($lockTitle ? 'disabled' : null, $fieldset->get('title')->getAttribute('disabled'));
+        $this->assertSame(!$lockTitle, $dataFilter->get('title')->isRequired());
+
+        /** @var DateSelect $birthDate */
+        $birthDate = $fieldset->get('birthDate');
+        $expected = $lockBirthMonth ? 'readonly' : null;
+        $this->assertSame($expected, $birthDate->getMonthElement()->getAttribute('readonly'));
+        $this->assertSame($expected, $birthDate->getYearElement()->getAttribute('readonly'));
+        $this->assertNull($birthDate->getDayElement()->getAttribute('readonly'));
+        $this->assertNull($birthDate->getDayElement()->getAttribute('disabled'));
+        $birthDateInput = $dataFilter->get('birthDate');
+        $this->assertTrue($birthDateInput->isRequired());
+        $this->assertFalse($birthDateInput->allowEmpty());
+
+        $birthDateInput->setValue(null);
+        $this->assertFalse($birthDateInput->isValid());
+        $birthDateInput->setValue('1985-03-14');
+        $this->assertTrue($birthDateInput->isValid());
+    }
+
+    public static function dpLockPersonFromCompaniesHouse(): array
+    {
+        return [
+            'everything Companies House gave' => [true, true],
+            'no title at Companies House' => [false, true],
+            'no date of birth at Companies House' => [true, false],
+        ];
+    }
 }

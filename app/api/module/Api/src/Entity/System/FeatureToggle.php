@@ -33,6 +33,7 @@ class FeatureToggle extends AbstractFeatureToggle
     public const CPMS_HYBRID_GATEWAY = 'cpms_hybrid_gateway';
     public const IDP = 'idp';
     public const KNOWLEDGE_EXPERIENCE = 'knowledge_experience';
+    public const COMPANIES_HOUSE_PEOPLE_IMPORT = 'companies_house_people_import';
 
     public static function create(/*string*/ $configName, /*string*/ $friendlyName, RefData $status)/*: FeatureToggle */
     {

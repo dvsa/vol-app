@@ -2,8 +2,11 @@
 
 namespace Dvsa\Olcs\Api\Domain\QueryHandler\Application;
 
+use Dvsa\Olcs\Api\Domain\CompaniesHousePeopleTrait;
 use Dvsa\Olcs\Api\Domain\QueryHandler\AbstractQueryHandler;
 use Dvsa\Olcs\Api\Domain\Repository;
+use Dvsa\Olcs\Api\Domain\ToggleAwareInterface;
+use Dvsa\Olcs\Api\Domain\ToggleAwareTrait;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Transfer\Query\QueryInterface;
 
@@ -12,8 +15,11 @@ use Dvsa\Olcs\Transfer\Query\QueryInterface;
  *
  * @author Mat Evans <mat.evans@valtech.co.uk>
  */
-class People extends AbstractQueryHandler
+class People extends AbstractQueryHandler implements ToggleAwareInterface
 {
+    use ToggleAwareTrait;
+    use CompaniesHousePeopleTrait;
+
     protected $repoServiceName = 'Application';
 
     protected $extraRepos = ['ApplicationOrganisationPerson', 'OrganisationPerson', 'Person', 'Licence'];
@@ -70,6 +76,8 @@ class People extends AbstractQueryHandler
                 'application-people' => $this->resultList($appOrgPersons, ['person', 'originalPerson']),
                 'hasMoreThanOneValidCurtailedOrSuspendedLicences' =>
                     is_array($licences) && count($licences) > 1,
+                'canImportFromCompaniesHouse' => $this->canImportFromCompaniesHouse($application),
+                'companiesHouseExplanationRequired' => $this->hasPeopleNotFromCompaniesHouse($application),
             ]
         );
     }

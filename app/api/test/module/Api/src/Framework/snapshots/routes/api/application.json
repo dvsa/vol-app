@@ -772,6 +772,42 @@
     },
     "withoutTrailingSlash": "api/application/single/people/update-completion/POST"
   },
+  "api/application/single/people/companies-house-details/PUT": {
+    "request": "PUT /api/application/101/people/companies-house-details/",
+    "matches": "api/application/single/people/companies-house-details/PUT",
+    "params": {
+      "controller": "Api\\Generic",
+      "dto": "Dvsa\\Olcs\\Transfer\\Command\\Application\\UpdatePeopleCompaniesHouseDetails",
+      "id": "101"
+    },
+    "withoutTrailingSlash": "api/application/single/people/companies-house-details/PUT"
+  },
+  "api/application/single/people/companies-house-comparison/GET": {
+    "request": "GET /api/application/101/people/companies-house-comparison/",
+    "query": {
+      "dto": "Dvsa\\Olcs\\Transfer\\Query\\Application\\CompaniesHousePeopleComparison"
+    },
+    "matches": "api/application/single/people/companies-house-comparison/GET",
+    "params": {
+      "controller": "Api\\Generic",
+      "dto": "Dvsa\\Olcs\\Transfer\\Query\\Application\\CompaniesHousePeopleComparison",
+      "id": "101"
+    },
+    "withoutTrailingSlash": "api/application/single/people/companies-house-comparison/GET"
+  },
+  "api/application/single/people/companies-house-officers/GET": {
+    "request": "GET /api/application/101/people/companies-house-officers/",
+    "query": {
+      "dto": "Dvsa\\Olcs\\Transfer\\Query\\Application\\CompaniesHouseOfficers"
+    },
+    "matches": "api/application/single/people/companies-house-officers/GET",
+    "params": {
+      "controller": "Api\\Generic",
+      "dto": "Dvsa\\Olcs\\Transfer\\Query\\Application\\CompaniesHouseOfficers",
+      "id": "101"
+    },
+    "withoutTrailingSlash": "api/application/single/people/companies-house-officers/GET"
+  },
   "api/application/single/update-completion/POST": {
     "request": "POST /api/application/101/update-completion/",
     "matches": "api/application/single/update-completion/POST",

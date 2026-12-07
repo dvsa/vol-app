@@ -102,6 +102,130 @@ final class ClientTest extends MockeryTestCase
         ], $this->sut->getCompanyProfile(self::COMPANY_NO, true));
     }
 
+    public function testGetActiveOfficersFollowsPagesAndDropsResigned(): void
+    {
+        $this->mockRequest
+            ->shouldReceive('setUri')->once()
+            ->with('BASE_URI/company/03127414/officers?items_per_page=100&start_index=0')->andReturnSelf()
+            ->shouldReceive('setUri')->once()
+            ->with('BASE_URI/company/03127414/officers?items_per_page=100&start_index=2')->andReturnSelf();
+
+        $firstPage = new Response();
+        $firstPage->setStatusCode(Response::STATUS_CODE_200);
+        $firstPage->setContent(
+            '{"total_results": 3, "items": [{"name":"Bob"}, {"name":"Gone", "resigned_on":"2020-01-01"}]}'
+        );
+
+        $secondPage = new Response();
+        $secondPage->setStatusCode(Response::STATUS_CODE_200);
+        $secondPage->setContent('{"total_results": 3, "items": [{"name":"Dave"}]}');
+
+        $this->mockHttpClient
+            ->shouldReceive('getRequest')->once()->andReturn($this->mockRequest)
+            ->shouldReceive('send')->twice()->andReturn($firstPage, $secondPage);
+
+        $this->assertSame(
+            [['name' => 'Bob'], ['name' => 'Dave']],
+            $this->sut->getActiveOfficers(self::COMPANY_NO)
+        );
+    }
+
+    public function testGetActiveOfficersStopsWhenAPageComesBackEmpty(): void
+    {
+        $this->mockRequest->shouldReceive('setUri')->twice()->andReturnSelf();
+
+        $firstPage = new Response();
+        $firstPage->setStatusCode(Response::STATUS_CODE_200);
+        $firstPage->setContent('{"total_results": 9, "items": [{"name":"Bob"}]}');
+
+        $emptyPage = new Response();
+        $emptyPage->setStatusCode(Response::STATUS_CODE_200);
+        $emptyPage->setContent('{"total_results": 9, "items": []}');
+
+        $this->mockHttpClient
+            ->shouldReceive('getRequest')->once()->andReturn($this->mockRequest)
+            ->shouldReceive('send')->twice()->andReturn($firstPage, $emptyPage);
+
+        $this->assertSame([['name' => 'Bob']], $this->sut->getActiveOfficers(self::COMPANY_NO));
+    }
+
+    public function testGetActiveOfficersEncodesTheCompanyNumber(): void
+    {
+        $this->mockRequest->shouldReceive('setUri')->once()
+            ->with('BASE_URI/company/OC%2F1%3F2/officers?items_per_page=100&start_index=0')->andReturnSelf();
+
+        $response = new Response();
+        $response->setStatusCode(Response::STATUS_CODE_200);
+        $response->setContent('{"total_results": 0, "items": []}');
+
+        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+
+        $this->assertSame([], $this->sut->getActiveOfficers('oc/1?2'));
+    }
+
+    public function testGetActiveOfficersSinglePage(): void
+    {
+        $this->mockRequest
+            ->shouldReceive('setUri')->once()
+            ->with('BASE_URI/company/03127414/officers?items_per_page=100&start_index=0')->andReturnSelf();
+
+        $response = new Response();
+        $response->setStatusCode(Response::STATUS_CODE_200);
+        $response->setContent('{"total_results": 1, "items": [{"name":"Bob"}]}');
+
+        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+
+        $this->assertSame([['name' => 'Bob']], $this->sut->getActiveOfficers(self::COMPANY_NO));
+    }
+
+    public function testGetOfficerAppointments(): void
+    {
+        $this->mockRequest
+            ->shouldReceive('setUri')->once()->with('BASE_URI/officers/abc_-123/appointments')->andReturnSelf();
+
+        $response = new Response();
+        $response->setStatusCode(Response::STATUS_CODE_200);
+        $response->setContent('{"items": [{"name_elements": {"title": "Mr"}}]}');
+
+        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+
+        $this->assertSame(
+            ['items' => [['name_elements' => ['title' => 'Mr']]]],
+            $this->sut->getOfficerAppointments('abc_-123')
+        );
+    }
+
+    public function testSearchDisqualifiedOfficers(): void
+    {
+        $this->mockRequest->shouldReceive('setUri')->once()
+            ->with('BASE_URI/search/disqualified-officers?q=Jordan+O%27Neil&items_per_page=100')->andReturnSelf();
+
+        $response = new Response();
+        $response->setStatusCode(Response::STATUS_CODE_200);
+        $response->setContent('{"items": [{"title": "Jordan O\'NEIL"}]}');
+
+        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+
+        $this->assertSame(
+            ['items' => [['title' => "Jordan O'NEIL"]]],
+            $this->sut->searchDisqualifiedOfficers("Jordan O'Neil")
+        );
+    }
+
+    public function testGetNaturalDisqualification(): void
+    {
+        $this->mockRequest->shouldReceive('setUri')->once()
+            ->with('BASE_URI/disqualified-officers/natural/abc_-123')->andReturnSelf();
+
+        $response = new Response();
+        $response->setStatusCode(Response::STATUS_CODE_200);
+        $response->setContent('{"surname": "SMITHSON"}');
+
+        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+
+        $this->assertSame(['surname' => 'SMITHSON'], $this->sut->getNaturalDisqualification('abc_-123'));
+    }
+
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetCompanyProfileErrorResponse')]
     public function testGetCompanyProfileErrorResponse(mixed $statusCode, mixed $content, mixed $errClass, mixed $errMsg): void
     {

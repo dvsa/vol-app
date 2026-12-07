@@ -16,6 +16,7 @@ use Laminas\I18n\Validator\PostCode as PostcodeValidator;
 use Laminas\InputFilter\Input;
 use Laminas\InputFilter\InputFilter;
 use Laminas\InputFilter\InputFilterInterface;
+use Laminas\Validator\NotEmpty;
 use Laminas\Validator\ValidatorChain;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\RendererInterface;
@@ -651,6 +652,45 @@ class FormHelperService
         }
 
         $element->setLabelAttributes($attributes);
+    }
+
+    /**
+     * The locked text boxes are read-only rather than disabled so that they are still posted and still read
+     * out by screen readers
+     *
+     * @param Form $form           Lva\Person form
+     * @param bool $lockTitle      False when Companies House gave no title, so one can be chosen
+     * @param bool $lockBirthMonth False when Companies House gave no date of birth
+     */
+    public function lockPersonFromCompaniesHouse(Form $form, bool $lockTitle, bool $lockBirthMonth): void
+    {
+        $fieldset = $form->get('data');
+        $inputFilter = $form->getInputFilter()->get('data');
+
+        foreach (['forename', 'familyName', 'otherName'] as $field) {
+            $element = $fieldset->get($field);
+            $this->lockElement($element, 'people.companies-house.locked');
+            $element->setAttribute('readonly', 'readonly');
+            $inputFilter->get($field)->setRequired(false);
+        }
+
+        if ($lockTitle) {
+            $this->lockElement($fieldset->get('title'), 'people.companies-house.locked');
+            $this->disableElement($form, 'data->title');
+        }
+
+        if ($lockBirthMonth) {
+            /** @var DateSelect $birthDate */
+            $birthDate = $fieldset->get('birthDate');
+            $this->lockElement($birthDate, 'people.companies-house.birth-date.locked');
+            $birthDate->getMonthElement()->setAttribute('readonly', 'readonly');
+            $birthDate->getYearElement()->setAttribute('readonly', 'readonly');
+        }
+
+        // The form's own NotEmpty only looks at arrays, so on its own it lets a missing day through as no date
+        $birthDateInput = $inputFilter->get('birthDate');
+        $birthDateInput->setRequired(true)->setAllowEmpty(false)->setContinueIfEmpty(false);
+        $birthDateInput->getValidatorChain()->attach(new NotEmpty());
     }
 
     /**

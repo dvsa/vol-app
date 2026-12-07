@@ -22,6 +22,11 @@ class Disqualify
     #[Form\Options(['label' => 'form.disqualify.name'])]
     public $name = null;
 
+    #[Form\Attributes(['id' => 'checkCompaniesHouse', 'data-module' => 'govuk-button', 'type' => 'submit', 'class' => 'govuk-button govuk-button--secondary'])]
+    #[Form\Options(['label' => 'form.disqualify.check-companies-house'])]
+    #[Form\Type('\Common\Form\Elements\InputFilters\ActionButton')]
+    public $checkCompaniesHouse = null;
+
     #[Form\Attributes(['id' => 'isDisqualified'])]
     #[Form\Options(['checked_value' => 'Y', 'unchecked_value' => 'N', 'label' => 'form.disqualify.is-disqualified', 'short-label' => 'form.disqualify.is-disqualified'])]
     #[Form\Type('OlcsCheckbox')]

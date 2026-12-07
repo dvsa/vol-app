@@ -13,6 +13,8 @@ use Laminas\Http\Client as HttpClient;
 class Client
 {
     public const WAIT_SEC_BETWEEN_REQUESTS = 0.5;   //  half second
+    public const OFFICERS_PER_PAGE = 100;
+    public const DISQUALIFIED_SEARCH_PER_PAGE = 100;
 
     public const ERR_KEY_COMPANY_PROFILE_NOT_FOUND = 'company-profile-not-found';
 
@@ -146,6 +148,46 @@ class Client
     public function getOfficers($companyNumber)
     {
         return $this->getData('/company/' . strtoupper($companyNumber) . '/officers');
+    }
+
+    public function getActiveOfficers(string $companyNumber): array
+    {
+        $path = '/company/' . rawurlencode(strtoupper($companyNumber))
+            . '/officers?items_per_page=' . self::OFFICERS_PER_PAGE;
+        $officers = [];
+        $startIndex = 0;
+
+        do {
+            $page = $this->getData($path . '&start_index=' . $startIndex);
+            $items = $page['items'] ?? [];
+            $officers = array_merge($officers, $items);
+            $startIndex += count($items);
+        } while ($items !== [] && $startIndex < ($page['total_results'] ?? 0));
+
+        return array_values(
+            array_filter(
+                $officers,
+                fn($officer) => empty($officer['resigned_on'])
+            )
+        );
+    }
+
+    public function getOfficerAppointments(string $officerId): array
+    {
+        return $this->getData('/officers/' . rawurlencode($officerId) . '/appointments');
+    }
+
+    public function searchDisqualifiedOfficers(string $name): array
+    {
+        return $this->getData(
+            '/search/disqualified-officers?'
+            . http_build_query(['q' => $name, 'items_per_page' => self::DISQUALIFIED_SEARCH_PER_PAGE])
+        );
+    }
+
+    public function getNaturalDisqualification(string $officerId): array
+    {
+        return $this->getData('/disqualified-officers/natural/' . rawurlencode($officerId));
     }
 
     /**

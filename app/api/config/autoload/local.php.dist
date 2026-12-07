@@ -84,6 +84,13 @@ return [
     'client' => [
       'baseuri' => "https://api.companieshouse.gov.uk/",
     ],
+    // Lookups a person waits for (the People import and the caseworker checks). Leave the key empty to
+    // share the key above; a key of its own keeps these lookups out of the batch compare job's rate limit.
+    'interactive' => [
+      'auth' => [
+        'username' => '',
+      ],
+    ],
   ],
   'message_queue' => [
     'CompanyProfile_URL' => "",

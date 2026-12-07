@@ -2,15 +2,20 @@
 
 namespace Common\Controller\Lva;
 
+use Common\Controller\Interfaces\ToggleAwareInterface;
+use Common\FeatureToggle;
 use Common\Form\Form;
 use Common\FormService\FormServiceManager;
 use Common\RefData;
+use Common\Service\Cqrs\Exception as CqrsException;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Helper\GuidanceHelperService;
 use Common\Service\Lva\VariationLvaService;
 use Common\Service\Script\ScriptFactory;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
+use Dvsa\Olcs\Transfer\Query as TransferQry;
+use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use LmcRbacMvc\Service\AuthorizationService;
 
@@ -20,9 +25,15 @@ use LmcRbacMvc\Service\AuthorizationService;
  * @author Nick Payne <nick.payne@valtech.co.uk>
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-abstract class AbstractPeopleController extends AbstractController
+abstract class AbstractPeopleController extends AbstractController implements ToggleAwareInterface
 {
     use Traits\CrudTableTrait;
+
+    protected $toggleConfig = [
+        'default' => [],
+        'import' => [FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT],
+        'compare' => [FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT],
+    ];
 
     /**
      * Needed by the Crud Table Trait
@@ -112,28 +123,94 @@ abstract class AbstractPeopleController extends AbstractController
 
         $this->lvaAdapter->alterFormForOrganisation($form, $table);
 
+        $this->forgetCompaniesHouseOfficer($request);
+
+        $canImport = $this->canImportFromCompaniesHouse();
+
+        if ($this->canCompareWithCompaniesHouse()) {
+            $this->addCompareLink($table);
+        } else {
+            $table->removeColumn('companiesHouse');
+        }
+
+        if ($canImport) {
+            $table->addAction(
+                'import',
+                [
+                    'label' => 'lva-people-import.action',
+                    'class' => 'govuk-button govuk-button--secondary',
+                ]
+            );
+            $table->setSetting('collapseAt', 2);
+            $form->get('companiesHouse')->get('details')->setValue(
+                $adapter->getApplication()['peopleCompaniesHouseDetails'] ?? null
+            );
+        } else {
+            $this->formHelper->remove($form, 'companiesHouse');
+        }
+
         if ($request->isPost()) {
             $postData = (array)$request->getPost();
             $form->setData($postData);
             if ($form->isValid()) {
+                $details = $form->getData()['companiesHouse']['details'] ?? null;
+
+                if ($canImport && !$this->saveCompaniesHouseDetails($details)) {
+                    $this->flashMessengerHelper->addCurrentUnknownError();
+
+                    return $this->renderPeopleIndex($form);
+                }
+
                 $crudAction = $this->getCrudAction([$postData['table']]);
 
                 if ($crudAction !== null) {
-                    return $this->handleCrudAction($crudAction);
+                    return $this->handleCrudAction($crudAction, ['add', 'import']);
                 }
 
                 $this->updateCompletion();
+
+                if ($canImport && (string) $details === '' && $this->isCompaniesHouseExplanationRequired()) {
+                    $form->get('companiesHouse')->get('details')->setMessages(
+                        ['lva-people-companies-house.details.required']
+                    );
+
+                    return $this->renderPeopleIndex($form);
+                }
 
                 return $this->completeSection('people');
             }
         }
 
+        return $this->renderPeopleIndex($form);
+    }
+
+    private function renderPeopleIndex(\Laminas\Form\Form $form)
+    {
         $this->scriptFactory->loadFiles(['lva-crud-delta', 'more-actions']);
 
         $variables = [
             'title' => $this->getPageTitle($this->lvaAdapter->getOrganisationType()),
         ];
         return $this->render('people', $form, $variables);
+    }
+
+    /**
+     * The comparison only reads, so it is a link: a table action would post the form and save it first
+     */
+    private function addCompareLink(\Common\Service\Table\TableBuilder $table): void
+    {
+        $crud = $table->getSetting('crud', []);
+        $crud['links']['compare'] = [
+            'label' => 'lva-people-compare.action',
+            'class' => 'govuk-button govuk-button--secondary',
+            'route' => [
+                'route' => $this->getBaseRoute() . '/action',
+                'params' => ['action' => 'compare'],
+                'reuse' => true,
+            ],
+            'keepForReadOnly' => true,
+        ];
+        $table->setSetting('crud', $crud);
     }
 
     /**
@@ -461,17 +538,28 @@ abstract class AbstractPeopleController extends AbstractController
         /** @var \Laminas\Http\Request $request */
         $request = $this->getRequest();
 
+        $officerId = $mode === 'add' ? $this->getRequestedCompaniesHouseOfficerId() : null;
+        $personData = $mode === 'edit' ? $adapter->getPersonData((int) $this->params('child_id')) : null;
+        $locked = [];
+
+        if ($officerId !== null) {
+            $locked = $this->getCompaniesHouseOfficerFormData($officerId);
+
+            if ($locked === null) {
+                return $this->backToImportWithError();
+            }
+        } elseif ($personData && !empty($personData['person']['companiesHouseOfficerId'])) {
+            $locked = $this->lockedPersonFormData($personData['person']);
+        }
+
         $data = [];
         if ($request->isPost()) {
-            $data = (array)$request->getPost();
-        } elseif ($mode === 'edit') {
-            $personId = (int) $this->params('child_id');
-            $personData = $adapter->getPersonData($personId);
-
-            if ($personData) {
-                $data['data'] = $personData['person'];
-                $data['data']['position'] = $personData['position'];
-            }
+            $data = $this->applyLockedPersonData((array)$request->getPost(), $locked);
+        } elseif ($officerId !== null) {
+            $data = ['data' => $locked];
+        } elseif ($personData) {
+            $data['data'] = $personData['person'];
+            $data['data']['position'] = $personData['position'];
         }
 
         /** @var \Common\Form\Form $form */
@@ -482,10 +570,18 @@ abstract class AbstractPeopleController extends AbstractController
 
         $adapter->alterAddOrEditFormForOrganisation($form);
 
+        if ($locked !== []) {
+            $this->lockPersonForm($form, $mode, $locked);
+        }
+
         $form->setData($data);
 
         if ($request->isPost() && $form->isValid()) {
             $data = $this->formatCrudDataForSave($form->getData());
+
+            if ($officerId !== null) {
+                return $this->addCompaniesHouseOfficer($officerId, $data);
+            }
 
             $this->savePerson($data);
             $this->postSaveCommands();
@@ -494,6 +590,266 @@ abstract class AbstractPeopleController extends AbstractController
         }
 
         return $this->render($mode . '_people', $form);
+    }
+
+    public function importAction()
+    {
+        /* @var $adapter Adapters\AbstractPeopleAdapter */
+        $adapter = $this->lvaAdapter;
+        $adapter->loadPeopleData($this->lva, $this->getIdentifier());
+
+        if (!$this->canImportFromCompaniesHouse()) {
+            return $this->redirectWithoutPermission();
+        }
+
+        $officers = $this->companiesHouseQuery(
+            TransferQry\Application\CompaniesHouseOfficers::create(['id' => $this->getIdentifier()])
+        );
+
+        if ($officers === null) {
+            $this->flashMessengerHelper->addErrorMessage('lva-people-import.unavailable');
+
+            return $this->redirect()->toRoute($this->getBaseRoute(), [], [], true);
+        }
+
+        foreach ($officers as $key => $officer) {
+            $officers[$key]['addUrl'] = empty($officer['officerId'])
+                ? null
+                : $this->url()->fromRoute(
+                    $this->getBaseRoute() . '/action',
+                    ['action' => 'add'],
+                    ['query' => ['officer' => $officer['officerId']]],
+                    true
+                );
+        }
+
+        return $this->render(
+            'import_people',
+            null,
+            [
+                'sectionText' => 'lva-people-import.intro',
+                'table' => $adapter->createImportTable($officers),
+            ]
+        );
+    }
+
+    public function compareAction()
+    {
+        /* @var $adapter Adapters\AbstractPeopleAdapter */
+        $adapter = $this->lvaAdapter;
+        $adapter->loadPeopleData($this->lva, $this->getIdentifier());
+
+        if (!$this->canCompareWithCompaniesHouse()) {
+            return $this->redirectWithoutPermission();
+        }
+
+        $rows = $this->companiesHouseQuery(
+            TransferQry\Application\CompaniesHousePeopleComparison::create(['id' => $this->getIdentifier()])
+        );
+
+        if ($rows === null) {
+            $this->flashMessengerHelper->addErrorMessage('lva-people-compare.unavailable');
+
+            return $this->redirect()->toRoute($this->getBaseRoute(), [], [], true);
+        }
+
+        return $this->render(
+            'compare_people',
+            null,
+            [
+                'sectionText' => 'lva-people-compare.intro',
+                'quotedTextLabel' => 'lva-people-compare.explanation',
+                'quotedText' => $adapter->getApplication()['peopleCompaniesHouseDetails'] ?? null,
+                'table' => $adapter->createCompareTable($rows),
+            ]
+        );
+    }
+
+    /**
+     * @return array|null The rows, or null when the API or Companies House could not answer
+     */
+    private function companiesHouseQuery(QueryInterface $query): ?array
+    {
+        try {
+            $response = $this->handleQuery($query);
+        } catch (CqrsException) {
+            return null;
+        }
+
+        return $response->isOk() ? ($response->getResult()['result'] ?? []) : null;
+    }
+
+    private function saveCompaniesHouseDetails(?string $details): bool
+    {
+        $saved = $this->lvaAdapter->getApplication()['peopleCompaniesHouseDetails'] ?? null;
+
+        if ((string) $details === (string) $saved) {
+            return true;
+        }
+
+        return $this->handleCommand(
+            TransferCmd\Application\UpdatePeopleCompaniesHouseDetails::create(
+                ['id' => $this->getIdentifier(), 'details' => $details]
+            )
+        )->isOk();
+    }
+
+    private function canImportFromCompaniesHouse(): bool
+    {
+        return $this->isCompaniesHouseImportAvailable() && $this->lvaAdapter->canModify();
+    }
+
+    private function canCompareWithCompaniesHouse(): bool
+    {
+        return $this->location === self::LOC_INTERNAL && $this->isCompaniesHouseImportAvailable();
+    }
+
+    private function isCompaniesHouseImportAvailable(): bool
+    {
+        return $this->lva === self::LVA_APP
+            && ($this->lvaAdapter->getApplication()['canImportFromCompaniesHouse'] ?? false) === true;
+    }
+
+    private function isCompaniesHouseExplanationRequired(): bool
+    {
+        return ($this->lvaAdapter->getApplication()['companiesHouseExplanationRequired'] ?? false) === true;
+    }
+
+    /**
+     * Cancelling a pre-filled add form returns here with the officer still in the query string, and table
+     * actions carry the query string on, so without this the next "add" would be pre-filled with that officer
+     */
+    private function forgetCompaniesHouseOfficer(\Laminas\Http\Request $request): void
+    {
+        $query = $request->getQuery();
+
+        if ($query->offsetExists('officer')) {
+            $query->offsetUnset('officer');
+        }
+    }
+
+    private function getRequestedCompaniesHouseOfficerId(): ?string
+    {
+        $officerId = $this->params()->fromQuery('officer');
+
+        return is_string($officerId)
+            && preg_match('/^[A-Za-z0-9_-]{1,64}$/', $officerId) === 1
+            && $this->canImportFromCompaniesHouse()
+            ? $officerId
+            : null;
+    }
+
+    /**
+     * @return array|null The person form values Companies House provides, or null if the officer cannot be read
+     */
+    private function getCompaniesHouseOfficerFormData(string $officerId): ?array
+    {
+        $officer = $this->companiesHouseQuery(
+            TransferQry\Application\CompaniesHouseOfficers::create(
+                ['id' => $this->getIdentifier(), 'officer' => $officerId]
+            )
+        )[0] ?? null;
+
+        if ($officer === null) {
+            return null;
+        }
+
+        return [
+            'title' => $officer['title'],
+            'forename' => $officer['forename'],
+            'familyName' => $officer['familyName'],
+            'otherName' => $officer['otherName'],
+            'birthDate' => [
+                'day' => null,
+                'month' => $officer['birthMonth'] === null ? null : sprintf('%02d', $officer['birthMonth']),
+                'year' => $officer['birthYear'],
+            ],
+        ];
+    }
+
+    private function lockedPersonFormData(array $person): array
+    {
+        $birthDate = empty($person['birthDate']) ? null : new \DateTimeImmutable($person['birthDate']);
+
+        return [
+            'title' => $person['title']['id'] ?? null,
+            'forename' => $person['forename'],
+            'familyName' => $person['familyName'],
+            'otherName' => $person['otherName'] ?? null,
+            'birthDate' => [
+                'day' => $birthDate?->format('d'),
+                'month' => $birthDate?->format('m'),
+                'year' => $birthDate?->format('Y'),
+            ],
+        ];
+    }
+
+    private function applyLockedPersonData(array $post, array $locked): array
+    {
+        if ($locked === []) {
+            return $post;
+        }
+
+        $posted = $post['data'] ?? [];
+
+        $post['data'] = array_merge(
+            $posted,
+            [
+                'title' => $locked['title'] ?? ($posted['title'] ?? null),
+                'forename' => $locked['forename'],
+                'familyName' => $locked['familyName'],
+                'otherName' => $locked['otherName'],
+                'birthDate' => [
+                    'day' => $posted['birthDate']['day'] ?? null,
+                    'month' => $locked['birthDate']['month'] ?? ($posted['birthDate']['month'] ?? null),
+                    'year' => $locked['birthDate']['year'] ?? ($posted['birthDate']['year'] ?? null),
+                ],
+            ]
+        );
+
+        return $post;
+    }
+
+    private function lockPersonForm(\Laminas\Form\Form $form, string $mode, array $locked): void
+    {
+        $this->formHelper->lockPersonFromCompaniesHouse(
+            $form,
+            $mode === 'edit' || !empty($locked['title']),
+            !empty($locked['birthDate']['month'])
+        );
+
+        if ($mode === 'add') {
+            $form->get('form-actions')->remove('addAnother');
+        }
+
+        $form->get('data')->get('birthDate')->setOption('label-suffix', '');
+
+        $this->guidanceHelper->append('lva-people-import.locked.' . $mode);
+    }
+
+    private function addCompaniesHouseOfficer(string $officerId, array $data)
+    {
+        $response = $this->handleCommand(
+            TransferCmd\Application\CreatePeople::create(
+                ['id' => $this->getIdentifier(), 'companiesHouseOfficer' => $officerId] + $data
+            )
+        );
+
+        if (!$response->isOk()) {
+            return $this->backToImportWithError();
+        }
+
+        $this->postSaveCommands();
+        $this->flashMessengerHelper->addSuccessMessage('section.add.' . $this->section);
+
+        return $this->redirect()->toRoute($this->getBaseRoute() . '/action', ['action' => 'import'], [], true);
+    }
+
+    private function backToImportWithError()
+    {
+        $this->flashMessengerHelper->addErrorMessage('lva-people-import.save-failed');
+
+        return $this->redirect()->toRoute($this->getBaseRoute() . '/action', ['action' => 'import'], [], true);
     }
 
     /**
@@ -555,7 +911,7 @@ abstract class AbstractPeopleController extends AbstractController
     {
         $this->addErrorMessage('cannot-perform-action');
         return $this->redirect()->toRouteAjax(
-            null,
+            $this->getBaseRoute(),
             [$this->getIdentifierIndex() => $this->getIdentifier()]
         );
     }

@@ -1150,4 +1150,63 @@ final class OrganisationEntityTest extends EntityTester
 
         return $operatorAdminOrgUser;
     }
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpCompaniesHouseNumber')]
+    public function testGetCompaniesHouseNumber(string $type, ?string $companyNumber, ?string $expected): void
+    {
+        $organisation = new Entity();
+        $organisation->setType(new \Dvsa\Olcs\Api\Entity\System\RefData($type));
+        $organisation->setCompanyOrLlpNo($companyNumber);
+
+        $this->assertSame($expected, $organisation->getCompaniesHouseNumber());
+    }
+
+    public static function dpCompaniesHouseNumber(): array
+    {
+        return [
+            'limited company' => [Entity::ORG_TYPE_REGISTERED_COMPANY, ' 12345678 ', '12345678'],
+            'short number is padded' => [Entity::ORG_TYPE_REGISTERED_COMPANY, '3127414', '03127414'],
+            'llp' => [Entity::ORG_TYPE_LLP, 'OC123456', 'OC123456'],
+            'no number' => [Entity::ORG_TYPE_REGISTERED_COMPANY, null, null],
+            'blank number' => [Entity::ORG_TYPE_LLP, '  ', null],
+            'sole trader' => [Entity::ORG_TYPE_SOLE_TRADER, '12345678', null],
+            'partnership' => [Entity::ORG_TYPE_PARTNERSHIP, '12345678', null],
+            'lower case' => [Entity::ORG_TYPE_LLP, 'oc123456', 'OC123456'],
+            'not a company number' => [Entity::ORG_TYPE_REGISTERED_COMPANY, '12/45?78', null],
+            'too long' => [Entity::ORG_TYPE_REGISTERED_COMPANY, '123456789', null],
+        ];
+    }
+
+    public function testUnlinkPeopleFromCompaniesHouse(): void
+    {
+        $organisationPerson = new \Dvsa\Olcs\Api\Entity\Person\Person();
+        $organisationPerson->setCompaniesHouseOfficerId('aB1_cD2-e');
+        $applicationPerson = new \Dvsa\Olcs\Api\Entity\Person\Person();
+        $applicationPerson->setCompaniesHouseOfficerId('Zy9_xW8-v');
+
+        $organisation = new Entity();
+        $link = new \Dvsa\Olcs\Api\Entity\Organisation\OrganisationPerson();
+        $link->setPerson($organisationPerson);
+        $organisation->setOrganisationPersons(new ArrayCollection([$link]));
+
+        $licence = new LicenceEntity($organisation, new \Dvsa\Olcs\Api\Entity\System\RefData());
+        $application = new ApplicationEntity($licence, new \Dvsa\Olcs\Api\Entity\System\RefData(), 1);
+        $application->setApplicationOrganisationPersons(
+            new ArrayCollection(
+                [
+                    new \Dvsa\Olcs\Api\Entity\Application\ApplicationOrganisationPerson(
+                        $application,
+                        $organisation,
+                        $applicationPerson
+                    ),
+                ]
+            )
+        );
+        $licence->setApplications(new ArrayCollection([$application]));
+        $organisation->setLicences(new ArrayCollection([$licence]));
+
+        $organisation->unlinkPeopleFromCompaniesHouse();
+
+        $this->assertFalse($organisationPerson->isFromCompaniesHouse());
+        $this->assertFalse($applicationPerson->isFromCompaniesHouse());
+    }
 }

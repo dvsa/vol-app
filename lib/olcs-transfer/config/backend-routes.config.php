@@ -574,6 +574,30 @@ $routes = [
                                             ),
                                         ]
                                     ),
+                                    'companies-house-details' => RouteConfig::getRouteConfig(
+                                        'companies-house-details',
+                                        [
+                                            'PUT' => CommandConfig::getPutConfig(
+                                                Command\Application\UpdatePeopleCompaniesHouseDetails::class
+                                            ),
+                                        ]
+                                    ),
+                                    'companies-house-comparison' => RouteConfig::getRouteConfig(
+                                        'companies-house-comparison',
+                                        [
+                                            'GET' => QueryConfig::getConfig(
+                                                Query\Application\CompaniesHousePeopleComparison::class
+                                            ),
+                                        ]
+                                    ),
+                                    'companies-house-officers' => RouteConfig::getRouteConfig(
+                                        'companies-house-officers',
+                                        [
+                                            'GET' => QueryConfig::getConfig(
+                                                Query\Application\CompaniesHouseOfficers::class
+                                            ),
+                                        ]
+                                    ),
                                 ]
                             ),
                             'update-completion' => RouteConfig::getRouteConfig(
