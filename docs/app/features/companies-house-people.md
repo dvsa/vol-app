@@ -83,6 +83,23 @@ the key exists, as a missing entry stops the API starting), then add the `intera
 placeholder to `config.global.php`. Adding one person costs about eight Companies House requests.
 :::
 
+## Releasing
+
+1. **olcs-etl first.** The API maps the two new columns, so they must exist before the new code runs. On
+   its own the database change does nothing to the code already running: the columns are nullable and the
+   last in their tables, and the toggle is seeded inactive.
+2. **vol-app with the toggle off.** Nothing changes for users, with one exception: someone without
+   permission who reaches the People add or delete address is now sent back to the People page, where
+   before they got an error.
+3. **Switch the toggle on** in the internal admin's feature toggle screen. The API reads the toggle on
+   every request, so the People pages change at once. The sites cache a toggle's state for ten minutes
+   (`cqrs_cache_medium_ttl`). Only _Check Companies House_ on the Disqualify form uses that cache, so the
+   button can take up to ten minutes to appear.
+
+Switching the toggle off again hides the import, the explanation box, the _Source_ column and the
+comparison. People already imported stay linked and locked: to change their details they are removed and
+added by hand.
+
 ## Data model (olcs-etl, `9.9.0`)
 
 - `application.people_companies_house_details` and `person.companies_house_officer_id`, with their `_hist`

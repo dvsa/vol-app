@@ -8,7 +8,6 @@ use Common\Controller\Interfaces\ToggleAwareInterface;
 use Common\Controller\Lva\AbstractController;
 use Common\Controller\Lva\AbstractPeopleController;
 use Common\Controller\Lva\Adapters\AbstractPeopleAdapter;
-use Common\FeatureToggle;
 use Common\FormService\FormServiceManager;
 use Common\RefData;
 use Common\Service\Cqrs\Exception as CqrsException;
@@ -108,17 +107,13 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->sut->shouldReceive('getIdentifier')->andReturn(self::APPLICATION_ID);
     }
 
-    public function testImportAndCompareNeedTheFeatureToggle(): void
+    /**
+     * The sites cache a toggle's state for ten minutes. Gating these actions on it left the Import button
+     * leading to "not found" until the cache expired, so they follow the API's answer instead
+     */
+    public function testImportAndCompareAreNotGatedOnTheCachedToggleState(): void
     {
-        $this->assertInstanceOf(ToggleAwareInterface::class, $this->sut);
-        $this->assertSame(
-            [
-                'default' => [],
-                'import' => [FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT],
-                'compare' => [FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT],
-            ],
-            (new \ReflectionProperty(AbstractPeopleController::class, 'toggleConfig'))->getValue($this->sut)
-        );
+        $this->assertNotInstanceOf(ToggleAwareInterface::class, $this->sut);
     }
 
     public function testImportActionListsOfficers(): void

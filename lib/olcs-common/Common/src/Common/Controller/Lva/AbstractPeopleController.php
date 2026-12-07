@@ -2,8 +2,6 @@
 
 namespace Common\Controller\Lva;
 
-use Common\Controller\Interfaces\ToggleAwareInterface;
-use Common\FeatureToggle;
 use Common\Form\Form;
 use Common\FormService\FormServiceManager;
 use Common\RefData;
@@ -25,15 +23,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  * @author Nick Payne <nick.payne@valtech.co.uk>
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-abstract class AbstractPeopleController extends AbstractController implements ToggleAwareInterface
+abstract class AbstractPeopleController extends AbstractController
 {
     use Traits\CrudTableTrait;
-
-    protected $toggleConfig = [
-        'default' => [],
-        'import' => [FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT],
-        'compare' => [FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT],
-    ];
 
     /**
      * Needed by the Crud Table Trait
@@ -704,6 +696,10 @@ abstract class AbstractPeopleController extends AbstractController implements To
         return $this->location === self::LOC_INTERNAL && $this->isCompaniesHouseImportAvailable();
     }
 
+    /**
+     * Asks the API, never the toggle itself: the sites cache a toggle's state for ten minutes, and gating
+     * the import and compare actions on that cache left their buttons leading to "not found" until it expired
+     */
     private function isCompaniesHouseImportAvailable(): bool
     {
         return $this->lva === self::LVA_APP
