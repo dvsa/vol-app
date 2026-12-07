@@ -25,18 +25,26 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [aws_cloudwatch_event_rule.document_uploaded](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
+| [aws_cloudwatch_event_rule.classification_outcome](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
+| [aws_cloudwatch_event_rule.document_scan_result](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
+| [aws_cloudwatch_event_rule.document_scanned_clean](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
 | [aws_cloudwatch_event_rule.financial_document_analysed](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
 | [aws_cloudwatch_event_rule.financial_evidence_submitted](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
 | [aws_cloudwatch_event_target.analyse_financial_document](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target) | resource |
 | [aws_cloudwatch_event_target.classification](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target) | resource |
+| [aws_cloudwatch_event_target.classification_outcome_log](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target) | resource |
+| [aws_cloudwatch_event_target.document_scan_result_log](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target) | resource |
 | [aws_cloudwatch_event_target.store_document_analysis_result](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target) | resource |
 | [aws_cloudwatch_log_group.ai_analysis_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
 | [aws_cloudwatch_log_group.analyse_financial_document_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
 | [aws_cloudwatch_log_group.classification_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
 | [aws_cloudwatch_log_group.classify_document](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
+| [aws_cloudwatch_log_group.document_triggers](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
 | [aws_cloudwatch_log_group.extract_s3_json_field](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
 | [aws_cloudwatch_log_group.extraction_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
+| [aws_cloudwatch_log_metric_filter.documents_skipped](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_metric_filter) | resource |
+| [aws_cloudwatch_log_metric_filter.documents_triggered](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_metric_filter) | resource |
+| [aws_cloudwatch_log_resource_policy.document_triggers](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_resource_policy) | resource |
 | [aws_iam_role.ai_analysis_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role) | resource |
 | [aws_iam_role.analyse_financial_document_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role) | resource |
 | [aws_iam_role.classification_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role) | resource |
@@ -78,6 +86,7 @@ No modules.
 | [aws_iam_policy_document.analyse_financial_document_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.classification_sm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.classify_document_lambda](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.document_triggers_log_delivery](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.eventbridge_assume_role](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.eventbridge_invoke_analyse_financial_document](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.eventbridge_invoke_classification](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
@@ -102,7 +111,7 @@ No modules.
 | <a name="input_classification_max_pages"></a> [classification\_max\_pages](#input\_classification\_max\_pages) | Maximum total page count for a document to be sent to BDA extraction. | `number` | `100` | no |
 | <a name="input_classification_model_id"></a> [classification\_model\_id](#input\_classification\_model\_id) | Bedrock foundation model ID for document classification. Combined with bedrock\_region\_prefix to form the cross-region inference profile ID. | `string` | `"anthropic.claude-haiku-4-5-20251001-v1:0"` | no |
 | <a name="input_documents_bucket_name"></a> [documents\_bucket\_name](#input\_documents\_bucket\_name) | Name of the pre-existing S3 bucket that receives document uploads (e.g. the sabredav bucket managed in vol-terraform). | `string` | n/a | yes |
-| <a name="input_documents_key_prefix"></a> [documents\_key\_prefix](#input\_documents\_key\_prefix) | S3 key prefix used as the EventBridge filter. Only Object Created events whose key starts with this prefix will start the Classification SM. The SM itself further narrows to the current year/month dynamically at runtime. | `string` | `"migration/olcs/documents/Application/Financial_Evidence_Digital/"` | no |
+| <a name="input_documents_key_prefix"></a> [documents\_key\_prefix](#input\_documents\_key\_prefix) | S3 key prefix used as the EventBridge filter. Only GuardDuty clean scan result events for objects whose key starts with this prefix will start the Classification SM. The SM itself further narrows to the current year/month dynamically at runtime. | `string` | `"migration/olcs/documents/Application/Financial_Evidence_Digital/"` | no |
 | <a name="input_environment"></a> [environment](#input\_environment) | Deployment environment (dev, int, prep, prod) | `string` | n/a | yes |
 | <a name="input_extraction_classifications"></a> [extraction\_classifications](#input\_extraction\_classifications) | Classification labels that are eligible for BDA extraction. | `list(string)` | <pre>[<br/>  "BANK_STATEMENT",<br/>  "TRANSACTION_REPORT"<br/>]</pre> | no |
 | <a name="input_lambda_memory_size"></a> [lambda\_memory\_size](#input\_lambda\_memory\_size) | Memory in MB for the classify-document Lambda. 512 MB gives headroom for base64-encoding a multi-MB PDF in memory. | `number` | `512` | no |
@@ -123,7 +132,9 @@ No modules.
 | <a name="output_classification_sm_arn"></a> [classification\_sm\_arn](#output\_classification\_sm\_arn) | ARN of the Classification Step Functions state machine |
 | <a name="output_classification_sm_name"></a> [classification\_sm\_name](#output\_classification\_sm\_name) | Name of the Classification Step Functions state machine |
 | <a name="output_classify_document_lambda_arn"></a> [classify\_document\_lambda\_arn](#output\_classify\_document\_lambda\_arn) | ARN of the classify-document Lambda |
-| <a name="output_documents_key_prefix"></a> [documents\_key\_prefix](#output\_documents\_key\_prefix) | The S3 key prefix the EventBridge rule watches. Needed as the S3 bucket contains many different directories which are redundant to IDP. Useful for confirming the active filter without reading Terraform state. |
+| <a name="output_document_triggers_log_group_name"></a> [document\_triggers\_log\_group\_name](#output\_document\_triggers\_log\_group\_name) | Name of the CloudWatch log group recording GuardDuty scan results and Classification SM outcomes for IDP documents. The DocumentsTriggered and DocumentsSkipped metrics are derived from it. |
+| <a name="output_document_triggers_metric_namespace"></a> [document\_triggers\_metric\_namespace](#output\_document\_triggers\_metric\_namespace) | CloudWatch metric namespace holding the DocumentsTriggered and DocumentsSkipped metrics. |
+| <a name="output_documents_key_prefix"></a> [documents\_key\_prefix](#output\_documents\_key\_prefix) | The S3 key prefix the GuardDuty scan result EventBridge rules watch. Needed as the S3 bucket contains many different directories which are redundant to IDP. Useful for confirming the active filter without reading Terraform state. |
 | <a name="output_extract_s3_json_field_lambda_arn"></a> [extract\_s3\_json\_field\_lambda\_arn](#output\_extract\_s3\_json\_field\_lambda\_arn) | ARN of the extract-s3-json-field Lambda |
 | <a name="output_extraction_sm_arn"></a> [extraction\_sm\_arn](#output\_extraction\_sm\_arn) | ARN of the Extraction Step Functions state machine |
 | <a name="output_extraction_sm_name"></a> [extraction\_sm\_name](#output\_extraction\_sm\_name) | Name of the Extraction Step Functions state machine |

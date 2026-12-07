@@ -109,57 +109,45 @@ resource "aws_sfn_state_machine" "classification" {
 }
 
 # ============================================================
-# EventBridge — Trigger Classification SM on document upload
+# EventBridge — Trigger Classification SM once GuardDuty has
+# scanned a document clean
 #
-# S3 document bucket (sabredav) lives within vol-terraform
-# S3 fires an "Object Created" event for every upload to the
-# documents bucket. The input transformer reshapes the S3 event
-# into the payload shape the Classification SM expects:
-#   { bucket, key, object: { size, versionId }, config }
-#
-# Classification only runs when both conditions are met:
-# 1. EventBridge rule: The object key matches the configured prefix (var.documents_key_prefix).
-# 2. The Step Function (classification.asl.json): verifies the uploaded object is in the current
-#    year/month using JSONata $now(). Objects outside the current year/month are skipped,
-#    so no Terraform changes are needed when the date rolls over.
-#
-# Future migration step — GuardDuty seam:
-#   When GuardDuty is added, replace this rule with a GuardDuty
-#   NO_THREATS_FOUND rule and route through MoveCleanDocument first.
-#
+# GuardDuty (configured in vol-terraform) publishes a scan result
+# event per object. Delivery is at-least-once; the SM skips
+# objects that are already classified.
 # ============================================================
-resource "aws_cloudwatch_event_rule" "document_uploaded" {
-  name        = "${local.name_prefix}-document-uploaded"
-  description = "Trigger Classification SM for Financial Evidence Digital uploads (current year/month narrowed in the SM)"
+resource "aws_cloudwatch_event_rule" "document_scanned_clean" {
+  name        = "${local.name_prefix}-document-scanned-clean"
+  description = "Trigger Classification SM for Financial Evidence Digital uploads GuardDuty has scanned clean (current year/month narrowed in the SM)"
 
   event_pattern = jsonencode({
-    source      = ["aws.s3"]
-    detail-type = ["Object Created"]
+    source      = ["aws.guardduty"]
+    detail-type = ["GuardDuty Malware Protection Object Scan Result"]
     detail = {
-      bucket = {
-        name = [var.documents_bucket_name]
+      s3ObjectDetails = {
+        bucketName = [var.documents_bucket_name]
+        objectKey  = [{ prefix = var.documents_key_prefix }]
       }
-      object = {
-        key = [{ prefix = var.documents_key_prefix }]
+      scanResultDetails = {
+        scanResultStatus = ["NO_THREATS_FOUND"]
       }
     }
   })
 }
 
 resource "aws_cloudwatch_event_target" "classification" {
-  rule     = aws_cloudwatch_event_rule.document_uploaded.name
+  rule     = aws_cloudwatch_event_rule.document_scanned_clean.name
   arn      = aws_sfn_state_machine.classification.arn
   role_arn = aws_iam_role.eventbridge_invoke_classification.arn
 
   input_transformer {
     input_paths = {
-      bucket     = "$.detail.bucket.name"
-      key        = "$.detail.object.key"
-      size       = "$.detail.object.size"
-      version_id = "$.detail.object.version-id"
+      bucket     = "$.detail.s3ObjectDetails.bucketName"
+      key        = "$.detail.s3ObjectDetails.objectKey"
+      version_id = "$.detail.s3ObjectDetails.versionId"
     }
 
-    input_template = "{\"bucket\":\"<bucket>\",\"key\":\"<key>\",\"object\":{\"size\":<size>,\"versionId\":\"<version_id>\"},\"config\":{\"outputBucket\":\"${aws_s3_bucket.idp_output.bucket}\",\"bedrockProjectArn\":\"${awscc_bedrock_data_automation_project.idp.project_arn}\",\"bedrockProfileArn\":\"${local.bda_profile_arn}\",\"bedrockProjectStage\":\"${var.bda_project_stage}\"}}"
+    input_template = "{\"bucket\":\"<bucket>\",\"key\":\"<key>\",\"object\":{\"versionId\":\"<version_id>\"},\"config\":{\"outputBucket\":\"${aws_s3_bucket.idp_output.bucket}\",\"bedrockProjectArn\":\"${awscc_bedrock_data_automation_project.idp.project_arn}\",\"bedrockProfileArn\":\"${local.bda_profile_arn}\",\"bedrockProjectStage\":\"${var.bda_project_stage}\"}}"
   }
 }
 
@@ -428,9 +416,15 @@ resource "aws_cloudwatch_event_rule" "financial_evidence_submitted" {
   name        = "${local.name_prefix}-financial-evidence-submitted"
   description = "Trigger AnalyseFinancialDocument orchestrator SM when vol.api submits a financial evidence document for IDP analysis"
 
+  # dev and int share the default bus; the bucket scopes this to one environment.
   event_pattern = jsonencode({
     source      = ["vol.api"]
     detail-type = ["FinancialEvidenceDocumentSubmitted"]
+    detail = {
+      document = {
+        bucket = [var.documents_bucket_name]
+      }
+    }
   })
 }
 
@@ -450,15 +444,22 @@ locals {
   # Batch ARNs follow the naming conventions established by the service module.
   store_result_batch_queue_arn   = "arn:aws:batch:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:job-queue/vol-app-${var.environment}-idp-events"
   store_result_batch_job_def_arn = "arn:aws:batch:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:job-definition/vol-app-${var.environment}-idp-store-document-analysis-result"
+
+  # Trailing colon prevents prefix matches on similarly named state machines.
+  analyse_financial_document_execution_arn_prefix = "arn:aws:states:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:execution:${aws_sfn_state_machine.analyse_financial_document.name}:"
 }
 
 resource "aws_cloudwatch_event_rule" "financial_document_analysed" {
   name        = "${local.name_prefix}-financial-document-analysed"
   description = "Trigger idp-store-document-analysis-result Batch job when the orchestrator SM completes financial document analysis"
 
+  # Scoped to this environment's orchestrator (shared bus).
   event_pattern = jsonencode({
     source      = ["custom.documentProcessing"]
     detail-type = ["DocumentProcessing-FinancialDocumentAnalysed"]
+    detail = {
+      execution_arn = [{ prefix = local.analyse_financial_document_execution_arn_prefix }]
+    }
   })
 }
 
