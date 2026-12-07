@@ -90,8 +90,7 @@ placeholder to `config.global.php`. Adding one person costs about eight Companie
 - Both columns are the last in their table. `patches/dataset/testdata/post-testdata.sql` inserts into
   `application` by position, and the anonymisation reloads `person` by position, so a column anywhere else
   breaks them.
-- The `companies_house_people_import` toggle, seeded inactive, and the translation keys (English only: Welsh
-  falls back to English until translated rows are added).
+- The `companies_house_people_import` toggle, seeded inactive, and the translation keys in English and Welsh.
 - Rolling the schema changesets back drops the columns but leaves the history triggers referring to them.
   Redeploy the previous trigger files as part of any rollback.
 
@@ -105,8 +104,8 @@ register.
 
 - **Full date of birth** — ask Companies House whether DVSA can receive it under Companies Act 2006 s.1110F.
 - **Second API key** — see the warning above.
-- **Welsh** — the new text needs translating.
-- **Wording** — the English text has not been reviewed by content designers.
+- **Wording** — the English text has not been reviewed by content designers, and the Welsh was drafted with it
+  and has not been checked by a Welsh translator.
 
 ## Technical reference
 
