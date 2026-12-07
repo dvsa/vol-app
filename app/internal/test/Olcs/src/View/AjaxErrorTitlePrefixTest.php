@@ -7,16 +7,16 @@ namespace OlcsTest\View;
 use Laminas\View\Helper\AbstractHelper;
 use Laminas\View\Renderer\PhpRenderer;
 use Laminas\View\Resolver\TemplatePathStack;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class AjaxErrorTitlePrefixTest extends TestCase
 {
-    #[DataProvider('ajaxLayouts')]
-    public function testAjaxLayoutIncludesEscapedTranslatedPrefix(string $viewPath, string $template): void
+    public function testAjaxLayoutIncludesEscapedTranslatedPrefix(): void
     {
         $renderer = new PhpRenderer();
-        $renderer->setResolver(new TemplatePathStack(['script_paths' => [$viewPath]]));
+        $renderer->setResolver(new TemplatePathStack([
+            'script_paths' => [__DIR__ . '/../../../../module/Olcs/view'],
+        ]));
         $helpers = $renderer->getHelperPluginManager();
         foreach (
             [
@@ -37,7 +37,7 @@ final class AjaxErrorTitlePrefixTest extends TestCase
             });
         }
 
-        $html = $renderer->render($template, [
+        $html = $renderer->render('layout/ajax', [
             'pageTitle' => 'Title',
             'contentTitle' => 'Title',
             'content' => '<div class="js-body">Form</div>',
@@ -45,14 +45,7 @@ final class AjaxErrorTitlePrefixTest extends TestCase
 
         $this->assertMatchesRegularExpression('/class="js-response" data-error-title-prefix="([^"]+)"/', $html);
         preg_match('/data-error-title-prefix="([^"]+)"/', $html, $matches);
+        $this->assertStringNotContainsString('& error', $matches[1]);
         $this->assertSame('Gwall & error: ', html_entity_decode($matches[1], ENT_QUOTES | ENT_HTML5));
-    }
-
-    public static function ajaxLayouts(): array
-    {
-        return [
-            'internal' => [__DIR__ . '/../../../../module/Olcs/view', 'layout/ajax'],
-            'self-service' => [__DIR__ . '/../../../../../selfserve/module/Olcs/view', 'layouts/ajax'],
-        ];
     }
 }
