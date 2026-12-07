@@ -147,6 +147,24 @@ final class CompaniesHousePeopleComparisonTest extends QueryHandlerTestCase
         $this->assertSame(['1950-03-09', '1980-06-02'], array_column($result, 'applicationBirthDate'));
     }
 
+    public function testAnImportedPersonIsFlaggedWhenTheRegistersMonthOfBirthHasChanged(): void
+    {
+        $query = $this->expectApplication(Organisation::ORG_TYPE_REGISTERED_COMPANY, '12345678');
+
+        $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPeople')->andReturn(
+            [$this->officer('id-imported', 'SMITHSON, Jordan Lee', 'Jordan Lee', 'SMITHSON', 4, 1985)]
+        );
+
+        $imported = $this->person(1, 'Jordan Lee', 'Smithson', '1985-03-14');
+        $imported->setCompaniesHouseOfficerId('id-imported');
+        $this->expectPeople([$imported]);
+
+        $this->assertSame(
+            [CompaniesHousePeopleComparison::RESULT_BIRTH_DATE_DIFFERS],
+            array_column($this->sut->handleQuery($query)['result'], 'result')
+        );
+    }
+
     public function testNothingIsLookedUpWithoutACompany(): void
     {
         $query = $this->expectApplication(Organisation::ORG_TYPE_PARTNERSHIP, '12345678');

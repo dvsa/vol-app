@@ -92,7 +92,13 @@ final class UpdateBusinessType extends AbstractCommandHandler implements AuthAwa
 
             $this->handleSideEffect(ChangeBusinessTypeCmd::create($data));
         } else {
+            $companiesHouseNumber = $organisation->getCompaniesHouseNumber();
             $organisation->setType($this->getRepo()->getRefdataReference($command->getBusinessType()));
+
+            if ($companiesHouseNumber !== $organisation->getCompaniesHouseNumber()) {
+                $organisation->unlinkPeopleFromCompaniesHouse();
+            }
+
             $this->getRepo()->save($organisation);
         }
 

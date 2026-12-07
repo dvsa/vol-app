@@ -218,6 +218,69 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
         $this->assertEquals('Organisation created successfully', $result->getMessages()[0]);
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpCompanyNumbers')]
+    public function testPeopleAreUnlinkedFromCompaniesHouseWhenTheCompanyNumberChanges(
+        string $companyNumber,
+        int $timesUnlinked
+    ): void {
+        $data = [
+            'businessType' => OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY,
+            'name' => 'name',
+            'natureOfBusiness' => [self::NATURE_OF_BUSINESS],
+            'companyNumber' => $companyNumber,
+            'firstName' => null,
+            'lastName' => null,
+            'isIrfo' => 'N',
+            'address' => [
+                'id' => 1,
+                'version' => 2,
+                'addressLine1' => 'al1',
+                'addressLine2' => 'al2',
+                'addressLine3' => 'al3',
+                'addressLine4' => 'al4',
+                'postcode' => 'pc'
+            ],
+            'id' => 1,
+            'version' => 2
+        ];
+
+        $command = UpdateCmd::create($data);
+
+        $address = $data['address'];
+        $address['countryCode'] = null;
+        $address['town'] = null;
+        $address['contactType'] = AddressEntity::CONTACT_TYPE_REGISTERED_ADDRESS;
+
+        $this->expectedSideEffect(SaveAddressCmd::class, $address, new Result());
+
+        /** @var m\MockInterface|OrganisationEntity $mockOrganisation */
+        $mockOrganisation = m::mock(OrganisationEntity::class)->makePartial();
+        $mockOrganisation->setId(1);
+        $mockOrganisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
+        $mockOrganisation->setCompanyOrLlpNo('12345678');
+        $mockOrganisation->shouldReceive('unlinkPeopleFromCompaniesHouse')->times($timesUnlinked);
+
+        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+            ->with($command, Query::HYDRATE_OBJECT, 2)
+            ->andReturn($mockOrganisation)
+            ->once()
+            ->shouldReceive('save')
+            ->with($mockOrganisation)
+            ->once();
+
+        $this->expectedOrganisationCacheClearSideEffect(1);
+
+        $this->sut->handleCommand($command);
+
+        $this->assertSame($companyNumber, $mockOrganisation->getCompanyOrLlpNo());
+    }
+
+    public static function dpCompanyNumbers(): \Iterator
+    {
+        yield 'changed' => ['87654321', 1];
+        yield 'unchanged' => ['12345678', 0];
+    }
+
     public function testHandleCommandUpdatePartnershipOrOther(): void
     {
         $data = [

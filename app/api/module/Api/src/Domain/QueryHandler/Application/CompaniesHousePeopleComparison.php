@@ -95,7 +95,7 @@ class CompaniesHousePeopleComparison extends AbstractQueryHandler implements Tog
             return self::RESULT_NOT_ON_APPLICATION;
         }
 
-        return $person->isFromCompaniesHouse() || $this->birthMonthMatches($person, $officer)
+        return $this->birthMonthMatches($person, $officer)
             ? self::RESULT_MATCH
             : self::RESULT_BIRTH_DATE_DIFFERS;
     }

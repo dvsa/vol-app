@@ -200,6 +200,10 @@ class Organisation extends AbstractOrganisation implements ContextProviderInterf
             : null;
     }
 
+    /**
+     * Anything that changes the business type or company number must call this when getCompaniesHouseNumber()
+     * changes: imported people are only known to match the company they were imported from
+     */
     public function unlinkPeopleFromCompaniesHouse(): void
     {
         foreach ($this->getOrganisationPersons() as $organisationPerson) {

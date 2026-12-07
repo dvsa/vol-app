@@ -152,17 +152,10 @@ class Client
 
     public function getActiveOfficers(string $companyNumber): array
     {
-        $path = '/company/' . rawurlencode(strtoupper($companyNumber))
-            . '/officers?items_per_page=' . self::OFFICERS_PER_PAGE;
-        $officers = [];
-        $startIndex = 0;
-
-        do {
-            $page = $this->getData($path . '&start_index=' . $startIndex);
-            $items = $page['items'] ?? [];
-            $officers = array_merge($officers, $items);
-            $startIndex += count($items);
-        } while ($items !== [] && $startIndex < ($page['total_results'] ?? 0));
+        $officers = $this->getAllItems(
+            '/company/' . rawurlencode(strtoupper($companyNumber))
+            . '/officers?items_per_page=' . self::OFFICERS_PER_PAGE
+        );
 
         return array_values(
             array_filter(
@@ -179,7 +172,7 @@ class Client
 
     public function searchDisqualifiedOfficers(string $name): array
     {
-        return $this->getData(
+        return $this->getAllItems(
             '/search/disqualified-officers?'
             . http_build_query(['q' => $name, 'items_per_page' => self::DISQUALIFIED_SEARCH_PER_PAGE])
         );
@@ -188,6 +181,19 @@ class Client
     public function getNaturalDisqualification(string $officerId): array
     {
         return $this->getData('/disqualified-officers/natural/' . rawurlencode($officerId));
+    }
+
+    private function getAllItems(string $path): array
+    {
+        $items = [];
+
+        do {
+            $page = $this->getData($path . '&start_index=' . count($items));
+            $pageItems = $page['items'] ?? [];
+            $items = array_merge($items, $pageItems);
+        } while ($pageItems !== [] && count($items) < ($page['total_results'] ?? 0));
+
+        return $items;
     }
 
     /**

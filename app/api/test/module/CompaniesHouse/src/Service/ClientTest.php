@@ -195,19 +195,28 @@ final class ClientTest extends MockeryTestCase
         );
     }
 
-    public function testSearchDisqualifiedOfficers(): void
+    public function testSearchDisqualifiedOfficersFollowsPages(): void
     {
-        $this->mockRequest->shouldReceive('setUri')->once()
-            ->with('BASE_URI/search/disqualified-officers?q=Jordan+O%27Neil&items_per_page=100')->andReturnSelf();
+        $uri = 'BASE_URI/search/disqualified-officers?q=Jordan+O%27Neil&items_per_page=100&start_index=';
 
-        $response = new Response();
-        $response->setStatusCode(Response::STATUS_CODE_200);
-        $response->setContent('{"items": [{"title": "Jordan O\'NEIL"}]}');
+        $this->mockRequest
+            ->shouldReceive('setUri')->once()->with($uri . '0')->andReturnSelf()
+            ->shouldReceive('setUri')->once()->with($uri . '1')->andReturnSelf();
 
-        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+        $firstPage = new Response();
+        $firstPage->setStatusCode(Response::STATUS_CODE_200);
+        $firstPage->setContent('{"total_results": 2, "items": [{"title": "Jordan O\'NEIL"}]}');
+
+        $secondPage = new Response();
+        $secondPage->setStatusCode(Response::STATUS_CODE_200);
+        $secondPage->setContent('{"total_results": 2, "items": [{"title": "Jordan Lee O\'NEIL"}]}');
+
+        $this->mockHttpClient
+            ->shouldReceive('getRequest')->once()->andReturn($this->mockRequest)
+            ->shouldReceive('send')->twice()->andReturn($firstPage, $secondPage);
 
         $this->assertSame(
-            ['items' => [['title' => "Jordan O'NEIL"]]],
+            [['title' => "Jordan O'NEIL"], ['title' => "Jordan Lee O'NEIL"]],
             $this->sut->searchDisqualifiedOfficers("Jordan O'Neil")
         );
     }

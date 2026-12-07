@@ -45,7 +45,7 @@ page behaves as it did before.
 | The lock                             | `Person::updatePerson()` and `Person::setOtherName()` leave an imported person's names and title alone and only accept a new day of birth in the same month and year. The forms show the locked fields with a padlock.                                        |
 | Explanation required                 | Until it is submitted, an application that could import its people must explain anyone who was not imported: the People page will not continue and the section stays incomplete (`UpdatePeopleStatus`). Applications already submitted are left as they were. |
 | When a person stops being "imported" | If the organisation's company number or business type changes, its people are unlinked (`Organisation::unlinkPeopleFromCompaniesHouse()`): they were only known to match the old company.                                                                     |
-| Matching for the comparison          | By officer id for imported people; otherwise by surname and first forename, preferring the same month and year of birth.                                                                                                                                      |
+| Matching for the comparison          | By officer id for imported people; otherwise by surname and first forename, preferring the same month and year of birth. Either way, a different month or year of birth is shown as date of birth differs.                                                    |
 
 :::warning People already on the organisation
 A new application from an existing operator starts with the people already on the organisation. They have
@@ -60,8 +60,8 @@ no officer id, so the operator is asked to explain them or to remove and import 
 - **A company that does not exist** returns an empty officer list, not an error, so the import list says
   there are no current directors and suggests checking the company number.
 - **Disqualifications cannot be reached from a company's officers.** The lookup searches the register by
-  name, keeps results whose first forename, surname and month and year of birth match, and reads up to five
-  records. A match is a prompt for the caseworker, not proof.
+  name, reads every page of the results, keeps those whose first forename, surname and month and year of
+  birth match, and reads up to five records. A match is a prompt for the caseworker, not proof.
 - **Some disqualification records return HTTP 500 every time** (about one in five when sampled in December
   2026). Those are still reported as possible matches, without dates, so that a disqualified person is
   never reported as not found.
@@ -118,7 +118,7 @@ register.
   `module/Api/src/Domain/QueryHandler/Person/CompaniesHouseDisqualifications.php`
 - `module/Api/src/Domain/CommandHandler/Application/{CreatePeople,UpdatePeople,UpdatePeopleCompaniesHouseDetails}.php`,
   `ApplicationCompletion/UpdatePeopleStatus.php`, `Licence/SaveBusinessDetails.php`,
-  `Organisation/ChangeBusinessType.php`
+  `Organisation/{ChangeBusinessType,UpdateBusinessType}.php`, `Operator/SaveOperator.php`
 - `module/Api/src/Entity/Person/Person.php`, `Entity/Organisation/Organisation.php`
 - `module/Api/src/Service/Submission/Sections/People.php`
 

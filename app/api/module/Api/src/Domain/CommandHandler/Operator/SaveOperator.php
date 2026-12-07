@@ -134,6 +134,8 @@ final class SaveOperator extends AbstractCommandHandler implements Transactioned
 
         $cpid = $this->getRepo()->getRefdataReference($command->getCpid());
 
+        $companiesHouseNumber = $organisation->getCompaniesHouseNumber();
+
         if ($this->updatingBusinessType($organisation, $businessType)) {
             $data = [
                 'id' => $organisation->getId(),
@@ -156,6 +158,11 @@ final class SaveOperator extends AbstractCommandHandler implements Transactioned
             $cpid,
             $command->getAllowEmail()
         );
+
+        if ($companiesHouseNumber !== $organisation->getCompaniesHouseNumber()) {
+            $organisation->unlinkPeopleFromCompaniesHouse();
+        }
+
         return $organisation;
     }
 

@@ -20,10 +20,9 @@ class DisqualificationLookup
      */
     public function find(string $forename, string $familyName, ?\DateTimeInterface $birthDate): array
     {
-        $results = $this->client->searchDisqualifiedOfficers(trim($forename . ' ' . $familyName));
         $matches = [];
 
-        foreach ($results['items'] ?? [] as $item) {
+        foreach ($this->client->searchDisqualifiedOfficers(trim($forename . ' ' . $familyName)) as $item) {
             $officerId = $this->officerId($item);
 
             if (

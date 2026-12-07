@@ -54,13 +54,11 @@ final class DisqualificationLookupTest extends MockeryTestCase
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->with('Jordan Lee Smithson')->once()->andReturn(
             [
-                'items' => [
-                    $this->item('Jordan SMITHSON', '1985-04-14T00:00:00', 'wrong-month'),
-                    $this->item('Jordana SMITHSON', '1985-03-14T00:00:00', 'wrong-forename'),
-                    $this->item('Jordan Lee SMITHSON-JONES', '1985-03-14T00:00:00', 'wrong-surname'),
-                    ['title' => 'JORDAN SMITHSON LIMITED', 'links' => ['self' => '/disqualified-officers/corporate/x']],
-                    $this->item('Jordan Lee SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e'),
-                ],
+                $this->item('Jordan SMITHSON', '1985-04-14T00:00:00', 'wrong-month'),
+                $this->item('Jordana SMITHSON', '1985-03-14T00:00:00', 'wrong-forename'),
+                $this->item('Jordan Lee SMITHSON-JONES', '1985-03-14T00:00:00', 'wrong-surname'),
+                ['title' => 'JORDAN SMITHSON LIMITED', 'links' => ['self' => '/disqualified-officers/corporate/x']],
+                $this->item('Jordan Lee SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e'),
             ]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->with('aB1_cD2-e')->once()->andReturn(self::RECORD);
@@ -98,7 +96,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
     public function testFullDateOfBirthMatchIsFlagged(): void
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => [$this->item('Jordan Lee SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]]
+            [$this->item('Jordan Lee SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->andReturn(self::RECORD);
 
@@ -110,7 +108,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
     public function testNameAloneIsUsedWithoutADateOfBirth(): void
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => [$this->item('Jordan Lee SMITHSON', '1970-01-01T00:00:00', 'aB1_cD2-e')]]
+            [$this->item('Jordan Lee SMITHSON', '1970-01-01T00:00:00', 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->once()->andReturn(self::RECORD);
 
@@ -123,7 +121,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
         unset($record['date_of_birth']);
 
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => [$this->item('Jordan SMITHSON', null, 'aB1_cD2-e')]]
+            [$this->item('Jordan SMITHSON', null, 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->once()->andReturn($record);
 
@@ -136,7 +134,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
     public function testNamesWithAccentsMatchWhateverTheirCase(): void
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => [$this->item('José  GONZÁLEZ', '1985-03-14T00:00:00', 'aB1_cD2-e')]]
+            [$this->item('José  GONZÁLEZ', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->once()->andReturn(self::RECORD);
 
@@ -146,7 +144,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
     public function testARecordCompaniesHouseWillNotReturnIsStillAMatch(): void
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => [$this->item('Jordan  Lee SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]]
+            [$this->item('Jordan  Lee SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')
             ->andThrow(new ServiceException('Error response (500) Unable to process the request.'));
@@ -171,7 +169,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
     public function testNoMoreThanFiveRecordsAreFetched(): void
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => array_fill(0, 8, $this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e'))]
+            array_fill(0, 8, $this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e'))
         );
         $this->client->shouldReceive('getNaturalDisqualification')->times(5)->andReturn(self::RECORD);
 
@@ -184,7 +182,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
     public function testExactlyFiveMatchesAreNotReportedAsMore(): void
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => array_fill(0, 5, $this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e'))]
+            array_fill(0, 5, $this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e'))
         );
         $this->client->shouldReceive('getNaturalDisqualification')->times(5)->andReturn(self::RECORD);
 
@@ -193,7 +191,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testNoResults(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(['total_results' => 0]);
+        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn([]);
         $this->client->shouldReceive('getNaturalDisqualification')->never();
 
         $this->assertSame(['matches' => [], 'more' => false], $this->sut->find('Jordan', 'Smithson', null));
@@ -202,7 +200,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
     public function testBlankNamesNeverMatch(): void
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]]
+            [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->never();
 
@@ -215,7 +213,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
         unset($record['disqualifications'][0]['disqualified_until']);
 
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]]
+            [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->andReturn($record);
 
@@ -237,7 +235,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
     public function testTheRateLimitIsNotMistakenForAMissingRecord(): void
     {
         $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
-            ['items' => [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]]
+            [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->andThrow(new RateLimitException('slow down'));
 
