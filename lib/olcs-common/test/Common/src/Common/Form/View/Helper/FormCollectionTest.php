@@ -7,6 +7,7 @@ namespace CommonTest\Form\View\Helper;
 use Common\Form\Elements\Types\FileUploadList;
 use Common\Form\Elements\Types\FileUploadListItem;
 use Common\Form\Elements\Types\Address;
+use Common\Form\Elements\Types\CompanyNumber;
 use Common\Form\Elements\Types\HoursPerWeek;
 use Common\Form\Elements\Types\PostcodeSearch;
 use Common\Form\Elements\Types\RadioHorizontal;
@@ -305,6 +306,39 @@ final class FormCollectionTest extends MockeryTestCase
         $this->assertStringStartsWith('<div class="validation-wrapper">', $markup);
         $this->assertStringContainsString('id="postcode-error"', $markup);
         $this->assertStringContainsString('aria-describedby="postcode-error"', $markup);
+    }
+
+    public function testCompanyNumberInputDescribesItsHint(): void
+    {
+        $element = new CompanyNumber('companyNumber');
+        $element->setLabel('Company number');
+        $input = $element->get('company_number');
+        $input->setAttribute('id', 'company-number-input');
+        $element->prepareElement(new Form());
+
+        $viewHelper = $this->prepareViewHelper(true);
+        $view = $viewHelper->getView();
+        $view->getHelperPluginManager()->setService(
+            'form_plain_text',
+            (new \Common\Form\View\Helper\FormPlainText())->setView($view)
+        );
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $viewHelper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($viewHelper($element, true));
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(
+            'company-number-hint',
+            $xpath->evaluate('string(//input[@id="company-number-input"]/@aria-describedby)')
+        );
+        self::assertSame(1, $xpath->query('//div[@id="company-number-hint" and @class="field hint"]')->length);
+        self::assertSame(0, $xpath->query('//*[@id="company-number-hint"]/*')->length);
+        self::assertSame(
+            'selfserve-business-registered-company-description',
+            $xpath->evaluate('string(//*[@id="company-number-hint"])')
+        );
     }
 
     public function testContextualPostcodeSearchHasVisibleLabelAndNoFieldset(): void

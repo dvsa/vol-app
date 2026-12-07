@@ -119,6 +119,13 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
                 if (!$renderAsFieldset) {
                     if ($element instanceof AttachFilesButton) {
                         $markup = sprintf(self::$formatNoDivClass, $class, $markup);
+                    } elseif ($element->getOption('render-id')) {
+                        $markup = sprintf(
+                            '<div class="field %s" id="%s">%s</div>',
+                            $class,
+                            $this->getEscapeHtmlAttrHelper()($element->getAttribute('id')),
+                            $markup
+                        );
                     } else {
                         $markup = sprintf(self::$format, $class, $markup);
                     }

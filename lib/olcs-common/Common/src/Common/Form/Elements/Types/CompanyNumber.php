@@ -29,9 +29,11 @@ class CompanyNumber extends Fieldset
                 'name' => 'description',
                 'attributes' => [
                     'data-container-class' => 'hint',
+                    'id' => 'company-number-hint',
                 ],
                 'options' => [
-                    'value' => 'selfserve-business-registered-company-description'
+                    'value' => 'selfserve-business-registered-company-description',
+                    'render-id' => true,
                 ]
             ]
         );
@@ -42,6 +44,8 @@ class CompanyNumber extends Fieldset
                 'name' => 'company_number',
                 'attributes' => [
                     'data-container-class' => 'inline',
+                    'aria-label' => 'application_your-business_business-details.data.company_number',
+                    'aria-describedby' => 'company-number-hint',
                     'pattern' => '\d*'
                 ],
             ]
