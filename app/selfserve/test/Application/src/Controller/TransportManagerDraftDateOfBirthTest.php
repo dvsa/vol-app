@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Application\Controller;
 
 use Common\Filter\DateSelectNullifier;
-use Common\Form\Elements\Validators\DateNotInFuture;
 use Common\Form\Form;
 use Common\Form\View\Helper\FormDateSelect;
 use Common\InputFilter\PersonDateOfBirth;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Common\Service\Helper\FormHelperService;
 use Dvsa\Olcs\Application\Controller\TransportManagersController;
+use Dvsa\Olcs\Transfer\Validators\DateOfBirth;
 use Laminas\Form\Element\DateSelect;
 use Laminas\Form\Element\Select;
 use Laminas\Form\Element\Text;
@@ -42,7 +42,7 @@ final class TransportManagerDraftDateOfBirthTest extends TestCase
         $birthDate = new PersonDateOfBirth('birthDate');
         $birthDate->setRequired(true);
         $birthDate->getFilterChain()->attach(new DateSelectNullifier());
-        $birthDate->getValidatorChain()->attach(new DateNotInFuture());
+        $birthDate->getValidatorChain()->attach(new DateOfBirth(['format' => 'Y-m-d']));
 
         $details = new InputFilter();
         $details->add($birthDate);

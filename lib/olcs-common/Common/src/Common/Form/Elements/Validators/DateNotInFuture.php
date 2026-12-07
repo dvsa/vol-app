@@ -20,7 +20,7 @@ class DateNotInFuture extends AbstractValidator
      * @var array
      */
     protected $messageTemplates = [
-        self::IN_FUTURE => "This date is not allowed to be in the future",
+        self::IN_FUTURE => "Date must be in the past",
     ];
 
     /**
