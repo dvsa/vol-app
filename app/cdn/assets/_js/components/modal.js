@@ -206,9 +206,10 @@ OLCS.modal = (function (document, $, undefined) {
           break;
         }
       }
-      var focusSelector = $(exports.lastFocusSelector).length
-        ? exports.lastFocusSelector
-        : exports.nextFocusableSelector;
+      var focusSelector = exports.nextFocusableSelector;
+      if ($(exports.lastFocusSelector).length) {
+        focusSelector = exports.lastFocusSelector;
+      }
       if (focusSelector && typeof focusSelector !== "undefined") {
         $(focusSelector).focus().addClass("focused");
       }
