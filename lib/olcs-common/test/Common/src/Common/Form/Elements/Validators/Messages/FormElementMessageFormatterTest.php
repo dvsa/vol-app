@@ -530,7 +530,9 @@ prefix/suffix curly braces so that they no longer get correctly replaced.')]
     #[\Override]
     protected function setUpDefaultServices(ServiceManager $serviceManager): ServiceManager
     {
-        $serviceManager->setService(TranslatorInterface::class, $this->setUpDefaultTranslator());
+        $translator = $this->setUpDefaultTranslator();
+        $serviceManager->setService('translator', $translator);
+        $serviceManager->setService(TranslatorInterface::class, $translator);
         $serviceManager->setService(static::VALIDATOR_MANAGER, m::mock(ValidatorPluginManager::class));
         $serviceManager->setFactory(FormElementMessageFormatter::class, new FormElementMessageFormatterFactory());
         return $serviceManager;

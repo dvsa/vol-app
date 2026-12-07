@@ -10,6 +10,7 @@ use Common\Form\Elements\Validators\TableRequiredValidator;
 use Common\Form\View\Helper\FormErrors;
 use Common\FormService\Form\Lva\Safety;
 use Common\FormService\FormServiceManager;
+use Common\Service\Cqrs\Response;
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Table\TableBuilder;
 use Common\Service\Table\TableFactory;
@@ -68,16 +69,22 @@ final class SafetyErrorAnchorTest extends MockeryTestCase
                 return $this->getSafetyForm();
             }
 
+            #[\Override]
             protected function deleteWorkshops($ids)
             {
+                return new Response(\Laminas\Http\Response::fromString('HTTP/1.1 200 OK'));
             }
 
+            #[\Override]
             protected function save($data, $partial)
             {
+                return new Response(\Laminas\Http\Response::fromString('HTTP/1.1 200 OK'));
             }
 
+            #[\Override]
             protected function getSafetyData($noCache = false)
             {
+                return [];
             }
         };
         $event = new MvcEvent();

@@ -1097,7 +1097,8 @@ final class FormErrorsTest extends MockeryTestCase
     #[\Override]
     protected function setUpDefaultServices(ServiceManager $serviceManager): ServiceManager
     {
-        $serviceManager->setService(TranslatorInterface::class, $this->setUpTranslator());
+        $translator = $this->setUpTranslator();
+        $serviceManager->setService('translator', $translator);
         $serviceManager->setFactory(FormElementMessageFormatter::class, new FormElementMessageFormatterFactory());
         $serviceManager->setService(static::VALIDATOR_MANAGER, m::mock(ValidatorPluginManager::class));
         return $serviceManager;
