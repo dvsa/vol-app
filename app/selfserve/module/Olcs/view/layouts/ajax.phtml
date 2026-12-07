@@ -1,4 +1,4 @@
-<div class="js-response">
+<div class="js-response" data-error-title-prefix="<?php echo $this->escapeHtmlAttr($this->translate('Error') . ': '); ?>">
   <?php /* externally we expect each block of content to define js-title and js-body */ ?>
   <?php echo $this->content ?>
 
