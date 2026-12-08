@@ -39,10 +39,6 @@ final class ResetToValidTest extends AbstractCommandHandlerTestCase
     {
         $this->refData = ['lsts_valid'];
 
-        $this->references = [
-            Licence::class => m::mock(Licence::class)
-        ];
-
         parent::initReferences();
     }
 
