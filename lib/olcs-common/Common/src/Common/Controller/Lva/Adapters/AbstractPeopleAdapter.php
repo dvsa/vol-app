@@ -460,7 +460,7 @@ abstract class AbstractPeopleAdapter extends AbstractControllerAwareAdapter impl
             RefData::ORG_TYPE_OTHER => 'lva.section.title.add_person',
             RefData::ORG_TYPE_IRFO => 'lva.section.title.add_person'
         ];
-        return $type[$this->getOrganisationType()] ?? null;
+        return $type[$this->getOrganisationType() ?? ''] ?? null;
     }
 
     public function amendLicencePeopleListTable(TableBuilder $table)

@@ -137,7 +137,7 @@ final class FinancialEvidenceAssessmentTab
         $payloadRow = is_array($payloadRow) ? $payloadRow : [];
 
         [$flag, $flagTag] = $definition['flagged']
-            ? self::FLAG_TAGS[$payloadRow['flag'] ?? null] ?? self::FLAG_TAGS['skipped']
+            ? self::FLAG_TAGS[$payloadRow['flag'] ?? 'skipped'] ?? self::FLAG_TAGS['skipped']
             : [null, null];
 
         $value = $definition['hasValue']

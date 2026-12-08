@@ -23,9 +23,9 @@ class ApplicationOperatingCentreBuilder implements BuilderInterface
     {
         $oc = new OperatingCentre();
         $this->instance = new ApplicationOperatingCentre($application, $oc);
-        if ($id) {
-            $oc->setId($id ?? 1);
-            $this->instance->setId($id ?? 1);
+        if ($id !== null) {
+            $oc->setId($id);
+            $this->instance->setId($id);
         }
     }
 

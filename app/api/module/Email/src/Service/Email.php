@@ -134,7 +134,7 @@ class Email implements FactoryInterface
         bool $highPriority = false,
         ?array $notifyPayload = null
     ) {
-        $fromAddress = $this->validateAddresses([$fromEmail => $fromName]);
+        $fromAddress = $this->validateAddresses([$fromEmail ?? '' => $fromName]);
 
         if (count($fromAddress) === 0) {
             Logger::err('email failed', ['data' => self::MISSING_FROM_ERROR]);
