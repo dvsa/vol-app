@@ -6,7 +6,6 @@ namespace Dvsa\OlcsTest\Api\Entity\Application;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
-use Doctrine\Common\Collections\Order;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity as Entities;
@@ -4479,7 +4478,7 @@ final class ApplicationEntityTest extends EntityTester
         $mockFees = m::mock(ArrayCollection::class)
             ->shouldReceive('matching')->once()->andReturnUsing(
                 function (Criteria $item) use ($mockFee) {
-                    $this->assertSame(['invoicedDate' => Order::Descending], $item->orderings());
+                    $this->assertSame(['invoicedDate' => \SortDirection::Descending], $item->getOrderings());
 
                     return new ArrayCollection([$mockFee]);
                 }
@@ -4539,7 +4538,7 @@ final class ApplicationEntityTest extends EntityTester
         $mockFees = m::mock(ArrayCollection::class)
             ->shouldReceive('matching')->once()->andReturnUsing(
                 function (Criteria $item) use ($mockFee) {
-                    $this->assertSame(['invoicedDate' => Order::Descending], $item->orderings());
+                    $this->assertSame(['invoicedDate' => \SortDirection::Descending], $item->getOrderings());
 
                     return new ArrayCollection([$mockFee]);
                 }
