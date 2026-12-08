@@ -16,7 +16,7 @@ final class AddressHelperServiceTest extends TestCase
     private $addressServiceMock;
     private $postcodeEnforcementAreaRepositoryMock;
     private $adminAreaTrafficAreaRepositoryMock;
-    private $addressHelperService;
+    private AddressHelperService $addressHelperService;
 
     protected function setUp(): void
     {

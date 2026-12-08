@@ -25,19 +25,19 @@ use RuntimeException;
  */
 final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
 {
-    private $connection;
+    private Connection&m\MockInterface $connection;
 
-    private $irhpPermitRangeRepo;
+    private IrhpPermitRangeRepository&m\MockInterface $irhpPermitRangeRepo;
 
-    private $irhpPermitApplicationRepo;
+    private IrhpPermitApplicationRepository&m\MockInterface $irhpPermitApplicationRepo;
 
-    private $irhpPermitRepo;
+    private IrhpPermitRepository&m\MockInterface $irhpPermitRepo;
 
-    private $irhpPermitStockRepo;
+    private IrhpPermitStockRepository&m\MockInterface $irhpPermitStockRepo;
 
-    private $irhpCandidatePermitRepo;
+    private IrhpCandidatePermitRepository&m\MockInterface $irhpCandidatePermitRepo;
 
-    private $emissionsCategoryAvailabilityCounter;
+    private EmissionsCategoryAvailabilityCounter $emissionsCategoryAvailabilityCounter;
 
     #[\Override]
     public function setUp(): void

@@ -21,18 +21,15 @@ use Common\Form\Elements\Types\FileUploadList;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Helper\FileUploadHelperService::class)]
 final class FileUploadHelperServiceTest extends MockeryTestCase
 {
-    /** @var  FileUploadHelperService */
-    private $sut;
+    private FileUploadHelperService $sut;
 
-    /** @var  m\MockInterface */
-    private $mockRequest;
+    private Request&m\MockInterface $mockRequest;
 
-    /** @var  \Laminas\Form\FormInterface | m\MockInterface */
-    private $mockForm;
+    private Form&m\MockInterface $mockForm;
 
-    private $mockScan;
+    private Scan&m\MockInterface $mockScan;
 
-    private $mockUrlHelper;
+    private UrlHelperService&m\MockInterface $mockUrlHelper;
 
     #[\Override]
     protected function setUp(): void

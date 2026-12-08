@@ -16,15 +16,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TextTest extends MockeryTestCase
 {
-    private $hintTranslateableTextRepresentation;
+    private array $hintTranslateableTextRepresentation;
 
-    private $labelTranslateableTextRepresentation;
+    private array $labelTranslateableTextRepresentation;
 
-    private $value;
+    private string $value;
 
-    private $hintTranslateableText;
+    private TranslateableText&m\MockInterface $hintTranslateableText;
 
-    private $labelTranslateableText;
+    private TranslateableText&m\MockInterface $labelTranslateableText;
 
     #[\Override]
     public function setUp(): void

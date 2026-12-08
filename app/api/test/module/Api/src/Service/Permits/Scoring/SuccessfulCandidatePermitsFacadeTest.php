@@ -20,15 +20,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
 {
-    private $candidatePermits;
+    private array $candidatePermits;
 
-    private $successfulCandidatePermitsGenerator;
+    private SuccessfulCandidatePermitsGenerator&m\MockInterface $successfulCandidatePermitsGenerator;
 
-    private $successfulCandidatePermitsWriter;
+    private SuccessfulCandidatePermitsWriter&m\MockInterface $successfulCandidatePermitsWriter;
 
-    private $successfulCandidatePermitsLogger;
+    private SuccessfulCandidatePermitsLogger&m\MockInterface $successfulCandidatePermitsLogger;
 
-    private $successfulCandidatePermitsFacade;
+    private SuccessfulCandidatePermitsFacade $successfulCandidatePermitsFacade;
 
     #[\Override]
     public function setUp(): void

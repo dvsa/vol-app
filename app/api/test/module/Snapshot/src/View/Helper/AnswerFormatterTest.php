@@ -16,11 +16,9 @@ use Laminas\View\Renderer\RendererInterface;
  */
 final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
 {
-    /** @var AnswerFormatter */
-    private $sut;
+    private AnswerFormatter $sut;
 
-    /** @var RendererInterface|m\MockInterface */
-    private $view;
+    private RendererInterface&m\MockInterface $view;
 
     #[\Override]
     public function setUp(): void

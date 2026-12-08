@@ -34,8 +34,7 @@ final class TransactionEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /** @var  Entity */
-    private $sut;
+    private Transaction $sut;
 
     #[\Override]
     public function setUp(): void

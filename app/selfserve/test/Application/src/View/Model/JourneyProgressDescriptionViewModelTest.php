@@ -24,10 +24,7 @@ final class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
     protected const APPLICATION_STEPS_TRANSLATION_KEY = 'application.steps';
     protected const DATA_VARIABLE_NAME = 'data';
 
-    /**
-     * @var JourneyProgressDescriptionViewModel
-     */
-    protected $sut;
+    protected JourneyProgressDescriptionViewModel $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function constructThrowsExceptionIfCurrentSectionIsNotInSections(): void

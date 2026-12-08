@@ -6,6 +6,7 @@ namespace OlcsTest\Service\Marker;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Olcs\Service\Marker\ContinuationDetailMarker;
 
 /**
  * ContinuationDetailMarkerTest
@@ -14,11 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class ContinuationDetailMarkerTest extends TestCase
 {
-    /**
-     *
-     * @var \Olcs\Service\Marker\ContinuationDetailMarker
-     */
-    private $sut;
+    private ContinuationDetailMarker $sut;
 
     #[\Override]
     public function setUp(): void

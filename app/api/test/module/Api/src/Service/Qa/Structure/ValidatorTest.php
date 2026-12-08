@@ -15,11 +15,11 @@ use RuntimeException;
  */
 final class ValidatorTest extends MockeryTestCase
 {
-    private $validator;
+    private Validator $validator;
 
-    private $rule;
+    private string $rule;
 
-    private $params;
+    private array $params;
 
     #[\Override]
     public function setUp(): void

@@ -27,20 +27,20 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
 {
     public $command;
 
-    public $data = [
+    public array $data = [
         'id' => 100000,
         'irhpPermitStock' => 12
     ];
 
-    public $irhpApplicationEntity;
+    public IrhpApplication&m\MockInterface $irhpApplicationEntity;
 
-    public $irhpPermitWindowEntity;
+    public IrhpPermitWindow&m\MockInterface $irhpPermitWindowEntity;
 
-    public $countryEntity;
+    public Country&m\MockInterface $countryEntity;
 
-    public $irhpPermitStockEntity;
+    public IrhpPermitStockEntity&m\MockInterface $irhpPermitStockEntity;
 
-    public $irhpPermitApplicationEntity;
+    public IrhpPermitApplicationEntity&m\MockInterface $irhpPermitApplicationEntity;
 
     public function setUp(): void
     {

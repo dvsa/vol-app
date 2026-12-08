@@ -16,15 +16,9 @@ use Common\Service\Helper\FormHelperService;
  */
 final class LicenceTrailersTest extends MockeryTestCase
 {
-    /**
-     * @var LicenceTrailers
-     */
-    private $sut;
+    private LicenceTrailers $sut;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

@@ -20,10 +20,7 @@ final class EntityAccessLoggerFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var EntityAccessLoggerFactory
-     */
-    private $sut;
+    private EntityAccessLoggerFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

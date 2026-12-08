@@ -24,14 +24,11 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationGoodsVehicles
-     */
-    private $sut;
+    private ApplicationGoodsVehicles $sut;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
     #[\Override]
     public function setUp(): void

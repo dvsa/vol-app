@@ -66,10 +66,7 @@ final class IrhpApplicationEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /**
-     * @var Entity|m\MockInterface
-     */
-    private $sut;
+    private Entity&m\MockInterface $sut;
 
     public function setUp(): void
     {

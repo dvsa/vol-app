@@ -16,12 +16,13 @@ use Laminas\Form\Form;
 use Laminas\InputFilter\Input;
 use Laminas\InputFilter\InputFilter;
 use Laminas\Form\FieldsetInterface;
+use Common\Service\Helper\FormHelperService;
 
 final class LicenceAddressesTest extends MockeryTestCase
 {
-    private $sut;
+    private LicenceAddresses $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     private m\MockInterface $querySender;
 

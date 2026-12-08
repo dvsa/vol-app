@@ -28,10 +28,7 @@ use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class LicenceTest extends TestCase
 {
-    /**
-     * @var Licence
-     */
-    private $sut;
+    private Licence $sut;
     private $signatureType;
 
     public function setUp(): void

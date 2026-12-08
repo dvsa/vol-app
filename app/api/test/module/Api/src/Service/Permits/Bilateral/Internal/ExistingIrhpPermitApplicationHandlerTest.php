@@ -31,21 +31,21 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
         'requiredPermitsKey2' => 'requiredPermitsValue2'
     ];
 
-    private $applicationStep1;
+    private ApplicationStep&m\MockInterface $applicationStep1;
 
-    private $applicationStep2;
+    private ApplicationStep&m\MockInterface $applicationStep2;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpPermitApplicationRepo;
+    private IrhpPermitApplicationRepository&m\MockInterface $irhpPermitApplicationRepo;
 
-    private $irhpPermitStockRepo;
+    private IrhpPermitStockRepository&m\MockInterface $irhpPermitStockRepo;
 
-    private $applicationAnswersClearer;
+    private ApplicationAnswersClearer&m\MockInterface $applicationAnswersClearer;
 
-    private $questionHandlerDelegator;
+    private QuestionHandlerDelegator&m\MockInterface $questionHandlerDelegator;
 
-    private $existingIrhpPermitApplicationHandler;
+    private ExistingIrhpPermitApplicationHandler $existingIrhpPermitApplicationHandler;
 
     #[\Override]
     public function setUp(): void

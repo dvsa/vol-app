@@ -17,7 +17,7 @@ use CommonTest\Common\Controller\Traits\Stubs\MethodToggleTraitStub;
 
 final class MethodToggleTraitTest extends MockeryTestCase
 {
-    private $sut;
+    private MethodToggleTraitStub&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void

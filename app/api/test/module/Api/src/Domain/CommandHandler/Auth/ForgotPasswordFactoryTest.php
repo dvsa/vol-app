@@ -20,10 +20,7 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
     use MocksServicesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var ForgotPasswordFactory
-     */
-    private $sut;
+    private ForgotPasswordFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

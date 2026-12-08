@@ -26,19 +26,19 @@ use Laminas\Mvc\Controller\Plugin\Params;
 
 final class UserRegistrationControllerTest extends TestCase
 {
-    private $sut;
+    private Sut&m\MockInterface $sut;
 
-    private $mockTranslationHelper;
+    private TranslationHelperService&m\MockInterface $mockTranslationHelper;
 
-    private $mockFlashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
 
-    private $mockFormHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
-    private $mockScriptFactory;
+    private ScriptFactory&m\MockInterface $mockScriptFactory;
 
-    private $mockUrlHelper;
+    private UrlHelperService&m\MockInterface $mockUrlHelper;
 
-    private $mockFormatSaveDataMapper;
+    private CreateAccountMapper&m\MockInterface $mockFormatSaveDataMapper;
 
 
     #[\Override]

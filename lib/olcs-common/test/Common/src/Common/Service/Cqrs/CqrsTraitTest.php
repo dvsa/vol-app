@@ -13,14 +13,11 @@ use Laminas\Http\Response as HttpResponse;
 
 final class CqrsTraitTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface */
-    private $mockCqrsResp;
+    private Response&m\MockInterface $mockCqrsResp;
 
-    /** @var  m\MockInterface */
-    private $mockFlashMsngr;
+    private FlashMessengerHelperService&m\MockInterface $mockFlashMsngr;
 
-    /** @var  CqrsTraitStub */
-    private $sut;
+    private CqrsTraitStub $sut;
 
     #[\Override]
     protected function setUp(): void

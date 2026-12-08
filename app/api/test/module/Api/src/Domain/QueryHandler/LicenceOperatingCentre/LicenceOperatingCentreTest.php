@@ -30,7 +30,7 @@ use Dvsa\Olcs\Api\Entity\User\User;
  */
 final class LicenceOperatingCentreTest extends QueryHandlerTestCase
 {
-    private $expectedBundle = [
+    private array $expectedBundle = [
         'operatingCentre' => [
             'address' => [
                 'countryCode'

@@ -18,17 +18,17 @@ use Mockery as m;
 
 final class BilateralMetadataTest extends QueryHandlerTestCase
 {
-    private $irhpApplicationId;
+    private int $irhpApplicationId;
 
-    private $country1Response;
+    private array $country1Response;
 
-    private $country2Response;
+    private array $country2Response;
 
-    private $country1Entity;
+    private CountryEntity&m\MockInterface $country1Entity;
 
-    private $country2Entity;
+    private CountryEntity&m\MockInterface $country2Entity;
 
-    private $expectedResponse;
+    private array $expectedResponse;
 
     public function setUp(): void
     {

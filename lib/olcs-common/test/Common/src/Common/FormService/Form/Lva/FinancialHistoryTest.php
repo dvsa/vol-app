@@ -20,12 +20,10 @@ use Laminas\Form\FieldsetInterface;
 
 final class FinancialHistoryTest extends MockeryTestCase
 {
-    public $translator;
-    /** @var  FinancialHistory */
-    private $sut;
+    public TranslationHelperService&m\MockInterface $translator;
+    private FinancialHistory $sut;
 
-    /** @var FormHelperService|m\Mock */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

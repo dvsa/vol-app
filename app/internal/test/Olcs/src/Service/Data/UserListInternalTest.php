@@ -17,7 +17,7 @@ use Common\Service\Cqrs\Response;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\UserListInternal::class)]
 final class UserListInternalTest extends AbstractListDataServiceTestCase
 {
-    private $userList = [
+    private array $userList = [
         [
             'id' => 5,
             'team' => [
@@ -68,8 +68,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
         ],
     ];
 
-    /** @var UserListInternal */
-    private $sut;
+    private UserListInternal $sut;
 
     protected function setUp(): void
     {

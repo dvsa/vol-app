@@ -25,11 +25,9 @@ use Dvsa\Olcs\Api\Entity\Application\Application;
  */
 final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
 {
-    /** @var TransportManagerSignatureReviewService */
-    private $sut;
+    private TransportManagerSignatureReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

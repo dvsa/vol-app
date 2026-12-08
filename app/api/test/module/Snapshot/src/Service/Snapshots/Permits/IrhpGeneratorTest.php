@@ -24,20 +24,11 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
  */
 final class IrhpGeneratorTest extends MockeryTestCase
 {
-    /**
-     * @var IrhpGenerator
-     */
-    private $sut;
+    private IrhpGenerator $sut;
 
-    /**
-     * @var PhpRenderer
-     */
-    private $viewRenderer;
+    private PhpRenderer&m\MockInterface $viewRenderer;
 
-    /**
-     * @var AnswersSummaryGenerator
-     */
-    private $answersSummaryGenerator;
+    private AnswersSummaryGenerator&m\MockInterface $answersSummaryGenerator;
 
     #[\Override]
     protected function setUp(): void

@@ -17,17 +17,17 @@ use RuntimeException;
  */
 final class ValidatorListTest extends MockeryTestCase
 {
-    private $validator1Rule;
+    private string $validator1Rule;
 
-    private $validator2Rule;
+    private string $validator2Rule;
 
-    private $nonExistentRule;
+    private string $nonExistentRule;
 
-    private $validator1;
+    private Validator&m\MockInterface $validator1;
 
-    private $validator2;
+    private Validator&m\MockInterface $validator2;
 
-    private $validatorList;
+    private ValidatorList $validatorList;
 
     #[\Override]
     public function setUp(): void

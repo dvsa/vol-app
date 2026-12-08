@@ -27,17 +27,17 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
         'key2' => 'value2',
     ];
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerFetcher;
+    private GenericAnswerFetcher&m\MockInterface $genericAnswerFetcher;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $clientReturnCodeHandler;
+    private ClientReturnCodeHandler&m\MockInterface $clientReturnCodeHandler;
 
-    private $countryDeletingAnswerSaver;
+    private CountryDeletingAnswerSaver $countryDeletingAnswerSaver;
 
     #[\Override]
     public function setUp(): void

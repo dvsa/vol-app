@@ -25,12 +25,9 @@ final class VariationAddressesTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var VariationAddresses
-     */
-    private $sut;
+    private VariationAddresses $sut;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     private m\MockInterface $querySender;
 

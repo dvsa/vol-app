@@ -34,35 +34,17 @@ final class IrhpPermitEntityTest extends EntityTester
      */
     private $sut;
 
-    /**
-     * @var DateTime
-     */
-    private $issueDate;
+    private DateTime&m\MockInterface $issueDate;
 
-    /**
-     * @var RefData
-     */
-    private $status;
+    private RefData $status;
 
-    /**
-     * @var int
-     */
-    private $permitNumber;
+    private int $permitNumber;
 
-    /**
-     * @var IrhpPermitApplication
-     */
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    /**
-     * @var IrhpPermitRange
-     */
-    private $irhpPermitRange;
+    private IrhpPermitRange&m\MockInterface $irhpPermitRange;
 
-    /**
-     * @var IrhpCandidatePermit
-     */
-    private $irhpCandidatePermit;
+    private IrhpCandidatePermit&m\MockInterface $irhpCandidatePermit;
 
     #[\Override]
     public function setUp(): void

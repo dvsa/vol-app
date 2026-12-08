@@ -17,11 +17,11 @@ use Laminas\InputFilter\InputFilter;
  */
 final class BilateralApplicationValidationModifierTest extends MockeryTestCase
 {
-    private $form;
+    private Form&m\MockInterface $form;
 
-    private $applicationFormPopulator;
+    private ApplicationFormPopulator&m\MockInterface $applicationFormPopulator;
 
-    private $bilateralApplicationValidationModifier;
+    private BilateralApplicationValidationModifier $bilateralApplicationValidationModifier;
 
     #[\Override]
     public function setUp(): void

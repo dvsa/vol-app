@@ -15,8 +15,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class CommunityLicenceReveiwServiceTest extends MockeryTestCase
 {
-    /** @var CommunityLicenceReviewService review service */
-    private $sut;
+    private CommunityLicenceReviewService $sut;
 
     #[\Override]
     public function setUp(): void

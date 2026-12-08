@@ -7,6 +7,7 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\LicenceVariationVehicles;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Licence Variation Vehicles Test
@@ -15,9 +16,9 @@ use Common\FormService\Form\Lva\LicenceVariationVehicles;
  */
 final class LicenceVariationVehiclesTest extends MockeryTestCase
 {
-    private $sut;
+    private LicenceVariationVehicles $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

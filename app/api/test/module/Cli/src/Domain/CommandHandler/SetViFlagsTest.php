@@ -16,10 +16,7 @@ use Mockery as m;
  */
 final class SetViFlagsTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var m\Mock;
-     */
-    private $mockDbConnection;
+    private Connection&m\MockInterface $mockDbConnection;
 
     public function setUp(): void
     {

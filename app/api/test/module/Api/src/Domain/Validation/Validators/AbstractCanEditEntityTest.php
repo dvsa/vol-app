@@ -12,10 +12,7 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Validation\Validators\AbstractCanEditEntity::class)]
 final class AbstractCanEditEntityTest extends MockeryTestCase
 {
-    /**
-     * @var AbstractCanEditEntity|m\Mock
-     */
-    private $sut;
+    private AbstractCanEditEntity&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

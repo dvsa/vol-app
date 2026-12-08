@@ -17,22 +17,19 @@ use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\FormService\Form\Lva\FinancialEvidence::class)]
 final class FinancialEvidenceTest extends MockeryTestCase
 {
-    public $validatorPluginManager;
-    /** @var  FinancialEvidence */
-    private $sut;
+    public ValidatorPluginManager&m\MockInterface $validatorPluginManager;
+    private FinancialEvidence $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    /** @var  m\MockInterface */
-    private $urlHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
-    /** @var  m\MockInterface */
-    private $translator;
+    private TranslationHelperService&m\MockInterface $translator;
 
     #[\Override]
     protected function setUp(): void

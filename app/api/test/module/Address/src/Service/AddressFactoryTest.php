@@ -12,10 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class AddressFactoryTest extends MockeryTestCase
 {
-    /**
-     * @var AddressFactory
-     */
-    private $sut;
+    private AddressFactory $sut;
 
     #[\Override]
     public function setUp(): void

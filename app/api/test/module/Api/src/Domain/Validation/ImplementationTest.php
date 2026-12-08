@@ -27,12 +27,9 @@ final class ImplementationTest extends MockeryTestCase
     public const string QUERY_KEY = \Dvsa\Olcs\Api\Domain\QueryHandlerManagerFactory::CONFIG_KEY;
     public const string VALIDATION_KEY = \Dvsa\Olcs\Api\Domain\ValidationHandlerManagerFactory::CONFIG_KEY;
 
-    private $handlers = [];
+    private array $handlers = [];
 
-    /**
-     * @var ValidationHandlerManager
-     */
-    private $validationManager;
+    private ValidationHandlerManager $validationManager;
 
     #[\Override]
     public function setUp(): void

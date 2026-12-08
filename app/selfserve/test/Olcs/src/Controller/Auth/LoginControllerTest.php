@@ -29,37 +29,18 @@ use Olcs\Logging\Log\Logger;
 
 final class LoginControllerTest extends MockeryTestCase
 {
-    /**
-     * @var SelfserveCommandAdapter
-     */
-    private $authenticationAdapterMock;
+    private SelfserveCommandAdapter&m\MockInterface $authenticationAdapterMock;
 
-    /** @var AuthenticationServiceInterface */
-    private $authenticationServiceMock;
+    private AuthenticationServiceInterface&m\MockInterface $authenticationServiceMock;
 
-    /**
-     * @var CurrentUser
-     */
-    private $currentUserMock;
+    private CurrentUser&m\MockInterface $currentUserMock;
 
-    /**
-     * @var FlashMessengerInterface
-     */
-    private $flashMessengerMock;
+    private FlashMessengerInterface&m\MockInterface $flashMessengerMock;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelperMock;
+    private FormHelperService&m\MockInterface $formHelperMock;
 
-    /**
-     * @var Redirect
-     */
-    private $redirectHelperMock;
-    /**
-     * @var AuthChallengeContainer
-     */
-    private $authChallengeContainerMock;
+    private Redirect&m\MockInterface $redirectHelperMock;
+    private AuthChallengeContainer&m\MockInterface $authChallengeContainerMock;
 
     public const array EMPTY_FORM_DATA = [
         'username' => null,
@@ -96,10 +77,7 @@ final class LoginControllerTest extends MockeryTestCase
     public const array AUTHENTICATION_RESULT_CREDENTIAL_INVALID = [Result::FAILURE_CREDENTIAL_INVALID, [], ['Authentication Failed']];
     public const array AUTHENTICATION_RESULT_FAILURE_ACCOUNT_DISABLED = [LoginController::AUTH_FAILURE_ACCOUNT_DISABLED, [], ['account-disabled']];
 
-    /**
-     * @var LoginController
-     */
-    private $sut;
+    private LoginController $sut;
 
     #[\Override]
     protected function setUp(): void

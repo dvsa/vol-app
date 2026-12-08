@@ -15,13 +15,9 @@ use Mockery as m;
 
 final class SignatureReviewServiceTest extends MockeryTestCase
 {
-    /**
-     * @var SignatureReviewService
-     */
-    private $sut;
+    private SignatureReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $translator;
+    private TranslatorInterface&m\MockInterface $translator;
 
     #[\Override]
     public function setUp(): void

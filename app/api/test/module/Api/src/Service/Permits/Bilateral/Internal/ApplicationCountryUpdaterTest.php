@@ -28,13 +28,13 @@ final class ApplicationCountryUpdaterTest extends MockeryTestCase
         'key2' => 'value2',
     ];
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpPermitApplicationCreator;
+    private IrhpPermitApplicationCreator&m\MockInterface $irhpPermitApplicationCreator;
 
-    private $applicationCountryUpdater;
+    private ApplicationCountryUpdater $applicationCountryUpdater;
 
     #[\Override]
     public function setUp(): void

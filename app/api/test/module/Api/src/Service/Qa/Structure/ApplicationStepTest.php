@@ -25,13 +25,13 @@ final class ApplicationStepTest extends MockeryTestCase
 
     public const string SLUG = 'slug';
 
-    private $elementRepresentation;
+    private array $elementRepresentation;
 
-    private $validatorListRepresentation;
+    private array $validatorListRepresentation;
 
-    private $element;
+    private ElementInterface&m\MockInterface $element;
 
-    private $validatorList;
+    private ValidatorList&m\MockInterface $validatorList;
 
     #[\Override]
     public function setUp(): void

@@ -51,10 +51,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
         ]
     ];
 
-    /**
-     * @var ValidatableAdapterFactory
-     */
-    private $sut;
+    private ValidatableAdapterFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

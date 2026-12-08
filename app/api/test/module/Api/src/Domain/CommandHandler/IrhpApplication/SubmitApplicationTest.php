@@ -29,13 +29,13 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
     public const int LICENCE_ID = 7;
     public const int IRHP_PERMIT_TYPE_ID = 11;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $command;
+    private CommandInterface&m\MockInterface $command;
 
-    private $expectedTaskParams;
+    private array $expectedTaskParams;
 
-    private $expectedMessages;
+    private array $expectedMessages;
 
     public function setUp(): void
     {

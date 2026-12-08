@@ -31,7 +31,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
  */
 final class SubmitTest extends AbstractCommandHandlerTestCase
 {
-    private $applicationId = 234;
+    private int $applicationId = 234;
 
     public function setUp(): void
     {

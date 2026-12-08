@@ -26,22 +26,13 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
  */
 final class GeneratorTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\MockInterface|SectionAccessService
-     */
-    private $sectionAccessService;
+    private SectionAccessService&m\MockInterface $sectionAccessService;
 
-    /**
-     * @var \Mockery\MockInterface|NiTextTranslation
-     */
-    private $niTextTranslation;
+    private NiTextTranslation&m\MockInterface $niTextTranslation;
 
-    /**
-     * @var Generator
-     */
-    private $sut;
+    private Generator $sut;
 
-    private $services;
+    private array $services;
 
     private PhpRenderer $viewRenderer;
 

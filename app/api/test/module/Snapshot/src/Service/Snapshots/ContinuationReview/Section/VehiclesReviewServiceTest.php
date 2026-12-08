@@ -24,8 +24,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  */
 final class VehiclesReviewServiceTest extends MockeryTestCase
 {
-    /** @var VehiclesReviewService review service */
-    private $sut;
+    private VehiclesReviewService $sut;
 
     #[\Override]
     public function setUp(): void

@@ -31,7 +31,7 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
     public const string REPOSITORY_NAME = 'IrhpApplication';
     public const string DESTINATION_NAME = 'DESTINATION_NAME';
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
     private $command;
 

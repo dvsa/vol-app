@@ -9,6 +9,7 @@ use Laminas\Form\Form;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\PsvVehiclesVehicle;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Psv Vehicles Vehicle Test
@@ -17,11 +18,11 @@ use Olcs\FormService\Form\Lva\PsvVehiclesVehicle;
  */
 final class PsvVehiclesVehicleTest extends MockeryTestCase
 {
-    private $sut;
+    private PsvVehiclesVehicle $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

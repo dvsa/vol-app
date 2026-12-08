@@ -15,8 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Document\Document::class)]
 final class DocumentTest extends TestCase
 {
-    /** @var Document */
-    private $sut;
+    private Document $sut;
 
     #[\Override]
     public function setUp(): void

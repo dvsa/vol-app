@@ -20,12 +20,9 @@ final class ApplicationSafetyTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationSafety
-     */
-    private $sut;
+    private ApplicationSafety $sut;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void

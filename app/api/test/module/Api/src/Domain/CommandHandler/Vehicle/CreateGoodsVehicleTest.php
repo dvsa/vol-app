@@ -30,12 +30,9 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
     /** @var CreateGoodsVehicle  */
     protected $sut;
 
-    /** @var Entity\Application\Application | m\MockInterface */
-    private $mockApp;
-    /** @var Entity\Vehicle\Vehicle | m\MockInterface */
-    private $mockVehicle;
-    /** @var Entity\Licence\Licence | m\MockInterface */
-    private $mockLic;
+    private Application&m\MockInterface $mockApp;
+    private Vehicle&m\MockInterface $mockVehicle;
+    private Licence&m\MockInterface $mockLic;
 
     public function setUp(): void
     {

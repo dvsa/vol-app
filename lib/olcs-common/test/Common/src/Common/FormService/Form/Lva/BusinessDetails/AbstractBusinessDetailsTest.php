@@ -9,6 +9,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Service\Helper\FormHelperService;
 use Laminas\Form\ElementInterface;
+use Common\FormService\Form\Lva\BusinessDetails\AbstractBusinessDetails;
 
 /**
  * Abstract Business Details Test
@@ -17,9 +18,9 @@ use Laminas\Form\ElementInterface;
  */
 final class AbstractBusinessDetailsTest extends MockeryTestCase
 {
-    private $sut;
+    private AbstractBusinessDetails&m\MockInterface $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

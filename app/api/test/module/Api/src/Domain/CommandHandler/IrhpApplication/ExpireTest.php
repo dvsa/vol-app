@@ -17,5 +17,5 @@ final class ExpireTest extends AbstractUpdateDefinedValueTestCase
     protected $definedValue = IrhpInterface::STATUS_EXPIRED;
     protected $entityClass = IrhpApplication::class;
     protected $repoClass = IrhpApplicationRepo::class;
-    protected $sutClass = Expire::class;
+    protected string $sutClass = Expire::class;
 }

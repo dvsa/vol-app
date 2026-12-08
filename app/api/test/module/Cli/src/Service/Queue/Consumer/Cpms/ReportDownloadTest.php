@@ -20,8 +20,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
     /** @var ReportDownload */
     protected $sut;
 
-    /** @var m\MockInterface */
-    private $qhm;
+    private QueryHandlerManager&m\MockInterface $qhm;
 
     #[\Override]
     protected function instantiate(): void

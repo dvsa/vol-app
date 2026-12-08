@@ -64,10 +64,7 @@ final class AddVehiclesQuestionFormTest extends MockeryTestCase
     protected const IS_NOT_REQUIRED = false;
     protected const IS_VALID = true;
 
-    /**
-     * @var AddVehiclesQuestionForm|null
-     */
-    protected $sut;
+    protected AddVehiclesQuestionForm $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function constructInitialisesACsrfElement(): void

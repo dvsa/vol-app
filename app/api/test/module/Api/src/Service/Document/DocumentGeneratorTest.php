@@ -18,19 +18,13 @@ use Psr\Container\ContainerInterface;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class DocumentGeneratorTest extends MockeryTestCase
 {
-    /** @var  DocumentGenerator */
-    private $sut;
+    private DocumentGenerator $sut;
 
-    /** @var  m\MockInterface */
-    private $contentStore;
-    /** @var  m\MockInterface */
-    private $document;
-    /** @var  m\MockInterface */
-    private $queryHandlerManager;
-    /** @var  m\MockInterface */
-    private $fileUploader;
-    /** @var  m\MockInterface */
-    private $documentRepo;
+    private m\MockInterface $contentStore;
+    private m\MockInterface $document;
+    private m\MockInterface $queryHandlerManager;
+    private m\MockInterface $fileUploader;
+    private m\MockInterface $documentRepo;
 
     #[\Override]
     public function setUp(): void

@@ -29,14 +29,10 @@ final class SectionAccessServiceTest extends MockeryTestCase
      */
     private $sut;
 
-    /** @var m\MockInterface */
-    private $mockRestrictionHelper;
-    /** @var  m\MockInterface */
-    private $sectionConfig;
-    /** @var  m\MockInterface */
-    private $authService;
-    /** @var ToggleService|m\MockInterface */
-    private $toggleService;
+    private RestrictionService&m\MockInterface $mockRestrictionHelper;
+    private m\MockInterface $sectionConfig;
+    private AuthorizationService&m\MockInterface $authService;
+    private ToggleService&m\MockInterface $toggleService;
 
     #[\Override]
     public function setUp(): void

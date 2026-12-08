@@ -15,19 +15,18 @@ use Laminas\ServiceManager\ServiceManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\FormService\Form\Lva\Stub\AbstractOverviewSubmissionStub;
+use Laminas\Form\FormInterface;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\AbstractOverviewSubmission::class)]
 final class AbstractOverviewSubmissionTest extends MockeryTestCase
 {
-    /** @var  AbstractOverviewSubmissionStub */
-    private $sut;
+    private AbstractOverviewSubmissionStub $sut;
 
-    /** @var  m\MockInterface | \Laminas\Form\FormInterface */
-    private $mockForm;
-    /** @var  m\MockInterface | \Common\Service\Helper\FormHelperService */
-    private $mockFormHlp;
+    private FormInterface&m\MockInterface $mockForm;
+    private FormHelperService&m\MockInterface $mockFormHlp;
 
-    private $mockTranslationHelper;
+    private Translate&m\MockInterface $mockTranslationHelper;
 
 
     #[\Override]

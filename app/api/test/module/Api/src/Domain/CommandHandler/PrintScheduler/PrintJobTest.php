@@ -24,16 +24,14 @@ use Mockery as m;
 
 final class PrintJobTest extends AbstractCommandHandlerTestCase
 {
-    public $mockFileUploader;
-    public $config;
+    public ContentStoreFileUploader&m\MockInterface $mockFileUploader;
+    public array $config;
     /** @var  CommandHandler | m\MockInterface */
     protected $sut;
 
-    /** @var m\MockInterface | \Dvsa\Olcs\Api\Service\ConvertToPdf\WebServiceClient  */
-    private $convertToPdfService;
-    /** @var m\MockInterface | \Dvsa\Olcs\Api\Entity\User\User */
-    private $mockUser;
-    private $mockDocument;
+    private WebServiceClient&m\MockInterface $convertToPdfService;
+    private User&m\MockInterface $mockUser;
+    private Document&m\MockInterface $mockDocument;
 
     public function setUp(): void
     {

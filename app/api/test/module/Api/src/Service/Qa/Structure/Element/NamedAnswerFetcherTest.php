@@ -17,11 +17,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NamedAnswerFetcherTest extends MockeryTestCase
 {
-    private $fieldsetName;
+    private string $fieldsetName;
 
-    private $applicationStepEntity;
+    private ApplicationStepEntity&m\MockInterface $applicationStepEntity;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher $namedAnswerFetcher;
 
     #[\Override]
     public function setUp(): void

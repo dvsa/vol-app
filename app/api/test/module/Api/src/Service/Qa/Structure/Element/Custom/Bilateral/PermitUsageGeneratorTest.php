@@ -27,14 +27,14 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 final class PermitUsageGeneratorTest extends MockeryTestCase
 {
     public $answerValue;
-    public $options;
-    public $irhpPermitApplication;
-    public $elementGeneratorContext;
-    public $radioFactory;
-    public $translateableTextGenerator;
-    public $optionFactory;
-    public $optionListFactory;
-    public $sut;
+    public array $options;
+    public IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
+    public ElementGeneratorContext&m\MockInterface $elementGeneratorContext;
+    public RadioFactory&m\MockInterface $radioFactory;
+    public TranslateableTextGenerator&m\MockInterface $translateableTextGenerator;
+    public OptionFactory&m\MockInterface $optionFactory;
+    public OptionListFactory&m\MockInterface $optionListFactory;
+    public PermitUsageGenerator $sut;
     public function setUp(): void
     {
         $this->answerValue = RefData::JOURNEY_SINGLE;

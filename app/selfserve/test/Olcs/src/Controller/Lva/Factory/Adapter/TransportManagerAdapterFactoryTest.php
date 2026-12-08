@@ -22,8 +22,7 @@ use Olcs\Controller\Lva\Factory\Adapter as AdapterFactory;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Controller\Lva\Factory\Adapter\LicenceTransportManagerAdapterFactory::class)]
 final class TransportManagerAdapterFactoryTest extends MockeryTestCase
 {
-    /** @var ContainerInterface|\Mockery\MockInterface */
-    private $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     public function setUp(): void

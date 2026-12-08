@@ -59,10 +59,7 @@ final class LicenceEntityTest extends EntityTester
 
     protected const int A_NUMBER_OF_VEHICLES = 2;
 
-    /**
-     * @var Licence|null
-     */
-    private $sut;
+    private Entity $sut;
 
     /**
      * Define the entity to test

@@ -24,8 +24,8 @@ use Laminas\View\Model\JsonModel;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Controller\GenericController::class)]
 final class GenericControllerTest extends TestCase
 {
-    private $commandHandlerManager;
-    private $queryHandlerManager;
+    private CommandHandlerManager&m\MockInterface $commandHandlerManager;
+    private QueryHandlerManager&m\MockInterface $queryHandlerManager;
 
     #[\Override]
     public function setUp(): void

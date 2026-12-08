@@ -11,10 +11,7 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Validation\Validators\AbstractCanAccessEntity::class)]
 final class AbstractCanAccessEntityTest extends MockeryTestCase
 {
-    /**
-     * @var AbstractCanAccessEntity|m\Mock
-     */
-    private $sut;
+    private AbstractCanAccessEntity&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

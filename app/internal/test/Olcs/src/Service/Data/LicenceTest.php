@@ -18,11 +18,9 @@ use Common\Service\Cqrs\Response;
  */
 final class LicenceTest extends AbstractDataServiceTestCase
 {
-    /** @var Licence */
-    private $sut;
+    private Licence $sut;
 
-    /** @var FlashMessengerHelperService */
-    private $flashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $flashMessengerHelper;
 
     protected function setUp(): void
     {

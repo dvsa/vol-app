@@ -16,20 +16,17 @@ use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\FinancialEvidence;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\FinancialEvidence::class)]
 final class FinancialEvidenceTest extends MockeryTestCase
 {
-    /** @var  FinancialEvidence */
-    private $sut;
+    private FinancialEvidence $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    private $formHelper;
-    /** @var  m\MockInterface */
-    private $urlHelper;
-    /** @var  m\MockInterface */
-    private $translator;
+    private FormHelperService&m\MockInterface $formHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
+    private TranslationHelperService&m\MockInterface $translator;
 
     #[\Override]
     public function setUp(): void

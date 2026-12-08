@@ -38,10 +38,7 @@ final class ApplicationEntityTest extends EntityTester
 
     protected const int A_NUMBER_OF_VEHICLES = 2;
 
-    /**
-     * @var Entity|null
-     */
-    private $sut;
+    private Entity $sut;
 
     /**
      * Define the entity to test

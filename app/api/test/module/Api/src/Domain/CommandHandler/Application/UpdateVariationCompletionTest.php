@@ -72,13 +72,13 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
      * @var  VariationOperatingCentreHelper
      * @deprecated Use new test structure where possible
      */
-    private $vocHelper;
+    private VariationOperatingCentreHelper&m\MockInterface $vocHelper;
 
     /**
      * @var  FinancialStandingHelperService
      * @deprecated Use new test structure where possible
      */
-    private $financialStandingHelper;
+    private FinancialStandingHelperService&m\MockInterface $financialStandingHelper;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function handleCommandIsCallable(): void

@@ -29,10 +29,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var JWTIdentityProvider
-     */
-    private $sut;
+    private JWTIdentityProvider $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function getIdentityThrowsBadRequestExceptionWhenHeaderIncorrect(): void

@@ -9,14 +9,13 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\ApplicationTaxiPhv;
 use Laminas\Form\FieldsetInterface;
+use Common\Service\Helper\FormHelperService;
 
 final class ApplicationTaxiPhvTest extends MockeryTestCase
 {
-    /** @var  ApplicationTaxiPhv */
-    private $sut;
+    private ApplicationTaxiPhv $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

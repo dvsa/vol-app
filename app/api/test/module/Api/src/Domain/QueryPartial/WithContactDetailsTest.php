@@ -16,8 +16,7 @@ use Mockery as m;
  */
 final class WithContactDetailsTest extends QueryPartialTestCase
 {
-    /** @var m\Mock */
-    private $em;
+    private EntityManagerInterface&m\MockInterface $em;
 
     public function setUp(): void
     {

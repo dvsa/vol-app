@@ -32,9 +32,9 @@ use Laminas\Navigation\Navigation;
  */
 final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCase
 {
-    private $mockFormHelper;
-    private $mockFormServiceManager;
-    private $mockScriptFactory;
+    private FormHelperService&m\MockInterface $mockFormHelper;
+    private FormServiceManager&m\MockInterface $mockFormServiceManager;
+    private ScriptFactory&m\MockInterface $mockScriptFactory;
 
     public function setUp(): void
     {

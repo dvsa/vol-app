@@ -16,7 +16,7 @@ use Mockery as m;
  */
 final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
 {
-    private $query;
+    private QueryInterface&m\MockInterface $query;
 
     public function setUp(): void
     {

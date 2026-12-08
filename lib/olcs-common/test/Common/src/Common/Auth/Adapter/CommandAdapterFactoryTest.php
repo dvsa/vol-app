@@ -16,10 +16,7 @@ final class CommandAdapterFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var CommandAdapterFactory
-     */
-    private $sut;
+    private CommandAdapterFactory $sut;
 
     #[\Override]
     protected function setUp(): void

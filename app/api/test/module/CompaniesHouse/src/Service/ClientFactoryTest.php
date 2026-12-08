@@ -12,9 +12,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class ClientFactoryTest extends MockeryTestCase
 {
-    /** @var  ClientFactory */
-    private $sut;
-    private $sl;
+    private ClientFactory $sut;
+    private ContainerInterface&m\MockInterface $sl;
 
     #[\Override]
     public function setUp(): void

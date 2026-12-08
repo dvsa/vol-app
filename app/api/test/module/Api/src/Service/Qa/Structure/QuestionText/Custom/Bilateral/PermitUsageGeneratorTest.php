@@ -23,13 +23,13 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
  */
 final class PermitUsageGeneratorTest extends MockeryTestCase
 {
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $questionText;
+    private QuestionText&m\MockInterface $questionText;
 
-    private $permitUsageGenerator;
+    private PermitUsageGenerator $permitUsageGenerator;
 
     #[\Override]
     public function setUp(): void

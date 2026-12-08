@@ -28,8 +28,7 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
 
     /** @var  GrantBusReg */
     protected $sut;
-    /** @var  m\MockInterface | BusRegEntity */
-    private $mockBusReg;
+    private BusRegEntity&m\MockInterface $mockBusReg;
 
     public function setUp(): void
     {

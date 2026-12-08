@@ -39,11 +39,11 @@ final class PeriodFieldsetGeneratorTest extends TestCase
         'fields' => self::PERIOD_FIELDS,
     ];
 
-    private $formFactory;
+    private FormFactory&m\MockInterface $formFactory;
 
-    private $periodFieldsetGenerator;
+    private PeriodFieldsetGenerator $periodFieldsetGenerator;
 
-    private $fieldsetPopulatorType2;
+    private FieldsetPopulatorInterface&m\MockInterface $fieldsetPopulatorType2;
 
     #[\Override]
     public function setUp(): void

@@ -17,7 +17,7 @@ use Mockery as m;
 
 final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    private $config = [
+    private array $config = [
         'message_queue' => [
             'CompanyProfileDlq_URL' => 'company_profile_dlq_url'
         ],

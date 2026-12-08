@@ -9,10 +9,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 final class OrganisationBuilder implements BuilderInterface
 {
-    /**
-     * @var Organisation
-     */
-    private $instance;
+    private Organisation $instance;
 
     /**
      * @param int|null $id

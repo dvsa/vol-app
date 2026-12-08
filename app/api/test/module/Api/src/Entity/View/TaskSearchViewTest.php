@@ -15,15 +15,9 @@ use Dvsa\Olcs\Api\Entity\View\TaskSearchView;
  */
 final class TaskSearchViewTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var TaskSearchView
-     */
-    private $entity;
+    private TaskSearchView $entity;
 
-    /**
-     * @var array
-     */
-    private $testData;
+    private array $testData;
 
     public function setUp(): void
     {

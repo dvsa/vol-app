@@ -17,8 +17,7 @@ use Mockery as m;
  */
 final class ReportLetterTemplateTest extends AbstractDataServiceTestCase
 {
-    /** @var ReportLetterTemplate */
-    private $sut;
+    private ReportLetterTemplate $sut;
 
     protected function setUp(): void
     {

@@ -21,10 +21,7 @@ use Laminas\View\Model\ViewModel;
 
 final class LicenceFurnitureTest extends TestCase
 {
-    /**
-     * @var LicenceFurniture
-     */
-    private $sut;
+    private LicenceFurniture $sut;
 
     #[\Override]
     public function setUp(): void

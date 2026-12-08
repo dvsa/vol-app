@@ -16,7 +16,7 @@ final class CacheEncryptionTest extends MockeryTestCase
     private const NODE_KEY = 'nodeKey_12345678901234567890abcd';
     private const SHARED_KEY = 'sharedKey_234567890123456789abcd';
     private const NODE_SUFFIX = 'nodeSuffix';
-    private $cacheIdentifier = 'cacheIdentifier';
+    private string $cacheIdentifier = 'cacheIdentifier';
 
     /**
      * Test cache retrieval

@@ -28,35 +28,17 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractRevie
 final class GeneratorTest extends MockeryTestCase
 {
     public $sm;
-    /**
-     * @var Generator
-     */
-    private $sut;
+    private Generator $sut;
 
-    /**
-     * @var \Mockery\MockInterface|SectionAccessService
-     */
-    private $sectionAccessService;
+    private SectionAccessService&m\MockInterface $sectionAccessService;
 
-    /**
-     * @var \Mockery\MockInterface|PhpRenderer
-     */
-    private $viewRenderer;
+    private PhpRenderer&m\MockInterface $viewRenderer;
 
-    /**
-     * @var \Mockery\MockInterface|SignatureReviewService
-     */
-    private $mockSignature;
+    private SignatureReviewService&m\MockInterface $mockSignature;
 
-    /**
-     * @var Application
-     */
-    private $application;
+    private Application&m\MockInterface $application;
 
-    /**
-     * @var \Mockery\MockInterface|NiTextTranslation
-     */
-    private $niTranslation;
+    private NiTextTranslation&m\MockInterface $niTranslation;
 
     #[\Override]
     public function setUp(): void

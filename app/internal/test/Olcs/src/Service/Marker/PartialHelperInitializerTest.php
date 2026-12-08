@@ -16,9 +16,9 @@ final class PartialHelperInitializerTest extends MockeryTestCase
 {
     private $serviceLocator;
 
-    private $instance;
+    private AbstractMarker&m\MockInterface $instance;
 
-    private $sut;
+    private PartialHelperInitializer $sut;
 
     #[\Override]
     public function setUp(): void

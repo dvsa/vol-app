@@ -33,12 +33,9 @@ use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
  */
 final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var m\LegacyMockInterface|m\MockInterface|null
-     */
-    private $mockAuthAdapter;
+    private CognitoAdapter&m\MockInterface $mockAuthAdapter;
 
-    public $config = [
+    public array $config = [
         'auth' => [
             'identity_provider' => JWTIdentityProvider::class
         ]

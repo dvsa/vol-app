@@ -10,6 +10,7 @@ use Laminas\ServiceManager\Exception\RuntimeException;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Olcs\Service\Marker\MarkerInterface;
+use Olcs\Service\Marker\MarkerPluginManager;
 
 /**
  * MarkerPluginManagerTest
@@ -18,10 +19,7 @@ use Olcs\Service\Marker\MarkerInterface;
  */
 final class MarkerPluginManagerTest extends TestCase
 {
-    /**
-     * @var \Olcs\Service\Marker\MarkerPluginManager
-     */
-    private $sut;
+    private MarkerPluginManager $sut;
 
     public function setUp(): void
     {

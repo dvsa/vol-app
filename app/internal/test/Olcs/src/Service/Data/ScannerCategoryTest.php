@@ -10,8 +10,7 @@ use Olcs\Service\Data\ScannerCategory;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\ScannerCategory::class)]
 final class ScannerCategoryTest extends AbstractListDataServiceTestCase
 {
-    /** @var ScannerCategory */
-    private $sut;
+    private ScannerCategory $sut;
 
     protected function setUp(): void
     {

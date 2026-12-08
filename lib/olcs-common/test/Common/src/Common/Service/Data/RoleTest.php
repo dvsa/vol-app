@@ -18,8 +18,7 @@ use Common\Service\Cqrs\Response;
  */
 final class RoleTest extends AbstractDataServiceTestCase
 {
-    /** @var Role */
-    private $sut;
+    private Role $sut;
 
     #[\Override]
     protected function setUp(): void

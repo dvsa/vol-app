@@ -15,10 +15,9 @@ use Common\Service\Cqrs\Response;
 
 final class AssignedToListTest extends AbstractListDataServiceTestCase
 {
-    /** @var AssignedToList */
-    private $sut;
-    private $queryA;
-    private $queryB;
+    private AssignedToList $sut;
+    private QueryContainerInterface&m\MockInterface $queryA;
+    private QueryContainerInterface&m\MockInterface $queryB;
 
     protected function setUp(): void
     {
@@ -30,7 +29,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
         $this->sut = new AssignedToList($this->abstractListDataServiceServices);
     }
 
-    private $userList = [
+    private array $userList = [
         [
             'id' => 5,
             'team' => [
@@ -59,7 +58,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
         ]
     ];
 
-    private $currentUser = [
+    private array $currentUser = [
         'id' => 10,
         'contactDetails' => [
             'person' => [
@@ -69,7 +68,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
         ]
     ];
 
-    private $userListParams = [
+    private array $userListParams = [
         'sort' => 'p.forename',
         'order' => 'ASC',
         'team' => 1

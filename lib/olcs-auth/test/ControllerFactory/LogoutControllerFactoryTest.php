@@ -12,11 +12,11 @@ use Mockery as m;
 
 final class LogoutControllerFactoryTest extends m\Adapter\Phpunit\MockeryTestCase
 {
-    private $container;
+    private ContainerInterface&m\MockInterface $container;
 
     private $mockRequest;
 
-    private $config;
+    private array $config;
 
     protected function setUp(): void
     {

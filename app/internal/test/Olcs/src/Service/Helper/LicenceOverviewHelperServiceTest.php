@@ -22,10 +22,9 @@ use Olcs\Service\Helper\LicenceOverviewHelperService;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Helper\LicenceOverviewHelperService::class)]
 final class LicenceOverviewHelperServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private LicenceOverviewHelperService $sut;
 
-    /** @var UrlHelperService */
-    private $urlHelperService;
+    private UrlHelperService&m\MockInterface $urlHelperService;
 
     public function setUp(): void
     {

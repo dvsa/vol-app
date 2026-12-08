@@ -16,7 +16,7 @@ use Mockery as m;
  */
 final class CreateNoticePeriodTest extends AbstractCommandHandlerTestCase
 {
-    private $repo = 'BusNoticePeriod';
+    private string $repo = 'BusNoticePeriod';
 
     public function setUp(): void
     {

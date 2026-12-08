@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 final class MessageBuilderTest extends TestCase
 {
-    private $sut;
+    private MessageBuilder $sut;
 
     public function setUp(): void
     {

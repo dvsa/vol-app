@@ -14,8 +14,7 @@ use Common\Service\Cqrs\Response;
 
 final class BusServiceTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var BusServiceType */
-    private $sut;
+    private BusServiceType $sut;
 
     protected function setUp(): void
     {

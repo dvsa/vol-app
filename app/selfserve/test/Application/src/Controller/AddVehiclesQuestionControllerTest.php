@@ -192,10 +192,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
     ];
     protected const CANNOT_RETURN_DATA_AS_VALIDATION_NOT_OCCURRED_EXCEPTION_MESSAGE = 'Laminas\Form\Form::getData cannot return data as validation has not yet occurred';
 
-    /**
-     * @var AddVehiclesQuestionController
-     */
-    protected $sut;
+    protected AddVehiclesQuestionController $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function indexActionIsCallable(): void

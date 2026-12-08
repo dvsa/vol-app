@@ -22,15 +22,9 @@ final class ApplicationTaxiPhvTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationTaxiPhv
-     */
-    private $sut;
+    private ApplicationTaxiPhv $sut;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

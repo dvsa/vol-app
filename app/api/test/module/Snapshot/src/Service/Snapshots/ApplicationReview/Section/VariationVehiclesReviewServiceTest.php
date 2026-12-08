@@ -23,7 +23,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationVehiclesReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private VariationVehiclesReviewService $sut;
 
     #[\Override]
     public function setUp(): void

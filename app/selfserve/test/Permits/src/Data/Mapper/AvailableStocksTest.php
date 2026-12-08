@@ -16,7 +16,7 @@ use RuntimeException;
  */
 final class AvailableStocksTest extends TestCase
 {
-    private $sut;
+    private AvailableStocks $sut;
 
     #[\Override]
     public function setUp(): void

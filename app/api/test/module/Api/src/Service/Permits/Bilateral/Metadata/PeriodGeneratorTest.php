@@ -24,11 +24,11 @@ final class PeriodGeneratorTest extends MockeryTestCase
 
     public const int STOCK_ID = 99;
 
-    private $irhpPermitStockRepo;
+    private IrhpPermitStockRepository&m\MockInterface $irhpPermitStockRepo;
 
-    private $periodGenerator;
+    private PeriodGenerator $periodGenerator;
 
-    private $fieldsGenerator;
+    private FieldsGeneratorInterface&m\MockInterface $fieldsGenerator;
 
     #[\Override]
     public function setUp(): void

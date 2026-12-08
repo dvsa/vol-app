@@ -27,10 +27,9 @@ use Mockery as m;
  */
 final class DeleteUserTest extends AbstractCommandHandlerTestCase
 {
-    /** @var UserEntity|m\Mock */
-    private $userEntity;
+    private UserEntity&m\MockInterface $userEntity;
 
-    private $adapter;
+    private CognitoAdapter&m\MockInterface $adapter;
 
     public function setUp(): void
     {

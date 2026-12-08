@@ -18,16 +18,10 @@ final class HttpClientTest extends TestCase
     use GuzzleTestTrait;
     use ClientOptionsTestTrait;
 
-    /**
-     * @var HttpClient
-     */
-    private $sut;
+    private HttpClient $sut;
 
 
-    /**
-     * @var RecordingLogger
-     */
-    private $logger;
+    private RecordingLogger $logger;
 
 
     #[\Override]

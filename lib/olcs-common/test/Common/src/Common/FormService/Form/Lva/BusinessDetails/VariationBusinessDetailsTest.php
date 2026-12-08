@@ -9,6 +9,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\BusinessDetails\VariationBusinessDetails;
 use Common\FormService\Form\Lva\Variation;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Variation Business Details Test
@@ -17,11 +19,11 @@ use Common\FormService\Form\Lva\Variation;
  */
 final class VariationBusinessDetailsTest extends MockeryTestCase
 {
-    private $sut;
+    private VariationBusinessDetails $sut;
 
-    private $fsl;
+    private FormServiceManager&m\MockInterface $fsl;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

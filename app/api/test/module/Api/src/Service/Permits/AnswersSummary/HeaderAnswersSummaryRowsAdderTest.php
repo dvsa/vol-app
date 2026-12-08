@@ -27,13 +27,13 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
 
     public const string TRAFFIC_AREA_NAME = 'Wales';
 
-    private $irhpApplication;
+    private IrhpApplicationEntity&m\MockInterface $irhpApplication;
 
-    private $answersSummaryRowFactory;
+    private AnswersSummaryRowFactory&m\MockInterface $answersSummaryRowFactory;
 
-    private $viewRenderer;
+    private RendererInterface&m\MockInterface $viewRenderer;
 
-    private $headerAnswersSummaryRowsAdder;
+    private HeaderAnswersSummaryRowsAdder $headerAnswersSummaryRowsAdder;
 
     #[\Override]
     public function setUp(): void

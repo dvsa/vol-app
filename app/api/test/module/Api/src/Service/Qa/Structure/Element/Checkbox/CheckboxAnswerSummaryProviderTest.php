@@ -18,7 +18,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class CheckboxAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $checkboxAnswerSummaryProvider;
+    private CheckboxAnswerSummaryProvider $checkboxAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void

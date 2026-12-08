@@ -7,15 +7,14 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\CommonPsvVehiclesFilters;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\FormService\Form\Lva\CommonPsvVehiclesFilters::class)]
 final class CommonPsvVehiclesFiltersTest extends MockeryTestCase
 {
-    /** @var CommonPsvVehiclesFilters  */
-    private $sut;
+    private CommonPsvVehiclesFilters $sut;
 
-    /** @var  \Common\Service\Helper\FormHelperService | m\MockInterface */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

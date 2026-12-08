@@ -23,19 +23,19 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class QaContextGeneratorTest extends MockeryTestCase
 {
-    private $slug = 'removals-eligibility';
+    private string $slug = 'removals-eligibility';
 
-    private $irhpApplicationId = 77;
+    private int $irhpApplicationId = 77;
 
-    private $irhpPermitApplicationId = 123;
+    private int $irhpPermitApplicationId = 123;
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
-    private $applicationStepRepo;
+    private ApplicationStepRepo&m\MockInterface $applicationStepRepo;
 
-    private $qaContextFactory;
+    private QaContextFactory&m\MockInterface $qaContextFactory;
 
-    private $qaContextGenerator;
+    private QaContextGenerator $qaContextGenerator;
 
     #[\Override]
     public function setUp(): void

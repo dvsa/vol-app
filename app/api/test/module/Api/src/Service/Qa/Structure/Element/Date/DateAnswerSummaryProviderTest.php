@@ -17,7 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class DateAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $dateAnswerSummaryProvider;
+    private DateAnswerSummaryProvider $dateAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void

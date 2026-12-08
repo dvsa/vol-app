@@ -15,7 +15,6 @@ use Mockery as m;
 use Dvsa\Olcs\Api\Domain\CommandHandler\DvsaReports\GetRedirect as GetRedirectHandler;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\DvsaReports\GetRedirect as GetRedirectCmd;
-use Mockery\LegacyMockInterface;
 use Mockery\MockInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use ReflectionClass;
@@ -25,12 +24,9 @@ use ReflectionClass;
  */
 final class GetRedirectTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var Client|(Client&LegacyMockInterface)|(Client&MockInterface)|LegacyMockInterface|MockInterface
-     */
-    private $mockHttpClient;
+    private Client&MockInterface $mockHttpClient;
 
-    private $config = [
+    private array $config = [
         'top-report-link' => [
             'targetUrl' => 'apiurl',
             'apiKey' => '123',

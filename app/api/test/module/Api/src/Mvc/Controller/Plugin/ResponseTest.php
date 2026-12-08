@@ -15,14 +15,13 @@ use org\bovigo\vfs\vfsStream;
 use Laminas\Http\Headers;
 use Laminas\Http\Response as HttpResponse;
 use Laminas\View\Model\JsonModel;
+use Dvsa\Olcs\Api\Mvc\Controller\Plugin\Response;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Mvc\Controller\Plugin\Response::class)]
 final class ResponseTest extends MockeryTestCase
 {
-    /** @var  Plugin\Response */
-    private $sut;
-    /** @var  HttpResponse */
-    private $response;
+    private Response&m\MockInterface $sut;
+    private HttpResponse $response;
 
     public function setUp(): void
     {

@@ -14,8 +14,7 @@ use Psr\Container\ContainerInterface;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Publication\Context\AbstractFactory::class)]
 final class AbstractFactoryTest extends MockeryTestCase
 {
-    /** @var ContainerInterface| m\MockInterface */
-    private $mockSl;
+    private ContainerInterface&m\MockInterface $mockSl;
 
     #[\Override]
     public function setUp(): void

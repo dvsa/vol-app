@@ -21,11 +21,9 @@ use Dvsa\Olcs\Api\Entity\Template\Template;
  */
 final class DatabaseTwigLoaderTest extends MockeryTestCase
 {
-    /** @var DatabaseTwigLoader */
-    private $sut;
+    private DatabaseTwigLoader $sut;
 
-    /** @var DatabaseTemplateFetcher */
-    private $databaseTemplateFetcher;
+    private DatabaseTemplateFetcher&m\MockInterface $databaseTemplateFetcher;
 
     #[\Override]
     public function setUp(): void

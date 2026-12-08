@@ -16,8 +16,7 @@ use RuntimeException;
 
 final class BucketBrowserOverwriteTest extends AbstractCommandHandlerTestCase
 {
-    /** @var m\MockInterface|S3BucketBrowser */
-    private $mockBrowser;
+    private S3BucketBrowser&m\MockInterface $mockBrowser;
 
     public function setUp(): void
     {

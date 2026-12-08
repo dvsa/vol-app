@@ -20,15 +20,15 @@ use RuntimeException;
  */
 final class StockLicenceMaxPermittedCounterTest extends MockeryTestCase
 {
-    private $irhpPermitType;
+    private IrhpPermitType&m\MockInterface $irhpPermitType;
 
-    private $irhpPermitStock;
+    private IrhpPermitStock&m\MockInterface $irhpPermitStock;
 
-    private $licence;
+    private Licence&m\MockInterface $licence;
 
-    private $irhpPermitRepo;
+    private IrhpPermitRepository&m\MockInterface $irhpPermitRepo;
 
-    private $stockLicenceMaxPermittedCounter;
+    private StockLicenceMaxPermittedCounter $stockLicenceMaxPermittedCounter;
 
     #[\Override]
     public function setUp(): void

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Service\Publication\Process\Schedule41\Text3;
 
 /**
  * Text3Test
@@ -20,10 +21,7 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
  */
 final class Text3Test extends MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Api\Service\Publication\Process\Variation\Text2
-     */
-    private $sut;
+    private Text3 $sut;
 
     public function setUp(): void
     {

@@ -34,7 +34,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
      */
     private $sut;
 
-    private $repoMap = [];
+    private array $repoMap = [];
 
     public function setUp(): void
     {

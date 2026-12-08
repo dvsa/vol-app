@@ -28,23 +28,23 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
  */
 final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
 {
-    private $applicationStep;
+    private ApplicationStepEntity&m\MockInterface $applicationStep;
 
-    private $irhpApplication;
+    private IrhpApplicationEntity&m\MockInterface $irhpApplication;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $arrayCollection;
+    private ArrayCollection&m\MockInterface $arrayCollection;
 
-    private $irhpApplicationRepo;
+    private IrhpApplicationRepository&m\MockInterface $irhpApplicationRepo;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher&m\MockInterface $namedAnswerFetcher;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $stockBasedRestrictedCountryIdsProvider;
+    private StockBasedRestrictedCountryIdsProvider&m\MockInterface $stockBasedRestrictedCountryIdsProvider;
 
-    private $restrictedCountriesAnswerSaver;
+    private RestrictedCountriesAnswerSaver $restrictedCountriesAnswerSaver;
 
     #[\Override]
     public function setUp(): void

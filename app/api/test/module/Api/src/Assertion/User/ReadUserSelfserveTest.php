@@ -20,9 +20,9 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
  */
 final class ReadUserSelfserveTest extends MockeryTestCase
 {
-    private $sut;
+    private Sut $sut;
 
-    private $auth;
+    private AuthorizationService&m\MockInterface $auth;
 
     #[\Override]
     public function setUp(): void

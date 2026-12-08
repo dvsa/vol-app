@@ -36,55 +36,25 @@ use Laminas\View\Renderer\PhpRenderer;
  */
 final class GeneratorTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\MockInterface|PhpRenderer
-     */
-    private $viewRenderer;
+    private PhpRenderer&m\MockInterface $viewRenderer;
 
-    /**
-     * @var \Mockery\MockInterface|NiTextTranslation
-     */
-    private $niTextTranslation;
+    private NiTextTranslation&m\MockInterface $niTextTranslation;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerMainReviewService
-     */
-    private $transportManagerMainReviewService;
+    private TransportManagerMainReviewService&m\MockInterface $transportManagerMainReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerResponsibilityReviewService
-     */
-    private $transportManagerResponsibilityReviewService;
+    private TransportManagerResponsibilityReviewService&m\MockInterface $transportManagerResponsibilityReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerOtherEmploymentReviewService
-     */
-    private $transportManagerOtherEmploymentReviewService;
+    private TransportManagerOtherEmploymentReviewService&m\MockInterface $transportManagerOtherEmploymentReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerPreviousConvictionReviewService
-     */
-    private $transportManagerPreviousConvictionReviewService;
+    private TransportManagerPreviousConvictionReviewService&m\MockInterface $transportManagerPreviousConvictionReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerPreviousLicenceReviewService
-     */
-    private $transportManagerPreviousLicenceReviewService;
+    private TransportManagerPreviousLicenceReviewService&m\MockInterface $transportManagerPreviousLicenceReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerDeclarationReviewService
-     */
-    private $transportManagerDeclarationReviewService;
+    private TransportManagerDeclarationReviewService&m\MockInterface $transportManagerDeclarationReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerSignatureReviewService
-     */
-    private $transportManagerSignatureReviewService;
+    private TransportManagerSignatureReviewService&m\MockInterface $transportManagerSignatureReviewService;
 
-    /**
-     * @var Generator
-     */
-    private $sut;
+    private Generator $sut;
 
     #[\Override]
     public function setUp(): void

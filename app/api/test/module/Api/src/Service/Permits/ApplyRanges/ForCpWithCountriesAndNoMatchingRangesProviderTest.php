@@ -21,23 +21,23 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitRange;
  */
 final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTestCase
 {
-    private $result;
+    private Result $result;
 
-    private $range1;
+    private array $range1;
 
-    private $range2;
+    private array $range2;
 
-    private $range3;
+    private array $range3;
 
-    private $ranges;
+    private array $ranges;
 
-    private $unrestrictedWithLowestStartNumberProvider;
+    private UnrestrictedWithLowestStartNumberProvider&m\MockInterface $unrestrictedWithLowestStartNumberProvider;
 
-    private $restrictedWithFewestCountriesProvider;
+    private RestrictedWithFewestCountriesProvider&m\MockInterface $restrictedWithFewestCountriesProvider;
 
-    private $highestAvailabilityRangeSelector;
+    private HighestAvailabilityRangeSelector&m\MockInterface $highestAvailabilityRangeSelector;
 
-    private $forCpWithCountriesAndNoMatchingRangesProvider;
+    private ForCpWithCountriesAndNoMatchingRangesProvider $forCpWithCountriesAndNoMatchingRangesProvider;
 
     #[\Override]
     public function setUp(): void

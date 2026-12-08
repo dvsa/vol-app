@@ -19,11 +19,9 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\AbstractReviewService::class)]
 final class AbstractReviewServiceTest extends MockeryTestCase
 {
-    /** @var AbstractReviewServiceStub */
-    private $sut;
+    private AbstractReviewServiceStub $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

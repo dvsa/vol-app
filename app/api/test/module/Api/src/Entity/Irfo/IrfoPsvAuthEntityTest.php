@@ -29,12 +29,9 @@ final class IrfoPsvAuthEntityTest extends EntityTester
     /** @var  Entity */
     protected $entity;
 
-    /** @var  OrganisationEntity | m\MockInterface */
-    private $mockOrg;
-    /** @var  IrfoPsvAuthTypeEntity | m\MockInterface */
-    private $mockType;
-    /** @var  RefData */
-    private $status;
+    private OrganisationEntity&m\MockInterface $mockOrg;
+    private IrfoPsvAuthTypeEntity&m\MockInterface $mockType;
+    private RefData $status;
 
     #[\Override]
     public function setUp(): void

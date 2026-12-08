@@ -21,11 +21,11 @@ use RuntimeException;
  */
 final class StandardFieldsGeneratorTest extends MockeryTestCase
 {
-    private $irhpPermitStock;
+    private IrhpPermitStock&m\MockInterface $irhpPermitStock;
 
-    private $currentFieldValuesGenerator;
+    private CurrentFieldValuesGenerator&m\MockInterface $currentFieldValuesGenerator;
 
-    private $standardFieldsGenerator;
+    private StandardFieldsGenerator $standardFieldsGenerator;
 
     #[\Override]
     public function setUp(): void

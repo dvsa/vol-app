@@ -10,8 +10,7 @@ use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Data\AbstractListDataService::class)]
 final class AbstractListDataServiceTest extends AbstractListDataServiceTestCase
 {
-    /** @var  AbstractListDataServiceStub */
-    private $sut;
+    private AbstractListDataServiceStub $sut;
 
     #[\Override]
     protected function setUp(): void

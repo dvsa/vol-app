@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity as Entities;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerLicence as Entity;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Entity\Tm\TransportManagerLicence::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Entity\Tm\AbstractTransportManagerLicence::class)]
@@ -21,11 +22,9 @@ final class TransportManagerLicenceEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /** @var  Entities\Licence\Licence | m\MockInterface */
-    private $mockLic;
+    private Licence&m\MockInterface $mockLic;
 
-    /** @var  Entity */
-    private $sut;
+    private Entity $sut;
 
     public function setUp(): void
     {

@@ -24,8 +24,7 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\CompaniesHouse\Compare::class)]
 final class CompareTest extends AbstractCommandHandlerTestCase
 {
-    /** @var  CompaniesHouseApi | m\MockInterface */
-    private $mockApi;
+    private CompaniesHouseApi&m\MockInterface $mockApi;
 
     public function setUp(): void
     {

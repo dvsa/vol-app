@@ -22,23 +22,23 @@ use RuntimeException;
  */
 final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
 {
-    private $result;
+    private Result $result;
 
-    private $range1;
+    private array $range1;
 
-    private $range2;
+    private array $range2;
 
-    private $range3;
+    private array $range3;
 
-    private $ranges;
+    private array $ranges;
 
-    private $unrestrictedWithLowestStartNumberProvider;
+    private UnrestrictedWithLowestStartNumberProvider&m\MockInterface $unrestrictedWithLowestStartNumberProvider;
 
-    private $restrictedWithFewestCountriesProvider;
+    private RestrictedWithFewestCountriesProvider&m\MockInterface $restrictedWithFewestCountriesProvider;
 
-    private $highestAvailabilityRangeSelector;
+    private HighestAvailabilityRangeSelector&m\MockInterface $highestAvailabilityRangeSelector;
 
-    private $forCpWithNoCountriesProvider;
+    private ForCpWithNoCountriesProvider $forCpWithNoCountriesProvider;
 
     #[\Override]
     public function setUp(): void

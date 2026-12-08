@@ -17,8 +17,7 @@ use Common\Service\Cqrs\Response;
  */
 final class LicenceTest extends AbstractDataServiceTestCase
 {
-    /** @var Licence */
-    private $sut;
+    private Licence $sut;
 
     #[\Override]
     protected function setUp(): void

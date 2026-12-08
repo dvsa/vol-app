@@ -13,8 +13,7 @@ use Common\Service\Cqrs\Response;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Data\ContactDetails::class)]
 final class ContactDetailsTest extends AbstractListDataServiceTestCase
 {
-    /** @var ContactDetails */
-    private $sut;
+    private ContactDetails $sut;
 
     #[\Override]
     protected function setUp(): void

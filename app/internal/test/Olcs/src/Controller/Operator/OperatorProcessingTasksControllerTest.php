@@ -18,7 +18,7 @@ use Common\Service\Table\TableBuilder;
  */
 final class OperatorProcessingTasksControllerTest extends MockeryTestCase
 {
-    private $sut;
+    private Sut&m\MockInterface $sut;
 
     public function setUp(): void
     {

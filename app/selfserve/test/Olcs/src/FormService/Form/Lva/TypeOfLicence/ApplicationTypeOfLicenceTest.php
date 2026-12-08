@@ -17,15 +17,12 @@ use Laminas\Form\FieldsetInterface;
 
 final class ApplicationTypeOfLicenceTest extends MockeryTestCase
 {
-    /**
-     * @var ApplicationTypeOfLicence
-     */
-    private $sut;
+    private ApplicationTypeOfLicence $sut;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
-    private $fsm;
-    private $permission;
+    private FormServiceManager&m\MockInterface $fsm;
+    private Permission&m\MockInterface $permission;
 
     #[\Override]
     public function setUp(): void

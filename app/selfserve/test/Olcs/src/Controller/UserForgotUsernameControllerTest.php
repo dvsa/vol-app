@@ -20,11 +20,11 @@ use Laminas\Mvc\Controller\Plugin\Params;
 
 final class UserForgotUsernameControllerTest extends TestCase
 {
-    private $sut;
+    private Sut&m\MockInterface $sut;
 
-    private $mockflashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $mockflashMessengerHelper;
 
-    private $mockformHelper;
+    private FormHelperService&m\MockInterface $mockformHelper;
 
     #[\Override]
     public function setUp(): void

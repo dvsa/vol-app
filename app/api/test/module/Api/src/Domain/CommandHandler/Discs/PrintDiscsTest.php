@@ -28,7 +28,7 @@ use Dvsa\Olcs\Api\Entity\System\SystemParameter;
  */
 final class PrintDiscsTest extends AbstractCommandHandlerTestCase
 {
-    private $batchSize = 180;
+    private int $batchSize = 180;
 
     public function setUp(): void
     {

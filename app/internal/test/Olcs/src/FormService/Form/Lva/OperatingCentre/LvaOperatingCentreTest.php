@@ -16,6 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\OperatingCentre\LvaOperatingCentre;
 use Laminas\Form\FieldsetInterface;
 use Laminas\Form\Element\MultiCheckbox;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Lva Operating Centre Test
@@ -25,9 +26,9 @@ use Laminas\Form\Element\MultiCheckbox;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class LvaOperatingCentreTest extends MockeryTestCase
 {
-    private $sut;
+    private LvaOperatingCentre $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

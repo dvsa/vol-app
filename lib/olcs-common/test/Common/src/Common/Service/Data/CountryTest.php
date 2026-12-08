@@ -16,8 +16,7 @@ use Common\Service\Cqrs\Response;
  */
 final class CountryTest extends AbstractDataServiceTestCase
 {
-    /** @var Country */
-    private $sut;
+    private Country $sut;
 
     #[\Override]
     protected function setUp(): void

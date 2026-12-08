@@ -7,6 +7,7 @@ namespace OlcsTest\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\VehiclesVehicle;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Vehicles Vehicle Test
@@ -15,9 +16,9 @@ use Olcs\FormService\Form\Lva\VehiclesVehicle;
  */
 final class VehiclesVehicleTest extends MockeryTestCase
 {
-    private $sut;
+    private VehiclesVehicle $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

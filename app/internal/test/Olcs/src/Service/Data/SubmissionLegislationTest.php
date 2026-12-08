@@ -12,18 +12,17 @@ use Olcs\Service\Data\SubmissionLegislation;
  */
 final class SubmissionLegislationTest extends AbstractPublicInquiryDataTestCase
 {
-    private $reasons = [
+    private array $reasons = [
         ['id' => 12, 'description' => 'Description 1', 'isProposeToRevoke' => 'Y'],
         ['id' => 15, 'description' => 'Description 2', 'isProposeToRevoke' => 'N'],
     ];
 
-    private $reasons2 = [
+    private array $reasons2 = [
         ['value' => 12, 'label' => 'Description 1', 'attributes' => ['data-in-office-revokation' => 'Y']],
         ['value' => 15, 'label' => 'Description 2', 'attributes' => ['data-in-office-revokation' => 'N']],
     ];
 
-    /** @var SubmissionLegislation */
-    private $sut;
+    private SubmissionLegislation $sut;
 
     protected function setUp(): void
     {

@@ -15,7 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class CabotageOnlyAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $sut;
+    private CabotageOnlyAnswerSummaryProvider $sut;
 
     #[\Override]
     public function setUp(): void

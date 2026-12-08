@@ -19,7 +19,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class PopulateTest extends AbstractCommandHandlerTestCase
 {
-    private $mockedConnection;
+    private Connection&m\MockInterface $mockedConnection;
 
     public function setUp(): void
     {

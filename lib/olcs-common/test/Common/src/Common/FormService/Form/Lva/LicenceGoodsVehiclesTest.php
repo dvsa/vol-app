@@ -10,6 +10,8 @@ use Common\FormService\Form\Lva\LicenceGoodsVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
 use Common\FormService\Form\Lva\Licence;
 use Common\FormService\Form\Lva\LicenceVariationVehicles;
+use Common\Service\Helper\FormHelperService;
+use Common\FormService\FormServiceManager;
 
 /**
  * Licence Goods Vehicles Test
@@ -18,11 +20,11 @@ use Common\FormService\Form\Lva\LicenceVariationVehicles;
  */
 final class LicenceGoodsVehiclesTest extends MockeryTestCase
 {
-    private $sut;
+    private LicenceGoodsVehicles $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    private $formService;
+    private FormServiceManager&m\MockInterface $formService;
 
     #[\Override]
     protected function setUp(): void

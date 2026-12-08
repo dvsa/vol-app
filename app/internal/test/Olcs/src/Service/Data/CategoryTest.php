@@ -14,8 +14,7 @@ use Common\Service\Cqrs\Response;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\Category::class)]
 final class CategoryTest extends AbstractListDataServiceTestCase
 {
-    /** @var Category */
-    private $sut;
+    private Category $sut;
 
     protected function setUp(): void
     {

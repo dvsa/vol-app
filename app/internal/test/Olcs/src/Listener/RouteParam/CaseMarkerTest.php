@@ -17,9 +17,9 @@ use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class CaseMarkerTest extends TestCase
 {
-    private $sut;
-    private $mockQueryService;
-    private $mockAnnotationBuilderService;
+    private CaseMarker $sut;
+    private m\MockInterface $mockQueryService;
+    private AnnotationBuilder&m\MockInterface $mockAnnotationBuilderService;
 
     #[\Override]
     public function setUp(): void

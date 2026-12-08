@@ -25,11 +25,11 @@ final class OptionListTest extends MockeryTestCase
     public const string ITEM_2_LABEL = 'Metals';
     public const string ITEM_2_HINT = 'Hint for the Metals item';
 
-    private $option1;
+    private Option&m\MockInterface $option1;
 
-    private $option2;
+    private Option&m\MockInterface $option2;
 
-    private $optionList;
+    private OptionList $optionList;
 
     #[\Override]
     public function setUp(): void

@@ -20,11 +20,11 @@ use Laminas\Router\RouteMatch;
 
 final class TermsAgreedListenerTest extends MockeryTestCase
 {
-    private $sut;
+    private TermsAgreedListener $sut;
 
-    private $identityProvider;
+    private JWTIdentityProvider&m\MockInterface $identityProvider;
 
-    private $urlHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
     #[\Override]
     public function setUp(): void

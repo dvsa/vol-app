@@ -16,7 +16,7 @@ use RuntimeException;
  */
 final class PermitUsageSelectionGeneratorTest extends MockeryTestCase
 {
-    private $permitUsageSelectionGenerator;
+    private PermitUsageSelectionGenerator $permitUsageSelectionGenerator;
 
     #[\Override]
     public function setUp(): void

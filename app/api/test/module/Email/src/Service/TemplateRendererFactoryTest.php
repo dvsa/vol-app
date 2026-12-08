@@ -18,7 +18,7 @@ use Dvsa\Olcs\Email\Service\TemplateRendererFactory;
  */
 final class TemplateRendererFactoryTest extends MockeryTestCase
 {
-    private $sut;
+    private TemplateRendererFactory $sut;
 
     #[\Override]
     public function setUp(): void

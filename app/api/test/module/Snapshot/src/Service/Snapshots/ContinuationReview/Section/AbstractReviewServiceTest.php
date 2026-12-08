@@ -12,10 +12,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class AbstractReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private AbstractReviewServiceStub $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

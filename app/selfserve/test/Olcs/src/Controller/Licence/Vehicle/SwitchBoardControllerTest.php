@@ -34,46 +34,22 @@ use Olcs\Session\LicenceVehicleManagement;
 
 final class SwitchBoardControllerTest extends MockeryTestCase
 {
-    public $sut;
-    /**
-     * @var FlashMessengerInterface
-     */
-    private $flashMessengerMock;
+    public SwitchBoardController $sut;
+    private FlashMessengerInterface&MockInterface $flashMessengerMock;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelperMock;
+    private FormHelperService&MockInterface $formHelperMock;
 
-    /**
-     * @var HandleQuery
-     */
-    private $queryHandlerMock;
+    private HandleQuery&MockInterface $queryHandlerMock;
 
-    /**
-     * @var Redirect
-     */
-    private $redirectHelperMock;
+    private Redirect&MockInterface $redirectHelperMock;
 
-    /**
-     * @var ResponseHelperService
-     */
-    private $responseHelperMock;
+    private ResponseHelperService&MockInterface $responseHelperMock;
 
-    /**
-     * @var LicenceVehicleManagement
-     */
-    private $sessionMock;
+    private LicenceVehicleManagement $sessionMock;
 
-    /**
-     * @var Url
-     */
-    private $urlHelperMock;
+    private Url&MockInterface $urlHelperMock;
 
-    /**
-     * @var FormValidator
-     */
-    private $formValidatorMock;
+    private FormValidator&MockInterface $formValidatorMock;
 
     protected const array VEHICLES_ROUTE = ['lva-licence/vehicles', [], [], true];
     protected const string A_DECISION_VALUE = 'A_DECISION_VALUE';

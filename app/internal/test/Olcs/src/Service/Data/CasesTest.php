@@ -17,8 +17,7 @@ use Common\Service\Cqrs\Response;
  */
 final class CasesTest extends AbstractDataServiceTestCase
 {
-    /** @var Cases */
-    private $sut;
+    private Cases $sut;
 
     protected function setUp(): void
     {

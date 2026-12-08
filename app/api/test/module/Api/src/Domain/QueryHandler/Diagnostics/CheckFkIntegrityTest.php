@@ -17,8 +17,7 @@ use Doctrine\DBAL\Connection;
 
 final class CheckFkIntegrityTest extends QueryHandlerTestCase
 {
-    /** @var m\MockInterface|PDO */
-    private $mockPdo;
+    private PDO&m\MockInterface $mockPdo;
 
     public function setUp(): void
     {

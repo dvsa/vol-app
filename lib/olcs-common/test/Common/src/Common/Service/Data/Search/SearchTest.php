@@ -26,17 +26,13 @@ use Common\Data\Object\Search\SearchAbstract;
  */
 final class SearchTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface */
-    private $tableService;
+    private TableFactory&m\MockInterface $tableService;
 
-    /** @var  m\MockInterface */
-    private $viewHelperManager;
+    private ViewHelperManager&m\MockInterface $viewHelperManager;
 
-    /** @var  m\MockInterface */
-    private $searchTypeManager;
+    private SearchTypeManager&m\MockInterface $searchTypeManager;
 
-    /** @var Search */
-    private $sut;
+    private Search $sut;
 
     #[\Override]
     protected function setUp(): void

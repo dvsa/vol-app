@@ -16,8 +16,7 @@ use Common\Service\Cqrs\Response;
  */
 final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestCase
 {
-    /** @var BusRegSearchViewListDataService */
-    private $sut;
+    private BusRegSearchViewListDataService $sut;
 
     #[\Override]
     protected function setUp(): void

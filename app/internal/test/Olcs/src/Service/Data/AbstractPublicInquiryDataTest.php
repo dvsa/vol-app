@@ -16,8 +16,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
     public const int LIC_ID = 9999;
     public const int APP_ID = 8888;
 
-    /** @var  m\MockInterface | AbstractPublicInquiryData */
-    private $sut;
+    private AbstractPublicInquiryData&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

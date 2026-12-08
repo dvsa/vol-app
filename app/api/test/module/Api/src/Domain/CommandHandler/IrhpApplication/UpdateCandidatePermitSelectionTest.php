@@ -33,7 +33,7 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
 {
     public const int IRHP_APPLICATION_ID = 47;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
     public function setUp(): void
     {

@@ -26,18 +26,15 @@ use LmcRbacMvc\Service\AuthorizationService;
 
 final class VariationOperatingCentresTest extends MockeryTestCase
 {
-    private $form;
+    private Form&m\MockInterface $form;
 
-    /**
-     * @var VariationOperatingCentres
-     */
-    private $sut;
+    private VariationOperatingCentres $sut;
 
-    private $mockFormHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
-    private $tableBuilder;
+    private TableFactory&m\MockInterface $tableBuilder;
 
-    private $translator;
+    private TranslationHelperService&m\MockInterface $translator;
 
     #[\Override]
     protected function setUp(): void

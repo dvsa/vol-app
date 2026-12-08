@@ -9,18 +9,16 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Service\Publication;
 use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Dvsa\Olcs\Api\Service\Publication\PublicationGenerator;
-use Laminas\ServiceManager\ServiceLocatorInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Service\Publication\Context\ContextInterface;
+use Dvsa\Olcs\Api\Service\Publication\Context\PluginManager;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Publication\PublicationGenerator::class)]
 final class PublicationGeneratorTest extends MockeryTestCase
 {
-    /** @var ServiceLocatorInterface|m\MockInterface */
-    private $mockCtxMngr;
-    /** @var ServiceLocatorInterface|m\MockInterface */
-    private $mockProcessMngr;
+    private PluginManager&m\MockInterface $mockCtxMngr;
+    private \Dvsa\Olcs\Api\Service\Publication\Process\PluginManager&m\MockInterface $mockProcessMngr;
 
     #[\Override]
     public function setUp(): void

@@ -6,6 +6,7 @@ namespace OlcsTest\Service\Marker;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Olcs\Service\Marker\LicenceStatusRuleMarker;
 
 /**
  * LicenceStatusRuleMarkerTest
@@ -14,11 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class LicenceStatusRuleMarkerTest extends TestCase
 {
-    /**
-     *
-     * @var \Olcs\Service\Marker\LicenceStatusRuleMarker
-     */
-    private $sut;
+    private LicenceStatusRuleMarker $sut;
 
     #[\Override]
     public function setUp(): void

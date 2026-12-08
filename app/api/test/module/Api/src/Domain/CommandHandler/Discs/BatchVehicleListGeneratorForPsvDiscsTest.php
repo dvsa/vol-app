@@ -20,9 +20,9 @@ use Dvsa\Olcs\Api\Entity\Queue\Queue;
  */
 final class BatchVehicleListGeneratorForPsvDiscsTest extends AbstractCommandHandlerTestCase
 {
-    private $batchSize = 180;
+    private int $batchSize = 180;
 
-    private $additionalSize = 2;
+    private int $additionalSize = 2;
 
     public function setUp(): void
     {

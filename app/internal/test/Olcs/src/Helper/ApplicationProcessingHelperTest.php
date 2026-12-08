@@ -14,7 +14,7 @@ use Olcs\Helper\ApplicationProcessingHelper;
  */
 final class ApplicationProcessingHelperTest extends \PHPUnit\Framework\TestCase
 {
-    public $sut;
+    public ApplicationProcessingHelper $sut;
 
     public function setUp(): void
     {

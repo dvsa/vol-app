@@ -24,8 +24,7 @@ use Common\Service\Cqrs\Response;
  */
 final class PresidingTcTest extends AbstractDataServiceTestCase
 {
-    /** @var PresidingTc */
-    private $sut;
+    private PresidingTc $sut;
 
     protected function setUp(): void
     {

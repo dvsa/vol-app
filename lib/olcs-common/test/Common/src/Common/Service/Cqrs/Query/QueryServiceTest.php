@@ -19,33 +19,27 @@ use Laminas\Http\Request;
 use Laminas\Http\Response;
 use Laminas\Http\Response as HttpResponse;
 use Laminas\Router\RouteInterface;
+use Laminas\Http\Client;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Cqrs\Query\QueryService::class)]
 final class QueryServiceTest extends MockeryTestCase
 {
-    private static $queryData = [
+    private static array $queryData = [
         'foo' => 'bar',
     ];
 
-    /** @var  m\MockInterface|RouteInterface */
-    private $mockRouter;
+    private RouteInterface&m\MockInterface $mockRouter;
 
-    /** @var  m\MockInterface|\Laminas\Http\Client */
-    private $mockCli;
+    private Client&m\MockInterface $mockCli;
 
-    /** @var  m\MockInterface|\Laminas\Http\Request */
-    private $mockRequest;
+    private Request&m\MockInterface $mockRequest;
 
     /** @var  QueryService | m\MockInterface */
     private $sut;
 
-    /** @var  QueryContainerInterface | m\MockInterface */
-    private $mockQueryCntr;
+    private QueryContainerInterface&m\MockInterface $mockQueryCntr;
 
-    /**
-     * @var Container|m\MockInterface
-     */
-    private $mockContainer;
+    private Container&m\MockInterface $mockContainer;
 
     #[\Override]
     protected function setUp(): void

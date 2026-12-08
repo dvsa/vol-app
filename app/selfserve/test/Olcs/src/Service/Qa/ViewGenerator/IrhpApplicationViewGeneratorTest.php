@@ -14,7 +14,7 @@ use Laminas\Mvc\MvcEvent;
 
 final class IrhpApplicationViewGeneratorTest extends MockeryTestCase
 {
-    private $irhpApplicationViewGenerator;
+    private IrhpApplicationViewGenerator $irhpApplicationViewGenerator;
 
     #[\Override]
     public function setUp(): void

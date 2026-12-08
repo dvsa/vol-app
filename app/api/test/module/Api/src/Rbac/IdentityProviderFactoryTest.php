@@ -13,10 +13,7 @@ final class IdentityProviderFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var IdentityProviderFactory
-     */
-    private $sut;
+    private IdentityProviderFactory $sut;
 
     #[\Override]
     public function setUp(): void

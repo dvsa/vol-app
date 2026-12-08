@@ -18,8 +18,7 @@ use Common\Service\Cqrs\Response;
  */
 final class ApplicationTest extends AbstractDataServiceTestCase
 {
-    /** @var Application */
-    private $sut;
+    private Application $sut;
 
     #[\Override]
     protected function setUp(): void

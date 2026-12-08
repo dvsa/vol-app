@@ -41,9 +41,9 @@ use Mockery as m;
  */
 final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
 {
-    private $mockPreviewService;
-    private $mockMasterTemplateResolver;
-    private $mockAuthService;
+    private LetterPreviewService&m\MockInterface $mockPreviewService;
+    private MasterTemplateResolver&m\MockInterface $mockMasterTemplateResolver;
+    private AuthorizationService&m\MockInterface $mockAuthService;
 
     public function setUp(): void
     {

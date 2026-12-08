@@ -17,19 +17,19 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class SelfservePageTest extends MockeryTestCase
 {
-    private $title;
+    private string $title;
 
-    private $additionalViewData;
+    private array $additionalViewData;
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $questionText;
+    private QuestionText&m\MockInterface $questionText;
 
-    private $submitOptionsName;
+    private string $submitOptionsName;
 
-    private $nextStepSlug;
+    private string $nextStepSlug;
 
-    private $selfservePage;
+    private SelfservePage $selfservePage;
 
     #[\Override]
     public function setUp(): void

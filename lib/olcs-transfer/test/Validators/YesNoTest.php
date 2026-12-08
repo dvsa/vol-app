@@ -19,7 +19,7 @@ use Dvsa\Olcs\Transfer\Validators\YesNo;
  */
 final class YesNoTest extends \PHPUnit\Framework\TestCase
 {
-    private $sut;
+    private YesNo $sut;
 
     public function setUp(): void
     {

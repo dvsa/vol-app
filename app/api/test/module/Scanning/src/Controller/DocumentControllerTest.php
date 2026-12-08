@@ -7,26 +7,19 @@ namespace Dvsa\OlcsTest\Scanning\Controller;
 use Dvsa\Olcs\Api\Domain\CommandHandlerManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Scanning\Controller\DocumentController;
+use Laminas\Http\Request;
 
 /**
  * Document controller test
  */
 final class DocumentControllerTest extends MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Scanning\Controller\DocumentController|m\Mock
-     */
-    private $sut;
+    private DocumentController&m\MockInterface $sut;
 
-    /**
-     * @var m\Mock
-     */
-    private $mockCommandHandlerManager;
+    private CommandHandlerManager&m\MockInterface $mockCommandHandlerManager;
 
-    /**
-     * @var \Laminas\Http\PhpEnvironment\Request|m\Mock
-     */
-    private $request;
+    private Request&m\MockInterface $request;
 
     #[\Override]
     protected function setUp(): void

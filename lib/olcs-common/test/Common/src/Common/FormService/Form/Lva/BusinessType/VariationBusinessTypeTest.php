@@ -12,6 +12,7 @@ use Common\FormService\Form\Lva\BusinessType\VariationBusinessType;
 use Common\FormService\FormServiceInterface;
 use Common\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\FormService\FormServiceManager;
 
 /**
  * Variation Business Type Form Test
@@ -20,14 +21,11 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationBusinessTypeTest extends MockeryTestCase
 {
-    /**
-     * @var VariationBusinessType
-     */
-    private $sut;
+    private VariationBusinessType $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     protected function setUp(): void

@@ -24,7 +24,7 @@ final class TypeBasedPermitTypeConfigProviderTest extends MockeryTestCase
 
     private const string ECMT_SHORT_TERM_RESTRICTED_COUNTRIES_QUESTION_KEY = 'ecmt.short.term.key';
 
-    private $typeBasedPermitTypeConfigProvider;
+    private TypeBasedPermitTypeConfigProvider $typeBasedPermitTypeConfigProvider;
 
     public function setUp(): void
     {

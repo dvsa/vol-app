@@ -52,10 +52,8 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
     /** @var SubmitApplication */
     protected $sut;
-    /** @var  Entity\Licence\Licence | m\MockInterface */
-    private $mockLic;
-    /** @var  Entity\Application\Application  | m\MockInterface */
-    private $mockApp;
+    private LicenceEntity&m\MockInterface $mockLic;
+    private ApplicationEntity&m\MockInterface $mockApp;
 
     private OrganisationEntity $organisation;
 

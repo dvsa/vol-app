@@ -17,7 +17,7 @@ use Dvsa\Olcs\Transfer\Command\GovUkAccount\GetGovUkAccountRedirect as GetGovUkA
  */
 final class GetGovUkAccountRedirectTest extends AbstractCommandHandlerTestCase
 {
-    public $acctService = null;
+    public (GovUkAccountService&m\MockInterface)|null $acctService = null;
 
     public function setUp(): void
     {

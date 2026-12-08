@@ -17,10 +17,7 @@ final class LicenceBuilder implements BuilderInterface
     protected const NO_EXTRA_HGVS = 0;
     protected const ONE_VEHICLE = 1;
 
-    /**
-     * @var Licence
-     */
-    private $instance;
+    private Licence $instance;
 
     /**
      * @param int|null $id

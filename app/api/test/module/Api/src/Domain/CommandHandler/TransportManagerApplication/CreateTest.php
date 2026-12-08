@@ -30,7 +30,7 @@ use Dvsa\Olcs\Api\Entity\Queue\Queue;
  */
 final class CreateTest extends AbstractCommandHandlerTestCase
 {
-    private $loggedInUser;
+    private UserEntity&m\MockInterface $loggedInUser;
 
     public function setUp(): void
     {

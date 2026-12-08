@@ -20,7 +20,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
 {
     private Sut $sut;
 
-    private $auth;
+    private AuthorizationService&m\MockInterface $auth;
 
     #[\Override]
     public function setUp(): void

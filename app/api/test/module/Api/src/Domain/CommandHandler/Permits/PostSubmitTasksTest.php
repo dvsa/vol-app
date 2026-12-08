@@ -22,7 +22,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
     public const int IRHP_APPLICATION_ID = 100;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
     public function setUp(): void
     {

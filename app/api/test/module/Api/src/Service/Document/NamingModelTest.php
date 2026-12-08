@@ -24,10 +24,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NamingModelTest extends MockeryTestCase
 {
-    /**
-     * @var NamingService
-     */
-    private $sut;
+    private NamingModel $sut;
 
     public function setUpSut(mixed $date, mixed $description, mixed $extension, mixed $category = null, mixed $subCategory = null, mixed $entity = null): void
     {

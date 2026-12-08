@@ -26,8 +26,8 @@ use Olcs\Logging\Log\Logger;
  */
 final class SlaCalculatorTest extends MockeryTestCase
 {
-    public $publicHolidayRepo;
-    public $dateTimeProcessor;
+    public PublicHolidayRepo&m\MockInterface $publicHolidayRepo;
+    public TimeProcessorBuilder $dateTimeProcessor;
     public function setUp(): void
     {
         Logger::setLogger(new \Psr\Log\NullLogger());

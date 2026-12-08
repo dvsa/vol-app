@@ -22,8 +22,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
 {
     public const int USER_ID = 9999;
 
-    /** @var m\MockInterface|User */
-    private $mockUser;
+    private User&m\MockInterface $mockUser;
     /** @var  \Dvsa\Olcs\Transfer\Command\Audit\ReadLicence */
     private $command;
 

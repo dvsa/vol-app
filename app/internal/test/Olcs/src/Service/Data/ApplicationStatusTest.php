@@ -16,11 +16,9 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
 {
     public const int ORG_ID = 9999;
 
-    /** @var ApplicationStatus */
-    private $sut;
+    private ApplicationStatus $sut;
 
-    /** @var  \Laminas\Http\Response | m\MockInterface */
-    private $mockResp;
+    private Response&m\MockInterface $mockResp;
 
     protected function setUp(): void
     {

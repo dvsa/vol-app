@@ -15,8 +15,7 @@ use Laminas\Form\FormInterface;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Data\Mapper\Lva\PhoneContact::class)]
 final class PhoneContactTest extends MockeryTestCase
 {
-    /** @var  array */
-    private $formData;
+    private array $formData;
 
     #[\Override]
     public function setUp(): void

@@ -21,17 +21,17 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class CheckboxAnswerSaverTest extends MockeryTestCase
 {
-    private $fieldsetName;
+    private string $fieldsetName;
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $genericAnswerFetcher;
+    private GenericAnswerFetcher&m\MockInterface $genericAnswerFetcher;
 
-    private $checkboxAnswerSaver;
+    private CheckboxAnswerSaver $checkboxAnswerSaver;
 
     #[\Override]
     public function setUp(): void

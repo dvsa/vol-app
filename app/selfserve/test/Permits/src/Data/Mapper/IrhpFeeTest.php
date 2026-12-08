@@ -16,9 +16,9 @@ use Laminas\Form\Form;
  */
 final class IrhpFeeTest extends TestCase
 {
-    private $irhpFee;
+    private IrhpFee $irhpFee;
 
-    private $form;
+    private Form&m\MockInterface $form;
 
     #[\Override]
     public function setUp(): void

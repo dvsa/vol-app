@@ -13,10 +13,7 @@ final class LicenceOperatingCentreBuilder implements BuilderInterface
 {
     protected const AN_ID = 1;
 
-    /**
-     * @var LicenceOperatingCentre
-     */
-    private $instance;
+    private LicenceOperatingCentre $instance;
 
     public function __construct(Licence $licence, ?int $id = self::AN_ID)
     {

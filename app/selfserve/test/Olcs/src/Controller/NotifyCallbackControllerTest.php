@@ -28,8 +28,8 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     private const string TOKEN = 'a-long-secret-token';
     private const string BODY = '{"id": "740e5834-3a29-46b4-9a6f-16142fde533a", "status": "delivered", "completed_at": "2026-11-11T12:00:00.000000Z", "sent_at": "2026-11-11T11:59:00.000000Z", "reference": "dev-sms-555"}';
 
-    private $commandSender;
-    private $logger;
+    private CommandSender&m\MockInterface $commandSender;
+    private LoggerInterface&m\MockInterface $logger;
 
     public function setUp(): void
     {

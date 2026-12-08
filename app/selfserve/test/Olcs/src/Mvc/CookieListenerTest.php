@@ -19,14 +19,11 @@ use Laminas\View\Helper\Placeholder\Container;
 
 final class CookieListenerTest extends MockeryTestCase
 {
-    /**
-     * @var CookieListener
-     */
-    private $sut;
+    private CookieListener $sut;
 
-    private $cookieReader;
+    private CookieReader&m\MockInterface $cookieReader;
 
-    private $placeholder;
+    private Placeholder&m\MockInterface $placeholder;
 
     #[\Override]
     public function setUp(): void

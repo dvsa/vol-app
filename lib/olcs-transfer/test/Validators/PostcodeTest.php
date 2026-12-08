@@ -19,7 +19,7 @@ use Dvsa\Olcs\Transfer\Validators\Postcode;
  */
 final class PostcodeTest extends \PHPUnit\Framework\TestCase
 {
-    private $sut;
+    private Postcode $sut;
 
     public function setUp(): void
     {

@@ -23,15 +23,9 @@ use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuth;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\FeesHelperService::class)]
 final class FeesHelperServiceTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\MockInterface (Dvsa\Olcs\Api\Domain\Repository\Application)
-     */
-    private $applicationRepo;
+    private ReadonlyRepositoryInterface&m\MockInterface $applicationRepo;
 
-    /**
-     * @var \Mockery\MockInterface|IrhpApplicationRepo
-     */
-    private $irhpApplicationRepo;
+    private IrhpApplicationRepo&m\MockInterface $irhpApplicationRepo;
 
     /**
      * @var FeesHelperService

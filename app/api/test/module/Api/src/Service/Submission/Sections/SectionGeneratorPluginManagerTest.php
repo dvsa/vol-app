@@ -14,8 +14,7 @@ use Psr\Container\ContainerInterface;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Submission\Sections\SectionGeneratorPluginManager::class)]
 final class SectionGeneratorPluginManagerTest extends MockeryTestCase
 {
-    /** @var  SectionGeneratorPluginManager */
-    private $sut;
+    private SectionGeneratorPluginManager $sut;
 
     #[\Override]
     public function setUp(): void

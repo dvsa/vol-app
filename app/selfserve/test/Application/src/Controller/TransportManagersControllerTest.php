@@ -29,10 +29,7 @@ use Mockery as m;
  */
 final class TransportManagersControllerTest extends MockeryTestCase
 {
-    /**
-     * @var TransportManagersController
-     */
-    protected $sut;
+    protected TransportManagersController $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function isInitializedIsCallable(): void

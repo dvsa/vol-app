@@ -22,8 +22,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
  */
 final class SafetyReviewServiceTest extends MockeryTestCase
 {
-    /** @var SafetyReviewService review service */
-    private $sut;
+    private SafetyReviewService $sut;
 
     #[\Override]
     public function setUp(): void

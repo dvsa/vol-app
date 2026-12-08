@@ -12,7 +12,7 @@ use Laminas\Form\FieldsetInterface;
 
 final class LicenceTest extends MockeryTestCase
 {
-    private $sut;
+    private Licence $sut;
 
     #[\Override]
     protected function setUp(): void

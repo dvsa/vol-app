@@ -8,12 +8,13 @@ use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Controller\Lva\Adapters\ApplicationLvaAdapter;
+use Laminas\Mvc\Controller\AbstractController;
 
 final class ApplicationLvaAdapterTest extends MockeryTestCase
 {
-    private $sut;
+    private ApplicationLvaAdapter $sut;
 
-    private $controller;
+    private AbstractController&m\MockInterface $controller;
 
     #[\Override]
     protected function setUp(): void

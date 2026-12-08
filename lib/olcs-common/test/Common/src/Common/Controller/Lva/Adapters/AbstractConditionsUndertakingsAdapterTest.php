@@ -13,9 +13,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 {
-    private $sut;
+    private AbstractConditionsUndertakingsAdapter&m\MockInterface $sut;
 
-    private $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     protected function setUp(): void

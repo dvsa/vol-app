@@ -32,7 +32,7 @@ use Dvsa\Olcs\Api\Service\FeesHelperService;
  */
 final class CreateOverpaymentFeeTest extends AbstractCommandHandlerTestCase
 {
-    private $mockFeesHelperService;
+    private FeesHelperService&m\MockInterface $mockFeesHelperService;
 
     public function setUp(): void
     {

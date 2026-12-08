@@ -27,7 +27,7 @@ use Mockery as m;
  */
 final class InitialLoadTest extends AbstractCommandHandlerTestCase
 {
-    private $mockApi;
+    private CompaniesHouseApi&m\MockInterface $mockApi;
 
     public function setUp(): void
     {

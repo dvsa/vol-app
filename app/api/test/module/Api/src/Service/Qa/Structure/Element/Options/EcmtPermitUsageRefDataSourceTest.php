@@ -24,15 +24,15 @@ final class EcmtPermitUsageRefDataSourceTest extends MockeryTestCase
         'categoryId' => 5
     ];
 
-    private $optionListOption1;
+    private Option&m\MockInterface $optionListOption1;
 
-    private $optionListOption2;
+    private Option&m\MockInterface $optionListOption2;
 
-    private $optionListOption3;
+    private Option&m\MockInterface $optionListOption3;
 
-    private $optionList;
+    private OptionList&m\MockInterface $optionList;
 
-    private $ecmtPermitUsageRefDataSource;
+    private EcmtPermitUsageRefDataSource $ecmtPermitUsageRefDataSource;
 
     #[\Override]
     public function setUp(): void

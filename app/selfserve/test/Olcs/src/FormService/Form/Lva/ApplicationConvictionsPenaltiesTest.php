@@ -20,18 +20,15 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationConvictionsPenalties
-     */
-    private $sut;
+    private ApplicationConvictionsPenalties $sut;
 
-    private $formName = 'Lva\ConvictionsPenalties';
+    private string $formName = 'Lva\ConvictionsPenalties';
 
-    private $urlHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
-    private $translator;
+    private TranslationHelperService&m\MockInterface $translator;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

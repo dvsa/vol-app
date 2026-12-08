@@ -30,10 +30,7 @@ use Common\Service\Cqrs\Response;
 
 final class IrhpPermitAdminFurnitureTest extends TestCase
 {
-    /**
-     * @var IrhpPermitAdminFurniture
-     */
-    private $sut;
+    private IrhpPermitAdminFurniture $sut;
 
     #[\Override]
     public function setUp(): void

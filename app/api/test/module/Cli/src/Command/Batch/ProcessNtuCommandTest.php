@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 
 final class ProcessNtuCommandTest extends TestCase
 {
-    private $command;
+    private ProcessNtuCommand $command;
     private $mockCommandHandlerManager;
     private $mockQueryHandlerManager;
 

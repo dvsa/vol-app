@@ -16,10 +16,7 @@ final class SessionFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var SessionFactory
-     */
-    private $sut;
+    private SessionFactory $sut;
 
     #[\Override]
     protected function setUp(): void

@@ -23,8 +23,7 @@ use Laminas\Http\Response;
 
 final class BusRegActionTest extends MockeryTestCase
 {
-    /** @var  BusRegAction */
-    private $sut;
+    private BusRegAction $sut;
 
     public function setUp(): void
     {

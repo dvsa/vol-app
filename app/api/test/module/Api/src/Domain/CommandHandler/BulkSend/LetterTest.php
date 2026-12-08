@@ -22,7 +22,7 @@ use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 final class LetterTest extends AbstractCommandHandlerTestCase
 {
-    private $mockFileUploader;
+    private ContentStoreFileUploader&m\MockInterface $mockFileUploader;
 
     public function setUp(): void
     {

@@ -12,13 +12,12 @@ use Common\Service\Cqrs\Response;
 
 final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
 {
-    private $reasons = [
+    private array $reasons = [
         ['id' => 12, 'sectionCode' => 'Section A', 'description' => 'Description 1'],
         ['id' => 15, 'sectionCode' => 'Section C', 'description' => 'Description 2'],
     ];
 
-    /** @var PublicInquiryReason */
-    private $sut;
+    private PublicInquiryReason $sut;
 
     protected function setUp(): void
     {

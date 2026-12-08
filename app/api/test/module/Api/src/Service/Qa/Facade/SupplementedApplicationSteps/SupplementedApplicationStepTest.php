@@ -17,11 +17,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class SupplementedApplicationStepTest extends MockeryTestCase
 {
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $formControlStrategy;
+    private FormControlStrategyInterface&m\MockInterface $formControlStrategy;
 
-    private $supplementedApplicationStep;
+    private SupplementedApplicationStep $supplementedApplicationStep;
 
     #[\Override]
     public function setUp(): void

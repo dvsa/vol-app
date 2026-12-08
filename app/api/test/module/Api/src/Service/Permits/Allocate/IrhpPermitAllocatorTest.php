@@ -26,9 +26,9 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
  */
 final class IrhpPermitAllocatorTest extends MockeryTestCase
 {
-    private $irhpPermitRepo;
+    private IrhpPermitRepository&m\MockInterface $irhpPermitRepo;
 
-    private $irhpPermitAllocator;
+    private IrhpPermitAllocator $irhpPermitAllocator;
 
     #[\Override]
     public function setUp(): void

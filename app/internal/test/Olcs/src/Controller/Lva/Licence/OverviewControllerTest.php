@@ -36,8 +36,8 @@ use Laminas\Mvc\Controller\Plugin\Redirect;
  */
 final class OverviewControllerTest extends AbstractLvaControllerTestCase
 {
-    private $mockLicenceOverviewHelper;
-    private $mockFormHelper;
+    private LicenceOverviewHelperService&m\MockInterface $mockLicenceOverviewHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
     public function setUp(): void
     {

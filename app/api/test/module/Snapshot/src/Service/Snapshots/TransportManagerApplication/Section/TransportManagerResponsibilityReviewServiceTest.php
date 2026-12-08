@@ -10,15 +10,14 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\TransportManagerResponsibilityReviewService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass('::class')]
 final class TransportManagerResponsibilityReviewServiceTest extends MockeryTestCase
 {
-    /** @var  TransportManagerApplication\Section\TransportManagerResponsibilityReviewService */
-    private $sut;
+    private TransportManagerResponsibilityReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

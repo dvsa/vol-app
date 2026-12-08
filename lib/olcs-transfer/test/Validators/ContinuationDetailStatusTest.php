@@ -19,7 +19,7 @@ use Dvsa\Olcs\Transfer\Validators\ContinuationDetailStatus;
  */
 final class ContinuationDetailStatusTest extends \PHPUnit\Framework\TestCase
 {
-    private $sut;
+    private ContinuationDetailStatus $sut;
 
     public function setUp(): void
     {

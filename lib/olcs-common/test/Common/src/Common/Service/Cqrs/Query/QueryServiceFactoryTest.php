@@ -24,10 +24,7 @@ final class QueryServiceFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var QueryServiceFactory
-     */
-    private $sut;
+    private QueryServiceFactory $sut;
 
     #[\Override]
     protected function setUp(): void

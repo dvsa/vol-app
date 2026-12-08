@@ -23,11 +23,11 @@ use Dvsa\Olcs\Api\Service\Qa\Strategy\FormControlStrategyInterface;
  */
 final class ApplicationAnswersClearerTest extends MockeryTestCase
 {
-    private $supplementedApplicationStepsProvider;
+    private SupplementedApplicationStepsProvider&m\MockInterface $supplementedApplicationStepsProvider;
 
-    private $qaContextFactory;
+    private QaContextFactory&m\MockInterface $qaContextFactory;
 
-    private $applicationAnswersClearer;
+    private ApplicationAnswersClearer $applicationAnswersClearer;
 
     #[\Override]
     public function setUp(): void

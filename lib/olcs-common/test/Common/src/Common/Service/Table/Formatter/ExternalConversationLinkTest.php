@@ -15,11 +15,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ExternalConversationLinkTest extends MockeryTestCase
 {
-    /** @var ExternalConversationLink */
-    private $sut;
+    private ExternalConversationLink $sut;
 
-    /** @var m\MockInterface */
-    private $urlHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
     #[\Override]
     protected function setUp(): void

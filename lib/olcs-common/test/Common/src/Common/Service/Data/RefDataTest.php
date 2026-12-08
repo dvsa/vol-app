@@ -16,8 +16,7 @@ use Common\Service\Cqrs\Response;
  */
 final class RefDataTest extends RefDataTestCase
 {
-    /** @var RefData */
-    private $sut;
+    private RefData $sut;
 
     #[\Override]
     protected function setUp(): void

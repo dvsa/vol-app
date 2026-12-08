@@ -28,10 +28,7 @@ final class CognitoClientFactoryTest extends MockeryTestCase
         CognitoClientFactory::CONFIG_HTTP => [],
     ];
 
-    /**
-     * @var CognitoClientFactory
-     */
-    private $sut;
+    private CognitoClientFactory $sut;
 
     private CacheItemPoolInterface $jwksCache;
 

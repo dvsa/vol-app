@@ -22,15 +22,9 @@ final class ApiServiceTest extends TestCase
     use ClientOptionsTestTrait;
     use GuzzleTestTrait;
 
-    /**
-     * @var RecordingLogger
-     */
-    private $logger;
+    private RecordingLogger $logger;
 
-    /**
-     * @var ApiService
-     */
-    private $sut;
+    private ApiService $sut;
 
     /**
      * @var CpmsIdentityProvider

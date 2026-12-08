@@ -37,7 +37,7 @@ use Dvsa\Olcs\Api\Domain\QueryHandler\Result as QueryResult;
  */
 final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
 {
-    private $stubLicenceData = [
+    private array $stubLicenceData = [
         'id' => 77,
         'licNo' => 'OB1234567',
         'licenceType' => [
@@ -148,7 +148,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         'niFlag' => 'N',
     ];
 
-    private $stubApplicationData = [
+    private array $stubApplicationData = [
         'id' => 9876,
         'licenceType' => [
             'id' => 'ltyp_si'

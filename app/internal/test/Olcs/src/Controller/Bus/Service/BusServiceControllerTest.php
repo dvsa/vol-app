@@ -20,11 +20,11 @@ use Common\Service\Cqrs\Response;
 final class BusServiceControllerTest extends MockeryTestCase
 {
     private $sut;
-    private $translationHelper;
-    private $formHelper;
-    private $flashMessengerHelper;
-    private $navigation;
-    private $tableFactory;
+    private TranslationHelperService&m\MockInterface $translationHelper;
+    private FormHelperService&m\MockInterface $formHelper;
+    private FlashMessengerHelperService&m\MockInterface $flashMessengerHelper;
+    private Navigation&m\MockInterface $navigation;
+    private TableFactory&m\MockInterface $tableFactory;
 
     #[\Override]
     public function setUp(): void

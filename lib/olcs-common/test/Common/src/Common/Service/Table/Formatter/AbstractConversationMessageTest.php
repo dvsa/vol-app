@@ -13,8 +13,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AbstractConversationMessageTest extends MockeryTestCase
 {
-    /** @var AbstractConversationMessage */
-    private $sut;
+    private AbstractConversationMessage&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void

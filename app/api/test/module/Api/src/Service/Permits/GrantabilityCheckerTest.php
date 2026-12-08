@@ -21,13 +21,13 @@ use RuntimeException;
  */
 final class GrantabilityCheckerTest extends MockeryTestCase
 {
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $emissionsCategoriesGrantabilityChecker;
+    private EmissionsCategoriesGrantabilityChecker&m\MockInterface $emissionsCategoriesGrantabilityChecker;
 
-    private $candidatePermitsGrantabilityChecker;
+    private CandidatePermitsGrantabilityChecker&m\MockInterface $candidatePermitsGrantabilityChecker;
 
-    private $grantabilityChecker;
+    private GrantabilityChecker $grantabilityChecker;
 
     #[\Override]
     public function setUp(): void

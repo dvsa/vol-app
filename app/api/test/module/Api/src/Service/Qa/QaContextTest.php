@@ -15,11 +15,11 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
  */
 final class QaContextTest extends MockeryTestCase
 {
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaEntity;
+    private IrhpApplication&m\MockInterface $qaEntity;
 
-    private $qaContext;
+    private QaContext $qaContext;
 
     #[\Override]
     public function setUp(): void

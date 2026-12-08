@@ -20,12 +20,9 @@ use Psr\Container\ContainerInterface;
 
 final class CommandHandlerManagerTest extends MockeryTestCase
 {
-    /**
-     * @var CommandHandlerManager
-     */
-    private $sut;
+    private CommandHandlerManager $sut;
 
-    private $vhm;
+    private ValidationHandlerManager&m\MockInterface $vhm;
 
     #[\Override]
     public function setUp(): void

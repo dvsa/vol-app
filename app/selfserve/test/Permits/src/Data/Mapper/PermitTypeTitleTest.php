@@ -12,7 +12,7 @@ use Permits\Data\Mapper\PermitTypeTitle;
  */
 final class PermitTypeTitleTest extends TestCase
 {
-    private $pageTypeTitle;
+    private PermitTypeTitle $pageTypeTitle;
 
     #[\Override]
     public function setUp(): void

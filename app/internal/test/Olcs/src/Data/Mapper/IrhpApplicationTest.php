@@ -8,15 +8,16 @@ use Common\RefData;
 use Common\Service\Qa\DataTransformer\ApplicationStepsPostDataTransformer;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Olcs\Data\Mapper\IrhpApplication;
 
 /**
  * IrhpApplicationTest
  */
 final class IrhpApplicationTest extends MockeryTestCase
 {
-    private $applicationStepsPostDataTransformer;
+    private ApplicationStepsPostDataTransformer&m\MockInterface $applicationStepsPostDataTransformer;
 
-    private $sut;
+    private IrhpApplication $sut;
 
     #[\Override]
     public function setUp(): void

@@ -6,6 +6,7 @@ namespace OlcsTest\Service\Marker;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Olcs\Service\Marker\CaseAppealMarker;
 
 /**
  * CaseStayMarkerTest
@@ -14,11 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class CaseAppealMarkerTest extends TestCase
 {
-    /**
-     *
-     * @var \Olcs\Service\Marker\CaseStayMarker
-     */
-    private $sut;
+    private CaseAppealMarker $sut;
 
     #[\Override]
     public function setUp(): void

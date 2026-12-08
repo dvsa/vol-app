@@ -27,7 +27,7 @@ use Mockery as m;
  */
 final class DownloadReportTest extends AbstractCommandHandlerTestCase
 {
-    public $mockCpmsService;
+    public CpmsHelper&m\MockInterface $mockCpmsService;
 
     public function setUp(): void
     {

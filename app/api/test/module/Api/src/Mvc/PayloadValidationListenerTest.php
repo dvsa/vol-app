@@ -21,8 +21,8 @@ use Laminas\Http\Header\ContentType;
 
 final class PayloadValidationListenerTest extends MockeryTestCase
 {
-    public $annotationBuilder;
-    public $sut;
+    public AnnotationBuilder&m\MockInterface $annotationBuilder;
+    public Sut $sut;
     public function setUp(): void
     {
         $this->annotationBuilder = m::mock(AnnotationBuilder::class);

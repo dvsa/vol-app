@@ -22,13 +22,13 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Options\OptionList;
  */
 final class RadioAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $radioOption2;
+    private Option&m\MockInterface $radioOption2;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $element;
+    private ElementInterface&m\MockInterface $element;
 
-    private $radioAnswerSummaryProvider;
+    private RadioAnswerSummaryProvider $radioAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void

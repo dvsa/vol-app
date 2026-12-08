@@ -17,17 +17,17 @@ use RuntimeException;
  */
 final class TranslateableTextTest extends MockeryTestCase
 {
-    private $key;
+    private string $key;
 
-    private $parameter1Representation;
+    private array $parameter1Representation;
 
-    private $parameter1;
+    private TranslateableTextParameter&m\MockInterface $parameter1;
 
-    private $parameter2Representation;
+    private array $parameter2Representation;
 
-    private $parameter2;
+    private TranslateableTextParameter&m\MockInterface $parameter2;
 
-    private $translateableText;
+    private TranslateableText $translateableText;
 
     #[\Override]
     public function setUp(): void

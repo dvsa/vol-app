@@ -16,10 +16,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\ElementInterface;
 use Common\Service\Cqrs\Response;
+use Laminas\Http\Request;
 
 final class ChecklistControllerTest extends MockeryTestCase
 {
-    public $request;
+    public Request&m\MockInterface $request;
     public $sut;
     #[\Override]
     protected function setUp(): void

@@ -11,6 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\BusinessType\ApplicationBusinessType;
 use Common\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\FormService\FormServiceManager;
 
 /**
  * Application Business Type Form Test
@@ -19,14 +20,11 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class ApplicationBusinessTypeTest extends MockeryTestCase
 {
-    /**
-     * @var ApplicationBusinessType
-     */
-    private $sut;
+    private ApplicationBusinessType $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     protected function setUp(): void

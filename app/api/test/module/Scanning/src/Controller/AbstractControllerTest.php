@@ -14,6 +14,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Logging\Log\Logger;
 use Laminas\Http\Headers;
+use Dvsa\Olcs\Scanning\Controller\AbstractController;
+use Laminas\Http\Response;
 
 /**
  * Abstract controller test
@@ -22,8 +24,8 @@ use Laminas\Http\Headers;
  */
 final class AbstractControllerTest extends MockeryTestCase
 {
-    private $sut;
-    private $response;
+    private AbstractController&m\MockInterface $sut;
+    private Response&m\MockInterface $response;
 
     #[\Override]
     protected function setUp(): void

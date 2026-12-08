@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Validators\EbsrSubmissionStatus;
  */
 final class EbsrSubmissionStatusTest extends \PHPUnit\Framework\TestCase
 {
-    private $sut;
+    private EbsrSubmissionStatus $sut;
 
     public function setUp(): void
     {

@@ -23,13 +23,11 @@ final class OpposerEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /** @var  ContactDetails */
-    private $mockCd;
-    private $opposerType;
-    private $oppositionType;
+    private ContactDetails&m\MockInterface $mockCd;
+    private RefData $opposerType;
+    private RefData $oppositionType;
 
-    /** @var  Entity */
-    private $sut;
+    private Entity $sut;
 
     #[\Override]
     public function setUp(): void

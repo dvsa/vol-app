@@ -14,11 +14,11 @@ use Common\FormService\FormServiceManager;
 
 final class LicenceBusinessDetailsTest extends MockeryTestCase
 {
-    private $sut;
+    private LicenceBusinessDetails $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

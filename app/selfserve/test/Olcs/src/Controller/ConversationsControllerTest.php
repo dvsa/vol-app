@@ -35,16 +35,16 @@ use ReflectionClass;
 
 final class ConversationsControllerTest extends TestCase
 {
-    public $mockFlashMessengerHelper;
-    public $mockTableFactory;
-    public $mockFormHelperService;
-    public $mockNavigation;
-    public $mockForm;
-    public $mockParams;
-    public $mockUploadHelper;
-    public $mockUser;
-    public $mockFormActions;
-    private $sut;
+    public FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
+    public TableFactory&m\MockInterface $mockTableFactory;
+    public FormHelperService&m\MockInterface $mockFormHelperService;
+    public Navigation&m\MockInterface $mockNavigation;
+    public Form&m\MockInterface $mockForm;
+    public Params&m\MockInterface $mockParams;
+    public FileUploadHelperService&m\MockInterface $mockUploadHelper;
+    public User&m\MockInterface $mockUser;
+    public Fieldset&m\MockInterface $mockFormActions;
+    private Sut&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

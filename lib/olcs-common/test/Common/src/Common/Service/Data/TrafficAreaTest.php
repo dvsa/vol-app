@@ -16,8 +16,7 @@ use Common\Service\Cqrs\Response;
  */
 final class TrafficAreaTest extends AbstractDataServiceTestCase
 {
-    /** @var TrafficArea */
-    private $sut;
+    private TrafficArea $sut;
 
     #[\Override]
     protected function setUp(): void

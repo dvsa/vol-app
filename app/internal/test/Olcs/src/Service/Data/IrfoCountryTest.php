@@ -14,8 +14,7 @@ use Common\Service\Cqrs\Response;
 
 final class IrfoCountryTest extends AbstractDataServiceTestCase
 {
-    /** @var IrfoCountry */
-    private $sut;
+    private IrfoCountry $sut;
 
     protected function setUp(): void
     {

@@ -14,9 +14,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class OptionTest extends MockeryTestCase
 {
-    private $value;
+    private string $value;
 
-    private $label;
+    private string $label;
 
     #[\Override]
     public function setUp(): void

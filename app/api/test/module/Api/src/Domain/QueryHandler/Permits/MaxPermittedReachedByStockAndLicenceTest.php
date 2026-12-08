@@ -24,9 +24,9 @@ final class MaxPermittedReachedByStockAndLicenceTest extends QueryHandlerTestCas
 
     public const int LICENCE_ID = 7;
 
-    private $irhpPermitType;
+    private IrhpPermitType&m\MockInterface $irhpPermitType;
 
-    private $irhpPermitStock;
+    private IrhpPermitStock&m\MockInterface $irhpPermitStock;
 
     public function setUp(): void
     {

@@ -14,7 +14,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 final class EditorJsTest extends MockeryTestCase
 {
     private EditorJs $sut;
-    private $mockHtmlConverter;
+    private HtmlConverter&m\MockInterface $mockHtmlConverter;
 
     protected function setUp(): void
     {

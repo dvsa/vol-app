@@ -24,7 +24,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private ApplicationGoodsOcTotalAuthReviewService $sut;
 
     #[\Override]
     public function setUp(): void

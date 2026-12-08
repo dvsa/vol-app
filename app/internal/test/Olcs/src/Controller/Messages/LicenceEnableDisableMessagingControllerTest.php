@@ -40,9 +40,9 @@ use Mockery as m;
  */
 final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaControllerTestCase
 {
-    private $mockScriptFactory;
-    private $mockFormHelper;
-    private $mockFlashMessengerHelper;
+    private ScriptFactory&m\MockInterface $mockScriptFactory;
+    private FormHelperService&m\MockInterface $mockFormHelper;
+    private FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
 
     public function setUp(): void
     {

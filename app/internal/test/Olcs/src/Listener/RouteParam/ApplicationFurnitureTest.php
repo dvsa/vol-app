@@ -23,14 +23,11 @@ use Common\Service\Cqrs\Response;
 
 final class ApplicationFurnitureTest extends TestCase
 {
-    /**
-     * @var ApplicationFurniture
-     */
-    private $sut;
+    private ApplicationFurniture $sut;
 
-    private $mockViewHelperManager;
-    private $mockQuerySender;
-    private $mockRouter;
+    private HelperPluginManager&m\MockInterface $mockViewHelperManager;
+    private QuerySender&m\MockInterface $mockQuerySender;
+    private RouteStackInterface&m\MockInterface $mockRouter;
 
     #[\Override]
     public function setUp(): void

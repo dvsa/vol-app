@@ -16,7 +16,7 @@ final class ApplicationControllerTraitStub extends AbstractActionController
 {
     use ApplicationControllerTrait;
 
-    protected $lva = 'application';
+    protected string $lva = 'application';
 
     public function callRender(string|\Laminas\View\Model\ViewModel $title, ?\Common\Form\Form $form = null, array $variables = []): \Laminas\View\Model\ViewModel
     {

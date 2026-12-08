@@ -17,11 +17,9 @@ use LmcRbacMvc\Service\AuthorizationService;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Rbac\Navigation\IsAllowedListener::class)]
 final class IsAllowedListenerTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface|ModuleOptions */
-    private $mockModuleOptions;
+    private ModuleOptions&m\MockInterface $mockModuleOptions;
 
-    /** @var  m\MockInterface|AuthorizationService */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
     #[\Override]
     protected function setUp(): void

@@ -15,6 +15,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Lva\AbstractCompanySubsidiary::class)]
 final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
@@ -27,8 +28,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
 
     /** @var  AbstractCompanySubsidiaryStub */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockLicenceEntity;
+    private Licence&m\MockInterface $mockLicenceEntity;
 
     public function setUp(): void
     {

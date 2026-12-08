@@ -18,11 +18,9 @@ use Common\Service\Cqrs\Response;
  */
 final class OperatingCentresForInspectionRequestTest extends AbstractDataServiceTestCase
 {
-    /** @var OperatingCentresForInspectionRequest */
-    private $sut;
+    private OperatingCentresForInspectionRequest $sut;
 
-    /** @var FlashMessengerHelperService */
-    private $flashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $flashMessengerHelper;
 
     protected function setUp(): void
     {

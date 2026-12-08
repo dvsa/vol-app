@@ -21,10 +21,7 @@ use Common\Service\Cqrs\Response;
 
 final class CasesFurnitureTest extends MockeryTestCase
 {
-    /**
-     * @var CasesFurniture
-     */
-    private $sut;
+    private CasesFurniture $sut;
 
     #[\Override]
     public function setUp(): void

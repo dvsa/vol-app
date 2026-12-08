@@ -16,8 +16,8 @@ use Laminas\Form\Element\Hidden;
 
 final class AvailableYearsTest extends TestCase
 {
-    private $availableYears;
-    private $translationHelperService;
+    private AvailableYears $availableYears;
+    private TranslationHelperService&m\MockInterface $translationHelperService;
 
     #[\Override]
     public function setUp(): void

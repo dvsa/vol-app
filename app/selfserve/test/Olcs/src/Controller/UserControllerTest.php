@@ -30,24 +30,18 @@ use Laminas\Form\FieldsetInterface;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Controller\UserController::class)]
 final class UserControllerTest extends MockeryTestCase
 {
-    public $mockUser;
-    public $mockScriptFactory;
-    public $mockFlashMessengerHelper;
-    /** @var  \Olcs\Controller\UserController | m\MockInterface */
-    private $sut;
+    public User&m\MockInterface $mockUser;
+    public ScriptFactory&m\MockInterface $mockScriptFactory;
+    public FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
+    private UserController&m\MockInterface $sut;
 
-    /** @var  m\MockInterface */
-    private $mockParams;
-    /** @var  m\MockInterface */
-    private $mockResponse;
-    /** @var  m\MockInterface */
-    private $mockRequest;
+    private Params&m\MockInterface $mockParams;
+    private Response&m\MockInterface $mockResponse;
+    private Request&m\MockInterface $mockRequest;
 
-    /** @var  m\MockInterface */
-    private $mockForm;
+    private Form&m\MockInterface $mockForm;
 
-    /** @var  m\MockInterface */
-    private $mockFormHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
     #[\Override]
     public function setUp(): void

@@ -18,7 +18,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 final class PermitsAvailableTest extends QueryHandlerTestCase
 {
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
     private $query;
 

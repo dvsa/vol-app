@@ -28,8 +28,7 @@ use Laminas\EventManager\EventManagerInterface;
  */
 final class ModuleTest extends MockeryTestCase
 {
-    /** @var  Module */
-    private $sut;
+    private Module&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

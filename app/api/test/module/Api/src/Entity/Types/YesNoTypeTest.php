@@ -6,10 +6,11 @@ namespace Dvsa\OlcsTest\Api\Entity\Types;
 
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Dvsa\Olcs\Api\Entity\Types\YesNoType;
+use Doctrine\DBAL\Types\Type;
 
 final class YesNoTypeTest extends \PHPUnit\Framework\TestCase
 {
-    private $type;
+    private Type $type;
 
     protected function setUp(): void
     {

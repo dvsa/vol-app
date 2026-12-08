@@ -21,5 +21,5 @@ final class WithdrawTest extends AbstractWithdrawApplicationHandlerTestCase
     protected $entityClass = IrhpApplication::class;
     protected $repoClass = IrhpApplicationRepo::class;
     protected $sutClass = Sut::class;
-    private $cmdClass = Cmd::class;
+    private string $cmdClass = Cmd::class;
 }

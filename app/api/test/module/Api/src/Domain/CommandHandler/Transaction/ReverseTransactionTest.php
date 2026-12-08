@@ -35,7 +35,7 @@ use Dvsa\Olcs\Api\Entity\User\User;
  */
 final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
 {
-    private $mockCpmsService;
+    private CpmsHelper&m\MockInterface $mockCpmsService;
 
     public function setUp(): void
     {

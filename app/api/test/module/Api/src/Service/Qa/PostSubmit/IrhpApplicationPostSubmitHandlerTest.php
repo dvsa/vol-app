@@ -20,11 +20,11 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
  */
 final class IrhpApplicationPostSubmitHandlerTest extends MockeryTestCase
 {
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $irhpPermitRepo;
+    private IrhpPermitRepository&m\MockInterface $irhpPermitRepo;
 
-    private $irhpApplicationPostSubmitHandler;
+    private IrhpApplicationPostSubmitHandler $irhpApplicationPostSubmitHandler;
 
     #[\Override]
     public function setUp(): void

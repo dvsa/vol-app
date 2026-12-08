@@ -20,7 +20,7 @@ final class S3ClientFactoryTest extends TestCase
 {
     private $sm;
 
-    private $sut;
+    private S3ClientFactory $sut;
 
     #[\Override]
     public function setUp(): void

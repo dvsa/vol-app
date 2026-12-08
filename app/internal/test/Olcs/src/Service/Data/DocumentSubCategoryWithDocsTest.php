@@ -10,8 +10,7 @@ use Olcs\Service\Data\DocumentSubCategoryWithDocs;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\DocumentSubCategoryWithDocs::class)]
 final class DocumentSubCategoryWithDocsTest extends AbstractListDataServiceTestCase
 {
-    /** @var DocumentSubCategoryWithDocs */
-    private $sut;
+    private DocumentSubCategoryWithDocs $sut;
 
     protected function setUp(): void
     {

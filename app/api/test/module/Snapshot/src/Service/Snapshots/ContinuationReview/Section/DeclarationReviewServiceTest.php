@@ -21,11 +21,9 @@ use Dvsa\Olcs\Api\Entity\DigitalSignature;
  */
 final class DeclarationReviewServiceTest extends MockeryTestCase
 {
-    /** @var DeclarationReviewService */
-    private $sut;
+    private DeclarationReviewService $sut;
 
-    /** @var ContinuationDetail */
-    private $continuationDetail;
+    private ContinuationDetail $continuationDetail;
 
     #[\Override]
     public function setUp(): void

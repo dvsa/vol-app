@@ -16,11 +16,9 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
 {
     use \Dvsa\Olcs\Snapshot\Service\Snapshots\FormatReviewDataTrait;
 
-    /** @var DeclarationReviewService */
-    private $sut;
+    private DeclarationReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

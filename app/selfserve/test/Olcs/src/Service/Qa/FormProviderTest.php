@@ -32,15 +32,15 @@ final class FormProviderTest extends MockeryTestCase
         self::SUBMIT_OPTIONS_NAME => self::SUBMIT_OPTIONS_FQCN
     ];
 
-    private $formFactory;
+    private FormFactory&m\MockInterface $formFactory;
 
-    private $fieldsetPopulator;
+    private FieldsetPopulator&m\MockInterface $fieldsetPopulator;
 
-    private $laminasFormFactory;
+    private LaminasFormFactory&m\MockInterface $laminasFormFactory;
 
     private $annotationBuilder;
 
-    private $formProvider;
+    private FormProvider $formProvider;
 
     #[\Override]
     public function setUp(): void

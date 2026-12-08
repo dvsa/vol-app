@@ -16,8 +16,7 @@ use Laminas\Mvc\Controller\Plugin\Params;
  */
 final class GenericListTest extends TestCase
 {
-    /** @var  Params | m\MockInterface */
-    private $mockParams;
+    private Params&m\MockInterface $mockParams;
 
     #[\Override]
     public function setUp(): void

@@ -54,7 +54,7 @@ use Mockery\Mock;
  */
 final class UpdateUserTest extends AbstractCommandHandlerTestCase
 {
-    public $config = [
+    public array $config = [
         'auth' => [
             'identity_provider' => JWTIdentityProvider::class
         ]

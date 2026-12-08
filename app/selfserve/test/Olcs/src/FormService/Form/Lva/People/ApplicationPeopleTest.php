@@ -24,15 +24,9 @@ final class ApplicationPeopleTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var Sut
-     */
-    private $sut;
+    private Sut $sut;
 
-    /**
-     * @var FormHelperService|m\Mock
-     */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

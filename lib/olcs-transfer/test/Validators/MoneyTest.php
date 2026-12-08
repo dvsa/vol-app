@@ -21,7 +21,7 @@ use Dvsa\Olcs\Transfer\Validators\Money;
  */
 final class MoneyTest extends \PHPUnit\Framework\TestCase
 {
-    private $sut;
+    private Money $sut;
 
     public function setUp(): void
     {

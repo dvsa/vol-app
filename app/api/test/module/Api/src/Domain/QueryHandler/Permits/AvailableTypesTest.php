@@ -15,13 +15,13 @@ use DateTime;
 
 final class AvailableTypesTest extends QueryHandlerTestCase
 {
-    private $irhpPermitType1;
+    private IrhpPermitType&m\MockInterface $irhpPermitType1;
 
-    private $irhpPermitType2;
+    private IrhpPermitType&m\MockInterface $irhpPermitType2;
 
-    private $irhpPermitType3;
+    private IrhpPermitType&m\MockInterface $irhpPermitType3;
 
-    private $irhpPermitTypes;
+    private array $irhpPermitTypes;
 
     public function setUp(): void
     {

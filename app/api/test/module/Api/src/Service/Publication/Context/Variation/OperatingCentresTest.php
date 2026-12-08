@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationSection;
 use Dvsa\Olcs\Api\Service\Helper\FormatAddress;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Publication\Context\Variation\OperatingCentres;
 
 /**
  * Class OperatingCentresTest
@@ -20,10 +21,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class OperatingCentresTest extends MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Api\Service\Publication\Context\Variation\OperatingCentres
-     */
-    private $sut;
+    private OperatingCentres $sut;
 
     public function setUp(): void
     {
