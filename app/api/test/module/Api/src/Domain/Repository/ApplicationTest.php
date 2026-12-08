@@ -66,8 +66,6 @@ final class ApplicationTest extends RepositoryTestCase
         $this->em->expects('lock')->with($entity, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->sut->lock($entity, 1);
-
-        $this->assertTrue(true);
     }
 
     public function testLockWithConflict(): void
@@ -92,8 +90,6 @@ final class ApplicationTest extends RepositoryTestCase
         $this->em->expects('flush')->withNoArgs()->andReturnNull();
 
         $this->sut->{$method}($entity);
-
-        $this->assertTrue(true);
     }
 
     public static function persistenceProvider(): \Iterator

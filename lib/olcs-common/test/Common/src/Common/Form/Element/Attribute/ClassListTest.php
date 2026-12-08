@@ -326,7 +326,7 @@ final class ClassListTest extends MockeryTestCase
         $this->sut->remove(static::A_CLASS);
 
         // Assert
-        $this->assertTrue(true);
+        $this->assertFalse($this->sut->has(static::A_CLASS));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('addAddsAClassWhenPassedAString')]
