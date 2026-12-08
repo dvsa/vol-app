@@ -63,7 +63,7 @@ final class FlashMessengerTraitTest extends m\Adapter\Phpunit\MockeryTestCase
         $message = 'foo';
 
         $chainMock = m::mock(FlashMessengerPlugin::class);
-        $chainMock->expects('addInfoMessage')->with($message);
+        $chainMock->expects('addInfoMessage')->with($message)->andReturnSelf();
 
         $this->sutWithFlashMessenger($chainMock)->addInfoMessage($message);
     }
@@ -75,7 +75,7 @@ final class FlashMessengerTraitTest extends m\Adapter\Phpunit\MockeryTestCase
         $message = 'foo';
 
         $chainMock = m::mock(FlashMessengerPlugin::class);
-        $chainMock->expects('addErrorMessage')->with($message);
+        $chainMock->expects('addErrorMessage')->with($message)->andReturnSelf();
 
         $this->sutWithFlashMessenger($chainMock)->addErrorMessage($message);
     }
@@ -87,7 +87,7 @@ final class FlashMessengerTraitTest extends m\Adapter\Phpunit\MockeryTestCase
         $message = 'foo';
 
         $chainMock = m::mock(FlashMessengerPlugin::class);
-        $chainMock->expects('addSuccessMessage')->with($message);
+        $chainMock->expects('addSuccessMessage')->with($message)->andReturnSelf();
 
         $this->sutWithFlashMessenger($chainMock)->addSuccessMessage($message);
     }
@@ -99,7 +99,7 @@ final class FlashMessengerTraitTest extends m\Adapter\Phpunit\MockeryTestCase
         $message = 'foo';
 
         $chainMock = m::mock(FlashMessengerPlugin::class);
-        $chainMock->expects('addWarningMessage')->with($message);
+        $chainMock->expects('addWarningMessage')->with($message)->andReturnSelf();
 
         $this->sutWithFlashMessenger($chainMock)->addWarningMessage($message);
     }

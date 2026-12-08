@@ -102,7 +102,7 @@ final class PaymentProcessingFeesControllerTest extends MockeryTestCase
     {
         $this->apiAnswers(true);
 
-        $this->flashMessenger->expects('addSuccessMessage')->with('fees.create.success');
+        $this->flashMessenger->expects('addSuccessMessage')->with('fees.create.success')->andReturnSelf();
         $this->redirect->expects('toRouteAjax')->with(self::ROUTE, [], ['query' => []])->andReturnNull();
 
         $this->createFee(m::mock(FormInterface::class));
@@ -115,7 +115,7 @@ final class PaymentProcessingFeesControllerTest extends MockeryTestCase
         $form = m::mock(FormInterface::class);
         $form->expects('get')->with('fee-details')->andReturn(new Fieldset('fee-details'));
 
-        $this->flashMessenger->expects('addErrorMessage')->with('fees.create.error');
+        $this->flashMessenger->expects('addErrorMessage')->with('fees.create.error')->andReturnSelf();
         $this->redirect->expects('toRouteAjax')->never();
 
         $this->createFee($form);

@@ -308,7 +308,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
 
         $routeMatch = new RouteMatch([]);
         // Define expectations
-        $this->flashMessengerMock->expects('addMessage')->withAnyArgs();
+        $this->flashMessengerMock->expects('addMessage')->withAnyArgs()->andReturnSelf();
 
         // Expect
         $this->redirectHelperMock->expects('toRoute')->with(...static::VEHICLES_ROUTE)->andReturn($expectedResponse);

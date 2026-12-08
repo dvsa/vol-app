@@ -50,7 +50,7 @@ final class AgreeTermsTest extends AbstractCommandHandlerTestCase
             ->andReturn([]);
 
         $userFromRepo = m::mock(UserEntity::class);
-        $userFromRepo->expects('agreeTermsAndConditions')->withNoArgs();
+        $userFromRepo->expects('agreeTermsAndConditions')->withNoArgs()->andReturnSelf();
 
         $this->repoMap['User']->expects('fetchById')->with($userId)->andReturn($userFromRepo);
         $this->repoMap['User']->expects('save')->with($userFromRepo)->andReturnNull();

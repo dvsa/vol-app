@@ -111,7 +111,7 @@ final class CommandServiceTest extends MockeryTestCase
             ->withNoArgs()->twice()->andReturn(HttpResponse::STATUS_CODE_404);
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $this->expectException(
@@ -132,7 +132,7 @@ final class CommandServiceTest extends MockeryTestCase
         $mockResp->shouldReceive('getBody')->with()->once()->andReturn('HTTP BODY');
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $this->expectException(Exception\AccessDeniedException::class);
@@ -151,7 +151,7 @@ final class CommandServiceTest extends MockeryTestCase
         $mockResp->shouldReceive('getBody')->with()->once()->andReturn('HTTP BODY');
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $this->expectException(Exception::class);
@@ -165,7 +165,7 @@ final class CommandServiceTest extends MockeryTestCase
             ->with([], ['name' => 'api/backend/api/aaa/bbb/POST'])->once()->andReturn('unit_uri');
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('send')->withNoArgs()->once()->andThrow(RuntimeException::class, 'ERROR');
 
         $this->expectException(Exception::class);
@@ -184,7 +184,7 @@ final class CommandServiceTest extends MockeryTestCase
         $mockResp->shouldReceive('getStatusCode')->withNoArgs()->once()->andReturn(HttpResponse::STATUS_CODE_409);
 
         $this->mockClient
-            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResp);
 
         $this->sut->send($this->mockCmd);

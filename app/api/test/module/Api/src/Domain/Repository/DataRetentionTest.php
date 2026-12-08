@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\DataRetention\Records as RecordsQry;
 use Gedmo\SoftDeleteable\Filter\SoftDeleteableFilter;
 use Mockery as m;
 use Doctrine\DBAL\Connection;
+use Doctrine\ORM\Query\Filter\SQLFilter;
 
 final class DataRetentionTest extends RepositoryTestCase
 {
@@ -139,7 +140,7 @@ final class DataRetentionTest extends RepositoryTestCase
         $filters = m::mock(FilterCollection::class);
         $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
         $filters->expects('getFilter')->with('soft-deleteable')->andReturn($filter);
-        $filters->expects('enable')->with('soft-deleteable');
+        $filters->expects('enable')->with('soft-deleteable')->andReturn(m::mock(SQLFilter::class));
         $this->em->shouldReceive('getFilters')->withNoArgs()->times(3)->andReturn($filters);
 
         $qb = $this->createRealQb();

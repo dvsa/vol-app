@@ -80,7 +80,7 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
             ->once()
             ->andReturnSelf();
 
-        $consultant->expects('agreeTermsAndConditions')->withNoArgs();
+        $consultant->expects('agreeTermsAndConditions')->withNoArgs()->andReturnSelf();
 
         $this->repoMap['User']->expects('save')->with($consultant)->andReturnNull();
 

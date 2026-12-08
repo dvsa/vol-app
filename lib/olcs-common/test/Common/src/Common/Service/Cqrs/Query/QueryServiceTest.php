@@ -113,11 +113,11 @@ final class QueryServiceTest extends MockeryTestCase
             ->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])->once()->andReturnNull();
 
         $this->mockRequest
-            ->shouldReceive('setUri')->with(null)->once()->andReturn()
-            ->shouldReceive('setMethod')->with(Request::METHOD_GET)->once()->andReturn();
+            ->shouldReceive('setUri')->with(null)->once()->andReturnNull()
+            ->shouldReceive('setMethod')->with(Request::METHOD_GET)->once()->andReturnNull();
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('resetParameters')->with(true)
             ->once()
             ->andThrow(new \Laminas\Http\Client\Exception\RuntimeException('unit_ExcMsg'));
@@ -138,11 +138,11 @@ final class QueryServiceTest extends MockeryTestCase
             ->with(['foo' => 'bar'], ['name' => 'api/unit_RouteName/GET'])->once()->andReturnNull();
 
         $this->mockRequest
-            ->shouldReceive('setUri')->with(null)->once()->andReturn()
-            ->shouldReceive('setMethod')->with(Request::METHOD_GET)->once()->andReturn();
+            ->shouldReceive('setUri')->with(null)->once()->andReturnNull()
+            ->shouldReceive('setMethod')->with(Request::METHOD_GET)->once()->andReturnNull();
 
         $this->mockCli
-            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturn()
+            ->shouldReceive('getAdapter')->withNoArgs()->once()->andReturnNull()
             ->shouldReceive('resetParameters')->with(true)
             ->once()
             ->andThrow(new \Laminas\Http\Client\Exception\RuntimeException('unit_ExcMsg'));
@@ -175,7 +175,7 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockRequest
             ->shouldReceive('setUri')->once()->with($uri)->andReturn($mockAdapter)
-            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn();
+            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturnNull();
 
         $mockResp = m::mock(Response::class);
         $mockResp->shouldReceive('getStatusCode')->with()->times(3)
@@ -219,7 +219,7 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockRequest
             ->shouldReceive('setUri')->once()->with($uri)->andReturn($mockAdapter)
-            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn();
+            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturnNull();
 
         $mockResp = m::mock(Response::class);
         $mockResp->shouldReceive('getStatusCode')->with()->once()
@@ -258,7 +258,7 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockRequest
             ->shouldReceive('setUri')->once()->with($uri)->andReturn($mockAdapter)
-            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn();
+            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturnNull();
 
         $mockResp = m::mock(Response::class);
         $mockResp->shouldReceive('getStatusCode')->with()->twice()
@@ -298,7 +298,7 @@ final class QueryServiceTest extends MockeryTestCase
 
         $this->mockRequest
             ->shouldReceive('setUri')->once()->with($uri)->andReturn($mockAdapter)
-            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn();
+            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturnNull();
 
         $mockResp = m::mock(Response::class);
         $mockResp->shouldReceive('getStatusCode')->with()->times(3)
@@ -344,7 +344,7 @@ final class QueryServiceTest extends MockeryTestCase
         $headers = new Headers();
         $this->mockRequest
             ->shouldReceive('setUri')->once()->with($uri)->andReturn($mockAdapter)
-            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturn()
+            ->shouldReceive('setMethod')->once()->with(Request::METHOD_GET)->andReturnNull()
             ->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($headers);
 
         $mockResp = m::mock(Response::class);

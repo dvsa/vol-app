@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Dvsa\Olcs\Transfer\Query\User\UserList;
 use Mockery as m;
+use Doctrine\ORM\Query\Filter\SQLFilter;
 
 final class UserTest extends RepositoryTestCase
 {
@@ -322,8 +323,8 @@ final class UserTest extends RepositoryTestCase
     {
         $filters = m::mock(\Doctrine\ORM\Query\FilterCollection::class);
         $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
-        $filters->expects('disable')->with('soft-deleteable');
-        $filters->expects('enable')->with('soft-deleteable');
+        $filters->expects('disable')->with('soft-deleteable')->andReturn(m::mock(SQLFilter::class));
+        $filters->expects('enable')->with('soft-deleteable')->andReturn(m::mock(SQLFilter::class));
 
         $this->em->shouldReceive('getFilters')->withNoArgs()->times(3)->andReturn($filters);
     }

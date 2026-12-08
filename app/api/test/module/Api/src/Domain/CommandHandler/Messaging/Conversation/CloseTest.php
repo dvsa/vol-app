@@ -17,6 +17,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\Messaging\MessagingConversation;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class CloseTest extends AbstractCommandHandlerTestCase
 {
@@ -38,7 +39,7 @@ final class CloseTest extends AbstractCommandHandlerTestCase
                                     ->expects('getTask')->withNoArgs()
                                     ->andReturn($defaultMockTask)
                                     ->getMock()
-                                    ->expects('getRelatedLicence')->withNoArgs()
+                                    ->expects('getRelatedLicence')->withNoArgs()->andReturn(m::mock(Licence::class))
                                     ->getMock();
         $this->repoMap[Repository\Conversation::class]
             ->expects('fetchUsingId')

@@ -588,7 +588,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message, $namespace) {
             $this->assertSame(static::FLASH_MESSAGE_INPUT_NAMESPACE, $namespace);
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->indexAction($request, $this->routeMatch());
@@ -609,7 +609,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
             $this->assertJson($message);
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->indexAction($request, $this->routeMatch());
@@ -629,7 +629,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
             $this->assertSame(static::INPUT_WITH_AN_INVALID_RADIO_OPTION_AND_NULL_FOR_REMAINING_INPUTS, json_decode($message, true));
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->indexAction($request, $this->routeMatch());
@@ -649,7 +649,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
             $this->assertSame(static::INPUT_WITH_THE_RADIO_OPTION_SET_TO_YES_INT_AND_NULL_FOR_REMAINING_INPUTS, json_decode($message, true));
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->indexAction($request, $this->routeMatch());

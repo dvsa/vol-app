@@ -241,7 +241,7 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('fetchInterimFeesByApplicationId')
             ->with(627, true, true)
             ->once()
-            ->andReturn()
+            ->andReturnNull()
             ->shouldReceive('fetchFeeByTypeAndApplicationId')
             ->with(FeeTypeEntity::FEE_TYPE_VAR, 627)
             ->andReturn('foo')

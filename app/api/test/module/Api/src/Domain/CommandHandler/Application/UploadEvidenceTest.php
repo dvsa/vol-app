@@ -99,7 +99,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']
             ->shouldReceive('fetchById')->with(111)->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once()->andReturn();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $this->repoMap['Task']
             ->shouldReceive('fetchByAppIdAndDescription')
@@ -162,7 +162,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             )->once()->andReturn($documentCollection);
         $this->repoMap['Application']
             ->shouldReceive('fetchById')->with(111)->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once()->andReturn();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $this->repoMap['Task']
             ->shouldReceive('fetchByAppIdAndDescription')
@@ -492,7 +492,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']
             ->shouldReceive('fetchById')->with(10)->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once()->andReturn();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $createTaskData = [
             'category' => CategoryEntity::CATEGORY_APPLICATION,
