@@ -142,7 +142,7 @@ final class MyDetailsControllerTest extends TestCase
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
-        $response = m::mock('stdClass');
+        $response = m::mock(\stdClass::class);
         $response->shouldAllowMockingMethod('isOk')->expects('isOk')->withNoArgs()->andReturn(false);
         $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
 
@@ -248,7 +248,7 @@ final class MyDetailsControllerTest extends TestCase
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
+        $response = m::mock(\stdClass::class);
         $response->shouldAllowMockingMethod('isOk')->expects('isOk')->withNoArgs()->andReturn(true);
         $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(UpdateDto::class))->andReturn($response);
 
@@ -350,7 +350,7 @@ final class MyDetailsControllerTest extends TestCase
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
+        $response = m::mock(\stdClass::class);
         $response->shouldAllowMockingMethod('isOk')->expects('isOk')->withNoArgs()->andReturn(false);
 
         $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(UpdateDto::class))->andReturn($response);

@@ -73,7 +73,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
 
     private function apiReturns(array $flags): void
     {
-        $response = m::mock('stdClass');
+        $response = m::mock(\stdClass::class);
         $response->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()->andReturn(['flags' => $flags]);
         $response->shouldAllowMockingMethod('getStatusCode')->shouldReceive('getStatusCode')->withNoArgs()->andReturn(201);
         $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
@@ -205,7 +205,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         $this->store->shouldReceive('claim')->once()->with('', self::USER)
             ->andReturn(CallbackClaim::claimed());
 
-        $response = m::mock('stdClass');
+        $response = m::mock(\stdClass::class);
         $response->shouldAllowMockingMethod('getResult')->expects('getResult')->withNoArgs()->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->andReturn($response);
 
