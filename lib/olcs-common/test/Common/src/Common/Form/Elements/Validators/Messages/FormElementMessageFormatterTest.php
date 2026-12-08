@@ -98,6 +98,24 @@ final class FormElementMessageFormatterTest extends MockeryTestCase
         self::assertSame('DOB: Other error', $formatter->formatElementMessage($element, 'Other error'));
     }
 
+    public function testDateMessageUsesLabelWithMissingTranslationProcessor(): void
+    {
+        $translator = new \Laminas\I18n\Translator\Translator();
+        $translator->enableEventManager();
+        $processor = new \Dvsa\Olcs\Utils\Translation\MissingTranslationProcessor(
+            $this->createStub(\Laminas\View\Renderer\RendererInterface::class),
+            $this->createStub(\Laminas\View\Resolver\ResolverInterface::class),
+        );
+        $processor->attach($translator->getEventManager());
+        $formatter = new FormElementMessageFormatter($translator);
+        $element = new \Laminas\Form\Element('interimStart', ['label' => 'Interim start date']);
+
+        self::assertSame(
+            'Interim start date must include a month',
+            $formatter->formatElementMessage($element, '{{fieldLabel}} must include a month', 'dateIncomplete')
+        );
+    }
+
     #[\PHPUnit\Framework\Attributes\Test]
     public function getReplacementForIsCallable(): void
     {

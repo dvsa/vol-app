@@ -4,14 +4,14 @@ const path = require("node:path");
 
 const form =
   '<form action="/qualification" method="post"><button type="submit" name="save" value="save">Save</button></form>';
+const pageForm =
+  '<form class="table__empty" action="/add" method="post"><button type="submit" name="add" value="add">Add</button></form>';
 
 async function setup(page, prefix, title = "Competences - VOL") {
   await page.setContent(`
     <head><title>${title}</title></head>
     <body><main class="page-wrapper"><div class="js-body">
-      <form class="table__empty" action="/add" method="post">
-        <button type="submit" name="add" value="add">Add</button>
-      </form>
+      ${pageForm}
     </div></main></body>
   `);
   await page.addScriptTag({ path: path.join(__dirname, "../node_modules/jquery/dist/jquery.js") });
@@ -31,7 +31,7 @@ async function setup(page, prefix, title = "Competences - VOL") {
         } else if (options.url === "/qualification") {
           options.success(response(window.modalResponseHtml));
         } else {
-          options.success({ status: 200, body: "Updated" });
+          options.success(response(window.pageReloadHtml || "Updated"));
         }
         if (options.complete) options.complete();
       },
@@ -57,6 +57,35 @@ async function setup(page, prefix, title = "Competences - VOL") {
 }
 
 for (const prefix of ["Error", "Gwall"]) {
+  test(`CRUD page errors update and clear the ${prefix} title`, async ({ page }) => {
+    await setup(page, prefix);
+    await page.evaluate((html) => {
+      window.modalFormHtml = '<div class="govuk-error-summary">Invalid interim dates</div>' + html;
+    }, pageForm);
+
+    await page.getByRole("button", { name: "Add" }).click();
+    await expect(page.getByText("Invalid interim dates")).toBeVisible();
+    await expect(page.locator(".modal")).toHaveCount(0);
+    await expect(page).toHaveTitle(`${prefix}: Competences - VOL`);
+
+    await page.getByRole("button", { name: "Add" }).click();
+    await expect(page).toHaveTitle(`${prefix}: Competences - VOL`);
+
+    await page.evaluate((html) => {
+      window.modalFormHtml = html;
+    }, form);
+    await page.getByRole("button", { name: "Add" }).click();
+    await expect(page).toHaveTitle("Competences - VOL");
+
+    await page.evaluate((html) => {
+      window.modalResponseHtml = '<div class="validation-summary">Invalid</div>' + html;
+    }, form);
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page).toHaveTitle(`${prefix}: Competences - VOL`);
+    await page.getByRole("link", { name: "Close" }).click();
+    await expect(page).toHaveTitle("Competences - VOL");
+  });
+
   test(`CRUD modal updates and restores the ${prefix} title`, async ({ page }) => {
     await setup(page, prefix);
     await page.getByRole("button", { name: "Add" }).click();
@@ -88,6 +117,97 @@ for (const prefix of ["Error", "Gwall"]) {
     await expect(page).toHaveTitle("Competences - VOL");
   });
 }
+
+test("page warnings and clean refreshes clear only AJAX-owned prefixes", async ({ page }) => {
+  await setup(page, "Error");
+  await page.evaluate((html) => {
+    window.modalFormHtml = '<div class="validation-wrapper">Invalid</div>' + html;
+  }, pageForm);
+  await page.getByRole("button", { name: "Add" }).click();
+  await expect(page).toHaveTitle("Error: Competences - VOL");
+
+  await page.evaluate((html) => {
+    window.modalFormHtml = '<div class="notice--warning">Warning</div>' + html;
+  }, pageForm);
+  await page.getByRole("button", { name: "Add" }).click();
+  await expect(page).toHaveTitle("Competences - VOL");
+
+  await page.evaluate((html) => {
+    OLCS.formHelper.renderPage(".js-body", {
+      body: '<div class="validation-summary">Invalid</div>' + html,
+      errorTitlePrefix: "Error: ",
+    });
+  }, pageForm);
+  await expect(page).toHaveTitle("Error: Competences - VOL");
+  await page.evaluate((html) => {
+    OLCS.formHelper.renderPage(".js-body", { body: html, errorTitlePrefix: "Error: " });
+  }, pageForm);
+  await expect(page).toHaveTitle("Competences - VOL");
+});
+
+test("clearing AJAX page errors preserves a pre-existing title prefix", async ({ page }) => {
+  await setup(page, "Error", "Error: Competences - VOL");
+  await page.evaluate((html) => {
+    window.modalFormHtml = '<div class="validation-summary">Invalid</div>' + html;
+  }, pageForm);
+  await page.getByRole("button", { name: "Add" }).click();
+  await expect(page).toHaveTitle("Error: Competences - VOL");
+
+  await page.evaluate((html) => {
+    window.modalFormHtml = html;
+  }, form);
+  await page.getByRole("button", { name: "Add" }).click();
+  await expect(page).toHaveTitle("Error: Competences - VOL");
+  await page.getByRole("link", { name: "Close" }).click();
+  await expect(page).toHaveTitle("Error: Competences - VOL");
+});
+
+test("clearing server-rendered page errors removes their title prefix", async ({ page }) => {
+  await setup(page, "Error", "Error: Competences - VOL");
+  await page.evaluate(() => {
+    $(".js-body").prepend('<div class="validation-summary">Invalid</div>');
+  });
+  await page.getByRole("button", { name: "Add" }).click();
+  await expect(page.locator(".validation-summary")).toHaveCount(0);
+  await expect(page).toHaveTitle("Competences - VOL");
+});
+
+test("replacing server-rendered page errors removes their title prefix", async ({ page }) => {
+  await setup(page, "Error", "Error: Competences - VOL");
+  await page.evaluate((html) => {
+    $(".js-body").prepend('<div class="validation-summary">Invalid</div>');
+    OLCS.formHelper.renderPage(".js-body", { body: html, errorTitlePrefix: "Error: " });
+  }, pageForm);
+  await expect(page).toHaveTitle("Competences - VOL");
+});
+
+test("the interim Grant handler updates the title without opening a modal", async ({ page }) => {
+  await setup(page, "Error");
+  await page.evaluate(() => {
+    const interimForm = '<form action="/add" method="post"><button id="grant" type="submit">Grant</button></form>';
+    $(".js-body").html(interimForm);
+    window.modalFormHtml = '<div class="validation-summary">Enter interim dates</div>' + interimForm;
+    OLCS.crudTableHandler({ selector: "#grant,#refuse" });
+  });
+  await page.getByRole("button", { name: "Grant" }).click();
+  await expect(page.getByText("Enter interim dates")).toBeVisible();
+  await expect(page.locator(".modal")).toHaveCount(0);
+  await expect(page).toHaveTitle("Error: Competences - VOL");
+});
+
+test("a parent page reload after closing a modal updates the page error title", async ({ page }) => {
+  await setup(page, "Error");
+  await page.getByRole("button", { name: "Add" }).click();
+  await page.evaluate((html) => {
+    window.pageReloadHtml = '<div class="validation-summary">Invalid page</div>' + html;
+  }, pageForm);
+  await page.getByRole("link", { name: "Close" }).click();
+  await expect(page.getByText("Invalid page")).toBeVisible();
+  await expect(page).toHaveTitle("Error: Competences - VOL");
+
+  await page.getByRole("button", { name: "Add" }).click();
+  await expect(page).toHaveTitle("Competences - VOL");
+});
 
 test("preserves an existing page error prefix when the modal is cleared or closed", async ({ page }) => {
   await setup(page, "Error", "Error: Competences - VOL");

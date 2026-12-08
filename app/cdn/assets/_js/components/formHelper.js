@@ -15,6 +15,8 @@ OLCS.formHelper = (function (document, $, undefined) {
   var errorSelectors = [errorSummarySelector, ".validation-wrapper"];
 
   var warningSelector = ".notice--warning";
+  var pageErrorTitlePrefix = "";
+  var pageErrorTitleKnown = false;
 
   // Expose a jQuery-esque function which tries to work
   // out which actual public property to invoke purely
@@ -95,11 +97,44 @@ OLCS.formHelper = (function (document, $, undefined) {
     return payload.find(selector).length > 0;
   };
 
-  exports.clearErrors = function (context) {
+  function rememberPageErrorTitle(prefix) {
+    if (!pageErrorTitleKnown && prefix) {
+      pageErrorTitleKnown = true;
+      if (document.title.indexOf(prefix) === 0 && exports.containsErrors($(".js-body"))) {
+        pageErrorTitlePrefix = prefix;
+      }
+    }
+  }
+
+  exports.clearErrors = function (context, prefix) {
+    rememberPageErrorTitle(prefix);
     // context can be null, hence why we don't use $(context).find()
     $(errorSummarySelector, context).remove();
     $(".validation-wrapper ul:first-child", context).remove();
     $(".validation-wrapper", context).removeClass("validation-wrapper");
+    if (!exports.containsErrors($(".js-body"))) {
+      updatePageErrorTitle(false);
+    }
+  };
+
+  function updatePageErrorTitle(hasErrors, prefix) {
+    if (pageErrorTitlePrefix && (!hasErrors || (prefix && prefix !== pageErrorTitlePrefix))) {
+      if (document.title.indexOf(pageErrorTitlePrefix) === 0) {
+        document.title = document.title.slice(pageErrorTitlePrefix.length);
+      }
+      pageErrorTitlePrefix = "";
+    }
+
+    if (hasErrors && prefix && document.title.indexOf(prefix) !== 0) {
+      document.title = prefix + document.title;
+      pageErrorTitlePrefix = prefix;
+    }
+  }
+
+  exports.renderPage = function (container, response) {
+    rememberPageErrorTitle(response.errorTitlePrefix);
+    exports.render(container, response.body);
+    updatePageErrorTitle(exports.containsErrors($(container)), response.errorTitlePrefix);
   };
 
   exports.render = function (container, body) {
