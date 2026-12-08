@@ -218,7 +218,7 @@ function progressBar(int $completed, int $total)
         return;
     }
 
-    $percent = (double)($completed / $total);
+    $percent = (float)($completed / $total);
     $bar = floor($percent * 40);
 
     $displayString = "\r{";
