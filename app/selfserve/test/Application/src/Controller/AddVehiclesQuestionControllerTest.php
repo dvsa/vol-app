@@ -514,8 +514,9 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Assert
         if ($result instanceof \Laminas\Http\Response) {
             $this->assertNotEquals(\Laminas\Http\Response::STATUS_CODE_404, $result->getStatusCode());
+        } else {
+            $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $result);
         }
-        $this->assertTrue(true);
     }
 
     /**
@@ -1041,8 +1042,9 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Assert
         if ($result instanceof \Laminas\Http\Response) {
             $this->assertNotEquals(\Laminas\Http\Response::STATUS_CODE_404, $result->getStatusCode());
+        } else {
+            $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $result);
         }
-        $this->assertTrue(true);
     }
 
     #[\Override]

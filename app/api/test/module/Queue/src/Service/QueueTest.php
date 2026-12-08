@@ -53,8 +53,6 @@ final class QueueTest extends MockeryTestCase
             ->andReturnNull();
 
         $this->sut->sendMessage($message);
-
-        $this->assertTrue(true);
     }
 
     public function testSendMessageWithExceptionThrown(): void

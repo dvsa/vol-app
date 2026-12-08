@@ -105,10 +105,10 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $this->renderer()->expects('render')->andReturns(static::RENDERED_TEMPLATE);
 
         // Execute
-        $this->sut->render($fieldset);
+        $result = $this->sut->render($fieldset);
 
         // Assert
-        $this->assertTrue(true);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderIsCallable')]
@@ -121,10 +121,10 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $this->renderer()->expects('render')->andReturns(static::RENDERED_TEMPLATE);
 
         // Execute
-        $this->sut->render($fieldset);
+        $result = $this->sut->render($fieldset);
 
         // Assert
-        $this->assertTrue(true);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderRendersARadio')]

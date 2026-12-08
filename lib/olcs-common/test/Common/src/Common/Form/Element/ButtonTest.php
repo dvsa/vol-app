@@ -134,7 +134,7 @@ final class ButtonTest extends MockeryTestCase
         $this->sut->setAttribute(static::TYPE_ATTRIBUTE, $buttonType);
 
         // Assert
-        $this->assertTrue(true);
+        $this->assertSame($buttonType, $this->sut->getAttribute(static::TYPE_ATTRIBUTE));
     }
 
     protected const string A_CLASS = 'A_CLASS';
@@ -234,7 +234,7 @@ final class ButtonTest extends MockeryTestCase
         $this->sut->setSize($val);
 
         // Assert
-        $this->assertTrue(true);
+        $this->assertTrue($this->sut->getAttribute('class')->has($val));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('setSizeAcceptsValidSizes')]
