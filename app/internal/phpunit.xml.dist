@@ -50,8 +50,12 @@
   </testsuites>
   <logging/>
   <!-- A deprecation in our code, or in a dependency our code calls, fails the run. One a
-       dependency raises inside itself is listed without failing: only an upgrade fixes it. -->
-  <source>
+       dependency raises inside itself is listed without failing: only an upgrade fixes it.
+       Deprecations silenced with @, as Symfony's trigger_deprecation() raises them, count too. -->
+  <source ignoreSuppressionOfDeprecations="true" ignoreSuppressionOfPhpDeprecations="true">
+    <deprecationTrigger>
+      <function>trigger_deprecation</function>
+    </deprecationTrigger>
     <include>
       <directory>module</directory>
     </include>

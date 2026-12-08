@@ -372,6 +372,19 @@ the autoloader maps in each library.
 Each is printed with its file, line and message and the tests that reached it
 (`displayDetailsOnTestsThatTriggerDeprecations`).
 
+Deprecations silenced with `@` count too (`ignoreSuppressionOfDeprecations`,
+`ignoreSuppressionOfPhpDeprecations`); PHPUnit drops them otherwise. Many
+libraries raise theirs that way. Symfony's `trigger_deprecation()` does, and
+Twig, Guzzle and the Symfony components use it, as do Mockery, opensearch-php
+and olcs-common's TableBuilder.
+
+The `<deprecationTrigger>` element names `trigger_deprecation()`, so PHPUnit
+blames the code that called the deprecated function rather than Symfony's
+helper. Without it, our call to a deprecated Guzzle function would count as
+raised inside a dependency, and only be listed. olcs-logging, olcs-utils and
+vol-logging-mvc leave it out because they don't install `trigger_deprecation()`,
+and PHPUnit warns about a trigger that doesn't exist.
+
 A test that raises a deprecation on purpose says so twice.
 `#[IgnoreDeprecations]`, given a pattern that matches the message, keeps it out
 of the list, and `$this->expectUserDeprecationMessage()` fails the test if the
@@ -398,9 +411,11 @@ and a single figure of another.
 records deprecations without raising an error, so the settings described in
 [Deprecations](#deprecations) are unaffected. These are advance notice of the next major, not a broken build.
 
-The `DOCTRINE_DEPRECATIONS` environment variable cannot do this job. In `trigger`
-mode the library calls `@trigger_error()` — with the suppression operator — so
-PHPUnit's error handler discards it and nothing is displayed.
+The `DOCTRINE_DEPRECATIONS` environment variable is not used. In `trigger` mode
+the library calls `@trigger_error()`. The unit suite reports silenced
+deprecations (see [Deprecations](#deprecations)), but would list each one with
+every test that reached it, thousands of times for some of DBAL's, and the
+integration suite discards them.
 
 **Under paratest** each worker records only the files it ran, and paratest
 throws away what a worker prints. So each worker writes its counts to a

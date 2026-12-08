@@ -15,10 +15,11 @@ use PHPUnit\TextUI\Configuration\Configuration;
 /**
  * Reports the Doctrine deprecations the suite triggered.
  *
- * Doctrine's own reporting cannot be used. Setting DOCTRINE_DEPRECATIONS=trigger makes the
- * library call `@trigger_error()` — with the suppression operator — so PHPUnit's error handler
- * discards it and nothing is displayed. Tracking mode records the same deprecations without
- * raising an error, which is what this reads.
+ * Doctrine's own reporting is not used. Setting DOCTRINE_DEPRECATIONS=trigger makes the library
+ * call `@trigger_error()`. The unit suite reports silenced deprecations, but would list each one
+ * with every test that reached it, thousands of times for some of DBAL's, and the integration
+ * suite discards them. Tracking mode records the same deprecations without raising an error,
+ * which is what this reads.
  *
  * Registered by both suites. The unit suite is where CI sees this, and it has something to
  * report because the repository tests build real queries against real entity metadata; the
