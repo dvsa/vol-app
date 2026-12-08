@@ -159,7 +159,11 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
         $logger->shouldReceive('warning')->once()->with(m::type('string'), ['licence' => 7])->andReturnNull();
         \Olcs\Logging\Log\Logger::setLogger($logger);
 
-        $result = $this->sut->handleCommand($command);
+        try {
+            $result = $this->sut->handleCommand($command);
+        } finally {
+            \Olcs\Logging\Log\Logger::setLogger(new \Psr\Log\NullLogger());
+        }
 
         $this->assertSame(['SMS number not saved, licence has no correspondence address'], $result->getMessages());
     }
