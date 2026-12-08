@@ -409,7 +409,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     private function setUserContext(?User $user = null): void
     {
         $identity = null === $user ? null : new Identity($user);
-        $this->authorizationService()->allows('getIdentity')->andReturn($identity)->byDefault();
+        $this->authorizationService()->expects('getIdentity')->andReturn($identity)->byDefault();
     }
 
     /**

@@ -815,7 +815,6 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             $instance = $this->setUpMockService(LicenceRepo::class);
 
             // Inject default licence instance
-            $instance->allows('fetchUsingId')->andReturnUsing(fn($id) => $this->licenceForGoodsLicence($id))->byDefault();
 
             $repositoryServiceManager->setService('Licence', $instance);
         }
@@ -832,7 +831,6 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             $instance = $this->setUpMockService(ContinuationDetailRepo::class);
 
             // Inject default entity
-            $instance->allows('fetchForLicence')->andReturnUsing(fn() => [])->byDefault();
 
             $repositoryServiceManager->setService('ContinuationDetail', $instance);
         }
@@ -846,7 +844,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
                 case Licence::class:
                     assert(is_callable($entity->getId(...)));
                     $this->licenceRepository()
-                        ->allows('fetchById')
+                        ->expects('fetchById')
                         ->withArgs(fn($licenceId) => $licenceId === $entity->getId())
                         ->andReturn($entity)
                         ->byDefault();
@@ -856,7 +854,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
                     if (null !== ($licence = $entity->getLicence())) {
                         assert(is_callable($licence->getId(...)));
                         $this->continuationDetailRepository()
-                            ->allows('fetchForLicence')
+                            ->expects('fetchForLicence')
                             ->withArgs(fn($licenceId) => $licenceId === $licence->getId())
                             ->andReturn([$entity])
                             ->byDefault();

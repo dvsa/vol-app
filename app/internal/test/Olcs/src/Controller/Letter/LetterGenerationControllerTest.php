@@ -371,8 +371,8 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $sut->shouldAllowMockingMethod('placeholder')->expects('placeholder')->withNoArgs()->andReturn($placeholder);
         $sut->shouldAllowMockingMethod('viewBuilder')->expects('viewBuilder')->withNoArgs()->andReturn($viewBuilder);
         $sut->expects('fetchAppendicesForLetterType')->with(5)->andReturn([]);
-        $sut->shouldReceive('fetchPreviousLetters')->andReturn([])->byDefault();
-        $sut->shouldReceive('csrfToken')->andReturn('csrf-hash')->byDefault();
+        $sut->expects('fetchPreviousLetters')->andReturn([])->byDefault();
+        $sut->expects('csrfToken')->andReturn('csrf-hash')->byDefault();
 
         return $sut->createAction();
     }

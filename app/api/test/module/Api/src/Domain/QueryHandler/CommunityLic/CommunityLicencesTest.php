@@ -133,10 +133,6 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
                 $entity->setId($id);
                 return $entity;
             })->byDefault();
-            $instance->allows('fetchList')->andReturn([])->byDefault();
-            $instance->allows('fetchCount')->andReturn(0)->byDefault();
-            $instance->allows('hasRows')->andReturn(true)->byDefault();
-            $instance->allows('countActiveByLicenceId')->andReturn(0)->byDefault();
             $repositoryServiceManager->setService('CommunityLic', $instance);
         }
         return $repositoryServiceManager->get('CommunityLic');
@@ -148,7 +144,6 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
     private function setUpAuthorizationService(): MockInterface
     {
         $service = m::mock(AuthorizationService::class);
-        $service->shouldReceive('isGranted')->andReturn(false)->byDefault();
         return $service;
     }
 }

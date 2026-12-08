@@ -424,10 +424,6 @@ final class LoginTest extends AbstractCommandHandlerTestCase
             $adapter = m::mock($adapterClass);
             $adapter->shouldReceive('setIdentity')->zeroOrMoreTimes()->andReturnNull()->byDefault();
             $adapter->shouldReceive('setCredential')->zeroOrMoreTimes()->andReturnNull()->byDefault();
-            $adapter->shouldAllowMockingMethod('isValid')->allows('isValid')->andReturns(true)->byDefault();
-            $adapter->shouldAllowMockingMethod('code')->allows('code')->andReturns(1)->byDefault();
-            $adapter->shouldAllowMockingMethod('identity')->allows('identity')->andReturns('user')->byDefault();
-            $adapter->shouldAllowMockingMethod('getMessages')->allows('getMessages')->andReturns(['Authentication was successful'])->byDefault();
             $this->serviceManager->setService($adapterClass, $adapter);
         }
 

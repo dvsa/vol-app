@@ -69,11 +69,11 @@ final class GetTest extends QueryHandlerTestCase
                     ]
                 ]
             )->once()->andReturn(['id' => 123, 'reference' => 'LTR20251202ABC123'])->getMock();
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')
+        $mockLetterInstance->expects('getLetterInstanceTodos')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
 
         $mockLetterInstance->expects('getTodoRequiringIssueCounts')->withNoArgs()->andReturn([]);
@@ -108,15 +108,15 @@ final class GetTest extends QueryHandlerTestCase
         ];
 
         $mockLetterInstance = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')
+        $mockLetterInstance->expects('getLetterInstanceTodos')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('serialize')->once()->andReturn($serialized);
-        $mockLetterInstance->shouldReceive('isOpenForChanges')->withNoArgs()->andReturn(true)->byDefault();
-        $mockLetterInstance->shouldReceive('isSent')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLetterInstance->expects('isOpenForChanges')->withNoArgs()->andReturn(true)->byDefault();
+        $mockLetterInstance->expects('isSent')->withNoArgs()->andReturn(false)->byDefault();
         // counts are per to-do, so version 32 picks up issues that linked older versions of to-do 5
         $mockLetterInstance->shouldReceive('getTodoRequiringIssueCounts')->withNoArgs()->once()
             ->andReturn(['todo-5' => 4, 'todo-6' => 1]);
@@ -146,15 +146,15 @@ final class GetTest extends QueryHandlerTestCase
         ];
 
         $mockLetterInstance = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')
+        $mockLetterInstance->expects('getLetterInstanceTodos')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('serialize')->once()->andReturn($serialized);
-        $mockLetterInstance->shouldReceive('isOpenForChanges')->withNoArgs()->andReturn(true)->byDefault();
-        $mockLetterInstance->shouldReceive('isSent')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLetterInstance->expects('isOpenForChanges')->withNoArgs()->andReturn(true)->byDefault();
+        $mockLetterInstance->expects('isSent')->withNoArgs()->andReturn(false)->byDefault();
         $mockLetterInstance->shouldReceive('getTodoRequiringIssueCounts')
             ->withNoArgs()->once()->andReturn(['version-27' => 3]);
         $mockLetterInstance->expects('getTodoPlacementIssueIds')->withNoArgs()->andReturn([]);
@@ -184,15 +184,15 @@ final class GetTest extends QueryHandlerTestCase
         ];
 
         $mockLetterInstance = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')
+        $mockLetterInstance->expects('getLetterInstanceIssues')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceTodos')
+        $mockLetterInstance->expects('getLetterInstanceTodos')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('serialize')->once()->andReturn($serialized);
-        $mockLetterInstance->shouldReceive('isOpenForChanges')->withNoArgs()->andReturn(true)->byDefault();
-        $mockLetterInstance->shouldReceive('isSent')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLetterInstance->expects('isOpenForChanges')->withNoArgs()->andReturn(true)->byDefault();
+        $mockLetterInstance->expects('isSent')->withNoArgs()->andReturn(false)->byDefault();
         $mockLetterInstance->expects('getTodoRequiringIssueCounts')->withNoArgs()->andReturn([]);
         $mockLetterInstance->shouldReceive('getTodoPlacementIssueIds')
             ->withNoArgs()->once()->andReturn([1 => [10, 12]]);
@@ -238,7 +238,7 @@ final class GetTest extends QueryHandlerTestCase
         $mockLetterInstance = m::mock(\Dvsa\Olcs\Api\Entity\Letter\LetterInstance::class);
         $mockLetterInstance->shouldReceive('getLetterInstanceIssues')->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('serialize')->once()->andReturn($serialized);
         $mockLetterInstance->shouldReceive('isOpenForChanges')->andReturn(true)->byDefault();
