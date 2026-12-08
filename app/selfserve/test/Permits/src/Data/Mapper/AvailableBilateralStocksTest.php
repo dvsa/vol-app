@@ -169,7 +169,7 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
         $mockForm->expects('get')->with('fields')->andReturn($mockFieldSet);
         $mockFieldSet->shouldReceive('get')->once()->with('irhpPermitStock')->andReturn($mockField);
         $mockField->shouldReceive('setValueOptions')->with($valueOptions)->once()->andReturnNull();
-        $mockField->shouldReceive('setValue')->with(12)->once();
+        $mockField->shouldReceive('setValue')->with(12)->once()->andReturnSelf();
 
         $outputData = $inputData;
         $outputData[IrhpApplicationDataSource::DATA_KEY]['countryName'] = 'Norway';
@@ -263,7 +263,7 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
         $mockForm->shouldReceive('get')->with('fields')->twice()->andReturn($mockFieldSet);
         $mockFieldSet->shouldReceive('get')->with('irhpPermitStock')->twice()->andReturn($mockField);
         $mockField->shouldReceive('setValueOptions')->with($valueOptions)->once()->andReturnNull();
-        $mockField->shouldReceive('setValue')->with(12)->once();
+        $mockField->shouldReceive('setValue')->with(12)->once()->andReturnSelf();
         $mockField->shouldReceive('setOption')
             ->with('input_class', StockInputMorocco::class)
             ->once()

@@ -53,11 +53,11 @@ final class SubmissionSectionsFactoryTest extends MockeryTestCase
         $mockHiddenElement = m::mock(\Laminas\Form\Element\Hidden::class);
         $mockHiddenElement->expects('setValue')->with($transportManagerId)->andReturnNull();
         $mockDynamicSelectElement = m::mock(\Common\Form\Element\DynamicSelect::class);
-        $mockDynamicSelectElement->expects('setOptions')->with(m::type('array'));
+        $mockDynamicSelectElement->expects('setOptions')->with(m::type('array'))->andReturnSelf();
         $mockSubmitElement = m::mock(\Laminas\Form\Element\Submit::class);
         $mockSubmitElement->expects('setOptions')->with(['label' => 'Select type', 'label_attributes' => ['type' => 'submit'], 'column-size' => 'sm-10'])->andReturnNull();
         $mockDynamicMultiCheckboxElement = m::mock(\Common\Form\Element\DynamicMultiCheckbox::class);
-        $mockDynamicMultiCheckboxElement->expects('setOptions')->with(m::type('array'));
+        $mockDynamicMultiCheckboxElement->expects('setOptions')->with(m::type('array'))->andReturnSelf();
 
         $mockFormElementManager->expects('get')->with('Hidden')->andReturn($mockHiddenElement);
         $mockFormElementManager->expects('get')->with('DynamicSelect')->andReturn($mockDynamicSelectElement);

@@ -273,7 +273,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
                 $this->mockResult,
                 $cacheTtl
             )
-            ->andReturn();
+            ->andReturn(false);
 
         $mockLogger = m::mock(\Psr\Log\LoggerInterface::class);
         $mockLogger->expects('debug')->with('Using encryption mode: encryption_mode')->ordered()->andReturnNull();

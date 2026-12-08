@@ -42,7 +42,8 @@ final class DateWithThresholdGeneratorTest extends MockeryTestCase
             ->with($dateInterval)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnSelf();
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
         $currentDateTimeFactory->shouldReceive('create')

@@ -56,9 +56,9 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
         $phl2->setPrivateHireLicenceNo('number2');
 
         $this->repoMap['PrivateHireLicence']->shouldReceive('fetchById')->with(4323)->once()->andReturn($phl1);
-        $this->repoMap['PrivateHireLicence']->shouldReceive('delete')->with($phl1)->once()->andReturn();
+        $this->repoMap['PrivateHireLicence']->shouldReceive('delete')->with($phl1)->once()->andReturnNull();
         $this->repoMap['PrivateHireLicence']->shouldReceive('fetchById')->with(12373)->once()->andReturn($phl2);
-        $this->repoMap['PrivateHireLicence']->shouldReceive('delete')->with($phl2)->once()->andReturn();
+        $this->repoMap['PrivateHireLicence']->shouldReceive('delete')->with($phl2)->once()->andReturnNull();
 
         $this->mockCreateTask();
         $response = $this->sut->handleCommand($command);
@@ -92,9 +92,9 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
         $phl2->setPrivateHireLicenceNo('number2');
 
         $this->repoMap['PrivateHireLicence']->shouldReceive('fetchById')->with(4323)->once()->andReturn($phl1);
-        $this->repoMap['PrivateHireLicence']->shouldReceive('delete')->with($phl1)->once()->andReturn();
+        $this->repoMap['PrivateHireLicence']->shouldReceive('delete')->with($phl1)->once()->andReturnNull();
         $this->repoMap['PrivateHireLicence']->shouldReceive('fetchById')->with(12373)->once()->andReturn($phl2);
-        $this->repoMap['PrivateHireLicence']->shouldReceive('delete')->with($phl2)->once()->andReturn();
+        $this->repoMap['PrivateHireLicence']->shouldReceive('delete')->with($phl2)->once()->andReturnNull();
 
         $this->mockCreateTask();
         $response = $this->sut->handleCommand($command);

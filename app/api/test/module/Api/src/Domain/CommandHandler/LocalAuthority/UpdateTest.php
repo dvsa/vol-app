@@ -40,7 +40,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock(LocalAuthorityEntity::class);
         $entity->shouldReceive('update')
             ->once()
-            ->with($description, $emailAddress);
+            ->with($description, $emailAddress)
+            ->andReturnSelf();
         $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);

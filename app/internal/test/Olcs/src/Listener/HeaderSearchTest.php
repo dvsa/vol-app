@@ -125,7 +125,7 @@ final class HeaderSearchTest extends TestCase
         $mockHsForm->shouldReceive('get')->with('index')->andReturn($mockElement);
         $mockHsForm->shouldReceive('bind')->once()->andReturnNull();
 
-        $mockElement->shouldReceive('setValueOptions')->times($setTimes)->withAnyArgs()->andReturn();
+        $mockElement->shouldReceive('setValueOptions')->times($setTimes)->withAnyArgs()->andReturnNull();
 
         $placeholder = new Placeholder();
         $placeholder->getContainer('headerSearch')->set('foobar');

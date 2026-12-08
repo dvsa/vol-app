@@ -47,7 +47,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock(FeatureToggleEntity::class);
         $entity->shouldReceive('update')
             ->once()
-            ->with($configName, $friendlyName, $this->refData[$status]);
+            ->with($configName, $friendlyName, $this->refData[$status])
+            ->andReturnSelf();
         $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);

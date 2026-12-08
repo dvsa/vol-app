@@ -230,7 +230,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->flashMessengerMock->expects('addMessage')->withArgs(function ($message, $namespace) {
             $this->assertSame(LoginController::FLASH_MESSAGE_NAMESPACE_INPUT, $namespace);
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->postAction($this->postRequest(), new RouteMatch([]), new Response());
@@ -387,7 +387,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->authenticationAdapterMock->expects('setCredential')->andReturn($this->identity())->byDefault();
 
         $this->authenticationServiceMock->expects('authenticate')->andReturn(new Result(...static::AUTHENTICATION_RESULT_FAILURE));
-        $this->flashMessengerMock->shouldReceive('addMessage')->withAnyArgs()->twice();
+        $this->flashMessengerMock->shouldReceive('addMessage')->withAnyArgs()->twice()->andReturnSelf();
 
         // Expect
         $this->redirectHelperMock->expects()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
@@ -413,7 +413,8 @@ final class LoginControllerTest extends MockeryTestCase
         // Expect
         $this->flashMessengerMock->expects('addMessage')
             ->times(2)
-            ->withAnyArgs();
+            ->withAnyArgs()
+            ->andReturnSelf();
 
         // Execute
         $this->sut->postAction($request, new RouteMatch([]), new Response());
@@ -434,7 +435,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->redirectHelperMock->allows()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
 
         // Expect
-        $this->flashMessengerMock->expects('addMessage')->times(2)->withAnyArgs();
+        $this->flashMessengerMock->expects('addMessage')->times(2)->withAnyArgs()->andReturnSelf();
 
         // Execute
         $this->sut->postAction($request, new RouteMatch([]), new Response());
@@ -455,7 +456,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->redirectHelperMock->allows()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
 
         // Expect
-        $this->flashMessengerMock->expects('addMessage')->times(2)->withAnyArgs();
+        $this->flashMessengerMock->expects('addMessage')->times(2)->withAnyArgs()->andReturnSelf();
 
         // Execute
         $this->sut->postAction($request, new RouteMatch([]), new Response());
@@ -476,7 +477,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->redirectHelperMock->allows()->toRoute(LoginController::ROUTE_AUTH_LOGIN_GET)->andReturn($this->redirect());
 
         // Expect
-        $this->flashMessengerMock->expects('addMessage')->times(2)->withAnyArgs();
+        $this->flashMessengerMock->expects('addMessage')->times(2)->withAnyArgs()->andReturnSelf();
 
         // Execute
         $this->sut->postAction($request, new RouteMatch([]), new Response());

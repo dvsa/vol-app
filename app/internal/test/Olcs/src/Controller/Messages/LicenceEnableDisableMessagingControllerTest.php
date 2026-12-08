@@ -230,7 +230,7 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
 
         $mockRouteMatch->shouldReceive('getParams')->withNoArgs()
                        ->once()
-                       ->andReturn();
+                       ->andReturnNull();
 
         $mockRedirectPlugin->shouldReceive('toRouteAjax')->with('licence/conversation', null)
                            ->once()

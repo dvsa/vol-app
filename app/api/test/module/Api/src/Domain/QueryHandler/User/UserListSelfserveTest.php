@@ -210,7 +210,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var ContactDetailsEntity $partnerContactDetails */
         $partnerContactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
         $partnerContactDetails->setId(1000);
-        $partnerContactDetails->shouldReceive('getId')->withNoArgs()->once()->andReturn();
+        $partnerContactDetails->shouldReceive('getId')->withNoArgs()->once()->andReturnNull();
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();

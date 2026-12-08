@@ -173,7 +173,7 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
                     RefData::CONTINUATION_DETAIL_STATUS_PRINTED => 'E (not continued)',
                     RefData::CONTINUATION_DETAIL_STATUS_UNACCEPTABLE => 'G',
                 ]
-            )->andReturn();
+            )->andReturnNull();
         } else {
             $this->mockFormHelper->shouldReceive('disableElement')->with($mockForm, 'fields->checklistStatus')->once()
                 ->andReturnNull();

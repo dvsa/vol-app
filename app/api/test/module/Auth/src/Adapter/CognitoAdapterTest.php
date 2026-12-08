@@ -340,7 +340,8 @@ final class CognitoAdapterTest extends MockeryTestCase
         $newPassword = 'new password';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->expects('authenticate')->with('identifier', 'previous password');
+        $mockClient->expects('authenticate')->with('identifier', 'previous password')
+            ->andReturn(m::mock(AccessTokenInterface::class));
         $mockClient->expects('changePassword')->with('identifier', 'new password', true)
             ->andThrow(new ClientException('null', 0, $previousException));
 
@@ -393,7 +394,8 @@ final class CognitoAdapterTest extends MockeryTestCase
         $newPassword = 'previous password';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->expects('authenticate')->with('identifier', 'previous password');
+        $mockClient->expects('authenticate')->with('identifier', 'previous password')
+            ->andReturn(m::mock(AccessTokenInterface::class));
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -430,7 +432,8 @@ final class CognitoAdapterTest extends MockeryTestCase
         $newPassword = 'new password';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->expects('authenticate')->with('identifier', 'previous password');
+        $mockClient->expects('authenticate')->with('identifier', 'previous password')
+            ->andReturn(m::mock(AccessTokenInterface::class));
         $mockClient->expects('changePassword')
             ->with($identifier, $newPassword, true)
             ->andReturnTrue();
@@ -630,7 +633,8 @@ final class CognitoAdapterTest extends MockeryTestCase
         $mockClient->shouldReceive('getUserByIdentifier')->with($username)->once()->andThrow($exception);
 
         $compiledAttributes = array_merge(['email' => $email], $attributes);
-        $mockClient->shouldReceive('register')->with($username, $password, $compiledAttributes)->once();
+        $mockClient->shouldReceive('register')->with($username, $password, $compiledAttributes)->once()
+            ->andReturn(m::mock(ResourceOwnerInterface::class));
 
         $sut = new CognitoAdapter($mockClient);
 

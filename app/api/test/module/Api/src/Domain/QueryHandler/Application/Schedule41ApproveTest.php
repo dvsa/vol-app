@@ -51,7 +51,7 @@ final class Schedule41ApproveTest extends QueryHandlerTestCase
         $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
         $this->mockedSmServices['FeesHelperService']->shouldReceive('getOutstandingFeesForApplication')
-            ->with(510)->once()->andReturn();
+            ->with(510)->once()->andReturnNull();
 
         $application->shouldReceive('serialize')->with([])->once()
             ->andReturn(['SERIALIZED']);

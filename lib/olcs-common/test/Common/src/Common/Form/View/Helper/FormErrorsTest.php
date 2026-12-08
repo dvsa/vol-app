@@ -320,7 +320,7 @@ final class FormErrorsTest extends MockeryTestCase
             ->shouldReceive('get')->with('foo')->once()->andReturn($mockFoo);
 
         $mockFoo
-            ->shouldReceive('has')->with('0')->once()->andReturn()
+            ->shouldReceive('has')->with('0')->once()->andReturn(false)
             ->shouldReceive('get')->with('postcode')->twice()->andReturn(
                 m::mock(ElementInterface::class)->shouldReceive('getAttribute')->with('id')->twice()->andReturn('PC_ID')->getMock()
             )

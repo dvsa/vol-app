@@ -37,7 +37,7 @@ final class DiscPrintingControllerTest extends MockeryTestCase
 
         $flashMessenger = m::mock(LaminasSessionFlashMessenger::class);
         $flashMessenger->expects('setController')->andReturnNull();
-        $flashMessenger->expects('addErrorMessage')->with('message.post_max_size_exceeded');
+        $flashMessenger->expects('addErrorMessage')->with('message.post_max_size_exceeded')->andReturnSelf();
 
         $params = m::mock(Params::class);
         $params->expects('setController')->andReturnNull();
