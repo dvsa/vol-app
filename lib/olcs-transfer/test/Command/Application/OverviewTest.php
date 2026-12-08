@@ -30,14 +30,14 @@ final class OverviewTest extends \PHPUnit\Framework\TestCase
 
         $command = Overview::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(222, $command->getVersion());
-        $this->assertEquals('B', $command->getLeadTcArea());
-        $this->assertEquals('2015-06-10', $command->getReceivedDate());
-        $this->assertEquals('2016-01-02', $command->getTargetCompletionDate());
-        $this->assertEquals('N', $command->getOverrideOppositionDate());
-        $this->assertEquals('N', $command->getApplicationReferredToPi());
-        $this->assertEquals(
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(222, $command->getVersion());
+        $this->assertSame('B', $command->getLeadTcArea());
+        $this->assertSame('2015-06-10', $command->getReceivedDate());
+        $this->assertSame('2016-01-02', $command->getTargetCompletionDate());
+        $this->assertSame('N', $command->getOverrideOppositionDate());
+        $this->assertSame('N', $command->getApplicationReferredToPi());
+        $this->assertSame(
             [
                 'id' => 333,
                 'version' => 444,

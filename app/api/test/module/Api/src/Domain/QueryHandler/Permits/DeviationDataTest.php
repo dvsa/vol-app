@@ -70,6 +70,6 @@ final class DeviationDataTest extends QueryHandlerTestCase
             DeviationDataQry::create(['sourceValues' => $sourceValues])
         );
 
-        $this->assertEquals($expectedDeviationData, $result);
+        $this->assertSame($expectedDeviationData, $result);
     }
 }

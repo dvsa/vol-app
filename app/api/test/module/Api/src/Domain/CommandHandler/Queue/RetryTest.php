@@ -57,10 +57,10 @@ final class RetryTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Queue item requeued for after ' . $expectedProcessAfter], $result->getMessages());
+        $this->assertSame(['Queue item requeued for after ' . $expectedProcessAfter], $result->getMessages());
 
-        $this->assertEquals(QueueEntity::STATUS_QUEUED, $item->getStatus()->getId());
-        $this->assertEquals($expectedProcessAfter, $item->getProcessAfterDate()->format(\DateTime::W3C));
-        $this->assertEquals('last error', $item->getLastError());
+        $this->assertSame(QueueEntity::STATUS_QUEUED, $item->getStatus()->getId());
+        $this->assertSame($expectedProcessAfter, $item->getProcessAfterDate()->format(\DateTime::W3C));
+        $this->assertSame('last error', $item->getLastError());
     }
 }

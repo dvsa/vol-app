@@ -120,12 +120,12 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Application revived from unsuccessful state'],
             $result->getMessages()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->applicationId,
             $result->getId($this->applicationRepoServiceName)
         );

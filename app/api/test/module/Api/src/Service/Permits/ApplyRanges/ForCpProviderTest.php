@@ -122,7 +122,7 @@ final class ForCpProviderTest extends MockeryTestCase
             $this->forCpProvider->selectRange($this->result, $this->irhpCandidatePermit, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['    - has no countries'],
             $this->result->getMessages()
         );
@@ -171,7 +171,7 @@ final class ForCpProviderTest extends MockeryTestCase
             $this->forCpProvider->selectRange($this->result, $this->irhpCandidatePermit, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['    - has one or more countries: AT, GR'],
             $this->result->getMessages()
         );

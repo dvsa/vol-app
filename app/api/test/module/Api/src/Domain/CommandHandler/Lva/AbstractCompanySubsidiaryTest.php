@@ -94,8 +94,8 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function (Entity\Organisation\CompanySubsidiary $entity) {
                     $this->assertSame($this->mockLicenceEntity, $entity->getLicence());
-                    $this->assertEquals('unit_OrgName', $entity->getName());
-                    $this->assertEquals('unit_123456798', $entity->getCompanyNo());
+                    $this->assertSame('unit_OrgName', $entity->getName());
+                    $this->assertSame('unit_123456798', $entity->getCompanyNo());
 
                     $entity->setId(self::ID);
                 }
@@ -105,7 +105,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->create($command, self::LICENCE_ID);
 
         $this->assertInstanceOf(DomainCmd\Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [
                 'companySubsidiary' => self::ID,
             ],
@@ -177,7 +177,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->delete($command);
 
         $this->assertInstanceOf(DomainCmd\Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [],
             'messages' => [
                 '2 Company Subsidiaries removed',
@@ -205,7 +205,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->createTask(self::LICENCE_ID, $expectDesc);
 
         $this->assertInstanceOf(DomainCmd\Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [
                 'task' => self::TASK_ID,
             ],
@@ -236,7 +236,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->updateApplicationCompetition(self::APP_ID, $expectHasChanged);
 
         $this->assertInstanceOf(DomainCmd\Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [],
             'messages' => [
                 'Section updated',

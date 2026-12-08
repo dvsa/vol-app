@@ -32,6 +32,6 @@ final class CreateGoodsVehicleListTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['licences' => [1, 2], 'user' => 1], $result);
+        $this->assertSame(['licences' => [1, 2], 'user' => 1], $result);
     }
 }

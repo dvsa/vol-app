@@ -24,7 +24,7 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
 
     public function testFormatData(): void
     {
-        $this->assertEquals(self::SINGLE_EXPECTED, $this->sut->formatData(self::SINGLE_SOURCE));
+        $this->assertSame(self::SINGLE_EXPECTED, $this->sut->formatData(self::SINGLE_SOURCE));
     }
 
     #[DataProvider('provideFetchListOptions')]
@@ -32,7 +32,7 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('IrfoPsvAuthType', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     public static function provideFetchListOptions(): \Iterator
@@ -61,8 +61,8 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData()); //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData()); //ensure data is cached
     }
 
     /**

@@ -26,7 +26,7 @@ final class NoOfPermitsMoroccoAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->sut->getTemplateName()
         );
@@ -55,7 +55,7 @@ final class NoOfPermitsMoroccoAnswerSummaryProviderTest extends MockeryTestCase
 
         $templateVariables = $this->sut->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $permitsRequired],
             $templateVariables
         );

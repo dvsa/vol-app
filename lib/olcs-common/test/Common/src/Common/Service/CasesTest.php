@@ -26,9 +26,9 @@ final class CasesTest extends \PHPUnit\Framework\TestCase
         $this->assertIsArray($result);
         $this->assertSame($case, $result['case']);
 
-        $this->assertEquals(Cases::NR_CATEGORY_DEFAULT, $result['erruCaseType']);
-        $this->assertEquals(Cases::CASE_CATEGORY_NR, $result['caseType']);
-        $this->assertEquals(Cases::NR_DEFAULT_INFRINGEMENT_CATEGORY, $result['seriousInfringements'][0]['siCategory']);
+        $this->assertSame(Cases::NR_CATEGORY_DEFAULT, $result['erruCaseType']);
+        $this->assertSame(Cases::CASE_CATEGORY_NR, $result['caseType']);
+        $this->assertSame(Cases::NR_DEFAULT_INFRINGEMENT_CATEGORY, $result['seriousInfringements'][0]['siCategory']);
 
         return $result;
     }

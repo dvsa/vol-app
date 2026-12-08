@@ -30,7 +30,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     /**
@@ -42,7 +42,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('SiCategoryType', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -71,8 +71,8 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     return $this->query;
                 }
             );
@@ -88,7 +88,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void

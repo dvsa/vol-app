@@ -45,12 +45,12 @@ final class UploadEvidenceTest extends MockeryTestCase
 
     public function testMapFromFormNoOperatingCentres(): void
     {
-        $this->assertEquals(['supportingEvidence' => false], UploadEvidence::mapFromForm([]));
+        $this->assertSame(['supportingEvidence' => false], UploadEvidence::mapFromForm([]));
     }
 
     public function testMapFromFormNoOperatingCentresAndNoSupportIngEvidence(): void
     {
-        $this->assertEquals(['supportingEvidence' => false], UploadEvidence::mapFromForm([]));
+        $this->assertSame(['supportingEvidence' => false], UploadEvidence::mapFromForm([]));
     }
 
     public function testMapFromForm(): void
@@ -152,7 +152,7 @@ final class UploadEvidenceTest extends MockeryTestCase
         $expected = [
             'supportingEvidence' => $expectedData
         ];
-        $this->assertEquals($expected, UploadEvidence::mapFromForm($input));
+        $this->assertSame($expected, UploadEvidence::mapFromForm($input));
     }
 
     public static function dpSupportingEvidenceProvider(): \Iterator

@@ -85,7 +85,7 @@ final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
             ->with($this->guidanceTranslateableText)
             ->andReturn($guidanceTranslatedText);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTemplateVars,
             $this->sut->add($this->templateVars, $this->questionText, 'guidance')
         );
@@ -108,7 +108,7 @@ final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
             ->with($this->additionalGuidanceTranslateableText)
             ->andReturn($additionalGuidanceTranslatedText);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTemplateVars,
             $this->sut->add($this->templateVars, $this->questionText, 'additionalGuidance')
         );
@@ -116,7 +116,7 @@ final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
 
     public function testAddWithSourceArrayElementNotPresent(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $this->templateVars,
             $this->sut->add($this->templateVars, $this->questionText, 'unknownElement')
         );

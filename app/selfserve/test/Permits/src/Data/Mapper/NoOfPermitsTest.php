@@ -46,7 +46,7 @@ final class NoOfPermitsTest extends TestCase
 
         $noOfPermits = new NoOfPermits($commonNoOfPermitsMapper);
 
-        $this->assertEquals(
+        $this->assertSame(
             $returnedData,
             $noOfPermits->mapForFormOptions($data, $form)
         );

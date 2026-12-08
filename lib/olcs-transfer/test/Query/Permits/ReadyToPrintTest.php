@@ -25,7 +25,7 @@ final class ReadyToPrintTest extends \PHPUnit\Framework\TestCase
                 'order' => 'ASC',
             ]
         );
-        $this->assertEquals($irhpPermitRangeType, $sut->getIrhpPermitRangeType());
+        $this->assertSame($irhpPermitRangeType, $sut->getIrhpPermitRangeType());
         $this->assertEquals([
             'irhpPermitStock' => 100,
             'irhpPermitRangeType' => $irhpPermitRangeType,

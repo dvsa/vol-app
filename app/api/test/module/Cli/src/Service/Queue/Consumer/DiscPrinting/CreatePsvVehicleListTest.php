@@ -32,6 +32,6 @@ final class CreatePsvVehicleListTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['bookmarks' => ['b1', 'b2'], 'queries' => ['q1', 'q2'], 'user' => 1], $result);
+        $this->assertSame(['bookmarks' => ['b1', 'b2'], 'queries' => ['q1', 'q2'], 'user' => 1], $result);
     }
 }

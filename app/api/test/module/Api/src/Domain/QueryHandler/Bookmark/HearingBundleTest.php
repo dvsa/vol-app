@@ -34,7 +34,7 @@ final class HearingBundleTest extends QueryHandlerTestCase
 
         $this->repoMap['Hearing']->shouldReceive('fetchOneByCase')->with(987)->once()->andReturn($hearing);
 
-        $this->assertEquals(['SERIALIZED'], $this->sut->handleQuery($query));
+        $this->assertSame(['SERIALIZED'], $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryNotFound(): void
@@ -44,6 +44,6 @@ final class HearingBundleTest extends QueryHandlerTestCase
         $this->repoMap['Hearing']->shouldReceive('fetchOneByCase')->with(987)->once()
             ->andThrow(NotFoundException::class);
 
-        $this->assertEquals(null, $this->sut->handleQuery($query));
+        $this->assertSame(null, $this->sut->handleQuery($query));
     }
 }

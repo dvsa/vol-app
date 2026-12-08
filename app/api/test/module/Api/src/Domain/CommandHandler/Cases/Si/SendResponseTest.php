@@ -100,7 +100,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertInstanceOf(Result::class, $result);
     }
 

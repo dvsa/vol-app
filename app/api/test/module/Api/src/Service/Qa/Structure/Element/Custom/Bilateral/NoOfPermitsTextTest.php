@@ -30,7 +30,7 @@ final class NoOfPermitsTextTest extends MockeryTestCase
             'value' => $value,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $noOfPermitsText->getRepresentation()
         );

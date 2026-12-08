@@ -32,7 +32,7 @@ final class MissingReasonTest extends \PHPUnit\Framework\TestCase
 
         $value = ['busShortNotice' => $busShortNotice];
 
-        $this->assertEquals($valid, $sut->isValid($value, $context));
+        $this->assertSame($valid, $sut->isValid($value, $context));
     }
 
     /**

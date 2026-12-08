@@ -56,7 +56,7 @@ final class TaskListTest extends QueryHandlerTestCase
             ->andReturn(1)
             ->once();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => [['foo' => 'bar']],
                 'count' => 1,

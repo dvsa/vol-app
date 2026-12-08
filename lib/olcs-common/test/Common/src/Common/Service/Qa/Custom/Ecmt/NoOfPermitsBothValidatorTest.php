@@ -30,12 +30,12 @@ final class NoOfPermitsBothValidatorTest extends MockeryTestCase
 
         $noOfPermitsBothValidator = new NoOfPermitsBothValidator($options);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsValid,
             $noOfPermitsBothValidator->isValid($value)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $noOfPermitsBothValidator->getMessages()
         );

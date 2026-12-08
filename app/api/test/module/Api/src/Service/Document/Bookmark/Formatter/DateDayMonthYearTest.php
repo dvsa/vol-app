@@ -16,7 +16,7 @@ final class DateDayMonthYearTest extends \PHPUnit\Framework\TestCase
     {
         $data = ['validFrom' => $date];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             DateDayMonthYear::format($data)
         );

@@ -38,6 +38,6 @@ final class RequestTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

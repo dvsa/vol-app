@@ -36,7 +36,7 @@ final class CanAccessIrhpApplicationWithIrhpApplicationTest extends AbstractVali
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals($expected, $this->sut->isValid(111));
+        $this->assertSame($expected, $this->sut->isValid(111));
     }
 
     /**
@@ -52,7 +52,7 @@ final class CanAccessIrhpApplicationWithIrhpApplicationTest extends AbstractVali
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals(true, $this->sut->isValid(111));
+        $this->assertSame(true, $this->sut->isValid(111));
     }
 
     public static function provider(): \Iterator

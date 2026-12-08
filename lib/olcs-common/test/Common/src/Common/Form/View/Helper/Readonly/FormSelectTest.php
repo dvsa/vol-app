@@ -23,7 +23,7 @@ final class FormSelectTest extends TestCase
     {
         $sut =  new FormSelect();
         $expected ??= $sut;
-        $this->assertEquals($expected, $sut($element));
+        $this->assertSame($expected, $sut($element));
     }
 
     /**

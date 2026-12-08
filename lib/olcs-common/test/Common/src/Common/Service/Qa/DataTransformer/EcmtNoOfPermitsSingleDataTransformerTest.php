@@ -27,7 +27,7 @@ final class EcmtNoOfPermitsSingleDataTransformerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetTransformed')]
     public function testGetTransformed($data, $expectedTransformedData): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTransformedData,
             $this->sut->getTransformed($data)
         );
@@ -69,7 +69,7 @@ final class EcmtNoOfPermitsSingleDataTransformerTest extends MockeryTestCase
             'euro6' => '6'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $this->sut->getTransformed($data)
         );

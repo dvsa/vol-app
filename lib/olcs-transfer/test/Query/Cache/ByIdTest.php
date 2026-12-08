@@ -18,8 +18,8 @@ final class ByIdTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('test', $sut->getId());
-        $this->assertEquals('test2', $sut->getUniqueId());
+        $this->assertSame('test', $sut->getId());
+        $this->assertSame('test2', $sut->getUniqueId());
         $this->assertTrue($sut->getShouldRegen());
 
         $this->assertEquals(

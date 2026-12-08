@@ -118,7 +118,7 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->refData[CommunityLic::STATUS_ACTIVE], $pendingRecord->getStatus());
         $this->assertSame(date('Y-m-d'), $pendingRecord->getSpecifiedDate()->format('Y-m-d'));
@@ -188,7 +188,7 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->refData[CommunityLic::STATUS_RETURNDED], $activeRecord->getStatus());
         $this->assertSame(date('Y-m-d'), $activeRecord->getExpiredDate()->format('Y-m-d'));

@@ -71,7 +71,7 @@ final class InternalConversationLinkTest extends MockeryTestCase
             ->times($times)
             ->andReturn($expectedUrl);
 
-        $this->assertEquals($expectedOutput, $this->sut->format($row));
+        $this->assertSame($expectedOutput, $this->sut->format($row));
     }
 
     public function testSubjectIsEscaped(): void

@@ -35,7 +35,7 @@ final class ReadyToPrintTypeTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturn($irhpPermitTypes);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['results' => $irhpPermitTypes],
             $this->sut->handleQuery($query)
         );

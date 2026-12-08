@@ -53,7 +53,7 @@ final class LicenceNumberAndStatusTest extends MockeryTestCase
             ->with('lva-licence', ['licence' => 2])
             ->andReturn('lva-licence/2');
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

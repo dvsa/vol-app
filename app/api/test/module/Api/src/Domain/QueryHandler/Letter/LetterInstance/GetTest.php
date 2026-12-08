@@ -86,7 +86,7 @@ final class GetTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => 123, 'reference' => 'LTR20251202ABC123', 'isOpenForChanges' => true, 'isSent' => false],
             $result
         );

@@ -1182,7 +1182,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             'flags' => ['isDirty' => false, 'hasChanged' => false]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleExistingCorrespondenceUpdateWithNoChangeAndDeletedTcWithoutAddress(): void
@@ -1315,6 +1315,6 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             'flags' => ['isDirty' => true, 'hasChanged' => true]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

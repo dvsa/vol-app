@@ -129,7 +129,7 @@ final class AddressesTest extends MockeryTestCase
 
     public function testMapFromResultEmptyApiData(): void
     {
-        $this->assertEquals([], Addresses::mapFromResult(
+        $this->assertSame([], Addresses::mapFromResult(
             [
                 'correspondenceCd' => null,
                 'establishmentCd' => null,
@@ -140,7 +140,7 @@ final class AddressesTest extends MockeryTestCase
 
     public function testMapFromForm(): void
     {
-        $this->assertEquals([
+        $this->assertSame([
             'correspondence' => [
                 'id' => 'unit_CdId',
                 'version' => 'unit_CdVer',

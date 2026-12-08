@@ -24,11 +24,11 @@ final class UpdateDeclarationTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateDeclaration::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(222, $command->getVersion());
-        $this->assertEquals('Y', $command->getDeclarationConfirmation());
-        $this->assertEquals('N', $command->getInterimRequested());
-        $this->assertEquals('foobar', $command->getInterimReason());
-        $this->assertEquals('sig_physical_signature', $command->getSignatureType());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(222, $command->getVersion());
+        $this->assertSame('Y', $command->getDeclarationConfirmation());
+        $this->assertSame('N', $command->getInterimRequested());
+        $this->assertSame('foobar', $command->getInterimReason());
+        $this->assertSame('sig_physical_signature', $command->getSignatureType());
     }
 }

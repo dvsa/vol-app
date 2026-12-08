@@ -205,7 +205,7 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
             )
             ->andReturn('RENDERED');
 
-        $this->assertEquals('RENDERED', $this->sut->indexAction());
+        $this->assertSame('RENDERED', $this->sut->indexAction());
 
         $this->assertNotNull($capturedListQuery);
         $this->assertEquals($expectedListParams, $capturedListQuery->getArrayCopy());

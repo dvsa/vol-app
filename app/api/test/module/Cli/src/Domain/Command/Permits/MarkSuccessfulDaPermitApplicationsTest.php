@@ -21,6 +21,6 @@ final class MarkSuccessfulDaPermitApplicationsTest extends \PHPUnit\Framework\Te
             ]
         );
 
-        $this->assertEquals(7, $sut->getStockId());
+        $this->assertSame(7, $sut->getStockId());
     }
 }

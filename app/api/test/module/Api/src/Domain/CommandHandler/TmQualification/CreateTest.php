@@ -94,7 +94,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $res = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                     'TmQualification' => 111

@@ -86,7 +86,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             'showVatRate' => false
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testIrfo(): void
@@ -179,7 +179,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             'showVatRate' => true
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderTestFilter')]

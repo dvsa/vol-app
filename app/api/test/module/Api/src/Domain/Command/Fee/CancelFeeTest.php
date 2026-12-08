@@ -28,6 +28,6 @@ final class CancelFeeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(82, $command->getId());
+        $this->assertSame(82, $command->getId());
     }
 }

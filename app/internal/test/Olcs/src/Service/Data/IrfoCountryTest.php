@@ -25,7 +25,7 @@ final class IrfoCountryTest extends AbstractDataServiceTestCase
 
     public function testFormatData(): void
     {
-        $this->assertEquals(self::SINGLE_EXPECTED, $this->sut->formatData(self::SINGLE_SOURCE));
+        $this->assertSame(self::SINGLE_EXPECTED, $this->sut->formatData(self::SINGLE_SOURCE));
     }
 
     #[DataProvider('provideFetchListOptions')]
@@ -33,7 +33,7 @@ final class IrfoCountryTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('IrfoCountry', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     public function testFetchListData(): void
@@ -56,8 +56,8 @@ final class IrfoCountryTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData());  //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());  //ensure data is cached
     }
 
     public function testFetchLicenceDataWithException(): void

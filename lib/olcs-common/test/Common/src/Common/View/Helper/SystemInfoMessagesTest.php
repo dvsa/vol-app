@@ -69,7 +69,7 @@ final class SystemInfoMessagesTest extends MockeryTestCase
         $invoke = new SystemInfoMessages($this->mockAnnotationBuilder, $this->mockQuerySrv, $translator);
         $actual = $invoke(true); // __invoke
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     /**

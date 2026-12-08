@@ -47,6 +47,6 @@ final class LegacyOffenceTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($mockLegacyOffence);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

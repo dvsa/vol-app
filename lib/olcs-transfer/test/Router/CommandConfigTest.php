@@ -27,7 +27,7 @@ final class CommandConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
     public function testGetPutConfig(): void
@@ -44,7 +44,7 @@ final class CommandConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
     public function testGetPostConfig(): void
@@ -61,6 +61,6 @@ final class CommandConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 }

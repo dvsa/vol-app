@@ -162,7 +162,7 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-01-01', $licenceVehicle->getRemovalDate()->format('Y-m-d'));
     }
@@ -218,7 +218,7 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-01-01', $licenceVehicle->getReceivedDate()->format('Y-m-d'));
         $this->assertSame(
@@ -226,6 +226,6 @@ final class UpdatePsvLicenceVehicleTest extends AbstractCommandHandlerTestCase
             $licenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
 
-        $this->assertEquals('Foo', $vehicle->getMakeModel());
+        $this->assertSame('Foo', $vehicle->getMakeModel());
     }
 }

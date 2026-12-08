@@ -81,7 +81,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandApplication(): void
@@ -128,9 +128,9 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $result = $this->sut->handleCommand($command);
 
         $expr = $criteria->getWhereExpression();
-        $this->assertEquals('application', $expr->getField());
-        $this->assertEquals($application, $expr->getValue()->getValue());
-        $this->assertEquals('=', $expr->getOperator());
+        $this->assertSame('application', $expr->getField());
+        $this->assertSame($application, $expr->getValue()->getValue());
+        $this->assertSame('=', $expr->getOperator());
 
         $expected = [
             'id' => [],
@@ -139,7 +139,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandLicence(): void
@@ -184,9 +184,9 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $result = $this->sut->handleCommand($command);
 
         $expr = $criteria->getWhereExpression();
-        $this->assertEquals('licence', $expr->getField());
-        $this->assertEquals($licence, $expr->getValue()->getValue());
-        $this->assertEquals('=', $expr->getOperator());
+        $this->assertSame('licence', $expr->getField());
+        $this->assertSame($licence, $expr->getValue()->getValue());
+        $this->assertSame('=', $expr->getOperator());
 
         $expected = [
             'id' => [],
@@ -195,6 +195,6 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

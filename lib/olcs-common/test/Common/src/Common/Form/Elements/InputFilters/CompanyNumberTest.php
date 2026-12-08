@@ -54,6 +54,6 @@ final class CompanyNumberTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($spec, $expected);
+        $this->assertSame($spec, $expected);
     }
 }

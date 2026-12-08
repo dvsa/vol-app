@@ -28,7 +28,7 @@ final class BusRegReadAuditEntityTest extends EntityTester
         $user = new User('123', 'foo');
         $busReg = new BusReg();
         $busRegRealAudit = new Entity($user, $busReg);
-        $this->assertEquals($busRegRealAudit->getUser(), $user);
-        $this->assertEquals($busRegRealAudit->getBusReg(), $busReg);
+        $this->assertSame($busRegRealAudit->getUser(), $user);
+        $this->assertSame($busRegRealAudit->getBusReg(), $busReg);
     }
 }

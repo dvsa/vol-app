@@ -28,18 +28,18 @@ final class UpdateForResponsibilitiesTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateForResponsibilities::create($data);
 
-        $this->assertEquals(999, $command->getId());
-        $this->assertEquals(888, $command->getVersion());
+        $this->assertSame(999, $command->getId());
+        $this->assertSame(888, $command->getVersion());
 
-        $this->assertEquals('unit_tmType', $command->getTmType());
-        $this->assertEquals('unit_isOwner', $command->getIsOwner());
-        $this->assertEquals('unit_hoursMon', $command->getHoursMon());
-        $this->assertEquals('unit_hoursTue', $command->getHoursTue());
-        $this->assertEquals('unit_hoursWed', $command->getHoursWed());
-        $this->assertEquals('unit_hoursThu', $command->getHoursThu());
-        $this->assertEquals('unit_hoursFri', $command->getHoursFri());
-        $this->assertEquals('unit_hoursSat', $command->getHoursSat());
-        $this->assertEquals('unit_hoursSun', $command->getHoursSun());
-        $this->assertEquals('unit_additionalInfo', $command->getAdditionalInformation());
+        $this->assertSame('unit_tmType', $command->getTmType());
+        $this->assertSame('unit_isOwner', $command->getIsOwner());
+        $this->assertSame('unit_hoursMon', $command->getHoursMon());
+        $this->assertSame('unit_hoursTue', $command->getHoursTue());
+        $this->assertSame('unit_hoursWed', $command->getHoursWed());
+        $this->assertSame('unit_hoursThu', $command->getHoursThu());
+        $this->assertSame('unit_hoursFri', $command->getHoursFri());
+        $this->assertSame('unit_hoursSat', $command->getHoursSat());
+        $this->assertSame('unit_hoursSun', $command->getHoursSun());
+        $this->assertSame('unit_additionalInfo', $command->getAdditionalInformation());
     }
 }

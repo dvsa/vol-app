@@ -60,6 +60,6 @@ final class TrafficAreaReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

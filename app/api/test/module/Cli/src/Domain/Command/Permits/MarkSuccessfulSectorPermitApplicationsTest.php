@@ -21,6 +21,6 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends \PHPUnit\Framewor
             ]
         );
 
-        $this->assertEquals(7, $sut->getStockId());
+        $this->assertSame(7, $sut->getStockId());
     }
 }

@@ -17,6 +17,6 @@ final class PrintLetterTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('unit_id', $qry->getId());
+        $this->assertSame('unit_id', $qry->getId());
     }
 }

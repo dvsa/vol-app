@@ -49,7 +49,7 @@ final class PasswordServiceTest extends MockeryTestCase
 
         $sut = new PasswordService($commandSender, $this->responseDecoder($laminasResponse), $realm);
         $result = $sut->resetPassword($username, $confirmationId, $tokenId, $password);
-        $this->assertEquals($this->expectedResponse(), $result);
+        $this->assertSame($this->expectedResponse(), $result);
     }
 
     public function testUpdatePassword(): void
@@ -69,14 +69,14 @@ final class PasswordServiceTest extends MockeryTestCase
         $commandSender = m::mock(CommandSender::class);
         $commandSender->expects('send')->with(m::type(ChangePassword::class))->andReturnUsing(
             function (ChangePassword $changePasswordCmd) use ($data, $cqrsResponse) {
-                $this->assertEquals($changePasswordCmd->getArrayCopy(), $data);
+                $this->assertSame($changePasswordCmd->getArrayCopy(), $data);
                 return $cqrsResponse;
             }
         );
 
         $sut = new PasswordService($commandSender, $this->responseDecoder($laminasResponse), $realm);
         $result = $sut->updatePassword($oldPassword, $newPassword);
-        $this->assertEquals($this->expectedResponse(), $result);
+        $this->assertSame($this->expectedResponse(), $result);
     }
 
     public function testForgotPassword(): void
@@ -102,7 +102,7 @@ final class PasswordServiceTest extends MockeryTestCase
 
         $sut = new PasswordService($commandSender, $this->responseDecoder($laminasResponse), $realm);
         $result = $sut->forgotPassword($username);
-        $this->assertEquals($this->expectedResponse(), $result);
+        $this->assertSame($this->expectedResponse(), $result);
     }
 
     private function cqrsResponse($laminasResponse): m\MockInterface

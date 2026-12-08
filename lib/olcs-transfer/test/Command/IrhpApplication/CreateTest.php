@@ -23,8 +23,8 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
 
         $command = Create::create($data);
 
-        $this->assertEquals($data['irhpPermitType'], $command->getIrhpPermitType());
-        $this->assertEquals($data['licence'], $command->getLicence());
-        $this->assertEquals($data['irhpPermitStock'], $command->getIrhpPermitStock());
+        $this->assertSame($data['irhpPermitType'], $command->getIrhpPermitType());
+        $this->assertSame($data['licence'], $command->getLicence());
+        $this->assertSame($data['irhpPermitStock'], $command->getIrhpPermitStock());
     }
 }

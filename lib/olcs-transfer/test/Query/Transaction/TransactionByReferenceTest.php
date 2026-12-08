@@ -15,6 +15,6 @@ final class TransactionByReferenceTest extends \PHPUnit\Framework\TestCase
     {
         $query = TransactionByReference::create(['reference' => 'OLCS-1234-ABCD', 'foo' => 'bar']);
 
-        $this->assertEquals('OLCS-1234-ABCD', $query->getReference());
+        $this->assertSame('OLCS-1234-ABCD', $query->getReference());
     }
 }

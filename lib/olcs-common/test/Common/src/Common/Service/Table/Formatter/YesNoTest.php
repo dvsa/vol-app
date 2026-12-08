@@ -46,7 +46,7 @@ final class YesNoTest extends MockeryTestCase
         $this->translator
             ->shouldReceive('translate')->once()->with('common.table.' . $expected)->andReturn('EXPECT');
 
-        $this->assertEquals('EXPECT', $this->sut->format($data, $column));
+        $this->assertSame('EXPECT', $this->sut->format($data, $column));
     }
 
     /**
@@ -97,6 +97,6 @@ final class YesNoTest extends MockeryTestCase
                     ->with($data, ['fieldset', 'fieldset2', 'field'])
                     ->andReturn('Y');
 
-        $this->assertEquals('EXPECT', $this->sut->format($data, $column));
+        $this->assertSame('EXPECT', $this->sut->format($data, $column));
     }
 }

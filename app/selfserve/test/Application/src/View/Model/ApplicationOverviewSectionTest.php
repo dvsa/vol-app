@@ -27,11 +27,11 @@ class ApplicationOverviewSectionTest extends MockeryTestCase
         $viewModel = new ApplicationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.type_of_licence', $viewModel->getVariable('name'));
-        $this->assertEquals('orange', $viewModel->getVariable('statusColour'));
-        $this->assertEquals('Incomplete', $viewModel->getVariable('status'));
+        $this->assertSame('section.name.type_of_licence', $viewModel->getVariable('name'));
+        $this->assertSame('orange', $viewModel->getVariable('statusColour'));
+        $this->assertSame('Incomplete', $viewModel->getVariable('status'));
         $this->assertTrue($viewModel->getVariable('enabled'));
-        $this->assertEquals(1, $viewModel->getVariable('sectionNumber'));
+        $this->assertSame(1, $viewModel->getVariable('sectionNumber'));
     }
 
     public function testViewWithUpdated(): void
@@ -50,11 +50,11 @@ class ApplicationOverviewSectionTest extends MockeryTestCase
         $viewModel = new ApplicationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.type_of_licence', $viewModel->getVariable('name'));
-        $this->assertEquals('green', $viewModel->getVariable('statusColour'));
-        $this->assertEquals('Complete', $viewModel->getVariable('status'));
+        $this->assertSame('section.name.type_of_licence', $viewModel->getVariable('name'));
+        $this->assertSame('green', $viewModel->getVariable('statusColour'));
+        $this->assertSame('Complete', $viewModel->getVariable('status'));
         $this->assertTrue($viewModel->getVariable('enabled'));
-        $this->assertEquals(1, $viewModel->getVariable('sectionNumber'));
+        $this->assertSame(1, $viewModel->getVariable('sectionNumber'));
     }
 
     public function testViewWithUnchanged(): void
@@ -73,11 +73,11 @@ class ApplicationOverviewSectionTest extends MockeryTestCase
         $viewModel = new ApplicationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.type_of_licence', $viewModel->getVariable('name'));
-        $this->assertEquals('grey', $viewModel->getVariable('statusColour'));
-        $this->assertEquals('Not started', $viewModel->getVariable('status'));
+        $this->assertSame('section.name.type_of_licence', $viewModel->getVariable('name'));
+        $this->assertSame('grey', $viewModel->getVariable('statusColour'));
+        $this->assertSame('Not started', $viewModel->getVariable('status'));
         $this->assertFalse($viewModel->getVariable('enabled'));
-        $this->assertEquals(1, $viewModel->getVariable('sectionNumber'));
+        $this->assertSame(1, $viewModel->getVariable('sectionNumber'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestViewForPeople')]
@@ -89,7 +89,7 @@ class ApplicationOverviewSectionTest extends MockeryTestCase
         $viewModel = new ApplicationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.people.org_t_llp', $viewModel->getVariable('name'));
+        $this->assertSame('section.name.people.org_t_llp', $viewModel->getVariable('name'));
     }
 
     /**
@@ -144,7 +144,7 @@ class ApplicationOverviewSectionTest extends MockeryTestCase
         $viewModel = new ApplicationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals($expected, $viewModel->getVariable('name'));
+        $this->assertSame($expected, $viewModel->getVariable('name'));
     }
 
     /**

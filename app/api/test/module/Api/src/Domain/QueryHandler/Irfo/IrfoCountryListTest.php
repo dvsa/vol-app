@@ -46,7 +46,7 @@ final class IrfoCountryListTest extends QueryHandlerTestCase
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals(2, $actual['count']);
-        $this->assertEquals(['SERIALIZED'], $actual['result']);
+        $this->assertSame(2, $actual['count']);
+        $this->assertSame(['SERIALIZED'], $actual['result']);
     }
 }

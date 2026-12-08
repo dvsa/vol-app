@@ -371,14 +371,14 @@ final class RestClientTest extends m\Adapter\Phpunit\MockeryTestCase
     public function testGetLanguage(): void
     {
         $mock = $this->getSutMock(null);
-        $this->assertEquals('en-gb', $mock->getLanguage());
+        $this->assertSame('en-gb', $mock->getLanguage());
     }
 
     public function testSetLanguage(): void
     {
         $mock = $this->getSutMock(null);
         $mock->setLanguage('cy_cy');
-        $this->assertEquals('cy-cy', $mock->getLanguage());
+        $this->assertSame('cy-cy', $mock->getLanguage());
     }
 
     public function testGetAcceptLanguage(): void
@@ -404,10 +404,10 @@ final class RestClientTest extends m\Adapter\Phpunit\MockeryTestCase
         $config = $sut->client->getAdapter()->getConfig();
 
         // check our config is set
-        $this->assertEquals('bar', $config['foo']);
+        $this->assertSame('bar', $config['foo']);
 
         // check previous default options are still set
         $this->assertTrue($config['keepalive']);
-        $this->assertEquals(30, $config['timeout']);
+        $this->assertSame(30, $config['timeout']);
     }
 }

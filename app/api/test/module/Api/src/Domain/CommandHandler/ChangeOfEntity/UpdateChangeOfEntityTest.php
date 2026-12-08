@@ -63,8 +63,8 @@ final class UpdateChangeOfEntityTest extends AbstractCommandHandlerTestCase
         $this->assertTrue(property_exists($result, 'ids'));
         $this->assertTrue(property_exists($result, 'messages'));
         $this->assertContains('ChangeOfEntity Updated', $result->getMessages());
-        $this->assertEquals(11, $result->getId('changeOfEntity'));
-        $this->assertEquals('AB1234', $changeOfEntity->getOldLicenceNo());
-        $this->assertEquals('Foo', $changeOfEntity->getOldOrganisationName());
+        $this->assertSame(11, $result->getId('changeOfEntity'));
+        $this->assertSame('AB1234', $changeOfEntity->getOldLicenceNo());
+        $this->assertSame('Foo', $changeOfEntity->getOldOrganisationName());
     }
 }

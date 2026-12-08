@@ -31,7 +31,7 @@ final class TextTest extends MockeryTestCase
 
         $sut = new Text($name);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $sut->getInputSpecification()
         );

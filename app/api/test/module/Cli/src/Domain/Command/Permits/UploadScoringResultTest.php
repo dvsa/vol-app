@@ -21,7 +21,7 @@ final class UploadScoringResultTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('TEST', $sut->getCsvContent());
-        $this->assertEquals('TEST DESCRIPTION', $sut->getFileDescription());
+        $this->assertSame('TEST', $sut->getCsvContent());
+        $this->assertSame('TEST DESCRIPTION', $sut->getFileDescription());
     }
 }

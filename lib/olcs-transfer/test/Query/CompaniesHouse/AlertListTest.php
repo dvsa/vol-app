@@ -26,8 +26,8 @@ final class AlertListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals($trafficAreas, $sut->getTrafficAreas());
+        $this->assertSame($trafficAreas, $sut->getTrafficAreas());
         $this->assertFalse($sut->getIncludeClosed());
-        $this->assertEquals($typeOfChange, $sut->getTypeOfChange());
+        $this->assertSame($typeOfChange, $sut->getTypeOfChange());
     }
 }

@@ -35,6 +35,6 @@ final class PersonTest extends QueryHandlerTestCase
 
         $this->repoMap['Person']->expects('fetchUsingId')->with($query)->andReturn($mockPerson);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

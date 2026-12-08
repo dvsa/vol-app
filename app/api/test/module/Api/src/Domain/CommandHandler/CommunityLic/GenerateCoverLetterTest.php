@@ -106,7 +106,7 @@ final class GenerateCoverLetterTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommandForGoods(): \Iterator
@@ -155,6 +155,6 @@ final class GenerateCoverLetterTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

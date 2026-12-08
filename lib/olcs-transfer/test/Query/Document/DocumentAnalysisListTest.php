@@ -25,14 +25,14 @@ final class DocumentAnalysisListTest extends MockeryTestCase
             'order' => 'unit_order',
         ]);
 
-        $this->assertEquals('unit_application', $sut->getApplication());
-        $this->assertEquals('unit_licence', $sut->getLicence());
-        $this->assertEquals('unit_document', $sut->getDocument());
-        $this->assertEquals('unit_status', $sut->getStatus());
-        $this->assertEquals('unit_page', $sut->getPage());
-        $this->assertEquals('unit_limit', $sut->getLimit());
-        $this->assertEquals('unit_sort', $sut->getSort());
-        $this->assertEquals('unit_order', $sut->getOrder());
+        $this->assertSame('unit_application', $sut->getApplication());
+        $this->assertSame('unit_licence', $sut->getLicence());
+        $this->assertSame('unit_document', $sut->getDocument());
+        $this->assertSame('unit_status', $sut->getStatus());
+        $this->assertSame('unit_page', $sut->getPage());
+        $this->assertSame('unit_limit', $sut->getLimit());
+        $this->assertSame('unit_sort', $sut->getSort());
+        $this->assertSame('unit_order', $sut->getOrder());
     }
 
     /**

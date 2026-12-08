@@ -26,6 +26,6 @@ final class CompleteTest extends \PHPUnit\Framework\TestCase
         $command = Complete::create(['item' => $item]);
 
         $this->assertSame($item, $command->getItem());
-        $this->assertEquals(['item' => $item], $command->getArrayCopy());
+        $this->assertSame(['item' => $item], $command->getArrayCopy());
     }
 }

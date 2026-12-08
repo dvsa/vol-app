@@ -47,8 +47,8 @@ final class CasesTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($caseData, $this->sut->fetchData($id));
-        $this->assertEquals($caseData, $this->sut->fetchData($id)); //ensure data is cached
+        $this->assertSame($caseData, $this->sut->fetchData($id));
+        $this->assertSame($caseData, $this->sut->fetchData($id)); //ensure data is cached
     }
 
     /**

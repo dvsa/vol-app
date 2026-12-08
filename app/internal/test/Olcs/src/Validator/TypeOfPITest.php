@@ -21,7 +21,7 @@ final class TypeOfPITest extends \PHPUnit\Framework\TestCase
     {
         $sut = new TypeOfPI();
 
-        $this->assertEquals($expected, $sut->isValid($value));
+        $this->assertSame($expected, $sut->isValid($value));
     }
 
     public static function provideIsValid(): \Iterator

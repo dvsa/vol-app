@@ -296,10 +296,10 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expectedTargetCompletionDate, $this->mockApp->getTargetCompletionDate());
+        $this->assertSame($expectedTargetCompletionDate, $this->mockApp->getTargetCompletionDate());
         $this->assertEquals($now, $this->mockApp->getReceivedDate());
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpTestHandleCommand(): \Iterator
@@ -502,7 +502,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expectedTargetCompletionDate, $application->getTargetCompletionDate());
+        $this->assertSame($expectedTargetCompletionDate, $application->getTargetCompletionDate());
         $this->assertEquals($now, $application->getReceivedDate());
         $expected = [
             'id' => [
@@ -517,7 +517,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandSpecialRestricted(): void
@@ -636,10 +636,10 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expectedTargetCompletionDate, $application->getTargetCompletionDate());
+        $this->assertSame($expectedTargetCompletionDate, $application->getTargetCompletionDate());
         $this->assertEquals($now, $application->getReceivedDate());
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderApplicationCompletion')]
@@ -741,7 +741,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $this->sut->handleCommand($command);
 
-        $this->assertEquals($expectedTargetCompletionDate, $application->getTargetCompletionDate());
+        $this->assertSame($expectedTargetCompletionDate, $application->getTargetCompletionDate());
         $this->assertEquals($now, $application->getReceivedDate());
     }
 

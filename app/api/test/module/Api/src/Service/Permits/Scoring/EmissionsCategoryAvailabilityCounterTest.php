@@ -52,7 +52,7 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             $irhpApplicationRepo
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAvailableCount,
             $emissionsCategoryAvailabilityCounter->getCount($stockId, $emissionsCategoryId)
         );

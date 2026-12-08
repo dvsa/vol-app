@@ -24,20 +24,20 @@ final class LicenceVehicleLargeLimitTest extends \PHPUnit\Framework\TestCase
     {
         $bookmark = new LicenceVehicleLargeLimit();
         $bookmark->setData(['totAuthLargeVehicles' => null, 'licenceType' => ['id' => 'ltyp_si']]);
-        $this->assertEquals(LicenceVehicleLargeLimit::EMPTY_AUTH, $bookmark->render());
+        $this->assertSame(LicenceVehicleLargeLimit::EMPTY_AUTH, $bookmark->render());
     }
 
     public function testRenderRestricted(): void
     {
         $bookmark = new LicenceVehicleLargeLimit();
         $bookmark->setData(['totAuthLargeVehicles' => null, 'licenceType' => ['id' => 'ltyp_r']]);
-        $this->assertEquals(LicenceVehicleLargeLimit::NA, $bookmark->render());
+        $this->assertSame(LicenceVehicleLargeLimit::NA, $bookmark->render());
     }
 
     public function testRender(): void
     {
         $bookmark = new LicenceVehicleLargeLimit();
         $bookmark->setData(['totAuthLargeVehicles' => 1, 'licenceType' => ['id' => 'ltyp_si']]);
-        $this->assertEquals(1, $bookmark->render());
+        $this->assertSame(1, $bookmark->render());
     }
 }

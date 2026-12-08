@@ -65,7 +65,7 @@ final class AnswerEntityTest extends EntityTester
         $this->assertNull($this->entity->getValue());
         $this->entity->setValue($questionType, $answerValue);
 
-        $this->assertEquals($answerValue, $this->entity->getValue());
+        $this->assertSame($answerValue, $this->entity->getValue());
     }
 
     public static function dpValueGetterAndSetter(): \Iterator
@@ -113,7 +113,7 @@ final class AnswerEntityTest extends EntityTester
 
         $this->entity->setValue($questionType, $answerValue);
 
-        $this->assertEquals($expected, $this->entity->isEqualTo($checkValue));
+        $this->assertSame($expected, $this->entity->isEqualTo($checkValue));
     }
 
     public static function dpIsEqualTo(): \Iterator

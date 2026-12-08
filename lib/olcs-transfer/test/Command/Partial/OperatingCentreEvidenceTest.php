@@ -21,8 +21,8 @@ final class OperatingCentreEvidenceTest extends \PHPUnit\Framework\TestCase
 
         $command = OperatingCentreEvidence::create($data);
 
-        $this->assertEquals(69, $command->getAocId());
-        $this->assertEquals('foo', $command->getAdPlacedIn());
-        $this->assertEquals('2016-02-01', $command->getAdPlacedDate());
+        $this->assertSame(69, $command->getAocId());
+        $this->assertSame('foo', $command->getAdPlacedIn());
+        $this->assertSame('2016-02-01', $command->getAdPlacedDate());
     }
 }

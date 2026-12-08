@@ -26,7 +26,7 @@ final class NoOfPermitsTest extends TestCase
         $sut = new NoOfPermits();
         $sut->setValue($value);
 
-        $this->assertEquals($expectedResult, $sut->hasNonZeroValue());
+        $this->assertSame($expectedResult, $sut->hasNonZeroValue());
     }
 
     /**

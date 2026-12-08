@@ -60,7 +60,7 @@ final class VariationRecordActionTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $response
         );

@@ -47,6 +47,6 @@ final class TaskDetailsTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($mockTask);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

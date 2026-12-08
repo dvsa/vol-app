@@ -49,6 +49,6 @@ final class DocumentTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(['foo' => 'bar'], $result->serialize());
+        $this->assertSame(['foo' => 'bar'], $result->serialize());
     }
 }

@@ -173,7 +173,7 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         );
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(0, $pi->getIsEcmsCase());
+        $this->assertSame(0, $pi->getIsEcmsCase());
         $this->assertNull($pi->getAssignedCaseworker());
         $this->assertNull($pi->getEcmsFirstReceivedDate());
         $this->assertInstanceOf(Result::class, $result);
@@ -233,7 +233,7 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         );
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $pi->getIsEcmsCase());
+        $this->assertSame(1, $pi->getIsEcmsCase());
         $this->assertNull($pi->getAssignedCaseworker());
         $this->assertNull($pi->getEcmsFirstReceivedDate());
         $this->assertInstanceOf(Result::class, $result);
@@ -293,12 +293,12 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         );
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $pi->getIsEcmsCase());
-        $this->assertEquals(
+        $this->assertSame(1, $pi->getIsEcmsCase());
+        $this->assertSame(
             new DateTime('2015-12-12', new \DateTimeZone('UTC'))->format('Y-m-d'),
             $pi->getEcmsFirstReceivedDate()->format('Y-m-d')
         );
-        $this->assertEquals($assignedCaseworker, $pi->getAssignedCaseworker()->getId());
+        $this->assertSame($assignedCaseworker, $pi->getAssignedCaseworker()->getId());
         $this->assertInstanceOf(Result::class, $result);
     }
 
@@ -356,9 +356,9 @@ final class AgreedAndLegislationUpdateTest extends AbstractCommandHandlerTestCas
         );
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(0, $pi->getIsEcmsCase());
+        $this->assertSame(0, $pi->getIsEcmsCase());
         $this->assertNull($pi->getEcmsFirstReceivedDate());
-        $this->assertEquals($assignedCaseworker, $pi->getAssignedCaseworker()->getId());
+        $this->assertSame($assignedCaseworker, $pi->getAssignedCaseworker()->getId());
         $this->assertInstanceOf(Result::class, $result);
     }
 }

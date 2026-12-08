@@ -35,7 +35,7 @@ final class CreateViExtractFilesTest extends \PHPUnit\Framework\TestCase
             if ($key !== 'path') {
                 $this->assertTrue($command->{'get' . ucfirst($key)}());
             } else {
-                $this->assertEquals('/tmp', $command->{'get' . ucfirst($key)}());
+                $this->assertSame('/tmp', $command->{'get' . ucfirst($key)}());
             }
         }
     }

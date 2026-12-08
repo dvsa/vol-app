@@ -50,7 +50,7 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
             $twigLoader
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $renderedTwigTemplate,
             $sut->render($locale, $format, $template, $variables)
         );
@@ -73,8 +73,8 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
         $legacyViewRenderer->expects('render')
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(function ($viewModel) use ($templatePath, $variables, $renderedLegacyTemplate) {
-                $this->assertEquals($templatePath, $viewModel->getTemplate());
-                $this->assertEquals($variables, $viewModel->getVariables()->getArrayCopy());
+                $this->assertSame($templatePath, $viewModel->getTemplate());
+                $this->assertSame($variables, $viewModel->getVariables()->getArrayCopy());
 
                 return $renderedLegacyTemplate;
             });
@@ -92,7 +92,7 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
             $twigLoader
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $renderedLegacyTemplate,
             $sut->render($locale, $format, $template, $variables)
         );

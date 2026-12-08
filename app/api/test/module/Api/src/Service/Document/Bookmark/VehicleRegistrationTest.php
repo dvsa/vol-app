@@ -30,7 +30,7 @@ final class VehicleRegistrationTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'AB123',
             $bookmark->render()
         );

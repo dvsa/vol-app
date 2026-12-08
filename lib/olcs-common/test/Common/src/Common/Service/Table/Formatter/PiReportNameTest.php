@@ -56,7 +56,7 @@ final class PiReportNameTest extends TestCase
             )
             ->andReturn('ORG_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->format($data, [])
         );

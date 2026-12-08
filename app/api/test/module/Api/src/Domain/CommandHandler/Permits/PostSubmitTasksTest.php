@@ -71,7 +71,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
             )
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Snapshot created'
             ],
@@ -118,7 +118,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
             )
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Snapshot created'
             ],

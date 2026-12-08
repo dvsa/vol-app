@@ -60,7 +60,7 @@ final class SearchViewListTest extends QueryHandlerTestCase
             ->with($listQuery)
             ->andReturn(count($result));
 
-        $this->assertEquals(
+        $this->assertSame(
             ['result' => new ResultList($result, [])->serialize(), 'count' => count($result)],
             $this->sut->handleQuery($listQuery)
         );

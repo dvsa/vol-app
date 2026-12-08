@@ -30,7 +30,7 @@ final class PhoneRequiredTest extends MockeryTestCase
 
         $actual = $sut->getInputSpecification();
 
-        $this->assertEquals('unit_Name', $actual['name']);
+        $this->assertSame('unit_Name', $actual['name']);
         $this->assertTrue($actual['required']);
         $this->assertSame([
             \Laminas\Validator\NotEmpty::class,

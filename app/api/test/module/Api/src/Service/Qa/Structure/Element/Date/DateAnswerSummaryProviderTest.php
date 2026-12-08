@@ -27,7 +27,7 @@ final class DateAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->dateAnswerSummaryProvider->getTemplateName()
         );
@@ -47,7 +47,7 @@ final class DateAnswerSummaryProviderTest extends MockeryTestCase
 
         $templateVariables = $this->dateAnswerSummaryProvider->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => '02/05/2020'],
             $templateVariables
         );

@@ -78,7 +78,7 @@ final class CreateContinuationDetailsTest extends BaseAbstractDbQueryTestCase
                 . '(\'1\', \'0\', \'status\', \'2\', NOW(), 1)'
             )
             ->andReturn(1);
-        $this->assertEquals(1, $this->sut->executeInsert([1, 1], false, 'status', 2));
+        $this->assertSame(1, $this->sut->executeInsert([1, 1], false, 'status', 2));
     }
 
     public function testExecuteInsertException(): void

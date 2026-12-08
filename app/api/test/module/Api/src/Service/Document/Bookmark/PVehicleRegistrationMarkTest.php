@@ -28,6 +28,6 @@ final class PVehicleRegistrationMarkTest extends \PHPUnit\Framework\TestCase
         $bookmark = new PVehicleRegistrationMark();
         $bookmark->setData(['vrm' => 'AB12 CDE']);
 
-        $this->assertEquals('AB12 CDE', $bookmark->render());
+        $this->assertSame('AB12 CDE', $bookmark->render());
     }
 }

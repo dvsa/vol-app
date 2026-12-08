@@ -40,6 +40,6 @@ final class CommunityLicenceTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($mockCommunityLic);
 
-        $this->assertEquals(['id' => 111], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['id' => 111], $this->sut->handleQuery($query)->serialize());
     }
 }

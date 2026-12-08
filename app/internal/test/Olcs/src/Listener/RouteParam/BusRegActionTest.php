@@ -198,7 +198,7 @@ final class BusRegActionTest extends MockeryTestCase
     {
         $method = new \ReflectionMethod($this->sut, 'shouldOpenGrantButtonInModal');
 
-        $this->assertEquals($expected, $method->invoke($this->sut, $data));
+        $this->assertSame($expected, $method->invoke($this->sut, $data));
     }
 
     public static function shouldOpenGrantButtonInModalProvider(): \Iterator

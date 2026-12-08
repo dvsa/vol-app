@@ -58,7 +58,7 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
 
         $this->repo->shouldReceive('commit')->withNoArgs()->once()->andReturnNull();
 
-        $this->assertEquals(['result'], $this->sut->handleCommand($command));
+        $this->assertSame(['result'], $this->sut->handleCommand($command));
     }
 
     public function testHandleCommandException(): void
@@ -101,7 +101,7 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
     {
         $isEnabled = true;
         $this->wrapped->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn($isEnabled);
-        $this->assertEquals($isEnabled, $this->sut->checkEnabled());
+        $this->assertSame($isEnabled, $this->sut->checkEnabled());
     }
 
     public function testCheckEnabledExceptionPassedBack(): void

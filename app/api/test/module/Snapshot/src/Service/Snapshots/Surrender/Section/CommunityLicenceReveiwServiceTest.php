@@ -54,7 +54,7 @@ final class CommunityLicenceReveiwServiceTest extends MockeryTestCase
             $mockEntity->shouldReceive('getCommunityLicenceDocumentInfo')
                 ->withNoArgs()->once()->andReturn($args['commLicInfo']);
         }
-        $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));
+        $this->assertSame($expected, $this->sut->getConfigFromData($mockEntity));
     }
 
     public static function dpTestGetConfigFromData(): \Iterator

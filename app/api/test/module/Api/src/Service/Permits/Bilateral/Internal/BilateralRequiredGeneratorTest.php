@@ -21,7 +21,7 @@ final class BilateralRequiredGeneratorTest extends MockeryTestCase
     {
         $bilateralRequiredGenerator = new BilateralRequiredGenerator();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $bilateralRequiredGenerator->generate($postData, $permitUsageSelection)
         );

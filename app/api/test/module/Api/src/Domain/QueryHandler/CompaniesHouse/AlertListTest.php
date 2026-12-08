@@ -80,6 +80,6 @@ final class AlertListTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

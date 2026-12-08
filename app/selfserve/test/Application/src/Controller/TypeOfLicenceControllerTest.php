@@ -31,6 +31,6 @@ class TypeOfLicenceControllerTest extends AbstractLvaControllerTestCase
 
         $vars = $view->getVariables();
 
-        $this->assertEquals('1', $vars['stepX']);
+        $this->assertSame('1', $vars['stepX']);
     }
 }

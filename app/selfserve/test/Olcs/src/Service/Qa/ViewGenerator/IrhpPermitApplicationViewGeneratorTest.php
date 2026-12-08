@@ -26,7 +26,7 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'permits/single-question-bilateral',
             $this->irhpPermitApplicationViewGenerator->getTemplateName()
         );
@@ -75,7 +75,7 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->irhpPermitApplicationViewGenerator->getAdditionalViewVariables($mvcEvent, $result)
         );
@@ -118,7 +118,7 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->irhpPermitApplicationViewGenerator->getAdditionalViewVariables($mvcEvent, $result)
         );

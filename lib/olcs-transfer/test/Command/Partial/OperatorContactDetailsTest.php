@@ -26,11 +26,11 @@ final class OperatorContactDetailsTest extends \PHPUnit\Framework\TestCase
 
         $command = OperatorContactDetails::create($data);
 
-        $this->assertEquals(69, $command->getId());
-        $this->assertEquals(1, $command->getVersion());
-        $this->assertEquals('foo@bar.com', $command->getEmailAddress());
-        $this->assertEquals(['address details'], $command->getAddress());
-        $this->assertEquals(
+        $this->assertSame(69, $command->getId());
+        $this->assertSame(1, $command->getVersion());
+        $this->assertSame('foo@bar.com', $command->getEmailAddress());
+        $this->assertSame(['address details'], $command->getAddress());
+        $this->assertSame(
             [
                 ['phoneNumber' => 1],
                 ['phoneNumber' => 2],

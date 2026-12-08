@@ -53,7 +53,7 @@ final class ConditionsTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "a note\n\na third note",
             $bookmark->render()
         );

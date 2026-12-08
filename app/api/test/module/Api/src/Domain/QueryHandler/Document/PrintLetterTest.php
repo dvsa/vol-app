@@ -53,7 +53,7 @@ final class PrintLetterTest extends QueryHandlerTestCase
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     public static function dpTestHandleQuery(): \Iterator

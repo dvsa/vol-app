@@ -16,6 +16,6 @@ class EnableFileUploadTest extends TestCase
 
         $command = \Dvsa\Olcs\Transfer\Command\Messaging\EnableFileUpload::create($data);
 
-        $this->assertEquals(111, $command->getOrganisation());
+        $this->assertSame(111, $command->getOrganisation());
     }
 }

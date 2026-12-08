@@ -38,10 +38,10 @@ final class PersonEntityTest extends EntityTester
         $entity->updatePerson('forename', 'familyname', $title, $birthDate, 'bplace');
 
         $this->assertSame($title, $entity->getTitle());
-        $this->assertEquals('forename', $entity->getForename());
-        $this->assertEquals('familyname', $entity->getFamilyName());
+        $this->assertSame('forename', $entity->getForename());
+        $this->assertSame('familyname', $entity->getFamilyName());
         $this->assertEquals($expected, $entity->getBirthDate());
-        $this->assertEquals('bplace', $entity->getBirthPlace());
+        $this->assertSame('bplace', $entity->getBirthPlace());
     }
 
     public static function birthDateProvider(): \Iterator
@@ -141,6 +141,6 @@ final class PersonEntityTest extends EntityTester
             2 => $org2
         ];
 
-        $this->assertEquals($expected, $person->getRelatedOrganisation());
+        $this->assertSame($expected, $person->getRelatedOrganisation());
     }
 }

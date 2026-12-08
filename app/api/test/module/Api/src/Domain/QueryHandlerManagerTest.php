@@ -53,7 +53,7 @@ final class QueryHandlerManagerTest extends MockeryTestCase
 
         $this->sut->setService($query::class, $mockService);
 
-        $this->assertEquals(['response'], $this->sut->handleQuery($query, true));
+        $this->assertSame(['response'], $this->sut->handleQuery($query, true));
     }
 
     public function testHandleQueryReturningEntity(): void
@@ -74,7 +74,7 @@ final class QueryHandlerManagerTest extends MockeryTestCase
 
         $this->sut->setService($query::class, $mockService);
 
-        $this->assertEquals($response, $this->sut->handleQuery($query, true));
+        $this->assertSame($response, $this->sut->handleQuery($query, true));
     }
 
     public function testHandleQueryFailingValidator(): void

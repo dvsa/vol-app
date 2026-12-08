@@ -28,7 +28,7 @@ final class VrmTest extends MockeryTestCase
     public function testFilter($input, $output): void
     {
         $sut = new Vrm();
-        $this->assertEquals($output, $sut->filter($input));
+        $this->assertSame($output, $sut->filter($input));
     }
 
     /**

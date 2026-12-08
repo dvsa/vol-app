@@ -47,6 +47,6 @@ final class PreviousConvictionTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($mockPreviousConviction);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

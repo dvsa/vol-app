@@ -48,7 +48,7 @@ final class IsLicenceSurrenderableTest extends AbstractValidatorsTestCase
         $applicationRepo = $this->mockRepo('Application');
         $applicationRepo->shouldAllowMockingMethod('fetchOpenApplicationsForLicence')->expects('fetchOpenApplicationsForLicence')->with($licenceId)->andReturn($openApplications);
 
-        $this->assertEquals($expected, $this->sut->isValid($licenceId));
+        $this->assertSame($expected, $this->sut->isValid($licenceId));
     }
 
     public function testValidLicenceNoExistingSurrenderWithOpenApplications(): void

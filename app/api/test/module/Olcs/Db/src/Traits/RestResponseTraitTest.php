@@ -96,7 +96,7 @@ final class RestResponseTraitTest extends \PHPUnit\Framework\TestCase
             3 => $trait->respond($input[0], $input[1], $input[2]),
         };
 
-        $this->assertEquals($response, $mockResponse);
+        $this->assertSame($response, $mockResponse);
     }
 
     /**

@@ -66,7 +66,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['ContinuationDetail updated'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail updated'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 }

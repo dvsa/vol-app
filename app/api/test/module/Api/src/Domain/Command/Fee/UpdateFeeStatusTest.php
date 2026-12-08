@@ -22,7 +22,7 @@ final class UpdateFeeStatusTest extends TestCase
 
         $command = UpdateFeeStatus::create($data);
 
-        $this->assertEquals(1, $command->getId());
-        $this->assertEquals(Fee::STATUS_REFUNDED, $command->getStatus());
+        $this->assertSame(1, $command->getId());
+        $this->assertSame(Fee::STATUS_REFUNDED, $command->getStatus());
     }
 }

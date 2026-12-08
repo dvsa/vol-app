@@ -86,7 +86,7 @@ final class DeleteCookieNamesProviderTest extends MockeryTestCase
         $sut->registerCookieNamesProvider('analytics', $analyticsCookieNamesProvider);
         $sut->registerCookieNamesProvider('other', $otherCookieNamesProvider);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedCookieNames,
             $sut->getNames($preferences, $cookie)
         );

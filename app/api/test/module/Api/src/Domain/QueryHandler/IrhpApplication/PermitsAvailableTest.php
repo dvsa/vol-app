@@ -70,7 +70,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
             ->with($irhpPermitStockId)
             ->andReturn(true);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['permitsAvailable' => true],
             $this->sut->handleQuery($this->query)
         );
@@ -106,7 +106,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
             ->with($irhpPermitStockId)
             ->andReturn(false);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['permitsAvailable' => false],
             $this->sut->handleQuery($this->query)
         );
@@ -132,7 +132,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $firstIrhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()
             ->andReturn($irhpPermitWindow);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['permitsAvailable' => false],
             $this->sut->handleQuery($this->query)
         );
@@ -146,7 +146,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturn(false);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['permitsAvailable' => true],
             $this->sut->handleQuery($this->query)
         );

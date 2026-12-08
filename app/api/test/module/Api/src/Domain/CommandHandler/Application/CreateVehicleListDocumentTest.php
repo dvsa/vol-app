@@ -99,6 +99,6 @@ final class CreateVehicleListDocumentTest extends AbstractCommandHandlerTestCase
                 'Document Created'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

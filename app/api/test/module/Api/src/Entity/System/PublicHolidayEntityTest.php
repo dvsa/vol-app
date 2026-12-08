@@ -24,10 +24,10 @@ final class PublicHolidayEntityTest extends EntityTester
 
         $entity = new Entity($expectDate, $isEngland, $isWales, $isScotland, $isNi);
 
-        $this->assertEquals($expectDate, $entity->getPublicHolidayDate());
-        $this->assertEquals('Y', $entity->getIsEngland());
-        $this->assertEquals('N', $entity->getIsWales());
-        $this->assertEquals('Y', $entity->getIsScotland());
-        $this->assertEquals('Y', $entity->getIsNi());
+        $this->assertSame($expectDate, $entity->getPublicHolidayDate());
+        $this->assertSame('Y', $entity->getIsEngland());
+        $this->assertSame('N', $entity->getIsWales());
+        $this->assertSame('Y', $entity->getIsScotland());
+        $this->assertSame('Y', $entity->getIsNi());
     }
 }

@@ -76,6 +76,6 @@ final class RemoveTest extends AbstractCommandHandlerTestCase
             'messages' => ['Removed transport manager.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

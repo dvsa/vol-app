@@ -35,6 +35,6 @@ final class InjectNaptanCodesTest extends TestCase
 
         $return = $sut->filter($input);
 
-        $this->assertEquals($expected, $return['naptan']);
+        $this->assertSame($expected, $return['naptan']);
     }
 }

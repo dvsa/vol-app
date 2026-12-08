@@ -70,17 +70,17 @@ final class PiEntityTest extends EntityTester
             $ecmsFirstReceivedDate
         );
 
-        $this->assertEquals($caseEntity, $pi->getCase());
-        $this->assertEquals($agreedByTc, $pi->getAgreedByTc());
-        $this->assertEquals($agreedByTcRole, $pi->getAgreedByTcRole());
-        $this->assertEquals($piTypes, $pi->getPiTypes());
-        $this->assertEquals($reasons, $pi->getReasons());
-        $this->assertEquals($agreedDate, $pi->getAgreedDate());
-        $this->assertEquals($piStatus, $pi->getPiStatus());
-        $this->assertEquals($comment, $pi->getComment());
-        $this->assertEquals($assignedCaseworker, $pi->getAssignedCaseworker());
-        $this->assertEquals($isEcmsCase, $pi->getIsEcmsCase());
-        $this->assertEquals($ecmsFirstReceivedDate, $pi->getEcmsFirstReceivedDate());
+        $this->assertSame($caseEntity, $pi->getCase());
+        $this->assertSame($agreedByTc, $pi->getAgreedByTc());
+        $this->assertSame($agreedByTcRole, $pi->getAgreedByTcRole());
+        $this->assertSame($piTypes, $pi->getPiTypes());
+        $this->assertSame($reasons, $pi->getReasons());
+        $this->assertSame($agreedDate, $pi->getAgreedDate());
+        $this->assertSame($piStatus, $pi->getPiStatus());
+        $this->assertSame($comment, $pi->getComment());
+        $this->assertSame($assignedCaseworker, $pi->getAssignedCaseworker());
+        $this->assertSame($isEcmsCase, $pi->getIsEcmsCase());
+        $this->assertSame($ecmsFirstReceivedDate, $pi->getEcmsFirstReceivedDate());
     }
 
     /**
@@ -144,15 +144,15 @@ final class PiEntityTest extends EntityTester
             $ecmsFirstReceivedDate
         );
 
-        $this->assertEquals($agreedByTc, $this->entity->getAgreedByTc());
-        $this->assertEquals($agreedByTcRole, $this->entity->getAgreedByTcRole());
-        $this->assertEquals($assignedCaseworker, $this->entity->getAssignedCaseworker());
-        $this->assertEquals($isEcmsCase, $this->entity->getIsEcmsCase());
-        $this->assertEquals($ecmsFirstReceivedDate, $this->entity->getEcmsFirstReceivedDate());
-        $this->assertEquals($piTypes, $this->entity->getPiTypes());
-        $this->assertEquals($reasons, $this->entity->getReasons());
-        $this->assertEquals($agreedDate, $this->entity->getAgreedDate());
-        $this->assertEquals($comment, $this->entity->getComment());
+        $this->assertSame($agreedByTc, $this->entity->getAgreedByTc());
+        $this->assertSame($agreedByTcRole, $this->entity->getAgreedByTcRole());
+        $this->assertSame($assignedCaseworker, $this->entity->getAssignedCaseworker());
+        $this->assertSame($isEcmsCase, $this->entity->getIsEcmsCase());
+        $this->assertSame($ecmsFirstReceivedDate, $this->entity->getEcmsFirstReceivedDate());
+        $this->assertSame($piTypes, $this->entity->getPiTypes());
+        $this->assertSame($reasons, $this->entity->getReasons());
+        $this->assertSame($agreedDate, $this->entity->getAgreedDate());
+        $this->assertSame($comment, $this->entity->getComment());
     }
 
 
@@ -183,15 +183,15 @@ final class PiEntityTest extends EntityTester
             $ecmsFirstReceivedDate
         );
 
-        $this->assertEquals($agreedByTc, $this->entity->getAgreedByTc());
-        $this->assertEquals($agreedByTcRole, $this->entity->getAgreedByTcRole());
-        $this->assertEquals($assignedCaseworker, $this->entity->getAssignedCaseworker());
-        $this->assertEquals($isEcmsCase, $this->entity->getIsEcmsCase());
-        $this->assertEquals($ecmsFirstReceivedDate, $this->entity->getEcmsFirstReceivedDate());
-        $this->assertEquals($piTypes, $this->entity->getPiTypes());
-        $this->assertEquals($reasons, $this->entity->getReasons());
-        $this->assertEquals($agreedDate, $this->entity->getAgreedDate());
-        $this->assertEquals($comment, $this->entity->getComment());
+        $this->assertSame($agreedByTc, $this->entity->getAgreedByTc());
+        $this->assertSame($agreedByTcRole, $this->entity->getAgreedByTcRole());
+        $this->assertSame($assignedCaseworker, $this->entity->getAssignedCaseworker());
+        $this->assertSame($isEcmsCase, $this->entity->getIsEcmsCase());
+        $this->assertSame($ecmsFirstReceivedDate, $this->entity->getEcmsFirstReceivedDate());
+        $this->assertSame($piTypes, $this->entity->getPiTypes());
+        $this->assertSame($reasons, $this->entity->getReasons());
+        $this->assertSame($agreedDate, $this->entity->getAgreedDate());
+        $this->assertSame($comment, $this->entity->getComment());
     }
     /**
      * test agreed and legislation throws exception when Pi is closed
@@ -259,18 +259,18 @@ final class PiEntityTest extends EntityTester
             $tmDecisions
         );
 
-        $this->assertEquals($decidedByTc, $this->entity->getDecidedByTc());
-        $this->assertEquals($decidedByTcRole, $this->entity->getDecidedByTcRole());
-        $this->assertEquals($decisions, $this->entity->getDecisions());
-        $this->assertEquals($licenceRevokedAtPi, $this->entity->getLicenceRevokedAtPi());
-        $this->assertEquals($licenceSuspendedAtPi, $this->entity->getLicenceSuspendedAtPi());
-        $this->assertEquals($licenceCurtailedAtPi, $this->entity->getLicenceCurtailedAtPi());
-        $this->assertEquals($witnesses, $this->entity->getWitnesses());
+        $this->assertSame($decidedByTc, $this->entity->getDecidedByTc());
+        $this->assertSame($decidedByTcRole, $this->entity->getDecidedByTcRole());
+        $this->assertSame($decisions, $this->entity->getDecisions());
+        $this->assertSame($licenceRevokedAtPi, $this->entity->getLicenceRevokedAtPi());
+        $this->assertSame($licenceSuspendedAtPi, $this->entity->getLicenceSuspendedAtPi());
+        $this->assertSame($licenceCurtailedAtPi, $this->entity->getLicenceCurtailedAtPi());
+        $this->assertSame($witnesses, $this->entity->getWitnesses());
         $this->assertEquals($entityDate, $this->entity->getDecisionDate());
         $this->assertEquals($entityDate, $this->entity->getNotificationDate());
-        $this->assertEquals($decisionNotes, $this->entity->getDecisionNotes());
-        $this->assertEquals($tmDecisions, $this->entity->getTmDecisions());
-        $this->assertEquals($tmCalledWithOperator, $this->entity->getTmCalledWithOperator());
+        $this->assertSame($decisionNotes, $this->entity->getDecisionNotes());
+        $this->assertSame($tmDecisions, $this->entity->getTmDecisions());
+        $this->assertSame($tmCalledWithOperator, $this->entity->getTmCalledWithOperator());
     }
 
     /**
@@ -373,13 +373,13 @@ final class PiEntityTest extends EntityTester
 
         $this->entity->updateWrittenOutcomeNone($writtenOutcome, $callUpLetterDate, $briefToTcDate);
 
-        $this->assertEquals($writtenOutcome, $this->entity->getWrittenOutcome());
+        $this->assertSame($writtenOutcome, $this->entity->getWrittenOutcome());
         $this->assertEquals($entityDate, $this->entity->getCallUpLetterDate());
         $this->assertEquals($entityDate, $this->entity->getBriefToTcDate());
-        $this->assertEquals(null, $this->entity->getTcWrittenDecisionDate());
-        $this->assertEquals(null, $this->entity->getDecisionLetterSentDate());
-        $this->assertEquals(null, $this->entity->getTcWrittenReasonDate());
-        $this->assertEquals(null, $this->entity->getWrittenReasonLetterDate());
+        $this->assertSame(null, $this->entity->getTcWrittenDecisionDate());
+        $this->assertSame(null, $this->entity->getDecisionLetterSentDate());
+        $this->assertSame(null, $this->entity->getTcWrittenReasonDate());
+        $this->assertSame(null, $this->entity->getWrittenReasonLetterDate());
     }
 
     public function testUpdateWrittenOutcomeNoneClosedException(): void
@@ -412,13 +412,13 @@ final class PiEntityTest extends EntityTester
             $decisionLetterSentDate
         );
 
-        $this->assertEquals($writtenOutcome, $this->entity->getWrittenOutcome());
+        $this->assertSame($writtenOutcome, $this->entity->getWrittenOutcome());
         $this->assertEquals($entityDate, $this->entity->getCallUpLetterDate());
         $this->assertEquals($entityDate, $this->entity->getBriefToTcDate());
-        $this->assertEquals(null, $this->entity->getTcWrittenDecisionDate());
+        $this->assertSame(null, $this->entity->getTcWrittenDecisionDate());
         $this->assertEquals($entityDate, $this->entity->getDecisionLetterSentDate());
-        $this->assertEquals(null, $this->entity->getTcWrittenReasonDate());
-        $this->assertEquals(null, $this->entity->getWrittenReasonLetterDate());
+        $this->assertSame(null, $this->entity->getTcWrittenReasonDate());
+        $this->assertSame(null, $this->entity->getWrittenReasonLetterDate());
     }
 
     public function testUpdateWrittenOutcomeVerbalClosedException(): void
@@ -453,13 +453,13 @@ final class PiEntityTest extends EntityTester
             $decisionLetterSentDate
         );
 
-        $this->assertEquals($writtenOutcome, $this->entity->getWrittenOutcome());
+        $this->assertSame($writtenOutcome, $this->entity->getWrittenOutcome());
         $this->assertEquals($entityDate, $this->entity->getCallUpLetterDate());
         $this->assertEquals($entityDate, $this->entity->getBriefToTcDate());
         $this->assertEquals($entityDate, $this->entity->getTcWrittenDecisionDate());
-        $this->assertEquals(null, $this->entity->getDecisionLetterSentDate());
-        $this->assertEquals(null, $this->entity->getTcWrittenReasonDate());
-        $this->assertEquals(null, $this->entity->getWrittenReasonLetterDate());
+        $this->assertSame(null, $this->entity->getDecisionLetterSentDate());
+        $this->assertSame(null, $this->entity->getTcWrittenReasonDate());
+        $this->assertSame(null, $this->entity->getWrittenReasonLetterDate());
     }
 
     public function testUpdateWrittenOutcomeDecisionClosedException(): void
@@ -494,11 +494,11 @@ final class PiEntityTest extends EntityTester
             $writtenReasonLetterDate
         );
 
-        $this->assertEquals($writtenOutcome, $this->entity->getWrittenOutcome());
+        $this->assertSame($writtenOutcome, $this->entity->getWrittenOutcome());
         $this->assertEquals($entityDate, $this->entity->getCallUpLetterDate());
         $this->assertEquals($entityDate, $this->entity->getBriefToTcDate());
-        $this->assertEquals(null, $this->entity->getTcWrittenDecisionDate());
-        $this->assertEquals(null, $this->entity->getDecisionLetterSentDate());
+        $this->assertSame(null, $this->entity->getTcWrittenDecisionDate());
+        $this->assertSame(null, $this->entity->getDecisionLetterSentDate());
         $this->assertEquals($entityDate, $this->entity->getTcWrittenReasonDate());
         $this->assertEquals($entityDate, $this->entity->getWrittenReasonLetterDate());
     }
@@ -532,7 +532,7 @@ final class PiEntityTest extends EntityTester
         $this->entity->setPiHearings($piHearings);
         $this->entity->setWrittenOutcome($writtenOutcome);
 
-        $this->assertEquals($returnValue, $this->entity->canClose());
+        $this->assertSame($returnValue, $this->entity->canClose());
     }
 
     public static function canCloseWithHearingProvider(): \Iterator
@@ -549,7 +549,7 @@ final class PiEntityTest extends EntityTester
         $this->entity->setCallUpLetterDate(new \DateTime());
         $this->entity->setBriefToTcDate(new \DateTime());
 
-        $this->assertEquals(false, $this->entity->canClose());
+        $this->assertSame(false, $this->entity->canClose());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('canCloseWithOutcomeProvider')]
@@ -576,7 +576,7 @@ final class PiEntityTest extends EntityTester
         $this->entity->setWrittenDecisionLetterDate($writtenDecisionLetterDate);
         $this->entity->setDecisionLetterSentDate($decisionLetterSentDate);
 
-        $this->assertEquals($returnValue, $this->entity->canClose());
+        $this->assertSame($returnValue, $this->entity->canClose());
     }
 
     public static function canCloseWithOutcomeProvider(): \Iterator
@@ -609,7 +609,7 @@ final class PiEntityTest extends EntityTester
         $this->entity->setCallUpLetterDate($briefToTcDate);
         $this->entity->setBriefToTcDate($callUpLetterDate);
 
-        $this->assertEquals(false, $this->entity->canClose());
+        $this->assertSame(false, $this->entity->canClose());
     }
 
     public static function canCloseWithMissingGeneralSlaProvider(): \Iterator
@@ -652,7 +652,7 @@ final class PiEntityTest extends EntityTester
 
         $this->entity->reopen();
 
-        $this->assertEquals(null, $this->entity->getClosedDate());
+        $this->assertSame(null, $this->entity->getClosedDate());
     }
 
     public function testReopenThrowsException(): void
@@ -682,7 +682,7 @@ final class PiEntityTest extends EntityTester
 
         $this->entity->setPiHearings(new ArrayCollection([$piHearing]));
 
-        $this->assertEquals($returnValue, $this->entity->getHearingDate());
+        $this->assertSame($returnValue, $this->entity->getHearingDate());
     }
 
     /**
@@ -718,7 +718,7 @@ final class PiEntityTest extends EntityTester
             'isTm' => $isTm
         ];
 
-        $this->assertEquals($expected, $this->entity->getCalculatedBundleValues());
+        $this->assertSame($expected, $this->entity->getCalculatedBundleValues());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isTmProvider')]
@@ -732,7 +732,7 @@ final class PiEntityTest extends EntityTester
         $case->expects('isTm')->withNoArgs()->andReturn($isTm);
         $this->entity->setCase($case);
 
-        $this->assertEquals($isTm, $this->entity->isTm());
+        $this->assertSame($isTm, $this->entity->isTm());
     }
 
     public static function isTmProvider(): \Iterator
@@ -784,6 +784,6 @@ final class PiEntityTest extends EntityTester
             'field2Target' => $date2,
         ];
 
-        $this->assertEquals($expected, $this->entity->flattenSlaTargetDates());
+        $this->assertSame($expected, $this->entity->flattenSlaTargetDates());
     }
 }

@@ -289,9 +289,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testHandleCommandUpgradeGoods(): void
@@ -398,9 +398,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testHandleCommandUpgradePsv(): void
@@ -504,9 +504,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testHandleCommandUpgradePsvNoPsvDiscs(): void
@@ -603,9 +603,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testThatIncorrectVariationTypeThrowsException(): void

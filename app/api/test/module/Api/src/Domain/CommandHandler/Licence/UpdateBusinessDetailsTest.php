@@ -117,7 +117,7 @@ final class UpdateBusinessDetailsTest extends AbstractCommandHandlerTestCase
             'flags' => ['tradingNamesChanged' => $hasChanged]
         ];
 
-        $this->assertEquals($expected, $actual->toArray());
+        $this->assertSame($expected, $actual->toArray());
     }
 
     public static function dpTestHandleCmdTaskNotCreated(): \Iterator

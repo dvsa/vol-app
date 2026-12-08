@@ -43,7 +43,7 @@ final class GenericUploadTest extends MockeryTestCase
         $dto = $this->sut->stubResponse->dto;
         $this->assertInstanceOf(TransferCmd\Document\Upload::class, $dto);
 
-        $this->assertEquals($expect['fileName'], $dto->getFilename());
+        $this->assertSame($expect['fileName'], $dto->getFilename());
         $this->assertInstanceOf(FileContent::class, $dto->getContent());
     }
 
@@ -159,6 +159,6 @@ final class GenericUploadTest extends MockeryTestCase
         $this->assertTrue($this->sut->callDeleteFile(123));
 
         $this->assertInstanceOf(TransferCmd\Document\DeleteDocument::class, $this->sut->stubResponse->dto);
-        $this->assertEquals(123, $this->sut->stubResponse->dto->getId());
+        $this->assertSame(123, $this->sut->stubResponse->dto->getId());
     }
 }

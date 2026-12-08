@@ -99,7 +99,7 @@ final class InForceInterimTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnUsing(
                 function (GoodsDisc $gd) use ($lv) {
-                    $this->assertEquals('Y', $gd->getIsInterim());
+                    $this->assertSame('Y', $gd->getIsInterim());
                     $this->assertSame($lv, $gd->getLicenceVehicle());
                 }
             );
@@ -144,7 +144,7 @@ final class InForceInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         // Assertions
 

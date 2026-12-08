@@ -53,6 +53,6 @@ final class GetGovUkAccountRedirectTest extends AbstractCommandHandlerTestCase
             'messages' => ["http://url/"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

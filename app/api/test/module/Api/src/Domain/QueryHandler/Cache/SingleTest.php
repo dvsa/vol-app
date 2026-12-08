@@ -49,6 +49,6 @@ final class SingleTest extends QueryHandlerTestCase
         $this->expectedQuery(SystemParameter::class, ['id' => $uniqueId], $queryResult);
 
         $query = Qry::create($queryParams);
-        $this->assertEquals($queryResult, $this->sut->handleQuery($query));
+        $this->assertSame($queryResult, $this->sut->handleQuery($query));
     }
 }

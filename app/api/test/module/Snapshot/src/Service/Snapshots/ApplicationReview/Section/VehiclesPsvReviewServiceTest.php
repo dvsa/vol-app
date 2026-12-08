@@ -45,7 +45,7 @@ final class VehiclesPsvReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetConfigFromData')]
     public function testGetConfigFromData(mixed $mainItems, mixed $data, mixed $expected): void
     {
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data, $mainItems));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data, $mainItems));
     }
 
     public static function providerGetConfigFromData(): \Iterator

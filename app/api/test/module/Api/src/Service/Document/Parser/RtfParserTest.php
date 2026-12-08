@@ -16,7 +16,7 @@ final class RtfParserTest extends \PHPUnit\Framework\TestCase
     public function testExtension(): void
     {
         $parser = new RtfParser();
-        $this->assertEquals('rtf', $parser->getFileExtension());
+        $this->assertSame('rtf', $parser->getFileExtension());
     }
 
     public function testExtractTokens(): void
@@ -38,7 +38,7 @@ TXT;
             'bookmark_four'
         ];
 
-        $this->assertEquals($tokens, $parser->extractTokens($content));
+        $this->assertSame($tokens, $parser->extractTokens($content));
     }
 
     public function testReplace(): void
@@ -73,7 +73,7 @@ TXT;
             "letter_date_add_14_days" => "Today"
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $parser->replace($content, $data)
         );
@@ -93,7 +93,7 @@ TXT;
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $parser->replace($content, $data)
         );
@@ -115,7 +115,7 @@ TXT;
             . '\picw100\pich50\picwgoal1500\pichgoal750'
             . '\jpegblip }}';
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testRenderImageUsesDeterministicShplidFromImageData(): void
@@ -126,7 +126,7 @@ TXT;
         // snapshot-style tests and diff-friendly RTFs).
         $first  = $parser->renderImage('hello', 10, 20, 'jpeg');
         $second = $parser->renderImage('hello', 10, 20, 'jpeg');
-        $this->assertEquals($first, $second);
+        $this->assertSame($first, $second);
 
         // Different bytes should usually produce a different shplid (crc32
         // collisions within a 16-bit window are theoretically possible but
@@ -147,7 +147,7 @@ TXT;
         . "\uc0{\u224}c\uc0{\u244}t\uc0{\u233}\uc0{\u9632}\\\\\{\}";
 
         $parser = new RtfParser();
-        $this->assertEquals($endText, $parser->getEntitiesAndQuote($startText));
+        $this->assertSame($endText, $parser->getEntitiesAndQuote($startText));
     }
 
     public function testGetEntitiesAndQuoteToleratesNull(): void

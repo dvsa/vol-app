@@ -31,8 +31,8 @@ final class MonthSelectTest extends \PHPUnit\Framework\TestCase
     {
         $spec = $this->sut->getInputSpecification();
 
-        $this->assertEquals('foo', $spec['name']);
-        $this->assertEquals(null, $spec['required']);
+        $this->assertSame('foo', $spec['name']);
+        $this->assertSame(null, $spec['required']);
         $this->assertCount(1, $spec['validators']);
         $this->assertCount(1, $spec['filters']);
         $this->assertInstanceOf(\Laminas\Validator\Regex::class, $spec['validators'][0]);
@@ -40,6 +40,6 @@ final class MonthSelectTest extends \PHPUnit\Framework\TestCase
         // Test the filter
         $this->assertNull($spec['filters'][0]['options']['callback']('foo'));
         $this->assertNull($spec['filters'][0]['options']['callback'](['year' => '2015']));
-        $this->assertEquals('2015-02', $spec['filters'][0]['options']['callback'](['year' => '2015', 'month' => '02']));
+        $this->assertSame('2015-02', $spec['filters'][0]['options']['callback'](['year' => '2015', 'month' => '02']));
     }
 }

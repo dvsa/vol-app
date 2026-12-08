@@ -67,7 +67,7 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($feeBreakdown);
 
-        $this->assertEquals(
+        $this->assertSame(
             $feeBreakdown,
             $this->sut->handleQuery($this->query)
         );
@@ -94,7 +94,7 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
-        $this->assertEquals(
+        $this->assertSame(
             [],
             $this->sut->handleQuery($this->query)
         );

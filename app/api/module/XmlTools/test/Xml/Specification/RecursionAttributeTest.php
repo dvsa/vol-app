@@ -45,7 +45,7 @@ class RecursionAttributeTest extends \PHPUnit\Framework\TestCase
 
         $result = $recursionAttribute->apply($domDocument->documentElement);
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     /**
@@ -73,6 +73,6 @@ class RecursionAttributeTest extends \PHPUnit\Framework\TestCase
 
         $result = $recursionAttribute->apply($domDocument->documentElement);
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

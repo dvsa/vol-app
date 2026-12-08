@@ -29,7 +29,7 @@ final class CommunityLicSuspensionEntityTest extends EntityTester
         $startDate = '2014-01-01';
         $sut = m::mock(Entity::class)->makePartial();
         $sut->updateCommunityLicSuspension($communityLic, $startDate, $endDate);
-        $this->assertEquals($communityLic, $sut->getCommunityLic());
+        $this->assertSame($communityLic, $sut->getCommunityLic());
         $this->assertEquals(new \DateTime($startDate), $sut->getStartDate());
         $this->assertEquals($expected, $sut->getEndDate());
     }

@@ -19,7 +19,7 @@ final class TrailerRegNumberTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpIsValid')]
     public function testIsValid($value, $isValid): void
     {
-        $this->assertEquals($isValid, $this->sut->isValid($value));
+        $this->assertSame($isValid, $this->sut->isValid($value));
     }
 
     public static function dpIsValid(): \Iterator

@@ -49,8 +49,8 @@ final class IrhpApplicationSectionTest extends MockeryTestCase
 
         foreach ($response as $i => $value) {
             $this->assertInstanceOf(ViewModel::class, $value);
-            $this->assertEquals($expected[$i]['template'], $value->getTemplate());
-            $this->assertEquals($expected[$i]['variables'], (array)$value->getVariables());
+            $this->assertSame($expected[$i]['template'], $value->getTemplate());
+            $this->assertSame($expected[$i]['variables'], (array)$value->getVariables());
         }
     }
 

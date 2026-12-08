@@ -78,7 +78,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => ['RESULT'],
                 'count'  => 1
@@ -129,7 +129,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => ['RESULT'],
                 'count'  => 1

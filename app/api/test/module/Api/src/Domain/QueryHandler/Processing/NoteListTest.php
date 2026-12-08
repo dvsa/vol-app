@@ -68,6 +68,6 @@ final class NoteListTest extends QueryHandlerTestCase
             'count-unfiltered' => 1
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

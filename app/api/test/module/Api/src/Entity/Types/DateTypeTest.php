@@ -42,7 +42,7 @@ final class DateTypeTest extends MockeryTestCase
     {
         $actual = $this->sut->convertToPHPValue($value, $this->mockPlatform);
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     public static function dpTestConvertToPhpValue(): \Iterator
@@ -70,7 +70,7 @@ final class DateTypeTest extends MockeryTestCase
 
         $actual = $this->sut->convertToDatabaseValue($value, $mockPlatform);
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     public static function dpTestConvertToDatabaseValue(): \Iterator

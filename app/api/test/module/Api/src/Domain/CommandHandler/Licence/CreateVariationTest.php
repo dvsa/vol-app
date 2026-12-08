@@ -115,7 +115,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
                 function (ApplicationEntity $app) use ($expectedTargetCompletionDate) {
                     $app->setId(222);
                     $this->assertSame('2015-01-01', $app->getReceivedDate()->format('Y-m-d'));
-                    $this->assertEquals($expectedTargetCompletionDate, $app->getTargetCompletionDate());
+                    $this->assertSame($expectedTargetCompletionDate, $app->getTargetCompletionDate());
                     $this->assertSame(
                         $this->refData[ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION],
                         $app->getStatus()
@@ -147,7 +147,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternalWithVariationType(): void
@@ -200,7 +200,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternalNoFee(): void
@@ -277,7 +277,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternalNoLicenceType(): void
@@ -348,7 +348,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternalNoReceivedDate(): void
@@ -406,7 +406,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandSelfserveNoReceivedDate(): void
@@ -463,7 +463,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandVariationException(): void

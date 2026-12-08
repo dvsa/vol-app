@@ -22,9 +22,9 @@ final class AbstractGoodsVehiclesTest extends \PHPUnit\Framework\TestCase
         ];
         $sut = $class::create($data);
 
-        $this->assertEquals('unit_Vrm', $sut->getVrm());
-        $this->assertEquals('unit_Spec', $sut->getSpecified());
-        $this->assertEquals('unit_IncRem', $sut->getIncludeRemoved());
-        $this->assertEquals('unit_Disc', $sut->getDisc());
+        $this->assertSame('unit_Vrm', $sut->getVrm());
+        $this->assertSame('unit_Spec', $sut->getSpecified());
+        $this->assertSame('unit_IncRem', $sut->getIncludeRemoved());
+        $this->assertSame('unit_Disc', $sut->getDisc());
     }
 }

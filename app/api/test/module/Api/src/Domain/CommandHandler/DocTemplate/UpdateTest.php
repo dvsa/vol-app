@@ -150,7 +150,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function ($fileName, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 

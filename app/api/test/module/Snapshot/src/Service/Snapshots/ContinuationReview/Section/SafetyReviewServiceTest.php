@@ -125,7 +125,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetSummaryFromData(): void
@@ -209,7 +209,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getSummaryFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getSummaryFromData($continuationDetail));
     }
 
     public function testGetSummaryFromDataNoTrailers(): void
@@ -281,12 +281,12 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getSummaryFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getSummaryFromData($continuationDetail));
     }
 
     public function testGetSummaryHeader(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'continuations.safety-details.label',
             $this->sut->getSummaryHeader()
         );

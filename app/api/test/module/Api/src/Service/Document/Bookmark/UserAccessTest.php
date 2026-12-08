@@ -24,7 +24,7 @@ final class UserAccessTest extends MockeryTestCase
         $bookmark = new UserAccess();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -213,7 +213,7 @@ final class UserAccessTest extends MockeryTestCase
 
         $bookmark->setParser($mockParser);
 
-        $this->assertEquals(
+        $this->assertSame(
             'UserAccessPageContent',
             $bookmark->render()
         );
@@ -265,7 +265,7 @@ final class UserAccessTest extends MockeryTestCase
         $bookmark->setData($data);
         $bookmark->setParser($mockParser);
 
-        $this->assertEquals('replacedstring', $bookmark->render());
+        $this->assertSame('replacedstring', $bookmark->render());
     }
 
     public static function selfServeMessageDataProvider(): \Iterator

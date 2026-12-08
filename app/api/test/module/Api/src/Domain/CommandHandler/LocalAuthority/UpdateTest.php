@@ -64,6 +64,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Local Authority '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -43,22 +43,22 @@ final class CreateFeeTest extends \PHPUnit\Framework\TestCase
 
         $command = CreateFee::create($data);
 
-        $this->assertEquals(111, $command->getApplication());
-        $this->assertEquals(222, $command->getLicence());
-        $this->assertEquals(333, $command->getTask());
-        $this->assertEquals('5.50', $command->getAmount());
-        $this->assertEquals('2015-01-01', $command->getInvoicedDate());
-        $this->assertEquals(444, $command->getFeeType());
-        $this->assertEquals('Some fee', $command->getDescription());
-        $this->assertEquals(Fee::STATUS_OUTSTANDING, $command->getFeeStatus());
-        $this->assertEquals(555, $command->getBusReg());
-        $this->assertEquals(1, $command->getIrfoGvPermit());
-        $this->assertEquals(2, $command->getIrfoPsvAuth());
-        $this->assertEquals('Y', $command->getIrfoFeeExempt());
-        $this->assertEquals('testing', $command->getWaiveReason());
-        $this->assertEquals(2, $command->getQuantity());
-        $this->assertEquals(34, $command->getIrhpApplication());
-        $this->assertEquals(48, $command->getIrhpPermitApplication());
+        $this->assertSame(111, $command->getApplication());
+        $this->assertSame(222, $command->getLicence());
+        $this->assertSame(333, $command->getTask());
+        $this->assertSame('5.50', $command->getAmount());
+        $this->assertSame('2015-01-01', $command->getInvoicedDate());
+        $this->assertSame(444, $command->getFeeType());
+        $this->assertSame('Some fee', $command->getDescription());
+        $this->assertSame(Fee::STATUS_OUTSTANDING, $command->getFeeStatus());
+        $this->assertSame(555, $command->getBusReg());
+        $this->assertSame(1, $command->getIrfoGvPermit());
+        $this->assertSame(2, $command->getIrfoPsvAuth());
+        $this->assertSame('Y', $command->getIrfoFeeExempt());
+        $this->assertSame('testing', $command->getWaiveReason());
+        $this->assertSame(2, $command->getQuantity());
+        $this->assertSame(34, $command->getIrhpApplication());
+        $this->assertSame(48, $command->getIrhpPermitApplication());
         $this->assertEquals(
             [
                 'application' => 111,
@@ -83,6 +83,6 @@ final class CreateFeeTest extends \PHPUnit\Framework\TestCase
 
         $command->exchangeArray(['feeStatus' => 'SomeOtherStatus']);
 
-        $this->assertEquals('SomeOtherStatus', $command->getFeeStatus());
+        $this->assertSame('SomeOtherStatus', $command->getFeeStatus());
     }
 }

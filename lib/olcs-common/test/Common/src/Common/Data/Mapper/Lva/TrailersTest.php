@@ -33,6 +33,6 @@ final class TrailersTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, Trailers::mapFromResult($data));
+        $this->assertSame($expected, Trailers::mapFromResult($data));
     }
 }

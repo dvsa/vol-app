@@ -108,7 +108,7 @@ final class FileUploadListTest extends \PHPUnit\Framework\TestCase
         $this->assertTrue($element->get('file-11')->has('link'));
         $this->assertTrue($element->get('file-11')->has('remove'));
         $this->assertTrue($element->get('file-11')->has('preview'));
-        $this->assertEquals(
+        $this->assertSame(
             'Preview is not available',
             $element->get('file-11')->get('preview')->getValue()
         );

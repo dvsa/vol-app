@@ -30,7 +30,7 @@ final class TwoWeeksBeforeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -45,7 +45,7 @@ final class TwoWeeksBeforeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '02/01/2014',
             $bookmark->render()
         );

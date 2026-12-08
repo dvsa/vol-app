@@ -48,7 +48,7 @@ final class EcmtNoOfPermitsEmissionsCategoryHiddenElementTest extends MockeryTes
             $ecmtNoOfPermitsEmissionsCategoryHiddenElement
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $ecmtNoOfPermitsEmissionsCategoryHiddenElement->getInputSpecification()
         );

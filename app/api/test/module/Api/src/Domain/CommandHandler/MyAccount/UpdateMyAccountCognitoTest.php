@@ -184,10 +184,10 @@ final class UpdateMyAccountCognitoTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );

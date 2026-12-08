@@ -36,7 +36,7 @@ final class DataRetentionRuleTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($mappedData, Sut::mapFromResult($data));
+        $this->assertSame($mappedData, Sut::mapFromResult($data));
 
         $data = [
             'id' => 1,
@@ -57,7 +57,7 @@ final class DataRetentionRuleTest extends MockeryTestCase
                 'actionType' => 'Automate'
             ]
         ];
-        $this->assertEquals($mappedData, Sut::mapFromResult($data));
+        $this->assertSame($mappedData, Sut::mapFromResult($data));
     }
 
     public function testMapFromForm(): void
@@ -111,6 +111,6 @@ final class DataRetentionRuleTest extends MockeryTestCase
     {
         /** @var FormInterface $form  */
         $form = m::mock(FormInterface::class);
-        $this->assertEquals(['FOO'], Sut::mapFromErrors($form, ['FOO']));
+        $this->assertSame(['FOO'], Sut::mapFromErrors($form, ['FOO']));
     }
 }

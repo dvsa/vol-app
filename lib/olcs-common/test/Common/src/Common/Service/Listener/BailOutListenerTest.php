@@ -75,6 +75,6 @@ final class BailOutListenerTest extends MockeryTestCase
             ->with('exception')
             ->andReturn($ex);
 
-        $this->assertEquals('Result', $this->sut->onDispatchError($e));
+        $this->assertSame('Result', $this->sut->onDispatchError($e));
     }
 }

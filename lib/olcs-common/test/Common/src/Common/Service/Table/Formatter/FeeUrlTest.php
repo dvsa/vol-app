@@ -83,7 +83,7 @@ final class FeeUrlTest extends MockeryTestCase
             ->with($expectedRoute, $expectedRouteParams, ['query' => ['foo' => 'bar']], true)
             ->andReturn('the_url');
 
-        $this->assertEquals($expectedLink, $this->sut->format($data, []));
+        $this->assertSame($expectedLink, $this->sut->format($data, []));
     }
 
     /**

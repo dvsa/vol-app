@@ -33,7 +33,7 @@ final class TaNameTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'TA Name 1',
             $bookmark->render()
         );

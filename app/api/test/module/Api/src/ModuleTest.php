@@ -155,7 +155,7 @@ final class ModuleTest extends MockeryTestCase
         $encryptedValue = $doctrineEncryptedString->convertToDatabaseValue($testData, $platform);
         $decryptedValue = $doctrineEncryptedString->convertToPhpValue($encryptedValue, $platform);
 
-        $this->assertEquals($decryptedValue, $testData);
+        $this->assertSame($decryptedValue, $testData);
     }
 
     /**

@@ -41,7 +41,7 @@ final class QuestionEntityTest extends EntityTester
 
         $this->entity->setQuestionType($questionType);
 
-        $this->assertEquals($expected, $this->entity->isCustom());
+        $this->assertSame($expected, $this->entity->isCustom());
     }
 
     public static function dpIsCustom(): \Iterator
@@ -57,7 +57,7 @@ final class QuestionEntityTest extends EntityTester
     {
         $this->entity->setQuestionTexts($questionTexts);
 
-        $this->assertEquals($expected, $this->entity->getActiveQuestionText($dateToCheck));
+        $this->assertSame($expected, $this->entity->getActiveQuestionText($dateToCheck));
     }
 
     public static function dpGetActiveQuestionText(): array
@@ -124,7 +124,7 @@ final class QuestionEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setOptionSource($optionSourceAsJson);
 
-        $this->assertEquals(
+        $this->assertSame(
             $optionSourceAsArray,
             $entity->getDecodedOptionSource()
         );
@@ -174,7 +174,7 @@ final class QuestionEntityTest extends EntityTester
             ->with($applicationPathLockedOn)
             ->andReturn($activeQuestionText);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $entity->getStandardAnswer($qaEntity, $applicationPathLockedOn)
         );

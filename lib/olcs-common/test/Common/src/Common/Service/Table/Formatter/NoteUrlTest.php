@@ -73,6 +73,6 @@ final class NoteUrlTest extends MockeryTestCase
         $expectedLink = '<a class="govuk-link js-modal-ajax" href="the_url">'
             . new \DateTime($data['createdOn'])->format(Module::$dateFormat) . '</a>';
 
-        $this->assertEquals($expectedLink, $this->sut->format($data, []));
+        $this->assertSame($expectedLink, $this->sut->format($data, []));
     }
 }

@@ -33,6 +33,6 @@ final class LicenceGoodsVehiclesTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, LicenceGoodsVehicles::mapFromResult($data));
+        $this->assertSame($expected, LicenceGoodsVehicles::mapFromResult($data));
     }
 }

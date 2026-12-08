@@ -53,11 +53,11 @@ final class TmQualificationEntityTest extends EntityTester
             1
         );
 
-        $this->assertEquals('qtype', $entity->getQualificationType());
-        $this->assertEquals('123', $entity->getSerialNo());
+        $this->assertSame('qtype', $entity->getQualificationType());
+        $this->assertSame('123', $entity->getSerialNo());
         $this->assertEquals(new \DateTime('2015-01-01'), $entity->getIssuedDate());
-        $this->assertEquals('GB', $entity->getCountryCode());
-        $this->assertEquals(1, $entity->getTransportManager());
+        $this->assertSame('GB', $entity->getCountryCode());
+        $this->assertSame(1, $entity->getTransportManager());
     }
 
     public function testUpdateTmQualificationWithException(): void

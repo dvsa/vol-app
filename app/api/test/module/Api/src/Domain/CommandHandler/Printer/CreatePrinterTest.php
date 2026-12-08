@@ -57,6 +57,6 @@ final class CreatePrinterTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['printer']);
+        $this->assertSame(111, $res['id']['printer']);
     }
 }

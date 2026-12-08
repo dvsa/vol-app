@@ -38,7 +38,7 @@ final class DateFromTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '03/02/2014',
             $bookmark->render()
         );
@@ -68,7 +68,7 @@ final class DateFromTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '01/01/2011',
             $bookmark->render()
         );

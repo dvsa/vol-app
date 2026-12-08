@@ -19,10 +19,10 @@ final class ReplacementIrhpPermitTest extends \PHPUnit\Framework\TestCase
             'permitNumber' => 2342
         ]);
 
-        $this->assertEquals(725, $command->getReplaces());
-        $this->assertEquals(2, $command->getIrhpPermitRange());
-        $this->assertEquals(2342, $command->getPermitNumber());
-        $this->assertEquals(
+        $this->assertSame(725, $command->getReplaces());
+        $this->assertSame(2, $command->getIrhpPermitRange());
+        $this->assertSame(2342, $command->getPermitNumber());
+        $this->assertSame(
             [
                 'replaces' => 725,
                 'irhpPermitRange' => 2,

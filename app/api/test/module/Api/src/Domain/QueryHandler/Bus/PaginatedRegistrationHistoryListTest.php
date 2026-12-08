@@ -63,6 +63,6 @@ final class PaginatedRegistrationHistoryListTest extends QueryHandlerTestCase
             ->with(m::type(LicenceRouteNoQuery::class), false)
             ->andReturn(['foo']);
 
-        $this->assertEquals(['foo'], $this->sut->handleQuery($regListQuery));
+        $this->assertSame(['foo'], $this->sut->handleQuery($regListQuery));
     }
 }

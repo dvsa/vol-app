@@ -102,8 +102,8 @@ final class CreateSlaExceptionTest extends AbstractCommandHandlerTestCase
         $this->assertContains('Case PI SLA exception added successfully', $result->getMessages());
 
         // Verify IDs are added to result
-        $this->assertEquals($caseId, $result->getId('case'));
-        $this->assertEquals($slaExceptionId, $result->getId('slaException'));
+        $this->assertSame($caseId, $result->getId('case'));
+        $this->assertSame($slaExceptionId, $result->getId('slaException'));
         // Note: caseSlaException ID will be null since setId is not available in tests
         $this->assertArrayHasKey('caseSlaException', $result->getIds());
 

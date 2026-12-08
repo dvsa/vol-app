@@ -89,6 +89,6 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('count', $result);
         $this->assertCount(2, $result['result']);
-        $this->assertEquals(10, $result['count']);
+        $this->assertSame(10, $result['count']);
     }
 }

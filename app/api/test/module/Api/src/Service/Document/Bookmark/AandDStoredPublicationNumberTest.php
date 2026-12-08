@@ -32,7 +32,7 @@ final class AandDStoredPublicationNumberTest extends MockeryTestCase
     public function testRender(mixed $data, mixed $result): void
     {
         $this->sut->setData($data);
-        $this->assertEquals($result, $this->sut->render());
+        $this->assertSame($result, $this->sut->render());
     }
 
     public static function publicationsProvider(): \Iterator

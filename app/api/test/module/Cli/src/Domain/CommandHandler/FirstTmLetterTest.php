@@ -275,7 +275,7 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
 
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\FirstTmLetter::create([]));
 
-        $this->assertEquals($expectedResult, $response->toArray());
+        $this->assertSame($expectedResult, $response->toArray());
     }
 
     public function testHandleCommandGeneratesOneDocumentAndUpdatesAllRemovedTms(): void
@@ -337,7 +337,7 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
 
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\FirstTmLetter::create([]));
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                     'document' => 123,
@@ -567,7 +567,7 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
             \Dvsa\Olcs\Cli\Domain\Command\FirstTmLetter::create([])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                     'document' => 123,

@@ -105,7 +105,7 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(\DateTime::class, $savedSi->getCheckDate());
         $this->assertSame($checkDate, $savedSi->getCheckDate()->format('Y-m-d'));
@@ -123,8 +123,8 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
             $this->references[CountryEntity::class][$memberStateCode],
             $savedSi->getMemberStateCode()
         );
-        $this->assertEquals($notificationNumber, $savedSi->getNotificationNumber());
-        $this->assertEquals($reason, $savedSi->getReason());
+        $this->assertSame($notificationNumber, $savedSi->getNotificationNumber());
+        $this->assertSame($reason, $savedSi->getReason());
     }
 
     public function testHandleCommandThrowsErruException(): void

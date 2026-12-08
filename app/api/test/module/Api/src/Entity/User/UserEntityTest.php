@@ -56,8 +56,8 @@ final class UserEntityTest extends EntityTester
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($this->entity, $expected);
 
-        $this->assertEquals($expected, $this->entity->getUserType());
-        $this->assertEquals($expectedIsInternal, $this->entity->isInternal());
+        $this->assertSame($expected, $this->entity->getUserType());
+        $this->assertSame($expectedIsInternal, $this->entity->isInternal());
     }
 
     public static function getUserTypeDataProvider(): \Iterator
@@ -96,20 +96,20 @@ final class UserEntityTest extends EntityTester
 
         $entity = Entity::create('pid', Entity::USER_TYPE_INTERNAL, $data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
         $this->assertInstanceOf(\DateTime::class, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_INTERNAL, $entity->getUserType());
-        $this->assertEquals($data['team'], $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_INTERNAL, $entity->getUserType());
+        $this->assertSame($data['team'], $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(0, $entity->getOrganisationUsers());
-        $this->assertEquals('DVSA', $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame('DVSA', $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertFalse($entity->isAdministrator());
     }
 
@@ -164,20 +164,20 @@ final class UserEntityTest extends EntityTester
         // update the entity
         $entity->update($data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
-        $this->assertEquals(null, $entity->getDisabledDate());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame(null, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_INTERNAL, $entity->getUserType());
-        $this->assertEquals($data['team'], $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_INTERNAL, $entity->getUserType());
+        $this->assertSame($data['team'], $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(0, $entity->getOrganisationUsers());
-        $this->assertEquals('DVSA', $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame('DVSA', $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertFalse($entity->isAdministrator());
     }
 
@@ -213,21 +213,21 @@ final class UserEntityTest extends EntityTester
 
         $entity = Entity::create('pid', Entity::USER_TYPE_TRANSPORT_MANAGER, $data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
         $this->assertInstanceOf(\DateTime::class, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_TRANSPORT_MANAGER, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals($data['transportManager'], $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_TRANSPORT_MANAGER, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame($data['transportManager'], $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(1, $entity->getOrganisationUsers());
-        $this->assertEquals('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertTrue($entity->isAdministrator());
         $this->assertTrue($entity->isOperatorAdministrator());
         $this->assertFalse($entity->isConsultantAdministrator());
@@ -276,21 +276,21 @@ final class UserEntityTest extends EntityTester
         // update the entity
         $entity->update($data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
-        $this->assertEquals(null, $entity->getDisabledDate());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame(null, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_TRANSPORT_MANAGER, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals($data['transportManager'], $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_TRANSPORT_MANAGER, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame($data['transportManager'], $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(1, $entity->getOrganisationUsers());
-        $this->assertEquals('N', $entity->getOrganisationUsers()->first()->getIsAdministrator());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame('N', $entity->getOrganisationUsers()->first()->getIsAdministrator());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertFalse($entity->isAdministrator());
     }
 
@@ -319,20 +319,20 @@ final class UserEntityTest extends EntityTester
 
         $entity = Entity::create('pid', Entity::USER_TYPE_PARTNER, $data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
         $this->assertInstanceOf(\DateTime::class, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_PARTNER, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals($data['partnerContactDetails'], $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_PARTNER, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame($data['partnerContactDetails'], $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(0, $entity->getOrganisationUsers());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertFalse($entity->isAdministrator());
     }
 
@@ -381,20 +381,20 @@ final class UserEntityTest extends EntityTester
         // update the entity
         $entity->update($data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
-        $this->assertEquals(null, $entity->getDisabledDate());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame(null, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_PARTNER, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals($data['partnerContactDetails'], $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_PARTNER, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame($data['partnerContactDetails'], $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(0, $entity->getOrganisationUsers());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertFalse($entity->isAdministrator());
     }
 
@@ -423,20 +423,20 @@ final class UserEntityTest extends EntityTester
 
         $entity = Entity::create('pid', Entity::USER_TYPE_LOCAL_AUTHORITY, $data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
         $this->assertInstanceOf(\DateTime::class, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_LOCAL_AUTHORITY, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals($data['localAuthority'], $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_LOCAL_AUTHORITY, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame($data['localAuthority'], $entity->getLocalAuthority());
         $this->assertCount(0, $entity->getOrganisationUsers());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertFalse($entity->isAdministrator());
     }
 
@@ -485,20 +485,20 @@ final class UserEntityTest extends EntityTester
         // update the entity
         $entity->update($data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
-        $this->assertEquals(null, $entity->getDisabledDate());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame(null, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_LOCAL_AUTHORITY, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals($data['localAuthority'], $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_LOCAL_AUTHORITY, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame($data['localAuthority'], $entity->getLocalAuthority());
         $this->assertCount(0, $entity->getOrganisationUsers());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertFalse($entity->isAdministrator());
     }
 
@@ -525,21 +525,21 @@ final class UserEntityTest extends EntityTester
 
         $entity = Entity::create('pid', Entity::USER_TYPE_OPERATOR, $data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
         $this->assertInstanceOf(\DateTime::class, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(1, $entity->getOrganisationUsers());
-        $this->assertEquals('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertTrue($entity->isAdministrator());
         $this->assertTrue($entity->isOperatorAdministrator());
         $this->assertFalse($entity->isConsultantAdministrator());
@@ -568,21 +568,21 @@ final class UserEntityTest extends EntityTester
 
         $entity = Entity::create('pid', Entity::USER_TYPE_OPERATOR, $data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
         $this->assertInstanceOf(\DateTime::class, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(1, $entity->getOrganisationUsers());
-        $this->assertEquals('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertTrue($entity->isAdministrator());
         $this->assertFalse($entity->isOperatorAdministrator());
         $this->assertTrue($entity->isConsultantAdministrator());
@@ -631,21 +631,21 @@ final class UserEntityTest extends EntityTester
         // update the entity
         $entity->update($data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
-        $this->assertEquals($data['translateToWelsh'], $entity->getTranslateToWelsh());
-        $this->assertEquals($data['accountDisabled'], $entity->getAccountDisabled());
-        $this->assertEquals(null, $entity->getDisabledDate());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['translateToWelsh'], $entity->getTranslateToWelsh());
+        $this->assertSame($data['accountDisabled'], $entity->getAccountDisabled());
+        $this->assertSame(null, $entity->getDisabledDate());
 
-        $this->assertEquals(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
-        $this->assertEquals(null, $entity->getTeam());
-        $this->assertEquals(null, $entity->getTransportManager());
-        $this->assertEquals(null, $entity->getPartnerContactDetails());
-        $this->assertEquals(null, $entity->getLocalAuthority());
+        $this->assertSame(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
+        $this->assertSame(null, $entity->getTeam());
+        $this->assertSame(null, $entity->getTransportManager());
+        $this->assertSame(null, $entity->getPartnerContactDetails());
+        $this->assertSame(null, $entity->getLocalAuthority());
         $this->assertCount(1, $entity->getOrganisationUsers());
-        $this->assertEquals('N', $entity->getOrganisationUsers()->first()->getIsAdministrator());
-        $this->assertEquals($orgName, $entity->getRelatedOrganisationName());
-        $this->assertEquals(false, $entity->isAnonymous());
+        $this->assertSame('N', $entity->getOrganisationUsers()->first()->getIsAdministrator());
+        $this->assertSame($orgName, $entity->getRelatedOrganisationName());
+        $this->assertSame(false, $entity->isAnonymous());
         $this->assertFalse($entity->isAdministrator());
     }
 
@@ -679,12 +679,12 @@ final class UserEntityTest extends EntityTester
         // update the entity
         $entity->update($data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
 
-        $this->assertEquals(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
+        $this->assertSame(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
         $this->assertCount(1, $entity->getOrganisationUsers());
-        $this->assertEquals('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
+        $this->assertSame('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
     }
 
     public function testCreateThrowsInvalidRoleException(): void
@@ -805,7 +805,7 @@ final class UserEntityTest extends EntityTester
 
         $entity = Entity::create('pid', $userType, $data);
 
-        $this->assertEquals($expected, $entity->getPermission());
+        $this->assertSame($expected, $entity->getPermission());
     }
 
     public static function getPermissionProvider(): \Iterator
@@ -886,9 +886,9 @@ final class UserEntityTest extends EntityTester
 
         $this->assertCount(1, $user->getRoles());
         $this->assertInstanceOf(RoleEntity::class, $role);
-        $this->assertEquals(RoleEntity::ROLE_ANON, $role->getId());
-        $this->assertEquals('anon', $user->getLoginId());
-        $this->assertEquals(true, $user->isAnonymous());
+        $this->assertSame(RoleEntity::ROLE_ANON, $role->getId());
+        $this->assertSame('anon', $user->getLoginId());
+        $this->assertSame(true, $user->isAnonymous());
     }
 
     public function testIsSystemUserYes(): void
@@ -917,7 +917,7 @@ final class UserEntityTest extends EntityTester
     public function testHasActivePsvLicence(): void
     {
         $user = new Entity('pid', Entity::USER_TYPE_OPERATOR);
-        $this->assertEquals(false, $user->hasActivePsvLicence());
+        $this->assertSame(false, $user->hasActivePsvLicence());
 
         $org = m::mock(OrganisationEntity::class)->makePartial();
         $org->expects('hasActiveLicences')->with(LicenceEntity::LICENCE_CATEGORY_PSV)->andReturn(true);
@@ -927,7 +927,7 @@ final class UserEntityTest extends EntityTester
         $orgUser->setOrganisation($org);
 
         $user->addOrganisationUsers($orgUser);
-        $this->assertEquals(true, $user->hasActivePsvLicence());
+        $this->assertSame(true, $user->hasActivePsvLicence());
     }
 
     public function testGetNumberOfVehicles(): void
@@ -957,7 +957,7 @@ final class UserEntityTest extends EntityTester
         $orgUser->setOrganisation($org);
 
         $user->addOrganisationUsers($orgUser);
-        $this->assertEquals(3, $user->getNumberOfVehicles());
+        $this->assertSame(3, $user->getNumberOfVehicles());
     }
 
     public function testReturnGetNumberOfVehiclesWithNoRelatedOrg(): void
@@ -967,13 +967,13 @@ final class UserEntityTest extends EntityTester
         $organisationUsers = new ArrayCollection();
         $user->setOrganisationUsers($organisationUsers);
 
-        $this->assertEquals(0, $user->getNumberOfVehicles());
+        $this->assertSame(0, $user->getNumberOfVehicles());
     }
 
     public function testGetRolesByUserTypeNoRoles(): void
     {
         $user = new Entity('pid', 'foo');
-        $this->assertEquals([], $user->getRolesByUserType('foo', 'bar'));
+        $this->assertSame([], $user->getRolesByUserType('foo', 'bar'));
     }
 
     public function testGetPermissionNoRoles(): void
@@ -995,7 +995,7 @@ final class UserEntityTest extends EntityTester
         $user->setRoles(new ArrayCollection([$adminRole, $nonAdminRole]));
 
         $result = $user->hasRoles($roles);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public static function dataProviderHasRoles(): \Iterator
@@ -1055,12 +1055,12 @@ final class UserEntityTest extends EntityTester
 
         $entity->update($data);
 
-        $this->assertEquals($data['loginId'], $entity->getLoginId());
-        $this->assertEquals($data['roles'], $entity->getRoles()->toArray());
+        $this->assertSame($data['loginId'], $entity->getLoginId());
+        $this->assertSame($data['roles'], $entity->getRoles()->toArray());
 
-        $this->assertEquals(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
+        $this->assertSame(Entity::USER_TYPE_OPERATOR, $entity->getUserType());
         $this->assertCount(1, $entity->getOrganisationUsers());
-        $this->assertEquals('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
+        $this->assertSame('Y', $entity->getOrganisationUsers()->first()->getIsAdministrator());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpAssignedDataRetention')]
@@ -1073,7 +1073,7 @@ final class UserEntityTest extends EntityTester
 
         $entity = Entity::create('pid', $userType, $data);
 
-        $this->assertEquals($expectedResult, $entity->canBeAssignedDataRetention());
+        $this->assertSame($expectedResult, $entity->canBeAssignedDataRetention());
     }
 
     /**
@@ -1145,7 +1145,7 @@ final class UserEntityTest extends EntityTester
             ]
         );
 
-        $this->assertEquals($expected, $entity->isAllowedToPerformActionOnRoles($rolesToCheck));
+        $this->assertSame($expected, $entity->isAllowedToPerformActionOnRoles($rolesToCheck));
     }
 
     public static function dpIsAllowedToPerformActionOnRoles(): array

@@ -57,13 +57,13 @@ final class TransportManagerApplicationStatusTest extends MockeryTestCase
                 static fn($desciption) => '_TRANSL_' . $desciption
             );
 
-        $this->assertEquals('<strong class="govuk-tag govuk-tag--' . $expectedClass . '">_TRANSL_' . $status . '</strong>', $this->sut->__invoke($status, $status));
+        $this->assertSame('<strong class="govuk-tag govuk-tag--' . $expectedClass . '">_TRANSL_' . $status . '</strong>', $this->sut->__invoke($status, $status));
     }
 
     public function testRenderDescEmpty(): void
     {
         $sut = new TransportManagerApplicationStatus();
 
-        $this->assertEquals('', $sut->render(null, ''));
+        $this->assertSame('', $sut->render(null, ''));
     }
 }

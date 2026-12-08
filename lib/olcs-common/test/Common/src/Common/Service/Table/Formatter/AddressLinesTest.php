@@ -48,7 +48,7 @@ final class AddressLinesTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $column, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     /**
@@ -124,6 +124,6 @@ final class AddressLinesTest extends MockeryTestCase
             'name' => 'bar->baz'
         ];
 
-        $this->assertEquals('<p>address 1</p>', $this->sut->format($data, $columns));
+        $this->assertSame('<p>address 1</p>', $this->sut->format($data, $columns));
     }
 }

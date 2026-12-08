@@ -34,13 +34,13 @@ final class IrhpPermitWindowEntityTest extends EntityTester
 
         $entity = Entity::create($irhpPermitStock, $startDate, $endDate);
 
-        $this->assertEquals($irhpPermitStock, $entity->getIrhpPermitStock());
+        $this->assertSame($irhpPermitStock, $entity->getIrhpPermitStock());
         $this->assertSame($startDate, $entity->getStartDate()->format('Y-m-d'));
         $this->assertSame($endDate, $entity->getEndDate()->format('Y-m-d'));
 
         $entity->update($irhpPermitStock, $updatedStartDate, $updatedEndDate);
 
-        $this->assertEquals($irhpPermitStock, $entity->getIrhpPermitStock());
+        $this->assertSame($irhpPermitStock, $entity->getIrhpPermitStock());
         $this->assertSame($updatedStartDate, $entity->getStartDate()->format('Y-m-d'));
         $this->assertSame($updatedEndDate, $entity->getEndDate()->format('Y-m-d'));
     }

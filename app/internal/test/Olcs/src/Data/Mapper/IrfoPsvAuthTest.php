@@ -91,7 +91,7 @@ final class IrfoPsvAuthTest extends MockeryTestCase
         $inData = ['fields' => ['field' => 'data']];
         $expected = ['field' => 'data'];
 
-        $this->assertEquals($expected, Sut::mapFromForm($inData));
+        $this->assertSame($expected, Sut::mapFromForm($inData));
     }
 
     public function testMapFromErrors(): void
@@ -99,6 +99,6 @@ final class IrfoPsvAuthTest extends MockeryTestCase
         $mockForm = m::mock(FormInterface::class);
         $errors = ['field' => 'data'];
 
-        $this->assertEquals($errors, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, Sut::mapFromErrors($mockForm, $errors));
     }
 }

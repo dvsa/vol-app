@@ -95,6 +95,6 @@ final class ProceedToStatusTest extends AbstractCommandHandlerTestCase
             'messages' => ['Permits proceeded to Awaiting printing']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

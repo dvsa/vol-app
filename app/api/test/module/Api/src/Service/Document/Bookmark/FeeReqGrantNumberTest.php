@@ -33,7 +33,7 @@ final class FeeReqGrantNumberTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'OH1 / 1234',
             $bookmark->render()
         );

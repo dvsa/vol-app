@@ -28,6 +28,6 @@ final class CancelAllInterimFeesTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(121, $command->getId());
+        $this->assertSame(121, $command->getId());
     }
 }

@@ -36,7 +36,7 @@ final class GenericAnswerFetcherTest extends MockeryTestCase
 
         $genericAnswerFetcher = new GenericAnswerFetcher($namedAnswerFetcher);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answer,
             $genericAnswerFetcher->fetch($applicationStep, $postData)
         );

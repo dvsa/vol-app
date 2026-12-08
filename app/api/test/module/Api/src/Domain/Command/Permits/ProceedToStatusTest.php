@@ -21,8 +21,8 @@ final class ProceedToStatusTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals([1, 2, 3], $sut->getIds());
-        $this->assertEquals('TEST', $sut->getStatus());
+        $this->assertSame([1, 2, 3], $sut->getIds());
+        $this->assertSame('TEST', $sut->getStatus());
         $this->assertEquals([
             'ids' => [1, 2, 3],
             'status' => 'TEST',

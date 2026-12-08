@@ -19,7 +19,7 @@ final class GetListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('unit_Org', $sut->getOrganisation());
-        $this->assertEquals('unit_Status', $sut->getStatus());
+        $this->assertSame('unit_Org', $sut->getOrganisation());
+        $this->assertSame('unit_Status', $sut->getStatus());
     }
 }

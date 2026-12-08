@@ -54,7 +54,7 @@ final class SubmissionSectionDetailsTest extends TestCase
 
         $sut->setView($mockView);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut(
                 $input['submissionSection'],

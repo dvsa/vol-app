@@ -59,7 +59,7 @@ final class TableTest extends \PHPUnit\Framework\TestCase
 
         $table->setTable($mockTable);
 
-        $this->assertEquals('<table></table>', $table->render());
+        $this->assertSame('<table></table>', $table->render());
     }
 
     public function testSetTablePassesDisabledAttributeToBuilder(): void

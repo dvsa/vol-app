@@ -14,7 +14,7 @@ final class FileHelperTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetExtension')]
     public function testGetExtension($path, $expect): void
     {
-        $this->assertEquals($expect, FileHelper::getExtension($path));
+        $this->assertSame($expect, FileHelper::getExtension($path));
     }
 
     public static function dpTestGetExtension(): \Iterator

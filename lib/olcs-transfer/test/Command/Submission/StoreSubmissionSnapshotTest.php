@@ -20,7 +20,7 @@ final class StoreSubmissionSnapshotTest extends \PHPUnit\Framework\TestCase
 
         $command = Cmd::create($data);
 
-        $this->assertEquals(54, $command->getId());
-        $this->assertEquals('HTML', $command->getHtml());
+        $this->assertSame(54, $command->getId());
+        $this->assertSame('HTML', $command->getHtml());
     }
 }

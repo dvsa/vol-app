@@ -58,7 +58,7 @@ final class InternalLicencePermitReferenceTest extends MockeryTestCase
 
         $this->permissionService->expects('isInternalReadOnly')->withNoArgs()->andReturnFalse();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->sut->format($row)
         );
@@ -74,7 +74,7 @@ final class InternalLicencePermitReferenceTest extends MockeryTestCase
 
         $this->permissionService->expects('isInternalReadOnly')->withNoArgs()->andReturnTrue();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->sut->format($row)
         );

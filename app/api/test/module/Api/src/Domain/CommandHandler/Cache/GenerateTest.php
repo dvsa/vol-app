@@ -42,14 +42,14 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $this->sut->expects('handleQuery')
             ->with(m::type(ById::class))
             ->andReturnUsing(function ($query) use ($cacheId, $uniqueId) {
-                $this->assertEquals($cacheId, $query->getId());
-                $this->assertEquals($uniqueId, $query->getUniqueId());
+                $this->assertSame($cacheId, $query->getId());
+                $this->assertSame($uniqueId, $query->getUniqueId());
                 $this->assertTrue($query->getShouldRegen());
             });
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($messages, $result->getMessages());
+        $this->assertSame($messages, $result->getMessages());
     }
 
     public static function dpHandleCommand(): \Iterator
@@ -74,6 +74,6 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $messages = ['Cache update failed for cacheId with error message: exception message'];
-        $this->assertEquals($messages, $result->getMessages());
+        $this->assertSame($messages, $result->getMessages());
     }
 }

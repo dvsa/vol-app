@@ -43,7 +43,7 @@ final class ReadyToPrintStockTest extends QueryHandlerTestCase
             ->with($irhpPermitType, $country)
             ->andReturn($irhpPermitStocks);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['results' => $irhpPermitStocks],
             $this->sut->handleQuery($query)
         );

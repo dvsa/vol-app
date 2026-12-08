@@ -124,7 +124,7 @@ final class PermissionTest extends MockeryTestCase
         $context = 'context';
         $this->authService->expects('isGranted')->with($permission, $context)->andReturn($isGranted);
 
-        $this->assertEquals($isGranted, $this->sut->isGranted($permission, $context));
+        $this->assertSame($isGranted, $this->sut->isGranted($permission, $context));
     }
 
     public static function dpIsGranted(): \Iterator

@@ -47,7 +47,7 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $this->bilateralApplicationValidationModifier->mapForFormOptions($data, $this->form)
         );
@@ -135,7 +135,7 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $this->bilateralApplicationValidationModifier->mapForFormOptions($data, $this->form)
         );

@@ -85,6 +85,6 @@ final class CreatePoliceDocumentTest extends AbstractCommandHandlerTestCase
             'document' => $generatedDocId,
         ];
 
-        $this->assertEquals($expected, $result->getIds());
+        $this->assertSame($expected, $result->getIds());
     }
 }

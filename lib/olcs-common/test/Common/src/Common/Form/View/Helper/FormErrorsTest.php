@@ -88,7 +88,7 @@ final class FormErrorsTest extends MockeryTestCase
         $form->shouldReceive('getMessages')->withNoArgs()->once()
             ->andReturn($messages);
 
-        $this->assertEquals($expected, $sut($form));
+        $this->assertSame($expected, $sut($form));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]

@@ -27,12 +27,12 @@ final class AbstractPeopleTest extends MockeryTestCase
         $sut = m::mock(AbstractPeople::class)->makePartial();
         $sut->exchangeArray($data);
 
-        $this->assertEquals(111, $sut->getId());
-        $this->assertEquals('unit_title', $sut->getTitle());
-        $this->assertEquals('unit_forename', $sut->getForename());
-        $this->assertEquals('unit_familyName', $sut->getFamilyName());
-        $this->assertEquals('unit_otherName', $sut->getOtherName());
-        $this->assertEquals('unit_birthDate', $sut->getBirthDate());
-        $this->assertEquals('unit_position', $sut->getPosition());
+        $this->assertSame(111, $sut->getId());
+        $this->assertSame('unit_title', $sut->getTitle());
+        $this->assertSame('unit_forename', $sut->getForename());
+        $this->assertSame('unit_familyName', $sut->getFamilyName());
+        $this->assertSame('unit_otherName', $sut->getOtherName());
+        $this->assertSame('unit_birthDate', $sut->getBirthDate());
+        $this->assertSame('unit_position', $sut->getPosition());
     }
 }

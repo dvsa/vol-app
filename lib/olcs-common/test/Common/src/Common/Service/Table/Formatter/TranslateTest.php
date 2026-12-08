@@ -42,7 +42,7 @@ final class TranslateTest extends \PHPUnit\Framework\TestCase
 
         $this->dataHelper->shouldReceive('fetchNestedData')->andReturn($expected);
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     /**TaskIdentifierTest

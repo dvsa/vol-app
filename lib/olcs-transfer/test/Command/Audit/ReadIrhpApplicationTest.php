@@ -19,7 +19,7 @@ final class ReadIrhpApplicationTest extends \PHPUnit\Framework\TestCase
 
         $command = ReadIrhpApplication::create($data);
 
-        $this->assertEquals([
+        $this->assertSame([
             'id' => 2,
         ], $command->getArrayCopy());
     }

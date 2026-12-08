@@ -38,8 +38,8 @@ final class ValidatingReprintCallerTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(47, $command->getLicence());
-        $this->assertEquals(22, $command->getUser());
+        $this->assertSame(47, $command->getLicence());
+        $this->assertSame(22, $command->getUser());
 
         $expectedCommunityLicences = [
             [
@@ -52,6 +52,6 @@ final class ValidatingReprintCallerTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expectedCommunityLicences, $command->getCommunityLicences());
+        $this->assertSame($expectedCommunityLicences, $command->getCommunityLicences());
     }
 }

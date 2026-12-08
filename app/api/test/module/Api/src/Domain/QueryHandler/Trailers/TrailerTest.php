@@ -47,6 +47,6 @@ final class TrailerTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($mockTrailer);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

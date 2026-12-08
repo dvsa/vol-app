@@ -72,7 +72,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getConfigFromData($data)
         );
@@ -111,7 +111,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getConfigFromData($data)
         );
@@ -156,7 +156,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getConfigFromData($data)
         );
@@ -185,7 +185,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getConfigFromData($data)
         );

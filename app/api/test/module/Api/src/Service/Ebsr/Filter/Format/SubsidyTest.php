@@ -23,7 +23,7 @@ final class SubsidyTest extends TestCase
         $sut = new Subsidy();
 
         $result = $sut->filter(['subsidised' => $value]);
-        $this->assertEquals($expected, $result['subsidised']);
+        $this->assertSame($expected, $result['subsidised']);
     }
 
     public static function provideFilter(): \Iterator

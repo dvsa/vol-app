@@ -75,6 +75,6 @@ final class VehiclesTest extends QueryHandlerTestCase
             'count' => 10
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

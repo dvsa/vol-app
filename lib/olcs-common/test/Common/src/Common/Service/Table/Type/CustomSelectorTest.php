@@ -48,7 +48,7 @@ final class CustomSelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="table[someName]" value="someDataValue"  />',
             $response
         );
@@ -80,7 +80,7 @@ final class CustomSelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="table[someName]" value="someDataValue" disabled="disabled" />',
             $response
         );
@@ -105,7 +105,7 @@ final class CustomSelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="someName" value="someDataValue"  />',
             $response
         );
@@ -130,7 +130,7 @@ final class CustomSelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="blap" />',
             $response
         );
@@ -158,7 +158,7 @@ final class CustomSelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="blap" />',
             $response
         );

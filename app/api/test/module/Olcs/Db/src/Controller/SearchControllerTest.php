@@ -48,7 +48,7 @@ final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $this->sut->setPluginManager($mockPluginManager);
 
-        $this->assertEquals(
+        $this->assertSame(
             '{"Response":{"Code":200,"Message":"OK","Summary":"Results found","Data":"resultSet"}}',
             $this->sut->getList()->getContent()
         );

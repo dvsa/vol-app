@@ -24,7 +24,7 @@ final class DateTest extends MockeryTestCase
             'value' => $value
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $date->getRepresentation()
         );

@@ -79,7 +79,7 @@ final class DeclarationTest extends MockeryTestCase
             'version' => 34,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormSignatureEnabled(): void
@@ -120,7 +120,7 @@ final class DeclarationTest extends MockeryTestCase
             'version' => 34,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormNoFees(): void
@@ -161,7 +161,7 @@ final class DeclarationTest extends MockeryTestCase
             'version' => 34,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormWithFees(): void
@@ -202,7 +202,7 @@ final class DeclarationTest extends MockeryTestCase
             'version' => 34,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormReviewSection(): void
@@ -250,7 +250,7 @@ final class DeclarationTest extends MockeryTestCase
             'organisationTypeId' => RefData::ORG_TYPE_SOLE_TRADER,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormSignature(): void
@@ -308,6 +308,6 @@ final class DeclarationTest extends MockeryTestCase
             'signatureType' => ['id' => RefData::SIGNATURE_TYPE_DIGITAL_SIGNATURE]
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 }

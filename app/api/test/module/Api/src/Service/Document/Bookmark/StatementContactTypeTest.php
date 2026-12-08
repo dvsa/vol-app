@@ -41,6 +41,6 @@ final class StatementContactTypeTest extends \PHPUnit\Framework\TestCase
 
         $bookmark->setData($data);
 
-        $this->assertEquals('Value 1', $bookmark->render());
+        $this->assertSame('Value 1', $bookmark->render());
     }
 }

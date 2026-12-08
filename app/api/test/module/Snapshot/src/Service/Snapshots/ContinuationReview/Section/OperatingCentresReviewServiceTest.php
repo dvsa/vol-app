@@ -213,7 +213,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
 
         $continuationDetail->setLicence($mockLicence);
 
-        $this->assertEquals($expected, $this->sut->getSummaryFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getSummaryFromData($continuationDetail));
     }
 
     public static function dpGetSummaryFromData(): \Iterator
@@ -259,7 +259,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
 
     public function testGetSummaryHeader(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'continuations.oc-section.table.authorisation',
             $this->sut->getSummaryHeader()
         );

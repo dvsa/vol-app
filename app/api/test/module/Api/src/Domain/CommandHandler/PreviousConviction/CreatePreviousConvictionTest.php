@@ -103,17 +103,17 @@ final class CreatePreviousConvictionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('title_mr', $previousConviction->getTitle()->getId());
-        $this->assertEquals(50, $previousConviction->getApplication()->getId());
-        $this->assertEquals('Test', $previousConviction->getForename());
-        $this->assertEquals('Person', $previousConviction->getFamilyName());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('title_mr', $previousConviction->getTitle()->getId());
+        $this->assertSame(50, $previousConviction->getApplication()->getId());
+        $this->assertSame('Test', $previousConviction->getForename());
+        $this->assertSame('Person', $previousConviction->getFamilyName());
         $this->assertEquals(new \DateTime('2015-05-04'), $previousConviction->getConvictionDate());
-        $this->assertEquals('text', $previousConviction->getCategoryText());
-        $this->assertEquals('notes', $previousConviction->getNotes());
-        $this->assertEquals('court', $previousConviction->getCourtFpn());
-        $this->assertEquals('penalty', $previousConviction->getPenalty());
-        $this->assertEquals(
+        $this->assertSame('text', $previousConviction->getCategoryText());
+        $this->assertSame('notes', $previousConviction->getNotes());
+        $this->assertSame('court', $previousConviction->getCourtFpn());
+        $this->assertSame('penalty', $previousConviction->getPenalty());
+        $this->assertSame(
             $this->references[TransportManager::class][150],
             $previousConviction->getTransportManager()
         );

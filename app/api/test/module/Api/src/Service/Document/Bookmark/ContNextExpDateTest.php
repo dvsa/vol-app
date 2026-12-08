@@ -30,7 +30,7 @@ final class ContNextExpDateTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -45,7 +45,7 @@ final class ContNextExpDateTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '01/01/2019',
             $bookmark->render()
         );

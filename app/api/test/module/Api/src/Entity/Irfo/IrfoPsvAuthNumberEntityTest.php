@@ -36,8 +36,8 @@ final class IrfoPsvAuthNumberEntityTest extends EntityTester
 
         $sut = new Entity($this->mockIrfoPsvAuth, $name);
 
-        $this->assertEquals($this->mockIrfoPsvAuth, $sut->getIrfoPsvAuth());
-        $this->assertEquals($name, $sut->getName());
+        $this->assertSame($this->mockIrfoPsvAuth, $sut->getIrfoPsvAuth());
+        $this->assertSame($name, $sut->getName());
     }
 
     public function testGetCalculatedValues(): void

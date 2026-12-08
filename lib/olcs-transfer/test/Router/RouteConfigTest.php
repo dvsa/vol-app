@@ -27,7 +27,7 @@ final class RouteConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
     public function testGetSingleWithChildrenConfig(): void
@@ -48,7 +48,7 @@ final class RouteConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
     public function testGetNamedSingleConfig(): void
@@ -65,7 +65,7 @@ final class RouteConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
     public function testGetNamedSingleWithChildrenConfig(): void
@@ -86,6 +86,6 @@ final class RouteConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 }

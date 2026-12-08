@@ -30,7 +30,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     public function testFormatDataForGroups(): void
@@ -38,7 +38,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getGroupsExpected();
 
-        $this->assertEquals($expected, $this->sut->formatDataForGroups($source));
+        $this->assertSame($expected, $this->sut->formatDataForGroups($source));
     }
 
     /**
@@ -51,7 +51,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('LocalAuthority', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions('', $useGroups));
+        $this->assertSame($expected, $this->sut->fetchListOptions('', $useGroups));
     }
 
     /**
@@ -86,8 +86,8 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData()); //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData()); //ensure data is cached
     }
 
     public function testFetchLicenceDataWithException(): void

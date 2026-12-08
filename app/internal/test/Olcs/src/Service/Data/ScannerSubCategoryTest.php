@@ -22,6 +22,6 @@ final class ScannerSubCategoryTest extends AbstractListDataServiceTestCase
 
     public function testFetchListData(): void
     {
-        $this->assertEquals(ScannerSubCategory::TYPE_IS_SCAN, $this->sut->getCategoryType());
+        $this->assertSame(ScannerSubCategory::TYPE_IS_SCAN, $this->sut->getCategoryType());
     }
 }

@@ -36,14 +36,14 @@ final class DateTest extends MockeryTestCase
     {
         // as much as I don't like computed expectations in tests,
         // there's no real way round it here...
-        $this->assertEquals(date('Y-m-d'), $this->sut->getDate());
+        $this->assertSame(date('Y-m-d'), $this->sut->getDate());
     }
 
     public function testGetDateWithParams(): void
     {
         // as much as I don't like computed expectations in tests,
         // there's no real way round it here...
-        $this->assertEquals(date('m-d'), $this->sut->getDate('m-d'));
+        $this->assertSame(date('m-d'), $this->sut->getDate('m-d'));
     }
 
     public function testGetDateObject(): void
@@ -71,6 +71,6 @@ final class DateTest extends MockeryTestCase
 
         $result = $this->sut->calculateDate($date, 10);
 
-        $this->assertEquals('2015-01-11', $result->format('Y-m-d'));
+        $this->assertSame('2015-01-11', $result->format('Y-m-d'));
     }
 }

@@ -36,6 +36,6 @@ class MultiRecursionValueTest extends TestCase
 
         $result = $multiRecursionValue->apply($element);
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

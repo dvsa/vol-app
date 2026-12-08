@@ -54,7 +54,7 @@ final class RestrictedCountriesTest extends MockeryTestCase
         $restrictedCountries->addRestrictedCountry($restrictedCountry1);
         $restrictedCountries->addRestrictedCountry($restrictedCountry2);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $restrictedCountries->getRepresentation()
         );

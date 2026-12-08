@@ -24,7 +24,7 @@ final class IrhpPermitJurisdictionTrafficAreaTest extends \PHPUnit\Framework\Tes
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new IrhpPermitJurisdictionTrafficArea()->format($data));
+        $this->assertSame($expected, new IrhpPermitJurisdictionTrafficArea()->format($data));
     }
 
     /**

@@ -73,7 +73,7 @@ final class AbstractListDataServiceTest extends AbstractListDataServiceTestCase
 
         $actual = $this->sut->fetchListOptions($context, $useGroup);
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     /**

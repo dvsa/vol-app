@@ -21,9 +21,9 @@ final class PostSubmitTasksTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(100, $sut->getId());
-        $this->assertEquals(1, $sut->getIrhpPermitType());
-        $this->assertEquals([
+        $this->assertSame(100, $sut->getId());
+        $this->assertSame(1, $sut->getIrhpPermitType());
+        $this->assertSame([
             'id' => 100,
             'irhpPermitType' => 1,
         ], $sut->getArrayCopy());

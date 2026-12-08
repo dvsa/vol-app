@@ -53,7 +53,7 @@ final class RedirectTest extends MockeryTestCase
             ->with($route, $params, $options, false)->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->toRouteAjax($route, $params, $options));
+        $this->assertSame('REDIRECT', $this->sut->toRouteAjax($route, $params, $options));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('controller_plugin')]
@@ -101,7 +101,7 @@ final class RedirectTest extends MockeryTestCase
         $this->sut->shouldReceive('getController')->withNoArgs()->twice()
             ->andReturn($mockController);
 
-        $this->assertEquals($mockResponse, $this->sut->toRouteAjax($route, $params, $options));
+        $this->assertSame($mockResponse, $this->sut->toRouteAjax($route, $params, $options));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('controller_plugin')]
@@ -111,6 +111,6 @@ final class RedirectTest extends MockeryTestCase
             ->with(null, [], [], true)
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->refreshAjax());
+        $this->assertSame('REDIRECT', $this->sut->refreshAjax());
     }
 }

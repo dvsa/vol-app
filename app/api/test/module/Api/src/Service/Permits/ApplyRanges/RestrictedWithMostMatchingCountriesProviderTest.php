@@ -65,7 +65,7 @@ final class RestrictedWithMostMatchingCountriesProviderTest extends MockeryTestC
             $restrictedRangesProvider
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRestrictedRangesWithMostMatchingCountries,
             $restrictedWithMostMatchingCountriesProvider->getRanges($ranges, $applicationCountryIds)
         );

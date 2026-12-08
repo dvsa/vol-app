@@ -246,7 +246,7 @@ final class AvailableStocksTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'stocks' => [],
                 'hasStocks' => false,
@@ -282,7 +282,7 @@ final class AvailableStocksTest extends QueryHandlerTestCase
             ->once()
             ->andReturn([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'stocks' => [],
                 'hasStocks' => false,

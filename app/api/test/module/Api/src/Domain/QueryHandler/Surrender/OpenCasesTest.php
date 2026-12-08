@@ -33,7 +33,7 @@ final class OpenCasesTest extends QueryHandlerTestCase
             'fetchOpenCasesForSurrender'
         )->andReturn($expected);
 
-        $this->assertEquals([
+        $this->assertSame([
             'count' => 1,
             'results' => ['foo']
         ], $this->sut->handleQuery($query));

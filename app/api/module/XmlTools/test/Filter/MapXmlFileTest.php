@@ -27,6 +27,6 @@ class MapXmlFileTest extends TestCase
         $mapXmlFile = new MapXmlFile();
         $mapXmlFile->setMapping($mockMapper);
 
-        $this->assertEquals($mapped, $mapXmlFile->filter($domDocument));
+        $this->assertSame($mapped, $mapXmlFile->filter($domDocument));
     }
 }

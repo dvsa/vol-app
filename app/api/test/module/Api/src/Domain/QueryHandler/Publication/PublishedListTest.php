@@ -61,7 +61,7 @@ final class PublishedListTest extends QueryHandlerTestCase
             ->andReturn($queryResult);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['count'], $count);
-        $this->assertEquals($result['result'], [$serializedResult]);
+        $this->assertSame($result['count'], $count);
+        $this->assertSame($result['result'], [$serializedResult]);
     }
 }

@@ -23,7 +23,7 @@ final class MaxPermittedReachedByStockAndLicenceTest extends \PHPUnit\Framework\
             ]
         );
 
-        $this->assertEquals($irhpPermitStockId, $query->getIrhpPermitStock());
-        $this->assertEquals($licenceId, $query->getLicence());
+        $this->assertSame($irhpPermitStockId, $query->getIrhpPermitStock());
+        $this->assertSame($licenceId, $query->getLicence());
     }
 }

@@ -292,7 +292,7 @@ final class TransferVehiclesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertCount(2, $savedLicenceVehicles);
         $this->assertSame($vehicle1, $savedLicenceVehicles[0]->getVehicle());

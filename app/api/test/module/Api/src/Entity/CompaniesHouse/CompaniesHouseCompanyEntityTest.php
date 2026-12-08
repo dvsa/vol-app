@@ -62,18 +62,18 @@ final class CompaniesHouseCompanyEntityTest extends EntityTester
 
         $sut = new Entity($data);
 
-        $this->assertEquals('test_addressLine1', $sut->getAddressLine1());
-        $this->assertEquals('test_addressLine2', $sut->getAddressLine2());
-        $this->assertEquals('test_companyName', $sut->getCompanyName());
-        $this->assertEquals('test_companyNumber', $sut->getCompanyNumber());
-        $this->assertEquals('test_companyStatus', $sut->getCompanyStatus());
-        $this->assertEquals('test_country', $sut->getCountry());
-        $this->assertEquals('test_locality', $sut->getLocality());
-        $this->assertEquals('test_poBox', $sut->getPoBox());
-        $this->assertEquals('test_postalCode', $sut->getPostalCode());
-        $this->assertEquals('test_premises', $sut->getPremises());
-        $this->assertEquals('test_region', $sut->getRegion());
-        $this->assertEquals(0, $sut->getInsolvencyProcessed());
+        $this->assertSame('test_addressLine1', $sut->getAddressLine1());
+        $this->assertSame('test_addressLine2', $sut->getAddressLine2());
+        $this->assertSame('test_companyName', $sut->getCompanyName());
+        $this->assertSame('test_companyNumber', $sut->getCompanyNumber());
+        $this->assertSame('test_companyStatus', $sut->getCompanyStatus());
+        $this->assertSame('test_country', $sut->getCountry());
+        $this->assertSame('test_locality', $sut->getLocality());
+        $this->assertSame('test_poBox', $sut->getPoBox());
+        $this->assertSame('test_postalCode', $sut->getPostalCode());
+        $this->assertSame('test_premises', $sut->getPremises());
+        $this->assertSame('test_region', $sut->getRegion());
+        $this->assertSame(0, $sut->getInsolvencyProcessed());
 
         $expected = [
             'addressLine1' => 'test_addressLine1',

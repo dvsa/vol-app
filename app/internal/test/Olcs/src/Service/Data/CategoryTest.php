@@ -36,10 +36,10 @@ final class CategoryTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals('Y', $dto->getIsScanCategory());
-                    $this->assertEquals('Y', $dto->getIsOnlyWithItems());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame('Y', $dto->getIsScanCategory());
+                    $this->assertSame('Y', $dto->getIsOnlyWithItems());
                     return $this->query;
                 }
             );
@@ -54,7 +54,7 @@ final class CategoryTest extends AbstractListDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData([]));
+        $this->assertSame($results['results'], $this->sut->fetchListData([]));
     }
 
     public function testSetters(): void
@@ -65,7 +65,7 @@ final class CategoryTest extends AbstractListDataServiceTestCase
         $this->sut->setCategoryType(Category::TYPE_IS_DOC);
         $this->sut->setIsOnlyWithItems(true);
 
-        $this->assertEquals(Category::TYPE_IS_DOC, $this->sut->getCategoryType());
+        $this->assertSame(Category::TYPE_IS_DOC, $this->sut->getCategoryType());
         $this->assertTrue($this->sut->getIsOnlyWithItems());
     }
 
@@ -80,7 +80,7 @@ final class CategoryTest extends AbstractListDataServiceTestCase
 
         $this->sut->setData('categories', $data);
 
-        $this->assertEquals([9999 => 'EXPECTED'], $this->sut->fetchListOptions());
+        $this->assertSame([9999 => 'EXPECTED'], $this->sut->fetchListOptions());
     }
 
     public function testFetchListDataWithException(): void

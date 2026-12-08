@@ -72,7 +72,7 @@ final class LicencesAvailableTest extends TestCase
             ->andReturnUsing(
                 function (HtmlTranslated $htmlTranslated) {
                     $this->assertSame('7Content', $htmlTranslated->getName());
-                    $this->assertEquals(
+                    $this->assertSame(
                         LicencesAvailable::ECMT_RESTRICTED_HINT,
                         $htmlTranslated->getValue()
                     );
@@ -84,7 +84,7 @@ final class LicencesAvailableTest extends TestCase
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturn($mockRadioVertical);
 
-        $this->assertEquals(
+        $this->assertSame(
             $inputData,
             $this->licencesAvailable->mapForFormOptions($inputData, $mockForm)
         );
@@ -152,7 +152,7 @@ final class LicencesAvailableTest extends TestCase
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturn($mockRadioVertical);
 
-        $this->assertEquals(
+        $this->assertSame(
             $inputData,
             $this->licencesAvailable->mapForFormOptions($inputData, $mockForm)
         );
@@ -224,7 +224,7 @@ final class LicencesAvailableTest extends TestCase
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturn($mockRadioVertical);
 
-        $this->assertEquals(
+        $this->assertSame(
             $outputData,
             $this->licencesAvailable->mapForFormOptions($inputData, $mockForm)
         );

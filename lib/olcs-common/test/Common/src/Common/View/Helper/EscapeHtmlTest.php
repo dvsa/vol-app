@@ -41,6 +41,6 @@ final class EscapeHtmlTest extends MockeryTestCase
     {
         $htmlPurifier = new HtmlPurifier();
         $viewHelper = new EscapeHtml($htmlPurifier);
-        $this->assertEquals('123', $viewHelper->__invoke('123'));
+        $this->assertSame('123', $viewHelper->__invoke('123'));
     }
 }

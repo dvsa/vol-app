@@ -19,6 +19,6 @@ final class InjectReceivedDateTest extends TestCase
 
         $result = $sut->filter([]);
 
-        $this->assertEquals(date('Y-m-d'), $result['receivedDate']);
+        $this->assertSame(date('Y-m-d'), $result['receivedDate']);
     }
 }

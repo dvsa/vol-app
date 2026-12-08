@@ -79,6 +79,6 @@ final class InformationCompleteTest extends AbstractCommandHandlerTestCase
         $this->assertTrue(property_exists($result, 'ids'));
         $this->assertTrue(property_exists($result, 'messages'));
         $this->assertContains('Submission updated successfully', $result->getMessages());
-        $this->assertEquals($infoCompleteDate, $savedSubmission->getInformationCompleteDate());
+        $this->assertSame($infoCompleteDate, $savedSubmission->getInformationCompleteDate());
     }
 }

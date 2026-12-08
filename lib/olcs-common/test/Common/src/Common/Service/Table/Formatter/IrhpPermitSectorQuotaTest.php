@@ -24,7 +24,7 @@ final class IrhpPermitSectorQuotaTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new IrhpPermitSectorQuota()->format($data));
+        $this->assertSame($expected, new IrhpPermitSectorQuota()->format($data));
     }
 
     /**

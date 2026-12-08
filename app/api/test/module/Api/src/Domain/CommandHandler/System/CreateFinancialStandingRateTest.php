@@ -59,14 +59,14 @@ final class CreateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['financialStandingRate' => $newId], $response->getIds());
-        $this->assertEquals(['Financial Standing Rate created'], $response->getMessages());
+        $this->assertSame(['financialStandingRate' => $newId], $response->getIds());
+        $this->assertSame(['Financial Standing Rate created'], $response->getMessages());
 
-        $this->assertEquals($this->mapRefData($goodsOrPsv), $savedRate->getGoodsOrPsv());
-        $this->assertEquals($this->mapRefData($licenceType), $savedRate->getLicenceType());
-        $this->assertEquals($this->mapRefData($vehicleType), $savedRate->getVehicleType());
-        $this->assertEquals('1000.01', $savedRate->getFirstVehicleRate());
-        $this->assertEquals('100.01', $savedRate->getAdditionalVehicleRate());
+        $this->assertSame($this->mapRefData($goodsOrPsv), $savedRate->getGoodsOrPsv());
+        $this->assertSame($this->mapRefData($licenceType), $savedRate->getLicenceType());
+        $this->assertSame($this->mapRefData($vehicleType), $savedRate->getVehicleType());
+        $this->assertSame('1000.01', $savedRate->getFirstVehicleRate());
+        $this->assertSame('100.01', $savedRate->getAdditionalVehicleRate());
         $this->assertInstanceOf(\DateTime::class, $savedRate->getEffectiveFrom());
         $this->assertSame('2015-09-10', $savedRate->getEffectiveFrom()->format('Y-m-d'));
     }

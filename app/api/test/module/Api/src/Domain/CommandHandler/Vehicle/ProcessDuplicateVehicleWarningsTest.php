@@ -63,7 +63,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoDuplicates(): void
@@ -107,7 +107,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithDuplicates(): void
@@ -153,7 +153,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFailure(): void
@@ -197,6 +197,6 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

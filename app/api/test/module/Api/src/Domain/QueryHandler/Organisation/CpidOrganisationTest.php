@@ -53,7 +53,7 @@ final class CpidOrganisationTest extends QueryHandlerTestCase
             )
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->sut->handleQuery($query),
             [
                 'result' => [['foo' => 'bar']],

@@ -124,6 +124,6 @@ final class LicenceHistoryTest extends QueryHandlerTestCase
         ];
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($result->serialize(), $expected);
+        $this->assertSame($result->serialize(), $expected);
     }
 }

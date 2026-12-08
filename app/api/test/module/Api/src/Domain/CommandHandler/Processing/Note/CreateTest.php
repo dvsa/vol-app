@@ -105,45 +105,45 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
 
-        $this->assertEquals(111, $note->getId());
-        $this->assertEquals($expected['comment'], $note->getComment());
-        $this->assertEquals($expected['priority'], $note->getPriority());
-        $this->assertEquals($expected['type'], $note->getNoteType()->getId());
+        $this->assertSame(111, $note->getId());
+        $this->assertSame($expected['comment'], $note->getComment());
+        $this->assertSame($expected['priority'], $note->getPriority());
+        $this->assertSame($expected['type'], $note->getNoteType()->getId());
 
         if (isset($expected['application'])) {
-            $this->assertEquals($expected['application'], $note->getApplication()->getId());
+            $this->assertSame($expected['application'], $note->getApplication()->getId());
         } else {
             $this->assertNull($note->getApplication());
         }
         if (isset($expected['busReg'])) {
-            $this->assertEquals($expected['busReg'], $note->getBusReg()->getId());
+            $this->assertSame($expected['busReg'], $note->getBusReg()->getId());
         } else {
             $this->assertNull($note->getBusReg());
         }
         if (isset($expected['case'])) {
-            $this->assertEquals($expected['case'], $note->getCase()->getId());
+            $this->assertSame($expected['case'], $note->getCase()->getId());
         } else {
             $this->assertNull($note->getCase());
         }
         if (isset($expected['licence'])) {
-            $this->assertEquals($expected['licence'], $note->getLicence()->getId());
+            $this->assertSame($expected['licence'], $note->getLicence()->getId());
         } else {
             $this->assertNull($note->getLicence());
         }
         if (isset($expected['organisation'])) {
-            $this->assertEquals($expected['organisation'], $note->getOrganisation()->getId());
+            $this->assertSame($expected['organisation'], $note->getOrganisation()->getId());
         } else {
             $this->assertNull($note->getOrganisation());
         }
         if (isset($expected['transportManager'])) {
-            $this->assertEquals($expected['transportManager'], $note->getTransportManager()->getId());
+            $this->assertSame($expected['transportManager'], $note->getTransportManager()->getId());
         } else {
             $this->assertNull($note->getTransportManager());
         }
         if (isset($expected['irhpApplication'])) {
-            $this->assertEquals($expected['irhpApplication'], $note->getIrhpApplication()->getId());
+            $this->assertSame($expected['irhpApplication'], $note->getIrhpApplication()->getId());
         } else {
             $this->assertNull($note->getIrhpApplication());
         }

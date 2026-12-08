@@ -187,12 +187,12 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
                     $this->assertSame($this->references[Surrender::class][765], $task->getSurrender());
 
                     $this->assertSame('2015-01-01', $task->getActionDate()->format('Y-m-d'));
-                    $this->assertEquals('Some task', $task->getDescription());
-                    $this->assertEquals(false, $task->getIsClosed());
-                    $this->assertEquals(false, $task->getUrgent());
+                    $this->assertSame('Some task', $task->getDescription());
+                    $this->assertSame(false, $task->getIsClosed());
+                    $this->assertSame(false, $task->getUrgent());
 
-                    $this->assertEquals(null, $task->getCreatedBy());
-                    $this->assertEquals(null, $task->getLastModifiedBy());
+                    $this->assertSame(null, $task->getCreatedBy());
+                    $this->assertSame(null, $task->getLastModifiedBy());
                     $this->assertEquals(new DateTime('now'), $task->getLastModifiedOn());
 
                     $this->assertSame($this->references[User::class][999], $task->getAssignedByUser());
@@ -204,7 +204,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 11],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -235,7 +235,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -276,7 +276,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -304,7 +304,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -327,7 +327,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -354,7 +354,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -385,7 +385,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -420,7 +420,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -440,7 +440,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockSaveTask();
         $result = $this->sut->handleCommand($command);
         $expected = ['id' => ['task' => 123], 'messages' => ['Task created successfully']];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -491,7 +491,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -533,7 +533,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockSaveTask();
         $result = $this->sut->handleCommand($command);
         $expected = ['id' => ['task' => 123], 'messages' => ['Task created successfully']];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -572,7 +572,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockSaveTask();
         $result = $this->sut->handleCommand($command);
         $expected = ['id' => ['task' => 123], 'messages' => ['Task created successfully']];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -642,7 +642,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAutoAssignmentGoodsLicenceAlphaSplitIgnoresSplitWithoutTheLetter(): void
@@ -693,7 +693,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAutoAssignmentGoodsLicenceAlphaSplitPartnershipUsesLowestIdPerson(): void
@@ -755,7 +755,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -914,6 +914,6 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

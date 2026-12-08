@@ -63,7 +63,7 @@ final class PublicationGeneratorTest extends MockeryTestCase
         $sut = new PublicationGenerator($cfg, $this->mockCtxMngr, $this->mockProcessMngr);
         $actual = $sut->createPublication('pubKey', $expectPub, $expectCtx);
 
-        $this->assertEquals($expectPub, $actual);
+        $this->assertSame($expectPub, $actual);
     }
 
     public function testCreatePublicationFailInvalidCfg(): void

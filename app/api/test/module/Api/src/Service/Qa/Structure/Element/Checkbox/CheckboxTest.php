@@ -43,7 +43,7 @@ final class CheckboxTest extends MockeryTestCase
             'checked' => $checked
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $checkbox->getRepresentation()
         );

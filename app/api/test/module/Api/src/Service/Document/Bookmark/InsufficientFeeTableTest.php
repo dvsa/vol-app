@@ -95,13 +95,13 @@ final class InsufficientFeeTableTest extends MockeryTestCase
 
         $bookmark->setParser($parser);
 
-        $this->assertEquals('foobarbazcake', $bookmark->render());
+        $this->assertSame('foobarbazcake', $bookmark->render());
     }
 
     public function testRenderWithEmptyData(): void
     {
         $bookmark = m::mock(InsufficientFeeTable::class)->makePartial();
         $bookmark->setData([]);
-        $this->assertEquals('', $bookmark->render());
+        $this->assertSame('', $bookmark->render());
     }
 }

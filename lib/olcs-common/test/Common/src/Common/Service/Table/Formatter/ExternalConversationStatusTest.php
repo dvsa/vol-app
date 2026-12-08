@@ -19,7 +19,7 @@ final class ExternalConversationStatusTest extends TestCase
     public function testFormat($row, $expected): void
     {
         $formatter = new ExternalConversationStatus();
-        $this->assertEquals($expected, $formatter->format($row));
+        $this->assertSame($expected, $formatter->format($row));
     }
 
     /**

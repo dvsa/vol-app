@@ -41,6 +41,6 @@ final class FeeOpNameTest extends MockeryTestCase
 
         $expected = implode("\n", ['orgname', 'TA a1234567890, b1234567890, c1234567...']);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 }

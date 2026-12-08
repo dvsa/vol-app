@@ -62,23 +62,23 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('count', $result);
 
-        $this->assertEquals(2, $result['count']);
+        $this->assertSame(2, $result['count']);
         $this->assertCount(2, $result['result']);
 
         // Check first result
         $firstResult = $result['result'][0];
-        $this->assertEquals(1, $firstResult['id']);
-        $this->assertEquals('Standard processing time', $firstResult['slaDescription']);
-        $this->assertEquals('Exception for complex cases', $firstResult['slaExceptionDescription']);
-        $this->assertEquals('2024-01-01', $firstResult['effectiveFrom']);
-        $this->assertEquals('2024-12-31', $firstResult['effectiveTo']);
+        $this->assertSame(1, $firstResult['id']);
+        $this->assertSame('Standard processing time', $firstResult['slaDescription']);
+        $this->assertSame('Exception for complex cases', $firstResult['slaExceptionDescription']);
+        $this->assertSame('2024-01-01', $firstResult['effectiveFrom']);
+        $this->assertSame('2024-12-31', $firstResult['effectiveTo']);
 
         // Check second result
         $secondResult = $result['result'][1];
-        $this->assertEquals(2, $secondResult['id']);
-        $this->assertEquals('Fast track processing', $secondResult['slaDescription']);
-        $this->assertEquals('Emergency exception', $secondResult['slaExceptionDescription']);
-        $this->assertEquals('2024-06-01', $secondResult['effectiveFrom']);
+        $this->assertSame(2, $secondResult['id']);
+        $this->assertSame('Fast track processing', $secondResult['slaDescription']);
+        $this->assertSame('Emergency exception', $secondResult['slaExceptionDescription']);
+        $this->assertSame('2024-06-01', $secondResult['effectiveFrom']);
         $this->assertNull($secondResult['effectiveTo']);
     }
 
@@ -102,9 +102,9 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('count', $result);
 
-        $this->assertEquals(0, $result['count']);
+        $this->assertSame(0, $result['count']);
         $this->assertCount(0, $result['result']);
-        $this->assertEquals([], $result['result']);
+        $this->assertSame([], $result['result']);
     }
 
     /**
@@ -133,10 +133,10 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $result = $this->sut->handleQuery($query);
 
         // Assertions
-        $this->assertEquals(1, $result['count']);
+        $this->assertSame(1, $result['count']);
         $firstResult = $result['result'][0];
-        $this->assertEquals('2024-01-01', $firstResult['effectiveFrom']);
-        $this->assertEquals('2024-12-31', $firstResult['effectiveTo']);
+        $this->assertSame('2024-01-01', $firstResult['effectiveFrom']);
+        $this->assertSame('2024-12-31', $firstResult['effectiveTo']);
     }
 
     /**
@@ -147,7 +147,7 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $reflection = new \ReflectionClass($this->sut);
 
         $repoServiceNameProperty = $reflection->getProperty('repoServiceName');
-        $this->assertEquals('SlaException', $repoServiceNameProperty->getValue($this->sut));
+        $this->assertSame('SlaException', $repoServiceNameProperty->getValue($this->sut));
     }
 
     /**
@@ -176,15 +176,15 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $result = $this->sut->handleQuery($query);
 
         // Assertions
-        $this->assertEquals(1, $result['count']);
+        $this->assertSame(1, $result['count']);
         $this->assertCount(1, $result['result']);
 
         $singleResult = $result['result'][0];
-        $this->assertEquals(5, $singleResult['id']);
-        $this->assertEquals('Weekly reporting', $singleResult['slaDescription']);
-        $this->assertEquals('Holiday exception', $singleResult['slaExceptionDescription']);
-        $this->assertEquals('2024-01-15', $singleResult['effectiveFrom']);
-        $this->assertEquals('2024-01-22', $singleResult['effectiveTo']);
+        $this->assertSame(5, $singleResult['id']);
+        $this->assertSame('Weekly reporting', $singleResult['slaDescription']);
+        $this->assertSame('Holiday exception', $singleResult['slaExceptionDescription']);
+        $this->assertSame('2024-01-15', $singleResult['effectiveFrom']);
+        $this->assertSame('2024-01-22', $singleResult['effectiveTo']);
     }
 
     /**

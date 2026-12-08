@@ -94,6 +94,6 @@ final class DeletePeopleViaVariationTest extends AbstractCommandHandlerTestCase
     private function assertDtoSame(ArraySerializableInterface $expected, ArraySerializableInterface $actual): void
     {
         $this->assertInstanceOf($expected::class, $actual);
-        $this->assertEquals($expected->getArrayCopy(), $actual->getArrayCopy());
+        $this->assertSame($expected->getArrayCopy(), $actual->getArrayCopy());
     }
 }

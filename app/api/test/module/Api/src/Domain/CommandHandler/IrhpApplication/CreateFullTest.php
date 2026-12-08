@@ -150,7 +150,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandMultilateral(): void
@@ -202,7 +202,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnUsing(
                 function ($type, $now) use ($permitTypeId, $openWindows) {
-                    $this->assertEquals($permitTypeId, $type);
+                    $this->assertSame($permitTypeId, $type);
 
                     $this->assertInstanceOf(DateTime::class, $now);
                     $this->assertSame(
@@ -237,7 +237,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithDeclaration(): void
@@ -334,7 +334,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoPermitTypeFound(): void

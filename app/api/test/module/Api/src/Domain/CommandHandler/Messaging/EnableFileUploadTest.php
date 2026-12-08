@@ -45,7 +45,7 @@ class EnableFileUploadTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($mockCommand);
 
-        $this->assertEquals(1, $result->getId('organisation'));
-        $this->assertEquals(['File upload enabled'], $result->getMessages());
+        $this->assertSame(1, $result->getId('organisation'));
+        $this->assertSame(['File upload enabled'], $result->getMessages());
     }
 }

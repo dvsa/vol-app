@@ -43,7 +43,7 @@ final class DoesOwnApplicationTest extends AbstractValidatorsTestCase
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals($expected, $this->sut->isValid(111));
+        $this->assertSame($expected, $this->sut->isValid(111));
     }
 
     public static function provider(): \Iterator

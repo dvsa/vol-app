@@ -87,7 +87,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandQueueItemCreated(): void
@@ -123,7 +123,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoDocumentsToDelete(): void
@@ -146,7 +146,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandQueueItemCreatedWhenDocumentPostponed(): void
@@ -186,7 +186,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandQueueItemCreatedWhenDocumentAndQueueItemPostponed(): void
@@ -227,7 +227,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandQueueItemNotCreatedWhenQueueItemPostponedBeforeDocument(): void
@@ -262,7 +262,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDisabled(): void
@@ -281,6 +281,6 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

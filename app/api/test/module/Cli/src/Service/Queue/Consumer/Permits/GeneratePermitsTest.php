@@ -26,6 +26,6 @@ final class GeneratePermitsTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['ids' => [1, 2, 3], 'user' => 456], $result);
+        $this->assertSame(['ids' => [1, 2, 3], 'user' => 456], $result);
     }
 }

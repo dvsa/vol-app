@@ -60,6 +60,6 @@ final class FeeTypeTest extends QueryHandlerTestCase
 
         $expected = ['id' => 69, 'showQuantity' => true];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

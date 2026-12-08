@@ -28,7 +28,7 @@ final class RestrictedCountryTest extends MockeryTestCase
 
         $restrictedCountry = new RestrictedCountry($code, $labelTranslationKey, $checked);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $restrictedCountry->getRepresentation()
         );

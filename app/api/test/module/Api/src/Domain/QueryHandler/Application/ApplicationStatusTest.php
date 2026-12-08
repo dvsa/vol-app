@@ -41,7 +41,7 @@ final class ApplicationStatusTest extends QueryHandlerTestCase
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => ['EXPECT', 'EXPECT'],
             'count' => 2,
         ], $actual);

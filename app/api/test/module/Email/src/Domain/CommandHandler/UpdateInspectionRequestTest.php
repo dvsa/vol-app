@@ -112,7 +112,7 @@ final class UpdateInspectionRequestTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $response->toArray());
+        $this->assertSame($expected, $response->toArray());
     }
 
     public static function successProvider(): \Iterator
@@ -206,6 +206,6 @@ final class UpdateInspectionRequestTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $response->toArray());
+        $this->assertSame($expected, $response->toArray());
     }
 }

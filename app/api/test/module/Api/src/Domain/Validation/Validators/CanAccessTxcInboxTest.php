@@ -34,7 +34,7 @@ final class CanAccessTxcInboxTest extends AbstractValidatorsTestCase
         $repo = $this->mockRepo('Bus');
         $repo->expects('fetchById')->with(111)->andReturn($entity);
 
-        $this->assertEquals($canAccess, $this->sut->isValid(111));
+        $this->assertSame($canAccess, $this->sut->isValid(111));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -49,7 +49,7 @@ final class CanAccessTxcInboxTest extends AbstractValidatorsTestCase
         $repo = $this->mockRepo('Bus');
         $repo->expects('fetchById')->with(111)->andReturn($entity);
 
-        $this->assertEquals($canAccess, $this->sut->isValid(111));
+        $this->assertSame($canAccess, $this->sut->isValid(111));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -65,7 +65,7 @@ final class CanAccessTxcInboxTest extends AbstractValidatorsTestCase
         $repo = $this->mockRepo('Bus');
         $repo->expects('fetchById')->with(111)->andReturn($entity);
 
-        $this->assertEquals($canAccess, $this->sut->isValid(111));
+        $this->assertSame($canAccess, $this->sut->isValid(111));
     }
 
     public function testIsValidWithEmptyId(): void
@@ -87,7 +87,7 @@ final class CanAccessTxcInboxTest extends AbstractValidatorsTestCase
         $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
             ->andReturn($canAccess);
 
-        $this->assertEquals($canAccess, $this->sut->isValid(111));
+        $this->assertSame($canAccess, $this->sut->isValid(111));
     }
 
     public function testIsValidWithOtherUsers(): void

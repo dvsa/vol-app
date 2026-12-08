@@ -31,7 +31,7 @@ final class DateNotInFutureTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerIsValid')]
     public function testIsValid($input, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($input));
+        $this->assertSame($expected, $this->sut->isValid($input));
     }
 
     /**

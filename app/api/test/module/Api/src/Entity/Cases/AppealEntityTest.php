@@ -68,19 +68,19 @@ final class AppealEntityTest extends EntityTester
         $this->assertInstanceOf(Entity::class, $returnedValue);
         $this->assertSame($reason, $entity->getReason());
         $this->assertSame($appealDate, $entity->getAppealDate()->format('Y-m-d'));
-        $this->assertEquals($appealNo, $entity->getAppealNo());
+        $this->assertSame($appealNo, $entity->getAppealNo());
         $this->assertSame($deadlineDate, $entity->getDeadlineDate()->format('Y-m-d'));
-        $this->assertEquals($outlineGround, $entity->getOutlineGround());
+        $this->assertSame($outlineGround, $entity->getOutlineGround());
         $this->assertSame($hearingDate, $entity->getHearingDate()->format('Y-m-d'));
         $this->assertSame($decisionDate, $entity->getDecisionDate()->format('Y-m-d'));
         $this->assertSame($papersDueDate, $entity->getPapersDueDate()->format('Y-m-d'));
         $this->assertSame($papersDueTcDate, $entity->getPapersDueTcDate()->format('Y-m-d'));
         $this->assertSame($papersSentDate, $entity->getPapersSentDate()->format('Y-m-d'));
         $this->assertSame($papersSentTcDate, $entity->getPapersSentTcDate()->format('Y-m-d'));
-        $this->assertEquals($comment, $entity->getComment());
+        $this->assertSame($comment, $entity->getComment());
         $this->assertSame($outcome, $entity->getOutcome());
         $this->assertSame($withdrawnDate, $entity->getWithdrawnDate()->format('Y-m-d'));
-        $this->assertEquals($dvsaNotified, $entity->getDvsaNotified());
+        $this->assertSame($dvsaNotified, $entity->getDvsaNotified());
     }
 
     /**

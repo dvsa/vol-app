@@ -71,7 +71,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     {
         $this->continuationDetail->setSignatureType(null);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
@@ -103,7 +103,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($isLgv);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => $expectedMarkup],
@@ -269,7 +269,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     {
         $this->continuationDetail->setSignatureType(new RefData(RefData::SIG_SIGNATURE_NOT_REQUIRED));
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
@@ -293,7 +293,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->continuationDetail->setSignatureType(new RefData(RefData::SIG_PHYSICAL_SIGNATURE));
         $this->continuationDetail->getLicence()->setTrafficArea(new TrafficArea()->setIsNi(false));
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
@@ -326,7 +326,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
 
         $this->continuationDetail->setDigitalSignature($mockDigitalSignature);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],

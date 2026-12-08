@@ -91,14 +91,14 @@ final class RecommendWaiveTest extends AbstractCommandHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'fee' => $feeId,
                 'transaction' => null, // we haven't mocked this id
             ],
             $result->getIds()
         );
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Fee updated',
                 'Waive transaction created',
@@ -110,8 +110,8 @@ final class RecommendWaiveTest extends AbstractCommandHandlerTestCase
         $this->assertSame($this->mapRefdata(TransactionEntity::TYPE_WAIVE), $transaction->getType());
         $this->assertSame($this->mapRefdata(TransactionEntity::STATUS_OUTSTANDING), $transaction->getStatus());
         $this->assertSame($this->mapRefdata(FeeEntity::METHOD_WAIVE), $transaction->getPaymentMethod());
-        $this->assertEquals('foo', $transaction->getComment());
-        $this->assertEquals($now->format('Y-m-d'), $transaction->getWaiveRecommendationDate()->format('Y-m-d'));
+        $this->assertSame('foo', $transaction->getComment());
+        $this->assertSame($now->format('Y-m-d'), $transaction->getWaiveRecommendationDate()->format('Y-m-d'));
         $this->assertSame($user, $transaction->getWaiveRecommenderUser());
     }
 }

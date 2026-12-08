@@ -23,7 +23,7 @@ final class ViaTest extends TestCase
         $sut = new Via();
 
         $result = $sut->filter(['via' => $value]);
-        $this->assertEquals($expected, $result['via']);
+        $this->assertSame($expected, $result['via']);
     }
 
     public static function provideFilter(): \Iterator

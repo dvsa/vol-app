@@ -24,7 +24,7 @@ final class CommunityLicenceIssueNoTest extends MockeryTestCase
     public function testFormat($data, $column, $expected): void
     {
         $sut = new CommunityLicenceIssueNo();
-        $this->assertEquals($expected, $sut->format($data, $column));
+        $this->assertSame($expected, $sut->format($data, $column));
     }
 
     /**

@@ -36,7 +36,7 @@ final class NoOfPermitsMinTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerIsValid')]
     public function testIsValid($value, $expected): void
     {
-        $this->assertEquals($expected, $this->validator->isValid($value, null));
+        $this->assertSame($expected, $this->validator->isValid($value, null));
     }
 
     public function testMessageTemplates(): void
@@ -45,7 +45,7 @@ final class NoOfPermitsMinTest extends \PHPUnit\Framework\TestCase
             GreaterThan::NOT_GREATER_INCLUSIVE => 'permits.page.no-of-permits.error.general'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedValue,
             $this->validator->getMessageTemplates()
         );

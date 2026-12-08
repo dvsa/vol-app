@@ -33,7 +33,7 @@ final class QuestionTextTest extends MockeryTestCase
             $this->createFilteredTranslateableText($additionalGuidanceRepresentation)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $questionText->getRepresentation()
         );

@@ -95,12 +95,12 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-06-10', $licence->getReviewDate()->format('Y-m-d'));
         $this->assertSame('2016-01-02', $licence->getExpiryDate()->format('Y-m-d'));
-        $this->assertEquals('Y', $licence->getTranslateToWelsh());
-        $this->assertEquals(
+        $this->assertSame('Y', $licence->getTranslateToWelsh());
+        $this->assertSame(
             $this->mapReference(TrafficAreaEntity::class, 'B'),
             $licence->getOrganisation()->getLeadTcArea()
         );

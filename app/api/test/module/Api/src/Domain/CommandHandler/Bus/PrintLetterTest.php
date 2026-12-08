@@ -134,7 +134,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
             $this->expectedSideEffect(SendBSRNotificationToLTAs::class, $emailDtoData, new Result());
         }
 
-        $this->assertEquals($docResult, $this->sut->handleCommand($cmd));
+        $this->assertSame($docResult, $this->sut->handleCommand($cmd));
     }
 
     public static function dpTestHandleCommand(): \Iterator

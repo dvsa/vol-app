@@ -35,7 +35,7 @@ final class MotExpiryDateTest extends MockeryTestCase
             'dateWithThreshold' => $dateWithThresholdRepresentation,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $motExpiryDate->getRepresentation()
         );

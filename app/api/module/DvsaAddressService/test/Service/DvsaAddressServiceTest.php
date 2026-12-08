@@ -19,7 +19,7 @@ class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
             ->with($query)
             ->willReturn([]);
 
-        $this->assertEquals([], $dvsaAddressService->lookupAddress($query));
+        $this->assertSame([], $dvsaAddressService->lookupAddress($query));
     }
 
     public function testLookupAddressReturnsEmptyArrayWhenValidationExceptionIsThrown(): void
@@ -42,7 +42,7 @@ class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
                 'exception' => new \Dvsa\Olcs\DvsaAddressService\Exception\ValidationException('Validation exception')
             ]);
 
-        $this->assertEquals([], $dvsaAddressService->lookupAddress($query));
+        $this->assertSame([], $dvsaAddressService->lookupAddress($query));
     }
 
     public function testLookupAddressThrowsServiceExceptionWhenServiceExceptionIsThrown(): void

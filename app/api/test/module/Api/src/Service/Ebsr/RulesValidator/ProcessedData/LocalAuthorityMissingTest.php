@@ -40,7 +40,7 @@ final class LocalAuthorityMissingTest extends MockeryTestCase
             'naptanAuthorities' => new ArrayCollection(array_map(static fn (int $id) => $localAuthorities[$id], $naptanIds)),
         ];
 
-        $this->assertEquals($valid, $sut->isValid($value));
+        $this->assertSame($valid, $sut->isValid($value));
     }
 
     /**

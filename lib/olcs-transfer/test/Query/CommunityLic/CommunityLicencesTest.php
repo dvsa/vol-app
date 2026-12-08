@@ -21,9 +21,9 @@ final class CommunityLicencesTest extends \PHPUnit\Framework\TestCase
                 'licence' => 1
             ]
         );
-        $this->assertEquals(1, $query->getLicence());
-        $this->assertEquals('foo', $query->getStatuses());
-        $this->assertEquals('ASC', $query->getOrder());
-        $this->assertEquals('id', $query->getSort());
+        $this->assertSame(1, $query->getLicence());
+        $this->assertSame('foo', $query->getStatuses());
+        $this->assertSame('ASC', $query->getOrder());
+        $this->assertSame('id', $query->getSort());
     }
 }

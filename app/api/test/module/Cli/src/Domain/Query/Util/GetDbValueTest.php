@@ -19,9 +19,9 @@ final class GetDbValueTest extends \PHPUnit\Framework\TestCase
 
         $command = GetDbValue::create($parameters);
 
-        $this->assertEquals($parameters['entityName'], $command->getEntityName());
-        $this->assertEquals($parameters['propertyName'], $command->getPropertyName());
-        $this->assertEquals($parameters['filterProperty'], $command->getFilterProperty());
-        $this->assertEquals($parameters['filterValue'], $command->getFilterValue());
+        $this->assertSame($parameters['entityName'], $command->getEntityName());
+        $this->assertSame($parameters['propertyName'], $command->getPropertyName());
+        $this->assertSame($parameters['filterProperty'], $command->getFilterProperty());
+        $this->assertSame($parameters['filterValue'], $command->getFilterValue());
     }
 }

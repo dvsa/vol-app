@@ -35,7 +35,7 @@ final class NewAppAlreadyExistsTest extends MockeryTestCase
 
         $context = ['busRegNoExclusions' => $busReg];
 
-        $this->assertEquals($valid, $sut->isValid($value, $context));
+        $this->assertSame($valid, $sut->isValid($value, $context));
     }
 
     /**

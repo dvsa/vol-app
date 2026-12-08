@@ -43,7 +43,7 @@ final class IsAnonymousUserTest extends AbstractHandlerTestCase
             ->andReturn($isAnonymous)
             ->once();
 
-        $this->assertEquals($isAnonymous, $this->sut->isValid($dto));
+        $this->assertSame($isAnonymous, $this->sut->isValid($dto));
     }
 
     /**

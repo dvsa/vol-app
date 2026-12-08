@@ -459,7 +459,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
                     $statusUpdateOn,
                     $tmQualification->getIssuedDate()
                 );
-                $this->assertEquals('ABC1234', $tmQualification->getSerialNo());
+                $this->assertSame('ABC1234', $tmQualification->getSerialNo());
                 return true;
             })
             ->once()
@@ -560,7 +560,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
                     $tmQualification->getQualificationType()
                 );
                 $this->assertNull($tmQualification->getIssuedDate());
-                $this->assertEquals('ABC1234', $tmQualification->getSerialNo());
+                $this->assertSame('ABC1234', $tmQualification->getSerialNo());
                 return true;
             })
             ->once()
@@ -654,7 +654,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
                     $tmQualification->getQualificationType()
                 );
                 $this->assertNull($tmQualification->getIssuedDate());
-                $this->assertEquals('ABC1234', $tmQualification->getSerialNo());
+                $this->assertSame('ABC1234', $tmQualification->getSerialNo());
                 return true;
             })
             ->once()

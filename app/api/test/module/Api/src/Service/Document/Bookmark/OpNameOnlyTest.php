@@ -26,7 +26,7 @@ final class OpNameOnlyTest extends \PHPUnit\Framework\TestCase
         $bookmark = new OpNameOnly();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -43,6 +43,6 @@ final class OpNameOnlyTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('foo', $bookmark->render());
+        $this->assertSame('foo', $bookmark->render());
     }
 }

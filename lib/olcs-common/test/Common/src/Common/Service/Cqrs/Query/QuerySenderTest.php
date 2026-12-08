@@ -54,6 +54,6 @@ final class QuerySenderTest extends MockeryTestCase
             ->with($constructedQuery)
             ->andReturn('RESULT');
 
-        $this->assertEquals('RESULT', $this->sut->send($query));
+        $this->assertSame('RESULT', $this->sut->send($query));
     }
 }

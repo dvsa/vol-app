@@ -44,7 +44,7 @@ final class LinkBackTest extends MockeryTestCase
         $sut = new LinkBack($this->mockRequest)
             ->setView($this->mockView);
 
-        $this->assertEquals($expect, $sut->__invoke($params));
+        $this->assertSame($expect, $sut->__invoke($params));
     }
 
     /**

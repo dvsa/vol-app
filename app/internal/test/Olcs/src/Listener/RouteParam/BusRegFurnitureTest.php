@@ -145,7 +145,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
                         function ($right) {
-                            $this->assertEquals('sections/bus/partials/right', $right->getTemplate());
+                            $this->assertSame('sections/bus/partials/right', $right->getTemplate());
                         }
                     )
                     ->getMock()

@@ -36,7 +36,7 @@ final class TaskAllocationRuleTest extends MockeryTestCase
                 'user' => 'USER',
             ]
         ];
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public function testMapFromResultAlphaSplit(): void
@@ -67,14 +67,14 @@ final class TaskAllocationRuleTest extends MockeryTestCase
                 'user' => 'alpha-split',
             ]
         ];
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public function testMapFromResultNew(): void
     {
         $data = [];
         $expected = [];
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public function testMapFromForm(): void

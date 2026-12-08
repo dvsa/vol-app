@@ -29,7 +29,7 @@ final class EmissionsCategoryAvailabilityCheckerTest extends MockeryTestCase
             $emissionsCategoryAvailabilityCounter
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedReturn,
             $emissionsCategoryAvailabilityChecker->hasAvailability($irhpPermitStockId, $emissionsCategoryId)
         );

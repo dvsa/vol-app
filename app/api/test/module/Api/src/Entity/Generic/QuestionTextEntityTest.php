@@ -35,7 +35,7 @@ final class QuestionTextEntityTest extends EntityTester
 
         $expectedTranslationKey = 'qanda.certificate-of-roadworthiness.trailer.vehicle-identification-number.question';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTranslationKey,
             $questionText->getTranslationKeyFromQuestionKey()
         );

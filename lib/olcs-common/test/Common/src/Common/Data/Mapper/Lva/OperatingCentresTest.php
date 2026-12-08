@@ -33,7 +33,7 @@ final class OperatingCentresTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestMapFromResult')]
     public function testMapFromResult($result, $expected): void
     {
-        $this->assertEquals($expected, OperatingCentres::mapFromResult($result));
+        $this->assertSame($expected, OperatingCentres::mapFromResult($result));
     }
 
     /**
@@ -144,7 +144,7 @@ final class OperatingCentresTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpMapFromForm')]
     public function testMapFromForm($formData, $expected): void
     {
-        $this->assertEquals($expected, OperatingCentres::mapFromForm($formData));
+        $this->assertSame($expected, OperatingCentres::mapFromForm($formData));
     }
 
     /**
@@ -261,7 +261,7 @@ final class OperatingCentresTest extends MockeryTestCase
             ->shouldReceive('translateReplace')->times(3)
             ->andReturnUsing(
                 static function ($key, $args) {
-                    static::assertEquals(key($args) . '_' . self::LOCATION, $key);
+                    static::assertSame(key($args) . '_' . self::LOCATION, $key);
                     return self::TRANSL . current($args);
                 }
             );

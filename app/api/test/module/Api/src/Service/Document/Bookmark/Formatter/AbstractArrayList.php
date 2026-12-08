@@ -24,7 +24,7 @@ class AbstractArrayList extends \PHPUnit\Framework\TestCase
         /** @var FormatterInterface $formatter */
         $formatter = new $class();
 
-        $this->assertEquals($expected, $formatter::format($input));
+        $this->assertSame($expected, $formatter::format($input));
     }
 
     /**

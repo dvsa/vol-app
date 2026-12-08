@@ -56,6 +56,6 @@ final class IrfoGvPermitTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['foo', 'isApprovable' => true, 'isGeneratable' => false], $result->serialize());
+        $this->assertSame(['foo', 'isApprovable' => true, 'isGeneratable' => false], $result->serialize());
     }
 }

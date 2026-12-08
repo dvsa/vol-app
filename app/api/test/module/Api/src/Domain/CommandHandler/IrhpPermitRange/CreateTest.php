@@ -104,7 +104,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
                 function (PermitRangeEntity $permitRange) {
                     $permitRange->setId(1);
 
-                    $this->assertEquals(
+                    $this->assertSame(
                         [$this->references[Country::class][Country::ID_FRANCE]],
                         $permitRange->getCountrys()
                     );
@@ -118,7 +118,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'messages' => ["IRHP Permit Range '1' created"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**

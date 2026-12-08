@@ -42,7 +42,7 @@ final class GetByCaseTest extends QueryHandlerTestCase
             );
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 
     public function testHandleQueryNoResult(): void
@@ -54,6 +54,6 @@ final class GetByCaseTest extends QueryHandlerTestCase
             ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals([], $result);
+        $this->assertSame([], $result);
     }
 }

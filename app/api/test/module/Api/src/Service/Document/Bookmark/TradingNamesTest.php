@@ -36,7 +36,7 @@ final class TradingNamesTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -55,7 +55,7 @@ final class TradingNamesTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'tn1, tn2, tn3',
             $bookmark->render()
         );

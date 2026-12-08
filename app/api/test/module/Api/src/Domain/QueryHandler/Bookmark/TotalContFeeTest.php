@@ -73,6 +73,6 @@ final class TotalContFeeTest extends QueryHandlerTestCase
                 null
             )->once()->andReturn($entity);
 
-        $this->assertEquals(['id' => 111], $this->sut->handleQuery($query));
+        $this->assertSame(['id' => 111], $this->sut->handleQuery($query));
     }
 }

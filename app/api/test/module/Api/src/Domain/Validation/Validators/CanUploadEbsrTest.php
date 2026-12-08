@@ -45,7 +45,7 @@ final class CanUploadEbsrTest extends AbstractValidatorsTestCase
         $repo = $this->mockRepo('Organisation');
         $repo->shouldReceive('fetchById')->once()->with($entityId)->andReturn($organisation);
 
-        $this->assertEquals($hasActiveLicences, $this->sut->isValid($entityId));
+        $this->assertSame($hasActiveLicences, $this->sut->isValid($entityId));
     }
 
     /**

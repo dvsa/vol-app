@@ -126,7 +126,7 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
             'messages' => ['The replacement permit has been successfully issued and can now be printed']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**

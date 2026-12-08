@@ -170,18 +170,18 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(OrganisationEntity::ORG_TYPE_SOLE_TRADER, $savedOrg->getType()->getId());
-        $this->assertEquals($data['organisationName'], $savedOrg->getName());
-        $this->assertEquals('Y', $savedOrg->getAllowEmail());
+        $this->assertSame(OrganisationEntity::ORG_TYPE_SOLE_TRADER, $savedOrg->getType()->getId());
+        $this->assertSame($data['organisationName'], $savedOrg->getName());
+        $this->assertSame('Y', $savedOrg->getAllowEmail());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -192,7 +192,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
             $savedUser->hasAgreedTermsAndConditions()
         );
 
-        $this->assertEquals(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
     }
 
     /**
@@ -312,14 +312,14 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -330,7 +330,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
             $savedUser->hasAgreedTermsAndConditions()
         );
 
-        $this->assertEquals(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
     }
 
     /**
@@ -417,8 +417,8 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
     }
 
     /**

@@ -43,7 +43,7 @@ final class FormFragmentTest extends MockeryTestCase
             $applicationStep2Representation
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $formFragment->getRepresentation()
         );

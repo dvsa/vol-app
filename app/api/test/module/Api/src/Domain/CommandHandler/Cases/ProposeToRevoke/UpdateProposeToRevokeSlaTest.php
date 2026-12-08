@@ -122,6 +122,6 @@ final class UpdateProposeToRevokeSlaTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 }

@@ -44,7 +44,7 @@ final class IsOwnerTest extends AbstractValidatorsTestCase
         $user = $this->mockUser();
         $user->expects('getRelatedOrganisation')->withNoArgs()->andReturn($organisation);
 
-        $this->assertEquals(true, $this->sut->isValid($orgProvider));
+        $this->assertSame(true, $this->sut->isValid($orgProvider));
     }
 
     public function testIsValidFalse(): void
@@ -59,7 +59,7 @@ final class IsOwnerTest extends AbstractValidatorsTestCase
         $user = $this->mockUser();
         $user->expects('getRelatedOrganisation')->withNoArgs()->andReturn($organisation2);
 
-        $this->assertEquals(false, $this->sut->isValid($orgProvider));
+        $this->assertSame(false, $this->sut->isValid($orgProvider));
     }
 
     public function testIsValidUserWithoutOrganisation(): void
@@ -70,7 +70,7 @@ final class IsOwnerTest extends AbstractValidatorsTestCase
         $user = $this->mockUser();
         $user->expects('getRelatedOrganisation')->withNoArgs()->andReturn(null);
 
-        $this->assertEquals(false, $this->sut->isValid($orgProvider));
+        $this->assertSame(false, $this->sut->isValid($orgProvider));
     }
 
     public function testIsValidUserWithoutEntityOrganisation(): void
@@ -84,6 +84,6 @@ final class IsOwnerTest extends AbstractValidatorsTestCase
         $user = $this->mockUser();
         $user->expects('getRelatedOrganisation')->withNoArgs()->andReturn($organisation);
 
-        $this->assertEquals(false, $this->sut->isValid($orgProvider));
+        $this->assertSame(false, $this->sut->isValid($orgProvider));
     }
 }

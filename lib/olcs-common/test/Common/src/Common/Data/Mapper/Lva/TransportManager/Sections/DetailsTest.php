@@ -70,7 +70,7 @@ final class DetailsTest extends MockeryTestCase
         ]);
 
         $this->assertInstanceOf(Details::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'lva-tmverify-details-checkanswer-name' => '__TEST__ __TEST__',
             'lva-tmverify-details-checkanswer-birthDate' => '15 Oct 2000',
             'lva-tmverify-details-checkanswer-birthPlace' => '__TEST__',
@@ -141,7 +141,7 @@ final class DetailsTest extends MockeryTestCase
             'country' => '__TEST__',
         ])->once()->andReturn('__TEST__');
 
-        $this->assertEquals([
+        $this->assertSame([
             'lva-tmverify-details-checkanswer-name' => '__TEST__ __TEST__',
             'lva-tmverify-details-checkanswer-birthDate' => '15 Oct 2000',
             'lva-tmverify-details-checkanswer-birthPlace' => null,
@@ -245,7 +245,7 @@ final class DetailsTest extends MockeryTestCase
         ])->times(2)->andReturn('__TEST__');
         $actual = $this->sut->populate($data);
 
-        $this->assertEquals(
+        $this->assertSame(
             'lva-tmverify-details-checkanswer-certificateAdded',
             $actual->sectionSerialize()['lva-tmverify-details-checkanswer-certificate']
         );
@@ -319,7 +319,7 @@ final class DetailsTest extends MockeryTestCase
         );
 
         $this->assertInstanceOf(Details::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'lva-tmverify-details-checkanswer-name' => '__TEST__ __TEST__',
             'lva-tmverify-details-checkanswer-birthDate' => '15 Oct 2000',
             'lva-tmverify-details-checkanswer-birthPlace' => '__TEST__',

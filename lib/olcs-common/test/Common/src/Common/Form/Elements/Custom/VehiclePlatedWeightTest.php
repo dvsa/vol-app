@@ -20,7 +20,7 @@ final class VehiclePlatedWeightTest extends MockeryTestCase
 
         $actual = $sut->getInputSpecification();
 
-        $this->assertEquals('unit_Name', $actual['name']);
+        $this->assertSame('unit_Name', $actual['name']);
         $this->assertSame([
             \Laminas\Validator\Digits::class,
             \Laminas\Validator\Between::class,
@@ -39,7 +39,7 @@ final class VehiclePlatedWeightTest extends MockeryTestCase
         $actual = $sut->getInputSpecification();
 
         foreach ($expect as $key => $val) {
-            $this->assertEquals($val, $actual[$key]);
+            $this->assertSame($val, $actual[$key]);
         }
     }
 

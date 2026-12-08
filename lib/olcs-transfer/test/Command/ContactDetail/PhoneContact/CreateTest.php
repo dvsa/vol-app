@@ -24,8 +24,8 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         /** @var Create $command */
         $command = Create::create($data);
 
-        $this->assertEquals($phoneNr, $command->getPhoneNumber());
-        $this->assertEquals($phoneContactType, $command->getPhoneContactType());
-        $this->assertEquals($contactDetailsId, $command->getContactDetailsId());
+        $this->assertSame($phoneNr, $command->getPhoneNumber());
+        $this->assertSame($phoneContactType, $command->getPhoneContactType());
+        $this->assertSame($contactDetailsId, $command->getContactDetailsId());
     }
 }

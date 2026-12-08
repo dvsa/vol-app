@@ -132,6 +132,6 @@ final class PublishTest extends AbstractCommandHandlerTestCase
             'Publication' => $pubId
         ];
 
-        $this->assertEquals($expectedId, $result->getIds());
+        $this->assertSame($expectedId, $result->getIds());
     }
 }

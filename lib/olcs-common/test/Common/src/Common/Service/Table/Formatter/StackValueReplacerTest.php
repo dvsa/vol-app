@@ -36,6 +36,6 @@ final class StackValueReplacerTest extends \PHPUnit\Framework\TestCase
         ];
         $expected = '123 cake(s)';
 
-        $this->assertEquals($expected, new StackValueReplacer(new StackValue(new StackHelperService()))->format($data, $column));
+        $this->assertSame($expected, new StackValueReplacer(new StackValue(new StackHelperService()))->format($data, $column));
     }
 }

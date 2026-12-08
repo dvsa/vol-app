@@ -64,7 +64,7 @@ final class ReadOnlyActionsTest extends MockeryTestCase
             $label . '-translated'
         );
         $markup = sprintf(ReadOnlyActions::WRAPPER, $expected);
-        $this->assertEquals($markup, $this->sut->__invoke($actions));
+        $this->assertSame($markup, $this->sut->__invoke($actions));
     }
 
     public function testInvokeWithoutUrl(): void
@@ -85,6 +85,6 @@ final class ReadOnlyActionsTest extends MockeryTestCase
             ->getMock();
 
         $markup = sprintf(ReadOnlyActions::WRAPPER, $expected);
-        $this->assertEquals($markup, $this->sut->__invoke($actions));
+        $this->assertSame($markup, $this->sut->__invoke($actions));
     }
 }

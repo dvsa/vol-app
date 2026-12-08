@@ -60,7 +60,7 @@ final class CheckboxTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="checkbox" name="table[id][]" value="7" disabled="disabled" id="table[id][7]" />',
             $response
         );
@@ -83,7 +83,7 @@ final class CheckboxTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="checkbox" name="table[id][]" value="7" id="table[id][7]" />',
             $response
         );
@@ -111,7 +111,7 @@ final class CheckboxTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="checkbox" name="table[id][]" value="7" data-action="foo" id="table[id][7]" />',
             $response
         );

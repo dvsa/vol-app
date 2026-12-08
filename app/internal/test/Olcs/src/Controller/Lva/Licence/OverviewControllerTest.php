@@ -117,10 +117,10 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->mockRender();
 
         $view = $this->sut->indexAction();
-        $this->assertEquals('sections/licence/pages/overview', $view->getTemplate());
+        $this->assertSame('sections/licence/pages/overview', $view->getTemplate());
 
         foreach ($viewData as $key => $value) {
-            $this->assertEquals($value, $view->getVariable($key), "'$key' not as expected");
+            $this->assertSame($value, $view->getVariable($key), "'$key' not as expected");
         }
     }
 
@@ -310,7 +310,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->sut->shouldReceive('addSuccessMessage')->with('licence.overview.saved')->once()->andReturnNull();
         $this->sut->expects('reload')->withNoArgs()->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionPostValidSaveFails(): void
@@ -430,7 +430,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->mockRender();
 
         $view = $this->sut->indexAction();
-        $this->assertEquals('sections/licence/pages/overview', $view->getTemplate());
+        $this->assertSame('sections/licence/pages/overview', $view->getTemplate());
     }
 
     public function testIndexActionPostInvalid(): void
@@ -501,7 +501,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->mockRender();
 
         $view = $this->sut->indexAction();
-        $this->assertEquals('sections/licence/pages/overview', $view->getTemplate());
+        $this->assertSame('sections/licence/pages/overview', $view->getTemplate());
     }
 
     protected function mockTcAreaSelect(mixed $form): void
@@ -558,6 +558,6 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->with('operator-unlicensed', ['organisation' => 1])
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 }

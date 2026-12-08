@@ -30,7 +30,7 @@ final class RestrictionServiceTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestIsRestrictionSatisfied')]
     public function testIsRestrictionSatisfied(mixed $restrictions, mixed $accessKeys, mixed $expected, mixed $ref = null): void
     {
-        $this->assertEquals($expected, $this->helper->isRestrictionSatisfied($restrictions, $accessKeys, $ref));
+        $this->assertSame($expected, $this->helper->isRestrictionSatisfied($restrictions, $accessKeys, $ref));
     }
 
     /**
@@ -43,7 +43,7 @@ final class RestrictionServiceTest extends \PHPUnit\Framework\TestCase
         //  check callable
         yield [
             'restrictions' => function ($arg) {
-                static::assertEquals('unit_Ref', $arg);
+                static::assertSame('unit_Ref', $arg);
 
                 return 'EXPECTED';
             },

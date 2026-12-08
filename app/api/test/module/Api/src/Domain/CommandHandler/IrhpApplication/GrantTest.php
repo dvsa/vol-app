@@ -164,12 +164,12 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['IRHP application granted'],
             $result->getMessages()
         );
 
-        $this->assertEquals($irhpApplicationId, $result->getId('irhpApplication'));
+        $this->assertSame($irhpApplicationId, $result->getId('irhpApplication'));
     }
 
     public static function dpHandleCommand(): \Iterator

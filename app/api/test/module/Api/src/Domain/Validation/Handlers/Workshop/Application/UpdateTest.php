@@ -88,7 +88,7 @@ final class UpdateTest extends AbstractHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals($expected, $this->sut->isValid($dto));
+        $this->assertSame($expected, $this->sut->isValid($dto));
     }
 
     public static function licenceProvider(): \Iterator

@@ -53,8 +53,8 @@ final class SubmissionSectionsTest extends TestCase
 
         $sut->setValue($data);
 
-        $this->assertEquals($sut->getSubmissionType(), $mockSelect);
-        $this->assertEquals($sut->getSections(), $mockMultiCheckbox);
+        $this->assertSame($sut->getSubmissionType(), $mockSelect);
+        $this->assertSame($sut->getSections(), $mockMultiCheckbox);
         $this->assertNotEmpty($sut->getSections());
     }
 

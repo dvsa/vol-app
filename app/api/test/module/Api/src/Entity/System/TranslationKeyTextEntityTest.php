@@ -33,13 +33,13 @@ final class TranslationKeyTextEntityTest extends EntityTester
         $updatedTranslatedText = 'some updated text for this translation';
 
         $entity = Entity::create($language, $translationKey, $translatedText);
-        $this->assertEquals($language, $entity->getLanguage());
-        $this->assertEquals($translationKey, $entity->getTranslationKey());
-        $this->assertEquals($translatedText, $entity->getTranslatedText());
+        $this->assertSame($language, $entity->getLanguage());
+        $this->assertSame($translationKey, $entity->getTranslationKey());
+        $this->assertSame($translatedText, $entity->getTranslatedText());
 
         $entity->update($updatedTranslatedText);
-        $this->assertEquals($updatedTranslatedText, $entity->getTranslatedText());
-        $this->assertEquals($translationKey, $entity->getTranslationKey());
-        $this->assertEquals($language, $entity->getLanguage());
+        $this->assertSame($updatedTranslatedText, $entity->getTranslatedText());
+        $this->assertSame($translationKey, $entity->getTranslationKey());
+        $this->assertSame($language, $entity->getLanguage());
     }
 }

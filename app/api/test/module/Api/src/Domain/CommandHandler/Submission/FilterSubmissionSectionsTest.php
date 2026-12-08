@@ -131,7 +131,7 @@ final class FilterSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         // assert data has been filtered
         $filterData = [
@@ -147,7 +147,7 @@ final class FilterSubmissionSectionsTest extends AbstractCommandHandlerTestCase
         ];
         $newDataSnapshot = json_decode($submissionMock->getDataSnapshot(), true);
 
-        $this->assertEquals($filterData, $newDataSnapshot['operating-centres']);
+        $this->assertSame($filterData, $newDataSnapshot['operating-centres']);
     }
 
     public function testHandleCommandSubSection(): void
@@ -184,7 +184,7 @@ final class FilterSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         // assert data has been filtered
         $filterData = [
@@ -205,10 +205,10 @@ final class FilterSubmissionSectionsTest extends AbstractCommandHandlerTestCase
         ];
         $newDataSnapshot = json_decode($submissionMock->getDataSnapshot(), true);
 
-        $this->assertEquals($filterData, $newDataSnapshot['conditions-and-undertakings']);
+        $this->assertSame($filterData, $newDataSnapshot['conditions-and-undertakings']);
 
         // check that conditions have been updated
-        $this->assertEquals(
+        $this->assertSame(
             $newDataSnapshot['conditions-and-undertakings']['data']['tables']['conditions'],
             $filterData['data']['tables']['conditions']
         );

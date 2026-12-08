@@ -98,7 +98,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
 
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expect['result'], $actual->getMessages());
+        $this->assertSame($expect['result'], $actual->getMessages());
     }
 
     public function testQueuesSmsAfterEmail(): void

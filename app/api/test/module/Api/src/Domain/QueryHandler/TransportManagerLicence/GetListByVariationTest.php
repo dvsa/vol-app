@@ -80,7 +80,7 @@ final class GetListByVariationTest extends QueryHandlerTestCase
             ]
         )->once()->andReturn('RESULT');
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 
     public static function dpHandleQuery(): \Iterator

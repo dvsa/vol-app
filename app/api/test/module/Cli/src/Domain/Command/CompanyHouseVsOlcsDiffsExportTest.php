@@ -18,6 +18,6 @@ final class CompanyHouseVsOlcsDiffsExportTest extends MockeryTestCase
 
         $sut = CompaniesHouseVsOlcsDiffsExport::create($params);
 
-        $this->assertEquals('unit_Path', $sut->getPath());
+        $this->assertSame('unit_Path', $sut->getPath());
     }
 }

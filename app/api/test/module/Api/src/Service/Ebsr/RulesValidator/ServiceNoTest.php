@@ -23,7 +23,7 @@ final class ServiceNoTest extends \PHPUnit\Framework\TestCase
         $value = ['lineNames' => [$serviceNo]];
 
         $sut = new ServiceNo();
-        $this->assertEquals($isValid, $sut->isValid($value));
+        $this->assertSame($isValid, $sut->isValid($value));
     }
 
     /**

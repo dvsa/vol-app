@@ -53,7 +53,7 @@ final class SuccessfulCandidatePermitsLoggerTest extends MockeryTestCase
             '        - id = 8, assigned category = emissions_cat_euro6',
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );

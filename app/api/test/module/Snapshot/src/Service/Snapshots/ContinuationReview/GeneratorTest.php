@@ -92,7 +92,7 @@ final class GeneratorTest extends MockeryTestCase
         $result = $this->sut->generate($mockContinuationDetail);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/continuation-review', $result->getTemplate());
+        $this->assertSame('layout/continuation-review', $result->getTemplate());
 
         $params = $result->getVariables();
 

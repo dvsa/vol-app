@@ -31,7 +31,7 @@ final class VehicleRowTest extends \PHPUnit\Framework\TestCase
 
         $result = $bookmark->render();
 
-        $this->assertEquals('', $result);
+        $this->assertSame('', $result);
     }
 
     public function testRenderLicenceVehicles(): void
@@ -89,6 +89,6 @@ final class VehicleRowTest extends \PHPUnit\Framework\TestCase
         $bookmark->setParser($parser);
 
         $result = $bookmark->render();
-        $this->assertEquals('foo', $result);
+        $this->assertSame('foo', $result);
     }
 }

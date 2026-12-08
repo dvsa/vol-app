@@ -31,7 +31,7 @@ final class NoOfPermitsFormTest extends TestCase
             ->andReturn(false);
 
         $this->assertFalse($noOfPermitsForm->isValid());
-        $this->assertEquals($existingErrorMessages, $noOfPermitsForm->getMessages());
+        $this->assertSame($existingErrorMessages, $noOfPermitsForm->getMessages());
     }
 
     public function testParentValidAllZeroFields(): void
@@ -42,7 +42,7 @@ final class NoOfPermitsFormTest extends TestCase
 
         $this->assertFalse($noOfPermitsForm->isValid());
 
-        $this->assertEquals(
+        $this->assertSame(
             ['permits.page.no-of-permits.error.at-least-one'],
             $noOfPermitsForm->getMessages()
         );

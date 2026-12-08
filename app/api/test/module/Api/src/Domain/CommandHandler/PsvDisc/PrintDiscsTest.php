@@ -187,7 +187,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
             ]
         ];
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     protected function mockAuthService(): void

@@ -31,7 +31,7 @@ final class IrhpStartDateTest extends SingleValueTestAbstract
         $class = $formatter::class;
         $valueExpected = $class::format((array)$value);
 
-        $this->assertEquals($valueExpected, $bookmark->render());
+        $this->assertSame($valueExpected, $bookmark->render());
     }
 
     public function testRenderNow(): void
@@ -50,6 +50,6 @@ final class IrhpStartDateTest extends SingleValueTestAbstract
         $valueToday = date('Y-m-d H:i:s', strtotime('today midnight'));
         $valueExpected = $class::format((array)$valueToday);
 
-        $this->assertEquals($valueExpected, $bookmark->render());
+        $this->assertSame($valueExpected, $bookmark->render());
     }
 }

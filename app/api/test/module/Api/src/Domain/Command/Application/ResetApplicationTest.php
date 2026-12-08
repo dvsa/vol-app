@@ -34,15 +34,15 @@ final class ResetApplicationTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals('op-type', $command->getOperatorType());
-        $this->assertEquals('lic-type', $command->getLicenceType());
-        $this->assertEquals('veh-type', $command->getVehicleType());
-        $this->assertEquals('1', $command->getLgvDeclarationConfirmation());
-        $this->assertEquals('Y', $command->getNiFlag());
-        $this->assertEquals(true, $command->getConfirm());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame('op-type', $command->getOperatorType());
+        $this->assertSame('lic-type', $command->getLicenceType());
+        $this->assertSame('veh-type', $command->getVehicleType());
+        $this->assertSame('1', $command->getLgvDeclarationConfirmation());
+        $this->assertSame('Y', $command->getNiFlag());
+        $this->assertSame(true, $command->getConfirm());
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => 111,
                 'operatorType' => 'op-type',

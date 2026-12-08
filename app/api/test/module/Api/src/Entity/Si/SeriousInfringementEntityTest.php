@@ -46,11 +46,11 @@ final class SeriousInfringementEntityTest extends EntityTester
             $siCategoryType
         );
 
-        $this->assertEquals($case, $entity->getCase());
-        $this->assertEquals($checkDate, $entity->getCheckDate());
-        $this->assertEquals($infringementDate, $entity->getInfringementDate());
-        $this->assertEquals($siCategory, $entity->getSiCategory());
-        $this->assertEquals($siCategoryType, $entity->getSiCategoryType());
+        $this->assertSame($case, $entity->getCase());
+        $this->assertSame($checkDate, $entity->getCheckDate());
+        $this->assertSame($infringementDate, $entity->getInfringementDate());
+        $this->assertSame($siCategory, $entity->getSiCategory());
+        $this->assertSame($siCategoryType, $entity->getSiCategoryType());
     }
 
     public function testResponseSetTrue(): void
@@ -105,7 +105,7 @@ final class SeriousInfringementEntityTest extends EntityTester
         /** @var Entity $entity */
         $entity = $this->instantiate(Entity::class);
         $entity->setRequestedErrus($createRequestedErrus());
-        $this->assertEquals($expectedResult, $entity->hasRequestedPenalties());
+        $this->assertSame($expectedResult, $entity->hasRequestedPenalties());
     }
 
     public static function dpHasRequestedPenalties(): \Iterator
@@ -120,7 +120,7 @@ final class SeriousInfringementEntityTest extends EntityTester
         $entity = $this->instantiate(Entity::class);
         $entity->setAppliedPenalties(new ArrayCollection());
         $entity->setRequestedErrus(new ArrayCollection());
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'responseSet' => true,
                 'hasRequestedPenalties' => false,

@@ -25,7 +25,7 @@ final class OperatorTest extends TestCase
 
         $sut = new Operator();
 
-        $this->assertEquals($valid, $sut->isValid($dom));
+        $this->assertSame($valid, $sut->isValid($dom));
     }
 
     public static function isValidProvider(): \Iterator

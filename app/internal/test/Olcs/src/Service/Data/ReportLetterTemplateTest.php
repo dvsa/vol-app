@@ -35,8 +35,8 @@ final class ReportLetterTemplateTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) {
-                    $this->assertEquals(CategoryDataService::CATEGORY_REPORT, $dto->getCategory());
-                    $this->assertEquals(CategoryDataService::DOC_SUB_CATEGORY_LETTER, $dto->getSubCategory());
+                    $this->assertSame(CategoryDataService::CATEGORY_REPORT, $dto->getCategory());
+                    $this->assertSame(CategoryDataService::DOC_SUB_CATEGORY_LETTER, $dto->getSubCategory());
                     return $this->query;
                 }
             );
@@ -54,7 +54,7 @@ final class ReportLetterTemplateTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions());
+        $this->assertSame($expected, $this->sut->fetchListOptions());
     }
 
     public static function dpTestFetchListOptions(): \Iterator

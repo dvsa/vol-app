@@ -27,7 +27,7 @@ final class TmQualificationTest extends MockeryTestCase
 
         $expected = ['general' => ['error4']];
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 
     public function testMapFromForm(): void
@@ -42,13 +42,13 @@ final class TmQualificationTest extends MockeryTestCase
             'transportManager' => 1,
         ];
 
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromResultProvider')]
     public function testMapFromResult(mixed $data, mixed $expected): void
     {
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public static function mapFromResultProvider(): \Iterator
@@ -94,7 +94,7 @@ final class TmQualificationTest extends MockeryTestCase
 
     public function testMapFromDocumentsResult(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'foo',
             Sut::mapFromDocumentsResult(['result' => 'foo'])
         );

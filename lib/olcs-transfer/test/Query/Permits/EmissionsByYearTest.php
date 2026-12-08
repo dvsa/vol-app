@@ -15,7 +15,7 @@ final class EmissionsByYearTest extends \PHPUnit\Framework\TestCase
     {
         $query = EmissionsByYear::create(['irhpPermitType' => 1, 'year' => 3000]);
 
-        $this->assertEquals(1, $query->getIrhpPermitType());
-        $this->assertEquals(3000, $query->getYear());
+        $this->assertSame(1, $query->getIrhpPermitType());
+        $this->assertSame(3000, $query->getYear());
     }
 }

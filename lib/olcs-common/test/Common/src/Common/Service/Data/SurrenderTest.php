@@ -32,7 +32,7 @@ final class SurrenderTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
@@ -48,7 +48,7 @@ final class SurrenderTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchSurrenderData(7));
+        $this->assertSame($expected, $this->sut->fetchSurrenderData(7));
     }
 
     public function testThrowsExceptionIfNot200Response(): void
@@ -63,7 +63,7 @@ final class SurrenderTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );

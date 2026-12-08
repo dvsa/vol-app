@@ -100,7 +100,7 @@ final class LicenceVehicleEntityTest extends EntityTester
 
         $now = new DateTime();
 
-        $this->assertEquals($now->format('Y-m-d'), $entity->getWarningLetterSeedDate()->format('Y-m-d'));
+        $this->assertSame($now->format('Y-m-d'), $entity->getWarningLetterSeedDate()->format('Y-m-d'));
 
         $this->assertNull($entity->getWarningLetterSentDate());
     }
@@ -129,7 +129,7 @@ final class LicenceVehicleEntityTest extends EntityTester
 
         $today = new DateTime();
 
-        $this->assertEquals($today->format('Y-m-d'), $entity->getWarningLetterSeedDate()->format('Y-m-d'));
+        $this->assertSame($today->format('Y-m-d'), $entity->getWarningLetterSeedDate()->format('Y-m-d'));
         $this->assertNull($entity->getWarningLetterSentDate());
     }
 

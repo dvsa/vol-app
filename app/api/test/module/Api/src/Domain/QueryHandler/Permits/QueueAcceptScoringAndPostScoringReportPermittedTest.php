@@ -45,7 +45,7 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
         $queryHandler->expects('handleQuery')
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
             ->andReturnUsing(function ($query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
-                $this->assertEquals($stockId, $query->getId());
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => $prerequisiteResult,
@@ -60,7 +60,7 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
             CheckAcceptScoringAndPostScoringReportPrerequisites::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => $prerequisiteResult,
                 'message' => $prerequisiteMessage
@@ -87,7 +87,7 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
             CheckAcceptScoringAndPostScoringReportPrerequisites::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => false,
                 'message' => 'Acceptance, stock alignment and post scoring report are not permitted when stock status is \'stock status description\''

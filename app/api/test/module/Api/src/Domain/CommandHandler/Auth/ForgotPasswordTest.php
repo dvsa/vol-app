@@ -47,7 +47,7 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']->expects('fetchEnabledIdentityByLoginId')->with($this->username)->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
-        $this->assertEquals(ForgotPassword::MSG_USER_NOT_FOUND, $result->getMessages()[0]);
+        $this->assertSame(ForgotPassword::MSG_USER_NOT_FOUND, $result->getMessages()[0]);
         $this->assertFalse($result->getFlag('success'));
     }
 
@@ -59,7 +59,7 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']->expects('fetchEnabledIdentityByLoginId')->with($this->username)->andReturn($user);
 
         $result = $this->sut->handleCommand($this->command);
-        $this->assertEquals(ForgotPassword::MSG_USER_NOT_ALLOWED_RESET, $result->getMessages()[0]);
+        $this->assertSame(ForgotPassword::MSG_USER_NOT_ALLOWED_RESET, $result->getMessages()[0]);
         $this->assertFalse($result->getFlag('success'));
     }
 

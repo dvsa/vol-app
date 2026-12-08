@@ -72,7 +72,7 @@ final class MaxPermittedReachedByStockAndLicenceTest extends QueryHandlerTestCas
             )
         );
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQueryEcmtAnnual')]
@@ -109,7 +109,7 @@ final class MaxPermittedReachedByStockAndLicenceTest extends QueryHandlerTestCas
             )
         );
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public static function dpHandleQueryEcmtAnnual(): \Iterator

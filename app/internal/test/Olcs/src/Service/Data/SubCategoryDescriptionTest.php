@@ -47,7 +47,7 @@ final class SubCategoryDescriptionTest extends AbstractListDataServiceTestCase
 
         $this->sut->setSubCategory($subCategory);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataCache(): void
@@ -64,7 +64,7 @@ final class SubCategoryDescriptionTest extends AbstractListDataServiceTestCase
         $this->sut->setSubCategory($subCategory);
         $this->sut->setData($subCategory, $data);
 
-        $this->assertEquals([9999 => 'EXPECTED'], $this->sut->fetchListOptions());
+        $this->assertSame([9999 => 'EXPECTED'], $this->sut->fetchListOptions());
     }
 
     public function testFetchListDataWithException(): void

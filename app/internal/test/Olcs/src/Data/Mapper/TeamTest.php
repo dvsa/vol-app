@@ -65,7 +65,7 @@ final class TeamTest extends MockeryTestCase
         $data = ['team-details' => ['foo' => 'bar']];
         $expected = ['foo' => 'bar'];
 
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     public function testMapFromErrors(): void
@@ -98,6 +98,6 @@ final class TeamTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 }

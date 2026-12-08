@@ -44,7 +44,7 @@ class AbstractBrRegVarOrCanc extends \PHPUnit\Framework\TestCase
                 \Exception::class
             );
         }
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     /**

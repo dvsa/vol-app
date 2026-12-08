@@ -75,6 +75,6 @@ final class FinancialHistoryTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query)->serialize();
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

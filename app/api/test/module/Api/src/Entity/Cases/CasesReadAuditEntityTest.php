@@ -34,7 +34,7 @@ final class CasesReadAuditEntityTest extends EntityTester
 
         $entity = new Entity($mockUser, $mockCase);
 
-        $this->assertEquals($mockUser, $entity->getUser());
-        $this->assertEquals($mockCase, $entity->getCase());
+        $this->assertSame($mockUser, $entity->getUser());
+        $this->assertSame($mockCase, $entity->getCase());
     }
 }

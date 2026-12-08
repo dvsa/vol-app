@@ -35,7 +35,7 @@ final class IntJourneysTest extends MockeryTestCase
             'radio' => $radioRepresentation,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $intJourneys->getRepresentation()
         );

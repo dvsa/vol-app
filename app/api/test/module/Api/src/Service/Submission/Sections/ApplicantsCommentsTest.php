@@ -42,6 +42,6 @@ final class ApplicantsCommentsTest extends AbstractSubmissionSectionTestCase
         $result = $sut->generateSection($input);
 
         $this->assertArrayHasKey('text', $result['data']);
-        $this->assertEquals('foo', $result['data']['text']);
+        $this->assertSame('foo', $result['data']['text']);
     }
 }

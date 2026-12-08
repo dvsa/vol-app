@@ -71,7 +71,7 @@ final class VariationPeopleReviewServiceTest extends MockeryTestCase
 
         $expected = ['freetext' => 'variation-review-people-change-translated'];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -84,7 +84,7 @@ final class VariationPeopleReviewServiceTest extends MockeryTestCase
             ->times($noOfPeople)
             ->andReturn('PERSON_CONFIG');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function provider(): \Iterator

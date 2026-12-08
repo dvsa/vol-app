@@ -49,7 +49,7 @@ final class OperatingCentreEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setComplaints(new ArrayCollection($complaints));
 
-        $this->assertEquals('Y', $entity->getHasEnvironmentalComplaint());
+        $this->assertSame('Y', $entity->getHasEnvironmentalComplaint());
     }
 
     public function testGetHasEnvironmentalComplaintNot(): void
@@ -73,7 +73,7 @@ final class OperatingCentreEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setComplaints(new ArrayCollection($complaints));
 
-        $this->assertEquals('N', $entity->getHasEnvironmentalComplaint());
+        $this->assertSame('N', $entity->getHasEnvironmentalComplaint());
     }
 
     public function testGetHasOpposition(): void
@@ -104,7 +104,7 @@ final class OperatingCentreEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setOppositions(new ArrayCollection($oppositions));
 
-        $this->assertEquals('Y', $entity->getHasOpposition());
+        $this->assertSame('Y', $entity->getHasOpposition());
     }
 
     public function testGetHasOppositionNot(): void
@@ -135,7 +135,7 @@ final class OperatingCentreEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setOppositions(new ArrayCollection($oppositions));
 
-        $this->assertEquals('N', $entity->getHasOpposition());
+        $this->assertSame('N', $entity->getHasOpposition());
     }
 
     public function testGetRelatedOrganisationNull(): void

@@ -221,18 +221,18 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             UserEntity::USER_TYPE_INTERNAL,
             $savedUser->getUserType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -368,18 +368,18 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             UserEntity::USER_TYPE_OPERATOR,
             $savedUser->getUserType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -520,18 +520,18 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             UserEntity::USER_TYPE_TRANSPORT_MANAGER,
             $savedUser->getUserType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );

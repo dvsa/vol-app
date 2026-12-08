@@ -23,7 +23,7 @@ class RecursionTest extends \PHPUnit\Framework\TestCase
 
         $result = $recursion->apply($domDocument->documentElement);
 
-        $this->assertEquals(['testprop' => 'Value'], $result);
+        $this->assertSame(['testprop' => 'Value'], $result);
     }
 
     public function testApplyWithShorthands(): void
@@ -36,7 +36,7 @@ class RecursionTest extends \PHPUnit\Framework\TestCase
 
         $result = $recursion->apply($domDocument->documentElement);
 
-        $this->assertEquals(['testprop' => 'Value'], $result);
+        $this->assertSame(['testprop' => 'Value'], $result);
     }
 
     public function testApplyWithRootElementAccess(): void
@@ -59,6 +59,6 @@ class RecursionTest extends \PHPUnit\Framework\TestCase
             'txcSchemaVersion' => '2.1',
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

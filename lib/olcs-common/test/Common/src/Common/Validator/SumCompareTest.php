@@ -29,11 +29,11 @@ final class SumCompareTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('test', $sut->getCompareTo());
-        $this->assertEquals('sum_with', $sut->getSumWith());
-        $this->assertEquals(true, $sut->getAllowEmpty());
-        $this->assertEquals([null], $sut->getCompareToLabel());
-        $this->assertEquals('lt', $sut->getOperator());
+        $this->assertSame('test', $sut->getCompareTo());
+        $this->assertSame('sum_with', $sut->getSumWith());
+        $this->assertSame(true, $sut->getAllowEmpty());
+        $this->assertSame([null], $sut->getCompareToLabel());
+        $this->assertSame('lt', $sut->getOperator());
     }
 
     /**
@@ -48,10 +48,10 @@ final class SumCompareTest extends MockeryTestCase
     {
         $sut = new SumCompare();
         $sut->setOptions($options);
-        $this->assertEquals($expected, $sut->isValid($value, $context));
+        $this->assertSame($expected, $sut->isValid($value, $context));
 
         if (!$expected) {
-            $this->assertEquals($errorMessages, $sut->getMessages());
+            $this->assertSame($errorMessages, $sut->getMessages());
         }
     }
 

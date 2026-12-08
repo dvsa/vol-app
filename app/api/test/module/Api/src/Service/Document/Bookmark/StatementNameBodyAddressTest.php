@@ -55,6 +55,6 @@ final class StatementNameBodyAddressTest extends \PHPUnit\Framework\TestCase
 
         $result = "James Smith\nSome Body or Business\nA1\nA2\nA3\nA4\nA5\nA6";
 
-        $this->assertEquals($result, $bookmark->render());
+        $this->assertSame($result, $bookmark->render());
     }
 }

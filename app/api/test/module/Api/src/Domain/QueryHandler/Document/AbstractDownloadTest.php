@@ -79,8 +79,8 @@ final class AbstractDownloadTest extends QueryHandlerTestCase
         $actual = $this->sut->download($identifier, $path, $chosenFileName);
 
         $this->assertInstanceOf(\Laminas\Http\Response\Stream::class, $actual);
-        $this->assertEquals($tmpFilePath, $actual->getStreamName());
-        $this->assertEquals($expectContent, $actual->getBody());
+        $this->assertSame($tmpFilePath, $actual->getStreamName());
+        $this->assertSame($expectContent, $actual->getBody());
 
         // Compared as serialised headers rather than via toArray(): Laminas parses
         // Content-Security-Policy into a directive structure, so toArray() does not show what

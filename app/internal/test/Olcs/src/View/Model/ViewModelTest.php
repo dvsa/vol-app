@@ -37,23 +37,23 @@ final class ViewModelTest extends \PHPUnit\Framework\TestCase
         $this->sut->setPageTitle('Some page title');
         $this->sut->setPageSubTitle('Some page sub title');
 
-        $this->assertEquals('navId', $this->sut->horizontalNavigationId);
-        $this->assertEquals('Some title', $this->sut->contentTitle);
-        $this->assertEquals('Some page title', $this->sut->pageTitle);
-        $this->assertEquals('Some page sub title', $this->sut->pageSubTitle);
+        $this->assertSame('navId', $this->sut->horizontalNavigationId);
+        $this->assertSame('Some title', $this->sut->contentTitle);
+        $this->assertSame('Some page title', $this->sut->pageTitle);
+        $this->assertSame('Some page sub title', $this->sut->pageSubTitle);
     }
 
     public function testSetIsAjax(): void
     {
-        $this->assertEquals('layout/base', $this->sut->getTemplate());
+        $this->assertSame('layout/base', $this->sut->getTemplate());
 
         $this->sut->setIsAjax(true);
 
-        $this->assertEquals('layout/ajax', $this->sut->getTemplate());
+        $this->assertSame('layout/ajax', $this->sut->getTemplate());
 
         $this->sut->setIsAjax(false);
 
-        $this->assertEquals('layout/base', $this->sut->getTemplate());
+        $this->assertSame('layout/base', $this->sut->getTemplate());
     }
 
     public function testSetContent(): void

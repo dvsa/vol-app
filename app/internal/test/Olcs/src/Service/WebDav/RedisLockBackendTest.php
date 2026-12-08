@@ -42,7 +42,7 @@ final class RedisLockBackendTest extends MockeryTestCase
         $result = $this->sut->lock($uri, $lockInfo);
 
         $this->assertTrue($result);
-        $this->assertEquals($uri, $lockInfo->uri);
+        $this->assertSame($uri, $lockInfo->uri);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -160,7 +160,7 @@ final class RedisLockBackendTest extends MockeryTestCase
 
         $this->assertCount(1, $result);
         $this->assertInstanceOf(LockInfo::class, $result[0]);
-        $this->assertEquals('lock-token', $result[0]->token);
+        $this->assertSame('lock-token', $result[0]->token);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -219,8 +219,8 @@ final class RedisLockBackendTest extends MockeryTestCase
         $result = $this->sut->getLocks($uri, true);
 
         $this->assertCount(2, $result);
-        $this->assertEquals('parent-lock', $result[0]->token);
-        $this->assertEquals('child-lock', $result[1]->token);
+        $this->assertSame('parent-lock', $result[0]->token);
+        $this->assertSame('child-lock', $result[1]->token);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -252,7 +252,7 @@ final class RedisLockBackendTest extends MockeryTestCase
         $result = $this->sut->getLocks($uri, false);
 
         $this->assertCount(1, $result);
-        $this->assertEquals('parent-depth-infinity', $result[0]->token);
+        $this->assertSame('parent-depth-infinity', $result[0]->token);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

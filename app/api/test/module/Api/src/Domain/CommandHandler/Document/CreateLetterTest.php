@@ -67,7 +67,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('followUpTaskForApplicationOrVariationFirstLetterProvider')]
@@ -129,7 +129,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
                 'CreateTask'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('followUpTaskForApplicationOrVariationFirstLetterExceptionProvider')]
@@ -222,7 +222,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('followUpTaskForApplicationOrVariationFirstLetterExceptionProvider')]

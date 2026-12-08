@@ -21,6 +21,6 @@ final class RefreshTokensTest extends TestCase
 
         $command = RefreshTokens::create($data);
 
-        $this->assertEquals($refreshToken, $command->getRefreshToken());
+        $this->assertSame($refreshToken, $command->getRefreshToken());
     }
 }

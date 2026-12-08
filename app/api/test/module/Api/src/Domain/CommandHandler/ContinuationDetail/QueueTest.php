@@ -50,7 +50,7 @@ final class QueueTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Queue created', 'All letters queued'], $result->getMessages());
-        $this->assertEquals(['queue' => 1], $result->getIds());
+        $this->assertSame(['Queue created', 'All letters queued'], $result->getMessages());
+        $this->assertSame(['queue' => 1], $result->getIds());
     }
 }

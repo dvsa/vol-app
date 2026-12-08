@@ -85,7 +85,7 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             ]
         ])->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $inputData,
             $this->sut->mapForFormOptions($inputData, $mockForm)
         );
@@ -318,7 +318,7 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => $routeParams['id'],
                 'irhpPermitApplication' => $response['id']['irhpPermitApplication'],

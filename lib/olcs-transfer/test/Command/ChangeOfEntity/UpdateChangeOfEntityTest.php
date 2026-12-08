@@ -22,9 +22,9 @@ final class UpdateChangeOfEntityTest extends \PHPUnit\Framework\TestCase
 
         $command = Cmd::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(222, $command->getVersion());
-        $this->assertEquals('oldNo', $command->getOldLicenceNo());
-        $this->assertEquals('oldName', $command->getOldOrganisationName());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(222, $command->getVersion());
+        $this->assertSame('oldNo', $command->getOldLicenceNo());
+        $this->assertSame('oldName', $command->getOldOrganisationName());
     }
 }

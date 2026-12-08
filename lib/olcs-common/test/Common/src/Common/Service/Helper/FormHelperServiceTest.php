@@ -753,7 +753,7 @@ final class FormHelperServiceTest extends MockeryTestCase
         $form->expects('getInputFilter')->withNoArgs()
             ->andReturn($filter);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->sut,
             $this->sut->remove($form, 'foo->bar')
         );
@@ -1340,7 +1340,7 @@ final class FormHelperServiceTest extends MockeryTestCase
             ->shouldReceive('setFormActionFromRequest')
             ->with($form, 'request')->once()->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $form,
             $sut->createFormWithRequest('MyForm', 'request')
         );
@@ -1442,7 +1442,7 @@ final class FormHelperServiceTest extends MockeryTestCase
         $this->mockHlpDate->expects('getDateObject')->withNoArgs()->andReturn($today);
         $field->expects('setValue')->with($today)->andReturnNull();
 
-        $this->assertEquals($field, $this->sut->setDefaultDate($field));
+        $this->assertSame($field, $this->sut->setDefaultDate($field));
     }
 
     public function testSetDefaultDateFieldAlreadyHasValue(): void
@@ -1454,7 +1454,7 @@ final class FormHelperServiceTest extends MockeryTestCase
         $field->expects('getValue')->withNoArgs()->andReturn('2015-04-09');
         $field->shouldReceive('setValue')->never();
 
-        $this->assertEquals($field, $this->sut->setDefaultDate($field));
+        $this->assertSame($field, $this->sut->setDefaultDate($field));
     }
 
     public function testSaveFormState(): void
@@ -1465,7 +1465,7 @@ final class FormHelperServiceTest extends MockeryTestCase
         $this->sut->saveFormState($mockForm, ['foo' => 'bar']);
 
         $sessionContainer = new Container('form_state');
-        $this->assertEquals(['foo' => 'bar'], $sessionContainer->offsetGet('FORM_NAME'));
+        $this->assertSame(['foo' => 'bar'], $sessionContainer->offsetGet('FORM_NAME'));
     }
 
     public function testRestoreFormState(): void
@@ -1494,6 +1494,6 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         $this->sut->removeValueOption($select, 'a');
 
-        $this->assertEquals(['b' => 'B', 'c' => 'C'], $select->getValueOptions());
+        $this->assertSame(['b' => 'B', 'c' => 'C'], $select->getValueOptions());
     }
 }

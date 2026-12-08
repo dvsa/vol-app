@@ -20,6 +20,6 @@ final class DataGovUkExportTest extends MockeryTestCase
 
         $sut = DataGovUkExport::create($params);
 
-        $this->assertEquals('unit_ReportName', $sut->getReportName());
+        $this->assertSame('unit_ReportName', $sut->getReportName());
     }
 }

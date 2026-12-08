@@ -35,12 +35,12 @@ final class ApplicationTrackingEntityTest extends EntityTester
         $mockApp = m::mock(Application::class);
 
         $actual = new Entity($mockApp)->jsonSerialize();
-        $this->assertEquals(null, $actual['application']);
+        $this->assertSame(null, $actual['application']);
     }
 
     public function testGetValueOptions(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             [
                 0 => '',
                 1 => 'Accepted',
@@ -91,36 +91,36 @@ final class ApplicationTrackingEntityTest extends EntityTester
 
         $sut->exchangeStatusArray($data);
 
-        $this->assertEquals(1, $sut->getAddressesStatus());
-        $this->assertEquals(2, $sut->getBusinessDetailsStatus());
-        $this->assertEquals(3, $sut->getBusinessTypeStatus());
-        $this->assertEquals(4, $sut->getCommunityLicencesStatus());
-        $this->assertEquals(5, $sut->getConditionsUndertakingsStatus());
-        $this->assertEquals(6, $sut->getConvictionsPenaltiesStatus());
-        $this->assertEquals(7, $sut->getDiscsStatus());
-        $this->assertEquals(8, $sut->getFinancialEvidenceStatus());
-        $this->assertEquals(9, $sut->getFinancialHistoryStatus());
-        $this->assertEquals(10, $sut->getLicenceHistoryStatus());
-        $this->assertEquals(11, $sut->getKnowledgeExperienceStatus());
-        $this->assertEquals(12, $sut->getOperatingCentresStatus());
-        $this->assertEquals(13, $sut->getPeopleStatus());
-        $this->assertEquals(14, $sut->getSafetyStatus());
-        $this->assertEquals(15, $sut->getTaxiPhvStatus());
-        $this->assertEquals(16, $sut->getTransportManagersStatus());
-        $this->assertEquals(17, $sut->getTypeOfLicenceStatus());
-        $this->assertEquals(18, $sut->getDeclarationsInternalStatus());
-        $this->assertEquals(19, $sut->getVehiclesDeclarationsStatus());
-        $this->assertEquals(20, $sut->getVehiclesPsvStatus());
-        $this->assertEquals(21, $sut->getVehiclesStatus());
-        $this->assertEquals(22, $sut->getVehiclesSizeStatus());
-        $this->assertEquals(23, $sut->getPsvOperateSmallStatus());
-        $this->assertEquals(24, $sut->getPsvOperateLargeStatus());
-        $this->assertEquals(25, $sut->getPsvSmallConditionsStatus());
-        $this->assertEquals(26, $sut->getPsvOperateNoveltyStatus());
-        $this->assertEquals(27, $sut->getPsvSmallPartWrittenStatus());
-        $this->assertEquals(28, $sut->getPsvDocumentaryEvidenceSmallStatus());
-        $this->assertEquals(29, $sut->getPsvDocumentaryEvidenceLargeStatus());
-        $this->assertEquals(30, $sut->getPsvMainOccupationUndertakingsStatus());
+        $this->assertSame(1, $sut->getAddressesStatus());
+        $this->assertSame(2, $sut->getBusinessDetailsStatus());
+        $this->assertSame(3, $sut->getBusinessTypeStatus());
+        $this->assertSame(4, $sut->getCommunityLicencesStatus());
+        $this->assertSame(5, $sut->getConditionsUndertakingsStatus());
+        $this->assertSame(6, $sut->getConvictionsPenaltiesStatus());
+        $this->assertSame(7, $sut->getDiscsStatus());
+        $this->assertSame(8, $sut->getFinancialEvidenceStatus());
+        $this->assertSame(9, $sut->getFinancialHistoryStatus());
+        $this->assertSame(10, $sut->getLicenceHistoryStatus());
+        $this->assertSame(11, $sut->getKnowledgeExperienceStatus());
+        $this->assertSame(12, $sut->getOperatingCentresStatus());
+        $this->assertSame(13, $sut->getPeopleStatus());
+        $this->assertSame(14, $sut->getSafetyStatus());
+        $this->assertSame(15, $sut->getTaxiPhvStatus());
+        $this->assertSame(16, $sut->getTransportManagersStatus());
+        $this->assertSame(17, $sut->getTypeOfLicenceStatus());
+        $this->assertSame(18, $sut->getDeclarationsInternalStatus());
+        $this->assertSame(19, $sut->getVehiclesDeclarationsStatus());
+        $this->assertSame(20, $sut->getVehiclesPsvStatus());
+        $this->assertSame(21, $sut->getVehiclesStatus());
+        $this->assertSame(22, $sut->getVehiclesSizeStatus());
+        $this->assertSame(23, $sut->getPsvOperateSmallStatus());
+        $this->assertSame(24, $sut->getPsvOperateLargeStatus());
+        $this->assertSame(25, $sut->getPsvSmallConditionsStatus());
+        $this->assertSame(26, $sut->getPsvOperateNoveltyStatus());
+        $this->assertSame(27, $sut->getPsvSmallPartWrittenStatus());
+        $this->assertSame(28, $sut->getPsvDocumentaryEvidenceSmallStatus());
+        $this->assertSame(29, $sut->getPsvDocumentaryEvidenceLargeStatus());
+        $this->assertSame(30, $sut->getPsvMainOccupationUndertakingsStatus());
     }
 
     public function testIsValidEmpty(): void

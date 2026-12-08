@@ -24,7 +24,7 @@ final class StandardAndCabotageTest extends MockeryTestCase
             'value' => $value
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $cabotageOnly->getRepresentation()
         );

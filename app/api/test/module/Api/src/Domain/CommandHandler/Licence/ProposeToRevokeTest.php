@@ -144,7 +144,7 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Propose to revoke successfully processed']
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 
     public function testHandleCommandWithEmails(): void
@@ -266,7 +266,7 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Propose to revoke successfully processed']
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 
     public function testHandleCommandNoEmails(): void
@@ -366,7 +366,7 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
                 'Propose to revoke successfully processed'
             ]
         ];
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 
     public function testHandleCommandUnregisteredUser(): void
@@ -471,6 +471,6 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Propose to revoke successfully processed']
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 }

@@ -51,7 +51,7 @@ final class PsvVehiclesVehicleTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, PsvVehiclesVehicle::mapFromResult($data));
+        $this->assertSame($expected, PsvVehiclesVehicle::mapFromResult($data));
     }
 
     public function testMapFromForm(): void

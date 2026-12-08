@@ -217,14 +217,14 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->mapRefData(TransactionEntity::TYPE_REVERSAL), $savedTransaction->getType());
         $this->assertSame($this->mapRefData(TransactionEntity::STATUS_COMPLETE), $savedTransaction->getStatus());
-        $this->assertEquals('reversal reason', $savedTransaction->getComment());
+        $this->assertSame('reversal reason', $savedTransaction->getComment());
         $this->assertEquals($now, $savedTransaction->getCompletedDate());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('REFUND_REF_1', $savedTransaction->getReference());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('REFUND_REF_1', $savedTransaction->getReference());
 
         // assert data copied from original transaction
         $this->assertSame($this->mapRefData($paymentMethod), $savedTransaction->getPaymentMethod());

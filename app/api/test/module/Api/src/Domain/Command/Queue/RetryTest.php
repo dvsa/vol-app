@@ -26,9 +26,9 @@ final class RetryTest extends \PHPUnit\Framework\TestCase
         $command = Retry::create(['item' => $item, 'retryAfter' => 60, 'lastError' => 'last error']);
 
         $this->assertSame($item, $command->getItem());
-        $this->assertEquals(60, $command->getRetryAfter());
-        $this->assertEquals('last error', $command->getLastError());
-        $this->assertEquals(
+        $this->assertSame(60, $command->getRetryAfter());
+        $this->assertSame('last error', $command->getLastError());
+        $this->assertSame(
             ['item' => $item, 'retryAfter' => 60, 'lastError' => 'last error'],
             $command->getArrayCopy()
         );

@@ -50,7 +50,7 @@ final class SystemInfoMessageLinkTest extends TestCase
             )
             ->andReturn(self::EXPECT_URL);
 
-        $this->assertEquals($expect, $this->sut->format($data, []));
+        $this->assertSame($expect, $this->sut->format($data, []));
     }
 
     /**

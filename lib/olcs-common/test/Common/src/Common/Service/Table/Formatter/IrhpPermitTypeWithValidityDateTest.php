@@ -37,7 +37,7 @@ final class IrhpPermitTypeWithValidityDateTest extends MockeryTestCase
                 static fn($key) => '_TRNSLT_' . $key
             );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->sut->format($row, $column)
         );

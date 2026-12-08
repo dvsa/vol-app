@@ -36,13 +36,13 @@ final class ToggleServiceTest extends \PHPUnit\Framework\TestCase
             new ToggleManager($collection)
         );
 
-        $this->assertEquals(false, $sut->isEnabled('toggle1'));
-        $this->assertEquals(true, $sut->isEnabled('toggle2'));
+        $this->assertSame(false, $sut->isEnabled('toggle1'));
+        $this->assertSame(true, $sut->isEnabled('toggle2'));
 
         $sut->enable('toggle1');
         $sut->disable('toggle2');
 
-        $this->assertEquals(true, $sut->isEnabled('toggle1'));
-        $this->assertEquals(false, $sut->isEnabled('toggle2'));
+        $this->assertSame(true, $sut->isEnabled('toggle1'));
+        $this->assertSame(false, $sut->isEnabled('toggle2'));
     }
 }

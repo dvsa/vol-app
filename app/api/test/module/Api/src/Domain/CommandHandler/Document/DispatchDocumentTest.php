@@ -145,7 +145,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandEnforcePrintNoEmail(): void
@@ -195,7 +195,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandEmailAndEnforcePrint(): void
@@ -254,7 +254,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandPrint(): void
@@ -302,7 +302,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandPrintWelsh(): void
@@ -359,7 +359,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     private function expectQueueSms(): void

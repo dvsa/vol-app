@@ -230,7 +230,7 @@ final class FormCollectionTest extends MockeryTestCase
     {
         $viewHelper = $this->prepareViewHelper();
 
-        $this->assertEquals('', $viewHelper(new FileUploadList('files'), true));
+        $this->assertSame('', $viewHelper(new FileUploadList('files'), true));
     }
 
     public function testRenderForFileUploadListElement(): void
@@ -262,7 +262,7 @@ final class FormCollectionTest extends MockeryTestCase
 
         $actual = $viewHelper($this->element, true);
 
-        $this->assertEquals('<div class="help__text">' .
+        $this->assertSame('<div class="help__text">' .
         '<h3 class="file__heading">_TRANSL_common.file-upload.table.col.FileName</h3>' .
         '<ul name="files" title="unit_attr1" data-group="files">' .
         '<p class="hint">_TRANSL_@unit_hint@</p>' .

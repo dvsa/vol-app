@@ -28,7 +28,7 @@ final class LicencePartnersTest extends MockeryTestCase
         $bookmark = new LicencePartners();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -107,7 +107,7 @@ final class LicencePartnersTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header|row1|row2|emptyrow|';
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );

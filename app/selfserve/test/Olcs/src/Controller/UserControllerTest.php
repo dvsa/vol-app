@@ -277,7 +277,7 @@ final class UserControllerTest extends MockeryTestCase
 
         $this->mockFormHelper->expects('createFormWithRequest')->with('User', $this->mockRequest)->andReturn($this->mockForm);
 
-        $this->assertEquals('EXPECT', $this->sut->editAction());
+        $this->assertSame('EXPECT', $this->sut->editAction());
     }
 
     public function testAddAction(): void
@@ -320,7 +320,7 @@ final class UserControllerTest extends MockeryTestCase
 
         $this->mockFormHelper->expects('createFormWithRequest')->with('User', $this->mockRequest)->andReturn($this->mockForm);
 
-        $this->assertEquals('EXPECT', $this->sut->addAction());
+        $this->assertSame('EXPECT', $this->sut->addAction());
     }
 
     public function testDeleteActionCheckHimself(): void
@@ -338,7 +338,7 @@ final class UserControllerTest extends MockeryTestCase
 
         $this->sut->shouldReceive('getCurrentUser')->withNoArgs()->once()->andReturn(['id' => $userId]);
 
-        $this->assertEquals('EXPECT', $this->sut->deleteAction());
+        $this->assertSame('EXPECT', $this->sut->deleteAction());
     }
 
     public function testSaveExistingRecordLocksNameFields(): void
@@ -457,6 +457,6 @@ final class UserControllerTest extends MockeryTestCase
             ->with('User', $this->mockRequest)
             ->andReturn($this->mockForm);
 
-        $this->assertEquals('EXPECT', $this->sut->editAction());
+        $this->assertSame('EXPECT', $this->sut->editAction());
     }
 }

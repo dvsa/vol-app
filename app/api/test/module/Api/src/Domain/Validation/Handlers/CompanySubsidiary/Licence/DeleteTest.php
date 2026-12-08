@@ -61,7 +61,7 @@ final class DeleteTest extends AbstractHandlerTestCase
 
         $this->setIsValid('canAccessLicence', [222], false);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     public function testIsValidWithContextNoOwnership(): void
@@ -79,7 +79,7 @@ final class DeleteTest extends AbstractHandlerTestCase
         $this->setIsValid('canAccessCompanySubsidiary', [111], false);
         $this->setIsValid('canAccessLicence', [222], true);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     public function testIsValidWithContextAndOwnership(): void
@@ -103,7 +103,7 @@ final class DeleteTest extends AbstractHandlerTestCase
         $this->setIsValid('canAccessCompanySubsidiary', [111], true);
         $this->setIsValid('canAccessLicence', [222], true);
 
-        $this->assertEquals(true, $this->sut->isValid($dto));
+        $this->assertSame(true, $this->sut->isValid($dto));
     }
 
     public function testIsValidWithContextAndOwnershipWithoutMatching(): void
@@ -129,7 +129,7 @@ final class DeleteTest extends AbstractHandlerTestCase
         $this->setIsValid('canAccessCompanySubsidiary', [111], true);
         $this->setIsValid('canAccessLicence', [222], true);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     public function getLicenceFromLicence(): mixed

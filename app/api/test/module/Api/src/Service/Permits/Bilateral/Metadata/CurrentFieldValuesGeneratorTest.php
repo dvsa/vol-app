@@ -51,7 +51,7 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($permitUsageSelection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->currentFieldValuesGenerator->generate($this->irhpPermitStock, $this->irhpPermitApplication)
         );
@@ -108,7 +108,7 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->currentFieldValuesGenerator->generate($this->irhpPermitStock, null)
         );
@@ -133,7 +133,7 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->currentFieldValuesGenerator->generate($this->irhpPermitStock, $this->irhpPermitApplication)
         );

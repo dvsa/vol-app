@@ -83,9 +83,9 @@ final class CopyApplicationDataToLicenceTest extends AbstractCommandHandlerTestC
         $dom = $now->format('j');
         $expiry = new DateTime('+5 years -' . $dom . ' days');
 
-        $this->assertEquals($now->format('Y-m-d'), $licence->getInForceDate()->format('Y-m-d'));
-        $this->assertEquals($review->format('Y-m-d'), $licence->getReviewDate()->format('Y-m-d'));
-        $this->assertEquals($expiry->format('Y-m-d'), $licence->getExpiryDate()->format('Y-m-d'));
-        $this->assertEquals($expiry->format('Y-m-d'), $licence->getFeeDate()->format('Y-m-d'));
+        $this->assertSame($now->format('Y-m-d'), $licence->getInForceDate()->format('Y-m-d'));
+        $this->assertSame($review->format('Y-m-d'), $licence->getReviewDate()->format('Y-m-d'));
+        $this->assertSame($expiry->format('Y-m-d'), $licence->getExpiryDate()->format('Y-m-d'));
+        $this->assertSame($expiry->format('Y-m-d'), $licence->getFeeDate()->format('Y-m-d'));
     }
 }

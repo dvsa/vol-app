@@ -46,7 +46,7 @@ final class CaseworkerPhoneTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('0113 111 2222', $bookmark->render());
+        $this->assertSame('0113 111 2222', $bookmark->render());
     }
 
     /**
@@ -69,7 +69,7 @@ final class CaseworkerPhoneTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('0113 999 8888', $bookmark->render());
+        $this->assertSame('0113 999 8888', $bookmark->render());
     }
 
     /**

@@ -92,12 +92,12 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
             ->with($this->applicationCountryIds, $this->ranges)
             ->andReturn($matchingRanges);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range2,
             $this->rangesProvider->selectRange($this->result, $this->ranges, $this->applicationCountryIds)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - more than one range found with most matching countries:',
                 '      - range with id 47 and countries RU, IT',
@@ -121,12 +121,12 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
             ->with($this->result, $matchingRanges)
             ->andReturn($this->range1);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range1,
             $this->rangesProvider->selectRange($this->result, $this->ranges, $this->applicationCountryIds)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - more than one range found with most matching countries:',
                 '      - range with id 47 and countries RU, IT',

@@ -76,14 +76,14 @@ final class TaskSearchViewTest extends \PHPUnit\Framework\TestCase
         // test all teh getters
         foreach ($this->testData as $property => $value) {
             $getter = 'get' . ucfirst((string) $property);
-            $this->assertEquals($value, $this->entity->$getter());
+            $this->assertSame($value, $this->entity->$getter());
         }
     }
 
     public function testDefaultValues(): void
     {
         $entity = new TaskSearchView();
-        $this->assertEquals(0, $entity->getIsClosed());
-        $this->assertEquals(0, $entity->getUrgent());
+        $this->assertSame(0, $entity->getIsClosed());
+        $this->assertSame(0, $entity->getUrgent());
     }
 }

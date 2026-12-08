@@ -25,7 +25,7 @@ final class EcmtCandidatePermitSelectionValidatorTest extends MockeryTestCase
             'candidate-789' => $thirdValue,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             EcmtCandidatePermitSelectionValidator::validate('notused', $context)
         );

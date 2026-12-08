@@ -43,7 +43,7 @@ final class NavigationParentPageTest extends MockeryTestCase
         $sut = new NavigationParentPage()
             ->setView($this->mockView);
 
-        $this->assertEquals($expect, $sut->__invoke());
+        $this->assertSame($expect, $sut->__invoke());
     }
 
     /**

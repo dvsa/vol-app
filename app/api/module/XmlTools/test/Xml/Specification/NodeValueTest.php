@@ -22,6 +22,6 @@ class NodeValueTest extends \PHPUnit\Framework\TestCase
 
         $result = $nodeValue->apply($element);
 
-        $this->assertEquals(['testprop' => 'hello'], $result);
+        $this->assertSame(['testprop' => 'hello'], $result);
     }
 }

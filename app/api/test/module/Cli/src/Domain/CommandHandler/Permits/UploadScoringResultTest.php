@@ -60,7 +60,7 @@ final class UploadScoringResultTest extends AbstractCommandHandlerTestCase
 
         $expectedMessages = ['Scoring results file successfully uploaded'];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );
@@ -95,7 +95,7 @@ final class UploadScoringResultTest extends AbstractCommandHandlerTestCase
             'Scoring results file successfully uploaded'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );

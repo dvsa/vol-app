@@ -54,7 +54,7 @@ final class RangeSubsetGeneratorTest extends MockeryTestCase
 
         $rangeSubsetGenerator = new RangeSubsetGenerator();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRanges,
             $rangeSubsetGenerator->generate($irhpCandidatePermit, $ranges)
         );

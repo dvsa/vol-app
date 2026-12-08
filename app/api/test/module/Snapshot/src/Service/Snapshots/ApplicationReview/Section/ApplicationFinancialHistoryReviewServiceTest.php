@@ -51,7 +51,7 @@ final class ApplicationFinancialHistoryReviewServiceTest extends MockeryTestCase
                 fn($string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

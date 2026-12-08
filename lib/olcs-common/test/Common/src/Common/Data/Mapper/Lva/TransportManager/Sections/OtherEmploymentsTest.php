@@ -34,7 +34,7 @@ final class OtherEmploymentsTest extends MockeryTestCase
         );
 
         $this->assertInstanceOf(OtherEmployment::class, $actual);
-        $this->assertEquals(['lva-tmverify-details-checkanswer-employments' => 'None Added'], $actual->sectionSerialize());
+        $this->assertSame(['lva-tmverify-details-checkanswer-employments' => 'None Added'], $actual->sectionSerialize());
     }
 
     public function testObjectPopulatedWithEmployment(): void
@@ -73,6 +73,6 @@ final class OtherEmploymentsTest extends MockeryTestCase
         );
 
         $this->assertInstanceOf(OtherEmployment::class, $actual);
-        $this->assertEquals(['lva-tmverify-details-checkanswer-employments' => '__TEST____TEST____TEST____TEST__'], $actual->sectionSerialize());
+        $this->assertSame(['lva-tmverify-details-checkanswer-employments' => '__TEST____TEST____TEST____TEST__'], $actual->sectionSerialize());
     }
 }

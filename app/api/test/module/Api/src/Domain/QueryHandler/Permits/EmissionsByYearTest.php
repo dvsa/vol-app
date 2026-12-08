@@ -63,7 +63,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(true);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'yearEmissions' => [3000 => ['euro5' => true, 'euro6' => true]],
             ],
@@ -82,7 +82,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'yearEmissions' => []
             ],
@@ -115,7 +115,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             )
             ->andReturn([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'yearEmissions' => [],
             ],

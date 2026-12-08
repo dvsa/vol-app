@@ -236,7 +236,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             'messages' => ['Licence record updated']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandIsCallable')]
@@ -310,7 +310,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             'messages' => ['Licence record updated']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertSame($this->references[EnforcementArea::class]['A111'], $licence->getEnforcementArea());
     }
 

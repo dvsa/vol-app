@@ -57,12 +57,12 @@ final class TypeBasedPermitTypeConfigProviderTest extends MockeryTestCase
     ): void {
         $permitTypeConfig = $this->typeBasedPermitTypeConfigProvider->getPermitTypeConfig($irhpPermitTypeId, $excludedRestrictedCountryIds);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRestrictedCountriesQuestionKey,
             $permitTypeConfig->getRestrictedCountriesQuestionKey()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRestrictedCountryIds,
             $permitTypeConfig->getRestrictedCountryIds()
         );

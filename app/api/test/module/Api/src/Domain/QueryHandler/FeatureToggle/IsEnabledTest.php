@@ -43,7 +43,7 @@ final class IsEnabledTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(true);
 
-        $this->assertEquals(true, $this->sut->handleQuery($this->qry)['isEnabled']);
+        $this->assertSame(true, $this->sut->handleQuery($this->qry)['isEnabled']);
     }
 
     public function testHandleCommandWithLastOneDisabled(): void
@@ -60,7 +60,7 @@ final class IsEnabledTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(false);
 
-        $this->assertEquals(false, $this->sut->handleQuery($this->qry)['isEnabled']);
+        $this->assertSame(false, $this->sut->handleQuery($this->qry)['isEnabled']);
     }
 
     public function testHandleCommandWithFirstDisabled(): void
@@ -76,6 +76,6 @@ final class IsEnabledTest extends QueryHandlerTestCase
             ->with('toggle2')
             ->never();
 
-        $this->assertEquals(false, $this->sut->handleQuery($this->qry)['isEnabled']);
+        $this->assertSame(false, $this->sut->handleQuery($this->qry)['isEnabled']);
     }
 }

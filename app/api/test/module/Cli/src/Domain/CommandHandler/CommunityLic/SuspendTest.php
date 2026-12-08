@@ -71,6 +71,6 @@ final class SuspendTest extends AbstractCommandHandlerTestCase
                 'Community licence 1 suspended'
             ]
         ];
-        $this->assertEquals($expected, $response->toArray());
+        $this->assertSame($expected, $response->toArray());
     }
 }

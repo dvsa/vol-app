@@ -97,7 +97,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryWithTa(): void
@@ -166,6 +166,6 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

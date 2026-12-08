@@ -32,7 +32,7 @@ final class PrintJobTest extends AbstractConsumerTestCase
         $item->setEntityId($entityId);
         $item->setOptions(json_encode($options));
 
-        $this->assertEquals($expected, $this->sut->getCommandData($item));
+        $this->assertSame($expected, $this->sut->getCommandData($item));
     }
 
     public static function dpGetCommandData(): \Iterator
@@ -127,7 +127,7 @@ final class PrintJobTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Requeued message: 99 ' . $options . ' for retry in ' . $retryAfter . ' ' . $message,
             $result
         );

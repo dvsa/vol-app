@@ -139,6 +139,6 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
             'All lines processed'
         ];
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

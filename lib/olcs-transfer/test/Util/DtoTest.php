@@ -59,8 +59,8 @@ final class DtoTest extends MockeryTestCase
         // Test the CommandContainer
         $this->assertInstanceOf(InputFilterInterface::class, $command->getInputFilter());
         $this->assertSame($dto, $command->getDto());
-        $this->assertEquals('test/route', $command->getRouteName());
-        $this->assertEquals('POST', $command->getMethod());
+        $this->assertSame('test/route', $command->getRouteName());
+        $this->assertSame('POST', $command->getMethod());
 
         try {
             $command->getMessages();
@@ -93,7 +93,7 @@ final class DtoTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expectedMessages, $messages);
+        $this->assertSame($expectedMessages, $messages);
     }
 
     public function testCommandWithData(): void

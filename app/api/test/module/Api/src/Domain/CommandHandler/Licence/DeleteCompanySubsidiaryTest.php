@@ -108,7 +108,7 @@ final class DeleteCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
                     'Unit delete result',
                 ],
             ];
-            $this->assertEquals($expected, $actual->toArray());
+            $this->assertSame($expected, $actual->toArray());
         }
     }
 

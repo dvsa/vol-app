@@ -41,7 +41,7 @@ final class LetterAppendixTest extends AbstractListDataServiceTestCase
             8 => 'Fee schedule (Pdf)',
         ];
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     public function testFormatDataFallsBackToTopLevelThenId(): void
@@ -58,6 +58,6 @@ final class LetterAppendixTest extends AbstractListDataServiceTestCase
             2 => 'Appendix #2',
         ];
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 }

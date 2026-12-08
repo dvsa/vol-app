@@ -102,7 +102,7 @@ final class BulkReprintTest extends AbstractCommandHandlerTestCase
             'Processing completed successfully',
         ];
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 
     public function testFailOnTooManyRows(): void
@@ -130,7 +130,7 @@ final class BulkReprintTest extends AbstractCommandHandlerTestCase
             'Line count of 5001 exceeds permitted maximum of 5000 - file not processed'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );

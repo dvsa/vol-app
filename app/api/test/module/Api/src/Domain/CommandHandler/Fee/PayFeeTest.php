@@ -95,7 +95,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIrhpApplicationWithSideEffect(): void
@@ -138,7 +138,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'messages' => [0 => 'message']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIrhpIssueNoSideEffect(): void
@@ -177,7 +177,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIrhpIssueWithSideEffect(): void
@@ -223,7 +223,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'messages' => [0 => 'message']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutApplication(): void
@@ -249,7 +249,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithVariation(): void
@@ -280,7 +280,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithUnGrantedApplication(): void
@@ -312,7 +312,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithOutstandingApplicationFees(): void
@@ -349,7 +349,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutOutstandingApplicationFees(): void
@@ -392,7 +392,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandContinuationNoContinuationDetail(): void
@@ -420,7 +420,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'id' => [],
             'messages' => []
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function licenceStatusNotAllowed(): \Iterator
@@ -466,7 +466,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'id' => [],
             'messages' => []
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutOutstandingApplicationFeesWithGrantIntWithoutInterimStatus(): void
@@ -510,7 +510,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function licenceStatusAllowed(): \Iterator
@@ -552,7 +552,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'id' => [],
             'messages' => []
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('licenceStatusAllowed')]
@@ -595,7 +595,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             'flags' => [ContinuationDetailEntity::RESULT_LICENCE_CONTINUED => true]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutOutstandingApplicationFeesWithGrantInt(): void
@@ -640,7 +640,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithVariationAndInterimInForce(): void
@@ -688,7 +688,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandCancelApplicationTasks(): void
@@ -746,7 +746,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFeeTask(): void
@@ -783,7 +783,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithGrantInterimFee(): void
@@ -834,6 +834,6 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

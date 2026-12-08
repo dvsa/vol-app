@@ -123,7 +123,7 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         );
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Cleared IRHP applications for licence 52'],
             $result->getMessages()
         );

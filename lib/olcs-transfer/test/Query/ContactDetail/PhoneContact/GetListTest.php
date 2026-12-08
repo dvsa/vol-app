@@ -15,6 +15,6 @@ final class GetListTest extends MockeryTestCase
     {
         $sut = GetList::create(['contactDetailsId' => 9999]);
 
-        $this->assertEquals(9999, $sut->getContactDetailsId());
+        $this->assertSame(9999, $sut->getContactDetailsId());
     }
 }

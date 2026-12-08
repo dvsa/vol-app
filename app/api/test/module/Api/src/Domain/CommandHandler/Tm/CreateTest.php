@@ -193,11 +193,11 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['transportManager']);
-        $this->assertEquals(1, $res['id']['workAddress']);
-        $this->assertEquals(2, $res['id']['workContactDetails']);
-        $this->assertEquals(3, $res['id']['homeAddress']);
-        $this->assertEquals(4, $res['id']['homeContactDetails']);
+        $this->assertSame(111, $res['id']['transportManager']);
+        $this->assertSame(1, $res['id']['workAddress']);
+        $this->assertSame(2, $res['id']['workContactDetails']);
+        $this->assertSame(3, $res['id']['homeAddress']);
+        $this->assertSame(4, $res['id']['homeContactDetails']);
     }
 
     protected function mockAuthService(): void

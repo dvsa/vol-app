@@ -92,14 +92,14 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $this->sut->shouldReceive('handleQuery')->twice()
             ->andReturnUsing(function ($command) use ($stockId, $scoringResults) {
                 if ($command instanceof CheckRunScoringPrerequisites) {
-                    $this->assertEquals($stockId, $command->getId());
+                    $this->assertSame($stockId, $command->getId());
 
                     return [
                         'result' => true,
                         'message' => 'Prerequisites ok'
                     ];
                 } elseif ($command instanceof GetScoredPermitList) {
-                    $this->assertEquals($stockId, $command->getStockId());
+                    $this->assertSame($stockId, $command->getStockId());
 
                     return $scoringResults;
                 } else {
@@ -201,7 +201,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'InitialiseScope output',
                 'MarkSuccessfulSector output',
@@ -259,7 +259,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Prerequisite failed: Run scoring is not permitted when stock status is \'Stock accept pending\''],
             $result->getMessages()
         );
@@ -294,7 +294,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnUsing(function ($command) use ($stockId) {
                 $this->assertInstanceOf(CheckRunScoringPrerequisites::class, $command);
-                $this->assertEquals($stockId, $command->getId());
+                $this->assertSame($stockId, $command->getId());
 
                 return [
                     'result' => false,
@@ -318,7 +318,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Prerequisite failed: Failure message from CheckRunScoringPrerequisites'],
             $result->getMessages()
         );
@@ -367,14 +367,14 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $this->sut->shouldReceive('handleQuery')->twice()
             ->andReturnUsing(function ($command) use ($stockId, $scoringResults) {
                 if ($command instanceof CheckRunScoringPrerequisites) {
-                    $this->assertEquals($stockId, $command->getId());
+                    $this->assertSame($stockId, $command->getId());
 
                     return [
                         'result' => true,
                         'message' => 'Prerequisites ok'
                     ];
                 } elseif ($command instanceof GetScoredPermitList) {
-                    $this->assertEquals($stockId, $command->getStockId());
+                    $this->assertSame($stockId, $command->getStockId());
 
                     return $scoringResults;
                 } else {
@@ -483,7 +483,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'InitialiseScope output',
                 'MarkSuccessfulSector output',
@@ -541,14 +541,14 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $this->sut->shouldReceive('handleQuery')->twice()
             ->andReturnUsing(function ($command) use ($stockId, $scoringResults) {
                 if ($command instanceof CheckRunScoringPrerequisites) {
-                    $this->assertEquals($stockId, $command->getId());
+                    $this->assertSame($stockId, $command->getId());
 
                     return [
                         'result' => true,
                         'message' => 'Prerequisites ok'
                     ];
                 } elseif ($command instanceof GetScoredPermitList) {
-                    $this->assertEquals($stockId, $command->getStockId());
+                    $this->assertSame($stockId, $command->getStockId());
 
                     return $scoringResults;
                 } else {
@@ -648,7 +648,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'InitialiseScope output',
                 'MarkSuccessfulSector output',

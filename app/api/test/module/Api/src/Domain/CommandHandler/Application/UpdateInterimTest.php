@@ -471,19 +471,19 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('Y', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('Y', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertSame($application, $lv2->getInterimApplication());
 
-        $this->assertEquals('Foo', $application->getInterimReason());
+        $this->assertSame('Foo', $application->getInterimReason());
         $this->assertSame('2015-01-01', $application->getInterimStart()->format('Y-m-d'));
         $this->assertSame('2015-01-01', $application->getInterimEnd()->format('Y-m-d'));
-        $this->assertEquals(10, $application->getInterimAuthHgvVehicles());
-        $this->assertEquals(11, $application->getInterimAuthLgvVehicles());
-        $this->assertEquals(12, $application->getInterimAuthTrailers());
+        $this->assertSame(10, $application->getInterimAuthHgvVehicles());
+        $this->assertSame(11, $application->getInterimAuthLgvVehicles());
+        $this->assertSame(12, $application->getInterimAuthTrailers());
     }
 
     public function testHandleCommandRequestedNo(): void
@@ -587,10 +587,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('N', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('N', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertNull($lv2->getInterimApplication());
 
@@ -633,7 +633,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[ApplicationEntity::INTERIM_STATUS_REQUESTED],
@@ -751,10 +751,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('Y', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('Y', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertSame($application, $lv2->getInterimApplication());
 
@@ -856,10 +856,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('N', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('N', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertNull($lv2->getInterimApplication());
 
@@ -962,10 +962,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('N', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('N', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertNull($lv2->getInterimApplication());
 
@@ -1051,7 +1051,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $this->repoMap['GoodsDisc']->expects('save')
             ->andReturnUsing(
                 function (GoodsDisc $gd1) use ($lv2) {
-                    $this->assertEquals('Y', $gd1->getIsInterim());
+                    $this->assertSame('Y', $gd1->getIsInterim());
                     $this->assertSame($lv2, $gd1->getLicenceVehicle());
                 }
             );
@@ -1065,10 +1065,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('Y', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('Y', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertSame($application, $lv2->getInterimApplication());
 
@@ -1155,7 +1155,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[ApplicationEntity::INTERIM_STATUS_INFORCE],
@@ -1194,7 +1194,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[ApplicationEntity::INTERIM_STATUS_INFORCE],
@@ -1338,7 +1338,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $expected = [
             'reason' => $commandData['reason'],
@@ -1404,7 +1404,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $expected = [
             'reason' => $currentData['reason'],
@@ -1420,7 +1420,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             'status' => $application->getInterimStatus()
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $actual
         );

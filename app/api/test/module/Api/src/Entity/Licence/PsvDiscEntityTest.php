@@ -33,7 +33,7 @@ final class PsvDiscEntityTest extends EntityTester
         $psvDisc->cease();
         $this->assertInstanceOf('DateTime', $psvDisc->getCeasedDate());
 
-        $this->assertEquals(date('Y-m-d'), $psvDisc->getCeasedDate()->format('Y-m-d'));
+        $this->assertSame(date('Y-m-d'), $psvDisc->getCeasedDate()->format('Y-m-d'));
     }
 
     public function testGetRelatedOrganisation(): void

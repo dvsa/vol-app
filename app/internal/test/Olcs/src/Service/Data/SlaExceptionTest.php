@@ -63,8 +63,8 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(function ($dto) {
-                $this->assertEquals('slaDescription', $dto->getSort());
-                $this->assertEquals('ASC', $dto->getOrder());
+                $this->assertSame('slaDescription', $dto->getSort());
+                $this->assertSame('ASC', $dto->getOrder());
                 return $this->query;
             });
 
@@ -81,7 +81,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchListData();
 
-        $this->assertEquals($this->sampleData, $result);
+        $this->assertSame($this->sampleData, $result);
     }
 
     public function testFetchListDataWithCaching(): void
@@ -111,8 +111,8 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
         // Second call should use cached data (no additional expectations needed)
         $result2 = $this->sut->fetchListData();
 
-        $this->assertEquals($this->sampleData, $result1);
-        $this->assertEquals($this->sampleData, $result2);
+        $this->assertSame($this->sampleData, $result1);
+        $this->assertSame($this->sampleData, $result2);
     }
 
     public function testFetchListDataApiFailure(): void
@@ -156,7 +156,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->formatDataForGroups($this->sampleData);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testFetchListOptionsWithGroups(): void
@@ -196,7 +196,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchListOptions(null, true);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testFetchListOptionsWithoutGroups(): void
@@ -226,7 +226,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchListOptions(null, false);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testFetchListOptionsEmpty(): void
@@ -250,7 +250,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchListOptions();
 
-        $this->assertEquals([], $result);
+        $this->assertSame([], $result);
     }
 
     public function testFormatData(): void
@@ -263,6 +263,6 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->formatData($this->sampleData);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

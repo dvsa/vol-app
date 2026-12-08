@@ -79,11 +79,11 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
             ->with(
                 m::on(
                     function ($query) use ($licenceId) {
-                        $this->assertEquals($licenceId, $query->getLicence());
-                        $this->assertEquals(1, $query->getPage());
-                        $this->assertEquals(10, $query->getLimit());
-                        $this->assertEquals('id', $query->getSort());
-                        $this->assertEquals('ASC', $query->getOrder());
+                        $this->assertSame($licenceId, $query->getLicence());
+                        $this->assertSame(1, $query->getPage());
+                        $this->assertSame(10, $query->getLimit());
+                        $this->assertSame('id', $query->getSort());
+                        $this->assertSame('ASC', $query->getOrder());
                         return true;
                     }
                 ),
@@ -120,6 +120,6 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

@@ -54,7 +54,7 @@ final class NysiisRestClientTest extends MockeryTestCase
         $restClient->shouldReceive('send')->withNoArgs()->once()->andReturn($restResponse);
 
         $sut = new NysiisRestClient($restClient);
-        $this->assertEquals($returnedArray, $sut->makeRequest($volFirstName, $volFamilyName));
+        $this->assertSame($returnedArray, $sut->makeRequest($volFirstName, $volFamilyName));
     }
 
     /**

@@ -23,7 +23,7 @@ final class ResetVariationTest extends TestCase
         ];
 
         $command = ResetVariation::create($data);
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($confirm, $command->getConfirm());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($confirm, $command->getConfirm());
     }
 }

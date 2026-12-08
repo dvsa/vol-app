@@ -71,7 +71,7 @@ final class CandidatePermitsGrantabilityCheckerTest extends MockeryTestCase
             $candidatePermitsAvailableCountCalculator
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $candidatePermitsGrantabilityChecker->isGrantable($irhpApplication)
         );

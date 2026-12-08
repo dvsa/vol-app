@@ -81,7 +81,7 @@ final class UpdateDocumentLinksTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->references[Entity\Application\Application::class][123], $document->getApplication());
     }

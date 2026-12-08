@@ -104,7 +104,7 @@ final class CountryGeneratorTest extends MockeryTestCase
             'periods' => $this->periodArray
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->countryGenerator->generate($this->country, $this->irhpApplication)
         );
@@ -135,7 +135,7 @@ final class CountryGeneratorTest extends MockeryTestCase
             'periods' => $this->periodArray
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->countryGenerator->generate($this->country, $this->irhpApplication)
         );

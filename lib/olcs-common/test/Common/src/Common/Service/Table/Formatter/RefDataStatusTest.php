@@ -79,6 +79,6 @@ final class RefDataStatusTest extends MockeryTestCase
             ->expects('translate')->with('start description')
             ->andReturn($description);
 
-        $this->assertEquals($outputStatus, $this->sut->format($data, $column));
+        $this->assertSame($outputStatus, $this->sut->format($data, $column));
     }
 }

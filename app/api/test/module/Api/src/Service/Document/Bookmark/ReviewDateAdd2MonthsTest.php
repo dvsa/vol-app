@@ -30,7 +30,7 @@ final class ReviewDateAdd2MonthsTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -45,7 +45,7 @@ final class ReviewDateAdd2MonthsTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '29/02/2016',
             $bookmark->render()
         );

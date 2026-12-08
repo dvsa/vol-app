@@ -35,11 +35,11 @@ final class QueueEntityTest extends EntityTester
     {
         $sut = $this->instantiate($this->entityClass);
 
-        $this->assertEquals(0, $sut->getAttempts());
+        $this->assertSame(0, $sut->getAttempts());
         $sut->incrementAttempts();
-        $this->assertEquals(1, $sut->getAttempts());
+        $this->assertSame(1, $sut->getAttempts());
         $sut->incrementAttempts();
-        $this->assertEquals(2, $sut->getAttempts());
+        $this->assertSame(2, $sut->getAttempts());
     }
 
     public function testValidateQueue(): void

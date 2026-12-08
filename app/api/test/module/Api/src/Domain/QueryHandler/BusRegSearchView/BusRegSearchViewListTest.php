@@ -120,7 +120,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
         $this->assertNotEmpty($query->getOrganisationId());
         $this->assertEmpty($query->getLocalAuthorityId());
         $expectedData = $data;
@@ -183,7 +183,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
         $this->assertNotEmpty($query->getLocalAuthorityId());
         $this->assertEmpty($query->getOrganisationId());
         $expectedData = $data;
@@ -245,10 +245,10 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
         $expectedData = $data;
         $expectedData['sortWhitelist'] = [];
-        $this->assertEquals($expectedData, $query->getArrayCopy());
+        $this->assertSame($expectedData, $query->getArrayCopy());
         $this->assertArrayNotHasKey('localAuthorityId', $query->getArrayCopy());
     }
 }

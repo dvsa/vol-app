@@ -62,7 +62,7 @@ final class ContentHelperTest extends TestCase
 
         $contentHelper = $this->getContentHelper($mock);
 
-        $this->assertEquals('<p>SomeContent</p>', $contentHelper->renderLayout('OutputContent'));
+        $this->assertSame('<p>SomeContent</p>', $contentHelper->renderLayout('OutputContent'));
     }
 
     /**
@@ -73,7 +73,7 @@ final class ContentHelperTest extends TestCase
     {
         $contentHelper = $this->getContentHelper(null);
 
-        $this->assertEquals($expected, $contentHelper->renderAttributes($attrs));
+        $this->assertSame($expected, $contentHelper->renderAttributes($attrs));
     }
 
     /**
@@ -115,7 +115,7 @@ final class ContentHelperTest extends TestCase
     {
         $contentHelper = $this->getContentHelper(null);
 
-        $this->assertEquals($expected, $contentHelper->replaceContent($content, $vars));
+        $this->assertSame($expected, $contentHelper->replaceContent($content, $vars));
     }
 
     /**

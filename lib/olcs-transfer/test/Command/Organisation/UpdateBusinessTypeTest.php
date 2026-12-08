@@ -25,11 +25,11 @@ final class UpdateBusinessTypeTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateBusinessType::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(222, $command->getApplication());
-        $this->assertEquals(333, $command->getLicence());
-        $this->assertEquals(444, $command->getVariation());
-        $this->assertEquals(1, $command->getVersion());
-        $this->assertEquals('org_t_rc', $command->getBusinessType());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(222, $command->getApplication());
+        $this->assertSame(333, $command->getLicence());
+        $this->assertSame(444, $command->getVariation());
+        $this->assertSame(1, $command->getVersion());
+        $this->assertSame('org_t_rc', $command->getBusinessType());
     }
 }

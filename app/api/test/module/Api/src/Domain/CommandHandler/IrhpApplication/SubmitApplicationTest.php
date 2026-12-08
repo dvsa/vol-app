@@ -141,12 +141,12 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->expectedMessages,
             $result->getMessages()
         );
 
-        $this->assertEquals(self::IRHP_APPLICATION_ID, $result->getId('irhpApplication'));
+        $this->assertSame(self::IRHP_APPLICATION_ID, $result->getId('irhpApplication'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSubmissionStatuses')]
@@ -190,12 +190,12 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->expectedMessages,
             $result->getMessages()
         );
 
-        $this->assertEquals(self::IRHP_APPLICATION_ID, $result->getId('irhpApplication'));
+        $this->assertSame(self::IRHP_APPLICATION_ID, $result->getId('irhpApplication'));
     }
 
     public static function dpSubmissionStatuses(): \Iterator

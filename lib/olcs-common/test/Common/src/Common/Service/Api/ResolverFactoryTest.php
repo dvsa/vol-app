@@ -29,6 +29,6 @@ final class ResolverFactoryTest extends MockeryTestCase
         $instance = $sut->__invoke($container, Resolver::class);
 
         $this->assertInstanceOf(Resolver::class, $instance);
-        $this->assertEquals('testService', $instance->get('test'));
+        $this->assertSame('testService', $instance->get('test'));
     }
 }

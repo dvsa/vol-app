@@ -46,6 +46,6 @@ final class ApplicationtypeTest extends \PHPUnit\Framework\TestCase
         $bookmark = new Sut();
         $bookmark->setData(['licenceType' => ['description' => 'DESCRIPTION']]);
 
-        $this->assertEquals('DESCRIPTION', $bookmark->render());
+        $this->assertSame('DESCRIPTION', $bookmark->render());
     }
 }

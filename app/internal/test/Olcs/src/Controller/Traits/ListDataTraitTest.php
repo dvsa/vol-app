@@ -56,7 +56,7 @@ final class ListDataTraitTest extends MockeryTestCase
     {
         $this->mockResponse->expects('isOk')->withNoArgs()->andReturn(false);
 
-        $this->assertEquals([], $this->sut->getListDataUser());
+        $this->assertSame([], $this->sut->getListDataUser());
     }
 
     public function testGetListDataOptions(): void
@@ -76,7 +76,7 @@ final class ListDataTraitTest extends MockeryTestCase
 
         $actual = $this->sut->getListDataUser(null, ['unit_Key' => 'unit_Val']);
 
-        $this->assertEquals([
+        $this->assertSame([
             'unit_Key' => 'unit_Val',
             'unit_Id1' => 'unit_Val1',
         ], $actual);

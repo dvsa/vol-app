@@ -41,7 +41,7 @@ final class DateWithThresholdTest extends MockeryTestCase
             'date' => $dateRepresentation,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $dateWithThreshold->getRepresentation()
         );

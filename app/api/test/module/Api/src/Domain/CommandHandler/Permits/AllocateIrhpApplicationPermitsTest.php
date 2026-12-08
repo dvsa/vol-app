@@ -128,7 +128,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -190,7 +190,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -290,7 +290,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -499,7 +499,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -602,7 +602,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -666,7 +666,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );

@@ -34,6 +34,6 @@ final class ExpireTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand(ExpireBusCmd::create([]));
 
         $messages = [0 => $numExpired . ' registrations have been expired'];
-        $this->assertEquals($messages, $result->getMessages());
+        $this->assertSame($messages, $result->getMessages());
     }
 }

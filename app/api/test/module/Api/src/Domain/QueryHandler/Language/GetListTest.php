@@ -29,6 +29,6 @@ final class GetListTest extends QueryHandlerTestCase
             'languages' => LanguageEntity::SUPPORTED_LANGUAGES
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

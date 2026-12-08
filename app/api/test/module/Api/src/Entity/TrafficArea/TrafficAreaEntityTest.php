@@ -142,7 +142,7 @@ final class TrafficAreaEntityTest extends EntityTester
         $recipientCollection = new ArrayCollection($recipientArray);
         $entity->setRecipients($recipientCollection);
 
-        $this->assertEquals($expectedRecipients, $entity->getPublicationRecipients($isPolice, $pubType));
+        $this->assertSame($expectedRecipients, $entity->getPublicationRecipients($isPolice, $pubType));
     }
 
     /**

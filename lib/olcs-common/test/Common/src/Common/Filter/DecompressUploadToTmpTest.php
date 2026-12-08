@@ -45,6 +45,6 @@ final class DecompressUploadToTmpTest extends MockeryTestCase
 
         $result = $sut->filter(['tmp_name' => $filename]);
 
-        $this->assertEquals(['tmp_name' => $filename, 'extracted_dir' => $extractDir], $result);
+        $this->assertSame(['tmp_name' => $filename, 'extracted_dir' => $extractDir], $result);
     }
 }

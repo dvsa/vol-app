@@ -52,7 +52,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testSetGetForm(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'fakeForm',
             $this->sut->setForm('fakeForm')->getForm()
         );
@@ -60,7 +60,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testSetGetSelector(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'fakeSelector',
             $this->sut->setSelector('fakeSelector')->getSelector()
         );
@@ -68,7 +68,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testSetGetCountSelector(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'fakeCountSelector',
             $this->sut->setCountSelector('fakeCountSelector')->getCountSelector()
         );
@@ -76,7 +76,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testSetGetUploadCallback(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'fakeUploadCallback',
             $this->sut->setUploadCallback('fakeUploadCallback')->getUploadCallback()
         );
@@ -86,7 +86,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
     {
         $callback = function (): void {
         };
-        $this->assertEquals(
+        $this->assertSame(
             $callback,
             $this->sut->setDeleteCallback($callback)->getDeleteCallback()
         );
@@ -96,7 +96,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
     {
         $callback = function (): void {
         };
-        $this->assertEquals(
+        $this->assertSame(
             $callback,
             $this->sut->setLoadCallback($callback)->getLoadCallback()
         );
@@ -104,7 +104,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
     public function testSetGetRequest(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'fakeRequest',
             $this->sut->setRequest('fakeRequest')->getRequest()
         );
@@ -211,11 +211,11 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                     'tmp_name' => $file,
                     'name' => 'testfile.zip',
                 ];
-                $this->assertEquals($expected, $data);
+                $this->assertSame($expected, $data);
             }
         );
 
-        $this->assertEquals(true, $this->sut->process());
+        $this->assertSame(true, $this->sut->process());
 
         unlink($file);
     }
@@ -278,7 +278,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             }
         );
 
-        $this->assertEquals(false, $this->sut->process());
+        $this->assertSame(false, $this->sut->process());
 
         unlink($file);
     }
@@ -348,7 +348,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             }
         );
 
-        $this->assertEquals(false, $this->sut->process());
+        $this->assertSame(false, $this->sut->process());
     }
 
     public function testProcessWithPostFileLengthTooLong(): void
@@ -406,7 +406,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             }
         );
 
-        $this->assertEquals(false, $this->sut->process());
+        $this->assertSame(false, $this->sut->process());
     }
 
     public function testProcessWithPostFileWithVirus(): void
@@ -463,7 +463,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             }
         );
 
-        $this->assertEquals(false, $this->sut->process());
+        $this->assertSame(false, $this->sut->process());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestProcessWithPostFileUploadExpection')]
@@ -517,7 +517,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                 }
             );
 
-        $this->assertEquals(false, $this->sut->process());
+        $this->assertSame(false, $this->sut->process());
     }
 
     /**
@@ -575,7 +575,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         $this->sut->setSelector('my-file');
         $this->sut->setDeleteCallback(
             function ($id) {
-                $this->assertEquals(123, $id);
+                $this->assertSame(123, $id);
                 return true;
             }
         );
@@ -597,7 +597,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             ->with('my-file')
             ->andReturn($element);
 
-        $this->assertEquals(true, $this->sut->process());
+        $this->assertSame(true, $this->sut->process());
     }
 
     public function testProcessWithPostAndFileDeletionsWithNoDeletionsToDelete(): void
@@ -635,7 +635,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
 
         $this->mockForm->expects('get')->with('my-file')->andReturn($element);
 
-        $this->assertEquals(false, $this->sut->process());
+        $this->assertSame(false, $this->sut->process());
     }
 
     public function testProcessWithPostAndFileDeletionsWithNoList(): void
@@ -655,7 +655,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             }
         );
 
-        $this->assertEquals(false, $this->sut->process());
+        $this->assertSame(false, $this->sut->process());
     }
 
     /**
@@ -687,7 +687,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
                 }
             );
 
-        $this->assertEquals(false, $this->sut->process());
+        $this->assertSame(false, $this->sut->process());
     }
 
     public static function setupLogger(): void

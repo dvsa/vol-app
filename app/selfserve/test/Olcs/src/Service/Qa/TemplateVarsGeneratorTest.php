@@ -59,7 +59,7 @@ final class TemplateVarsGeneratorTest extends MockeryTestCase
 
         $sut = new TemplateVarsGenerator($questionArrayProvider, $guidanceTemplateVarsAdder);
 
-        $this->assertEquals(
+        $this->assertSame(
             $baseTemplateVarsWithAdditionalGuidance,
             $sut->generate($questionText)
         );

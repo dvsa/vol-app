@@ -118,7 +118,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($result->toArray(), $expected);
+        $this->assertSame($result->toArray(), $expected);
     }
 
     public function testContinuationExists(): void
@@ -164,7 +164,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($result->toArray(), $expected);
+        $this->assertSame($result->toArray(), $expected);
     }
 
     public function testNoLicencesFound(): void
@@ -201,6 +201,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($result->toArray(), $expected);
+        $this->assertSame($result->toArray(), $expected);
     }
 }

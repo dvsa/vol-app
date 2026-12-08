@@ -89,7 +89,7 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
             'niFlag' => 'Y',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryReadOnly(): void
@@ -140,7 +140,7 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
             'niFlag' => 'Y',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
     protected function setAuthUser(mixed $role = null): void
     {

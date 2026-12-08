@@ -93,7 +93,7 @@ final class AvailableYearsTest extends QueryHandlerTestCase
             ->with($ips3Id)
             ->andReturn(false);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'hasYears' => true,
                 'years' => [
@@ -150,7 +150,7 @@ final class AvailableYearsTest extends QueryHandlerTestCase
             )
             ->andReturn($irhpPermitWindows);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'hasYears' => true,
                 'years' => [
@@ -171,7 +171,7 @@ final class AvailableYearsTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'hasYears' => false,
                 'years' => []
@@ -204,7 +204,7 @@ final class AvailableYearsTest extends QueryHandlerTestCase
             )
             ->andReturn([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'hasYears' => false,
                 'years' => []

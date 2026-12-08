@@ -87,13 +87,13 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
             $countryRepo
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $constrainedCountries,
             $rangeBasedRestrictedCountriesProvider->getList($irhpPermitRangeId)
         );
 
         // 2nd call for the same range should return results already calculated
-        $this->assertEquals(
+        $this->assertSame(
             $constrainedCountries,
             $rangeBasedRestrictedCountriesProvider->getList($irhpPermitRangeId)
         );

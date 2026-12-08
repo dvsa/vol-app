@@ -99,7 +99,7 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $answersSummaryRepresentation,
             $this->sut->handleQuery($query)
         );
@@ -182,7 +182,7 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $answersSummaryRepresentation,
             $this->sut->handleQuery($query)
         );

@@ -128,7 +128,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandCreatesEventHistoryWhenVersionChanges(): void
@@ -212,7 +212,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['SaveAddress'],
             $result->getMessages()
         );

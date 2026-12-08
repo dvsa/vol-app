@@ -35,8 +35,8 @@ final class DigitalSignatureEntityTest extends EntityTester
         $attributes->expects('getArrayCopy')->withNoArgs()->andReturn($array);
 
         $sut->addSignatureInfo($attributes, $response);
-        $this->assertEquals($array, $sut->getAttributesArray());
-        $this->assertEquals($response, $sut->getSamlResponse());
+        $this->assertSame($array, $sut->getAttributesArray());
+        $this->assertSame($response, $sut->getSamlResponse());
     }
 
     public function testAddSignatureWithInvalidSignature(): void

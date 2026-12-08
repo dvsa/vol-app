@@ -42,6 +42,6 @@ final class QaRadioTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $qaRadio->getInputSpecification());
+        $this->assertSame($expected, $qaRadio->getInputSpecification());
     }
 }

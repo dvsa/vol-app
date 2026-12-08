@@ -36,7 +36,7 @@ final class PreviousConvictionEntityTest extends EntityTester
             ->setApplication($mockApp)
             ->jsonSerialize();
 
-        $this->assertEquals(null, $actual['application']);
+        $this->assertSame(null, $actual['application']);
     }
 
     public function testGetRelatedOrganisation(): void

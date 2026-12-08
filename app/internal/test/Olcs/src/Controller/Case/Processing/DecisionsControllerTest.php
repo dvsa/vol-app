@@ -66,7 +66,7 @@ final class DecisionsControllerTest extends MockeryTestCase
             ->once()
             ->andReturn($redirect);
 
-        $this->assertEquals('redirectResponse', $this->sut->indexAction());
+        $this->assertSame('redirectResponse', $this->sut->indexAction());
     }
 
     public static function indexActionDataProvider(): \Iterator

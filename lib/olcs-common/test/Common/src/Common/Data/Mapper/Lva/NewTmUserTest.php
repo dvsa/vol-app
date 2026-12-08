@@ -25,7 +25,7 @@ final class NewTmUserTest extends MockeryTestCase
 {
     public function testMapFromResult(): void
     {
-        $this->assertEquals(['foo' => 'bar'], NewTmUser::mapFromResult(['foo' => 'bar']));
+        $this->assertSame(['foo' => 'bar'], NewTmUser::mapFromResult(['foo' => 'bar']));
     }
 
     public function testMapFormErrors(): void

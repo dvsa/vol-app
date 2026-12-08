@@ -25,7 +25,7 @@ final class LicCorrespondenceAddressTest extends \PHPUnit\Framework\TestCase
         $bookmark = new LicCorrespondenceAddress();
         $bookmark->setData($data);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     public static function renderDataProvider(): \Iterator

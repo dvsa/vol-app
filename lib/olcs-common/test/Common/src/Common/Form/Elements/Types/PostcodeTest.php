@@ -49,7 +49,7 @@ final class PostcodeTest extends \PHPUnit\Framework\TestCase
             if (is_array($value)) {
                 $this->assertArraySubsetRecursive($value, $array[$key]);
             } else {
-                $this->assertEquals($value, $array[$key]);
+                $this->assertSame($value, $array[$key]);
             }
         }
     }

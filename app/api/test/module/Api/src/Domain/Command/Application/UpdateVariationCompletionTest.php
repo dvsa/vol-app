@@ -29,7 +29,7 @@ final class UpdateVariationCompletionTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(563, $command->getId());
-        $this->assertEquals('foobar', $command->getSection());
+        $this->assertSame(563, $command->getId());
+        $this->assertSame('foobar', $command->getSection());
     }
 }

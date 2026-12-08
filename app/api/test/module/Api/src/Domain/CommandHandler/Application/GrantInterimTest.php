@@ -84,7 +84,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFees(): void
@@ -171,7 +171,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFeesVariation(): void
@@ -257,7 +257,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoFees(): void
@@ -351,6 +351,6 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
         ];
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

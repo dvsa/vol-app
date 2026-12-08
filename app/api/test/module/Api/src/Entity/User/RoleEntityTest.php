@@ -29,7 +29,7 @@ final class RoleEntityTest extends EntityTester
         $roleEntity = new Entity();
         $roleEntity->setRole('admin');
 
-        $this->assertEquals('admin', $roleEntity->getName());
+        $this->assertSame('admin', $roleEntity->getName());
     }
 
     public function testHasPermission(): void
@@ -86,8 +86,8 @@ final class RoleEntityTest extends EntityTester
     {
         $role = new Entity();
         $anon = $role->anon();
-        $this->assertEquals(Entity::ROLE_ANON, $anon->getId());
-        $this->assertEquals(Entity::ROLE_ANON, $anon->getRole());
+        $this->assertSame(Entity::ROLE_ANON, $anon->getId());
+        $this->assertSame(Entity::ROLE_ANON, $anon->getRole());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetAllowedRoles')]

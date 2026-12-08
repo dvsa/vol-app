@@ -59,7 +59,7 @@ final class GrantabilityCheckerTest extends MockeryTestCase
             ->once()
             ->andReturn($isGrantable);
 
-        $this->assertEquals(
+        $this->assertSame(
             $isGrantable,
             $this->grantabilityChecker->isGrantable($this->irhpApplication)
         );
@@ -80,7 +80,7 @@ final class GrantabilityCheckerTest extends MockeryTestCase
             ->once()
             ->andReturn($isGrantable);
 
-        $this->assertEquals(
+        $this->assertSame(
             $isGrantable,
             $this->grantabilityChecker->isGrantable($this->irhpApplication)
         );

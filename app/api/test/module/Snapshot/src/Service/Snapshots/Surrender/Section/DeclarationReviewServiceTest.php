@@ -49,6 +49,6 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
 
         $expected = ['markup' => 'markup-licence-surrender-declaration-translated'];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));
+        $this->assertSame($expected, $this->sut->getConfigFromData($mockEntity));
     }
 }

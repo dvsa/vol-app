@@ -84,7 +84,7 @@ final class UpdateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $actual);
-        $this->assertEquals($hasChanged, $actual->getFlag('hasChanged'));
+        $this->assertSame($hasChanged, $actual->getFlag('hasChanged'));
 
         if ($expectTask === true) {
             $expected = [

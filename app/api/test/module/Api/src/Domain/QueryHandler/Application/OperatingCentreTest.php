@@ -48,6 +48,6 @@ final class OperatingCentreTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['FooBar'], $result->serialize());
+        $this->assertSame(['FooBar'], $result->serialize());
     }
 }

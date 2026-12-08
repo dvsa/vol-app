@@ -15,7 +15,7 @@ final class AvailableStocksTest extends \PHPUnit\Framework\TestCase
     {
         $query = AvailableStocks::create(['irhpPermitType' => 1, 'year' => 2020]);
 
-        $this->assertEquals(1, $query->getIrhpPermitType());
-        $this->assertEquals(2020, $query->getYear());
+        $this->assertSame(1, $query->getIrhpPermitType());
+        $this->assertSame(2020, $query->getYear());
     }
 }

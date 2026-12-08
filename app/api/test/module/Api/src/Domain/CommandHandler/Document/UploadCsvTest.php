@@ -63,7 +63,7 @@ final class UploadCsvTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($cmd);
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleCommand')]
@@ -118,7 +118,7 @@ final class UploadCsvTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($cmd);
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 
     public static function dpHandleCommand(): \Iterator

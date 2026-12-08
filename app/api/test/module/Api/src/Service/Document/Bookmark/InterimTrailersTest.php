@@ -23,6 +23,6 @@ final class InterimTrailersTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(0, $bookmark->render());
+        $this->assertSame(0, $bookmark->render());
     }
 }

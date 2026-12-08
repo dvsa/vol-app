@@ -94,7 +94,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('requireReset')]
@@ -177,7 +177,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAllowedUpdate(): void
@@ -260,7 +260,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithPartPaidApplicationFee(): void
@@ -326,7 +326,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function requireReset(): \Iterator
@@ -681,7 +681,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommandWithAllowedUpdateGb(): \Iterator

@@ -84,6 +84,6 @@ final class LicenceDetailsServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 }

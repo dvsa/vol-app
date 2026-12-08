@@ -161,7 +161,7 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Licence vehicles removed',
                 'Removed transport managers for licence',
@@ -282,7 +282,7 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Licence vehicles removed',
                 'Removed transport managers for licence',

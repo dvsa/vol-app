@@ -17,7 +17,7 @@ final class VrmTest extends TestCase
     public function testFilter(string $value, string $expected): void
     {
         $sut = new Vrm();
-        $this->assertEquals($expected, $sut->filter($value));
+        $this->assertSame($expected, $sut->filter($value));
     }
 
     public static function filterProvider(): \Iterator

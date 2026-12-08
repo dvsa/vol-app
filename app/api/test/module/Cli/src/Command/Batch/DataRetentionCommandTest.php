@@ -92,6 +92,6 @@ final class DataRetentionCommandTest extends TestCase
     public function testNoOption(): void
     {
         $this->commandTester->execute([]);
-        $this->assertEquals(Command::FAILURE, $this->commandTester->getStatusCode());
+        $this->assertSame(Command::FAILURE, $this->commandTester->getStatusCode());
     }
 }

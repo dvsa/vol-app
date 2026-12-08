@@ -59,7 +59,7 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                 ],

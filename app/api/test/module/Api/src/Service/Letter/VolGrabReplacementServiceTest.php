@@ -68,7 +68,7 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
 
         $result = $this->service->replaceGrabs($json, ['licence' => 7]);
 
-        $this->assertEquals($json, $result);
+        $this->assertSame($json, $result);
     }
 
     public function testReplaceGrabsSuccessfullyReplacesStaticBookmark(): void

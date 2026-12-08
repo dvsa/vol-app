@@ -46,6 +46,6 @@ final class VenueBundleTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($entity);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

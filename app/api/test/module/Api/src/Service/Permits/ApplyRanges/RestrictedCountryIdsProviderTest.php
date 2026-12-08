@@ -20,7 +20,7 @@ final class RestrictedCountryIdsProviderTest extends MockeryTestCase
 
         $restrictedCountryIdsProvider = new RestrictedCountryIdsProvider($restrictedCountryIds);
 
-        $this->assertEquals(
+        $this->assertSame(
             $restrictedCountryIds,
             $restrictedCountryIdsProvider->getIds()
         );

@@ -51,6 +51,6 @@ final class FeatureToggleEditLinkTest extends MockeryTestCase
 
         $expected = sprintf(FeatureToggleEditLink::LINK_PATTERN, $url, $friendlyName);
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 }

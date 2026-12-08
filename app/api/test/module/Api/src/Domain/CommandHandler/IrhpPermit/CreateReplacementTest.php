@@ -96,7 +96,7 @@ final class CreateReplacementTest extends AbstractCommandHandlerTestCase
             'messages' => ['Permit ' . $cmdData['permitNumber'] . ' Created']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**

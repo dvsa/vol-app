@@ -52,12 +52,12 @@ abstract class SingleValueTestAbstract extends \PHPUnit\Framework\TestCase
         if ($formatter instanceof FormatterInterface) {
             $formatterName = $formatter::class;
 
-            $this->assertEquals(
+            $this->assertSame(
                 $formatterName::format((array)$value),
                 $bookmark->render()
             );
         } else {
-            $this->assertEquals($value, $bookmark->render());
+            $this->assertSame($value, $bookmark->render());
         }
     }
 
@@ -74,7 +74,7 @@ abstract class SingleValueTestAbstract extends \PHPUnit\Framework\TestCase
     {
         $sutClassName = static::SUT_CLASS_NAME;
         $bookmark = new $sutClassName();
-        $this->assertEquals($sutClassName::DEFAULT_VALUE, $bookmark->render());
+        $this->assertSame($sutClassName::DEFAULT_VALUE, $bookmark->render());
     }
 
     public function getFormatter(): false|FormatterInterface

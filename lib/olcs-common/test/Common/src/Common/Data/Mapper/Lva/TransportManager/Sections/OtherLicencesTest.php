@@ -38,7 +38,7 @@ final class OtherLicencesTest extends MockeryTestCase
         );
         $this->assertInstanceOf(OtherLicences::class, $actual);
 
-        $this->assertEquals(['lva-tmverify-details-checkanswer-licences' => '__TEST__'], $actual->sectionSerialize());
+        $this->assertSame(['lva-tmverify-details-checkanswer-licences' => '__TEST__'], $actual->sectionSerialize());
     }
 
     public function testObjectPopulatesNoneAdded(): void
@@ -52,6 +52,6 @@ final class OtherLicencesTest extends MockeryTestCase
         );
         $this->assertInstanceOf(OtherLicences::class, $actual);
 
-        $this->assertEquals(['lva-tmverify-details-checkanswer-licences' => 'None Added'], $actual->sectionSerialize());
+        $this->assertSame(['lva-tmverify-details-checkanswer-licences' => 'None Added'], $actual->sectionSerialize());
     }
 }

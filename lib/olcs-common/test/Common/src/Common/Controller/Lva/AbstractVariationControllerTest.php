@@ -77,7 +77,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
         // bill nicely
         $conditional($mockRequest, $mockForm);
 
-        $this->assertEquals('RENDER', $this->sut->indexAction());
+        $this->assertSame('RENDER', $this->sut->indexAction());
     }
 
     public function testIndexActionWithPost(): void
@@ -121,7 +121,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
             ->with('lva-variation', ['application' => 321])
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     /**

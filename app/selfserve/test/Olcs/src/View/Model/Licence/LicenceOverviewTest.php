@@ -33,12 +33,12 @@ final class LicenceOverviewTest extends \PHPUnit\Framework\TestCase
             'showExpiryWarning' => 'SHOWEXPIRYWARNING',
         ];
         $overview = new LicenceOverview($data);
-        $this->assertEquals(1, $overview->licenceId);
-        $this->assertEquals('2014-01-01', $overview->startDate);
-        $this->assertEquals('2015-01-01', $overview->renewalDate);
-        $this->assertEquals('status', $overview->status);
-        $this->assertEquals('SHOWEXPIRYWARNING', $overview->showExpiryWarning);
-        $this->assertEquals($overview->returnDefaultInfoBoxLinks(), $this->returnExpectedInfoBoxLinks());
+        $this->assertSame(1, $overview->licenceId);
+        $this->assertSame('2014-01-01', $overview->startDate);
+        $this->assertSame('2015-01-01', $overview->renewalDate);
+        $this->assertSame('status', $overview->status);
+        $this->assertSame('SHOWEXPIRYWARNING', $overview->showExpiryWarning);
+        $this->assertSame($overview->returnDefaultInfoBoxLinks(), $this->returnExpectedInfoBoxLinks());
     }
 
     public function testSetVariablesIsExpired(): void
@@ -53,11 +53,11 @@ final class LicenceOverviewTest extends \PHPUnit\Framework\TestCase
             'showExpiryWarning' => 'SHOWEXPIRYWARNING',
         ];
         $overview = new LicenceOverview($data);
-        $this->assertEquals(1, $overview->licenceId);
-        $this->assertEquals('2014-01-01', $overview->startDate);
-        $this->assertEquals('2015-01-01', $overview->renewalDate);
-        $this->assertEquals('licence.status.expired', $overview->status);
-        $this->assertEquals($overview->returnDefaultInfoBoxLinks(), $this->returnExpectedInfoBoxLinks());
+        $this->assertSame(1, $overview->licenceId);
+        $this->assertSame('2014-01-01', $overview->startDate);
+        $this->assertSame('2015-01-01', $overview->renewalDate);
+        $this->assertSame('licence.status.expired', $overview->status);
+        $this->assertSame($overview->returnDefaultInfoBoxLinks(), $this->returnExpectedInfoBoxLinks());
     }
 
     public function testSetVariablesIsExpiring(): void
@@ -72,11 +72,11 @@ final class LicenceOverviewTest extends \PHPUnit\Framework\TestCase
             'showExpiryWarning' => 'SHOWEXPIRYWARNING',
         ];
         $overview = new LicenceOverview($data);
-        $this->assertEquals(1, $overview->licenceId);
-        $this->assertEquals('2014-01-01', $overview->startDate);
-        $this->assertEquals('2015-01-01', $overview->renewalDate);
-        $this->assertEquals('licence.status.expiring', $overview->status);
-        $this->assertEquals($overview->returnDefaultInfoBoxLinks(), $this->returnExpectedInfoBoxLinks());
+        $this->assertSame(1, $overview->licenceId);
+        $this->assertSame('2014-01-01', $overview->startDate);
+        $this->assertSame('2015-01-01', $overview->renewalDate);
+        $this->assertSame('licence.status.expiring', $overview->status);
+        $this->assertSame($overview->returnDefaultInfoBoxLinks(), $this->returnExpectedInfoBoxLinks());
     }
 
     public function testSetVariablesContinuationDetailId(): void
@@ -92,8 +92,8 @@ final class LicenceOverviewTest extends \PHPUnit\Framework\TestCase
             'continuationMarker' => ['id' => 12345],
         ];
         $overview = new LicenceOverview($data);
-        $this->assertEquals(12345, $overview->continuationDetailId);
-        $this->assertEquals($this->returnExpectedInfoBoxLinks(), $overview->getInfoBoxLinks());
+        $this->assertSame(12345, $overview->continuationDetailId);
+        $this->assertSame($this->returnExpectedInfoBoxLinks(), $overview->getInfoBoxLinks());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpAddInfoBoxLinks')]
@@ -112,7 +112,7 @@ final class LicenceOverviewTest extends \PHPUnit\Framework\TestCase
 
         $overview = new LicenceOverview($data);
         $overview->addInfoBoxLinks($additionalLinks);
-        $this->assertEquals($expectedLinks, $overview->getInfoBoxLinks());
+        $this->assertSame($expectedLinks, $overview->getInfoBoxLinks());
     }
 
     public function testSetInfoBoxLinks(): void
@@ -130,7 +130,7 @@ final class LicenceOverviewTest extends \PHPUnit\Framework\TestCase
 
         $overview = new LicenceOverview($data);
         $overview->setInfoBoxLinks();
-        $this->assertEquals($overview->infoBoxLinks, $this->returnExpectedInfoBoxLinks());
+        $this->assertSame($overview->infoBoxLinks, $this->returnExpectedInfoBoxLinks());
     }
 
     /**
@@ -218,7 +218,7 @@ final class LicenceOverviewTest extends \PHPUnit\Framework\TestCase
         $sut = new LicenceOverview($data['licenceData']);
         $sut->setSurrenderLink($data['surrenderData']);
         $sut->setInfoBoxLinks();
-        $this->assertEquals($sut->infoBoxLinks, $data['expected']);
+        $this->assertSame($sut->infoBoxLinks, $data['expected']);
     }
 
     /**

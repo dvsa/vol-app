@@ -48,7 +48,7 @@ final class CandidatePermitsAvailableCountCalculatorTest extends MockeryTestCase
             $irhpPermitRepo
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedCount,
             $candidatePermitsAvailableCountCalculator->getCount($irhpPermitRange, $permitsRequired)
         );

@@ -23,7 +23,7 @@ final class ChangePasswordTest extends \PHPUnit\Framework\TestCase
 
         $command = ChangePassword::create($data);
 
-        $this->assertEquals($password, $command->getPassword());
-        $this->assertEquals($newPassword, $command->getNewPassword());
+        $this->assertSame($password, $command->getPassword());
+        $this->assertSame($newPassword, $command->getNewPassword());
     }
 }

@@ -14,6 +14,6 @@ final class CommunityLicenceTest extends \PHPUnit\Framework\TestCase
     public function testStructure(): void
     {
         $query = CommunityLicence::create(['id' => 1]);
-        $this->assertEquals(1, $query->getId());
+        $this->assertSame(1, $query->getId());
     }
 }

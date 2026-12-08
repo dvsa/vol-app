@@ -132,12 +132,12 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
             $this->assertTrue($expectation[4]);
         }
 
-        $this->assertEquals(
+        $this->assertSame(
             ['IRHP permit records created'],
             $result->getMessages()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $irhpPermitApplicationId,
             $result->getId('irhpPermitApplication')
         );

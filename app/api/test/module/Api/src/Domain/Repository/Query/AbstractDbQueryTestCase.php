@@ -56,7 +56,7 @@ abstract class AbstractDbQueryTestCase extends BaseAbstractDbQueryTestCase
             ->once()
             ->andReturn($result);
 
-        $this->assertEquals($result, $this->sut->execute($inputParams, $inputTypes));
+        $this->assertSame($result, $this->sut->execute($inputParams, $inputTypes));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('paramProvider')]
@@ -84,6 +84,6 @@ abstract class AbstractDbQueryTestCase extends BaseAbstractDbQueryTestCase
             ->once()
             ->andReturn($result);
 
-        $this->assertEquals($result, $this->sut->execute($inputParams, $inputTypes));
+        $this->assertSame($result, $this->sut->execute($inputParams, $inputTypes));
     }
 }

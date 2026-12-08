@@ -29,7 +29,7 @@ final class IrhpExpiryDateTest extends \PHPUnit\Framework\TestCase
         $bookmark = new IrhpExpiryDate();
         $bookmark->setData($data);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     public static function dpRenderProvider(): \Iterator

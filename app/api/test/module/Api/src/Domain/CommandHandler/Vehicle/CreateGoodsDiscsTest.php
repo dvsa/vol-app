@@ -78,13 +78,13 @@ final class CreateGoodsDiscsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertCount(3, $saved);
 
-        $this->assertEquals('N', $saved[0]->getIsCopy());
-        $this->assertEquals('N', $saved[1]->getIsCopy());
-        $this->assertEquals('N', $saved[2]->getIsCopy());
+        $this->assertSame('N', $saved[0]->getIsCopy());
+        $this->assertSame('N', $saved[1]->getIsCopy());
+        $this->assertSame('N', $saved[2]->getIsCopy());
 
         $this->assertSame($this->references[LicenceVehicleEntity::class][111], $saved[0]->getLicenceVehicle());
         $this->assertSame($this->references[LicenceVehicleEntity::class][222], $saved[1]->getLicenceVehicle());

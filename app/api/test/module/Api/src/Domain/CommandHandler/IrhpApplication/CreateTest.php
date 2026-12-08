@@ -144,7 +144,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
                         $irhpApplication->getLicence()
                     );
 
-                    $this->assertEquals(
+                    $this->assertSame(
                         date('Y-m-d'),
                         $irhpApplication->getDateReceived(true)->format('Y-m-d')
                     );
@@ -184,7 +184,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expectedResult, $this->sut->handleCommand($command)->toArray());
     }
 
     public static function dpTestHandleCommand(): \Iterator

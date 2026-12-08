@@ -82,7 +82,7 @@ final class TmQualificationListTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
         $tm = $result['transportManager'];
-        $this->assertEquals($tm->serialize(), ['bar' => 'cake']);
+        $this->assertSame($tm->serialize(), ['bar' => 'cake']);
         unset($result['transportManager']);
 
         $this->assertSame(

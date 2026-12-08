@@ -100,7 +100,7 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryLocalAuthority(): void
@@ -145,6 +145,6 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 }

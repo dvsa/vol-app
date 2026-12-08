@@ -41,7 +41,7 @@ final class ReadyToPrintCountryTest extends QueryHandlerTestCase
             ->with($irhpPermitType)
             ->andReturn($countries);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['results' => $countries],
             $this->sut->handleQuery($query)
         );

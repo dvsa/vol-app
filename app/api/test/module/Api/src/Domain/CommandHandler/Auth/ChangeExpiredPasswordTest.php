@@ -53,8 +53,8 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
         $this->adapterResult($changeResult);
 
         $result = $this->sut->handleCommand($this->command);
-        $this->assertEquals($isSuccess, $result->getFlag('isValid'));
-        $this->assertEquals($code, $result->getFlag('code'));
+        $this->assertSame($isSuccess, $result->getFlag('isValid'));
+        $this->assertSame($code, $result->getFlag('code'));
         $this->assertSame($identity, $result->getFlag('identity'));
         $this->assertSame($messages, $result->getFlag('messages'));
     }

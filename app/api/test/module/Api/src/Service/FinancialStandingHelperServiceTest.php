@@ -238,7 +238,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
             'standardInternationalPassengerServiceAdditional' => 4900.0,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getRatesForView()
         );
@@ -532,7 +532,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
             ->with($expectedAuths)
             ->andReturn($financeCalculation);
 
-        $this->assertEquals(
+        $this->assertSame(
             $financeCalculation,
             $financialStandingHelperService->getRequiredFinance($application)
         );
@@ -657,7 +657,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
             ->with($expectedAuths)
             ->andReturn($financeCalculation);
 
-        $this->assertEquals(
+        $this->assertSame(
             $financeCalculation,
             $financialStandingHelperService->getRequiredFinance($application, false)
         );

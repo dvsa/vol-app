@@ -85,7 +85,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('gvOrPsvProvider')]
@@ -132,7 +132,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithLicenceNo(): void
@@ -171,7 +171,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutChange(): void
@@ -204,7 +204,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function cantGenerateProvider(): array

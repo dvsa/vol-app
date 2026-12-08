@@ -42,6 +42,6 @@ final class GetDistinctListTest extends QueryHandlerTestCase
             'results' => [$item1, $item2]
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

@@ -31,10 +31,10 @@ final class ValidateIfMultipleTest extends MockeryTestCase
         $sut = new ValidateIfMultiple();
         $sut->setValidatorChain($mockValidatorChain);
         $sut->setOptions($options);
-        $this->assertEquals($expected, $sut->isValid($value, $context));
+        $this->assertSame($expected, $sut->isValid($value, $context));
 
         if (!$expected) {
-            $this->assertEquals($errorMessages, $sut->getMessages());
+            $this->assertSame($errorMessages, $sut->getMessages());
         }
     }
 

@@ -85,7 +85,7 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
             ->with($organisationId, EbsrSubmissionEntity::UPLOADED_STATUS)
             ->andReturn($searchResults);
 
-        $this->assertEquals($expectedQueryResult, $this->sut->handleQuery($query));
+        $this->assertSame($expectedQueryResult, $this->sut->handleQuery($query));
     }
 
     /**

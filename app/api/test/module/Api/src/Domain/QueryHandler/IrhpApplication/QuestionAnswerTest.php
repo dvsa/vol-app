@@ -57,6 +57,6 @@ final class QuestionAnswerTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($questionAnswerData, $result);
+        $this->assertSame($questionAnswerData, $result);
     }
 }

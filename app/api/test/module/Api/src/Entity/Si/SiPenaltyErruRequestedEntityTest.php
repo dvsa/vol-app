@@ -38,10 +38,10 @@ final class SiPenaltyErruRequestedEntityTest extends EntityTester
 
         $entity = new Entity($si, $siPenaltyRequestedType, $duration, $penaltyRequestedIdentifier);
 
-        $this->assertEquals($si, $entity->getSeriousInfringement());
-        $this->assertEquals($siPenaltyRequestedType, $entity->getSiPenaltyRequestedType());
-        $this->assertEquals($duration, $entity->getDuration());
-        $this->assertEquals($penaltyRequestedIdentifier, $entity->getPenaltyRequestedIdentifier());
+        $this->assertSame($si, $entity->getSeriousInfringement());
+        $this->assertSame($siPenaltyRequestedType, $entity->getSiPenaltyRequestedType());
+        $this->assertSame($duration, $entity->getDuration());
+        $this->assertSame($penaltyRequestedIdentifier, $entity->getPenaltyRequestedIdentifier());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHasRequestedPenalties')]
@@ -50,7 +50,7 @@ final class SiPenaltyErruRequestedEntityTest extends EntityTester
         /** @var Entity|m\LegacyMockInterface $entity */
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setAppliedPenalties($createAppliedPenalties());
-        $this->assertEquals($expectedResult, $entity->hasAppliedPenalty());
+        $this->assertSame($expectedResult, $entity->hasAppliedPenalty());
     }
 
     public static function dpHasRequestedPenalties(): \Iterator

@@ -60,6 +60,6 @@ final class PrintLettersTest extends TestCase
     {
         $command = PrintLetters::create(['ids' => [1], 'method' => 'printAndPost']);
 
-        $this->assertEquals('printAndPost', $command->getMethod());
+        $this->assertSame('printAndPost', $command->getMethod());
     }
 }

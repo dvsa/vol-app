@@ -30,7 +30,7 @@ final class ResultTest extends MockeryTestCase
             ->andReturn(['foo' => 'bar', 'cake' => 'bar']);
 
         $result = new Result($entity, ['blah' => 'blah']);
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testResultWithEntityAndBundleAndData(): void
@@ -67,7 +67,7 @@ final class ResultTest extends MockeryTestCase
             ->getMock();
 
         $result = new Result($entity, ['blah' => 'blah'], $data);
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testResultWithEntityAndBundleAndDataSetValue(): void
@@ -83,7 +83,7 @@ final class ResultTest extends MockeryTestCase
 
         $result = new Result($entity, ['blah' => 'blah'], $data);
         $result->setValue('cake', 'choc');
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testResult(): void

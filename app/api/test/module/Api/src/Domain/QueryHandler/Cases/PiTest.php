@@ -47,7 +47,7 @@ final class PiTest extends QueryHandlerTestCase
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn(null);
 
-        $this->assertEquals([], $this->sut->handleQuery($query));
+        $this->assertSame([], $this->sut->handleQuery($query));
     }
 
     public function testHandleQuery(): void

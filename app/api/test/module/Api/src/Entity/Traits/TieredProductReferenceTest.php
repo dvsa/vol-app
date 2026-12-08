@@ -32,7 +32,7 @@ final class TieredProductReferenceTest extends MockeryTestCase
     public function testGenericGetProdRefForTierFuture(): void
     {
         $sut = new StubTieredProductReference();
-        $this->assertEquals(
+        $this->assertSame(
             FeeType::FEE_TYPE_ECMT_ISSUE_100_PRODUCT_REF,
             $sut->genericGetProdRefForTier(
                 new DateTime('9999-01-01'),
@@ -63,7 +63,7 @@ final class TieredProductReferenceTest extends MockeryTestCase
     public function testGenericGetProdRefForTierMonths(mixed $expected, mixed $validFrom, mixed $validTo, mixed $now, mixed $refs): void
     {
         $sut = new StubTieredProductReference();
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut->genericGetProdRefForTier(
                 $validFrom,

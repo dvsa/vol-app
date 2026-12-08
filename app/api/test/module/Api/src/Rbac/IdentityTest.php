@@ -33,6 +33,6 @@ final class IdentityTest extends MockeryTestCase
 
         $sut = new Identity($user);
 
-        $this->assertEquals([RoleEntity::ROLE_ANON], $sut->getRoles());
+        $this->assertSame([RoleEntity::ROLE_ANON], $sut->getRoles());
     }
 }

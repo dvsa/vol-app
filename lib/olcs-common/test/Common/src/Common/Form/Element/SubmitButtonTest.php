@@ -29,7 +29,7 @@ final class SubmitButtonTest extends MockeryTestCase
         $this->setUpSut(static::A_BUTTON_NAME, static::A_BUTTON_LABEL);
 
         // Assert
-        $this->assertEquals(Button::SUBMIT, $this->sut->getAttribute(static::TYPE_ATTRIBUTE));
+        $this->assertSame(Button::SUBMIT, $this->sut->getAttribute(static::TYPE_ATTRIBUTE));
     }
 
     protected function setUpSut(...$args): void

@@ -42,7 +42,7 @@ final class Text2Test extends MockeryTestCase
         $sut->process($publicationLink, new ImmutableArrayObject($input));
 
         $expectedString = "LICENCE_CANCELLED\nORG\nPartner(s): Bob Smith";
-        $this->assertEquals($expectedString, $publicationLink->getText2());
+        $this->assertSame($expectedString, $publicationLink->getText2());
     }
 
     public function testProcessNoCancelledText(): void
@@ -64,6 +64,6 @@ final class Text2Test extends MockeryTestCase
         $sut->process($publicationLink, new ImmutableArrayObject($input));
 
         $expectedString = "ORG";
-        $this->assertEquals($expectedString, $publicationLink->getText2());
+        $this->assertSame($expectedString, $publicationLink->getText2());
     }
 }

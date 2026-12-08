@@ -46,7 +46,7 @@ final class StandardConditionsTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('snippet', $bookmark->render());
+        $this->assertSame('snippet', $bookmark->render());
     }
 
     public static function renderDataProvider(): \Iterator

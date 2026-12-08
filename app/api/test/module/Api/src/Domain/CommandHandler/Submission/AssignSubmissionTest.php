@@ -237,7 +237,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandTeamDoesntExistCreateTask(): void
@@ -356,7 +356,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInformationIncomplete(): void
@@ -511,7 +511,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     private function getMockTask(): mixed
@@ -649,7 +649,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function informationCompleteDateDataProvider(): \Iterator
@@ -773,7 +773,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('assignToTcDataProvider')]
@@ -897,7 +897,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function assignToTcDataProvider(): \Iterator

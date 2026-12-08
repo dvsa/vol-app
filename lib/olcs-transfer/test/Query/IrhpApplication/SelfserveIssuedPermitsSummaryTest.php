@@ -16,8 +16,8 @@ final class SelfserveIssuedPermitsSummaryTest extends \PHPUnit\Framework\TestCas
               'organisation' => 18,
             ]
         );
-        $this->assertEquals(18, $sut->getOrganisation());
-        $this->assertEquals(
+        $this->assertSame(18, $sut->getOrganisation());
+        $this->assertSame(
             [
                 'organisation' => 18,
             ],

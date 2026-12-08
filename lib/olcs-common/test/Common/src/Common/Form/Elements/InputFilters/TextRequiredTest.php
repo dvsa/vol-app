@@ -46,7 +46,7 @@ final class TextRequiredTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetInputSpecificationReturnsCorrectName(): void
     {
-        $this->assertEquals('text-required', $this->getSpecificationElement('name'));
+        $this->assertSame('text-required', $this->getSpecificationElement('name'));
     }
 
     /**
@@ -62,7 +62,7 @@ final class TextRequiredTest extends \PHPUnit\Framework\TestCase
      */
     public function testStringTrimFilterIsUsed(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             [['name' => \Laminas\Filter\StringTrim::class]],
             $this->getSpecificationElement('filters')
         );

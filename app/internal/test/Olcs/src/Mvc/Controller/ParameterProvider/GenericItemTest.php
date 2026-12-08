@@ -31,6 +31,6 @@ final class GenericItemTest extends TestCase
         $sut->setParams($mockParams);
         $data = $sut->provideParameters();
 
-        $this->assertEquals($expected, $data);
+        $this->assertSame($expected, $data);
     }
 }

@@ -31,8 +31,8 @@ final class CreateFromGrantTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1, $command->getApplication());
-        $this->assertEquals(2, $command->getDuePeriod());
-        $this->assertEquals('notes', $command->getCaseworkerNotes());
+        $this->assertSame(1, $command->getApplication());
+        $this->assertSame(2, $command->getDuePeriod());
+        $this->assertSame('notes', $command->getCaseworkerNotes());
     }
 }

@@ -32,12 +32,12 @@ final class NoOfPermitsSingleValidatorTest extends MockeryTestCase
 
         $noOfPermitsSingleValidator = new NoOfPermitsSingleValidator($options);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsValid,
             $noOfPermitsSingleValidator->isValid($value)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $noOfPermitsSingleValidator->getMessages()
         );

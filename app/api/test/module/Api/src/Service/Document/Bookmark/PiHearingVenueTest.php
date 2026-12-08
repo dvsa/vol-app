@@ -25,7 +25,7 @@ final class PiHearingVenueTest extends \PHPUnit\Framework\TestCase
         $bookmark = new PiHearingVenue();
         $bookmark->setData($data);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     public static function renderDataProvider(): \Iterator

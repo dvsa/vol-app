@@ -28,6 +28,6 @@ final class Text3Test extends MockeryTestCase
         ];
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
-        $this->assertEquals('Withdrawn', $output->getText3());
+        $this->assertSame('Withdrawn', $output->getText3());
     }
 }

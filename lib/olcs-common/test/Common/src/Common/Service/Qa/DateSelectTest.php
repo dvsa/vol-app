@@ -117,7 +117,7 @@ final class DateSelectTest extends MockeryTestCase
 
         $this->dateSelect->setName($name);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedSpecification,
             $this->dateSelect->getInputSpecification()
         );

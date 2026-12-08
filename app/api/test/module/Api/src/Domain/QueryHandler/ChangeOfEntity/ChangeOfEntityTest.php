@@ -50,6 +50,6 @@ final class ChangeOfEntityTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 }

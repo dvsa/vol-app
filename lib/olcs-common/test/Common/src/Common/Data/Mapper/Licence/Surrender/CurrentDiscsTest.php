@@ -12,7 +12,7 @@ final class CurrentDiscsTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpMapFromResult')]
     public function testMapFromResult($apiData, $formData): void
     {
-        $this->assertEquals($formData, CurrentDiscs::mapFromResult($apiData));
+        $this->assertSame($formData, CurrentDiscs::mapFromResult($apiData));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpMapFromForm')]

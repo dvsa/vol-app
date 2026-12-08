@@ -35,8 +35,8 @@ final class HtmlConverterTest extends TestCase
         $decoded = json_decode($result, true);
 
         $this->assertCount(1, $decoded['blocks']);
-        $this->assertEquals('paragraph', $decoded['blocks'][0]['type']);
-        $this->assertEquals('Test paragraph', $decoded['blocks'][0]['data']['text']);
+        $this->assertSame('paragraph', $decoded['blocks'][0]['type']);
+        $this->assertSame('Test paragraph', $decoded['blocks'][0]['data']['text']);
     }
 
     public function testConvertPlainText(): void
@@ -47,8 +47,8 @@ final class HtmlConverterTest extends TestCase
         $decoded = json_decode($result, true);
 
         $this->assertCount(1, $decoded['blocks']);
-        $this->assertEquals('paragraph', $decoded['blocks'][0]['type']);
-        $this->assertEquals($plainText, $decoded['blocks'][0]['data']['text']);
+        $this->assertSame('paragraph', $decoded['blocks'][0]['type']);
+        $this->assertSame($plainText, $decoded['blocks'][0]['data']['text']);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('htmlElementsProvider')]
@@ -57,8 +57,8 @@ final class HtmlConverterTest extends TestCase
         $result = $this->sut->convertHtmlToJson($html);
         $decoded = json_decode($result, true);
 
-        $this->assertEquals($expectedType, $decoded['blocks'][0]['type']);
-        $this->assertEquals($expectedData, $decoded['blocks'][0]['data']);
+        $this->assertSame($expectedType, $decoded['blocks'][0]['type']);
+        $this->assertSame($expectedData, $decoded['blocks'][0]['data']);
     }
 
     public static function htmlElementsProvider(): \Iterator
@@ -88,7 +88,7 @@ final class HtmlConverterTest extends TestCase
         $decoded = json_decode($result, true);
 
         // Multiple spaces are normalized to single space
-        $this->assertEquals('reg 31 to be considered', $decoded['blocks'][0]['data']['text']);
+        $this->assertSame('reg 31 to be considered', $decoded['blocks'][0]['data']['text']);
     }
 
     public function testPreservesFormatting(): void
@@ -115,9 +115,9 @@ final class HtmlConverterTest extends TestCase
         $decoded = json_decode($result, true);
 
         $this->assertCount(4, $decoded['blocks']);
-        $this->assertEquals('header', $decoded['blocks'][0]['type']);
-        $this->assertEquals('paragraph', $decoded['blocks'][1]['type']);
-        $this->assertEquals('list', $decoded['blocks'][2]['type']);
-        $this->assertEquals('paragraph', $decoded['blocks'][3]['type']);
+        $this->assertSame('header', $decoded['blocks'][0]['type']);
+        $this->assertSame('paragraph', $decoded['blocks'][1]['type']);
+        $this->assertSame('list', $decoded['blocks'][2]['type']);
+        $this->assertSame('paragraph', $decoded['blocks'][3]['type']);
     }
 }

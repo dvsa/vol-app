@@ -61,7 +61,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             'messages' => ['Permit Window Deleted']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCantDelete(): void
@@ -123,6 +123,6 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             'messages' => ['Id 1 not found']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

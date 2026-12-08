@@ -64,7 +64,7 @@ final class TransactionEntityTest extends EntityTester
 
         $this->sut->setStatus($status);
 
-        $this->assertEquals($expected, $this->sut->isOutstanding());
+        $this->assertSame($expected, $this->sut->isOutstanding());
     }
 
     /**
@@ -91,7 +91,7 @@ final class TransactionEntityTest extends EntityTester
 
         $this->sut->setStatus($status);
 
-        $this->assertEquals($expected, $this->sut->isPaid());
+        $this->assertSame($expected, $this->sut->isPaid());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isPaidProvider')]
@@ -106,7 +106,7 @@ final class TransactionEntityTest extends EntityTester
 
         $this->sut->setStatus($status);
 
-        $this->assertEquals($expected, $this->sut->isComplete());
+        $this->assertSame($expected, $this->sut->isComplete());
     }
 
     /**
@@ -355,9 +355,9 @@ final class TransactionEntityTest extends EntityTester
         $this->sut->setPaymentMethod(new RefData(Fee::METHOD_CASH));
         $this->sut->setStatus(new RefData(Entity::STATUS_COMPLETE));
 
-        $this->assertEquals('15.00', $this->sut->getAmountBeforeAdjustment());
-        $this->assertEquals('20.00', $this->sut->getAmountAfterAdjustment());
-        $this->assertEquals('£15.00 to £20.00', $this->sut->getDisplayAmount());
+        $this->assertSame('15.00', $this->sut->getAmountBeforeAdjustment());
+        $this->assertSame('20.00', $this->sut->getAmountAfterAdjustment());
+        $this->assertSame('£15.00 to £20.00', $this->sut->getDisplayAmount());
     }
 
     public function testGetFeeTransactionIds(): void
@@ -373,7 +373,7 @@ final class TransactionEntityTest extends EntityTester
             )
         );
 
-        $this->assertEquals([self::TRANSACTION_1_ID, self::TRANSACTION_2_ID], $this->sut->getFeeTransactionIds());
+        $this->assertSame([self::TRANSACTION_1_ID, self::TRANSACTION_2_ID], $this->sut->getFeeTransactionIds());
     }
 
     public function testIsWaive(): void
@@ -426,7 +426,7 @@ final class TransactionEntityTest extends EntityTester
             new ArrayCollection([$ft1, $ft2, $ft3])
         );
 
-        $this->assertEquals([$ft3], $this->sut->getFeeTransactionsForReversal());
+        $this->assertSame([$ft3], $this->sut->getFeeTransactionsForReversal());
     }
 
     public function testGetFeeTransactionsForAdjustment(): void
@@ -440,7 +440,7 @@ final class TransactionEntityTest extends EntityTester
             new ArrayCollection([$ft1, $ft2])
         );
 
-        $this->assertEquals([$ft2], $this->sut->getFeeTransactionsForAdjustment());
+        $this->assertSame([$ft2], $this->sut->getFeeTransactionsForAdjustment());
     }
 
     public function testGetProcessedByFullName(): void
@@ -458,7 +458,7 @@ final class TransactionEntityTest extends EntityTester
 
         $this->sut->setProcessedByUser($user);
 
-        $this->assertEquals('unit_ForeName unit_FamilyName', $this->sut->getProcessedByFullName());
+        $this->assertSame('unit_ForeName unit_FamilyName', $this->sut->getProcessedByFullName());
 
         //  check on null
         $this->sut->setProcessedByUser(null);
@@ -474,7 +474,7 @@ final class TransactionEntityTest extends EntityTester
 
         $this->sut->setProcessedByUser($user);
 
-        $this->assertEquals('foo', $this->sut->getProcessedByFullName());
+        $this->assertSame('foo', $this->sut->getProcessedByFullName());
     }
 
     public function testGetFees(): void
@@ -489,7 +489,7 @@ final class TransactionEntityTest extends EntityTester
             new ArrayCollection([$ft])
         );
 
-        $this->assertEquals([
+        $this->assertSame([
             self::FEE_1_ID => $fee,
         ], $this->sut->getFees());
     }
@@ -575,7 +575,7 @@ final class TransactionEntityTest extends EntityTester
         );
 
         //  check is Reversal
-        $this->assertEquals(13, $this->sut->getAmountAllocatedToFeeId(self::FEE_1_ID));
+        $this->assertSame(13, $this->sut->getAmountAllocatedToFeeId(self::FEE_1_ID));
     }
 
     public function testGetRelatedOrganisation(): void
@@ -597,7 +597,7 @@ final class TransactionEntityTest extends EntityTester
         );
 
         //  check is Reversal
-        $this->assertEquals([
+        $this->assertSame([
             self::ORG_1_ID => $org,
         ], $this->sut->getRelatedOrganisation());
     }

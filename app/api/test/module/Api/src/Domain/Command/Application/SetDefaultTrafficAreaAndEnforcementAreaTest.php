@@ -21,9 +21,9 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends \PHPUnit\Framewo
 
         $command = SetDefaultTrafficAreaAndEnforcementArea::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(123, $command->getOperatingCentre());
-        $this->assertEquals('AB1 2CD', $command->getPostcode());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(123, $command->getOperatingCentre());
+        $this->assertSame('AB1 2CD', $command->getPostcode());
 
         $this->assertEquals($data, $command->getArrayCopy());
     }

@@ -81,8 +81,8 @@ final class CheckReputeTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
         $messages = $result->getMessages();
 
-        $this->assertEquals($tmId, $result->getId('Transport Manager'));
-        $this->assertEquals($createdDocumentId, $result->getId('document'));
+        $this->assertSame($tmId, $result->getId('Transport Manager'));
+        $this->assertSame($createdDocumentId, $result->getId('document'));
         $this->assertContains('Repute check response received from INR: tm name', $messages);
         $this->assertContains($documentCreateMessage, $messages);
         $this->assertContains($documentProcessMessage, $messages);

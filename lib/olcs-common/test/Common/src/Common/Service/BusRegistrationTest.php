@@ -25,8 +25,8 @@ final class BusRegistrationTest extends \PHPUnit\Framework\TestCase
         $this->assertIsArray($result);
         $this->assertSame($licence['id'], $result['licence']['id']);
 
-        $this->assertEquals(BusRegistration::STATUS_NEW, $result['status']);
-        $this->assertEquals(BusRegistration::STATUS_NEW, $result['revertStatus']);
+        $this->assertSame(BusRegistration::STATUS_NEW, $result['status']);
+        $this->assertSame(BusRegistration::STATUS_NEW, $result['revertStatus']);
 
         $this->assertArrayHasKey('shortNotice', $result);
         $this->assertNotEmpty($result['shortNotice']);
@@ -51,14 +51,14 @@ final class BusRegistrationTest extends \PHPUnit\Framework\TestCase
         $sut = new BusRegistration();
         $result = $sut->createVariation($new, $mostRecent);
 
-        $this->assertEquals(4, $result['variationNo']);
-        $this->assertEquals(BusRegistration::STATUS_VAR, $result['status']);
-        $this->assertEquals(BusRegistration::STATUS_VAR, $result['revertStatus']);
+        $this->assertSame(4, $result['variationNo']);
+        $this->assertSame(BusRegistration::STATUS_VAR, $result['status']);
+        $this->assertSame(BusRegistration::STATUS_VAR, $result['revertStatus']);
 
         $this->assertSame($new['id'], $result['parent']['id']);
 
-        $this->assertEquals('N', $result['trcConditionChecked']);
-        $this->assertEquals(['serviceNo' => '4a'], $result['otherServices'][0]);
+        $this->assertSame('N', $result['trcConditionChecked']);
+        $this->assertSame(['serviceNo' => '4a'], $result['otherServices'][0]);
 
         $this->assertArrayNotHasKey('id', $result);
 
@@ -77,9 +77,9 @@ final class BusRegistrationTest extends \PHPUnit\Framework\TestCase
         $sut = new BusRegistration();
         $result = $sut->createCancellation($variation, $mostRecent);
 
-        $this->assertEquals(5, $result['variationNo']);
-        $this->assertEquals(BusRegistration::STATUS_CANCEL, $result['status']);
-        $this->assertEquals(BusRegistration::STATUS_CANCEL, $result['revertStatus']);
+        $this->assertSame(5, $result['variationNo']);
+        $this->assertSame(BusRegistration::STATUS_CANCEL, $result['status']);
+        $this->assertSame(BusRegistration::STATUS_CANCEL, $result['revertStatus']);
     }
 
     public function testGetCascadeOptions(): void

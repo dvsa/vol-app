@@ -37,7 +37,7 @@ final class DiscListTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $result = $bookmark->render();
 
-        $this->assertEquals('', $result);
+        $this->assertSame('', $result);
     }
 
     public function testRenderWithTwoDiscsStillReturnsFullPage(): void
@@ -215,7 +215,7 @@ final class DiscListTest extends m\Adapter\Phpunit\MockeryTestCase
         $bookmark->setParser($parser);
 
         $result = $bookmark->render();
-        $this->assertEquals('foobarbaz', $result);
+        $this->assertSame('foobarbaz', $result);
     }
 
     public function testRenderWithPinnedLayoutToggleOnIncludesAlignmentTokens(): void

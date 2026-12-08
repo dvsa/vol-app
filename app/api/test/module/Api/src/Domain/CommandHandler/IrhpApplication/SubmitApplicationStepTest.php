@@ -101,7 +101,7 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [self::DESTINATION_NAME],
             $result->getMessages()
         );
@@ -127,7 +127,7 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [self::DESTINATION_NAME],
             $result->getMessages()
         );

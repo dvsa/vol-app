@@ -55,11 +55,11 @@ final class SearchTest extends MockeryTestCase
     public function testFilterFunctionality(array $setFilters, array $getFilters, array $filterNames): void
     {
         // Uses fluent interface to test
-        $this->assertEquals($getFilters, $this->sut->setFilters($setFilters)->getFilters());
+        $this->assertSame($getFilters, $this->sut->setFilters($setFilters)->getFilters());
 
         //die(var_export($systemUnderTest->getFilterNames(), 1));
 
-        $this->assertEquals($filterNames, $this->sut->getFilterNames());
+        $this->assertSame($filterNames, $this->sut->getFilterNames());
     }
 
     /**

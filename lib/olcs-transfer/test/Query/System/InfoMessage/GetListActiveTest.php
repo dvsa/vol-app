@@ -13,6 +13,6 @@ final class GetListActiveTest extends \PHPUnit\Framework\TestCase
     {
         $query = GetListActive::create(['isInternal' => true]);
 
-        $this->assertEquals(true, $query->isInternal());
+        $this->assertSame(true, $query->isInternal());
     }
 }

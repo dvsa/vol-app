@@ -55,6 +55,6 @@ final class ReviewTest extends QueryHandlerTestCase
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]->shouldReceive('isGranted')
             ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)->once()->andReturn(true);
 
-        $this->assertEquals(['markup' => '<markup>'], $this->sut->handleQuery($query));
+        $this->assertSame(['markup' => '<markup>'], $this->sut->handleQuery($query));
     }
 }

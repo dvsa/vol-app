@@ -17,6 +17,6 @@ final class ReviveFromWithdrawnTest extends \PHPUnit\Framework\TestCase
 
         $command = ReviveFromWithdrawn::create($data);
 
-        $this->assertEquals(114, $command->getId());
+        $this->assertSame(114, $command->getId());
     }
 }

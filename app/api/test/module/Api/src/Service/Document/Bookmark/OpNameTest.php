@@ -53,6 +53,6 @@ final class OpNameTest extends \PHPUnit\Framework\TestCase
         $bookmark = new OpName();
         $bookmark->setData($results);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 }

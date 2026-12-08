@@ -23,7 +23,7 @@ final class GoodsVehiclesTest extends MockeryTestCase
         $sut = GoodsVehicles::create(['vehicleIds' => $expectedVehicleIds]);
 
         // Assert
-        $this->assertEquals($expectedVehicleIds, $sut->getVehicleIds());
+        $this->assertSame($expectedVehicleIds, $sut->getVehicleIds());
     }
 
     public function testGetVehicleIdsReturnsNullProvided(): void

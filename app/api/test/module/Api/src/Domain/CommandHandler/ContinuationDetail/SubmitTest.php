@@ -70,8 +70,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->assertSame($this->refData[RefData::SIG_PHYSICAL_SIGNATURE], $continuationDetail->getSignatureType());
         $this->assertTrue($continuationDetail->getIsDigital());
 
-        $this->assertEquals(['ContinuationDetail submitted'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail submitted'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandDigitalSignature(): void
@@ -104,8 +104,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->assertSame($this->refData[RefData::SIG_DIGITAL_SIGNATURE], $continuationDetail->getSignatureType());
         $this->assertTrue($continuationDetail->getIsDigital());
 
-        $this->assertEquals(['ContinuationDetail submitted'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail submitted'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandNoFees(): void
@@ -148,8 +148,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->assertSame(567, $continuationDetail->getTotCommunityLicences());
         $this->assertSame(2, $continuationDetail->getTotPsvDiscs());
 
-        $this->assertEquals(['CONTINUE_LICENCE', 'ContinuationDetail submitted'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['CONTINUE_LICENCE', 'ContinuationDetail submitted'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandNoFeesDontUseDefaultsForTotals(): void
@@ -192,7 +192,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->assertSame(2, $continuationDetail->getTotCommunityLicences());
         $this->assertSame(3, $continuationDetail->getTotPsvDiscs());
 
-        $this->assertEquals(['CONTINUE_LICENCE', 'ContinuationDetail submitted'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['CONTINUE_LICENCE', 'ContinuationDetail submitted'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 }

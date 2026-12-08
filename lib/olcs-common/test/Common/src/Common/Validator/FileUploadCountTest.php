@@ -12,7 +12,7 @@ final class FileUploadCountTest extends MockeryTestCase
     public function testSetOptions(): void
     {
         $sut = new FileUploadCount(['min' => '23']);
-        $this->assertEquals(23, $sut->getMin());
+        $this->assertSame(23, $sut->getMin());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderTestIsValid')]

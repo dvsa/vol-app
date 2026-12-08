@@ -72,6 +72,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['System Info Message \'' . $id . '\' updated'], $actual->getMessages());
+        $this->assertSame(['System Info Message \'' . $id . '\' updated'], $actual->getMessages());
     }
 }

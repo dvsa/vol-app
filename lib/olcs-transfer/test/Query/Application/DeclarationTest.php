@@ -15,6 +15,6 @@ final class DeclarationTest extends \PHPUnit\Framework\TestCase
     {
         $command = Declaration::create(['id' => 111, 'foo' => 'bar']);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
     }
 }

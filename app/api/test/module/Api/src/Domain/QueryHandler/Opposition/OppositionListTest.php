@@ -40,7 +40,7 @@ final class OppositionListTest extends QueryHandlerTestCase
             ->andReturn([$mockResult, clone $mockResult]);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo', 'foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo', 'foo']);
     }
 }

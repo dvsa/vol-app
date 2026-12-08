@@ -117,8 +117,8 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                 function (Person $person) use (&$savedPerson) {
                     $savedPerson = $person;
                     $person->setId(222);
-                    $this->assertEquals('Bob', $person->getForename());
-                    $this->assertEquals('Barker', $person->getFamilyName());
+                    $this->assertSame('Bob', $person->getForename());
+                    $this->assertSame('Barker', $person->getFamilyName());
                     $this->assertSame('1965-01-01', $person->getBirthDate()->format('Y-m-d'));
                 }
             );
@@ -146,7 +146,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                         $this->assertNull($contactDetails->getEmailAddress());
                         $this->assertSame($savedPerson, $contactDetails->getPerson());
                     }
-                    $this->assertEquals('33' . $cdCount, $contactDetails->getAddress()->getId());
+                    $this->assertSame('33' . $cdCount, $contactDetails->getAddress()->getId());
                 }
             );
 
@@ -175,7 +175,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $transportManagerApplication->setId(666);
                     $this->assertSame($savedTm, $transportManagerApplication->getTransportManager());
                     $this->assertSame($mockApplication, $transportManagerApplication->getApplication());
-                    $this->assertEquals('A', $transportManagerApplication->getAction());
+                    $this->assertSame('A', $transportManagerApplication->getAction());
                     $this->assertSame(
                         $this->refData[TransportManagerApplication::STATUS_POSTAL_APPLICATION],
                         $transportManagerApplication->getTmApplicationStatus()
@@ -260,8 +260,8 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                 function (Person $person) use (&$savedPerson) {
                     $savedPerson = $person;
                     $person->setId(222);
-                    $this->assertEquals('Bob', $person->getForename());
-                    $this->assertEquals('Barker', $person->getFamilyName());
+                    $this->assertSame('Bob', $person->getForename());
+                    $this->assertSame('Barker', $person->getFamilyName());
                     $this->assertSame('1965-01-01', $person->getBirthDate()->format('Y-m-d'));
                 }
             );
@@ -286,10 +286,10 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $savedContactDetails[] = $contactDetails;
                     $contactDetails->setId('44' . ++$cdCount);
                     if ($cdCount === 1) {
-                        $this->assertEquals('foo@bar.com', $contactDetails->getEmailAddress());
+                        $this->assertSame('foo@bar.com', $contactDetails->getEmailAddress());
                         $this->assertSame($savedPerson, $contactDetails->getPerson());
                     }
-                    $this->assertEquals('33' . $cdCount, $contactDetails->getAddress()->getId());
+                    $this->assertSame('33' . $cdCount, $contactDetails->getAddress()->getId());
                 }
             );
 
@@ -324,7 +324,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $transportManagerApplication->setId(666);
                     $this->assertSame($savedTm, $transportManagerApplication->getTransportManager());
                     $this->assertSame($mockApplication, $transportManagerApplication->getApplication());
-                    $this->assertEquals('A', $transportManagerApplication->getAction());
+                    $this->assertSame('A', $transportManagerApplication->getAction());
                     $this->assertSame(
                         $this->refData[TransportManagerApplication::STATUS_INCOMPLETE],
                         $transportManagerApplication->getTmApplicationStatus()
@@ -346,9 +346,9 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $userId = 777;
                     $user->setId($userId);
                     $this->assertSame($savedContactDetails[0], $user->getContactDetails());
-                    $this->assertEquals('Foo', $user->getLoginId());
+                    $this->assertSame('Foo', $user->getLoginId());
                     $this->assertCount(1, $user->getRoles());
-                    $this->assertEquals(Role::ROLE_OPERATOR_TM, $user->getRoles()->first()->getRole());
+                    $this->assertSame(Role::ROLE_OPERATOR_TM, $user->getRoles()->first()->getRole());
                     $this->assertSame($savedTm, $user->getTransportManager());
 
                     $this->expectedSideEffect(
@@ -519,8 +519,8 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                 function (Person $person) use (&$savedPerson) {
                     $savedPerson = $person;
                     $person->setId(222);
-                    $this->assertEquals('Bob', $person->getForename());
-                    $this->assertEquals('Barker', $person->getFamilyName());
+                    $this->assertSame('Bob', $person->getForename());
+                    $this->assertSame('Barker', $person->getFamilyName());
                     $this->assertSame('1965-01-01', $person->getBirthDate()->format('Y-m-d'));
                 }
             );
@@ -545,10 +545,10 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $savedContactDetails[] = $contactDetails;
                     $contactDetails->setId('44' . ++$cdCount);
                     if ($cdCount === 1) {
-                        $this->assertEquals('foo@bar.com', $contactDetails->getEmailAddress());
+                        $this->assertSame('foo@bar.com', $contactDetails->getEmailAddress());
                         $this->assertSame($savedPerson, $contactDetails->getPerson());
                     }
-                    $this->assertEquals('33' . $cdCount, $contactDetails->getAddress()->getId());
+                    $this->assertSame('33' . $cdCount, $contactDetails->getAddress()->getId());
                 }
             );
 
@@ -583,7 +583,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $transportManagerApplication->setId(666);
                     $this->assertSame($savedTm, $transportManagerApplication->getTransportManager());
                     $this->assertSame($mockApplication, $transportManagerApplication->getApplication());
-                    $this->assertEquals('A', $transportManagerApplication->getAction());
+                    $this->assertSame('A', $transportManagerApplication->getAction());
                     $this->assertSame(
                         $this->refData[TransportManagerApplication::STATUS_INCOMPLETE],
                         $transportManagerApplication->getTmApplicationStatus()
@@ -605,9 +605,9 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $userId = 777;
                     $user->setId($userId);
                     $this->assertSame($savedContactDetails[0], $user->getContactDetails());
-                    $this->assertEquals('Foo', $user->getLoginId());
+                    $this->assertSame('Foo', $user->getLoginId());
                     $this->assertCount(1, $user->getRoles());
-                    $this->assertEquals(Role::ROLE_OPERATOR_TM, $user->getRoles()->first()->getRole());
+                    $this->assertSame(Role::ROLE_OPERATOR_TM, $user->getRoles()->first()->getRole());
                     $this->assertSame($savedTm, $user->getTransportManager());
                 }
             );

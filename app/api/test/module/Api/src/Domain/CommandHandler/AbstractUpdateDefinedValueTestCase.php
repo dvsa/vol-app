@@ -77,12 +77,12 @@ abstract class AbstractUpdateDefinedValueTestCase extends AbstractCommandHandler
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [$this->repoServiceName . ' updated'],
             $result->getMessages()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $entityId,
             $result->getId($this->repoServiceName)
         );

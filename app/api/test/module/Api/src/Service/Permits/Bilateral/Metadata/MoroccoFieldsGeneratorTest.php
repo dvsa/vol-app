@@ -59,7 +59,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
             'value' => $moroccoPermitsRequired,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->moroccoFieldsGenerator->generate($this->irhpPermitStock, $irhpPermitApplication)
         );
@@ -73,7 +73,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
             'value' => null,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->moroccoFieldsGenerator->generate($this->irhpPermitStock, null)
         );
@@ -94,7 +94,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
             'value' => null,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->moroccoFieldsGenerator->generate($this->irhpPermitStock, $irhpPermitApplication)
         );

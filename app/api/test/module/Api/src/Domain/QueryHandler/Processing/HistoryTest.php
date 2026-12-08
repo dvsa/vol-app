@@ -70,7 +70,7 @@ final class HistoryTest extends QueryHandlerTestCase
             'count' => 5
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

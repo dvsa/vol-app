@@ -29,7 +29,7 @@ final class YesNoTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderIsValid')]
     public function testIsValid($value, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value));
+        $this->assertSame($expected, $this->sut->isValid($value));
     }
 
     public static function dataProviderIsValid(): \Iterator

@@ -71,7 +71,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleQueryForBilateral(): void
@@ -130,7 +130,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleQueryForBilateralMismatchedIds(): void

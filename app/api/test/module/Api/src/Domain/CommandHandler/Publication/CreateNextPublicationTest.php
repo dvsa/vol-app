@@ -83,16 +83,16 @@ final class CreateNextPublicationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[PublicationEntity::PUB_NEW_STATUS],
             $savedPublication->getPubStatus()
         );
-        $this->assertEquals($trafficAreaMock, $savedPublication->getTrafficArea());
-        $this->assertEquals($docTemplateMock, $savedPublication->getDocTemplate());
-        $this->assertEquals($nextPublicationDate, $savedPublication->getPubDate());
-        $this->assertEquals($pubType, $savedPublication->getPubType());
-        $this->assertEquals($publicationNo + 1, $savedPublication->getPublicationNo());
+        $this->assertSame($trafficAreaMock, $savedPublication->getTrafficArea());
+        $this->assertSame($docTemplateMock, $savedPublication->getDocTemplate());
+        $this->assertSame($nextPublicationDate, $savedPublication->getPubDate());
+        $this->assertSame($pubType, $savedPublication->getPubType());
+        $this->assertSame($publicationNo + 1, $savedPublication->getPublicationNo());
     }
 }

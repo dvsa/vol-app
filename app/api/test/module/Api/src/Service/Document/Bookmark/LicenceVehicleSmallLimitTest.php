@@ -24,13 +24,13 @@ final class LicenceVehicleSmallLimitTest extends \PHPUnit\Framework\TestCase
     {
         $bookmark = new LicenceVehicleSmallLimit();
         $bookmark->setData(['totAuthSmallVehicles' => null]);
-        $this->assertEquals(LicenceVehicleSmallLimit::EMPTY_AUTH, $bookmark->render());
+        $this->assertSame(LicenceVehicleSmallLimit::EMPTY_AUTH, $bookmark->render());
     }
 
     public function testRender(): void
     {
         $bookmark = new LicenceVehicleSmallLimit();
         $bookmark->setData(['totAuthSmallVehicles' => 1]);
-        $this->assertEquals(1, $bookmark->render());
+        $this->assertSame(1, $bookmark->render());
     }
 }

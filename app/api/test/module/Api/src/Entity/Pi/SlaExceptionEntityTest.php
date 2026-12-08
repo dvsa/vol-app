@@ -39,9 +39,9 @@ final class SlaExceptionEntityTest extends EntityTester
 
         $sut = new Entity($slaDescription, $slaExceptionDescription, $effectiveFrom);
 
-        $this->assertEquals($slaDescription, $sut->getSlaDescription());
-        $this->assertEquals($slaExceptionDescription, $sut->getSlaExceptionDescription());
-        $this->assertEquals($effectiveFrom, $sut->getEffectiveFrom());
+        $this->assertSame($slaDescription, $sut->getSlaDescription());
+        $this->assertSame($slaExceptionDescription, $sut->getSlaExceptionDescription());
+        $this->assertSame($effectiveFrom, $sut->getEffectiveFrom());
         $this->assertNull($sut->getEffectiveTo()); // Should be null initially
     }
 

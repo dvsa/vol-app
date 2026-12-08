@@ -36,7 +36,7 @@ final class NoOfPermitsNotEmptyTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerIsValid')]
     public function testIsValid($value, $expected): void
     {
-        $this->assertEquals($expected, $this->validator->isValid($value, null));
+        $this->assertSame($expected, $this->validator->isValid($value, null));
     }
 
     public function testMessageTemplates(): void
@@ -46,7 +46,7 @@ final class NoOfPermitsNotEmptyTest extends \PHPUnit\Framework\TestCase
             NotEmpty::INVALID => 'Invalid type given. String, integer, float, boolean or array expected'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedValue,
             $this->validator->getMessageTemplates()
         );

@@ -133,7 +133,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWhenCantChangeWithChange1(): void
@@ -264,7 +264,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWhenCantChangeWithoutChangeWithoutApplication2(): void
@@ -301,7 +301,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWhenCantChangeWithoutChangeWithApplication(): void
@@ -349,7 +349,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWhenCanChangeWithChange(): void
@@ -403,7 +403,7 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->refData[OrganisationEntity::ORG_TYPE_SOLE_TRADER], $organisation->getType());
     }
@@ -452,6 +452,6 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

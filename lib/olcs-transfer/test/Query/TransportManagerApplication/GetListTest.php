@@ -23,10 +23,10 @@ final class GetListTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(11, $query->getUser());
-        $this->assertEquals(12, $query->getApplication());
-        $this->assertEquals(13, $query->getTransportManager());
-        $this->assertEquals(14, $query->getAppStatuses());
+        $this->assertSame(11, $query->getUser());
+        $this->assertSame(12, $query->getApplication());
+        $this->assertSame(13, $query->getTransportManager());
+        $this->assertSame(14, $query->getAppStatuses());
         $this->assertEquals(15, $query->getFilterByOrgUser());
     }
 }

@@ -17,10 +17,10 @@ final class UniqueCountriesByLicenceTest extends \PHPUnit\Framework\TestCase
                 'irhpPermitType' => 2,
             ]
         );
-        $this->assertEquals(7, $sut->getLicence());
-        $this->assertEquals(2, $sut->getIrhpPermitType());
+        $this->assertSame(7, $sut->getLicence());
+        $this->assertSame(2, $sut->getIrhpPermitType());
         $this->assertNull($sut->getValidOnly());
-        $this->assertEquals([
+        $this->assertSame([
             'licence' => 7,
             'irhpPermitType' => 2,
             'validOnly' => null,
@@ -36,10 +36,10 @@ final class UniqueCountriesByLicenceTest extends \PHPUnit\Framework\TestCase
                 'validOnly' => true,
             ]
         );
-        $this->assertEquals(7, $sut->getLicence());
-        $this->assertEquals(2, $sut->getIrhpPermitType());
-        $this->assertEquals(true, $sut->getValidOnly());
-        $this->assertEquals([
+        $this->assertSame(7, $sut->getLicence());
+        $this->assertSame(2, $sut->getIrhpPermitType());
+        $this->assertSame(true, $sut->getValidOnly());
+        $this->assertSame([
             'licence' => 7,
             'irhpPermitType' => 2,
             'validOnly' => true,

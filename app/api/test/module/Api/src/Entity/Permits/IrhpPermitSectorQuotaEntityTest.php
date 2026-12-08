@@ -31,8 +31,8 @@ final class IrhpPermitSectorQuotaEntityTest extends EntityTester
         $entity = $this->createEntity($sector, $stock);
 
         $this->assertInstanceOf(Entity::class, $entity);
-        $this->assertEquals($sector, $entity->getSector());
-        $this->assertEquals($stock, $entity->getIrhpPermitStock());
+        $this->assertSame($sector, $entity->getSector());
+        $this->assertSame($stock, $entity->getIrhpPermitStock());
     }
 
     public function testUpdate(): void
@@ -42,7 +42,7 @@ final class IrhpPermitSectorQuotaEntityTest extends EntityTester
         $entity = $this->createEntity();
         $entity->update($quotaNumber);
 
-        $this->assertEquals($quotaNumber, $entity->getQuotaNumber());
+        $this->assertSame($quotaNumber, $entity->getQuotaNumber());
     }
 
     /**

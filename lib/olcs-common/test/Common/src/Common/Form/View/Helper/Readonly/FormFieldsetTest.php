@@ -32,7 +32,7 @@ final class FormFieldsetTest extends MockeryTestCase
         $sut = new FormFieldset();
         $sut->setView($mockView);
 
-        $this->assertEquals($expect, $sut($element));
+        $this->assertSame($expect, $sut($element));
     }
 
     /**

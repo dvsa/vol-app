@@ -28,7 +28,7 @@ final class CreateOfficeCopyTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1, $command->getLicence());
-        $this->assertEquals(2, $command->getIdentifier());
+        $this->assertSame(1, $command->getLicence());
+        $this->assertSame(2, $command->getIdentifier());
     }
 }

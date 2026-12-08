@@ -53,6 +53,6 @@ final class VariationBusinessTypeReviewServiceTest extends MockeryTestCase
             'freetext' => 'variation-review-business-type-change-translated'
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

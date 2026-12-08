@@ -86,7 +86,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             'id' => ['tasks' => 1],
             'messages' => ['Need to reassign 1 task(s)']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithValidate(): void

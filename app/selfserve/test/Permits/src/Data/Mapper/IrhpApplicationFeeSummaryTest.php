@@ -140,7 +140,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -440,7 +440,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -554,7 +554,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -698,7 +698,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -861,7 +861,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -1025,7 +1025,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -1203,7 +1203,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );

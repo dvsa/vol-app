@@ -15,6 +15,6 @@ final class ObjDeadlineTest extends MockeryTestCase
         $sut = new ObjDeadline();
         $sut->setData(['pubDate' => '2003-02-01']);
 
-        $this->assertEquals('22/02/2003', $sut->render());
+        $this->assertSame('22/02/2003', $sut->render());
     }
 }

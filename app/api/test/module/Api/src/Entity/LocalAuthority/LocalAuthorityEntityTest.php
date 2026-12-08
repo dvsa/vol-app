@@ -25,7 +25,7 @@ final class LocalAuthorityEntityTest extends EntityTester
         $emailAddress = 'some@email.com';
         $entity = new Entity();
         $entity->update($description, $emailAddress);
-        $this->assertEquals($description, $entity->getDescription());
-        $this->assertEquals($emailAddress, $entity->getEmailAddress());
+        $this->assertSame($description, $entity->getDescription());
+        $this->assertSame($emailAddress, $entity->getEmailAddress());
     }
 }

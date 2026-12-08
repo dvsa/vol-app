@@ -81,9 +81,9 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
             ->andReturnUsing(
                 function ($dto) {
                     if (is_a($dto, 'Dvsa\Olcs\Transfer\Query\User\UserListInternal')) {
-                        $this->assertEquals($this->userListParams['sort'], $dto->getSort());
-                        $this->assertEquals($this->userListParams['order'], $dto->getOrder());
-                        $this->assertEquals($this->userListParams['team'], $dto->getTeam());
+                        $this->assertSame($this->userListParams['sort'], $dto->getSort());
+                        $this->assertSame($this->userListParams['order'], $dto->getOrder());
+                        $this->assertSame($this->userListParams['team'], $dto->getTeam());
                         return $this->queryA;
                     }
                     if (is_a($dto, 'Dvsa\Olcs\Transfer\Query\MyAccount\MyAccount')) {
@@ -100,9 +100,9 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
             ->andReturnUsing(
                 function ($dto) {
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\User\UserListInternal::class, $dto);
-                    $this->assertEquals($this->userListParams['sort'], $dto->getSort());
-                    $this->assertEquals($this->userListParams['order'], $dto->getOrder());
-                    $this->assertEquals($this->userListParams['team'], $dto->getTeam());
+                    $this->assertSame($this->userListParams['sort'], $dto->getSort());
+                    $this->assertSame($this->userListParams['order'], $dto->getOrder());
+                    $this->assertSame($this->userListParams['team'], $dto->getTeam());
                     return $this->queryA;
                 }
             );
@@ -189,7 +189,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
             6 => 'Adam Peterbottom'
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -210,7 +210,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 
         $expected = [];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -257,7 +257,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

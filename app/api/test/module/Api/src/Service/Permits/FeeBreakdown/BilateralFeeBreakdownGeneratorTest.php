@@ -214,7 +214,7 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $bilateralFeeBreakdownGenerator->generate($irhpApplication)
         );

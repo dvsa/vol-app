@@ -21,8 +21,8 @@ final class ApplicationNameTest extends \PHPUnit\Framework\TestCase
         $config = [];
         $sut = new ApplicationName($config);
 
-        $this->assertEquals('', $sut->__invoke());
-        $this->assertEquals('', $sut->render());
+        $this->assertSame('', $sut->__invoke());
+        $this->assertSame('', $sut->render());
     }
 
     /**
@@ -33,7 +33,7 @@ final class ApplicationNameTest extends \PHPUnit\Framework\TestCase
         $config = ['application-name' => 'Yo'];
         $sut = new ApplicationName($config);
 
-        $this->assertEquals('Yo', $sut->__invoke());
-        $this->assertEquals('Yo', $sut->render());
+        $this->assertSame('Yo', $sut->__invoke());
+        $this->assertSame('Yo', $sut->render());
     }
 }

@@ -57,7 +57,7 @@ final class BrLogoTest extends \PHPUnit\Framework\TestCase
         $bookmark->setFileStore($fileStoreMock);
         $bookmark->setParser($parserMock);
 
-        $this->assertEquals(
+        $this->assertSame(
             !empty($image) ? 'an image' : '',
             $bookmark->render()
         );

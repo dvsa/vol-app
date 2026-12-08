@@ -22,6 +22,6 @@ final class AbstractDownloadTest extends MockeryTestCase
 
         $sut = $class::create($data);
 
-        $this->assertEquals('unit_Inline', $sut->isInline());
+        $this->assertSame('unit_Inline', $sut->isInline());
     }
 }

@@ -26,6 +26,6 @@ final class ProcessContinuationNotSoughtTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['id' => 1, 'version' => 2], $result);
+        $this->assertSame(['id' => 1, 'version' => 2], $result);
     }
 }

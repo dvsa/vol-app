@@ -71,6 +71,6 @@ final class TaskTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['foo' => 'bar', 'taskHistory' => ['foo']], $result->serialize());
+        $this->assertSame(['foo' => 'bar', 'taskHistory' => ['foo']], $result->serialize());
     }
 }

@@ -56,7 +56,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommand(): void
@@ -178,7 +178,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithRemoveVehicleException(): void
@@ -236,7 +236,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoEmailAddress(): void
@@ -305,7 +305,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandSorting(): void
@@ -460,7 +460,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithSendEmailException(): void
@@ -543,6 +543,6 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

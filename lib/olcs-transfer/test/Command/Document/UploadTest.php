@@ -61,33 +61,33 @@ final class UploadTest extends TestCase
         /** @var Upload $command */
         $command = Upload::create($data);
 
-        $this->assertEquals($filename, $command->getFilename());
-        $this->assertEquals($content, $command->getContent());
-        $this->assertEquals($irfoOrganisation, $command->getIrfoOrganisation());
-        $this->assertEquals($submission, $command->getSubmission());
-        $this->assertEquals($trafficArea, $command->getTrafficArea());
-        $this->assertEquals($operatingCentre, $command->getOperatingCentre());
-        $this->assertEquals($opposition, $command->getOpposition());
-        $this->assertEquals($category, $command->getCategory());
-        $this->assertEquals($subCategory, $command->getSubCategory());
-        $this->assertEquals($description, $command->getDescription());
-        $this->assertEquals($isExternal, $command->getIsExternal());
-        $this->assertEquals($isScan, $command->getIsScan());
-        $this->assertEquals($isEbsrPack, $command->getIsEbsrPack());
-        $this->assertEquals($issuedDate, $command->getIssuedDate());
-        $this->assertEquals($user, $command->getUser());
-        $this->assertEquals($shouldUploadOnly, $command->getShouldUploadOnly());
-        $this->assertEquals($additionalCopy, $command->getAdditionalCopy());
-        $this->assertEquals($additionalEntities, $command->getAdditionalEntities());
-        $this->assertEquals($irhpApplication, $command->getIrhpApplication());
-        $this->assertEquals($surrender, $command->getSurrender());
-        $this->assertEquals($isPostSubmissionUpload, $command->getIsPostSubmissionUpload());
+        $this->assertSame($filename, $command->getFilename());
+        $this->assertSame($content, $command->getContent());
+        $this->assertSame($irfoOrganisation, $command->getIrfoOrganisation());
+        $this->assertSame($submission, $command->getSubmission());
+        $this->assertSame($trafficArea, $command->getTrafficArea());
+        $this->assertSame($operatingCentre, $command->getOperatingCentre());
+        $this->assertSame($opposition, $command->getOpposition());
+        $this->assertSame($category, $command->getCategory());
+        $this->assertSame($subCategory, $command->getSubCategory());
+        $this->assertSame($description, $command->getDescription());
+        $this->assertSame($isExternal, $command->getIsExternal());
+        $this->assertSame($isScan, $command->getIsScan());
+        $this->assertSame($isEbsrPack, $command->getIsEbsrPack());
+        $this->assertSame($issuedDate, $command->getIssuedDate());
+        $this->assertSame($user, $command->getUser());
+        $this->assertSame($shouldUploadOnly, $command->getShouldUploadOnly());
+        $this->assertSame($additionalCopy, $command->getAdditionalCopy());
+        $this->assertSame($additionalEntities, $command->getAdditionalEntities());
+        $this->assertSame($irhpApplication, $command->getIrhpApplication());
+        $this->assertSame($surrender, $command->getSurrender());
+        $this->assertSame($isPostSubmissionUpload, $command->getIsPostSubmissionUpload());
     }
 
     public function testSurrenderSetter(): void
     {
         $upload = new Upload();
         $upload->setSurrender(1);
-        $this->assertEquals(1, $upload->getSurrender());
+        $this->assertSame(1, $upload->getSurrender());
     }
 }

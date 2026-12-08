@@ -30,7 +30,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
     public function testSetId(): void
     {
         $this->sut->setId(78);
-        $this->assertEquals(78, $this->sut->getId());
+        $this->assertSame(78, $this->sut->getId());
     }
 
     public function testGetId(): void
@@ -46,7 +46,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchData($id);
 
-        $this->assertEquals($data, $result);
+        $this->assertSame($data, $result);
     }
 
     /**
@@ -59,7 +59,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
     public function testCanHaveCases($application, $expectedResult): void
     {
         $this->sut->setData($application['id'], $application);
-        $this->assertEquals($expectedResult, $this->sut->canHaveCases($application['id']));
+        $this->assertSame($expectedResult, $this->sut->canHaveCases($application['id']));
     }
 
     public function testFetchOperatingCentreData(): void
@@ -81,7 +81,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
@@ -97,7 +97,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($application, $this->sut->fetchOperatingCentreData(78));
+        $this->assertSame($application, $this->sut->fetchOperatingCentreData(78));
     }
 
     public function testFetchOperatingCentreDataWithException(): void
@@ -173,7 +173,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
@@ -189,7 +189,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($application, $this->sut->fetchApplicationData(78));
+        $this->assertSame($application, $this->sut->fetchApplicationData(78));
     }
 
     public function testFetchApplicationDataWithException(): void

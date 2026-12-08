@@ -125,7 +125,7 @@ final class UpdatePsvVehiclesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getHasEnteredReg());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getHasEnteredReg());
     }
 }

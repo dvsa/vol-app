@@ -27,13 +27,13 @@ final class BusRegOtherServiceEntityTest extends EntityTester
         $busReg = new BusReg();
         $serviceNo = 'foo';
         $busRegOtherService = new Entity($busReg, $serviceNo);
-        $this->assertEquals($busReg, $busRegOtherService->getBusReg());
-        $this->assertEquals($serviceNo, $busRegOtherService->getServiceNo());
+        $this->assertSame($busReg, $busRegOtherService->getBusReg());
+        $this->assertSame($serviceNo, $busRegOtherService->getServiceNo());
     }
 
     public function testGetCalculatedValues(): void
     {
         $busRegOtherService = new Entity(new BusReg(), 'foo');
-        $this->assertEquals($busRegOtherService->getCalculatedValues(), ['busReg' => null]);
+        $this->assertSame($busRegOtherService->getCalculatedValues(), ['busReg' => null]);
     }
 }

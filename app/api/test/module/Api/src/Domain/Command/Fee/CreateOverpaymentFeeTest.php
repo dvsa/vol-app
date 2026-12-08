@@ -34,7 +34,7 @@ final class CreateOverpaymentFeeTest extends MockeryTestCase
 
         $command = CreateOverpaymentFee::create($data);
 
-        $this->assertEquals('9.99', $command->getReceivedAmount());
-        $this->assertEquals([$fee1, $fee2], $command->getFees());
+        $this->assertSame('9.99', $command->getReceivedAmount());
+        $this->assertSame([$fee1, $fee2], $command->getFees());
     }
 }

@@ -74,7 +74,7 @@ final class ApplicationConditionsUndertakingsReviewServiceTest extends MockeryTe
                 fn($string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($inputData));
+        $this->assertSame($expected, $this->sut->getConfigFromData($inputData));
     }
 
     public function testGetConfigFromData(): void
@@ -129,6 +129,6 @@ final class ApplicationConditionsUndertakingsReviewServiceTest extends MockeryTe
             ->with(['foo' => 'bar4'], 'application', 'undertakings', 'added')->once()
             ->andReturn('BAR4');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($inputData));
+        $this->assertSame($expected, $this->sut->getConfigFromData($inputData));
     }
 }

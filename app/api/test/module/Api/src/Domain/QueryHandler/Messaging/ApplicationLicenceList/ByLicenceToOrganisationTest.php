@@ -51,7 +51,7 @@ final class ByLicenceToOrganisationTest extends QueryHandlerTestCase
             function ($argument) {
                 $this->assertInstanceOf(ByOrganisation::class, $argument);
                 $this->assertInstanceOf(ByOrganisation::class, $argument);
-                $this->assertEquals(1, $argument->getOrganisation());
+                $this->assertSame(1, $argument->getOrganisation());
                 return true;
             }
         ))->once()->andReturnNull();

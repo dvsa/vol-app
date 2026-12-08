@@ -135,7 +135,7 @@ final class TermsAgreedListenerTest extends MockeryTestCase
         $event = $this->getEvent();
         $event->expects('getResponse')->withNoArgs()->andReturn($response);
 
-        $this->assertEquals($response, $this->sut->onDispatch($event));
+        $this->assertSame($response, $this->sut->onDispatch($event));
     }
 
     private function getEvent(string $route = 'route'): m\MockInterface&m\LegacyMockInterface

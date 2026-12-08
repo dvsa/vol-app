@@ -41,7 +41,7 @@ final class ByApplicationToLicenceTest extends QueryHandlerTestCase
         $this->queryHandler->shouldReceive('handleQuery')
                            ->with(m::on(function ($argument) {
                                $this->assertInstanceOf(ByLicence::class, $argument);
-                               $this->assertEquals(
+                               $this->assertSame(
                                    2,
                                    $argument->getLicence(),
                                    'Expected licence ID used in proxy call to ByLicence to match licence returned from application',

@@ -53,10 +53,10 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function (Entity\System\PublicHoliday $entity) use ($holidayDate, $id) {
                     $this->assertEquals($entity->getPublicHolidayDate(), new DateTime($holidayDate));
-                    $this->assertEquals('Y', $entity->getIsEngland());
-                    $this->assertEquals('N', $entity->getIsWales());
-                    $this->assertEquals('Y', $entity->getIsScotland());
-                    $this->assertEquals('N', $entity->getIsNi());
+                    $this->assertSame('Y', $entity->getIsEngland());
+                    $this->assertSame('N', $entity->getIsWales());
+                    $this->assertSame('Y', $entity->getIsScotland());
+                    $this->assertSame('N', $entity->getIsNi());
 
                     return $entity;
                 }
@@ -65,6 +65,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Public Holiday \'' . $id . '\' updated'], $actual->getMessages());
+        $this->assertSame(['Public Holiday \'' . $id . '\' updated'], $actual->getMessages());
     }
 }

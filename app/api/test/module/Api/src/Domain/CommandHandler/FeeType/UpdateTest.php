@@ -76,6 +76,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ['Fee Type updated'],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -16,8 +16,8 @@ final class QuestionAnswerTest extends \PHPUnit\Framework\TestCase
               'id' => 1,
             ]
         );
-        $this->assertEquals(1, $sut->getId());
-        $this->assertEquals(
+        $this->assertSame(1, $sut->getId());
+        $this->assertSame(
             [
                 'id' => 1,
             ],

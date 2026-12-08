@@ -104,7 +104,7 @@ final class PostRedirectGetTraitTest extends MockeryTestCase
 
         $this->assertSame($response, $result);
         $this->assertSame(303, $result->getStatusCode());
-        $this->assertEquals(['field' => 'value'], $this->container->offsetGet('post'));
+        $this->assertSame(['field' => 'value'], $this->container->offsetGet('post'));
     }
 
     public function testGetWithStoredDataReturnsArrayAndClearsContainer(): void
@@ -114,7 +114,7 @@ final class PostRedirectGetTraitTest extends MockeryTestCase
 
         $result = $this->sut->prg();
 
-        $this->assertEquals(['field' => 'value'], $result);
+        $this->assertSame(['field' => 'value'], $result);
         $this->assertFalse($this->container->offsetExists('post'));
     }
 
@@ -140,7 +140,7 @@ final class PostRedirectGetTraitTest extends MockeryTestCase
         $postResult = $this->sut->prg();
 
         $this->assertInstanceOf(Response::class, $postResult);
-        $this->assertEquals(['name' => 'alice'], $this->container->offsetGet('post'));
+        $this->assertSame(['name' => 'alice'], $this->container->offsetGet('post'));
 
         // GET replay returns the stored data
         $this->request->setMethod(Request::METHOD_GET);
@@ -148,7 +148,7 @@ final class PostRedirectGetTraitTest extends MockeryTestCase
 
         $getResult = $this->sut->prg();
 
-        $this->assertEquals(['name' => 'alice'], $getResult);
+        $this->assertSame(['name' => 'alice'], $getResult);
         $this->assertFalse($this->container->offsetExists('post'));
     }
 }

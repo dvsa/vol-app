@@ -80,7 +80,7 @@ final class BannerVisibilityProviderTest extends MockeryTestCase
             ->with($cookie)
             ->andReturn($cookieState);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->shouldDisplay($this->mvcEvent)
         );

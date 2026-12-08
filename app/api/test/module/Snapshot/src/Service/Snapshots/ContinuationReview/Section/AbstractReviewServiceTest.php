@@ -39,13 +39,13 @@ final class AbstractReviewServiceTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals('foo_translated', $this->sut->translate('foo'));
+        $this->assertSame('foo_translated', $this->sut->translate('foo'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('formatDateDataProvider')]
     public function testFormatDate(mixed $expected, mixed $date): void
     {
-        $this->assertEquals($expected, $this->sut->formatDate($date));
+        $this->assertSame($expected, $this->sut->formatDate($date));
     }
 
     public static function formatDateDataProvider(): \Iterator

@@ -273,7 +273,7 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public function testHandleQueryWithEmptyList(): void
@@ -320,6 +320,6 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

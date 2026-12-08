@@ -71,7 +71,7 @@ final class GenericListTest extends TestCase
 
         $sut->setParams($this->mockParams);
 
-        $this->assertEquals([
+        $this->assertSame([
             'page' => 1,
             'sort' => 'unit_defSort',
             'order' => 'unit_DefOrder',

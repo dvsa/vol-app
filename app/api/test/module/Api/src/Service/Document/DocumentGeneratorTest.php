@@ -308,13 +308,13 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->andReturnUsing(
                 function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
-                    $this->assertEquals($expectBody, $file->getContent());
+                    $this->assertSame($expectBody, $file->getContent());
 
                     return 'EXPECT';
                 }
             );
 
-        $this->assertEquals('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
+        $this->assertSame('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
     }
 
     public function testUploadGeneratedContentError(): void
@@ -391,13 +391,13 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->andReturnUsing(
                 function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
-                    $this->assertEquals($expectBody, $file->getContent());
+                    $this->assertSame($expectBody, $file->getContent());
 
                     return 'EXPECT';
                 }
             );
 
-        $this->assertEquals('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
+        $this->assertSame('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
     }
 
     public function testDisableBookmarksFlagWithN(): void
@@ -446,12 +446,12 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->andReturnUsing(
                 function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
-                    $this->assertEquals($expectBody, $file->getContent());
+                    $this->assertSame($expectBody, $file->getContent());
 
                     return 'EXPECT';
                 }
             );
 
-        $this->assertEquals('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
+        $this->assertSame('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
     }
 }

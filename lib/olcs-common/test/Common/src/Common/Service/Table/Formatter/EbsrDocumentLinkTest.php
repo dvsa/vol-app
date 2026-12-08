@@ -58,6 +58,6 @@ final class EbsrDocumentLinkTest extends MockeryTestCase
 
         $expected = sprintf(EbsrDocumentLink::LINK_PATTERN, $url, $documentDescription);
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 }

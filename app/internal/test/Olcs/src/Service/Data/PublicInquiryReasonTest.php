@@ -46,7 +46,7 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results, $this->sut->fetchListData([]));
+        $this->assertSame($results, $this->sut->fetchListData([]));
     }
 
     public function testFetchPublicInquiryReasonDataFailure(): void
@@ -102,8 +102,8 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     return $this->query;
                 }
             );
@@ -119,7 +119,7 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals(self::SINGLE_EXPECTED, $this->sut->fetchListOptions($params));
+        $this->assertSame(self::SINGLE_EXPECTED, $this->sut->fetchListOptions($params));
     }
 
     public static function provideFetchListOptions(): \Iterator

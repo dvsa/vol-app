@@ -34,7 +34,7 @@ final class TaAddressTest extends \PHPUnit\Framework\TestCase
         $bookmark = new TaAddress();
         $bookmark->setData($query);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $bookmark->render()
         );

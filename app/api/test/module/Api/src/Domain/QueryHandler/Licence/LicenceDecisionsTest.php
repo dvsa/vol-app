@@ -60,7 +60,7 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
             ->andReturnUsing(function ($query) use (
                 $licenceId
             ) {
-                $this->assertEquals($licenceId, $query->getLicence());
+                $this->assertSame($licenceId, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
                 return 2;
@@ -70,7 +70,7 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
             ->andReturn(new ArrayCollection(['one']));
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'foo' => 'bar',
                 'suitableForDecisions' => [
@@ -108,7 +108,7 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
             ->andReturnUsing(function ($query) use (
                 $licenceId
             ) {
-                $this->assertEquals($licenceId, $query->getLicence());
+                $this->assertSame($licenceId, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
                 return 0;
@@ -118,7 +118,7 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
             ->andReturn(new ArrayCollection([]));
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'foo' => 'bar',
                 'suitableForDecisions' => true

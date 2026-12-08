@@ -61,7 +61,7 @@ final class NoOfPermitsBaseInsetTextGeneratorTest extends MockeryTestCase
 
         $expected = '<div class="container">Formatted base text. Application fee £10, issue fee £17</div>';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->noOfPermitsBaseInsetTextGenerator->generate($options, self::FORMAT)
         );
@@ -76,7 +76,7 @@ final class NoOfPermitsBaseInsetTextGeneratorTest extends MockeryTestCase
 
         $expected = '';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->noOfPermitsBaseInsetTextGenerator->generate($options, self::FORMAT)
         );

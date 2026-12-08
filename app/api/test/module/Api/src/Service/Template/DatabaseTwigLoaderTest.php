@@ -97,7 +97,7 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
     {
         $name = 'en_GB/plain/send-ecmt-successful';
 
-        $this->assertEquals(
+        $this->assertSame(
             $name,
             $this->sut->getCacheKey($name)
         );

@@ -89,7 +89,7 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
          */
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '3 messages of type CompanyProfile successfully added to the queue.',
                 '2 messages of type CompanyProfile could not be added to the queue.'

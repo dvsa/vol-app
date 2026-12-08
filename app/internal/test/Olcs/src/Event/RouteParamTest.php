@@ -18,7 +18,7 @@ final class RouteParamTest extends \PHPUnit\Framework\TestCase
         $this->assertNull($sut->getValue());
 
         $sut->setValue('test');
-        $this->assertEquals('test', $sut->getValue());
+        $this->assertSame('test', $sut->getValue());
     }
 
     public function testGetSetContext(): void
@@ -27,6 +27,6 @@ final class RouteParamTest extends \PHPUnit\Framework\TestCase
         $this->assertNull($sut->getContext());
 
         $sut->setContext(['test' => 'value']);
-        $this->assertEquals(['test' => 'value'], $sut->getContext());
+        $this->assertSame(['test' => 'value'], $sut->getContext());
     }
 }

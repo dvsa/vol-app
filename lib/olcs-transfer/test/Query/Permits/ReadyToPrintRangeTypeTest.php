@@ -20,8 +20,8 @@ final class ReadyToPrintRangeTypeTest extends \PHPUnit\Framework\TestCase
                 'irhpPermitStock' => $irhpPermitStock,
             ]
         );
-        $this->assertEquals($irhpPermitStock, $sut->getIrhpPermitStock());
-        $this->assertEquals([
+        $this->assertSame($irhpPermitStock, $sut->getIrhpPermitStock());
+        $this->assertSame([
             'irhpPermitStock' => $irhpPermitStock,
         ], $sut->getArrayCopy());
     }

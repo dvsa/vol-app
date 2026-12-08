@@ -69,14 +69,14 @@ final class IrfoGvPermitEntityTest extends EntityTester
             $irfoFeeId
         );
 
-        $this->assertEquals($irfoGvPermitType, $this->entity->getIrfoGvPermitType());
-        $this->assertEquals($yearRequired, $this->entity->getYearRequired());
-        $this->assertEquals($inForceDate, $this->entity->getInForceDate());
-        $this->assertEquals($expiryDate, $this->entity->getExpiryDate());
-        $this->assertEquals($noOfCopies, $this->entity->getNoOfCopies());
-        $this->assertEquals($isFeeExempt, $this->entity->getIsFeeExempt());
-        $this->assertEquals($exemptionDetails, $this->entity->getExemptionDetails());
-        $this->assertEquals($irfoFeeId, $this->entity->getIrfoFeeId());
+        $this->assertSame($irfoGvPermitType, $this->entity->getIrfoGvPermitType());
+        $this->assertSame($yearRequired, $this->entity->getYearRequired());
+        $this->assertSame($inForceDate, $this->entity->getInForceDate());
+        $this->assertSame($expiryDate, $this->entity->getExpiryDate());
+        $this->assertSame($noOfCopies, $this->entity->getNoOfCopies());
+        $this->assertSame($isFeeExempt, $this->entity->getIsFeeExempt());
+        $this->assertSame($exemptionDetails, $this->entity->getExemptionDetails());
+        $this->assertSame($irfoFeeId, $this->entity->getIrfoFeeId());
     }
 
     /**
@@ -112,7 +112,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
 
         $this->entity->reset($newStatus);
 
-        $this->assertEquals($newStatus, $this->entity->getIrfoPermitStatus());
+        $this->assertSame($newStatus, $this->entity->getIrfoPermitStatus());
     }
 
     /**
@@ -139,7 +139,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
 
         $this->entity->withdraw($newStatus);
 
-        $this->assertEquals($newStatus, $this->entity->getIrfoPermitStatus());
+        $this->assertSame($newStatus, $this->entity->getIrfoPermitStatus());
     }
 
     /**
@@ -166,7 +166,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
 
         $this->entity->refuse($newStatus);
 
-        $this->assertEquals($newStatus, $this->entity->getIrfoPermitStatus());
+        $this->assertSame($newStatus, $this->entity->getIrfoPermitStatus());
     }
 
     /**
@@ -231,7 +231,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
 
         $sut->approve($newStatus, $fees);
 
-        $this->assertEquals($newStatus, $sut->getIrfoPermitStatus());
+        $this->assertSame($newStatus, $sut->getIrfoPermitStatus());
     }
 
     public function testIsApprovable(): void
@@ -249,7 +249,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
             new FeeEntity($feeType, 10, $feeStatusPaid),
         ];
 
-        $this->assertEquals(true, $this->entity->isApprovable($fees));
+        $this->assertSame(true, $this->entity->isApprovable($fees));
     }
 
     public function testIsApprovableWhenNotPending(): void
@@ -260,7 +260,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
 
         $fees = [];
 
-        $this->assertEquals(false, $this->entity->isApprovable($fees));
+        $this->assertSame(false, $this->entity->isApprovable($fees));
     }
 
     public function testIsApprovableWhenWithoutFees(): void
@@ -271,7 +271,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
 
         $fees = [];
 
-        $this->assertEquals(false, $this->entity->isApprovable($fees));
+        $this->assertSame(false, $this->entity->isApprovable($fees));
     }
 
     public function testIsApprovableWhenOutstandingFees(): void
@@ -293,7 +293,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
             new FeeEntity($feeType, 10, $feeStatusOutstanding),
         ];
 
-        $this->assertEquals(false, $this->entity->isApprovable($fees));
+        $this->assertSame(false, $this->entity->isApprovable($fees));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isGeneratableStates')]
@@ -303,7 +303,7 @@ final class IrfoGvPermitEntityTest extends EntityTester
         $status->setId($input);
         $this->entity->setIrfoPermitStatus($status);
 
-        $this->assertEquals($expected, $this->entity->isGeneratable());
+        $this->assertSame($expected, $this->entity->isGeneratable());
     }
 
     public static function isGeneratableStates(): \Iterator

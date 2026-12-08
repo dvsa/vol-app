@@ -18,9 +18,9 @@ final class GenerateSlaTargetDateTest extends \PHPUnit\Framework\TestCase
         ];
         $command = GenerateSlaTargetDate::create($data);
 
-        $this->assertEquals($data['pi'], $command->getPi());
-        $this->assertEquals($data['submission'], $command->getSubmission());
-        $this->assertEquals($data['proposeToRevoke'], $command->getProposeToRevoke());
-        $this->assertEquals($data['statement'], $command->getStatement());
+        $this->assertSame($data['pi'], $command->getPi());
+        $this->assertSame($data['submission'], $command->getSubmission());
+        $this->assertSame($data['proposeToRevoke'], $command->getProposeToRevoke());
+        $this->assertSame($data['statement'], $command->getStatement());
     }
 }

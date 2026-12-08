@@ -277,7 +277,7 @@ class QueryHandlerTestCase extends MockeryTestCase
                 $qryDataToMatch[$key] = $qryData[$key] ?? null;
             }
 
-            $this->assertEquals($data, $qryDataToMatch, $qry::class . ' has unexpected data');
+            $this->assertSame($data, $qryDataToMatch, $qry::class . ' has unexpected data');
         }
     }
 

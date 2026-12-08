@@ -91,6 +91,6 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
                 'Section updated',
             ]
         ];
-        $this->assertEquals($expected, $actual->toArray());
+        $this->assertSame($expected, $actual->toArray());
     }
 }

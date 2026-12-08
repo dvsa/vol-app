@@ -103,7 +103,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/expired-password', $result->getTemplate());
+        $this->assertSame('auth/expired-password', $result->getTemplate());
     }
 
     public function testIndexActionForInvalidPostRequest(): void
@@ -131,7 +131,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/expired-password', $result->getTemplate());
+        $this->assertSame('auth/expired-password', $result->getTemplate());
     }
 
     public function testIndexActionForPostWithInvalidDataOnForm(): void
@@ -164,7 +164,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/expired-password', $result->getTemplate());
+        $this->assertSame('auth/expired-password', $result->getTemplate());
     }
 
     public function testIndexActionForPostWithValidDataSuccess(): void
@@ -229,7 +229,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $request->setMethod('POST');
         $request->setPost(new Parameters($post));
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionForPostWithValidDataWrongChallenge(): void
@@ -381,7 +381,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/expired-password', $result->getTemplate());
+        $this->assertSame('auth/expired-password', $result->getTemplate());
     }
 
 
@@ -463,7 +463,7 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
         $request->setMethod('POST');
         $request->setPost(new Parameters($post));
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionForPostWithValidDataInvalidResponse(): void

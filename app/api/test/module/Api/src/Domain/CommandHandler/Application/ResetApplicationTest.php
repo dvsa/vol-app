@@ -192,7 +192,7 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function providerWithConfirm(): \Iterator

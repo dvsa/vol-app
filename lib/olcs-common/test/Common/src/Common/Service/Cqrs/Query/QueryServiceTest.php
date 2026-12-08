@@ -91,7 +91,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->with(['unit_MESSAGES'], HttpResponse::STATUS_CODE_422)
             ->andReturn('unit_EXPECT');
 
-        $this->assertEquals('unit_EXPECT', $this->sut->send($this->mockQueryCntr));
+        $this->assertSame('unit_EXPECT', $this->sut->send($this->mockQueryCntr));
     }
 
     public function testSendFailRouteException(): void

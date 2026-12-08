@@ -21,7 +21,7 @@ final class ConvictionDescriptionTest extends \PHPUnit\Framework\TestCase
             []
         );
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

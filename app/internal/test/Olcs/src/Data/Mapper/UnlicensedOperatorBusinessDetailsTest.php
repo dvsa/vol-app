@@ -127,7 +127,7 @@ final class UnlicensedOperatorBusinessDetailsTest extends TestCase
                 ],
             ];
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 
     public function testMapFromForm(): void

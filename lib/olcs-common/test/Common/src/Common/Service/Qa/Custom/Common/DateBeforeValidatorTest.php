@@ -91,12 +91,12 @@ final class DateBeforeValidatorTest extends MockeryTestCase
             DateBeforeValidator::ERR_DATE_NOT_BEFORE => 'Date is too far away'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->dateBeforeValidator->getMessages()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $formattedDateMustBeBefore,
             $this->dateBeforeValidator->__get('dateMustBeBefore')
         );

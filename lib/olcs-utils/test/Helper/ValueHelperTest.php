@@ -16,7 +16,7 @@ final class ValueHelperTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('isOnProvider')]
     public function testIsOn($value, $expected): void
     {
-        $this->assertEquals($expected, ValueHelper::isOn($value));
+        $this->assertSame($expected, ValueHelper::isOn($value));
     }
 
     public static function isOnProvider(): \Iterator

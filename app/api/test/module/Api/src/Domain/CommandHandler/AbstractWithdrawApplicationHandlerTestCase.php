@@ -116,8 +116,8 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($id, $result->getId($this->repoServiceName));
-        $this->assertEquals(['Application withdrawn'], $result->getMessages());
+        $this->assertSame($id, $result->getId($this->repoServiceName));
+        $this->assertSame(['Application withdrawn'], $result->getMessages());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpReasonProvider')]
@@ -182,8 +182,8 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($id, $result->getId($this->repoServiceName));
-        $this->assertEquals(['Application withdrawn'], $result->getMessages());
+        $this->assertSame($id, $result->getId($this->repoServiceName));
+        $this->assertSame(['Application withdrawn'], $result->getMessages());
     }
 
     public static function dpReasonProvider(): \Iterator

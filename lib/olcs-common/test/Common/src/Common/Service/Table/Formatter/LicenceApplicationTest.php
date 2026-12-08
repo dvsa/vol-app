@@ -99,7 +99,7 @@ final class LicenceApplicationTest extends MockeryTestCase
 
         $this->viewHelperManager->shouldReceive('get')->with('status')->once()->andReturn($statusService);
 
-        $this->assertEquals($expected, $this->sut->format($row, []));
+        $this->assertSame($expected, $this->sut->format($row, []));
     }
 
     /**

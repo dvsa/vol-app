@@ -35,7 +35,7 @@ final class ExistsWithOperatorAdminTest extends QueryHandlerTestCase
             'hasOperatorAdmin' => false,
         ];
 
-        $this->assertEquals($expectedResult, $this->sut->handleQuery($query));
+        $this->assertSame($expectedResult, $this->sut->handleQuery($query));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQuery')]
@@ -57,7 +57,7 @@ final class ExistsWithOperatorAdminTest extends QueryHandlerTestCase
             'hasOperatorAdmin' => $isOperatorAdmin,
         ];
 
-        $this->assertEquals($expectedResult, $this->sut->handleQuery($query));
+        $this->assertSame($expectedResult, $this->sut->handleQuery($query));
     }
 
     public static function dpHandleQuery(): \Iterator

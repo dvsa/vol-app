@@ -23,7 +23,7 @@ final class BilateralNoOfPermitsCombinedTotalValidatorTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpValidateNonZeroValuePresent')]
     public function testValidateNonZeroValuePresent(mixed $context, mixed $expected): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             BilateralNoOfPermitsCombinedTotalValidator::validateNonZeroValuePresent('', $context)
         );

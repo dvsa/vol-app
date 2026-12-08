@@ -33,12 +33,12 @@ final class UpdateFullTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1, $command->getId());
-        $this->assertEquals(2, $command->getVersion());
-        $this->assertEquals('fn', $command->getFirstName());
-        $this->assertEquals('ln', $command->getLastName());
-        $this->assertEquals('mr', $command->getTitle());
-        $this->assertEquals('2015-01-01', $command->getBirthDate());
-        $this->assertEquals('bp', $command->getBirthPlace());
+        $this->assertSame(1, $command->getId());
+        $this->assertSame(2, $command->getVersion());
+        $this->assertSame('fn', $command->getFirstName());
+        $this->assertSame('ln', $command->getLastName());
+        $this->assertSame('mr', $command->getTitle());
+        $this->assertSame('2015-01-01', $command->getBirthDate());
+        $this->assertSame('bp', $command->getBirthPlace());
     }
 }

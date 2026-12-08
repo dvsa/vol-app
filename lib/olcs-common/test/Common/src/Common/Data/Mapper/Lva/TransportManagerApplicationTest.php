@@ -35,7 +35,7 @@ final class TransportManagerApplicationTest extends MockeryTestCase
             ->getMock();
 
         $errors = TransportManagerApplication::mapFromErrors($mockForm, $messages);
-        $this->assertEquals($errors, $globalMessages);
+        $this->assertSame($errors, $globalMessages);
     }
 
     /**

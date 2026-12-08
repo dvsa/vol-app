@@ -31,7 +31,7 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'ecmt-no-of-permits',
             $this->noOfPermitsAnswerSummaryProvider->getTemplateName()
         );
@@ -108,7 +108,7 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals($expectedTemplateVariables, $templateVariables);
+        $this->assertSame($expectedTemplateVariables, $templateVariables);
     }
 
     public static function dpSnapshot(): \Iterator

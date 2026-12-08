@@ -62,6 +62,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'id' => ['PresidingTc' => 3],
             'messages' => ["PresidingTc '3' updated"]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

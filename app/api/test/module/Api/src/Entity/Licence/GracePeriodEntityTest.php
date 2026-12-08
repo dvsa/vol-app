@@ -32,8 +32,8 @@ final class GracePeriodEntityTest extends EntityTester
 
         $this->assertTrue($gracePeriod->isActive('2015-01-02'));
 
-        $this->assertEquals(['isActive' => true], $gracePeriod->getCalculatedValues());
-        $this->assertEquals(['isActive' => true], $gracePeriod->getCalculatedBundleValues());
+        $this->assertSame(['isActive' => true], $gracePeriod->getCalculatedValues());
+        $this->assertSame(['isActive' => true], $gracePeriod->getCalculatedBundleValues());
     }
 
     public function testIsNotActiveWhenNotActive(): void

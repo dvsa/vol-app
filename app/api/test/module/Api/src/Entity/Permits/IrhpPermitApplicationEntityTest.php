@@ -100,7 +100,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitApplication = m::mock(Entity::class)->makePartial();
         $irhpPermitApplication->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $intensityOfUse,
             $irhpPermitApplication->getPermitIntensityOfUse($emissionsCategoryId)
         );
@@ -120,7 +120,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitApplication = m::mock(Entity::class)->makePartial();
         $irhpPermitApplication->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $applicationScore,
             $irhpPermitApplication->getPermitApplicationScore($emissionsCategoryId)
         );
@@ -233,7 +233,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $collection = new ArrayCollection([$irhpPermit]);
 
         $this->sut->setIrhpPermits($collection);
-        $this->assertEquals($count, $this->sut->countValidPermits());
+        $this->assertSame($count, $this->sut->countValidPermits());
     }
 
     public static function dpCountValidPermits(): array
@@ -268,7 +268,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->with($emissionsCategoryId)
             ->andReturn($permitsAwarded);
 
-        $this->assertEquals(
+        $this->assertSame(
             $permitsAwarded,
             $entity->countPermitsAwarded($emissionsCategoryId)
         );
@@ -311,7 +311,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->with($emissionsCategoryId, $expectedWantedOnly)
             ->andReturn($successfulIrhpCandidatePermits);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedPermitsAwarded,
             $entity->countPermitsAwarded($emissionsCategoryId, $wantedOnly)
         );
@@ -344,7 +344,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $this->assertTrue($successfulIrhpCandidatePermits->contains($irhpCandidatePermits[0]));
         $this->assertTrue($successfulIrhpCandidatePermits->contains($irhpCandidatePermits[2]));
         $this->assertTrue($successfulIrhpCandidatePermits->contains($irhpCandidatePermits[4]));
-        $this->assertEquals(3, $successfulIrhpCandidatePermits->count());
+        $this->assertSame(3, $successfulIrhpCandidatePermits->count());
     }
 
     public function testGetSuccessfulIrhpCandidatePermitsNoEmissionsCategoryWantedOnly(): void
@@ -357,7 +357,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $successfulIrhpCandidatePermits = $this->sut->getSuccessfulIrhpCandidatePermits(null, true);
 
         $this->assertTrue($successfulIrhpCandidatePermits->contains($irhpCandidatePermits[2]));
-        $this->assertEquals(1, $successfulIrhpCandidatePermits->count());
+        $this->assertSame(1, $successfulIrhpCandidatePermits->count());
     }
 
     public function testGetSuccessfulIrhpCandidatePermitsEuro5EmissionsCategory(): void
@@ -373,7 +373,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
 
         $this->assertTrue($successfulIrhpCandidatePermits->contains($irhpCandidatePermits[0]));
         $this->assertTrue($successfulIrhpCandidatePermits->contains($irhpCandidatePermits[2]));
-        $this->assertEquals(2, $successfulIrhpCandidatePermits->count());
+        $this->assertSame(2, $successfulIrhpCandidatePermits->count());
     }
 
     public function testGetSuccessfulIrhpCandidatePermitsEuro5EmissionsCategoryWantedOnly(): void
@@ -389,7 +389,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         );
 
         $this->assertTrue($successfulIrhpCandidatePermits->contains($irhpCandidatePermits[2]));
-        $this->assertEquals(1, $successfulIrhpCandidatePermits->count());
+        $this->assertSame(1, $successfulIrhpCandidatePermits->count());
     }
 
     public function testGetSuccessfulIrhpCandidatePermitsEuro6EmissionsCategory(): void
@@ -404,7 +404,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         );
 
         $this->assertTrue($successfulIrhpCandidatePermits->contains($irhpCandidatePermits[4]));
-        $this->assertEquals(1, $successfulIrhpCandidatePermits->count());
+        $this->assertSame(1, $successfulIrhpCandidatePermits->count());
     }
 
     public function testGetSuccessfulIrhpCandidatePermitsEuro6EmissionsCategoryWantedOnly(): void
@@ -419,7 +419,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             true
         );
 
-        $this->assertEquals(0, $successfulIrhpCandidatePermits->count());
+        $this->assertSame(0, $successfulIrhpCandidatePermits->count());
     }
 
     private function getPermitsAwardedMocks(): array
@@ -479,7 +479,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitApplication->setIrhpApplication($irhpApplication);
 
         $irhpPermitApplication->updatePermitsRequired(4);
-        $this->assertEquals(4, $irhpPermitApplication->getPermitsRequired());
+        $this->assertSame(4, $irhpPermitApplication->getPermitsRequired());
     }
 
     public function testUpdatePermitsRequiredCannotBeUpdated(): void
@@ -499,7 +499,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitApplication->setIrhpApplication($irhpApplication);
 
         $irhpPermitApplication->updatePermitsRequired(4);
-        $this->assertEquals(44, $irhpPermitApplication->getPermitsRequired());
+        $this->assertSame(44, $irhpPermitApplication->getPermitsRequired());
     }
 
     public function testHasPermitsRequired(): void
@@ -520,7 +520,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL);
 
-        $this->assertEquals(
+        $this->assertSame(
             FeeType::FEE_TYPE_IRHP_ISSUE_BILATERAL_PRODUCT_REF,
             $irhpPermitApplication->getIssueFeeProductReference()
         );
@@ -568,11 +568,11 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
                 ) {
                     $this->assertSame($validityStart, $stockValidFrom);
                     $this->assertSame($validityEnd, $stockValidTo);
-                    $this->assertEquals(
+                    $this->assertSame(
                         $now->format('Y-m-d'),
                         $expectedFormattedDateTime
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         Entity::MULTILATERAL_ISSUE_FEE_PRODUCT_REFERENCE_MONTH_ARRAY,
                         $tieredProductReferenceArray
                     );
@@ -581,7 +581,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
                 }
             );
 
-        $this->assertEquals(
+        $this->assertSame(
             $tieredProductReference,
             $irhpPermitApplication->getIssueFeeProductReference($dateTimeInput)
         );
@@ -614,8 +614,8 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->updateEmissionsCategoryPermitsRequired($euro5Required, $euro6Required);
 
-        $this->assertEquals($euro5Required, $entity->getRequiredEuro5());
-        $this->assertEquals($euro6Required, $entity->getRequiredEuro6());
+        $this->assertSame($euro5Required, $entity->getRequiredEuro5());
+        $this->assertSame($euro6Required, $entity->getRequiredEuro6());
     }
 
     public function testClearEmissionsCategoryPermitsRequired(): void
@@ -635,7 +635,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity->setRequiredEuro5($requiredEuro5);
         $entity->setRequiredEuro6($requiredEuro6);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $entity->getTotalEmissionsCategoryPermitsRequired()
         );
@@ -658,7 +658,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity->setRequiredEuro5(10);
         $entity->setRequiredEuro6(15);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRequiredPermits,
             $entity->getRequiredPermitsByEmissionsCategory($emissionsCategoryId)
         );
@@ -749,7 +749,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResponse,
             $entity->getRangesWithCandidatePermitCounts()
         );
@@ -772,7 +772,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $issueDateAsString,
             $entity->generateIssueDate()->format('Y-m-d')
         );
@@ -798,7 +798,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $issueDateAsString,
             $entity->generateIssueDate()->format('Y-m-d')
         );
@@ -822,7 +822,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $currentDateAsString,
             $entity->generateIssueDate()->format('Y-m-d')
         );
@@ -870,7 +870,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($activeApplicationPath);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $entity->getAnswerValueByQuestionId($questionId)
         );
@@ -887,7 +887,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $isNotYetSubmitted,
             $entity->isNotYetSubmitted()
         );
@@ -969,7 +969,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($question);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $entity->getAnswer($applicationStep)
         );
@@ -1023,7 +1023,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $this->sut->setCheckedAnswers(true);
         $this->sut->resetCheckAnswers();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedValue,
             $this->sut->getCheckedAnswers()
         );
@@ -1039,7 +1039,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
 
     public function testGetCamelCaseEntityName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'irhpPermitApplication',
             $this->sut->getCamelCaseEntityName()
         );
@@ -1092,7 +1092,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($previousStepSlug);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $entity->getAdditionalQaViewData($applicationStep)
         );
@@ -1110,7 +1110,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
 
         $this->sut->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $isIrhpPermitApplicationPathEnabled,
             $this->sut->isApplicationPathEnabled()
         );
@@ -1142,7 +1142,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->with(Question::QUESTION_ID_BILATERAL_STANDARD_AND_CABOTAGE)
             ->andReturn($standardAndCabotageAnswer);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAnswer,
             $entity->getBilateralCabotageSelection()
         );
@@ -1188,7 +1188,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->with(Question::QUESTION_ID_BILATERAL_PERMIT_USAGE)
             ->andReturn($permitUsageAnswer);
 
-        $this->assertEquals(
+        $this->assertSame(
             $permitUsageAnswer,
             $entity->getBilateralPermitUsageSelection()
         );
@@ -1229,7 +1229,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         ];
 
         $this->sut->updateBilateralRequired($required);
-        $this->assertEquals($required, $this->sut->getBilateralRequired());
+        $this->assertSame($required, $this->sut->getBilateralRequired());
     }
 
     public static function dpUpdateAndGetBilateralRequired(): array
@@ -1325,7 +1325,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         ];
 
         $this->sut->clearBilateralRequired();
-        $this->assertEquals($expected, $this->sut->getBilateralRequired());
+        $this->assertSame($expected, $this->sut->getBilateralRequired());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetFilteredBilateralRequired')]
@@ -1337,7 +1337,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($bilateralRequired);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $entity->getFilteredBilateralRequired()
         );
@@ -1434,7 +1434,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             'PRODUCT_REF_DEF' => 6,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedProductRefsAndQuantities,
             $entity->getBilateralFeeProductRefsAndQuantities()
         );
@@ -1476,7 +1476,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             'PRODUCT_REF_DEF' => 8,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedProductRefsAndQuantities,
             $entity->getBilateralFeeProductRefsAndQuantities()
         );
@@ -1522,7 +1522,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             'PRODUCT_REF_GHI' => 5
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedProductRefsAndQuantities,
             $entity->getBilateralFeeProductRefsAndQuantities()
         );
@@ -1564,7 +1564,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             'PRODUCT_REF_JKL' => 10,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedProductRefsAndQuantities,
             $entity->getBilateralFeeProductRefsAndQuantities()
         );
@@ -1615,7 +1615,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
 
         $entity->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $entity->getBilateralFeeProductReferences($irhpPermitStock, $standardOrCabotage)
         );
@@ -1924,7 +1924,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
 
         $this->sut->setIrhpApplication($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getBilateralFeeProductReferences($irhpPermitStock, Entity::BILATERAL_MOROCCO_REQUIRED)
         );
@@ -2015,7 +2015,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
 
         $feeTypes = [$applicationFeeType, $issueFeeType];
 
-        $this->assertEquals(
+        $this->assertSame(
             18,
             $this->sut->getBilateralFeePerPermit($feeTypes)
         );
@@ -2080,7 +2080,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($isBilateralCabotageOnly);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $entity->isAssociatedWithBilateralCabotageOnlyApplicationPathGroup()
         );
@@ -2163,7 +2163,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($filteredBilateralRequired);
 
-        $this->assertEquals(
+        $this->assertSame(
             17,
             $entity->countPermitsRequired()
         );
@@ -2181,7 +2181,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $this->sut->setIrhpApplication($irhpApplication);
         $this->sut->setPermitsRequired($permitsRequired);
 
-        $this->assertEquals(
+        $this->assertSame(
             $permitsRequired,
             $this->sut->countPermitsRequired()
         );

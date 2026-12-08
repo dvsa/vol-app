@@ -214,8 +214,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
         $this->expectedOrganisationCacheClearSideEffect(1);
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation created successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation created successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandUpdatePartnershipOrOther(): void
@@ -250,8 +250,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandUpdateSoleTrader(): void
@@ -298,8 +298,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandCreateSoleTrader(): void
@@ -347,8 +347,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandUpdateIrfo(): void
@@ -379,8 +379,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandUpdateFromRcToSoleTrader(): void
@@ -436,7 +436,7 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
         $this->expectedOrganisationCacheClearSideEffect(1);
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 }

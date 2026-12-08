@@ -32,6 +32,6 @@ final class ApplicationTrailerLimitTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1, $bookmark->render());
+        $this->assertSame(1, $bookmark->render());
     }
 }

@@ -78,7 +78,7 @@ final class PiHearingEntityTest extends EntityTester
                 $this->fail('ValidationException should NOT have been thrown');
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 [Entity::MSG_HEARING_DATE_BEFORE_PI_DATE => $piAgreedDate->format('Y-m-d')],
                 $e->getMessages()
             );
@@ -125,7 +125,7 @@ final class PiHearingEntityTest extends EntityTester
                 $this->fail('ValidationException should NOT have been thrown');
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 [Entity::MSG_HEARING_DATE_BEFORE_PI_DATE => $piAgreedDate->format('Y-m-d')],
                 $e->getMessages()
             );
@@ -173,20 +173,20 @@ final class PiHearingEntityTest extends EntityTester
             $details
         );
 
-        $this->assertEquals($piEntity, $hearing->getPi());
-        $this->assertEquals($presidingTc, $hearing->getPresidingTc());
-        $this->assertEquals($presidedByRole, $hearing->getPresidedByRole());
-        $this->assertEquals($hearingDate, $hearing->getHearingDate());
-        $this->assertEquals($venue, $hearing->getVenue());
-        $this->assertEquals($venueOther, $hearing->getVenueOther());
-        $this->assertEquals($witnesses, $hearing->getWitnesses());
-        $this->assertEquals($isCancelled, $hearing->getIsCancelled());
-        $this->assertEquals(null, $hearing->getCancelledDate());
-        $this->assertEquals(null, $hearing->getCancelledReason());
-        $this->assertEquals($isAdjourned, $hearing->getIsAdjourned());
-        $this->assertEquals(null, $hearing->getAdjournedDate());
-        $this->assertEquals(null, $hearing->getAdjournedReason());
-        $this->assertEquals($details, $hearing->getDetails());
+        $this->assertSame($piEntity, $hearing->getPi());
+        $this->assertSame($presidingTc, $hearing->getPresidingTc());
+        $this->assertSame($presidedByRole, $hearing->getPresidedByRole());
+        $this->assertSame($hearingDate, $hearing->getHearingDate());
+        $this->assertSame($venue, $hearing->getVenue());
+        $this->assertSame($venueOther, $hearing->getVenueOther());
+        $this->assertSame($witnesses, $hearing->getWitnesses());
+        $this->assertSame($isCancelled, $hearing->getIsCancelled());
+        $this->assertSame(null, $hearing->getCancelledDate());
+        $this->assertSame(null, $hearing->getCancelledReason());
+        $this->assertSame($isAdjourned, $hearing->getIsAdjourned());
+        $this->assertSame(null, $hearing->getAdjournedDate());
+        $this->assertSame(null, $hearing->getAdjournedReason());
+        $this->assertSame($details, $hearing->getDetails());
     }
 
     /**
@@ -240,20 +240,20 @@ final class PiHearingEntityTest extends EntityTester
             $details
         );
 
-        $this->assertEquals($presidingTc, $this->entity->getPresidingTc());
-        $this->assertEquals($presidedByRole, $this->entity->getPresidedByRole());
-        $this->assertEquals($hearingDate, $this->entity->getHearingDate());
-        $this->assertEquals($venue, $this->entity->getVenue());
-        $this->assertEquals($venueOther, $this->entity->getVenueOther());
-        $this->assertEquals($witnesses, $this->entity->getWitnesses());
-        $this->assertEquals($drivers, $this->entity->getDrivers());
-        $this->assertEquals($isCancelled, $this->entity->getIsCancelled());
+        $this->assertSame($presidingTc, $this->entity->getPresidingTc());
+        $this->assertSame($presidedByRole, $this->entity->getPresidedByRole());
+        $this->assertSame($hearingDate, $this->entity->getHearingDate());
+        $this->assertSame($venue, $this->entity->getVenue());
+        $this->assertSame($venueOther, $this->entity->getVenueOther());
+        $this->assertSame($witnesses, $this->entity->getWitnesses());
+        $this->assertSame($drivers, $this->entity->getDrivers());
+        $this->assertSame($isCancelled, $this->entity->getIsCancelled());
         $this->assertEquals($entityCancelledDate, $this->entity->getCancelledDate());
-        $this->assertEquals($cancelledReason, $this->entity->getCancelledReason());
-        $this->assertEquals($isAdjourned, $this->entity->getIsAdjourned());
+        $this->assertSame($cancelledReason, $this->entity->getCancelledReason());
+        $this->assertSame($isAdjourned, $this->entity->getIsAdjourned());
         $this->assertEquals($entityAdjournedDate, $this->entity->getAdjournedDate());
-        $this->assertEquals($adjournedReason, $this->entity->getAdjournedReason());
-        $this->assertEquals($details, $this->entity->getDetails());
+        $this->assertSame($adjournedReason, $this->entity->getAdjournedReason());
+        $this->assertSame($details, $this->entity->getDetails());
     }
 
     public function testCreateExceptionWhenPiClosed(): void

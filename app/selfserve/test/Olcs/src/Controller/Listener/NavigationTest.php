@@ -125,7 +125,7 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $this->sut->onDispatch($mockEvent);
 
-        $this->assertEquals(
+        $this->assertSame(
             false,
             $this->mockNavigation->findBy('id', $this->dashboardPermitsKey)->getVisible()
         );
@@ -167,7 +167,7 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $this->sut->onDispatch($mockEvent);
 
-        $this->assertEquals(
+        $this->assertSame(
             $eligibleForPermits,
             $this->mockNavigation->findBy('id', $this->dashboardPermitsKey)->getVisible()
         );
@@ -267,7 +267,7 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $this->sut->onDispatch($mockEvent);
 
-        $this->assertEquals(
+        $this->assertSame(
             $eligibleForPermits,
             $this->mockNavigation->findBy('id', $this->dashboardPermitsKey)->getVisible()
         );

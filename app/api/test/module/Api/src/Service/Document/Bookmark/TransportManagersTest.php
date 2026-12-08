@@ -28,7 +28,7 @@ final class TransportManagersTest extends MockeryTestCase
         $bookmark = new TransportManagers();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -151,7 +151,7 @@ final class TransportManagersTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header|row1|row2|row3|row4|emptyrow|';
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );

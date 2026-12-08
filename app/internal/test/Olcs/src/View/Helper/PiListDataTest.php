@@ -21,7 +21,7 @@ final class PiListDataTest extends \PHPUnit\Framework\TestCase
     {
         $sut = new PiListData();
 
-        $this->assertEquals($expected, $sut($input));
+        $this->assertSame($expected, $sut($input));
     }
 
     public static function provideInvoke(): \Iterator

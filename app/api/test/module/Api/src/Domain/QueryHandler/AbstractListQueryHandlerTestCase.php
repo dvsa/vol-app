@@ -70,7 +70,7 @@ abstract class AbstractListQueryHandlerTestCase extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals(['EXPECT'], $result['result']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame(['EXPECT'], $result['result']);
     }
 }

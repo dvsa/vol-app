@@ -36,7 +36,7 @@ final class RequestMapTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['foo' => 'bar', 'user' => 1], $result);
+        $this->assertSame(['foo' => 'bar', 'user' => 1], $result);
     }
 
     /**

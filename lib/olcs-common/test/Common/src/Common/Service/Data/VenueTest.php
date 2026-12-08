@@ -39,7 +39,7 @@ final class VenueTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     /**
@@ -62,7 +62,7 @@ final class VenueTest extends AbstractDataServiceTestCase
 
         $this->sut->setData('Venue', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -90,7 +90,7 @@ final class VenueTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($expectedTrafficArea) {
-                    $this->assertEquals($expectedTrafficArea, $dto->getTrafficArea());
+                    $this->assertSame($expectedTrafficArea, $dto->getTrafficArea());
                     return $this->query;
                 }
             );
@@ -106,7 +106,7 @@ final class VenueTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData($input));
+        $this->assertSame($results['results'], $this->sut->fetchListData($input));
     }
 
     /**

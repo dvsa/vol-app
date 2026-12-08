@@ -30,7 +30,7 @@ final class IntLicFeeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -45,7 +45,7 @@ final class IntLicFeeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '123,456',
             $bookmark->render()
         );

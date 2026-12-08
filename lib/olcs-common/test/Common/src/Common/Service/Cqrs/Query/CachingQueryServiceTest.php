@@ -70,7 +70,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $this->mockCache->expects('getCustomItem')->with($identifier, $uniqueId)->andReturn($cacheResult);
 
         $sut = new CachingQueryService($this->mockQS, $this->mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
-        $this->assertEquals($cacheResult, $sut->handleCustomCache($identifier, $uniqueId));
+        $this->assertSame($cacheResult, $sut->handleCustomCache($identifier, $uniqueId));
     }
 
     public function testCustomCacheMissingThenLoadFromDb(): void
@@ -108,7 +108,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQS->expects('send')->with($cacheCqrsQueryContainer)->andReturn($response);
 
         $sut = new CachingQueryService($mockQS, $this->mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
-        $this->assertEquals($cacheResult, $sut->send($cqrsQueryContainer));
+        $this->assertSame($cacheResult, $sut->send($cqrsQueryContainer));
     }
 
     public function testCustomCacheExceptionThenDbFail(): void
@@ -164,7 +164,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $this->mockCache->expects('getCustomItem')->with($identifier, $uniqueId)->andReturn($cacheResult);
 
         $sut = new CachingQueryService($this->mockQS, $this->mockCache, $this->mockAnnotationBuilder, true, $this->ttlValues());
-        $this->assertEquals($cacheResult, $sut->send($cqrsQueryContainer));
+        $this->assertSame($cacheResult, $sut->send($cqrsQueryContainer));
     }
 
     public function testSendWithNoCache(): void

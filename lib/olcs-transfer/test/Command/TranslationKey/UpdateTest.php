@@ -25,7 +25,7 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals($data['id'], $command->getId());
-        $this->assertEquals($data['translationsArray'], $command->getTranslationsArray());
+        $this->assertSame($data['id'], $command->getId());
+        $this->assertSame($data['translationsArray'], $command->getTranslationsArray());
     }
 }

@@ -38,7 +38,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['id' . $id => $id], $actual->getIds());
-        $this->assertEquals(['Id ' . $id . ' deleted'], $actual->getMessages());
+        $this->assertSame(['id' . $id => $id], $actual->getIds());
+        $this->assertSame(['Id ' . $id . ' deleted'], $actual->getMessages());
     }
 }

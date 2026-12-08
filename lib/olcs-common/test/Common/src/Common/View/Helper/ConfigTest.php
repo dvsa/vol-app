@@ -16,6 +16,6 @@ final class ConfigTest extends MockeryTestCase
         $config = ['EXPECT'];
         $sut = new Config($config);
 
-        $this->assertEquals($config, $sut->__invoke());
+        $this->assertSame($config, $sut->__invoke());
     }
 }

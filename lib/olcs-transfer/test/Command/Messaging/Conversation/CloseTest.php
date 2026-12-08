@@ -16,6 +16,6 @@ class CloseTest extends TestCase
 
         $command = \Dvsa\Olcs\Transfer\Command\Messaging\Conversation\Close::create($data);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
     }
 }

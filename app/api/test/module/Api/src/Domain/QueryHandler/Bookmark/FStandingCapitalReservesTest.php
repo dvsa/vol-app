@@ -51,6 +51,6 @@ final class FStandingCapitalReservesTest extends QueryHandlerTestCase
         $this->mockedSmServices['FinancialStandingHelperService']
             ->shouldReceive('getFinanceCalculationForOrganisation')->with(69)->once()->andReturn('RESULT');
 
-        $this->assertEquals('RESULT', $this->sut->handleQuery($query));
+        $this->assertSame('RESULT', $this->sut->handleQuery($query));
     }
 }

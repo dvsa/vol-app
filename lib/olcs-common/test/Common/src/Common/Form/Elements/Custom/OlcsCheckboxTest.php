@@ -42,7 +42,7 @@ final class OlcsCheckboxTest extends \PHPUnit\Framework\TestCase
         $this->element->getLabelOption('label_position');
         $this->element->getLabelOption('always_wrap');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Laminas\Form\View\Helper\FormRow::LABEL_APPEND,
             $this->element->getLabelOption('label_position')
         );

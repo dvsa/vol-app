@@ -61,7 +61,7 @@ final class CommandHandlerManagerTest extends MockeryTestCase
 
         $this->sut->setService($command::class, $mockService);
 
-        $this->assertEquals(['response'], $this->sut->handleCommand($command));
+        $this->assertSame(['response'], $this->sut->handleCommand($command));
     }
 
     public function testHandleCommandWithWrapped(): void
@@ -82,7 +82,7 @@ final class CommandHandlerManagerTest extends MockeryTestCase
 
         $this->sut->setService($command::class, $mockService);
 
-        $this->assertEquals(['response'], $this->sut->handleCommand($command));
+        $this->assertSame(['response'], $this->sut->handleCommand($command));
     }
 
     public function testHandleCommandFailedValidator(): void

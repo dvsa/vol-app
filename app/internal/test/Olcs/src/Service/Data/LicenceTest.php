@@ -54,8 +54,8 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     $this->assertSame($params['excludeStatuses'], []);
                     $this->assertSame(1, $params['organisation']);
                     return $this->query;
@@ -74,7 +74,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
         $this->sut->setOrganisationId(1);
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchLicenceListData());
+        $this->assertSame($results['results'], $this->sut->fetchLicenceListData());
     }
 
     /**
@@ -100,7 +100,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnNull();
 
-        $this->assertEquals([], $this->sut->fetchLicenceListData());
+        $this->assertSame([], $this->sut->fetchLicenceListData());
     }
 
     public function testFetchListOption(): void
@@ -121,7 +121,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals([123 => 'AB123'], $this->sut->fetchListOptions('context'));
+        $this->assertSame([123 => 'AB123'], $this->sut->fetchListOptions('context'));
     }
 
     public function testFetchListOptionNoResults(): void
@@ -142,6 +142,6 @@ final class LicenceTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals([], $this->sut->fetchListOptions('context'));
+        $this->assertSame([], $this->sut->fetchListOptions('context'));
     }
 }

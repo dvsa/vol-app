@@ -144,14 +144,14 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             '2015-01-01 12:00:00',
             $licenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $licenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
         $this->assertNull($licenceVehicle->getWarningLetterSeedDate());
     }
 
@@ -194,14 +194,14 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             '2015-01-01 12:00:00',
             $licenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $licenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
         $this->assertSame('2015-01-01', $licenceVehicle->getWarningLetterSeedDate()->format('Y-m-d'));
         $this->assertSame('2016-01-01', $licenceVehicle->getWarningLetterSentDate()->format('Y-m-d'));
     }
@@ -241,7 +241,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-01-01', $licenceVehicle->getRemovalDate()->format('Y-m-d'));
     }

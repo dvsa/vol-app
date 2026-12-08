@@ -20,7 +20,7 @@ final class DateSelectNullifierTest extends \PHPUnit\Framework\TestCase
     public function testFilter($input, $output): void
     {
         $sut = new DateSelectNullifier();
-        $this->assertEquals($output, $sut->filter($input));
+        $this->assertSame($output, $sut->filter($input));
     }
 
     /**

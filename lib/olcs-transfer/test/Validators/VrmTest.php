@@ -19,7 +19,7 @@ final class VrmTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
     public function testIsValid(string $value, bool $isValid): void
     {
-        $this->assertEquals($isValid, $this->sut->isValid($value));
+        $this->assertSame($isValid, $this->sut->isValid($value));
     }
 
     public static function isValidProvider(): \Iterator

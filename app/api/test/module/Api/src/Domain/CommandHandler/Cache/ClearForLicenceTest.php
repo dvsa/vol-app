@@ -51,6 +51,6 @@ final class ClearForLicenceTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $expectedMessage = 'Cache cleared for Lic No ' . $licNo . ', ID ' . $licId;
-        $this->assertEquals([$expectedMessage], $result->getMessages());
+        $this->assertSame([$expectedMessage], $result->getMessages());
     }
 }

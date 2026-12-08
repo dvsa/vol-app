@@ -60,7 +60,7 @@ final class PrinterDocumentCategoryTest extends MockeryTestCase
             ->once()
             ->andReturn('foo');
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

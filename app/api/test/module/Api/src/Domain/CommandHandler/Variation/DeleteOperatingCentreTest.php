@@ -157,7 +157,7 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandAppCannotDelete(): void
@@ -240,7 +240,7 @@ final class DeleteOperatingCentreTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandCannotDelete(): void

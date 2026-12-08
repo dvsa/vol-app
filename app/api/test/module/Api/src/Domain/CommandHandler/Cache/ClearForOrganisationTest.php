@@ -51,6 +51,6 @@ final class ClearForOrganisationTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $expectedMessage = 'Cache cleared for ' . $orgName . ', Organisation ID ' . $orgId;
-        $this->assertEquals([$expectedMessage], $result->getMessages());
+        $this->assertSame([$expectedMessage], $result->getMessages());
     }
 }

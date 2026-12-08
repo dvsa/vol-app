@@ -126,7 +126,7 @@ final class OverviewTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => 111,
                 'licence' => [

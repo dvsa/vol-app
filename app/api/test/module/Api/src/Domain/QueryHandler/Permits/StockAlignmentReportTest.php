@@ -77,7 +77,7 @@ final class StockAlignmentReportTest extends QueryHandlerTestCase
 
         array_unshift($expected, ['Emissions category', 'Restricted countries', 'Number of permits']);
 
-        $this->assertEquals(['rows' => $expected], $result);
+        $this->assertSame(['rows' => $expected], $result);
     }
 
     public static function dpHandleQuery(): array

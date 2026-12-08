@@ -54,6 +54,6 @@ Test the bus reg text 2 filter')]
         $expectedString = strtoupper($organisationName . ' T/A ' . $organisationTradingName2 . ', ' . $licenceAddress);
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
-        $this->assertEquals($expectedString, $output->getText2());
+        $this->assertSame($expectedString, $output->getText2());
     }
 }

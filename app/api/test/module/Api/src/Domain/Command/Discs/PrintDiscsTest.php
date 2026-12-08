@@ -30,9 +30,9 @@ final class PrintDiscsTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(['d1', 'd2'], $command->getDiscs());
-        $this->assertEquals('gv', $command->getType());
-        $this->assertEquals(1, $command->getStartNumber());
-        $this->assertEquals(2, $command->getUser());
+        $this->assertSame(['d1', 'd2'], $command->getDiscs());
+        $this->assertSame('gv', $command->getType());
+        $this->assertSame(1, $command->getStartNumber());
+        $this->assertSame(2, $command->getUser());
     }
 }

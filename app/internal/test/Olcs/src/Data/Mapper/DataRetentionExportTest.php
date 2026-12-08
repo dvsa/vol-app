@@ -16,7 +16,7 @@ final class DataRetentionExportTest extends MockeryTestCase
 {
     public function testMapFromResult(): void
     {
-        $this->assertEquals(['FOO'], Sut::mapFromResult(['FOO']));
+        $this->assertSame(['FOO'], Sut::mapFromResult(['FOO']));
     }
 
     public function testMapFromForm(): void
@@ -30,7 +30,7 @@ final class DataRetentionExportTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'dataRetentionRuleId' => 12,
                 'startDate' => 'START_DATE',
@@ -43,6 +43,6 @@ final class DataRetentionExportTest extends MockeryTestCase
     public function testMapFromErrors(): void
     {
         $form = m::mock(FormInterface::class);
-        $this->assertEquals(['FOO'], Sut::mapFromErrors($form, ['FOO']));
+        $this->assertSame(['FOO'], Sut::mapFromErrors($form, ['FOO']));
     }
 }

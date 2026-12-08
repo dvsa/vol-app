@@ -395,7 +395,7 @@ final class ApplicationOverviewHelperServiceTest extends MockeryTestCase
             ->with('lva-application/interim', [], [], true)
             ->andReturn('INTERIM_URL');
 
-        $this->assertEquals($expected, $this->sut->getInterimStatus($applicationData, 'application'));
+        $this->assertSame($expected, $this->sut->getInterimStatus($applicationData, 'application'));
     }
 
     public static function getInterimStatusProvider(): \Iterator
@@ -430,7 +430,7 @@ final class ApplicationOverviewHelperServiceTest extends MockeryTestCase
             )
             ->andReturn('CHANGE_OF_ENTITY_URL');
 
-        $this->assertEquals($expected, $this->sut->getChangeOfEntity($application));
+        $this->assertSame($expected, $this->sut->getChangeOfEntity($application));
     }
 
     public static function getEntityChangeProvider(): \Iterator

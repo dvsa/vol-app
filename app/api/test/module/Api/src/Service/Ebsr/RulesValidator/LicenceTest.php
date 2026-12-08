@@ -30,7 +30,7 @@ final class LicenceTest extends MockeryTestCase
 
         $context['organisation'] = $organisation;
 
-        $this->assertEquals(false, $sut->isValid($value, $context));
+        $this->assertSame(false, $sut->isValid($value, $context));
     }
 
     /**
@@ -60,7 +60,7 @@ final class LicenceTest extends MockeryTestCase
 
         $context['organisation'] = $organisation;
 
-        $this->assertEquals($valid, $sut->isValid($value, $context));
+        $this->assertSame($valid, $sut->isValid($value, $context));
     }
 
     /**

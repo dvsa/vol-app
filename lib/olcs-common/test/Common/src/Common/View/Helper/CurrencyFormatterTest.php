@@ -30,7 +30,7 @@ final class CurrencyFormatterTest extends \PHPUnit\Framework\TestCase
     public function testInvokeDefaultFields($value, $expected): void
     {
         $viewHelper = $this->viewHelper;
-        $this->assertEquals($expected, $viewHelper($value));
+        $this->assertSame($expected, $viewHelper($value));
     }
 
     /**

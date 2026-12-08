@@ -38,13 +38,13 @@ final class CrudActionTraitTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetCrudAction')]
     public function testGetCrudAction($input, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->callGetCrudAction($input));
+        $this->assertSame($expected, $this->sut->callGetCrudAction($input));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetActionFromCrudAction')]
     public function testGetActionFromCrudAction($input, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->callGetActionFromCrudAction($input));
+        $this->assertSame($expected, $this->sut->callGetActionFromCrudAction($input));
     }
 
     /**
@@ -142,7 +142,7 @@ final class CrudActionTraitTest extends MockeryTestCase
 
         $response = $this->sut->callHandleCrudAction($data, $rowsNotRequired, $childIdPrmName, $route);
 
-        $this->assertEquals('RESPONSE', $response);
+        $this->assertSame('RESPONSE', $response);
     }
 
     /**
@@ -249,7 +249,7 @@ final class CrudActionTraitTest extends MockeryTestCase
 
         $response = $this->sut->callHandleCrudAction($data, $rowsNotRequired, $childIdParamName, $route);
 
-        $this->assertEquals('RESPONSE', $response);
+        $this->assertSame('RESPONSE', $response);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetBaseRoute')]
@@ -258,7 +258,7 @@ final class CrudActionTraitTest extends MockeryTestCase
         $this->sut->baseRoute = $baseRoute;
         $this->sut->lva = $lva;
 
-        $this->assertEquals($expect, $this->sut->callGetBaseRoute());
+        $this->assertSame($expect, $this->sut->callGetBaseRoute());
     }
 
     /**

@@ -30,7 +30,7 @@ final class SerialNoPrefixTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'foo',
             $bookmark->render()
         );

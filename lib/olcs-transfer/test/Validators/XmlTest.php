@@ -31,7 +31,7 @@ final class XmlTest extends TestCase
         $sut = new XmlValidator();
         $sut->setSecurityValidator($xmlSecurityValidator);
 
-        $this->assertEquals(false, $sut->isValid($xmlString));
+        $this->assertSame(false, $sut->isValid($xmlString));
     }
 
     /**
@@ -47,7 +47,7 @@ final class XmlTest extends TestCase
         $sut = new XmlValidator();
         $sut->setSecurityValidator($xmlSecurityValidator);
 
-        $this->assertEquals($xmlString, $sut->isValid($xmlString));
+        $this->assertSame($xmlString, $sut->isValid($xmlString));
     }
 
     /**
@@ -63,6 +63,6 @@ final class XmlTest extends TestCase
         $sut = new XmlValidator();
         $sut->setSecurityValidator($xmlSecurityValidator);
 
-        $this->assertEquals(false, $sut->isValid($xmlString));
+        $this->assertSame(false, $sut->isValid($xmlString));
     }
 }

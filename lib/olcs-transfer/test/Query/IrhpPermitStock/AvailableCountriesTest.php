@@ -15,7 +15,7 @@ final class AvailableCountriesTest extends \PHPUnit\Framework\TestCase
     {
         $sut = AvailableCountries::create([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             [],
             $sut->getArrayCopy()
         );

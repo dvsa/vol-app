@@ -20,7 +20,7 @@ final class CommentTest extends \PHPUnit\Framework\TestCase
             ['name' => 'statusField', 'formatter' => 'comment']
         );
 
-        $this->assertEquals("Test <br />\nnote", $result);
+        $this->assertSame("Test <br />\nnote", $result);
 
         // test empty comment
         $result = $sut->format(
@@ -28,7 +28,7 @@ final class CommentTest extends \PHPUnit\Framework\TestCase
             ['name' => 'statusField', 'formatter' => 'comment']
         );
 
-        $this->assertEquals('', $result);
+        $this->assertSame('', $result);
 
         // test comment with maxlength
         $result = $sut->format(
@@ -36,7 +36,7 @@ final class CommentTest extends \PHPUnit\Framework\TestCase
             ['name' => 'statusField', 'formatter' => 'comment', 'maxlength' => 8]
         );
 
-        $this->assertEquals("Test <br />\nno...", $result);
+        $this->assertSame("Test <br />\nno...", $result);
 
         // test comment with maxlength and custom append
         $result = $sut->format(
@@ -44,6 +44,6 @@ final class CommentTest extends \PHPUnit\Framework\TestCase
             ['name' => 'statusField', 'formatter' => 'comment', 'maxlength' => 8, 'append' => '[cont]']
         );
 
-        $this->assertEquals("Test <br />\nno[cont]", $result);
+        $this->assertSame("Test <br />\nno[cont]", $result);
     }
 }

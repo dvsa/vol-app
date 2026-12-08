@@ -102,7 +102,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
         $this->expectDeleteOrganisationUser();
         $this->expectedUserCacheClear(['DUMMY-USER-ID']);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => ['user' => 'DUMMY-USER-ID'], 'messages' => ['User deleted successfully']],
             $this->sut->handleCommand(Cmd::create(['id' => 'DUMMY-USER-ID']))->toArray()
         );
@@ -118,7 +118,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
         $this->expectCognitoDelete();
         $this->expectedUserCacheClear(['DUMMY-USER-ID']);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => ['user' => 'DUMMY-USER-ID'], 'messages' => ['User deleted successfully']],
             $this->sut->handleCommand(Cmd::create(['id' => 'DUMMY-USER-ID']))->toArray()
         );

@@ -47,7 +47,7 @@ final class TmLinkedLicencesTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "licNo1: Org name\nlicNo2: Org name",
             $bookmark->render()
         );

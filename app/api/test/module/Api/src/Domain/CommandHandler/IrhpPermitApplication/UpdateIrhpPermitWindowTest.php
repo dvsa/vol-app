@@ -81,6 +81,6 @@ final class UpdateIrhpPermitWindowTest extends AbstractCommandHandlerTestCase
             'messages' => ['IrhpPermitApplication Updated']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

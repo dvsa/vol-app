@@ -35,7 +35,7 @@ final class TmNameTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'foo bar',
             $bookmark->render()
         );

@@ -91,7 +91,7 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
             ->once()
             ->andReturn($clientReturnCode);
 
-        $this->assertEquals(
+        $this->assertSame(
             $clientReturnCode,
             $this->countryDeletingAnswerSaver->save($this->qaContext, self::POST_DATA, self::YES_VALUE)
         );

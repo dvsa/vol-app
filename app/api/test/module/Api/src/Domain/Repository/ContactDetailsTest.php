@@ -41,7 +41,7 @@ final class ContactDetailsTest extends RepositoryTestCase
             ->andReturn($refDataEntity);
         $this->em->expects('getReference')->with(RefDataEntity::class, 'title_miss')->andReturn($refDataEntity);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'address' => ['countryCode' => $countryEntity],
                 'phoneContacts' => [

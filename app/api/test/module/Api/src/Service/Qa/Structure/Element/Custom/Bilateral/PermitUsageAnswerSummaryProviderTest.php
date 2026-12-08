@@ -26,7 +26,7 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->sut->getTemplateName()
         );
@@ -74,7 +74,7 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
 
         $templateVariables = $this->sut->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $answer],
             $templateVariables
         );

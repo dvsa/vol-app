@@ -23,6 +23,6 @@ final class S9AuthorisorsAgeTest extends \PHPUnit\Framework\TestCase
     {
         $bookmark = new S9AuthorisorsAge();
 
-        $this->assertEquals('', $bookmark->render());
+        $this->assertSame('', $bookmark->render());
     }
 }

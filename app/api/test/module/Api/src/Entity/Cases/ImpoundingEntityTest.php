@@ -36,7 +36,7 @@ final class ImpoundingEntityTest extends EntityTester
         $sut->setVenueProperties(Entity::VENUE_OTHER, 'foo');
 
         $this->assertNull($sut->getVenue());
-        $this->assertEquals('foo', $sut->getVenueOther());
+        $this->assertSame('foo', $sut->getVenueOther());
     }
 
     public function testUpdatePaperwork(): void

@@ -38,7 +38,7 @@ final class BilateralCriteriaTest extends MockeryTestCase
 
         $bilateralCriteria = new BilateralCriteria($criteriaStandardOrCabotage, $criteriaJourneyId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $bilateralCriteria->matches($irhpPermitRange)
         );

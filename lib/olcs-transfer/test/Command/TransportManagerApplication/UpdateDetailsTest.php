@@ -40,30 +40,30 @@ final class UpdateDetailsTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateDetails::create($data);
 
-        $this->assertEquals(999, $command->getId());
-        $this->assertEquals(888, $command->getVersion());
+        $this->assertSame(999, $command->getId());
+        $this->assertSame(888, $command->getVersion());
 
-        $this->assertEquals('unit_email', $command->getEmail());
-        $this->assertEquals('unit_placeOfBirth', $command->getPlaceOfBirth());
-        $this->assertEquals('unit_lgvArRefNumber', $command->getLgvAcquiredRightsReferenceNumber());
-        $this->assertEquals('unit_homeAddress', $command->getHomeAddress());
-        $this->assertEquals('unit_workAddress', $command->getWorkAddress());
-        $this->assertEquals('unit_tmType', $command->getTmType());
-        $this->assertEquals('unit_isOwner', $command->getIsOwner());
-        $this->assertEquals('unit_hoursMon', $command->getHoursMon());
-        $this->assertEquals('unit_hoursTue', $command->getHoursTue());
-        $this->assertEquals('unit_hoursWed', $command->getHoursWed());
-        $this->assertEquals('unit_hoursThu', $command->getHoursThu());
-        $this->assertEquals('unit_hoursFri', $command->getHoursFri());
-        $this->assertEquals('unit_hoursSat', $command->getHoursSat());
-        $this->assertEquals('unit_hoursSun', $command->getHoursSun());
-        $this->assertEquals('has_other_licences', $command->getHasOtherLicences());
-        $this->assertEquals('has_other_employment', $command->getHasOtherEmployment());
-        $this->assertEquals('has_convictions', $command->getHasConvictions());
-        $this->assertEquals('has_previous_licences', $command->getHasPreviousLicences());
-        $this->assertEquals('Y', $command->getHasUndertakenTraining());
-        $this->assertEquals('unit_additionalInfo', $command->getAdditionalInfo());
-        $this->assertEquals('unit_dob', $command->getDob());
-        $this->assertEquals('unit_submit', $command->getSubmit());
+        $this->assertSame('unit_email', $command->getEmail());
+        $this->assertSame('unit_placeOfBirth', $command->getPlaceOfBirth());
+        $this->assertSame('unit_lgvArRefNumber', $command->getLgvAcquiredRightsReferenceNumber());
+        $this->assertSame('unit_homeAddress', $command->getHomeAddress());
+        $this->assertSame('unit_workAddress', $command->getWorkAddress());
+        $this->assertSame('unit_tmType', $command->getTmType());
+        $this->assertSame('unit_isOwner', $command->getIsOwner());
+        $this->assertSame('unit_hoursMon', $command->getHoursMon());
+        $this->assertSame('unit_hoursTue', $command->getHoursTue());
+        $this->assertSame('unit_hoursWed', $command->getHoursWed());
+        $this->assertSame('unit_hoursThu', $command->getHoursThu());
+        $this->assertSame('unit_hoursFri', $command->getHoursFri());
+        $this->assertSame('unit_hoursSat', $command->getHoursSat());
+        $this->assertSame('unit_hoursSun', $command->getHoursSun());
+        $this->assertSame('has_other_licences', $command->getHasOtherLicences());
+        $this->assertSame('has_other_employment', $command->getHasOtherEmployment());
+        $this->assertSame('has_convictions', $command->getHasConvictions());
+        $this->assertSame('has_previous_licences', $command->getHasPreviousLicences());
+        $this->assertSame('Y', $command->getHasUndertakenTraining());
+        $this->assertSame('unit_additionalInfo', $command->getAdditionalInfo());
+        $this->assertSame('unit_dob', $command->getDob());
+        $this->assertSame('unit_submit', $command->getSubmit());
     }
 }

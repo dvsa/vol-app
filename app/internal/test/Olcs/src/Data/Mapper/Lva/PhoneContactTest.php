@@ -49,7 +49,7 @@ final class PhoneContactTest extends MockeryTestCase
 
     public function testMapFromForm(): void
     {
-        $this->assertEquals([
+        $this->assertSame([
             'id' => 'unit_Id',
             'phoneNumber' => 'unit_PhoneNr',
             'version' => 'unit_Ver',
@@ -63,7 +63,7 @@ final class PhoneContactTest extends MockeryTestCase
         /** @var \Laminas\Form\FormInterface $mockForm */
         $mockForm = m::mock(FormInterface::class);
 
-        $this->assertEquals([], PhoneContact::mapFromErrors($mockForm, ['messages' => []]));
+        $this->assertSame([], PhoneContact::mapFromErrors($mockForm, ['messages' => []]));
     }
 
     public function testMapFromErrors(): void
@@ -101,7 +101,7 @@ final class PhoneContactTest extends MockeryTestCase
 
         $actual = PhoneContact::mapFromErrors($mockForm, $errors);
 
-        $this->assertEquals([
+        $this->assertSame([
             ['unit_CommonErr'],
         ], $actual);
     }

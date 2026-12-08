@@ -22,7 +22,7 @@ final class TaskOwnerTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerFormat')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new TaskOwner()->format($data));
+        $this->assertSame($expected, new TaskOwner()->format($data));
     }
 
     /**

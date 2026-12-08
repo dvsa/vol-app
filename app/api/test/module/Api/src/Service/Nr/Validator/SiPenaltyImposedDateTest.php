@@ -25,11 +25,11 @@ final class SiPenaltyImposedDateTest extends TestCase
 
         $sut = new SiPenaltyImposedDate();
 
-        $this->assertEquals($valid, $sut->isValid($value));
+        $this->assertSame($valid, $sut->isValid($value));
 
         if ($error != '') {
             $message = current($sut->getMessages());
-            $this->assertEquals($error, $message);
+            $this->assertSame($error, $message);
         }
     }
 

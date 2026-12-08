@@ -68,6 +68,6 @@ final class LetterTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(['foo' => 'bar', 'template' => ['foo' => 'bar']], $result->serialize());
+        $this->assertSame(['foo' => 'bar', 'template' => ['foo' => 'bar']], $result->serialize());
     }
 }

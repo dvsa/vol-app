@@ -49,23 +49,23 @@ final class InspectionRequestEntityTest extends EntityTester
             6,
             'inspector_notes'
         );
-        $this->assertEquals('req_type', $sut->getRequestType());
+        $this->assertSame('req_type', $sut->getRequestType());
         $this->assertEquals($requestDateExpected, $sut->getRequestDate());
         $this->assertEquals($dueExpected, $sut->getDueDate());
-        $this->assertEquals('res_type', $sut->getResultType());
-        $this->assertEquals('requestor_notes', $sut->getRequestorNotes());
-        $this->assertEquals('rep_type', $sut->getReportType());
-        $this->assertEquals(1, $sut->getApplication());
-        $this->assertEquals(2, $sut->getLicence());
-        $this->assertEquals(3, $sut->getRequestorUser());
-        $this->assertEquals(4, $sut->getOperatingCentre());
-        $this->assertEquals('insp_name', $sut->getInspectorName());
+        $this->assertSame('res_type', $sut->getResultType());
+        $this->assertSame('requestor_notes', $sut->getRequestorNotes());
+        $this->assertSame('rep_type', $sut->getReportType());
+        $this->assertSame(1, $sut->getApplication());
+        $this->assertSame(2, $sut->getLicence());
+        $this->assertSame(3, $sut->getRequestorUser());
+        $this->assertSame(4, $sut->getOperatingCentre());
+        $this->assertSame('insp_name', $sut->getInspectorName());
         $this->assertEquals(new \DateTime('01/01/2015'), $sut->getReturnDate());
         $this->assertEquals(new \DateTime('01/01/2016'), $sut->getFromDate());
         $this->assertEquals(new \DateTime('01/01/2017'), $sut->getToDate());
-        $this->assertEquals(5, $sut->getVehiclesExaminedNo());
-        $this->assertEquals(6, $sut->getTrailersExaminedNo());
-        $this->assertEquals('inspector_notes', $sut->getInspectorNotes());
+        $this->assertSame(5, $sut->getVehiclesExaminedNo());
+        $this->assertSame(6, $sut->getTrailersExaminedNo());
+        $this->assertSame('inspector_notes', $sut->getInspectorNotes());
     }
 
     public static function datesProvider(): \Iterator
@@ -101,7 +101,7 @@ final class InspectionRequestEntityTest extends EntityTester
                 null
             );
         } catch (ValidationException $e) {
-            $this->assertEquals($e->getMessages(), [
+            $this->assertSame($e->getMessages(), [
                 [
                     'reportType' => [Entity::ERROR_FIELD_IS_REQUIRED => 'Field is required'],
                 ],
@@ -145,7 +145,7 @@ final class InspectionRequestEntityTest extends EntityTester
                 null
             );
         } catch (ValidationException $e) {
-            $this->assertEquals($e->getMessages(), [
+            $this->assertSame($e->getMessages(), [
                 [
                     'reportType' => [Entity::ERROR_FIELD_IS_REQUIRED => 'Field is required'],
                 ],
@@ -186,7 +186,7 @@ final class InspectionRequestEntityTest extends EntityTester
                 'inspector_notes'
             );
         } catch (ValidationException $e) {
-            $this->assertEquals($e->getMessages(), [
+            $this->assertSame($e->getMessages(), [
                 'requestDate' => [
                     Entity::ERROR_REQUEST_DATE_IN_FUTURE => 'Request date should not be in future',
                 ],

@@ -27,9 +27,9 @@ final class GenerateReportTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals($id, $sut->getId());
-        $this->assertEquals($startDate, $sut->getStartDate());
-        $this->assertEquals($endDate, $sut->getEndDate());
-        $this->assertEquals($user, $sut->getUser());
+        $this->assertSame($id, $sut->getId());
+        $this->assertSame($startDate, $sut->getStartDate());
+        $this->assertSame($endDate, $sut->getEndDate());
+        $this->assertSame($user, $sut->getUser());
     }
 }

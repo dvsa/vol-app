@@ -35,6 +35,6 @@ final class LicenceTypeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('foo bar', $bookmark->render());
+        $this->assertSame('foo bar', $bookmark->render());
     }
 }

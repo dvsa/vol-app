@@ -16,7 +16,7 @@ final class NameTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('nameProvider')]
     public function testFormat(mixed $input, mixed $expected): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             Name::format($input)
         );

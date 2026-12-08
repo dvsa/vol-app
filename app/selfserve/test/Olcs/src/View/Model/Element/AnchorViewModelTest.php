@@ -49,7 +49,7 @@ final class AnchorViewModelTest extends MockeryTestCase
         $this->setUpSut();
 
         // Assert
-        $this->assertEquals(static::ANCHOR_TEMPLATE, $this->sut->getTemplate());
+        $this->assertSame(static::ANCHOR_TEMPLATE, $this->sut->getTemplate());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -59,7 +59,7 @@ final class AnchorViewModelTest extends MockeryTestCase
         $this->setUpSut();
 
         // Assert
-        $this->assertEquals(static::GOVUK_LINK_CLASS, $this->sut->getVariable(static::THE_CLASS_VARIABLE_KEY));
+        $this->assertSame(static::GOVUK_LINK_CLASS, $this->sut->getVariable(static::THE_CLASS_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -69,7 +69,7 @@ final class AnchorViewModelTest extends MockeryTestCase
         $this->setUpSut([static::THE_CLASS_VARIABLE_KEY => static::A_CUSTOM_CLASS]);
 
         // Assert
-        $this->assertEquals(static::A_CUSTOM_CLASS, $this->sut->getVariable(static::THE_CLASS_VARIABLE_KEY));
+        $this->assertSame(static::A_CUSTOM_CLASS, $this->sut->getVariable(static::THE_CLASS_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -148,7 +148,7 @@ final class AnchorViewModelTest extends MockeryTestCase
         $this->sut->setVariables([static::THE_ROUTE_VARIABLE_KEY => static::A_ROUTE], static::OVERWRITE_EXISTING_VARIABLES);
 
         // Assert
-        $this->assertEquals(static::A_ROUTE, $this->sut->getVariable(static::THE_ROUTE_VARIABLE_KEY));
+        $this->assertSame(static::A_ROUTE, $this->sut->getVariable(static::THE_ROUTE_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('setVariablesisCallable')]
@@ -177,7 +177,7 @@ final class AnchorViewModelTest extends MockeryTestCase
         $this->sut->setVariables([static::THE_URL_VARIABLE_KEY => static::A_URL], static::OVERWRITE_EXISTING_VARIABLES);
 
         // Assert
-        $this->assertEquals(static::A_URL, $this->sut->getVariable(static::THE_URL_VARIABLE_KEY));
+        $this->assertSame(static::A_URL, $this->sut->getVariable(static::THE_URL_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('setVariablesisCallable')]

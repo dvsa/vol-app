@@ -157,7 +157,7 @@ final class UserRegistrationControllerTest extends TestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->addAction());
+        $this->assertSame('REDIRECT', $this->sut->addAction());
     }
 
     public function testAddActionForPostWithOrg(): void
@@ -215,7 +215,7 @@ final class UserRegistrationControllerTest extends TestCase
         $view = $this->sut->addAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-registration/check-email', $view->getTemplate());
+        $this->assertSame('olcs/user-registration/check-email', $view->getTemplate());
     }
 
     public function testAddActionForPostWithOrgError(): void
@@ -382,7 +382,7 @@ final class UserRegistrationControllerTest extends TestCase
         $view = $this->sut->addAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-registration/check-details', $view->getTemplate());
+        $this->assertSame('olcs/user-registration/check-details', $view->getTemplate());
     }
 
     public function testAddActionForPostWithLicError(): void
@@ -540,7 +540,7 @@ final class UserRegistrationControllerTest extends TestCase
         $view = $this->sut->addAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-registration/account-created', $view->getTemplate());
+        $this->assertSame('olcs/user-registration/account-created', $view->getTemplate());
     }
 
     public function testAddActionForPostWithLicConfirmedError(): void

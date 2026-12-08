@@ -37,7 +37,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
 
         $this->createMockApplication(null);
 
-        $this->assertEquals(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
+        $this->assertSame(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
     }
 
     public function testHandleCommandWithNonDirectorChangeVariation(): void
@@ -45,7 +45,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $this->createMockApplication('Some other type');
 
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
-        $this->assertEquals(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
+        $this->assertSame(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
     }
 
     public function testHandleCommandWhenNoPeopleAdded(): void
@@ -57,7 +57,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
             ->andReturn($applicationOrganisationPersons);
 
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
-        $this->assertEquals(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
+        $this->assertSame(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
     }
 
     public function testHandleCommandWhenPeopleAdded(): void
@@ -72,7 +72,7 @@ final class CreatePostAddPeopleGrantTaskTest extends AbstractCommandHandlerTestC
         $this->commandHandler->expects('handleCommand')->andReturnNull();
 
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => [], 'messages' => ['Task created as new people were added']],
             $this->sut->handleCommand($command)->toArray()
         );

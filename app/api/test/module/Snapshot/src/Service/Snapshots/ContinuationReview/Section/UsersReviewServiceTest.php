@@ -77,7 +77,7 @@ final class UsersReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetConfigWithEmptyData(): void
@@ -103,7 +103,7 @@ final class UsersReviewServiceTest extends MockeryTestCase
            'emptyTableMessage' => 'continuations.users-section-empty-table-message_translated'
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     /**

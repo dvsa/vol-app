@@ -65,6 +65,6 @@ final class EcmtNoOfPermitsCombinedTotalElementTest extends MockeryTestCase
         $this->assertFalse($minCallback('notused', ['euro5' => '0']));
         unset($actual['validators'][1]['options']['callback']);
 
-        $this->assertEquals($expectedInputSpecification, $actual);
+        $this->assertSame($expectedInputSpecification, $actual);
     }
 }

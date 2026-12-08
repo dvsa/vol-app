@@ -155,8 +155,8 @@ final class CreateUnlicensedTest extends AbstractCommandHandlerTestCase
         // assertions...
 
         // assert response details
-        $this->assertEquals(1, $result->getIds()['licence']);
-        $this->assertEquals(
+        $this->assertSame(1, $result->getIds()['licence']);
+        $this->assertSame(
             [
                 'Licence added',
                 'Organisation added',
@@ -168,24 +168,24 @@ final class CreateUnlicensedTest extends AbstractCommandHandlerTestCase
         );
 
         // assert organisation record properties
-        $this->assertEquals('name', $savedLicence->getOrganisation()->getName());
-        $this->assertEquals(OrganisationEntity::ORG_TYPE_OTHER, $savedLicence->getOrganisation()->getType()->getId());
+        $this->assertSame('name', $savedLicence->getOrganisation()->getName());
+        $this->assertSame(OrganisationEntity::ORG_TYPE_OTHER, $savedLicence->getOrganisation()->getType()->getId());
         $this->assertTrue($savedLicence->getOrganisation()->isUnlicensed());
 
         // assert licence record properties
         $this->assertTrue($savedLicence->isPsv());
-        $this->assertEquals(LicenceEntity::LICENCE_TYPE_RESTRICTED, $savedLicence->getLicenceType()->getId());
-        $this->assertEquals('N', $savedLicence->getTrafficArea()->getId());
-        $this->assertEquals($expectedLicenceNo, $savedLicence->getLicNo());
-        $this->assertEquals('Y', $savedLicence->getNiFlag());
+        $this->assertSame(LicenceEntity::LICENCE_TYPE_RESTRICTED, $savedLicence->getLicenceType()->getId());
+        $this->assertSame('N', $savedLicence->getTrafficArea()->getId());
+        $this->assertSame($expectedLicenceNo, $savedLicence->getLicNo());
+        $this->assertSame('Y', $savedLicence->getNiFlag());
 
         // assert contact details record properties
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_CORRESPONDENCE_ADDRESS,
             $savedLicence->getCorrespondenceCd()->getContactType()->getId()
         );
-        $this->assertEquals('foo@bar.com', $savedLicence->getCorrespondenceCd()->getEmailAddress());
-        $this->assertEquals(
+        $this->assertSame('foo@bar.com', $savedLicence->getCorrespondenceCd()->getEmailAddress());
+        $this->assertSame(
             [
                 'addressLine1' => 'al1',
                 'addressLine2' => 'al2',
@@ -200,10 +200,10 @@ final class CreateUnlicensedTest extends AbstractCommandHandlerTestCase
 
         $phoneContacts = $savedLicence->getCorrespondenceCd()->getPhoneContacts();
         $this->assertCount(2, $phoneContacts);
-        $this->assertEquals('01234567890', $phoneContacts->get(0)->getPhoneNumber());
-        $this->assertEquals('phone_t_primary', $phoneContacts->get(0)->getPhoneContactType()->getId());
-        $this->assertEquals('01234567891', $phoneContacts->get(1)->getPhoneNumber());
-        $this->assertEquals('phone_t_secondary', $phoneContacts->get(1)->getPhoneContactType()->getId());
+        $this->assertSame('01234567890', $phoneContacts->get(0)->getPhoneNumber());
+        $this->assertSame('phone_t_primary', $phoneContacts->get(0)->getPhoneContactType()->getId());
+        $this->assertSame('01234567891', $phoneContacts->get(1)->getPhoneNumber());
+        $this->assertSame('phone_t_secondary', $phoneContacts->get(1)->getPhoneContactType()->getId());
     }
 
     public static function dataProvider(): \Iterator

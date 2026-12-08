@@ -67,7 +67,7 @@ abstract class AbstractUpdateStatusTestCase extends AbstractCommandHandlerTestCa
     {
         $this->commonExpectations($this->section . ' section status is unchanged');
 
-        $this->assertEquals($status, $this->applicationCompletion->{'get' . $this->section . 'Status'}());
+        $this->assertSame($status, $this->applicationCompletion->{'get' . $this->section . 'Status'}());
     }
 
     protected function expectStatusChange(mixed $status): void
@@ -79,7 +79,7 @@ abstract class AbstractUpdateStatusTestCase extends AbstractCommandHandlerTestCa
 
         $this->commonExpectations($this->section . ' section status has been updated');
 
-        $this->assertEquals($status, $this->applicationCompletion->{'get' . $this->section . 'Status'}());
+        $this->assertSame($status, $this->applicationCompletion->{'get' . $this->section . 'Status'}());
     }
 
     protected function commonExpectations(mixed $message): void
@@ -91,6 +91,6 @@ abstract class AbstractUpdateStatusTestCase extends AbstractCommandHandlerTestCa
             'messages' => [$message]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

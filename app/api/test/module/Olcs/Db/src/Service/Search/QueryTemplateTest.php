@@ -40,7 +40,7 @@ final class QueryTemplateTest extends m\Adapter\Phpunit\MockeryTestCase
         }
 
         $sut = new QueryTemplate(__DIR__ . '/mock-query-template.json', $query, $filters, $filterTypes, $dates, $searchTypes);
-        $this->assertEquals($expected, $sut->getParam('query'));
+        $this->assertSame($expected, $sut->getParam('query'));
     }
 
     public function testQueryTemplateNotDecodingToAnArrayIsRejected(): void

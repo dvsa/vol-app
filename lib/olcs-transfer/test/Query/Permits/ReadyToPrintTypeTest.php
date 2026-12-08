@@ -14,6 +14,6 @@ final class ReadyToPrintTypeTest extends \PHPUnit\Framework\TestCase
     public function testStructure(): void
     {
         $sut = ReadyToPrintType::create([]);
-        $this->assertEquals([], $sut->getArrayCopy());
+        $this->assertSame([], $sut->getArrayCopy());
     }
 }

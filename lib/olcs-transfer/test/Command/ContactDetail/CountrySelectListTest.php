@@ -20,7 +20,7 @@ final class CountrySelectListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals(1, $sut->getIsEcmtState());
-        $this->assertEquals(1, $sut->getIsEeaState());
+        $this->assertSame(1, $sut->getIsEcmtState());
+        $this->assertSame(1, $sut->getIsEeaState());
     }
 }

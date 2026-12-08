@@ -18,6 +18,6 @@ final class IrfoSignatureTest extends \PHPUnit\Framework\TestCase
     public function testRender(): void
     {
         $bookmark = new Sut();
-        $this->assertEquals('International Road Freight Office', $bookmark->render());
+        $this->assertSame('International Road Freight Office', $bookmark->render());
     }
 }

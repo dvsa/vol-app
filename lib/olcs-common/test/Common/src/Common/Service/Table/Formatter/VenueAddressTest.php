@@ -27,7 +27,7 @@ final class VenueAddressTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new VenueAddress(new Address(new DataHelperService()))->format($data));
+        $this->assertSame($expected, new VenueAddress(new Address(new DataHelperService()))->format($data));
     }
 
     /**

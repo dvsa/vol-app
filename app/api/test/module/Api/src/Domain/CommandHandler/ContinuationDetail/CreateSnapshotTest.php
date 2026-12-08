@@ -79,6 +79,6 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $messages = ['Snapshot generated', 'Document uploaded'];
-        $this->assertEquals($messages, $result->getMessages());
+        $this->assertSame($messages, $result->getMessages());
     }
 }

@@ -202,7 +202,7 @@ final class CandidatePermitSelectionTest extends TestCase
 
         $candidatePermitSelection = new CandidatePermitSelection($htmlAdder, $tableFactory);
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $candidatePermitSelection->mapForFormOptions($data, $form)
         );

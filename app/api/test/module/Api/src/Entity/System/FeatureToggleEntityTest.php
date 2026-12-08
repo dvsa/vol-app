@@ -36,14 +36,14 @@ final class FeatureToggleEntityTest extends EntityTester
 
         $entity = Entity::create($configName, $friendlyName, $refDataStatus);
 
-        $this->assertEquals($friendlyName, $entity->getFriendlyName());
-        $this->assertEquals($configName, $entity->getConfigName());
-        $this->assertEquals($status, $entity->getStatus()->getId());
+        $this->assertSame($friendlyName, $entity->getFriendlyName());
+        $this->assertSame($configName, $entity->getConfigName());
+        $this->assertSame($status, $entity->getStatus()->getId());
 
         $entity->update($updateConfigName, $updateFriendlyName, $updateRefDataStatus);
 
-        $this->assertEquals($updateFriendlyName, $entity->getFriendlyName());
-        $this->assertEquals($updateConfigName, $entity->getConfigName());
+        $this->assertSame($updateFriendlyName, $entity->getFriendlyName());
+        $this->assertSame($updateConfigName, $entity->getConfigName());
         $this->assertEquals($updateRefDataStatus, $entity->getStatus()->getId());
     }
 }

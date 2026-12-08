@@ -314,7 +314,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $application->setIsVariation($isVariation);
         $application->getStatus()->setId($appStatus);
 
-        $this->assertEquals($expectedSection, $this->sut->getPublicationSectionId($application));
+        $this->assertSame($expectedSection, $this->sut->getPublicationSectionId($application));
     }
 
     public function testInvalidSectionIdException(): void

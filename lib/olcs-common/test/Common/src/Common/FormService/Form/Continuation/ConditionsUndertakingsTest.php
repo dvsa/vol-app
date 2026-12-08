@@ -39,6 +39,6 @@ final class ConditionsUndertakingsTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals($form, $this->sut->getForm());
+        $this->assertSame($form, $this->sut->getForm());
     }
 }

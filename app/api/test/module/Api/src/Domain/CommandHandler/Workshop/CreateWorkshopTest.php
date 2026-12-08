@@ -143,10 +143,10 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
         $this->assertEquals($expected, $result->toArray());
 
         $this->assertInstanceOf(WorkshopEntity::class, $savedWorkshop);
-        $this->assertEquals('Y', $savedWorkshop->getIsExternal());
+        $this->assertSame('Y', $savedWorkshop->getIsExternal());
         $this->assertSame($licence, $savedWorkshop->getLicence());
         $this->assertSame($contactDetails, $savedWorkshop->getContactDetails());
 
-        $this->assertEquals('Some name', $contactDetails->getFao());
+        $this->assertSame('Some name', $contactDetails->getFao());
     }
 }

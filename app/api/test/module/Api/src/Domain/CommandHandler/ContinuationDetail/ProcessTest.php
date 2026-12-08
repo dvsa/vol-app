@@ -106,8 +106,8 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Continuation detail no longer pending'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => $id], $result->getIds());
+        $this->assertSame(['Continuation detail no longer pending'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => $id], $result->getIds());
     }
 
     public function testHandleCommand(): void
@@ -210,7 +210,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
 
         $this->assertSame($document, $continuationDetail->getChecklistDocument());
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Document dispatched',
                 'Fee created',
@@ -330,7 +330,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
 
         $this->assertSame($document, $continuationDetail->getChecklistDocument());
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Document dispatched',
                 'Fee created',
@@ -461,7 +461,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Document dispatched',
                 'Fee created',

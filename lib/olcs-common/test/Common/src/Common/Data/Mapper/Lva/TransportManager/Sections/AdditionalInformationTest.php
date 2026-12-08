@@ -54,7 +54,7 @@ final class AdditionalInformationTest extends MockeryTestCase
 
         ]);
         $this->assertInstanceOf(AdditionalInformation::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'lva-tmverify-details-checkanswer-additionalInformation' => 'Details added',
             'lva-tmverify-details-checkanswer-files' => 1,
         ], $actual->sectionSerialize());

@@ -19,9 +19,9 @@ final class BusRegSearchViewListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals(7777, $sut->getLocalAuthorityId());
+        $this->assertSame(7777, $sut->getLocalAuthorityId());
 
         $sut->setLocalAuthorityId(7779);
-        $this->assertEquals(7779, $sut->getLocalAuthorityId());
+        $this->assertSame(7779, $sut->getLocalAuthorityId());
     }
 }

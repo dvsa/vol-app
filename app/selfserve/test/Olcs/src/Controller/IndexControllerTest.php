@@ -40,7 +40,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexLoginAnon(): void
@@ -61,7 +61,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexLoginNotIdentified(): void
@@ -103,7 +103,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexPrompt(): void
@@ -129,7 +129,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexBusReg(): void
@@ -154,7 +154,7 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexSearch(): void
@@ -179,6 +179,6 @@ final class IndexControllerTest extends MockeryTestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 }

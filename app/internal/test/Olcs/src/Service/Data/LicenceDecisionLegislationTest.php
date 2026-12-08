@@ -76,8 +76,8 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) {
-                    $this->assertEquals('sectionCode, description', $dto->getSort());
-                    $this->assertEquals('ASC, ASC', $dto->getOrder());
+                    $this->assertSame('sectionCode, description', $dto->getSort());
+                    $this->assertSame('ASC, ASC', $dto->getOrder());
                     return $this->query;
                 }
             );
@@ -93,10 +93,10 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData($this->context));
+        $this->assertSame($results['results'], $this->sut->fetchListData($this->context));
 
         // test cached results
-        $this->assertEquals($results['results'], $this->sut->fetchListData($this->context));
+        $this->assertSame($results['results'], $this->sut->fetchListData($this->context));
     }
 
     /**
@@ -107,7 +107,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
         $this->sut->setData('licenceDecisionLegislation', $this->listData);
 
         // tests formatGroups is called to give the array structure below
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Section 1' => [
                     'label' => 'Section 1',
@@ -135,7 +135,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
         $this->sut->setData('licenceDecisionLegislation', $this->listData);
 
         // tests formatGroups is called to give the array structure below
-        $this->assertEquals(
+        $this->assertSame(
             [
                 5 => 'Section 1 - leg 1',
                 9 => 'Section 1 - leg 2',
@@ -153,7 +153,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
         $this->sut->setData('licenceDecisionLegislation', []);
 
         // tests formatGroups is called to give the array structure below
-        $this->assertEquals(
+        $this->assertSame(
             [],
             $this->sut->fetchListOptions($this->context, false)
         );

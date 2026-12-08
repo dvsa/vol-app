@@ -23,7 +23,7 @@ final class GetPlaceholderTest extends TestCase
     {
         $this->container->method('getValue')->willReturn($value);
 
-        $this->assertEquals($expected, $this->getService()->asString());
+        $this->assertSame($expected, $this->getService()->asString());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asViewProvider')]
@@ -31,7 +31,7 @@ final class GetPlaceholderTest extends TestCase
     {
         $this->container->method('getValue')->willReturn($value);
 
-        $this->assertEquals($expected, $this->getService()->asView());
+        $this->assertSame($expected, $this->getService()->asView());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asObjectProvider')]
@@ -39,7 +39,7 @@ final class GetPlaceholderTest extends TestCase
     {
         $this->container->method('getValue')->willReturn($value);
 
-        $this->assertEquals($expected, $this->getService()->asObject());
+        $this->assertSame($expected, $this->getService()->asObject());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asBoolProvider')]
@@ -47,7 +47,7 @@ final class GetPlaceholderTest extends TestCase
     {
         $this->container->method('getValue')->willReturn($value);
 
-        $this->assertEquals($expected, $this->getService()->asBool());
+        $this->assertSame($expected, $this->getService()->asBool());
     }
 
     public static function asStringProvider(): \Iterator

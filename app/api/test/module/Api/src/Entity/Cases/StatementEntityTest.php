@@ -39,6 +39,6 @@ final class StatementEntityTest extends EntityTester
 
         $sut->setCase($mockCase);
 
-        $this->assertEquals($mockOrganisation, $sut->getRelatedOrganisation());
+        $this->assertSame($mockOrganisation, $sut->getRelatedOrganisation());
     }
 }

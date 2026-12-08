@@ -37,7 +37,7 @@ final class OptionTest extends MockeryTestCase
 
         $option = new Option($this->value, $this->label, $hint);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $option->getRepresentation()
         );
@@ -52,7 +52,7 @@ final class OptionTest extends MockeryTestCase
 
         $option = new Option($this->value, $this->label);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $option->getRepresentation()
         );
@@ -62,7 +62,7 @@ final class OptionTest extends MockeryTestCase
     {
         $option = new Option($this->value, $this->label);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->value,
             $option->getValue()
         );
@@ -72,7 +72,7 @@ final class OptionTest extends MockeryTestCase
     {
         $option = new Option($this->value, $this->label);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->label,
             $option->getLabel()
         );
@@ -85,7 +85,7 @@ final class OptionTest extends MockeryTestCase
         $option = new Option($this->value, $this->label);
         $option->setLabel($newLabel);
 
-        $this->assertEquals(
+        $this->assertSame(
             $newLabel,
             $option->getLabel()
         );
@@ -100,7 +100,7 @@ final class OptionTest extends MockeryTestCase
 
         $representation = $option->getRepresentation();
 
-        $this->assertEquals(
+        $this->assertSame(
             $newHint,
             $representation['hint']
         );

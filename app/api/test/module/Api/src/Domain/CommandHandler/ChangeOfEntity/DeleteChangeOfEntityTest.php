@@ -61,6 +61,6 @@ final class DeleteChangeOfEntityTest extends AbstractCommandHandlerTestCase
         $this->assertTrue(property_exists($result, 'ids'));
         $this->assertTrue(property_exists($result, 'messages'));
         $this->assertContains('ChangeOfEntity Deleted', $result->getMessages());
-        $this->assertEquals(11, $result->getId('changeOfEntity'));
+        $this->assertSame(11, $result->getId('changeOfEntity'));
     }
 }

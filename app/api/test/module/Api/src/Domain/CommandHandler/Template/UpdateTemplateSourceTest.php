@@ -99,7 +99,7 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $expectedMessages = ['Template source updated'];
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 
     public function testValidationExceptionOnTemplateRenderingFailure(): void

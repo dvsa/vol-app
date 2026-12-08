@@ -197,8 +197,8 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($id, $result->getId('irhpApplication'));
-        $this->assertEquals(
+        $this->assertSame($id, $result->getId('irhpApplication'));
+        $this->assertSame(
             [
                 'Countries updated for IRHP application'
             ],
@@ -314,8 +314,8 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($id, $result->getId('irhpApplication'));
-        $this->assertEquals(
+        $this->assertSame($id, $result->getId('irhpApplication'));
+        $this->assertSame(
             [
                 'Countries updated for IRHP application'
             ],

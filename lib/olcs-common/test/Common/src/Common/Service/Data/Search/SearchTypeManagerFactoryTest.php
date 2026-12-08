@@ -27,6 +27,6 @@ final class SearchTypeManagerFactoryTest extends TestCase
         $service = $sut->__invoke($mockSl, SearchTypeManager::class);
 
         $this->assertInstanceOf(SearchTypeManager::class, $service);
-        $this->assertEquals($search, $service->get('testService'));
+        $this->assertSame($search, $service->get('testService'));
     }
 }

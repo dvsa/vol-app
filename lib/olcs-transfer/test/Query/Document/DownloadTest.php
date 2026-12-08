@@ -19,6 +19,6 @@ final class DownloadTest extends MockeryTestCase
 
         $sut = Download::create($data);
 
-        $this->assertEquals(123456, $sut->getIdentifier());
+        $this->assertSame(123456, $sut->getIdentifier());
     }
 }

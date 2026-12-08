@@ -24,7 +24,7 @@ final class SettingsCookieNamesProviderTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut->getNames($cookie)
         );

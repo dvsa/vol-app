@@ -24,8 +24,8 @@ final class ReturnToAddressTest extends MockeryTestCase
             $actualStatic = $sut::getAddress($isNi);
         }
 
-        $this->assertEquals($expect, $actual);
-        $this->assertEquals($actual, $actualStatic);
+        $this->assertSame($expect, $actual);
+        $this->assertSame($actual, $actualStatic);
     }
 
     /**

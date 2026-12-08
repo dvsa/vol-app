@@ -53,7 +53,7 @@ final class InterimRefundsTest extends QueryHandlerTestCase
             )
             ->andReturn($expected);
 
-        $this->assertEquals([
+        $this->assertSame([
             'count' => 1,
             'results' => ['foo']
         ], $this->sut->handleQuery($query));
@@ -101,7 +101,7 @@ final class InterimRefundsTest extends QueryHandlerTestCase
             )
             ->andReturn($expected);
 
-        $this->assertEquals([
+        $this->assertSame([
             'count' => 1,
             'results' => ['foo']
         ], $this->sut->handleQuery($query));

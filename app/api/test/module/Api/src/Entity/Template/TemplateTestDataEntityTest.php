@@ -36,7 +36,7 @@ final class TemplateTestDataEntityTest extends EntityTester
         $templateTestData = m::mock(Entity::class)->makePartial();
         $templateTestData->setJson($json);
 
-        $this->assertEquals(
+        $this->assertSame(
             $decodedJson,
             $templateTestData->getDecodedJson()
         );

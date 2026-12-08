@@ -65,7 +65,7 @@ final class CancelFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->mapRefData(FeeEntity::STATUS_CANCELLED), $fee->getFeeStatus());
     }
@@ -102,7 +102,7 @@ final class CancelFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->mapRefData(FeeEntity::STATUS_CANCELLED), $fee->getFeeStatus());
     }

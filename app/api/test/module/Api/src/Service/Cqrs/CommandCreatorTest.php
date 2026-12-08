@@ -34,7 +34,7 @@ final class CommandCreatorTest extends MockeryTestCase
 
         foreach ($parameters as $key => $value) {
             $this->assertArrayHasKey($key, $commandArray, "Array key '{$key}' is missing in the command array.");
-            $this->assertEquals($value, $commandArray[$key], "Value for '{$key}' does not match expected value in the command array.");
+            $this->assertSame($value, $commandArray[$key], "Value for '{$key}' does not match expected value in the command array.");
         }
     }
 }

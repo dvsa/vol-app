@@ -29,7 +29,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
     public function testSetId(): void
     {
         $this->sut->setId(78);
-        $this->assertEquals(78, $this->sut->getId());
+        $this->assertSame(78, $this->sut->getId());
     }
 
     public function testGetId(): void
@@ -67,7 +67,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
@@ -83,12 +83,12 @@ final class LicenceTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchLicenceData(78));
+        $this->assertSame($expected, $this->sut->fetchLicenceData(78));
     }
 
     public function testFetchLicenceDataWithoutId(): void
     {
-        $this->assertEquals([], $this->sut->fetchLicenceData());
+        $this->assertSame([], $this->sut->fetchLicenceData());
     }
 
     public function testFetchLicenceDataWithException(): void
@@ -137,7 +137,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
@@ -153,7 +153,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchOperatingCentreData(78));
+        $this->assertSame($expected, $this->sut->fetchOperatingCentreData(78));
     }
 
     public function testFetchOperatingCentresDataWithException(): void

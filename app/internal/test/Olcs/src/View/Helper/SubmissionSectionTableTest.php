@@ -48,7 +48,7 @@ final class SubmissionSectionTableTest extends TestCase
             $disabled
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $result
         );

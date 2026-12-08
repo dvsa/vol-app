@@ -15,7 +15,7 @@ final class OverviewTest extends \PHPUnit\Framework\TestCase
     {
         $command = Overview::create(['id' => 111, 'foo' => 'bar', 'validateAppCompletion' => true]);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
         $this->assertTrue($command->getValidateAppCompletion());
     }
 }

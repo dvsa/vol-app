@@ -29,7 +29,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
         $bookmark = new LicenceOperatingCentres();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -159,7 +159,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header|row1|row2|row3|row3|emptyrow|emptyrow|';
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );
@@ -230,7 +230,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header|row|emptyrow|emptyrow|emptyrow|emptyrow|emptyrow|';
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );

@@ -42,7 +42,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testGetConfigFromData(mixed $data, mixed $showPosition, mixed $expected): void
     {
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data, $showPosition));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data, $showPosition));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('providerShouldShowPosition')]
@@ -58,7 +58,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->shouldShowPosition($data));
+        $this->assertSame($expected, $this->sut->shouldShowPosition($data));
     }
 
     public static function providerShouldShowPosition(): \Iterator

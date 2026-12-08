@@ -41,7 +41,7 @@ final class RestrictedRangesProviderTest extends MockeryTestCase
 
         $restrictedRangesProvider = new RestrictedRangesProvider();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRestrictedRanges,
             $restrictedRangesProvider->getRanges($ranges)
         );

@@ -44,7 +44,7 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->once()
             ->andReturnNull()
             ->getMock();
-        $this->assertEquals($expected, $this->sut->isValid($value, $context));
+        $this->assertSame($expected, $this->sut->isValid($value, $context));
     }
 
     public static function isNotValidProvider(): \Iterator
@@ -98,7 +98,7 @@ final class UploadEvidenceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
     public function testIsValid($value, $expected, $context): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value, $context));
+        $this->assertSame($expected, $this->sut->isValid($value, $context));
     }
 
     public static function isValidProvider(): \Iterator

@@ -27,8 +27,8 @@ final class UploadEvidenceTest extends \PHPUnit\Framework\TestCase
 
         $command = UploadEvidence::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals([$oc1], $command->getOperatingCentres());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame([$oc1], $command->getOperatingCentres());
         $this->assertTrue($command->getFinancialEvidence());
         $this->assertTrue($command->getSupportingEvidence());
     }

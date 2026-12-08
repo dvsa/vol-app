@@ -90,7 +90,7 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
     {
         $this->sut->expects('isExceptionalOrganisation')->withNoArgs()->andReturn($isExceptionalOrg);
 
-        $this->assertEquals($expect, $this->sut->canModify());
+        $this->assertSame($expect, $this->sut->canModify());
     }
 
     /**
@@ -117,8 +117,8 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
             ->once()
             ->andReturnUsing(
                 function (DeletePeopleViaVariation $cmd) {
-                    $this->assertEquals(['TEST_PERSON_ID_1', 'TEST_PERSON_ID_2'], $cmd->getPersonIds());
-                    $this->assertEquals(999, $cmd->getId());
+                    $this->assertSame(['TEST_PERSON_ID_1', 'TEST_PERSON_ID_2'], $cmd->getPersonIds());
+                    $this->assertSame(999, $cmd->getId());
                     $result = m::mock(Response::class);
                     $result->expects('isOk')->withNoArgs()->andReturn(true);
                     return $result;

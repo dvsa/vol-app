@@ -31,6 +31,6 @@ class RecursionValueTest extends TestCase
 
         $result = $recursionValue->apply($element);
 
-        $this->assertEquals(['testprop' => [$nodeValue]], $result);
+        $this->assertSame(['testprop' => [$nodeValue]], $result);
     }
 }

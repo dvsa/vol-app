@@ -58,7 +58,7 @@ final class ContinuationChecklistTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Successfully processed message: 99  ContinuationDetail updated, Document created',
             $result
         );
@@ -107,7 +107,7 @@ final class ContinuationChecklistTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99  epic fail, marking as fail failed',
             $result
         );
@@ -157,7 +157,7 @@ final class ContinuationChecklistTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             "Failed to process message: 99  {$exceptionMessageString}, marking as fail failed",
             $result
         );

@@ -45,7 +45,7 @@ final class VehicleHistoryViewTest extends \PHPUnit\Framework\TestCase
                 $this->sut->{'set' . $methodName}($value);
             }
 
-            $this->assertEquals($value, $this->sut->{'get' . $methodName}());
+            $this->assertSame($value, $this->sut->{'get' . $methodName}());
         }
     }
 }

@@ -40,10 +40,10 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnUsing(
                 function (Entity\System\SystemInfoMessage $entity) use ($startDate, $endDate, $id) {
-                    $this->assertEquals('unit_Desc', $entity->getDescription());
+                    $this->assertSame('unit_Desc', $entity->getDescription());
                     $this->assertEquals($entity->getStartDate(), $startDate);
                     $this->assertEquals($entity->getEndDate(), $endDate);
-                    $this->assertEquals('Y', $entity->getIsInternal());
+                    $this->assertSame('Y', $entity->getIsInternal());
 
                     $entity->setId($id);
                 }
@@ -56,6 +56,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'id' => ['systemInfoMessage' => $id],
             'messages' => ['System Info Message \'' . $id . '\' created'],
         ];
-        $this->assertEquals($expected, $actual->toArray());
+        $this->assertSame($expected, $actual->toArray());
     }
 }

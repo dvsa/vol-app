@@ -92,11 +92,11 @@ final class CreateOtherLicenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('licNo', $savedOtherLicence->getLicNo());
-        $this->assertEquals('holderName', $savedOtherLicence->getHolderName());
-        $this->assertEquals('Y', $savedOtherLicence->getWillSurrender());
+        $this->assertSame('licNo', $savedOtherLicence->getLicNo());
+        $this->assertSame('holderName', $savedOtherLicence->getHolderName());
+        $this->assertSame('Y', $savedOtherLicence->getWillSurrender());
         $this->assertSame($this->references[Application::class][1], $savedOtherLicence->getApplication());
         $this->assertSame(
             $this->refData[OtherLicenceEntity::TYPE_CURRENT],

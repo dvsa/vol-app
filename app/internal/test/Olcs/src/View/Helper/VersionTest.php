@@ -17,15 +17,15 @@ final class VersionTest extends \PHPUnit\Framework\TestCase
     {
         $versionHelper = new Version();
         $versionHelper->setVersion(1);
-        $this->assertEquals('1', $versionHelper->__invoke());
+        $this->assertSame('1', $versionHelper->__invoke());
 
         $versionHelper = new Version();
         $versionHelper->setVersion('1.11.1232');
-        $this->assertEquals('1.11.1232', $versionHelper->__invoke());
+        $this->assertSame('1.11.1232', $versionHelper->__invoke());
 
         $versionHelper = new Version();
         $versionHelper->setVersion('');
-        $this->assertEquals('', $versionHelper->__invoke());
+        $this->assertSame('', $versionHelper->__invoke());
 
         $versionMultiLine = '4.13
 Wed 31 May 12:10:37 BST 2017
@@ -33,6 +33,6 @@ Wed 31 May 12:10:37 BST 2017
 
         $versionHelper = new Version();
         $versionHelper->setVersion($versionMultiLine);
-        $this->assertEquals('4.13 Wed 31 May 12:10:37 BST 2017', $versionHelper->__invoke());
+        $this->assertSame('4.13 Wed 31 May 12:10:37 BST 2017', $versionHelper->__invoke());
     }
 }

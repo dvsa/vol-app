@@ -115,7 +115,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestHandleCommandForLgv')]
@@ -215,7 +215,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpTestHandleCommandForLgv(): \Iterator

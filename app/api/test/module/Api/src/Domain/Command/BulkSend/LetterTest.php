@@ -24,8 +24,8 @@ final class LetterTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(291, $command->getUser());
-        $this->assertEquals('a-template-slug', $command->getTemplateSlug());
-        $this->assertEquals('/some/path/doc.rtf', $command->getDocumentIdentifier());
+        $this->assertSame(291, $command->getUser());
+        $this->assertSame('a-template-slug', $command->getTemplateSlug());
+        $this->assertSame('/some/path/doc.rtf', $command->getDocumentIdentifier());
     }
 }

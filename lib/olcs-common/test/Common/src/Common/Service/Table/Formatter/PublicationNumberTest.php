@@ -23,7 +23,7 @@ final class PublicationNumberTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $column, $expected): void
     {
-        $this->assertEquals($expected, new PublicationNumber()->format($data, $column));
+        $this->assertSame($expected, new PublicationNumber()->format($data, $column));
     }
 
     /**

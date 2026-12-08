@@ -21,22 +21,22 @@ final class FileTest extends \PHPUnit\Framework\TestCase
     public function testGetSet(): void
     {
         $identifier = 'unit_Identifier';
-        $this->assertEquals($this->sut, $this->sut->setIdentifier($identifier));
-        $this->assertEquals($identifier, $this->sut->getIdentifier());
+        $this->assertSame($this->sut, $this->sut->setIdentifier($identifier));
+        $this->assertSame($identifier, $this->sut->getIdentifier());
 
         $path = 'unit_Path';
-        $this->assertEquals($this->sut, $this->sut->setPath($path));
-        $this->assertEquals($path, $this->sut->getPath());
+        $this->assertSame($this->sut, $this->sut->setPath($path));
+        $this->assertSame($path, $this->sut->getPath());
 
         $name = 'unit_Name.extX';
-        $this->assertEquals($this->sut, $this->sut->setName($name));
-        $this->assertEquals($name, $this->sut->getName());
+        $this->assertSame($this->sut, $this->sut->setName($name));
+        $this->assertSame($name, $this->sut->getName());
 
         $content = '<html></html>';
-        $this->assertEquals($this->sut, $this->sut->setContent($content));
-        $this->assertEquals($content, $this->sut->getContent());
-        $this->assertEquals('text/html', $this->sut->getMimeType());
-        $this->assertEquals(13, $this->sut->getSize());
+        $this->assertSame($this->sut, $this->sut->setContent($content));
+        $this->assertSame($content, $this->sut->getContent());
+        $this->assertSame('text/html', $this->sut->getMimeType());
+        $this->assertSame(13, $this->sut->getSize());
     }
 
     public function testSetContentFromFileData(): void
@@ -56,6 +56,6 @@ final class FileTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals($content, $file->getContent());
+        $this->assertSame($content, $file->getContent());
     }
 }

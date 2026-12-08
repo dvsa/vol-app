@@ -95,7 +95,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                     'task-allocation-rule' => 1304,
@@ -154,7 +154,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                     'task-allocation-rule' => 1304,

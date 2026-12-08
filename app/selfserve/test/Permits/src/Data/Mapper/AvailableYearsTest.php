@@ -116,7 +116,7 @@ final class AvailableYearsTest extends TestCase
 
         $returnedData = $this->availableYears->mapForFormOptions($data, $form);
 
-        $this->assertEquals($expectedData, $returnedData);
+        $this->assertSame($expectedData, $returnedData);
     }
 
     public function testEcmtShortTermMultipleOptions(): void
@@ -242,7 +242,7 @@ final class AvailableYearsTest extends TestCase
 
         $returnedData = $this->availableYears->mapForFormOptions($data, $form);
 
-        $this->assertEquals($expectedData, $returnedData);
+        $this->assertSame($expectedData, $returnedData);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestEcmtAnnualMultipleOptions')]

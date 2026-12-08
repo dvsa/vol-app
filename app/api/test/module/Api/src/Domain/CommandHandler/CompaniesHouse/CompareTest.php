@@ -66,7 +66,7 @@ final class CompareTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         // assertions
-        $this->assertEquals(['No changes'], $result->getMessages());
+        $this->assertSame(['No changes'], $result->getMessages());
     }
 
     /**
@@ -104,8 +104,8 @@ final class CompareTest extends AbstractCommandHandlerTestCase
 
         // assertions
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals(['Alert created'], $result->getMessages());
-        $this->assertEquals(['companiesHouseAlert' => 101], $result->getIds());
+        $this->assertSame(['Alert created'], $result->getMessages());
+        $this->assertSame(['companiesHouseAlert' => 101], $result->getIds());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('handleCommandValidiateCompanyNumberDataProvider')]
@@ -201,8 +201,8 @@ final class CompareTest extends AbstractCommandHandlerTestCase
 
         // assertions
         $this->assertEquals($expectedSaveData, $company->toArray());
-        $this->assertEquals(['companiesHouseCompany' => 69], $result->getIds());
-        $this->assertEquals(['Saved new company'], $result->getMessages());
+        $this->assertSame(['companiesHouseCompany' => 69], $result->getIds());
+        $this->assertSame(['Saved new company'], $result->getMessages());
     }
 
     /**

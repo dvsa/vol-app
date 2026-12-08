@@ -45,7 +45,7 @@ class EnableTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($mockCommand);
 
-        $this->assertEquals(111, $result->getId('organisation'));
-        $this->assertEquals(['Messaging enabled'], $result->getMessages());
+        $this->assertSame(111, $result->getId('organisation'));
+        $this->assertSame(['Messaging enabled'], $result->getMessages());
     }
 }

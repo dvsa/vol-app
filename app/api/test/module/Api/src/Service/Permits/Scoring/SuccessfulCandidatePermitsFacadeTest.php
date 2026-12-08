@@ -81,7 +81,7 @@ final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
             ->with($this->candidatePermits, $stockId, $quotaRemaining)
             ->andReturn($generatedCandidatePermits);
 
-        $this->assertEquals(
+        $this->assertSame(
             $generatedCandidatePermits,
             $this->successfulCandidatePermitsFacade->generate($this->candidatePermits, $stockId, $quotaRemaining)
         );

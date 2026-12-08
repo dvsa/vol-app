@@ -47,7 +47,7 @@ final class BusShortNoticeEntityTest extends EntityTester
 
         $result = $sut->getCalculatedBundleValues();
 
-        $this->assertEquals(true, $result['isLatestVariation']);
+        $this->assertSame(true, $result['isLatestVariation']);
     }
 
     /**
@@ -160,25 +160,25 @@ final class BusShortNoticeEntityTest extends EntityTester
             $policeDetail
         );
 
-        $this->assertEquals($bankHolidayChange, $this->entity->getBankHolidayChange());
-        $this->assertEquals($unforseenChange, $this->entity->getUnforseenChange());
-        $this->assertEquals($unforseenDetail, $this->entity->getUnforseenDetail());
-        $this->assertEquals($timetableChange, $this->entity->getTimetableChange());
-        $this->assertEquals($timetableDetail, $this->entity->getTimetableDetail());
-        $this->assertEquals($replacementChange, $this->entity->getReplacementChange());
-        $this->assertEquals($replacementDetail, $this->entity->getReplacementDetail());
-        $this->assertEquals($notAvailableChange, $this->entity->getNotAvailableChange());
-        $this->assertEquals($notAvailableDetail, $this->entity->getNotAvailableDetail());
-        $this->assertEquals($specialOccasionChange, $this->entity->getSpecialOccasionChange());
-        $this->assertEquals($specialOccasionDetail, $this->entity->getSpecialOccasionDetail());
-        $this->assertEquals($connectionChange, $this->entity->getConnectionChange());
-        $this->assertEquals($connectionDetail, $this->entity->getConnectionDetail());
-        $this->assertEquals($holidayChange, $this->entity->getHolidayChange());
-        $this->assertEquals($holidayDetail, $this->entity->getHolidayDetail());
-        $this->assertEquals($trcChange, $this->entity->getTrcChange());
-        $this->assertEquals($trcDetail, $this->entity->getTrcDetail());
-        $this->assertEquals($policeChange, $this->entity->getPoliceChange());
-        $this->assertEquals($policeDetail, $this->entity->getPoliceDetail());
+        $this->assertSame($bankHolidayChange, $this->entity->getBankHolidayChange());
+        $this->assertSame($unforseenChange, $this->entity->getUnforseenChange());
+        $this->assertSame($unforseenDetail, $this->entity->getUnforseenDetail());
+        $this->assertSame($timetableChange, $this->entity->getTimetableChange());
+        $this->assertSame($timetableDetail, $this->entity->getTimetableDetail());
+        $this->assertSame($replacementChange, $this->entity->getReplacementChange());
+        $this->assertSame($replacementDetail, $this->entity->getReplacementDetail());
+        $this->assertSame($notAvailableChange, $this->entity->getNotAvailableChange());
+        $this->assertSame($notAvailableDetail, $this->entity->getNotAvailableDetail());
+        $this->assertSame($specialOccasionChange, $this->entity->getSpecialOccasionChange());
+        $this->assertSame($specialOccasionDetail, $this->entity->getSpecialOccasionDetail());
+        $this->assertSame($connectionChange, $this->entity->getConnectionChange());
+        $this->assertSame($connectionDetail, $this->entity->getConnectionDetail());
+        $this->assertSame($holidayChange, $this->entity->getHolidayChange());
+        $this->assertSame($holidayDetail, $this->entity->getHolidayDetail());
+        $this->assertSame($trcChange, $this->entity->getTrcChange());
+        $this->assertSame($trcDetail, $this->entity->getTrcDetail());
+        $this->assertSame($policeChange, $this->entity->getPoliceChange());
+        $this->assertSame($policeDetail, $this->entity->getPoliceDetail());
     }
 
     /**
@@ -208,32 +208,32 @@ final class BusShortNoticeEntityTest extends EntityTester
 
         $this->entity->reset();
 
-        $this->assertEquals('N', $this->entity->getBankHolidayChange());
-        $this->assertEquals('N', $this->entity->getUnforseenChange());
-        $this->assertEquals(null, $this->entity->getUnforseenDetail());
-        $this->assertEquals('N', $this->entity->getTimetableChange());
-        $this->assertEquals(null, $this->entity->getTimetableDetail());
-        $this->assertEquals('N', $this->entity->getReplacementChange());
-        $this->assertEquals(null, $this->entity->getReplacementDetail());
-        $this->assertEquals('N', $this->entity->getNotAvailableChange());
-        $this->assertEquals(null, $this->entity->getNotAvailableDetail());
-        $this->assertEquals('N', $this->entity->getSpecialOccasionChange());
-        $this->assertEquals(null, $this->entity->getSpecialOccasionDetail());
-        $this->assertEquals('N', $this->entity->getConnectionChange());
-        $this->assertEquals(null, $this->entity->getConnectionDetail());
-        $this->assertEquals('N', $this->entity->getHolidayChange());
-        $this->assertEquals(null, $this->entity->getHolidayDetail());
-        $this->assertEquals('N', $this->entity->getTrcChange());
-        $this->assertEquals(null, $this->entity->getTrcDetail());
-        $this->assertEquals('N', $this->entity->getPoliceChange());
-        $this->assertEquals(null, $this->entity->getPoliceDetail());
+        $this->assertSame('N', $this->entity->getBankHolidayChange());
+        $this->assertSame('N', $this->entity->getUnforseenChange());
+        $this->assertSame(null, $this->entity->getUnforseenDetail());
+        $this->assertSame('N', $this->entity->getTimetableChange());
+        $this->assertSame(null, $this->entity->getTimetableDetail());
+        $this->assertSame('N', $this->entity->getReplacementChange());
+        $this->assertSame(null, $this->entity->getReplacementDetail());
+        $this->assertSame('N', $this->entity->getNotAvailableChange());
+        $this->assertSame(null, $this->entity->getNotAvailableDetail());
+        $this->assertSame('N', $this->entity->getSpecialOccasionChange());
+        $this->assertSame(null, $this->entity->getSpecialOccasionDetail());
+        $this->assertSame('N', $this->entity->getConnectionChange());
+        $this->assertSame(null, $this->entity->getConnectionDetail());
+        $this->assertSame('N', $this->entity->getHolidayChange());
+        $this->assertSame(null, $this->entity->getHolidayDetail());
+        $this->assertSame('N', $this->entity->getTrcChange());
+        $this->assertSame(null, $this->entity->getTrcDetail());
+        $this->assertSame('N', $this->entity->getPoliceChange());
+        $this->assertSame(null, $this->entity->getPoliceDetail());
     }
 
     public function testFromData(): void
     {
         $this->entity->fromData(['connectionDetail' => 'foo', 'holidayDetail' => 'bar']);
-        $this->assertEquals('foo', $this->entity->getConnectionDetail());
-        $this->assertEquals('bar', $this->entity->getHolidayDetail());
+        $this->assertSame('foo', $this->entity->getConnectionDetail());
+        $this->assertSame('bar', $this->entity->getHolidayDetail());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('hasGrantableDetailsProvider')]
@@ -260,7 +260,7 @@ final class BusShortNoticeEntityTest extends EntityTester
         $this->entity->setTrcDetail($details['trcDetail']);
         $this->entity->setUnforseenDetail($details['unforseenDetail']);
 
-        $this->assertEquals($this->entity->hasGrantableDetails(), $expected);
+        $this->assertSame($this->entity->hasGrantableDetails(), $expected);
     }
 
     public static function hasGrantableDetailsProvider(): \Iterator

@@ -68,6 +68,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Phone contact \'' . $id . '\' updated'], $actual->getMessages());
+        $this->assertSame(['Phone contact \'' . $id . '\' updated'], $actual->getMessages());
     }
 }

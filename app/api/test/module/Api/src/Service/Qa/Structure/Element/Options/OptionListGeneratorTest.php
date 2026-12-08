@@ -78,7 +78,7 @@ final class OptionListGeneratorTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $optionList,
             $this->optionListGenerator->generate($data)
         );

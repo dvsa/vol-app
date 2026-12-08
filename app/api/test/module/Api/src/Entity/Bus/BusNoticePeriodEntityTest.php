@@ -30,9 +30,9 @@ final class BusNoticePeriodEntityTest extends EntityTester
         $entity = Entity::createNew($noticeArea, $standardPeriod, $cancellationPeriod);
 
         $this->assertInstanceOf(Entity::class, $entity);
-        $this->assertEquals($noticeArea, $entity->getNoticeArea());
-        $this->assertEquals($standardPeriod, $entity->getStandardPeriod());
-        $this->assertEquals($cancellationPeriod, $entity->getCancellationPeriod());
+        $this->assertSame($noticeArea, $entity->getNoticeArea());
+        $this->assertSame($standardPeriod, $entity->getStandardPeriod());
+        $this->assertSame($cancellationPeriod, $entity->getCancellationPeriod());
     }
 
     public function testIsScottishRules(): void

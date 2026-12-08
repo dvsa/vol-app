@@ -43,7 +43,7 @@ final class SplitScreenControllerTest extends MockeryTestCase
 
         $view = $this->sut->indexAction();
 
-        $this->assertEquals('layout/split-screen', $view->getTemplate());
-        $this->assertEquals(true, $view->terminate());
+        $this->assertSame('layout/split-screen', $view->getTemplate());
+        $this->assertSame(true, $view->terminate());
     }
 }

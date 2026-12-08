@@ -28,7 +28,7 @@ final class PostcodeTest extends MockeryTestCase
     public function testFilter($input, $output): void
     {
         $sut = new Postcode();
-        $this->assertEquals($output, $sut->filter($input));
+        $this->assertSame($output, $sut->filter($input));
     }
 
     /**

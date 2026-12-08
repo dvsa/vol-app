@@ -36,7 +36,7 @@ final class StandardYesNoValueOptionsGeneratorTest extends MockeryTestCase
 
         $standardYesNoValueOptionsGenerator = new StandardYesNoValueOptionsGenerator($yesNoValueOptionsGenerator);
 
-        $this->assertEquals(
+        $this->assertSame(
             $standardValueOptions,
             $standardYesNoValueOptionsGenerator->generate()
         );

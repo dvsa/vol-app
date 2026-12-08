@@ -45,9 +45,9 @@ final class JwtVerificationServiceTest extends MockeryTestCase
         $decoded = $sut->verify($token);
 
         $this->assertObjectHasProperty('sub', $decoded);
-        $this->assertEquals('user123', $decoded->sub);
+        $this->assertSame('user123', $decoded->sub);
         $this->assertObjectHasProperty('doc', $decoded);
-        $this->assertEquals('test-document.rtf', $decoded->doc);
+        $this->assertSame('test-document.rtf', $decoded->doc);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -120,8 +120,8 @@ final class JwtVerificationServiceTest extends MockeryTestCase
 
         $decoded = $sut->verify($token);
 
-        $this->assertEquals('user456', $decoded->sub);
-        $this->assertEquals('important-file.docx', $decoded->doc);
-        $this->assertEquals('custom_value', $decoded->custom_claim);
+        $this->assertSame('user456', $decoded->sub);
+        $this->assertSame('important-file.docx', $decoded->doc);
+        $this->assertSame('custom_value', $decoded->custom_claim);
     }
 }

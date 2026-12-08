@@ -30,8 +30,8 @@ final class LicenceOverviewSectionTest extends MockeryTestCase
         $viewModel = new LicenceOverviewSection($ref, $data);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.people.org_t_llp', $viewModel->getVariable('name'));
-        $this->assertEquals($ref, $viewModel->getVariable('anchorRef'));
+        $this->assertSame('section.name.people.org_t_llp', $viewModel->getVariable('name'));
+        $this->assertSame($ref, $viewModel->getVariable('anchorRef'));
     }
 
     /**
@@ -77,7 +77,7 @@ final class LicenceOverviewSectionTest extends MockeryTestCase
         $viewModel = new LicenceOverviewSection($ref, $data);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals($expected, $viewModel->getVariable('name'));
+        $this->assertSame($expected, $viewModel->getVariable('name'));
     }
 
     /**

@@ -50,7 +50,7 @@ final class YearSelectTest extends \PHPUnit\Framework\TestCase
         $this->sut->setOptions($options);
 
         $this->assertEquals(($year + 5), $this->sut->getMaxYear());
-        $this->assertEquals($year, $this->sut->getMinYear());
+        $this->assertSame($year, $this->sut->getMinYear());
         $this->assertCount(6, $this->sut->getValueOptions());
     }
 
@@ -64,7 +64,7 @@ final class YearSelectTest extends \PHPUnit\Framework\TestCase
 
         $this->sut->setOptions($options);
 
-        $this->assertEquals($year, $this->sut->getMaxYear());
+        $this->assertSame($year, $this->sut->getMaxYear());
         $this->assertEquals(($year - 5), $this->sut->getMinYear());
         $this->assertCount(6, $this->sut->getValueOptions());
     }

@@ -23,7 +23,7 @@ final class ProcessEmailTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(7, $command->getId());
-        $this->assertEquals('gv-ni-standard', $command->getTemplateName());
+        $this->assertSame(7, $command->getId());
+        $this->assertSame('gv-ni-standard', $command->getTemplateName());
     }
 }

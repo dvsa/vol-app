@@ -22,7 +22,7 @@ final class EndDateTest extends \PHPUnit\Framework\TestCase
         ];
 
         $sut = new EndDate();
-        $this->assertEquals($isValid, $sut->isValid($value));
+        $this->assertSame($isValid, $sut->isValid($value));
     }
 
     /**

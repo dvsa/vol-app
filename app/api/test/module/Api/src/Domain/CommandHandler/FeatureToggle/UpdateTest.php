@@ -71,6 +71,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Feature toggle '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

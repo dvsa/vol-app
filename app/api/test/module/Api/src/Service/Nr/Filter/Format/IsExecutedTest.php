@@ -23,7 +23,7 @@ final class IsExecutedTest extends TestCase
     public function testFilter(mixed $input, mixed $expectedOutput): void
     {
         $sut = new IsExecuted();
-        $this->assertEquals($expectedOutput, $sut->filter($input));
+        $this->assertSame($expectedOutput, $sut->filter($input));
     }
 
     /**

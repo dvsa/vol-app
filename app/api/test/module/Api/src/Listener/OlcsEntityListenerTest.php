@@ -77,7 +77,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
 
     public function testGetSubscribedEvents(): void
     {
-        $this->assertEquals(['preSoftDelete'], $this->sut->getSubscribedEvents());
+        $this->assertSame(['preSoftDelete'], $this->sut->getSubscribedEvents());
     }
 
     public function testUpdateFieldMethodNotExists(): void

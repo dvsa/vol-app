@@ -228,7 +228,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
             'flags' => ['hasChanged' => false]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($result->getFlag('hasChanged'));
     }
@@ -268,6 +268,6 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
             'flags' => ['hasChanged' => false]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -48,7 +48,7 @@ final class CaseworkerFirstNameTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('Bob', $bookmark->render());
+        $this->assertSame('Bob', $bookmark->render());
     }
 
     /**

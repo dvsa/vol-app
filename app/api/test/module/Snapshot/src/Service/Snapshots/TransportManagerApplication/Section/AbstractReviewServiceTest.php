@@ -52,7 +52,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn('Smith');
 
-        $this->assertEquals(
+        $this->assertSame(
             'Mr John Smith',
             $this->sut->formatPersonFullName($person)
         );
@@ -61,7 +61,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormatDate')]
     public function testFormatDate(mixed $expected, mixed $date): void
     {
-        $this->assertEquals($expected, $this->sut->formatDate($date));
+        $this->assertSame($expected, $this->sut->formatDate($date));
     }
 
     public static function dpFormatDate(): \Iterator
@@ -86,7 +86,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
 
         $expected = 'DVSA, Hillcrest House, 386 Harehills Lane, Harehills, Leeds, LS9 6NF, UK';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->formatFullAddress($address)
         );
@@ -101,7 +101,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
 
         $expected = 'DVSA, Leeds';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->formatShortAddress($address)
         );
@@ -157,7 +157,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
             ->with($translationKey)
             ->andReturn($translated);
 
-        $this->assertEquals(
+        $this->assertSame(
             $translated,
             $this->sut->translate($translationKey)
         );
@@ -175,7 +175,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
             ->with($translationKey)
             ->andReturn($translated);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->translateReplace($translationKey, $arguments)
         );
@@ -184,7 +184,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormatYesNo')]
     public function testFormatYesNo(mixed $value, mixed $expected): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->formatYesNo($value)
         );

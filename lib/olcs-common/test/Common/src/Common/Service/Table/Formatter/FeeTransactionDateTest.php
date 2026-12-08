@@ -52,6 +52,6 @@ final class FeeTransactionDateTest extends MockeryTestCase
 
         $expected = '01/09/2015';
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 }

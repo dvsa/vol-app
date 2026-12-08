@@ -33,8 +33,8 @@ final class ContinuationDetailEntityTest extends EntityTester
         $this->assertNotTrue($sut->getIsDigital());
 
         $sut->updateDigitalSignature($signatureType, $signature);
-        $this->assertEquals($signatureType, $sut->getSignatureType());
-        $this->assertEquals($signature, $sut->getDigitalSignature());
+        $this->assertSame($signatureType, $sut->getSignatureType());
+        $this->assertSame($signature, $sut->getDigitalSignature());
         $this->assertTrue($sut->getIsDigital());
     }
 
@@ -46,7 +46,7 @@ final class ContinuationDetailEntityTest extends EntityTester
         $continuationDetail->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->withNoArgs()->andReturn('ORG');
 
-        $this->assertEquals('ORG', $continuationDetail->getRelatedOrganisation());
+        $this->assertSame('ORG', $continuationDetail->getRelatedOrganisation());
     }
 
     public static function dpGetAmountDeclaredDataProvider(): \Iterator

@@ -32,9 +32,9 @@ final class UpdateTrailerTest extends TestCase
         $reflectionProperty = new \ReflectionProperty(UpdateTrailer::class, 'trailerNo');
         $reflectionProperty->setValue($command, $trailerNo);
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($trailerNo, $command->getTrailerNo());
-        $this->assertEquals($isLongerSemiTrailer, $command->getIsLongerSemiTrailer());
-        $this->assertEquals($version, $command->getVersion());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($trailerNo, $command->getTrailerNo());
+        $this->assertSame($isLongerSemiTrailer, $command->getIsLongerSemiTrailer());
+        $this->assertSame($version, $command->getVersion());
     }
 }

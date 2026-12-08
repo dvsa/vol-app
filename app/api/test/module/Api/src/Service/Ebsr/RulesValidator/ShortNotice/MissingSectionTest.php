@@ -30,7 +30,7 @@ final class MissingSectionTest extends \PHPUnit\Framework\TestCase
 
         $context = ['busReg' => $busReg];
 
-        $this->assertEquals($valid, $sut->isValid($value, $context));
+        $this->assertSame($valid, $sut->isValid($value, $context));
     }
 
     /**

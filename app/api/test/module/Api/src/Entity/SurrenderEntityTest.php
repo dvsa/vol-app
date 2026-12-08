@@ -38,8 +38,8 @@ final class SurrenderEntityTest extends EntityTester
         $sut->setLicence($licence);
 
         $sut->updateDigitalSignature($surrenderStatus, $licenceStatus, $signatureType, $signature);
-        $this->assertEquals($signatureType, $sut->getSignatureType());
-        $this->assertEquals($signature, $sut->getDigitalSignature());
+        $this->assertSame($signatureType, $sut->getSignatureType());
+        $this->assertSame($signature, $sut->getDigitalSignature());
         $this->assertEquals($surrenderStatus, $sut->getStatus());
         $this->assertEquals($licenceStatus, $sut->getLicence()->getStatus());
     }
@@ -49,6 +49,6 @@ final class SurrenderEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setId(190);
 
-        $this->assertEquals(190, $entity->getContextValue());
+        $this->assertSame(190, $entity->getContextValue());
     }
 }

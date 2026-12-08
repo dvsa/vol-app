@@ -125,10 +125,10 @@ final class GrantPsvTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(Licence::LICENCE_STATUS_VALID, $licence->getStatus()->getId());
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(Licence::LICENCE_STATUS_VALID, $licence->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testHandleCommandCloseTasks(): void
@@ -220,9 +220,9 @@ final class GrantPsvTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(Licence::LICENCE_STATUS_VALID, $licence->getStatus()->getId());
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(Licence::LICENCE_STATUS_VALID, $licence->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 }

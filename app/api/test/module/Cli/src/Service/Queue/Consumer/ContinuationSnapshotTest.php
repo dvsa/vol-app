@@ -27,6 +27,6 @@ final class ContinuationSnapshotTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['id' => 69, 'user' => 2], $result);
+        $this->assertSame(['id' => 69, 'user' => 2], $result);
     }
 }

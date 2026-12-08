@@ -100,7 +100,7 @@ final class NamingServiceTest extends MockeryTestCase
             $date->format('YmdHis')
         );
 
-        $this->assertEquals($expected, $name);
+        $this->assertSame($expected, $name);
     }
 
     public function testGenerateNameWithUnknown(): void
@@ -116,7 +116,7 @@ final class NamingServiceTest extends MockeryTestCase
             $date->format('YmdHis')
         );
 
-        $this->assertEquals($expected, $name);
+        $this->assertSame($expected, $name);
     }
 
     public function testGenerateNameWithEntity(): void
@@ -144,6 +144,6 @@ final class NamingServiceTest extends MockeryTestCase
             $date->format('YmdHis')
         );
 
-        $this->assertEquals($expected, $name);
+        $this->assertSame($expected, $name);
     }
 }

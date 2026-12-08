@@ -77,7 +77,7 @@ final class StockLicenceMaxPermittedCounterTest extends MockeryTestCase
             ->with($licenceId, $validityYear)
             ->andReturn($allocatedPermitCount);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMaxPermitted,
             $this->stockLicenceMaxPermittedCounter->getCount($this->irhpPermitStock, $this->licence)
         );
@@ -96,7 +96,7 @@ final class StockLicenceMaxPermittedCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($totAuthVehicles);
 
-        $this->assertEquals(
+        $this->assertSame(
             $totAuthVehiclesTimesTwo,
             $this->stockLicenceMaxPermittedCounter->getCount($this->irhpPermitStock, $this->licence)
         );

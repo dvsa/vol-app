@@ -59,7 +59,7 @@ final class ByIdTest extends QueryHandlerTestCase
         $queryHandler->expects('handleQuery')
             ->with(m::type(TranslationKeyQry::class))
             ->andReturnUsing(function ($childQuery) use ($cacheId, $uniqueId, $cacheValue) {
-                $this->assertEquals($uniqueId, $childQuery->getUniqueId());
+                $this->assertSame($uniqueId, $childQuery->getUniqueId());
 
                 return $cacheValue;
             });
@@ -79,7 +79,7 @@ final class ByIdTest extends QueryHandlerTestCase
             ->andReturn(false);
 
         $query = ByIdQry::create($queryParams);
-        $this->assertEquals($cacheValue, $this->sut->handleQuery($query));
+        $this->assertSame($cacheValue, $this->sut->handleQuery($query));
     }
 
     public static function shouldRegenProvider(): \Iterator
@@ -111,7 +111,7 @@ final class ByIdTest extends QueryHandlerTestCase
             ->andReturn($cacheValue);
 
         $query = ByIdQry::create($queryParams);
-        $this->assertEquals($cacheValue, $this->sut->handleQuery($query));
+        $this->assertSame($cacheValue, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryNoPermission(): void

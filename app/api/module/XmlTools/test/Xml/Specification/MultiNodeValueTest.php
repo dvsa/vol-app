@@ -22,6 +22,6 @@ class MultiNodeValueTest extends \PHPUnit\Framework\TestCase
 
         $result = $multiNodeValue->apply($element);
 
-        $this->assertEquals(['testprop' => ['hello']], $result);
+        $this->assertSame(['testprop' => ['hello']], $result);
     }
 }

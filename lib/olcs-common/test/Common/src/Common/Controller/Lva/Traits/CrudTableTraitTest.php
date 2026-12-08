@@ -74,7 +74,7 @@ final class CrudTableTraitTest extends MockeryTestCase
             ->with('section.add.fake-section')
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             'redirect',
             $this->sut->callHandlePostSave($prefix, $options)
         );
@@ -113,7 +113,7 @@ final class CrudTableTraitTest extends MockeryTestCase
             ->with('section.add.fake-section')
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             'redirect',
             $this->sut->callHandlePostSave($prefix, $options)
         );

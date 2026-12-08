@@ -25,7 +25,7 @@ final class RegistrationTest extends TestCase
 
         $sut = new Registration();
 
-        $this->assertEquals($valid, $sut->isValid($dom));
+        $this->assertSame($valid, $sut->isValid($dom));
     }
 
     public static function isValidProvider(): \Iterator

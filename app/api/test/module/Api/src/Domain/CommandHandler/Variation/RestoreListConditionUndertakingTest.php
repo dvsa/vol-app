@@ -63,7 +63,7 @@ final class RestoreListConditionUndertakingTest extends AbstractCommandHandlerTe
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['ConditionUndertaking ID 73 restored', 'ConditionUndertaking ID 27 restored'],
             $result->getMessages()
         );

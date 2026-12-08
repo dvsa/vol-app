@@ -92,7 +92,7 @@ abstract class AbstractCancelApplicationHandlerTestCase extends AbstractCommandH
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($applicationId, $result->getId($this->repoServiceName));
-        $this->assertEquals([$this->repoServiceName . ' cancelled'], $result->getMessages());
+        $this->assertSame($applicationId, $result->getId($this->repoServiceName));
+        $this->assertSame([$this->repoServiceName . ' cancelled'], $result->getMessages());
     }
 }

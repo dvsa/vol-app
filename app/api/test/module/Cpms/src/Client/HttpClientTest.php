@@ -59,18 +59,18 @@ final class HttpClientTest extends TestCase
 
         $response = $this->sut->get('/get-endpoint', $queryData);
 
-        $this->assertEquals(['exampleGetReponseKey' => 'exampleGetResponseValue'], $response);
-        $this->assertEquals('GET', $this->getLastRequest()->getMethod());
-        $this->assertEquals('api.cpms.domain/get-endpoint', $this->getLastRequest()->getUri()->getPath());
-        $this->assertEquals(
+        $this->assertSame(['exampleGetReponseKey' => 'exampleGetResponseValue'], $response);
+        $this->assertSame('GET', $this->getLastRequest()->getMethod());
+        $this->assertSame('api.cpms.domain/get-endpoint', $this->getLastRequest()->getUri()->getPath());
+        $this->assertSame(
             'api.cpms.domain/get-endpoint?required_fields%5Bpayment%5D%5B0%5D=payment_status',
             $this->getLastRequest()->getRequestTarget()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ['application/vnd.dvsa-gov-uk.v2; charset=UTF-8'],
             $this->getLastRequest()->getHeader('Content-Type')
         );
-        $this->assertEquals(['application/json'], $this->getLastRequest()->getHeader('Accept'));
+        $this->assertSame(['application/json'], $this->getLastRequest()->getHeader('Accept'));
     }
 
     public function testPost(): void
@@ -82,16 +82,16 @@ final class HttpClientTest extends TestCase
 
         $response = $this->sut->post('/post-endpoint', $requestBody);
 
-        $this->assertEquals('POST', $this->getLastRequest()->getMethod());
-        $this->assertEquals('api.cpms.domain/post-endpoint', $this->getLastRequest()->getRequestTarget());
-        $this->assertEquals(
+        $this->assertSame('POST', $this->getLastRequest()->getMethod());
+        $this->assertSame('api.cpms.domain/post-endpoint', $this->getLastRequest()->getRequestTarget());
+        $this->assertSame(
             ['application/vnd.dvsa-gov-uk.v2+json; charset=UTF-8'],
             $this->getLastRequest()->getHeader('Content-Type')
         );
-        $this->assertEquals(['application/json'], $this->getLastRequest()->getHeader('Accept'));
-        $this->assertEquals(['examplePostReponseKey' => 'examplePostResponseValue'], $response);
+        $this->assertSame(['application/json'], $this->getLastRequest()->getHeader('Accept'));
+        $this->assertSame(['examplePostReponseKey' => 'examplePostResponseValue'], $response);
         // Check unsupported unicode chrs are sanitized from the payload
-        $this->assertEquals('{"postRequestBodyKeyExample":"postRequestBodyValueExample"}', $this->getLastRequest()->getBody()->getContents());
+        $this->assertSame('{"postRequestBodyKeyExample":"postRequestBodyValueExample"}', $this->getLastRequest()->getBody()->getContents());
     }
 
     public function testPut(): void
@@ -103,16 +103,16 @@ final class HttpClientTest extends TestCase
 
         $response = $this->sut->put('/put-endpoint', $requestBody);
 
-        $this->assertEquals('PUT', $this->getLastRequest()->getMethod());
-        $this->assertEquals('api.cpms.domain/put-endpoint', $this->getLastRequest()->getRequestTarget());
-        $this->assertEquals(
+        $this->assertSame('PUT', $this->getLastRequest()->getMethod());
+        $this->assertSame('api.cpms.domain/put-endpoint', $this->getLastRequest()->getRequestTarget());
+        $this->assertSame(
             ['application/vnd.dvsa-gov-uk.v2+json; charset=UTF-8'],
             $this->getLastRequest()->getHeader('Content-Type')
         );
-        $this->assertEquals(['application/json'], $this->getLastRequest()->getHeader('Accept'));
-        $this->assertEquals(['examplePutReponseKey' => 'examplePutResponseValue'], $response);
+        $this->assertSame(['application/json'], $this->getLastRequest()->getHeader('Accept'));
+        $this->assertSame(['examplePutReponseKey' => 'examplePutResponseValue'], $response);
         // Check unsupported unicode chrs are sanitized from the payload
-        $this->assertEquals('{"putRequestBodyKeyExample":"putRequestBodyValueExample"}', $this->getLastRequest()->getBody()->getContents());
+        $this->assertSame('{"putRequestBodyKeyExample":"putRequestBodyValueExample"}', $this->getLastRequest()->getBody()->getContents());
     }
 
     public function testGatewayTokenProviderOverlaysAuthorizationHeader(): void
@@ -134,7 +134,7 @@ final class HttpClientTest extends TestCase
         $this->appendToHandler(200, [], '{}');
         $this->sut->post('/api/token', ['client_id' => 'olcs']);
 
-        $this->assertEquals(['Bearer an-entra-jwt'], $this->getLastRequest()->getHeader('Authorization'));
+        $this->assertSame(['Bearer an-entra-jwt'], $this->getLastRequest()->getHeader('Authorization'));
         $this->assertTrue($this->sut->hasGatewayTokenProvider());
     }
 
@@ -154,10 +154,10 @@ final class HttpClientTest extends TestCase
         $this->appendToHandler(200, [], '{}');
 
         $this->sut->get('/endpoint', []);
-        $this->assertEquals(['Bearer jwt-1'], $this->getLastRequest()->getHeader('Authorization'));
+        $this->assertSame(['Bearer jwt-1'], $this->getLastRequest()->getHeader('Authorization'));
 
         $this->sut->get('/endpoint', []);
-        $this->assertEquals(['Bearer jwt-2'], $this->getLastRequest()->getHeader('Authorization'));
+        $this->assertSame(['Bearer jwt-2'], $this->getLastRequest()->getHeader('Authorization'));
     }
 
     public function testNoAuthorizationHeaderWithoutGatewayTokenProvider(): void
@@ -215,7 +215,7 @@ final class HttpClientTest extends TestCase
 
         $this->appendToHandler(200, [], $badJson);
         $actual = $this->sut->get('/endpoint', []);
-        $this->assertEquals($badJson, $actual);
+        $this->assertSame($badJson, $actual);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestLogResponseOnFailure')]
@@ -252,7 +252,7 @@ final class HttpClientTest extends TestCase
         $this->assertFalse($this->logger->hasRecordsAtLevel(LogLevel::DEBUG));
         $this->assertFalse($this->logger->hasRecordsAtLevel(LogLevel::INFO));
         $this->assertTrue($this->logger->hasRecordsAtLevel(LogLevel::ERROR));
-        $this->assertEquals($dpData['expectedResponse'], $result);
+        $this->assertSame($dpData['expectedResponse'], $result);
     }
 
     public static function dpTestLogResponseOnFailure(): \Iterator

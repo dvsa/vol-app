@@ -33,7 +33,7 @@ final class AvailableTypesTest extends TestCase
 
         $availableTypes = new AvailableTypes();
 
-        $this->assertEquals($expected, $availableTypes->mapForFormOptions($data, $mockForm));
+        $this->assertSame($expected, $availableTypes->mapForFormOptions($data, $mockForm));
     }
 
     /**

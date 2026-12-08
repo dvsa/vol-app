@@ -131,7 +131,7 @@ final class VariationControllerTraitTest extends MockeryTestCase
 
         $response = $this->sut->callGetSectionsForView();
 
-        $this->assertEquals($expected, $response);
+        $this->assertSame($expected, $response);
     }
 
     public static function dpGetSectionsForView(): \Iterator
@@ -195,7 +195,7 @@ final class VariationControllerTraitTest extends MockeryTestCase
 
         $response = $this->sut->callGetSectionsForView();
 
-        $this->assertEquals($expected, $response);
+        $this->assertSame($expected, $response);
     }
 
     /**

@@ -48,9 +48,9 @@ final class OrganisationEntityTest extends EntityTester
                     /** @var \Doctrine\Common\Collections\Expr\Comparison $expr */
                     $expr = $criteria->getWhereExpression();
 
-                    $this->assertEquals('inForceDate', $expr->getField());
-                    $this->assertEquals('<>', $expr->getOperator());
-                    $this->assertEquals(null, $expr->getValue()->getValue());
+                    $this->assertSame('inForceDate', $expr->getField());
+                    $this->assertSame('<>', $expr->getOperator());
+                    $this->assertSame(null, $expr->getValue()->getValue());
 
                     $collection = m::mock();
                     $collection->expects('toArray')->withNoArgs()
@@ -79,12 +79,12 @@ final class OrganisationEntityTest extends EntityTester
             $allowEmail
         );
 
-        $this->assertEquals($organisation->getCpid(), ['cpid']);
-        $this->assertEquals($organisation->getName(), $expectedName);
-        $this->assertEquals('12345678', $organisation->getCompanyOrLlpNo());
-        $this->assertEquals($organisation->getIsIrfo(), $isIrfo);
-        $this->assertEquals('nob', $organisation->getNatureOfBusiness());
-        $this->assertEquals($organisation->getAllowEmail(), $allowEmail);
+        $this->assertSame($organisation->getCpid(), ['cpid']);
+        $this->assertSame($organisation->getName(), $expectedName);
+        $this->assertSame('12345678', $organisation->getCompanyOrLlpNo());
+        $this->assertSame($organisation->getIsIrfo(), $isIrfo);
+        $this->assertSame('nob', $organisation->getNatureOfBusiness());
+        $this->assertSame($organisation->getAllowEmail(), $allowEmail);
     }
 
     public static function organisationDataProvider(): \Iterator
@@ -199,7 +199,7 @@ final class OrganisationEntityTest extends EntityTester
 
         $sut->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn($orgUsers);
 
-        $this->assertEquals($expect, $sut->hasAdminEmailAddresses());
+        $this->assertSame($expect, $sut->hasAdminEmailAddresses());
     }
 
     public static function dpTestHasAdminEmailAddresses(): \Iterator
@@ -291,9 +291,9 @@ final class OrganisationEntityTest extends EntityTester
                     /** @var \Doctrine\Common\Collections\Expr\Comparison $expr */
                     $expr = $criteria->getWhereExpression();
 
-                    $this->assertEquals('licNo', $expr->getField());
-                    $this->assertEquals('=', $expr->getOperator());
-                    $this->assertEquals($licNo, $expr->getValue()->getValue());
+                    $this->assertSame('licNo', $expr->getField());
+                    $this->assertSame('=', $expr->getOperator());
+                    $this->assertSame($licNo, $expr->getValue()->getValue());
 
                     $collection = m::mock();
                     $collection->expects('toArray')->withNoArgs()
@@ -303,7 +303,7 @@ final class OrganisationEntityTest extends EntityTester
                 }
             );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['licence'],
             $organisation->getLicenceByLicNo($licNo)->toArray()
         );
@@ -322,17 +322,17 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($collection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAny,
             $organisation->getActiveLicences()->contains($licence)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedGoods,
             $organisation->getActiveLicences(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE)->contains($licence)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedPsv,
             $organisation->getActiveLicences(LicenceEntity::LICENCE_CATEGORY_PSV)->contains($licence)
         );
@@ -373,17 +373,17 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($collection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAny,
             $organisation->hasActiveLicences()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedGoods,
             $organisation->hasActiveLicences(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedPsv,
             $organisation->hasActiveLicences(LicenceEntity::LICENCE_CATEGORY_PSV)
         );
@@ -403,7 +403,7 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($collection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $organisation->getEligibleIrhpLicences()->contains($licence)
         );
@@ -495,7 +495,7 @@ final class OrganisationEntityTest extends EntityTester
             ->once()
             ->andReturn($licenceCollection);
 
-        $this->assertEquals($expectedData, $organisation->getEligibleIrhpLicencesForStock($stock));
+        $this->assertSame($expectedData, $organisation->getEligibleIrhpLicencesForStock($stock));
     }
 
     public function testGetDisqualificationNull(): void
@@ -553,7 +553,7 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($licences);
 
-        $this->assertEquals($expected, $organisation->getLinkedLicences()->contains($licence));
+        $this->assertSame($expected, $organisation->getLinkedLicences()->contains($licence));
     }
 
     public static function dpGetLinkedLicences(): \Iterator
@@ -581,7 +581,7 @@ final class OrganisationEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setId(111);
 
-        $this->assertEquals(111, $entity->getContextValue());
+        $this->assertSame(111, $entity->getContextValue());
     }
 
     /**
@@ -607,7 +607,7 @@ final class OrganisationEntityTest extends EntityTester
 
         $entity->setOrganisationUsers(new ArrayCollection([$disabledOrgUser, $deletedOrgUser, $nonAdminOrgUser, $orgUser1, $orgUser2]));
 
-        $this->assertEquals($expectedEmails, $entity->getAdminEmailAddresses());
+        $this->assertSame($expectedEmails, $entity->getAdminEmailAddresses());
     }
 
     /**
@@ -710,7 +710,7 @@ final class OrganisationEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals($allowedOperatorLocation, $organisation->getAllowedOperatorLocation());
+        $this->assertSame($allowedOperatorLocation, $organisation->getAllowedOperatorLocation());
     }
 
     /**
@@ -763,7 +763,7 @@ final class OrganisationEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals($allowedOperatorLocation, $organisation->getAllowedOperatorLocation());
+        $this->assertSame($allowedOperatorLocation, $organisation->getAllowedOperatorLocation());
     }
 
     /**
@@ -1025,7 +1025,7 @@ final class OrganisationEntityTest extends EntityTester
 
         $entity = $this->instantiate(Entity::class);
         $entity->setLicences($licences);
-        $this->assertEquals(true, $entity->isEligibleForPermits());
+        $this->assertSame(true, $entity->isEligibleForPermits());
     }
 
     /**
@@ -1045,7 +1045,7 @@ final class OrganisationEntityTest extends EntityTester
 
         $entity = $this->instantiate(Entity::class);
         $entity->setLicences($licences);
-        $this->assertEquals(false, $entity->isEligibleForPermits());
+        $this->assertSame(false, $entity->isEligibleForPermits());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHasSubmittedLicenceApplication')]
@@ -1063,7 +1063,7 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($collection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $organisation->hasSubmittedLicenceApplication()
         );

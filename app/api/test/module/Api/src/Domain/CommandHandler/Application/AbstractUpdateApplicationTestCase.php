@@ -88,6 +88,6 @@ abstract class AbstractUpdateApplicationTestCase extends AbstractCommandHandlerT
         }
 
         $this->assertContains($this->confirmationMessage, $messages);
-        $this->assertEquals($this->applicationId, $result->getId('Application'));
+        $this->assertSame($this->applicationId, $result->getId('Application'));
     }
 }

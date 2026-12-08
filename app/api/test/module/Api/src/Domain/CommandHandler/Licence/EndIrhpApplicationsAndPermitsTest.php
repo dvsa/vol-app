@@ -69,7 +69,7 @@ final class EndIrhpApplicationsAndPermitsTest extends AbstractCommandHandlerTest
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 $endIrhpApplicationsCmdMessage,
                 $endIrhpPermitsCmdMessage,

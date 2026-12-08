@@ -50,7 +50,7 @@ final class FilteredTranslateableTextTest extends MockeryTestCase
         $this->translateableText->expects('getRepresentation')->withNoArgs()
             ->andReturn($translateableTextRepresentation);
 
-        $this->assertEquals(
+        $this->assertSame(
             $filteredTranslateableTextRepresentation,
             $this->filteredTranslateableText->getRepresentation()
         );
@@ -58,7 +58,7 @@ final class FilteredTranslateableTextTest extends MockeryTestCase
 
     public function testGetTranslateableText(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $this->translateableText,
             $this->filteredTranslateableText->getTranslateableText()
         );

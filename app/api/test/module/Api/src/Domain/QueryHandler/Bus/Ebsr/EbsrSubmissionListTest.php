@@ -108,12 +108,12 @@ final class EbsrSubmissionListTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
         $this->assertCount(2, $result);
-        $this->assertEquals($resultCount, $result['count']);
+        $this->assertSame($resultCount, $result['count']);
 
         $fetchListVars = $this->sut->getListDto()->getArrayCopy();
 
-        $this->assertEquals($organisationId, $fetchListVars['organisation']);
-        $this->assertEquals($mappedStatuses, $fetchListVars['status']);
+        $this->assertSame($organisationId, $fetchListVars['organisation']);
+        $this->assertSame($mappedStatuses, $fetchListVars['status']);
     }
 
     /**

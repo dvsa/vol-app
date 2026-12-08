@@ -56,7 +56,7 @@ final class ProcessAuthResponseTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
 
         $this->assertArrayHasKey('error', $result->getFlags());
-        $this->assertEquals(Handler::ERR_MISSING_KEY_CLAIM, $result->getFlag('error'));
+        $this->assertSame(Handler::ERR_MISSING_KEY_CLAIM, $result->getFlag('error'));
     }
 
     public function testHandleCommandInsufficientTrust(): void
@@ -86,7 +86,7 @@ final class ProcessAuthResponseTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
 
         $this->assertArrayHasKey('error', $result->getFlags());
-        $this->assertEquals(sprintf(Handler::ERR_INSUFFICIENT_TRUST, GovUkAccountService::VOT_P2, $vot), $result->getFlag('error'));
+        $this->assertSame(sprintf(Handler::ERR_INSUFFICIENT_TRUST, GovUkAccountService::VOT_P2, $vot), $result->getFlag('error'));
     }
 
     public function testHandleCommandMissingJourneyConfig(): void
@@ -123,7 +123,7 @@ final class ProcessAuthResponseTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
 
         $this->assertArrayHasKey('error', $result->getFlags());
-        $this->assertEquals(Handler::ERR_MISSING_JOURNEY, $result->getFlag('error'));
+        $this->assertSame(Handler::ERR_MISSING_JOURNEY, $result->getFlag('error'));
     }
 
     public function testHandleCommandGovUkError(): void
@@ -146,7 +146,7 @@ final class ProcessAuthResponseTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
 
         $this->assertArrayHasKey('error', $result->getFlags());
-        $this->assertEquals("Response from GOV.UK Account contains error/errorDescription: " . json_encode([
+        $this->assertSame("Response from GOV.UK Account contains error/errorDescription: " . json_encode([
                 'error' => $error,
                 'errorDescription' => $errorDescription,
             ]), $result->getFlag('error'));
@@ -189,9 +189,9 @@ final class ProcessAuthResponseTest extends AbstractCommandHandlerTestCase
         $cmd = Cmd::create(['code' => $code, 'state' => $stateToken]);
         $result = $this->sut->handleCommand($cmd);
 
-        $this->assertEquals($digitalSignatureId, $result->getId('DigitalSignature'));
-        $this->assertEquals($this->expectedResultMessages(), $result->getMessages());
-        $this->assertEquals($redirectUrl, $result->getFlag('redirect_url'));
+        $this->assertSame($digitalSignatureId, $result->getId('DigitalSignature'));
+        $this->assertSame($this->expectedResultMessages(), $result->getMessages());
+        $this->assertSame($redirectUrl, $result->getFlag('redirect_url'));
     }
 
     public static function dpHandleCommand(): \Iterator

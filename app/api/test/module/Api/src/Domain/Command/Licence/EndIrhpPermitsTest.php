@@ -25,9 +25,9 @@ final class EndIrhpPermitsTest extends TestCase
             ]
         );
 
-        $this->assertEquals($id, $sut->getId());
-        $this->assertEquals($context, $sut->getContext());
-        $this->assertEquals([
+        $this->assertSame($id, $sut->getId());
+        $this->assertSame($context, $sut->getContext());
+        $this->assertSame([
             'id' => $id,
             'context' => $context,
         ], $sut->getArrayCopy());

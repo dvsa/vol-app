@@ -23,10 +23,10 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         ];
         $command = CreateCommand::create($data);
 
-        $this->assertEquals($holidayDate, $command->getHolidayDate());
-        $this->assertEquals('Y', $command->getIsEngland());
-        $this->assertEquals('N', $command->getIsWales());
-        $this->assertEquals('N', $command->getIsScotland());
-        $this->assertEquals('Y', $command->getIsIreland());
+        $this->assertSame($holidayDate, $command->getHolidayDate());
+        $this->assertSame('Y', $command->getIsEngland());
+        $this->assertSame('N', $command->getIsWales());
+        $this->assertSame('N', $command->getIsScotland());
+        $this->assertSame('Y', $command->getIsIreland());
     }
 }

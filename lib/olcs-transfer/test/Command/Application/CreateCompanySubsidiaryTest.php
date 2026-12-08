@@ -17,6 +17,6 @@ final class CreateCompanySubsidiaryTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(7777, $command->getApplication());
+        $this->assertSame(7777, $command->getApplication());
     }
 }

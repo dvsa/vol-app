@@ -42,7 +42,7 @@ final class DateTimeTest extends MockeryTestCase
     public function testInvoke(\DateTime $dateTime, string $format, string $expected): void
     {
         $sut = $this->sut;
-        $this->assertEquals($expected, $sut($dateTime, $format));
+        $this->assertSame($expected, $sut($dateTime, $format));
     }
 
     /**

@@ -58,7 +58,7 @@ final class FormWithCsrfTraitTest extends MockeryTestCase
         $this->setUpSut();
 
         // Assert
-        $this->assertEquals(static::CSRF_KEY, $this->sut->getCsrfElement()->getName());
+        $this->assertSame(static::CSRF_KEY, $this->sut->getCsrfElement()->getName());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

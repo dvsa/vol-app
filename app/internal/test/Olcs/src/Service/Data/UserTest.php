@@ -59,10 +59,10 @@ final class UserTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params, $team) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals($team, $dto->getTeam());
-                    $this->assertEquals(true, $dto->getIsInternal());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame($team, $dto->getTeam());
+                    $this->assertSame(true, $dto->getIsInternal());
                     return $this->query;
                 }
             );
@@ -80,7 +80,7 @@ final class UserTest extends AbstractDataServiceTestCase
 
         $this->sut->setTeam($team);
 
-        $this->assertEquals($results['results'], $this->sut->fetchUserListData(['isInternal' => true]));
+        $this->assertSame($results['results'], $this->sut->fetchUserListData(['isInternal' => true]));
     }
 
     /**
@@ -113,7 +113,7 @@ final class UserTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('userlist', $this->users);
 
-        $this->assertEquals([1 => 'Logged in user', 5 => 'Mr E'], $this->sut->fetchListOptions([]));
+        $this->assertSame([1 => 'Logged in user', 5 => 'Mr E'], $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -123,6 +123,6 @@ final class UserTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('userlist', false);
 
-        $this->assertEquals([], $this->sut->fetchListOptions([]));
+        $this->assertSame([], $this->sut->fetchListOptions([]));
     }
 }

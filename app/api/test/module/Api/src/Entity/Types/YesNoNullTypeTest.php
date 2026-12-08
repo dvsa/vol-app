@@ -25,7 +25,7 @@ final class YesNoNullTypeTest extends \PHPUnit\Framework\TestCase
     public function testGetSqlDeclaration(): void
     {
         $mockPlatform = $this->createStub(\Doctrine\DBAL\Platforms\MySQLPlatform::class);
-        $this->assertEquals(
+        $this->assertSame(
             'tinyint(1) NULL COMMENT \'(DC2Type:yesnonull)\'',
             $this->type->getSqlDeclaration([], $mockPlatform)
         );
@@ -38,7 +38,7 @@ final class YesNoNullTypeTest extends \PHPUnit\Framework\TestCase
     public function testConvertToPhpValue(mixed $input, mixed $output): void
     {
         $mockPlatform = $this->createStub(MySQLPlatform::class);
-        $this->assertEquals($output, $this->type->convertToPHPValue($input, $mockPlatform));
+        $this->assertSame($output, $this->type->convertToPHPValue($input, $mockPlatform));
     }
 
     /**
@@ -60,7 +60,7 @@ final class YesNoNullTypeTest extends \PHPUnit\Framework\TestCase
     public function testConvertToDatabaseValue(mixed $input, mixed $output): void
     {
         $mockPlatform = $this->createStub(MySQLPlatform::class);
-        $this->assertEquals($output, $this->type->convertToDatabaseValue($input, $mockPlatform));
+        $this->assertSame($output, $this->type->convertToDatabaseValue($input, $mockPlatform));
     }
 
     /**

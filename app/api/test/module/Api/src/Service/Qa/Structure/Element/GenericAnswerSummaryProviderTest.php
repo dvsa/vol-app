@@ -27,7 +27,7 @@ final class GenericAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->genericAnswerSummaryProvider->getTemplateName()
         );
@@ -51,7 +51,7 @@ final class GenericAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $answerValue],
             $templateVariables
         );

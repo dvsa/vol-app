@@ -69,7 +69,7 @@ final class AbstractGoodsVehiclesExportTest extends QueryHandlerTestCase
         //  call & check
         $actual = $this->sut->getData($qb);
 
-        $this->assertEquals([
+        $this->assertSame([
             'results' => [
                 [
                     'vehicle' => [

@@ -22,7 +22,7 @@ final class DelayItemsTest extends MockeryTestCase
             'error' => ['error1'],
         ];
 
-        $this->assertEquals($errors, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, Sut::mapFromErrors($mockForm, $errors));
     }
 
     public function testMapFromForm(): void
@@ -37,12 +37,12 @@ final class DelayItemsTest extends MockeryTestCase
             'ids' => [1, 2]
         ];
 
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     public function testMapFromResult(): void
     {
         $data = ['data'];
-        $this->assertEquals($data, Sut::mapFromResult($data));
+        $this->assertSame($data, Sut::mapFromResult($data));
     }
 }

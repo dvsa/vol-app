@@ -68,12 +68,12 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $irhpApplicationId,
             $result->getId('irhpApplication')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Queued allocation of permits'],
             $result->getMessages()
         );

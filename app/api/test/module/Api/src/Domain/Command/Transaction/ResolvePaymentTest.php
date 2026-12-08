@@ -29,10 +29,10 @@ final class ResolvePaymentTest extends \PHPUnit\Framework\TestCase
 
         $command = ResolvePayment::create($data);
 
-        $this->assertEquals(99, $command->getId());
-        $this->assertEquals(FeeEntity::METHOD_CARD_ONLINE, $command->getPaymentMethod());
+        $this->assertSame(99, $command->getId());
+        $this->assertSame(FeeEntity::METHOD_CARD_ONLINE, $command->getPaymentMethod());
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => 99,
                 'paymentMethod' => FeeEntity::METHOD_CARD_ONLINE,

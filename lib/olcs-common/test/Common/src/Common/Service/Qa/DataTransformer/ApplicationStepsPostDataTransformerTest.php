@@ -73,7 +73,7 @@ final class ApplicationStepsPostDataTransformerTest extends MockeryTestCase
 
         $sut = new ApplicationStepsPostDataTransformer($dataTransformerProvider);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTransformedPostData,
             $sut->getTransformed($applicationSteps, $postData)
         );

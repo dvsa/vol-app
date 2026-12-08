@@ -29,7 +29,7 @@ final class FormTableTest extends TestCase
         $sut->setView($mockView);
 
         $expected ??= $sut;
-        $this->assertEquals($expected, $sut($element));
+        $this->assertSame($expected, $sut($element));
     }
 
     /**

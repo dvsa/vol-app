@@ -40,7 +40,7 @@ final class StringHelperServiceTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testDashToCamel($dash, $camel): void
     {
-        $this->assertEquals($camel, $this->sut->dashToCamel($dash));
+        $this->assertSame($camel, $this->sut->dashToCamel($dash));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('helper_service')]
@@ -48,7 +48,7 @@ final class StringHelperServiceTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testCamelToDash($dash, $camel): void
     {
-        $this->assertEquals($dash, $this->sut->camelToDash($camel));
+        $this->assertSame($dash, $this->sut->camelToDash($camel));
     }
 
     /**

@@ -108,7 +108,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Irhp Permit Stock '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandBilateral(): void
@@ -173,6 +173,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Irhp Permit Stock '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

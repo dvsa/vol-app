@@ -65,7 +65,7 @@ final class BaseQaFormTest extends MockeryTestCase
         ];
 
         $processedData = $this->form->updateDataForQa($unprocessedData);
-        $this->assertEquals($expectedProcessedData, $processedData);
+        $this->assertSame($expectedProcessedData, $processedData);
     }
 
     public function testUpdateDataForQaElementNotPresent(): void
@@ -87,6 +87,6 @@ final class BaseQaFormTest extends MockeryTestCase
         ];
 
         $processedData = $this->form->updateDataForQa($unprocessedData);
-        $this->assertEquals($expectedProcessedData, $processedData);
+        $this->assertSame($expectedProcessedData, $processedData);
     }
 }

@@ -239,9 +239,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
+        $this->assertSame(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
     }
 
     public function testHandleCommandNoOp(): void
@@ -282,7 +282,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDisableCardPayments(): void
@@ -315,7 +315,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testResolvePaidFees(): void
@@ -480,9 +480,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
+        $this->assertSame(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
     }
 
     /**
@@ -586,9 +586,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
+        $this->assertSame(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
     }
 
     private function expectApplication(int $applicationId, bool $isVariation, bool $hasSms): ApplicationEntity
@@ -837,17 +837,17 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         $this->assertEquals($expected, $result->toArray());
 
-        $this->assertEquals(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
-        $this->assertEquals('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
-        $this->assertEquals('OLCS-1234-CASH', $savedTransaction->getReference());
-        $this->assertEquals(FeeEntity::METHOD_CASH, $savedTransaction->getPaymentMethod()->getId());
-        $this->assertEquals('Dan', $savedTransaction->getPayerName());
-        $this->assertEquals('12345', $savedTransaction->getPayingInSlipNumber());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('99.99', $savedTransaction->getFeeTransactions()->get(0)->getAmount());
-        $this->assertEquals('0.01', $savedTransaction->getFeeTransactions()->get(1)->getAmount());
-        $this->assertEquals(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
-        $this->assertEquals(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
+        $this->assertSame(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
+        $this->assertSame('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('OLCS-1234-CASH', $savedTransaction->getReference());
+        $this->assertSame(FeeEntity::METHOD_CASH, $savedTransaction->getPaymentMethod()->getId());
+        $this->assertSame('Dan', $savedTransaction->getPayerName());
+        $this->assertSame('12345', $savedTransaction->getPayingInSlipNumber());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('99.99', $savedTransaction->getFeeTransactions()->get(0)->getAmount());
+        $this->assertSame('0.01', $savedTransaction->getFeeTransactions()->get(1)->getAmount());
+        $this->assertSame(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
+        $this->assertSame(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
     }
 
     public function testHandleCommandChequePayment(): void
@@ -967,20 +967,20 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
-        $this->assertEquals('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
-        $this->assertEquals('OLCS-1234-CHEQUE', $savedTransaction->getReference());
-        $this->assertEquals(FeeEntity::METHOD_CHEQUE, $savedTransaction->getPaymentMethod()->getId());
-        $this->assertEquals('Dan', $savedTransaction->getPayerName());
-        $this->assertEquals('12345', $savedTransaction->getPayingInSlipNumber());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('99.99', $savedTransaction->getFeeTransactions()->first()->getAmount());
-        $this->assertEquals(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
-        $this->assertEquals(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
-        $this->assertEquals('23456', $savedTransaction->getChequePoNumber());
-        $this->assertEquals('2015-06-10', $savedTransaction->getChequePoDate()->format('Y-m-d'));
+        $this->assertSame(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
+        $this->assertSame('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('OLCS-1234-CHEQUE', $savedTransaction->getReference());
+        $this->assertSame(FeeEntity::METHOD_CHEQUE, $savedTransaction->getPaymentMethod()->getId());
+        $this->assertSame('Dan', $savedTransaction->getPayerName());
+        $this->assertSame('12345', $savedTransaction->getPayingInSlipNumber());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('99.99', $savedTransaction->getFeeTransactions()->first()->getAmount());
+        $this->assertSame(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
+        $this->assertSame(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
+        $this->assertSame('23456', $savedTransaction->getChequePoNumber());
+        $this->assertSame('2015-06-10', $savedTransaction->getChequePoDate()->format('Y-m-d'));
     }
 
     public function testHandleCommandPoPayment(): void
@@ -1099,19 +1099,19 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
-        $this->assertEquals('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
-        $this->assertEquals('OLCS-1234-PO', $savedTransaction->getReference());
-        $this->assertEquals(FeeEntity::METHOD_POSTAL_ORDER, $savedTransaction->getPaymentMethod()->getId());
-        $this->assertEquals('Dan', $savedTransaction->getPayerName());
-        $this->assertEquals('12345', $savedTransaction->getPayingInSlipNumber());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('99.99', $savedTransaction->getFeeTransactions()->first()->getAmount());
-        $this->assertEquals(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
-        $this->assertEquals(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
-        $this->assertEquals('23456', $savedTransaction->getChequePoNumber());
+        $this->assertSame(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
+        $this->assertSame('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('OLCS-1234-PO', $savedTransaction->getReference());
+        $this->assertSame(FeeEntity::METHOD_POSTAL_ORDER, $savedTransaction->getPaymentMethod()->getId());
+        $this->assertSame('Dan', $savedTransaction->getPayerName());
+        $this->assertSame('12345', $savedTransaction->getPayingInSlipNumber());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('99.99', $savedTransaction->getFeeTransactions()->first()->getAmount());
+        $this->assertSame(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
+        $this->assertSame(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
+        $this->assertSame('23456', $savedTransaction->getChequePoNumber());
     }
 
     public function testHandleCommandAmountMismatch(): void
@@ -1489,17 +1489,17 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
-        $this->assertEquals('OLCS-1234-CHEQUE', $savedTransaction->getReference());
-        $this->assertEquals(FeeEntity::METHOD_CHEQUE, $savedTransaction->getPaymentMethod()->getId());
-        $this->assertEquals('Dan', $savedTransaction->getPayerName());
-        $this->assertEquals('12345', $savedTransaction->getPayingInSlipNumber());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('10.00', $savedTransaction->getFeeTransactions()->first()->getAmount());
-        $this->assertEquals(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
-        $this->assertEquals(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
-        $this->assertEquals('23456', $savedTransaction->getChequePoNumber());
-        $this->assertEquals('2015-06-10', $savedTransaction->getChequePoDate()->format('Y-m-d'));
+        $this->assertSame('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('OLCS-1234-CHEQUE', $savedTransaction->getReference());
+        $this->assertSame(FeeEntity::METHOD_CHEQUE, $savedTransaction->getPaymentMethod()->getId());
+        $this->assertSame('Dan', $savedTransaction->getPayerName());
+        $this->assertSame('12345', $savedTransaction->getPayingInSlipNumber());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('10.00', $savedTransaction->getFeeTransactions()->first()->getAmount());
+        $this->assertSame(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
+        $this->assertSame(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
+        $this->assertSame('23456', $savedTransaction->getChequePoNumber());
+        $this->assertSame('2015-06-10', $savedTransaction->getChequePoDate()->format('Y-m-d'));
     }
 
     public static function feeDataProvider(): \Iterator
@@ -1629,9 +1629,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
+        $this->assertSame(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
     }
 
     public function testHandleCommandInvalidPaymentMethod(): void
@@ -1808,7 +1808,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithCompletedFees(): void
@@ -1868,7 +1868,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFeeIdsResolveOnly(): void
@@ -1914,6 +1914,6 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

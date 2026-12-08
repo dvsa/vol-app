@@ -30,7 +30,7 @@ final class CompaniesHouseAlertEntityTest extends EntityTester
 
         $sut->addReason($reason);
 
-        $this->assertEquals(1, $sut->getReasons()->count());
-        $this->assertEquals('foo', $sut->getReasons()[0]->getReasonType()->getId());
+        $this->assertSame(1, $sut->getReasons()->count());
+        $this->assertSame('foo', $sut->getReasons()[0]->getReasonType()->getId());
     }
 }

@@ -33,7 +33,7 @@ final class AbstractServiceFactoryTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestCanCreate')]
     public function testCanCreate($requestedName, $expect): void
     {
-        $this->assertEquals($expect, $this->sut->canCreate($this->mockSm, $requestedName));
+        $this->assertSame($expect, $this->sut->canCreate($this->mockSm, $requestedName));
     }
 
     /**

@@ -107,7 +107,7 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
             'messages' => $expectedMessages
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommand(): \Iterator

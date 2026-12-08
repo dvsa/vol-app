@@ -88,12 +88,12 @@ final class UpdateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->references[IrfoGvPermitType::class][22], $savedIrfoGvPermit->getIrfoGvPermitType());
-        $this->assertEquals(2014, $savedIrfoGvPermit->getYearRequired());
+        $this->assertSame(2014, $savedIrfoGvPermit->getYearRequired());
         $this->assertSame('2015-01-01', $savedIrfoGvPermit->getInForceDate()->format('Y-m-d'));
-        $this->assertEquals('Y', $savedIrfoGvPermit->getIsFeeExempt());
-        $this->assertEquals(1, $savedIrfoGvPermit->getNoOfCopies());
+        $this->assertSame('Y', $savedIrfoGvPermit->getIsFeeExempt());
+        $this->assertSame(1, $savedIrfoGvPermit->getNoOfCopies());
     }
 }

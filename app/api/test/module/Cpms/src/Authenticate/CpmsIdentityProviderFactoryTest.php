@@ -20,7 +20,7 @@ final class CpmsIdentityProviderFactoryTest extends TestCase
         $cpmsIdentityProvider = $sut->createCpmsIdentityProvider();
 
         $this->assertInstanceOf(CpmsIdentityProvider::class, $cpmsIdentityProvider);
-        $this->assertEquals('123', $cpmsIdentityProvider->getUserId());
+        $this->assertSame('123', $cpmsIdentityProvider->getUserId());
         $this->assertSame('a-client-id', $cpmsIdentityProvider->getClientId());
         $this->assertSame('a-client-secret', $cpmsIdentityProvider->getClientSecret());
     }

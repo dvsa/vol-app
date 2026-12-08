@@ -99,7 +99,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             'officeCopy' => ['item']
         ];
 
-        $this->assertEquals($result, $expected);
+        $this->assertSame($result, $expected);
     }
 
     public function setUp(): void

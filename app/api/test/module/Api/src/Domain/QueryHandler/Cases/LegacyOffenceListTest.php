@@ -52,7 +52,7 @@ final class LegacyOffenceListTest extends QueryHandlerTestCase
             ->andReturn(1);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(1, $result['count']);
-        $this->assertEquals($result['result'], [['foo' => 'bar']]);
+        $this->assertSame(1, $result['count']);
+        $this->assertSame($result['result'], [['foo' => 'bar']]);
     }
 }

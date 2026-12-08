@@ -32,7 +32,7 @@ final class InternationalJourneysIsValidHandlerTest extends MockeryTestCase
 
         $internationalJourneysIsValidHandler = new InternationalJourneysIsValidHandler();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsValid,
             $internationalJourneysIsValidHandler->isValid($qaForm)
         );

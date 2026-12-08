@@ -28,7 +28,7 @@ final class TaskEntityTest extends EntityTester
         $category = new Category();
         $subCategory = new SubCategory();
         $task = new Entity($category, $subCategory);
-        $this->assertEquals($category, $task->getCategory());
-        $this->assertEquals($subCategory, $task->getSubCategory());
+        $this->assertSame($category, $task->getCategory());
+        $this->assertSame($subCategory, $task->getSubCategory());
     }
 }

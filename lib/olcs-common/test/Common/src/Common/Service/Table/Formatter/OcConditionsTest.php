@@ -24,7 +24,7 @@ final class OcConditionsTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormatDataProvider')]
     public function testFormat($data, $conditions): void
     {
-        $this->assertEquals(new OcConditions()->format($data), $conditions);
+        $this->assertSame(new OcConditions()->format($data), $conditions);
     }
 
     /**

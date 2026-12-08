@@ -42,6 +42,6 @@ final class AnnualTestHistoryTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($mockCase);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

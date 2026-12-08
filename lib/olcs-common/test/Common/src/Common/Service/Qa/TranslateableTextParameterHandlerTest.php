@@ -38,7 +38,7 @@ final class TranslateableTextParameterHandlerTest extends MockeryTestCase
     {
         $parameter = ['value' => '87'];
 
-        $this->assertEquals(
+        $this->assertSame(
             '87',
             $this->sut->handle($parameter)
         );
@@ -58,7 +58,7 @@ final class TranslateableTextParameterHandlerTest extends MockeryTestCase
             'formatter' => $this->helperName
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $formattedValue,
             $this->sut->handle($parameter)
         );

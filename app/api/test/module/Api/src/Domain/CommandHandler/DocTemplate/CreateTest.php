@@ -103,7 +103,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function ($fileName, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -159,7 +159,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIdentifierExists(): void

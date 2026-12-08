@@ -16,6 +16,6 @@ final class DeleteTest extends \PHPUnit\Framework\TestCase
         /** @var Delete $command */
         $command = Delete::create(['id' => $id]);
 
-        $this->assertEquals($id, $command->getId());
+        $this->assertSame($id, $command->getId());
     }
 }

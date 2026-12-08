@@ -28,8 +28,8 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         ];
         $command = Create::create($params);
 
-        $this->assertEquals('foo', $command->getType());
-        $this->assertEquals('bar', $command->getStatus());
-        $this->assertEquals(1, $command->getEntityId());
+        $this->assertSame('foo', $command->getType());
+        $this->assertSame('bar', $command->getStatus());
+        $this->assertSame(1, $command->getEntityId());
     }
 }

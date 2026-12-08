@@ -35,7 +35,7 @@ final class VehicleSafetyTachographAnalyserContractorValidatorTest extends \PHPU
     #[\PHPUnit\Framework\Attributes\DataProvider('providerIsValid')]
     public function testIsValid($value, $context, $expected): void
     {
-        $this->assertEquals($expected, $this->validator->isValid($value, $context));
+        $this->assertSame($expected, $this->validator->isValid($value, $context));
     }
 
     /**

@@ -204,10 +204,10 @@ final class ChecklistControllerTest extends MockeryTestCase
             ->andReturn($this->aMockResultWithUserData());
 
         $view = $this->sut->usersAction();
-        $this->assertEquals('layouts/simple', $view->getTemplate());
+        $this->assertSame('layouts/simple', $view->getTemplate());
 
         $userSectionView = $view->getChildren()[0];
-        $this->assertEquals('pages/continuation-section', $userSectionView->getTemplate());
+        $this->assertSame('pages/continuation-section', $userSectionView->getTemplate());
 
         $expected =  [
             'licNo' => '1234',
@@ -266,7 +266,7 @@ final class ChecklistControllerTest extends MockeryTestCase
             'totalCount' => 2,
         ];
 
-        $this->assertEquals($expected, $userSectionView->getVariables());
+        $this->assertSame($expected, $userSectionView->getVariables());
     }
 
     /**

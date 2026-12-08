@@ -51,6 +51,6 @@ Test the hearing text1 filter')]
         );
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
-        $this->assertEquals($expectedString, $output->getText2());
+        $this->assertSame($expectedString, $output->getText2());
     }
 }

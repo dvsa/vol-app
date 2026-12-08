@@ -19,6 +19,6 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals([['AU' => 200]], $command->getSectors());
+        $this->assertSame([['AU' => 200]], $command->getSectors());
     }
 }

@@ -42,7 +42,7 @@ final class TaskCheckboxTest extends MockeryTestCase
             ->with('{{[elements/checkbox]}}', $data)
             ->andReturn('checkbox markup');
 
-        $this->assertEquals('checkbox markup', $this->sut->format($data, $column));
+        $this->assertSame('checkbox markup', $this->sut->format($data, $column));
     }
 
     /**
@@ -80,6 +80,6 @@ final class TaskCheckboxTest extends MockeryTestCase
 
         $column = [];
 
-        $this->assertEquals('', new TaskCheckbox($this->tableBuilder)->format($data, $column));
+        $this->assertSame('', new TaskCheckbox($this->tableBuilder)->format($data, $column));
     }
 }

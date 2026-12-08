@@ -42,7 +42,7 @@ final class PublicationLinkTest extends QueryHandlerTestCase
         /** @var \Dvsa\Olcs\Api\Domain\QueryHandler\Result $result */
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'PublicationLink' => 'data',
                 'isNew' => $isNew,

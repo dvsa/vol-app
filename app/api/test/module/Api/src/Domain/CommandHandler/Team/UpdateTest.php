@@ -120,8 +120,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(1, $res['id']['team']);
-        $this->assertEquals(['Team updated successfully'], $res['messages']);
+        $this->assertSame(1, $res['id']['team']);
+        $this->assertSame(['Team updated successfully'], $res['messages']);
     }
 
     public function testHandleCommandWithVaidationException(): void

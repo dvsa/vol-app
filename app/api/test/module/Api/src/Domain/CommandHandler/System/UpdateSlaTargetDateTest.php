@@ -77,12 +77,12 @@ final class UpdateSlaTargetDateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['SlaTargetDate Updated successfully'], $result->getMessages());
-        $this->assertEquals($params['agreedDate'], $slaTargetDateEntity->getAgreedDate());
-        $this->assertEquals($params['sentDate'], $slaTargetDateEntity->getSentDate());
-        $this->assertEquals($params['targetDate'], $slaTargetDateEntity->getTargetDate());
-        $this->assertEquals($params['underDelegation'], $slaTargetDateEntity->getUnderDelegation());
-        $this->assertEquals($params['notes'], $slaTargetDateEntity->getNotes());
+        $this->assertSame(['SlaTargetDate Updated successfully'], $result->getMessages());
+        $this->assertSame($params['agreedDate'], $slaTargetDateEntity->getAgreedDate());
+        $this->assertSame($params['sentDate'], $slaTargetDateEntity->getSentDate());
+        $this->assertSame($params['targetDate'], $slaTargetDateEntity->getTargetDate());
+        $this->assertSame($params['underDelegation'], $slaTargetDateEntity->getUnderDelegation());
+        $this->assertSame($params['notes'], $slaTargetDateEntity->getNotes());
     }
 
     public function testHandleCommandInvalidEntityType(): void

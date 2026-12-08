@@ -57,7 +57,7 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
             ->with(self::IDENTIFIER)
             ->andReturn($returnedFile);
 
-        $this->assertEquals($returnedFile, $this->sut->download(self::IDENTIFIER));
+        $this->assertSame($returnedFile, $this->sut->download(self::IDENTIFIER));
     }
 
     public function testRemove(): void
@@ -93,8 +93,8 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
         $actual = $this->sut->upload(self::IDENTIFIER, $file);
 
         $this->assertSame($file, $actual);
-        $this->assertEquals($expectContent, $actual->getContent());
-        $this->assertEquals(self::IDENTIFIER, $actual->getIdentifier());
+        $this->assertSame($expectContent, $actual->getContent());
+        $this->assertSame(self::IDENTIFIER, $actual->getIdentifier());
     }
 
     public function testUploadFail(): void

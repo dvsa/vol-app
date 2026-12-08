@@ -29,7 +29,7 @@ final class NoDiscsPrintedTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             123,
             $bookmark->render()
         );

@@ -18,7 +18,7 @@ final class EffectiveDateTest extends TestCase
     public function testIsValid(mixed $data, mixed $validity): void
     {
         $sut = new EffectiveDate();
-        $this->assertEquals($validity, $sut->isValid($data));
+        $this->assertSame($validity, $sut->isValid($data));
     }
 
     public static function isValidProvider(): \Iterator

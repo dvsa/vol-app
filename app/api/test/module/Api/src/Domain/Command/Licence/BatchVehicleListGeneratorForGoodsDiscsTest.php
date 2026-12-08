@@ -28,7 +28,7 @@ final class BatchVehicleListGeneratorForGoodsDiscsTest extends \PHPUnit\Framewor
             ]
         );
 
-        $this->assertEquals([1, 2], $command->getLicences());
-        $this->assertEquals(1, $command->getUser());
+        $this->assertSame([1, 2], $command->getLicences());
+        $this->assertSame(1, $command->getUser());
     }
 }

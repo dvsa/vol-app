@@ -64,6 +64,6 @@ final class BusinessTypeReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 }

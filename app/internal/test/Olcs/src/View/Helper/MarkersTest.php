@@ -36,7 +36,7 @@ final class MarkersTest extends MockeryTestCase
             $this->assertSame('', $result);
         } else {
             // count individual markers
-            $this->assertEquals($expected['count'], substr_count($result, 'notice--warning'));
+            $this->assertSame($expected['count'], substr_count($result, 'notice--warning'));
         }
 
         if (isset($expected['contains'])) {

@@ -22,9 +22,9 @@ final class TemplateSourceTest extends TestCase
 
         $sut = TemplateSource::create($data);
 
-        $this->assertEquals($id, $sut->getId());
+        $this->assertSame($id, $sut->getId());
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $sut->getArrayCopy()
         );

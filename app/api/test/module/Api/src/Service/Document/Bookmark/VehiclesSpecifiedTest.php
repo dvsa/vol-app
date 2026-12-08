@@ -54,7 +54,7 @@ final class VehiclesSpecifiedTest extends MockeryTestCase
         $bookmark = new VehiclesSpecified();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -166,7 +166,7 @@ final class VehiclesSpecifiedTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header|row1|row2|row3|row4|' . str_repeat('emptyrow|', 11);
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );
@@ -269,7 +269,7 @@ final class VehiclesSpecifiedTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header|row1|row2|row3|row4|' . str_repeat('emptyrow|', 11);
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );

@@ -116,6 +116,6 @@ final class DashboardTmActionLinkTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->assertEquals('<a class="govuk-link" href="http://url.com" aria-label="ARIA">LINK TEXT</a>', $this->sut->format($data, $column));
+        $this->assertSame('<a class="govuk-link" href="http://url.com" aria-label="ARIA">LINK TEXT</a>', $this->sut->format($data, $column));
     }
 }

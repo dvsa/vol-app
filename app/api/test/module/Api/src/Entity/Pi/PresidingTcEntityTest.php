@@ -30,12 +30,12 @@ final class PresidingTcEntityTest extends EntityTester
 
         $entity = Entity::create($name, $user);
 
-        $this->assertEquals($name, $entity->getName());
-        $this->assertEquals($user, $entity->getUser());
+        $this->assertSame($name, $entity->getName());
+        $this->assertSame($user, $entity->getUser());
 
         $entity->update($name, $user);
 
-        $this->assertEquals($name, $entity->getName());
-        $this->assertEquals($user, $entity->getUser());
+        $this->assertSame($name, $entity->getName());
+        $this->assertSame($user, $entity->getUser());
     }
 }

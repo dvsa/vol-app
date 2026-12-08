@@ -29,7 +29,7 @@ final class TransactionFeeAllocatedAmountTest extends \PHPUnit\Framework\TestCas
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new Sut()->format($data, ['name' => 'amount']));
+        $this->assertSame($expected, new Sut()->format($data, ['name' => 'amount']));
     }
 
     /**

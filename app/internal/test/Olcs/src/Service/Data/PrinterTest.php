@@ -53,7 +53,7 @@ final class PrinterTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void
@@ -79,7 +79,7 @@ final class PrinterTest extends AbstractDataServiceTestCase
     public function testFetchListOptionsEmpty(): void
     {
         $this->sut->setData('Printer', []);
-        $this->assertEquals([], $this->sut->fetchListOptions(null));
+        $this->assertSame([], $this->sut->fetchListOptions(null));
     }
 
     public function testFetchListOptions(): void
@@ -100,6 +100,6 @@ final class PrinterTest extends AbstractDataServiceTestCase
         ];
 
         $this->sut->setData('Printer', $data);
-        $this->assertEquals($expected, $this->sut->fetchListOptions(null));
+        $this->assertSame($expected, $this->sut->fetchListOptions(null));
     }
 }

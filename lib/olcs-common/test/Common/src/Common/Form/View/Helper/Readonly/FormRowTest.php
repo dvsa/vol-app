@@ -64,7 +64,7 @@ final class FormRowTest extends MockeryTestCase
         $sut->setTranslator($mockTranslater);
 
         $expected ??= $sut;
-        $this->assertEquals($expected, $sut($element));
+        $this->assertSame($expected, $sut($element));
     }
 
     /**

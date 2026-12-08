@@ -142,6 +142,6 @@ final class GetDetailsTest extends QueryHandlerTestCase
             'lgvAcquiredRightsReferenceNumber' => $expectedLgvAcquiredRightsReferenceNumber,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 }

@@ -41,10 +41,10 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function (Entity\System\PublicHoliday $entity) use ($holidayDate, $id) {
                     $this->assertEquals($entity->getPublicHolidayDate(), $holidayDate);
-                    $this->assertEquals('N', $entity->getIsEngland());
-                    $this->assertEquals('Y', $entity->getIsWales());
-                    $this->assertEquals('N', $entity->getIsScotland());
-                    $this->assertEquals('Y', $entity->getIsNi());
+                    $this->assertSame('N', $entity->getIsEngland());
+                    $this->assertSame('Y', $entity->getIsWales());
+                    $this->assertSame('N', $entity->getIsScotland());
+                    $this->assertSame('Y', $entity->getIsNi());
 
                     $entity->setId($id);
                 }
@@ -57,6 +57,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'id' => ['publicHoliday' => $id],
             'messages' => ['Public Holiday \'' . $id . '\' created'],
         ];
-        $this->assertEquals($expected, $actual->toArray());
+        $this->assertSame($expected, $actual->toArray());
     }
 }

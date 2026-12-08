@@ -118,6 +118,6 @@ final class GetRedirectTest extends AbstractCommandHandlerTestCase
             'messages' => ["somenewurl"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

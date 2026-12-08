@@ -63,7 +63,7 @@ final class ActionLinksTest extends MockeryTestCase
             'aria-label="' . $ariaRemove . '">Remove</button> <button data-prevent-double-click="true" data-module="govuk-button" type="submit" class="' . $classes . '" ' .
             'name="' . $nameReplace . '" aria-label="' . $ariaReplace . '">Replace</button>';
 
-        $this->assertEquals($expected, $this->sut->render($data, $column));
+        $this->assertSame($expected, $this->sut->render($data, $column));
     }
 
     public function testRenderDefault(): void
@@ -86,7 +86,7 @@ final class ActionLinksTest extends MockeryTestCase
         $expected = '<button data-prevent-double-click="true" data-module="govuk-button" type="submit" class="' . $classes . '" ' .
             'name="' . $name . '" aria-label="' . $aria . '">Remove</button>';
 
-        $this->assertEquals($expected, $this->sut->render($data, $column));
+        $this->assertSame($expected, $this->sut->render($data, $column));
     }
 
     public function testRenderNoModal(): void
@@ -110,7 +110,7 @@ final class ActionLinksTest extends MockeryTestCase
         $expected = '<button data-prevent-double-click="true" data-module="govuk-button" type="submit" class="' . $classes . '" ' .
             'name="' . $name . '" aria-label="' . $aria . '">Remove</button>';
 
-        $this->assertEquals($expected, $this->sut->render($data, $column));
+        $this->assertSame($expected, $this->sut->render($data, $column));
     }
 
     public function testRenderWithCustomActionClasses(): void
@@ -135,7 +135,7 @@ final class ActionLinksTest extends MockeryTestCase
         $expected = '<button data-prevent-double-click="true" data-module="govuk-button" type="submit" class="' . $classes . '" ' .
             'name="' . $name . '" aria-label="' . $aria . '">Remove</button>';
 
-        $this->assertEquals($expected, $this->sut->render($data, $column));
+        $this->assertSame($expected, $this->sut->render($data, $column));
     }
 
     private function getTranslator(): m\MockInterface

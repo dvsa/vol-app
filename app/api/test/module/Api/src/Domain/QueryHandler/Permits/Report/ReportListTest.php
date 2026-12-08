@@ -33,7 +33,7 @@ final class ReportListTest extends QueryHandlerTestCase
     public function handleQueryReturnsListOfAvailableReportsFromPermitReportService(): void
     {
         $result = $this->sut->handleQuery(Qry::create([]));
-        $this->assertEquals(PermitsReportService::REPORT_TYPES, $result['result']);
+        $this->assertSame(PermitsReportService::REPORT_TYPES, $result['result']);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleQueryReturnsListOfAvailableReportsFromPermitReportService')]
@@ -41,7 +41,7 @@ final class ReportListTest extends QueryHandlerTestCase
     public function handleQueryReturnsValidCountOfAvailableReportsFromPermitReportService(): void
     {
         $result = $this->sut->handleQuery(Qry::create([]));
-        $this->assertEquals(count(PermitsReportService::REPORT_TYPES), $result['count']);
+        $this->assertSame(count(PermitsReportService::REPORT_TYPES), $result['count']);
     }
 
     public function setUp(): void

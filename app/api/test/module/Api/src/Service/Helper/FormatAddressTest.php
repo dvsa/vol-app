@@ -37,6 +37,6 @@ final class FormatAddressTest extends MockeryTestCase
 
         $expected = $line1 . $sep . $line2 . $sep . $line4 . $sep . $town;
 
-        $this->assertEquals($expected, $sut->format($address, $sep));
+        $this->assertSame($expected, $sut->format($address, $sep));
     }
 }

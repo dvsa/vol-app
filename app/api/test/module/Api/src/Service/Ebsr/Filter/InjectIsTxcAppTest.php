@@ -19,7 +19,7 @@ final class InjectIsTxcAppTest extends TestCase
         $sut = new InjectIsTxcApp();
         $return = $sut->filter([]);
 
-        $this->assertEquals('Y', $return['isTxcApp']);
+        $this->assertSame('Y', $return['isTxcApp']);
     }
 
     /**
@@ -32,7 +32,7 @@ final class InjectIsTxcAppTest extends TestCase
         $sut = new InjectIsTxcApp();
         $return = $sut->filter(['txcAppType' => $appType]);
 
-        $this->assertEquals($expected, $return['ebsrRefresh']);
+        $this->assertSame($expected, $return['ebsrRefresh']);
     }
 
     public static function provideEbsrRefresh(): \Iterator

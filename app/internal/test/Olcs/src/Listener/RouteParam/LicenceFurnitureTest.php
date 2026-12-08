@@ -128,7 +128,7 @@ final class LicenceFurnitureTest extends TestCase
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
                         function ($view) {
-                            $this->assertEquals('sections/licence/partials/right', $view->getTemplate());
+                            $this->assertSame('sections/licence/partials/right', $view->getTemplate());
                         }
                     )
                     ->getMock()

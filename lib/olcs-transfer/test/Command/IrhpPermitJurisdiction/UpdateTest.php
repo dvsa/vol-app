@@ -19,6 +19,6 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals([['B' => 100]], $command->getTrafficAreas());
+        $this->assertSame([['B' => 100]], $command->getTrafficAreas());
     }
 }

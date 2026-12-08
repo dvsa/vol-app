@@ -282,7 +282,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $this->sut->shouldReceive('handleQuery')->once()
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
             ->andReturnUsing(function ($query) use ($stockId) {
-                $this->assertEquals($stockId, $query->getId());
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => true,
@@ -293,7 +293,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $this->sut->shouldReceive('handleQuery')->once()
             ->with(m::type(GetScoredPermitList::class))
             ->andReturnUsing(function ($query) use ($stockId) {
-                $this->assertEquals($stockId, $query->getStockId());
+                $this->assertSame($stockId, $query->getStockId());
 
                 return [
                     'result' => [],
@@ -444,7 +444,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommand(): \Iterator
@@ -551,7 +551,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Prerequisite failed: Accept scoring is not permitted when stock status is \'Stock scoring never run\''],
             $result->getMessages()
         );
@@ -600,7 +600,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $this->sut->expects('handleQuery')
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
             ->andReturnUsing(function ($query) use ($stockId) {
-                $this->assertEquals($stockId, $query->getId());
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => false,
@@ -610,7 +610,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Prerequisite failed: Accept scoring not permitted'],
             $result->getMessages()
         );

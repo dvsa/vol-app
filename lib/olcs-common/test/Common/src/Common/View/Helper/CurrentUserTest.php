@@ -24,7 +24,7 @@ final class CurrentUserTest extends MockeryTestCase
         $mockAuthService->shouldReceive('getIdentity')->withNoArgs()->twice()->andReturn($identity);
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals('Not logged in', $sut->getFullName());
+        $this->assertSame('Not logged in', $sut->getFullName());
     }
 
     public function testGetFullNameAnon(): void
@@ -40,7 +40,7 @@ final class CurrentUserTest extends MockeryTestCase
         $mockAuthService->shouldReceive('getIdentity')->withNoArgs()->twice()->andReturn($identity);
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals('Not logged in', $sut->getFullName());
+        $this->assertSame('Not logged in', $sut->getFullName());
     }
 
     public function testGetFullName(): void
@@ -68,7 +68,7 @@ final class CurrentUserTest extends MockeryTestCase
         $sut = new CurrentUser($mockAuthService, '1234');
         $sut->setView($mockView);
 
-        $this->assertEquals('Terry Barret-Edgecombe', $sut->getFullName());
+        $this->assertSame('Terry Barret-Edgecombe', $sut->getFullName());
     }
 
     public function testGetFullNameUsername(): void
@@ -95,7 +95,7 @@ final class CurrentUserTest extends MockeryTestCase
         $sut = new CurrentUser($mockAuthService, '1234');
         $sut->setView($mockView);
 
-        $this->assertEquals('username', $sut->getFullName());
+        $this->assertSame('username', $sut->getFullName());
     }
 
     /**
@@ -113,7 +113,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals($expected, $sut->getOrganisationName());
+        $this->assertSame($expected, $sut->getOrganisationName());
     }
 
     /**
@@ -162,7 +162,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals($expected, $sut->isLoggedIn());
+        $this->assertSame($expected, $sut->isLoggedIn());
     }
 
     /**
@@ -192,7 +192,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals($expected, $sut->isOperator());
+        $this->assertSame($expected, $sut->isOperator());
     }
 
     /**
@@ -221,7 +221,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals($expected, $sut->isLocalAuthority());
+        $this->assertSame($expected, $sut->isLocalAuthority());
     }
 
     /**
@@ -250,7 +250,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals($expected, $sut->isPartner());
+        $this->assertSame($expected, $sut->isPartner());
     }
 
     /**
@@ -283,7 +283,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals($expected, $sut->isTransportManager());
+        $this->assertSame($expected, $sut->isTransportManager());
     }
 
     /**
@@ -316,7 +316,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals($expected, $sut->getUniqueId());
+        $this->assertSame($expected, $sut->getUniqueId());
     }
 
     /**
@@ -344,7 +344,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuthService, '1234');
 
-        $this->assertEquals(25, $sut->getNumberOfVehicles());
+        $this->assertSame(25, $sut->getNumberOfVehicles());
     }
 
     public function testIsInternalUser(): void

@@ -106,7 +106,7 @@ final class RefundInterimFeesTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($this->item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Successfully processed message: ' . $this->item->getId() . ' ',
             $result
         );
@@ -138,7 +138,7 @@ final class RefundInterimFeesTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($this->item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: ' . $this->item->getId() . '  Fee cannot be refunded',
             $result
         );

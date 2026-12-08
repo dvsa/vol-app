@@ -115,6 +115,6 @@ final class DashboardTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

@@ -94,7 +94,7 @@ final class UpdateIrfoPermitStockIssuedTest extends AbstractCommandHandlerTestCa
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertCount(2, $savedIrfoPermitStocks);
 

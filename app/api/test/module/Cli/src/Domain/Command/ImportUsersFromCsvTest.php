@@ -19,7 +19,7 @@ final class ImportUsersFromCsvTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('unit_sourceCsv', $sut->getCsvPath());
-        $this->assertEquals('unit_resultCsv', $sut->getResultCsvPath());
+        $this->assertSame('unit_sourceCsv', $sut->getCsvPath());
+        $this->assertSame('unit_resultCsv', $sut->getResultCsvPath());
     }
 }

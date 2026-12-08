@@ -66,7 +66,7 @@ final class EcmtNoOfPermitsElementTest extends MockeryTestCase
 
         $ecmtNoOfPermitsElement = new EcmtNoOfPermitsElement($name);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $ecmtNoOfPermitsElement->getInputSpecification()
         );

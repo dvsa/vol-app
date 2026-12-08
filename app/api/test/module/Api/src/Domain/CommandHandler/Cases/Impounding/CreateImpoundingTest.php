@@ -123,7 +123,7 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
         $this->assertTrue(property_exists($result, 'messages'));
         $this->assertContains('Impounding created', $result->getMessages());
 
-        $this->assertEquals('vrm1', $imp->getVrm());
+        $this->assertSame('vrm1', $imp->getVrm());
     }
 
     /**

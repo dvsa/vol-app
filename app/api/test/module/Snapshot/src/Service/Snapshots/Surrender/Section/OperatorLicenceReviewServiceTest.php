@@ -51,7 +51,7 @@ final class OperatorLicenceReviewServiceTest extends MockeryTestCase
         $licenceDocumentStatus->expects('getId')->withNoArgs()->andReturn($args['licDocStatus']);
         $mockEntity->shouldReceive('getLicenceDocumentInfo')->withNoArgs()->andReturn($args['licDocInfo']);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));
+        $this->assertSame($expected, $this->sut->getConfigFromData($mockEntity));
     }
 
     public static function dpTestGetConfigFromData(): \Iterator

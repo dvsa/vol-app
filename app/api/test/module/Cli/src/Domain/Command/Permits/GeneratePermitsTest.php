@@ -21,9 +21,9 @@ final class GeneratePermitsTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals([1, 2, 3], $sut->getIds());
-        $this->assertEquals(456, $sut->getUser());
-        $this->assertEquals([
+        $this->assertSame([1, 2, 3], $sut->getIds());
+        $this->assertSame(456, $sut->getUser());
+        $this->assertSame([
             'ids' => [1, 2, 3],
             'user' => 456,
         ], $sut->getArrayCopy());

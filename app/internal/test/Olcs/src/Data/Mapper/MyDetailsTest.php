@@ -194,6 +194,6 @@ final class MyDetailsTest extends MockeryTestCase
         ];
         $mockForm = m::mock(Form::class);
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 }

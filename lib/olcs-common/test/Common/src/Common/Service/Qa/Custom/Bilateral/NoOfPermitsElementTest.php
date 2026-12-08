@@ -75,7 +75,7 @@ final class NoOfPermitsElementTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $this->noOfPermitsElement->getInputSpecification()
         );
@@ -83,7 +83,7 @@ final class NoOfPermitsElementTest extends MockeryTestCase
 
     public function testGetMaxLengthAttribute(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             NoOfPermitsElement::MAX_LENGTH,
             $this->noOfPermitsElement->getAttribute('maxLength')
         );

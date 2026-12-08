@@ -141,7 +141,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             function (LicenceEntity $saveLicence) {
                 $this->assertEquals(new \DateTime('2020-07-17'), $saveLicence->getExpiryDate());
                 $this->assertEquals(new \DateTime('2020-12-04'), $saveLicence->getReviewDate());
-                $this->assertEquals(434, $saveLicence->getTotAuthVehicles());
+                $this->assertSame(434, $saveLicence->getTotAuthVehicles());
             }
         );
 
@@ -201,7 +201,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             function (LicenceEntity $saveLicence) {
                 $this->assertEquals(new \DateTime('2020-07-17'), $saveLicence->getExpiryDate());
                 $this->assertEquals(new \DateTime('2020-12-04'), $saveLicence->getReviewDate());
-                $this->assertEquals(434, $saveLicence->getTotAuthVehicles());
+                $this->assertSame(434, $saveLicence->getTotAuthVehicles());
             }
         );
 
@@ -421,7 +421,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             function (LicenceEntity $saveLicence) {
                 $this->assertEquals(new \DateTime('2020-07-17'), $saveLicence->getExpiryDate());
                 $this->assertEquals(new \DateTime('2020-12-04'), $saveLicence->getReviewDate());
-                $this->assertEquals(434, $saveLicence->getTotAuthVehicles());
+                $this->assertSame(434, $saveLicence->getTotAuthVehicles());
             }
         );
 

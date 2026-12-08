@@ -56,7 +56,7 @@ final class SystemParameterLinkTest extends TestCase
                     )
                     ->andReturn('SYSTEM_PARAMETER_EDIT_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a href="SYSTEM_PARAMETER_EDIT_URL" class="govuk-link js-modal-ajax">1</a>',
             $this->sut->format($data, [])
         );

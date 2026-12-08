@@ -71,7 +71,7 @@ final class ApplicationStepTest extends MockeryTestCase
             $this->validatorList
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $applicationStep->getRepresentation()
         );

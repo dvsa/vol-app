@@ -40,12 +40,12 @@ final class PublicationEntityTest extends EntityTester
 
         $entity = new Entity($trafficArea, $pubStatus, $docTemplate, $pubDate, $pubType, $publicationNo);
 
-        $this->assertEquals($trafficArea, $entity->getTrafficArea());
-        $this->assertEquals($pubStatus, $entity->getPubStatus());
-        $this->assertEquals($docTemplate, $entity->getDocTemplate());
-        $this->assertEquals($pubDate, $entity->getPubDate());
-        $this->assertEquals($pubType, $entity->getPubType());
-        $this->assertEquals($publicationNo, $entity->getPublicationNo());
+        $this->assertSame($trafficArea, $entity->getTrafficArea());
+        $this->assertSame($pubStatus, $entity->getPubStatus());
+        $this->assertSame($docTemplate, $entity->getDocTemplate());
+        $this->assertSame($pubDate, $entity->getPubDate());
+        $this->assertSame($pubType, $entity->getPubType());
+        $this->assertSame($publicationNo, $entity->getPublicationNo());
     }
 
     /**
@@ -59,7 +59,7 @@ final class PublicationEntityTest extends EntityTester
         $entity = $this->instantiate(Entity::class);
         $entity->updatePublishedDocuments($policeDocument);
 
-        $this->assertEquals($policeDocument, $entity->getPoliceDocument());
+        $this->assertSame($policeDocument, $entity->getPoliceDocument());
     }
 
     /**
@@ -73,7 +73,7 @@ final class PublicationEntityTest extends EntityTester
         $entity = $this->instantiate(Entity::class);
         $entity->setPubDate($pubDate);
 
-        $this->assertEquals($entity->getNextPublicationDate()->format('Y-m-d'), $newPubDate);
+        $this->assertSame($entity->getNextPublicationDate()->format('Y-m-d'), $newPubDate);
     }
 
     /**
@@ -97,7 +97,7 @@ final class PublicationEntityTest extends EntityTester
         $printedStatus = new RefData(Entity::PUB_PRINTED_STATUS);
 
         $entity->publish($printedStatus);
-        $this->assertEquals($entity::PUB_PRINTED_STATUS, $entity->getPubStatus()->getId());
+        $this->assertSame($entity::PUB_PRINTED_STATUS, $entity->getPubStatus()->getId());
     }
 
     /**
@@ -137,7 +137,7 @@ final class PublicationEntityTest extends EntityTester
         $document = new DocumentEntity(1);
 
         $entity->generate($document, $generateStatus);
-        $this->assertEquals($entity::PUB_GENERATED_STATUS, $entity->getPubStatus()->getId());
+        $this->assertSame($entity::PUB_GENERATED_STATUS, $entity->getPubStatus()->getId());
     }
 
     /**
@@ -179,7 +179,7 @@ final class PublicationEntityTest extends EntityTester
         $entity = $this->instantiate(Entity::class);
         $entity->setPubStatus(new RefData($pubStatus));
 
-        $this->assertEquals($isNew, $entity->isNew());
+        $this->assertSame($isNew, $entity->isNew());
     }
 
     /**

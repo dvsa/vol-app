@@ -29,7 +29,7 @@ final class ImpoundingHearingVenueTest extends \PHPUnit\Framework\TestCase
         $bookmark = new ImpoundingHearingVenue();
         $bookmark->setData($data);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     public static function renderDataProvider(): \Iterator

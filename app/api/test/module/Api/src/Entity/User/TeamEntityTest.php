@@ -36,7 +36,7 @@ final class TeamEntityTest extends EntityTester
         $teamPrinters->add($teamPrinter);
         $team->setTeamPrinters($teamPrinters);
 
-        $this->assertEquals($teamPrinter, $team->getDefaultTeamPrinter());
+        $this->assertSame($teamPrinter, $team->getDefaultTeamPrinter());
     }
 
     public function testUpdateDefaultPrinterWhenExists(): void
@@ -49,7 +49,7 @@ final class TeamEntityTest extends EntityTester
 
         $newPrinter = new Printer();
         $team->updateDefaultPrinter($newPrinter);
-        $this->assertEquals($newPrinter, $team->getDefaultTeamPrinter()->getPrinter());
+        $this->assertSame($newPrinter, $team->getDefaultTeamPrinter()->getPrinter());
     }
 
     public function testUpdateDefaultPrinterWhenNotExists(): void
@@ -59,7 +59,7 @@ final class TeamEntityTest extends EntityTester
 
         $newPrinter = new Printer();
         $team->updateDefaultPrinter($newPrinter);
-        $this->assertEquals($newPrinter, $team->getDefaultTeamPrinter()->getPrinter());
+        $this->assertSame($newPrinter, $team->getDefaultTeamPrinter()->getPrinter());
     }
 
     /**
@@ -80,7 +80,7 @@ final class TeamEntityTest extends EntityTester
         $entity->setId($teamId);
         $entity->setTrafficArea($trafficArea);
 
-        $this->assertEquals($expectedAllowedAreas, $entity->getAllowedTrafficAreas($excludedTeams));
+        $this->assertSame($expectedAllowedAreas, $entity->getAllowedTrafficAreas($excludedTeams));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestDataAccess')]
@@ -93,7 +93,7 @@ final class TeamEntityTest extends EntityTester
         $entity->setId(999);
         $entity->setTrafficArea($trafficArea);
 
-        $this->assertEquals($expectedAllowedAreas, $entity->getAllowedTrafficAreas());
+        $this->assertSame($expectedAllowedAreas, $entity->getAllowedTrafficAreas());
     }
 
     public static function dpTestDataAccess(): \Iterator
@@ -110,7 +110,7 @@ final class TeamEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setId($teamId);
 
-        $this->assertEquals($isIrfo, $entity->getIsIrfo($excludedTeams));
+        $this->assertSame($isIrfo, $entity->getIsIrfo($excludedTeams));
     }
 
     public static function dpTestIsIrfo(): \Iterator
@@ -132,7 +132,7 @@ final class TeamEntityTest extends EntityTester
         $entity->setId($teamId);
         $entity->setTrafficArea($trafficArea);
 
-        $this->assertEquals($expectedIndexes, $entity->getAllowedSearchIndexes($excludedTeams));
+        $this->assertSame($expectedIndexes, $entity->getAllowedSearchIndexes($excludedTeams));
     }
 
     public static function dpTestGetAllowedSearchIndexes(): \Iterator

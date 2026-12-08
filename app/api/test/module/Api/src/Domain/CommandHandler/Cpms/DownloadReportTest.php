@@ -86,11 +86,11 @@ final class DownloadReportTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         // assertions
-        $this->assertEquals(
+        $this->assertSame(
             ['Report downloaded', 'Document created','File uploaded'],
             $result->getMessages()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ['document' => 99, 'identifier' => 'path/to/document'],
             $result->getIds()
         );

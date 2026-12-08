@@ -88,7 +88,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ->once()
             ->andReturnUsing(
                 function (LicenceOperatingCentre $loc) use ($oc) {
-                    $this->assertEquals(10, $loc->getNoOfVehiclesRequired());
+                    $this->assertSame(10, $loc->getNoOfVehiclesRequired());
                     $this->assertSame($oc, $loc->getOperatingCentre());
                     $this->assertNull($loc->getS4());
                 }
@@ -105,7 +105,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }
@@ -155,7 +155,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ->once()
             ->andReturnUsing(
                 function (LicenceOperatingCentre $loc) use ($oc) {
-                    $this->assertEquals(10, $loc->getNoOfVehiclesRequired());
+                    $this->assertSame(10, $loc->getNoOfVehiclesRequired());
                     $this->assertSame($oc, $loc->getOperatingCentre());
                     $this->assertNull($loc->getS4());
                 }
@@ -172,7 +172,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }
@@ -227,7 +227,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }
@@ -301,7 +301,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }
@@ -357,7 +357,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }

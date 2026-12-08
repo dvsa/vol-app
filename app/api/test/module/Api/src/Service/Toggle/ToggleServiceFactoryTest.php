@@ -62,7 +62,7 @@ final class ToggleServiceFactoryTest extends m\Adapter\Phpunit\MockeryTestCase
 
         //shouldn't do this, but it's the best way to check the config is transferred accurately
         //from DB to toggle manager
-        $this->assertEquals(true, $toggleService->isEnabled($configName1));
-        $this->assertEquals(false, $toggleService->isEnabled($configName2));
+        $this->assertSame(true, $toggleService->isEnabled($configName1));
+        $this->assertSame(false, $toggleService->isEnabled($configName2));
     }
 }

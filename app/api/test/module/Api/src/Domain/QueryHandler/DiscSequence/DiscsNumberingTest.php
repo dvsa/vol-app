@@ -39,7 +39,7 @@ final class DiscsNumberingTest extends QueryHandlerTestCase
     public function testHandleQueryEmpty(mixed $params): void
     {
         $query = Qry::create($params);
-        $this->assertEquals(['result' => [], 'count' => 0], $this->sut->handleQuery($query));
+        $this->assertSame(['result' => [], 'count' => 0], $this->sut->handleQuery($query));
     }
 
     public static function emptyParamsProvider(): \Iterator

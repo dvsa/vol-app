@@ -47,7 +47,7 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
         $this->sut->expects('handleQuery')
             ->andReturnUsing(function ($query) use ($stockId) {
                 $this->assertInstanceOf(QueueAcceptScoringandPostScoringReportPermitted::class, $query);
-                $this->assertEquals($stockId, $query->getId());
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => true,
@@ -78,7 +78,7 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Queueing accept scoring of ECMT applications'],
             $result->getMessages()
         );
@@ -95,7 +95,7 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
         $this->sut->expects('handleQuery')
             ->andReturnUsing(function ($query) use ($stockId) {
                 $this->assertInstanceOf(QueueAcceptScoringAndPostScoringReportPermitted::class, $query);
-                $this->assertEquals($stockId, $query->getId());
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => false,

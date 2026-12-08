@@ -101,7 +101,7 @@ final class ByIdTest extends QueryHandlerTestCase
             ->with($irhpApplication)
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'results' => ['serialized'],
                 'canViewCandidatePermits' => $canViewCandidatePermits,
@@ -172,7 +172,7 @@ final class ByIdTest extends QueryHandlerTestCase
             ->with($irhpApplication)
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'results' => ['serialized'],
                 'canViewCandidatePermits' => $canViewCandidatePermits,

@@ -80,7 +80,7 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
 
         $expectedMarkup = 'translated and replaced [translated residency clause key] [translated role clause key]';
 
-        $this->assertEquals(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
+        $this->assertSame(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
     }
 
     public static function provider(): \Iterator

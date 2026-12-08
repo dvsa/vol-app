@@ -17,7 +17,7 @@ final class FinancialEvidenceTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromResultProvider')]
     public function testMapFromResult($input, $expected): void
     {
-        $this->assertEquals($expected, FinancialEvidence::mapFromResult($input));
+        $this->assertSame($expected, FinancialEvidence::mapFromResult($input));
     }
 
     /**

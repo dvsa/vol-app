@@ -30,6 +30,6 @@ final class AddFormDefaultDataTest extends TestCase
         $sut->setParams($mockParams);
         $data = $sut->provideParameters();
 
-        $this->assertEquals($expected, $data);
+        $this->assertSame($expected, $data);
     }
 }

@@ -47,7 +47,7 @@ final class OpFaoNameTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'Team Leader',
             $bookmark->render()
         );
