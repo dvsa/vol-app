@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Transfer\Command\System\UpdateFinancialStandingRate as Command;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use DateTime;
 
 /**
  * UpdateFinancialStandingRate command handler test
@@ -87,7 +88,7 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
             ->once()
             ->with(
                 m::on(
-                    function ($arg) {
+                    function (DateTime $arg) {
                         $this->assertInstanceOf(\DateTime::class, $arg);
                         $this->assertSame('2015-09-10', $arg->format('Y-m-d'));
                         return true;

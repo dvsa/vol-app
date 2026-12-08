@@ -377,7 +377,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->with("soffice --headless --convert-to pdf:writer_pdf_Export --outdir /tmp 'TEMP_FILE.rtf' 2>&1", [], 0)
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT PDF'];
                 }
@@ -401,7 +401,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT PDF2'];
                 }
@@ -416,7 +416,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['PDF FILES MERGED'];
                 }
@@ -439,7 +439,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
                 0
             )->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT LPR'];
                 }
@@ -479,7 +479,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->with("soffice --headless --convert-to pdf:writer_pdf_Export --outdir /tmp 'TEMP_FILE.rtf' 2>&1", [], 0)
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT PDF'];
                 }
@@ -503,7 +503,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT PDF2'];
                 }
@@ -518,7 +518,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 1;
                     $output = ['PDF MERGE ERROR'];
                 }
@@ -640,7 +640,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->andReturn('TESTING-STUB-LICENCE:34');
 
         $this->repoMap['Document']->shouldReceive('save')->once()->andReturnUsing(
-            function ($document) {
+            function (Document $document) {
                 $this->assertSame('PRINT DESC', $document->getDescription());
                 $this->assertSame(34, $document->getLicence()->getId());
             }
@@ -664,13 +664,13 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->andReturn('TESTING-STUB-LICENCE:34');
 
         $this->repoMap['Document']->shouldReceive('save')->once()->andReturnUsing(
-            function ($document) {
+            function (Document $document) {
                 $this->assertSame('PRINT DESC', $document->getDescription());
                 $this->assertSame(34, $document->getLicence()->getId());
             }
         );
         $this->repoMap['Document']->shouldReceive('save')->once()->andReturnUsing(
-            function ($document) {
+            function (Document $document) {
                 $this->assertSame('PRINT DESC2', $document->getDescription());
                 $this->assertSame(34, $document->getLicence()->getId());
             }
@@ -694,7 +694,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->with("soffice --headless --convert-to pdf:writer_pdf_Export --outdir /tmp 'TEMP_FILE.rtf' 2>&1", [], 0)
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) use ($commandPdfResult) {
+                function (string $command, array &$output, int &$result) use ($commandPdfResult) {
                     $result = $commandPdfResult;
                     $output = ['OUTPUT PDF'];
                 }
@@ -733,7 +733,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
                 0
             )->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) use ($commandLprResult) {
+                function (string $command, array &$output, int &$result) use ($commandLprResult) {
                     $result = $commandLprResult;
                     $output = ['OUTPUT LPR'];
                 }

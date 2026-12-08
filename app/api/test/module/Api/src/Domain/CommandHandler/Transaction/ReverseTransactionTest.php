@@ -189,7 +189,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(m::type(TransactionEntity::class))
             ->andReturnUsing(
-                function ($txn) use (&$savedTransaction) {
+                function (TransactionEntity $txn) use (&$savedTransaction) {
                     $savedTransaction = $txn;
                     $savedTransaction->setId(999);
                     return true;

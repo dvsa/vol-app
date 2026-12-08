@@ -56,7 +56,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
 
         $this->recorder->shouldReceive('recordEmail')->once()->with(
             'user@example.com',
-            m::on(fn($c) => $c['licence'] === 7 && $c['templateName'] === 'tpl' && $c['notifyTemplateId'] === self::EN_TEMPLATE_ID),
+            m::on(fn(array $c) => $c['licence'] === 7 && $c['templateName'] === 'tpl' && $c['notifyTemplateId'] === self::EN_TEMPLATE_ID),
             'id-1',
             null,
             null
@@ -74,7 +74,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
 
         $this->recorder->shouldReceive('recordEmail')->once()->with(
             'real@example.com',
-            m::on(fn($c) => $c['redirectedTo'] === 'user@example.com'),
+            m::on(fn(array $c) => $c['redirectedTo'] === 'user@example.com'),
             'id-1',
             null,
             null
@@ -93,7 +93,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
             ->andReturnNull();
         $this->recorder->shouldReceive('recordEmail')->once()->with(
             'cc@example.com',
-            m::on(fn($c) => !isset($c['redirectedTo'])),
+            m::on(fn(array $c) => !isset($c['redirectedTo'])),
             'id-2',
             null,
             null
@@ -108,7 +108,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         $email->addTo('second@example.com');
 
         $this->notifyClient->shouldReceive('sendEmail')->twice()->andReturnUsing(
-            function ($to) {
+            function (string $to) {
                 if ($to === 'user@example.com') {
                     throw new NotifyException('bad address', 400);
                 }
@@ -154,7 +154,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
 
         $this->notifyClient->shouldReceive('sendEmail')
             ->once()
-            ->withArgs(function ($to, $templateId, $personalisation, $ref, $replyToId) {
+            ->withArgs(function ($to, $templateId, array $personalisation, $ref, $replyToId) {
                 $this->assertSame('user@example.com', $to);
                 $this->assertSame(self::EN_TEMPLATE_ID, $templateId);
                 $this->assertSame('Subj', $personalisation['subject']);
@@ -267,7 +267,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         $recipients = [];
         $this->notifyClient->shouldReceive('sendEmail')
             ->times(4)
-            ->andReturnUsing(function ($to) use (&$recipients) {
+            ->andReturnUsing(function (string $to) use (&$recipients) {
                 $recipients[] = $to;
                 return ['id' => 'x'];
             });

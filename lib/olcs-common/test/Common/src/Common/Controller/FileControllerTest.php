@@ -10,6 +10,8 @@ use Dvsa\Olcs\Transfer\Query as TransferQry;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Laminas\Mvc\Controller\Plugin;
+use Dvsa\Olcs\Transfer\Query\Document\DownloadGuide;
+use Dvsa\Olcs\Transfer\Query\Document\Download;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Controller\FileController::class)]
 final class FileControllerTest extends TestCase
@@ -53,7 +55,7 @@ final class FileControllerTest extends TestCase
             ->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\Download::class))
             ->andReturnUsing(
-                static function ($arg) use ($id, $mockResp) {
+                static function (Download $arg) use ($id, $mockResp) {
                     static::assertInstanceOf(TransferQry\Document\Download ::class, $arg);
                     /** @var TransferQry\Document\Download $arg */
                     static::assertSame($id, $arg->getIdentifier());
@@ -96,7 +98,7 @@ final class FileControllerTest extends TestCase
             ->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\DownloadGuide::class))
             ->andReturnUsing(
-                static function ($arg) use ($identifier, $mockResp) {
+                static function (DownloadGuide $arg) use ($identifier, $mockResp) {
                     static::assertInstanceOf(TransferQry\Document\DownloadGuide::class, $arg);
                     /** @var TransferQry\Document\DownloadGuide $arg */
                     static::assertSame($identifier, $arg->getIdentifier());

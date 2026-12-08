@@ -67,7 +67,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     {
         return $this->commandSender->shouldReceive('send')
             ->once()
-            ->with(m::on(fn($command) => $command instanceof UpdateDeliveryStatus
+            ->with(m::on(fn(UpdateDeliveryStatus $command) => $command instanceof UpdateDeliveryStatus
                 && $command->getToken() === self::TOKEN
                 && $command->getId() === '740e5834-3a29-46b4-9a6f-16142fde533a'
                 && $command->getStatus() === 'delivered'

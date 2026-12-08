@@ -114,7 +114,7 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
             ->shouldReceive('render')
             ->once()
             ->withArgs(
-                function ($view, $title) {
+                function (ViewModel $view, $title) {
                     $this->assertInstanceOf(ViewModel::class, $view);
                     $this->assertSame('Enable messaging', $title);
                     return true;
@@ -169,7 +169,7 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
         $mockHandleQuery->shouldReceive('__invoke')
                         ->once()
                         ->withArgs(
-                            function ($licence) {
+                            function (Licence $licence) {
                                 $this->assertInstanceOf(Licence::class, $licence);
                                 $this->assertEquals(7, $licence->getId());
 
@@ -210,7 +210,7 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
             ->shouldReceive('__invoke')
             ->once()
             ->withArgs(
-                function ($command) {
+                function (Enable $command) {
                     $this->assertInstanceOf(Enable::class, $command);
                     $this->assertSame(7, $command->getOrganisation());
 

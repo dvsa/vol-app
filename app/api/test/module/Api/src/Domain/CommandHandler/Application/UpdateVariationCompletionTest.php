@@ -1052,7 +1052,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->injectEntities($application);
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicles) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (ApplicationEntity $arg1, UpdateOperatingCentresCmd $arg2, array $arg3) use ($expectedVehicles) {
             $this->assertInstanceOf(UpdateOperatingCentres::class, $arg2);
             $this->assertSame($expectedVehicles, $arg2->getTotAuthHgvVehicles());
             return true;
@@ -1086,7 +1086,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->injectEntities($application, ...$application->getOperatingCentres());
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicleConstraints) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (ApplicationEntity $arg1, UpdateOperatingCentresCmd $arg2, array $arg3) use ($expectedVehicleConstraints) {
             $this->assertIsArray($arg3);
             foreach ($expectedVehicleConstraints as $key => $expectedTotal) {
                 $this->assertSame(
@@ -1116,7 +1116,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->injectEntities($application);
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicles) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (ApplicationEntity $arg1, UpdateOperatingCentresCmd $arg2, array $arg3) use ($expectedVehicles) {
             $this->assertInstanceOf(UpdateOperatingCentres::class, $arg2);
             $this->assertSame($expectedVehicles, $arg2->getTotAuthHgvVehicles());
             return true;
@@ -1150,7 +1150,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->injectEntities($application, ...$application->getOperatingCentres());
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicleConstraints) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (ApplicationEntity $arg1, UpdateOperatingCentresCmd $arg2, array $arg3) use ($expectedVehicleConstraints) {
             $this->assertIsArray($arg3);
             foreach ($expectedVehicleConstraints as $key => $expectedTotal) {
                 $this->assertSame(

@@ -25,6 +25,7 @@ use Olcs\Listener\RouteParam\Licence;
 use Olcs\Listener\RouteParams;
 use Olcs\Service\Marker\MarkerService;
 use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Dvsa\Olcs\Transfer\Query\Messaging\Messages\UnreadCountByLicenceAndRoles;
 
 final class LicenceTest extends TestCase
 {
@@ -49,7 +50,7 @@ final class LicenceTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'licence',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onLicence';
                 }),
@@ -84,7 +85,7 @@ final class LicenceTest extends TestCase
             ->with(m::type(\Dvsa\Olcs\Transfer\Query\Licence\Licence::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($licenceId) {
+                function (\Dvsa\Olcs\Transfer\Query\Licence\Licence $dto) use ($licenceId) {
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Licence\Licence::class, $dto);
                     $this->assertSame(['id' => $licenceId], $dto->getArrayCopy());
                     return 'QUERY';
@@ -137,7 +138,7 @@ final class LicenceTest extends TestCase
             );
 
             $mockAnnotationBuilder->shouldReceive('createQuery')->with(m::type(IsEnabled::class))->once()->andReturnUsing(
-                function ($dto) use ($licenceId) {
+                function (IsEnabled $dto) use ($licenceId) {
                     $this->assertInstanceOf(IsEnabled::class, $dto);
                     $this->assertSame(['ids' => [FeatureToggle::MESSAGING]], $dto->getArrayCopy());
                     return 'FT_QUERY';
@@ -938,7 +939,7 @@ final class LicenceTest extends TestCase
             ->with(m::type(\Dvsa\Olcs\Transfer\Query\Messaging\Messages\UnreadCountByLicenceAndRoles::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($licenceId) {
+                function (UnreadCountByLicenceAndRoles $dto) use ($licenceId) {
                     $this->assertSame([
                         'licence' => $licenceId,
                         'roles' => [

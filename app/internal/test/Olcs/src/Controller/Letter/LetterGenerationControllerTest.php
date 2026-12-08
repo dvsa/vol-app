@@ -26,6 +26,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\Letter\LetterGenerationController as Sut;
 use Olcs\Mvc\Controller\Plugin\Placeholder;
 use Olcs\Mvc\Controller\Plugin\ViewBuilder;
+use Dvsa\Olcs\Transfer\Command\Letter\LetterInstance\Generate;
 
 /**
  * Covers the radio "pick one" letter-choice validation (VOL-7282/VOL-7303).
@@ -381,7 +382,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $sut = $this->bareSut();
 
         $sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
-            ->with(m::on(fn($query) => $query instanceof GenerationContext && $query->getLicence() === 7))
+            ->with(m::on(fn(GenerationContext $query) => $query instanceof GenerationContext && $query->getLicence() === 7))
             ->once()
             ->andReturn($this->okResponse(['goodsOrPsv' => 'lcat_psv', 'isNi' => false]));
         $sut->shouldReceive('buildAccordionData')->with('lcat_psv')->once()->andReturn([]);
@@ -496,7 +497,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $sut->expects('fetchTemplateById')->with(5)->andReturn(['letterType' => ['id' => 7]]);
         $sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->with(m::on(
-                static fn($query): bool => $query instanceof PreviouslySent
+                static fn(PreviouslySent $query): bool => $query instanceof PreviouslySent
                     && $query->getLetterType() === 7
                     && $query->getApplication() === 8
                     && $query->getLicence() === null
@@ -724,7 +725,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
 
         $command = null;
         $sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->once()->andReturnUsing(
-            function ($sent) use (&$command, $refused) {
+            function (Generate $sent) use (&$command, $refused) {
                 $command = $sent;
 
                 return $refused;
@@ -1098,7 +1099,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     {
         $sut = $this->bareSut();
         $sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
-            ->with(m::on(fn($cmd) => $cmd instanceof UpdateIssues
+            ->with(m::on(fn(UpdateIssues $cmd) => $cmd instanceof UpdateIssues
                 && $cmd->getId() === 55
                 && $cmd->getSelectedIssues() === [21, 20]
                 && $cmd->getConfirmLoss() === true))
@@ -1116,7 +1117,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     {
         $sut = $this->bareSut();
         $sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
-            ->with(m::on(fn($cmd) => $cmd->getSelectedIssues() === [] && !$cmd->getConfirmLoss()))
+            ->with(m::on(fn(UpdateIssues $cmd) => $cmd->getSelectedIssues() === [] && !$cmd->getConfirmLoss()))
             ->once()
             ->andReturn($this->okResponse(['flags' => [], 'messages' => []]));
         $sut->expects('fetchLetterInstanceById')->with(55)->andReturn([]);
@@ -1277,7 +1278,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     {
         $sut = $this->bareSut();
         $sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
-            ->with(m::on(fn($cmd) => $cmd instanceof UpdateIssueContent && $cmd->getEditedHeading() === 'Vehicle storage'))
+            ->with(m::on(fn(UpdateIssueContent $cmd) => $cmd instanceof UpdateIssueContent && $cmd->getEditedHeading() === 'Vehicle storage'))
             ->once()
             ->andReturn($this->okResponse(['messages' => ['Saved']]));
 
@@ -1292,7 +1293,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     {
         $sut = $this->bareSut();
         $sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
-            ->with(m::on(fn($cmd) => $cmd instanceof UpdateIssueContent && $cmd->getEditedHeading() === null))
+            ->with(m::on(fn(UpdateIssueContent $cmd) => $cmd instanceof UpdateIssueContent && $cmd->getEditedHeading() === null))
             ->once()
             ->andReturn($this->okResponse(['messages' => ['Saved']]));
 
@@ -1303,7 +1304,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     {
         $sut = $this->bareSut();
         $sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
-            ->with(m::on(fn($cmd) => $cmd instanceof CreateCustom && (int) $cmd->getLetterInstanceIssue() === 10))
+            ->with(m::on(fn(CreateCustom $cmd) => $cmd instanceof CreateCustom && (int) $cmd->getLetterInstanceIssue() === 10))
             ->once()
             ->andReturn($this->okResponse(['id' => ['letterInstanceTodo' => 99], 'messages' => []]));
 
@@ -1317,7 +1318,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     {
         $sut = $this->bareSut();
         $sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
-            ->with(m::on(fn($cmd) => $cmd instanceof DeleteCustom && (int) $cmd->getId() === 99))
+            ->with(m::on(fn(DeleteCustom $cmd) => $cmd instanceof DeleteCustom && (int) $cmd->getId() === 99))
             ->once()
             ->andReturn($this->okResponse(['messages' => []]));
 

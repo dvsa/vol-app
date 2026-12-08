@@ -729,7 +729,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         ]);
 
         // Expect
-        $this->applicationRepository()->expects('save')->withArgs(function ($application) {
+        $this->applicationRepository()->expects('save')->withArgs(function (Application $application) {
             $this->assertInstanceOf(Application::class, $application);
             return true;
         })->andReturnNull();
@@ -994,7 +994,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create([static::ID_COMMAND_PROPERTY => $variation->getId()]);
 
         // Expect
-        $this->updateHelper()->expects('validatePsv')->withArgs(function ($arg1, $arg2) use ($variation, $command) {
+        $this->updateHelper()->expects('validatePsv')->withArgs(function (Application $arg1, Cmd $arg2) use ($variation, $command) {
             $this->assertSame($arg1, $variation);
             $this->assertSame($arg2, $command);
             return true;
@@ -1019,7 +1019,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         ]);
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($variation, $command) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (Application $arg1, Cmd $arg2, array $arg3) use ($variation, $command) {
             $this->assertSame($arg1, $variation);
             $this->assertSame($arg2, $command);
             $this->assertIsArray($arg3);
@@ -1043,7 +1043,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create([static::ID_COMMAND_PROPERTY => $variation->getId()]);
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicleConstraints, $operatingCentresVehicleCapacities) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (Application $arg1, Cmd $arg2, array $arg3) use ($expectedVehicleConstraints, $operatingCentresVehicleCapacities) {
             $this->assertIsArray($arg3);
             foreach ($expectedVehicleConstraints as $key => $expectedTotal) {
                 $this->assertSame(
@@ -1074,7 +1074,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         ]);
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthLgvVehicles')->withArgs(function ($arg1, $arg2) use ($variation, $command) {
+        $this->updateHelper()->expects('validateTotalAuthLgvVehicles')->withArgs(function (Application $arg1, Cmd $arg2) use ($variation, $command) {
             $this->assertSame($arg1, $variation);
             $this->assertSame($arg2, $command);
             return true;

@@ -50,7 +50,7 @@ final class TransportManagerMainReviewServiceTest extends MockeryTestCase
 
         $this->mockTranslator->shouldReceive('translate')->with('tm-review-main-no-files')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
         $this->assertSame($expected, $this->sut->getConfig($tma));

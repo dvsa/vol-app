@@ -302,7 +302,7 @@ final class FinancialEvidenceTest extends TestCase
                 ->with(
                     m::on(static fn(string $token): bool => strlen($token) === 16),
                     m::type(Application::class),
-                    m::on(static fn($document): bool => (int)$document->getId() === $documentId)
+                    m::on(static fn(Document $document): bool => (int)$document->getId() === $documentId)
                 )
                 ->andReturn($analysis);
         }

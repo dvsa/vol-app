@@ -50,7 +50,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $captured = null;
         $entity->shouldReceive('setHeaderLeftContent')
             ->once()
-            ->andReturnUsing(function ($content) use (&$captured) {
+            ->andReturnUsing(function (array $content) use (&$captured) {
                 $captured = $content;
             });
 

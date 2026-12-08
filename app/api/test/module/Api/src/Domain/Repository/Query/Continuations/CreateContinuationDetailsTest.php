@@ -59,7 +59,7 @@ final class CreateContinuationDetailsTest extends BaseAbstractDbQueryTestCase
         $this->connection->shouldReceive('quote')
             ->times(8)
             ->andReturnUsing(
-                function ($arg) {
+                function (string $arg) {
                     $quoted = [
                         0 => "'0'",
                         1 => "'1'",
@@ -88,7 +88,7 @@ final class CreateContinuationDetailsTest extends BaseAbstractDbQueryTestCase
         $this->connection->shouldReceive('quote')
             ->times(4)
             ->andReturnUsing(
-                function ($arg) {
+                function (string $arg) {
                     $quoted = [
                         0 => "'0'",
                         1 => "'1'",

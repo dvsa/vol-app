@@ -817,7 +817,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         $section->expects('explainVariantForContext')
             ->with(m::on(
                 // Verify the context was built correctly from application and licence
-                fn($context) => $context['goodsOrPsv'] === 'lcat_gv'
+                fn(array $context) => $context['goodsOrPsv'] === 'lcat_gv'
                 && $context['isVariation'] === true
                 && $context['isNi'] === true
                 && $context['selectedChoiceIds'] === [10, 20]
@@ -1023,7 +1023,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
                 // When no application, goodsOrPsv comes from licence
                 // isVariation is null (no application)
                 // isNi comes from licence
-                fn($context) => $context['goodsOrPsv'] === 'lcat_psv'
+                fn(array $context) => $context['goodsOrPsv'] === 'lcat_psv'
                 && $context['isVariation'] === null
                 && $context['isNi'] === true
                 && $context['selectedChoiceIds'] === []
@@ -1195,7 +1195,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         // A dropped choice must not steer section variants either
         $section = m::mock(LetterSectionEntity::class)->makePartial();
         $section->shouldReceive('explainVariantForContext')
-            ->with(m::on(fn($context) => $context['selectedChoiceIds'] === [2]))
+            ->with(m::on(fn(array $context) => $context['selectedChoiceIds'] === [2]))
             ->once()
             ->andReturn($this->variantResolution(null));
 

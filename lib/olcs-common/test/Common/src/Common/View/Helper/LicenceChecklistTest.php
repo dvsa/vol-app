@@ -32,7 +32,7 @@ final class LicenceChecklistTest extends MockeryTestCase
         $this->translator
             ->shouldReceive('__invoke')
             ->andReturnUsing(
-                static fn($arg) => $arg . '_translated'
+                static fn(string $arg) => $arg . '_translated'
             );
 
         $this->assertEquals($this->sut->__invoke($type, $data), $expected);

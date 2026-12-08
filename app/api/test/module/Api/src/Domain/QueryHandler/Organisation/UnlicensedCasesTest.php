@@ -23,6 +23,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Doctrine\Common\Collections\ArrayCollection;
+use Dvsa\Olcs\Transfer\Query\Cases\ByLicence;
 
 /**
  * Unlicensed Cases Test
@@ -79,7 +80,7 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
         $this->repoMap['Cases']->shouldReceive('fetchList')
             ->with(
                 m::on(
-                    function ($query) use ($licenceId) {
+                    function (ByLicence $query) use ($licenceId) {
                         $this->assertSame($licenceId, $query->getLicence());
                         $this->assertSame(1, $query->getPage());
                         $this->assertSame(10, $query->getLimit());

@@ -90,7 +90,7 @@ final class VenueTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($expectedTrafficArea) {
+                function (Qry $dto) use ($expectedTrafficArea) {
                     $this->assertSame($expectedTrafficArea, $dto->getTrafficArea());
                     return $this->query;
                 }

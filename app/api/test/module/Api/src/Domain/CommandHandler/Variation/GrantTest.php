@@ -118,7 +118,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($newLicenceVehicles)
             ->once()
             ->shouldReceive('setGrantAuthority')
-            ->with(m::on(fn($refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
+            ->with(m::on(fn(RefData $refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
             ->once()
             ->andReturnNull()
             ->getMock();
@@ -191,7 +191,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($newLicenceVehicles)
             ->once()
             ->shouldReceive('setGrantAuthority')
-            ->with(m::on(fn($refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
+            ->with(m::on(fn(RefData $refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
             ->once()
             ->andReturnNull()
             ->getMock();

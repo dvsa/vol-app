@@ -799,7 +799,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Transaction']
             ->expects('save')
             ->andReturnUsing(
-                function ($transaction) use (&$savedTransaction, $transactionId) {
+                function (PaymentEntity $transaction) use (&$savedTransaction, $transactionId) {
                     $savedTransaction = $transaction;
                     $savedTransaction->setId($transactionId);
                     $feeTransactionId = 200;
@@ -938,7 +938,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Transaction']
             ->expects('save')
             ->andReturnUsing(
-                function ($transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
+                function (PaymentEntity $transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
                     $savedTransaction = $transaction;
                     $savedTransaction->setId($transactionId);
                     $savedTransaction->getFeeTransactions()->forAll(
@@ -1070,7 +1070,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Transaction']
             ->expects('save')
             ->andReturnUsing(
-                function ($transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
+                function (PaymentEntity $transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
                     $savedTransaction = $transaction;
                     $savedTransaction->setId($transactionId);
                     $savedTransaction->getFeeTransactions()->forAll(
@@ -1430,7 +1430,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Transaction']
             ->expects('save')
             ->andReturnUsing(
-                function ($transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
+                function (PaymentEntity $transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
                     $savedTransaction = $transaction;
                     $savedTransaction->setId($transactionId);
                     $savedTransaction->getFeeTransactions()->forAll(

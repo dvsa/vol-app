@@ -381,7 +381,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PhoneContact']->shouldReceive('save')
             ->once()
-            ->with(m::on(function ($pc) {
+            ->with(m::on(function (PhoneContactEntity $pc) {
                 return $pc instanceof PhoneContactEntity
                     && $pc->getPhoneContactType()->getId() === PhoneContactEntity::TYPE_SMS
                     && $pc->getPhoneNumber() === '+447700900123';

@@ -39,7 +39,7 @@ final class ApplicationTest extends MockeryTestCase
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
-            function ($dto) use ($id) {
+            function (\Dvsa\Olcs\Transfer\Query\Application\Application $dto) use ($id) {
                 $this->assertSame($id, $dto->getId());
                 return 'QUERY';
             }
@@ -69,7 +69,7 @@ final class ApplicationTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'application',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onApplication';
                 }),
@@ -730,7 +730,7 @@ final class ApplicationTest extends MockeryTestCase
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
-            function ($dto) use ($applicationId) {
+            function (\Dvsa\Olcs\Transfer\Query\Application\Application $dto) use ($applicationId) {
                 $this->assertSame($applicationId, $dto->getId());
                 return 'QUERY';
             }

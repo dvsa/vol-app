@@ -61,7 +61,7 @@ final class OrganisationTest extends MockeryTestCase
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->shouldReceive('get')->times(5)
             ->andReturnUsing(
-                function ($class) {
+                function (string $class) {
                     $map = [
                         'TransferAnnotationBuilder' => $this->mockAnnotationBldr,
                         'QueryService' => $this->mockQuerySrv,
@@ -100,7 +100,7 @@ final class OrganisationTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'organisation',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onOrganisation';
                 }),

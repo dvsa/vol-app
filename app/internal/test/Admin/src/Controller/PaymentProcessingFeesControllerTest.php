@@ -91,7 +91,7 @@ final class PaymentProcessingFeesControllerTest extends MockeryTestCase
 
         $this->handleCommand
             ->expects('__invoke')
-            ->with(m::on(static fn ($command): bool => $command instanceof CreateFee
+            ->with(m::on(static fn (CreateFee $command): bool => $command instanceof CreateFee
                 && $command->getFeeType() === 40008
                 && $command->getAmount() === '25.00'
                 && $command->getInvoicedDate() === '2026-11-17'))

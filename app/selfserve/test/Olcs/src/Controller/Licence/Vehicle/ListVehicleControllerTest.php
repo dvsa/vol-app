@@ -768,7 +768,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         // Define Expectations
         $this->commandHandlerMock
             ->shouldReceive('__invoke')
-            ->withArgs(fn($command) => $command instanceof UpdateVehicles && $command->getShareInfo() === $expected)
+            ->withArgs(fn(UpdateVehicles $command) => $command instanceof UpdateVehicles && $command->getShareInfo() === $expected)
             ->once()
             ->andReturn(null);
 
@@ -854,7 +854,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
     {
         $instance = m::mock(HandleQuery::class);
         $this->queryHandlerMock->shouldReceive('__invoke')->andReturn($this->setUpQueryResponse())->byDefault();
-        $this->queryHandlerMock->shouldReceive('__invoke')->with(IsInstanceOf::anInstanceOf(Licence::class))->andReturnUsing(function ($query) {
+        $this->queryHandlerMock->shouldReceive('__invoke')->with(IsInstanceOf::anInstanceOf(Licence::class))->andReturnUsing(function (Licence $query) {
             $licenceData = $this->setUpDefaultLicenceData();
             $licenceData['id'] = $query->getId();
             return $this->setUpQueryResponse($licenceData);
@@ -917,11 +917,11 @@ final class ListVehicleControllerTest extends MockeryTestCase
     private function setUpTranslator(): void
     {
         $this->translatorMock->shouldReceive('translate')
-            ->with('licence.vehicle.table.search.title.empty')->andReturnUsing(fn($val) => $val)->byDefault();
-        $this->translatorMock->shouldReceive('translateReplace')->andReturnUsing(fn($message, $params) => $message . ':' . json_encode($params))->byDefault();
+            ->with('licence.vehicle.table.search.title.empty')->andReturnUsing(fn(string $val) => $val)->byDefault();
+        $this->translatorMock->shouldReceive('translateReplace')->andReturnUsing(fn(string $message, array $params) => $message . ':' . json_encode($params))->byDefault();
 
         $baseTranslator = m::mock(TranslatorInterface::class);
-        $baseTranslator->shouldReceive('translate')->andReturnUsing(fn($val) => $val)->byDefault();
+        $baseTranslator->shouldReceive('translate')->andReturnUsing(fn(string $val) => $val)->byDefault();
         $this->translatorMock->shouldReceive('getTranslator')->withNoArgs()->andReturn($baseTranslator)->byDefault();
     }
 

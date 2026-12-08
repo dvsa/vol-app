@@ -64,7 +64,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
                 m::mock()->expects('getResult')->withNoArgs()->andReturn($applicationData)->getMock()
             )
             ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')->once()->andReturnUsing(
-                function ($view) use ($isNi) {
+                function (ViewModel $view) use ($isNi) {
                     $this->assertSame(
                         [
                             'justPaid' => true,
@@ -135,7 +135,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
                 m::mock()->expects('getResult')->withNoArgs()->andReturn($applicationData)->getMock()
             )
             ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')->once()->andReturnUsing(
-                function ($view) use ($expected) {
+                function (ViewModel $view) use ($expected) {
                     $this->assertSame($expected, $view->getVariable('importantText'));
                     return 'RENDERED';
                 }
@@ -192,7 +192,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
 
         $sut->shouldAllowMockingMethod('render')->shouldReceive('render')
             ->once()
-            ->andReturnUsing(function ($view) use ($params) {
+            ->andReturnUsing(function (ViewModel $view) use ($params) {
                 $this->assertInstanceOf(ViewModel::class, $view);
                 $this->assertSame('pages/auto-grant-success', $view->getTemplate());
 

@@ -35,7 +35,7 @@ final class RefDataTest extends MockeryTestCase
         $this->translator
             ->shouldReceive('translate')
             ->andReturnUsing(
-                static fn($text) => '_TRNSLT_' . $text
+                static fn(string $text) => '_TRNSLT_' . $text
             );
 
         $col = [

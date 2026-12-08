@@ -9,6 +9,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Scanning\Controller\DocumentController;
 use Laminas\Http\Request;
+use Dvsa\Olcs\Transfer\Command\Scan\CreateDocument;
 
 /**
  * Document controller test
@@ -186,7 +187,7 @@ final class DocumentControllerTest extends MockeryTestCase
         $this->sut->shouldNotReceive('logError');
 
         $this->mockCommandHandlerManager->shouldReceive('handleCommand')->once()->andReturnUsing(
-            function ($dto) {
+            function (CreateDocument $dto) {
                 /** @var \Dvsa\Olcs\Transfer\Command\Scan\CreateDocument $dto */
                 $this->assertSame(12, $dto->getScanId());
                 $this->assertSame('VEVTVDE=', $dto->getContent());

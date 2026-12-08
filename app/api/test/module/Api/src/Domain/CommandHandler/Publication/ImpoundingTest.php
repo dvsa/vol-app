@@ -471,7 +471,7 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchSingleUnpublished')
-            ->with(m::on(fn($query) => $query instanceof UnpublishedImpoundingQry
+            ->with(m::on(fn(UnpublishedImpoundingQry $query) => $query instanceof UnpublishedImpoundingQry
                 && $query->getPublicationSection() === PublicationSectionEntity::DECISION_SECTION))->times(5)
             ->andReturn($publicationLinkMock);
 
@@ -487,7 +487,7 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
             ->with(
                 'ImpoundingLicenceDecisionPublication',
                 m::type(PublicationLinkEntity::class),
-                m::on(fn($data) => isset($data['outcome']) && $data['outcome'] === 'Withdrawn')
+                m::on(fn(array $data) => isset($data['outcome']) && $data['outcome'] === 'Withdrawn')
             )
             ->andReturn($publicationMock);
 

@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Cases as CasesRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\ByApplication as Qry;
 use Mockery as m;
+use Dvsa\Olcs\Transfer\Query\Cases\ByLicence;
 
 /**
  * ByApplication Test
@@ -62,7 +63,7 @@ final class ByApplicationTest extends QueryHandlerTestCase
 
         $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($dto) use ($mockResult, $query, $applicationId) {
+                function (ByLicence $dto) use ($mockResult, $query, $applicationId) {
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Cases\ByLicence::class, $dto);
                     $data = $dto->getArrayCopy();
 

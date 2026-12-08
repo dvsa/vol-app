@@ -449,7 +449,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
 
         $captured = null;
         $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')
-            ->with(m::type(\Dvsa\Olcs\Email\Data\Message::class), 'inspection-request', m::on(function ($vars) use (&$captured) {
+            ->with(m::type(\Dvsa\Olcs\Email\Data\Message::class), 'inspection-request', m::on(function (array $vars) use (&$captured) {
                 $captured = $vars['contactPhoneNumbers'];
                 return true;
             }), 'blank')

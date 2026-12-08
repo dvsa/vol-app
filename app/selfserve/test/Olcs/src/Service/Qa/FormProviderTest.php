@@ -98,7 +98,7 @@ final class FormProviderTest extends MockeryTestCase
             ->andReturnNull();
 
         $this->laminasFormFactory->shouldReceive('create')
-            ->with(m::on(fn($arg) => $arg instanceof ArrayObject &&
+            ->with(m::on(fn(ArrayObject $arg) => $arg instanceof ArrayObject &&
                 isset($arg['attribute1']) &&
                 isset($arg['attribute2']) &&
                 $arg['attribute1'] === 'value1' &&

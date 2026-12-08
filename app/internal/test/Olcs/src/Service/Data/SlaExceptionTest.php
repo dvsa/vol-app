@@ -61,7 +61,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
         $this->transferAnnotationBuilder->shouldReceive('createQuery')
             ->with(m::type(Qry::class))
             ->once()
-            ->andReturnUsing(function ($dto) {
+            ->andReturnUsing(function (Qry $dto) {
                 $this->assertSame('slaDescription', $dto->getSort());
                 $this->assertSame('ASC', $dto->getOrder());
                 return $this->query;

@@ -42,7 +42,7 @@ final class NamingServiceTest extends MockeryTestCase
 
         $sm->expects('setService')
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
+                function (string $alias, array $service) use ($sm) {
                     $sm->expects('get')->with($alias)->andReturn($service);
                     return $sm;
                 }
@@ -64,7 +64,7 @@ final class NamingServiceTest extends MockeryTestCase
 
         $sm->expects('setService')->with('config', [])
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
+                function (string $alias, array $service) use ($sm) {
                     $sm->expects('get')->with($alias)->andReturn($service);
                     return $sm;
                 }

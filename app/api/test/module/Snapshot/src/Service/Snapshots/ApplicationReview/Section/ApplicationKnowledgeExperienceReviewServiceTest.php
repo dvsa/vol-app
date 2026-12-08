@@ -199,7 +199,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
         $this->qhManager
             ->expects('handleQuery')
             ->with(m::on(
-                fn($query): bool => $query instanceof KnowledgeExperience && $query->getId() === 123
+                fn(KnowledgeExperience $query): bool => $query instanceof KnowledgeExperience && $query->getId() === 123
             ))
             ->andReturn($result);
     }

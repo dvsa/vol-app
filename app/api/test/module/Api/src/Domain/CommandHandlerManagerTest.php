@@ -111,7 +111,7 @@ final class CommandHandlerManagerTest extends MockeryTestCase
             ->andReturnNull();
         $logger->shouldReceive('debug')->once()->with(
             'DTO Failed validation',
-            m::on(fn($context) => !str_contains(json_encode($context), 'secret') && str_contains(json_encode($context), 'OMITTED'))
+            m::on(fn(array $context) => !str_contains(json_encode($context), 'secret') && str_contains(json_encode($context), 'OMITTED'))
         )->andReturnNull();
         Logger::setLogger($logger);
 

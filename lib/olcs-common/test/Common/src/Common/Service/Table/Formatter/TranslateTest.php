@@ -37,7 +37,7 @@ final class TranslateTest extends \PHPUnit\Framework\TestCase
     {
         $this->translator->shouldReceive('translate')
             ->andReturnUsing(
-                static fn($string) => strtoupper((string) $string)
+                static fn(string $string) => strtoupper((string) $string)
             );
 
         $this->dataHelper->shouldReceive('fetchNestedData')->andReturn($expected);

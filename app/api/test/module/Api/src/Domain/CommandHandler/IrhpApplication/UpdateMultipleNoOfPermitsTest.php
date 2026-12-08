@@ -143,7 +143,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         );
 
         $this->sut->expects('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
                 $this->assertSame($irhpApplicationId, $query->getId());
 
@@ -271,7 +271,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->andReturn(false);
 
         $this->sut->expects('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
                 $this->assertSame($irhpApplicationId, $query->getId());
 
@@ -359,7 +359,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpApplication);
 
         $this->sut->expects('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
                 $this->assertSame($irhpApplicationId, $query->getId());
 
@@ -465,7 +465,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->never();
 
         $this->sut->expects('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
                 $this->assertSame($irhpApplicationId, $query->getId());
 
@@ -571,7 +571,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->never();
 
         $this->sut->expects('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
                 $this->assertSame($irhpApplicationId, $query->getId());
 

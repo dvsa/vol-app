@@ -54,7 +54,7 @@ final class TransportManagerApplicationStatusTest extends MockeryTestCase
             ->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->once()
             ->andReturnUsing(
-                static fn($desciption) => '_TRANSL_' . $desciption
+                static fn(string $desciption) => '_TRANSL_' . $desciption
             );
 
         $this->assertSame('<strong class="govuk-tag govuk-tag--' . $expectedClass . '">_TRANSL_' . $status . '</strong>', $this->sut->__invoke($status, $status));

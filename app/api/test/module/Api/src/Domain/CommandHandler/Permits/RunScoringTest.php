@@ -292,7 +292,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('handleQuery')
             ->once()
-            ->andReturnUsing(function ($command) use ($stockId) {
+            ->andReturnUsing(function (CheckRunScoringPrerequisites $command) use ($stockId) {
                 $this->assertInstanceOf(CheckRunScoringPrerequisites::class, $command);
                 $this->assertSame($stockId, $command->getId());
 

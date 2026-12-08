@@ -61,7 +61,7 @@ final class FormFileUploadListTest extends MockeryTestCase
         $mockView
             ->shouldReceive('plugin')->with('readonlyformitem')->times(4)->andReturn($mockFormItem)
             ->getMock()->shouldAllowMockingMethod('translate')->shouldReceive('translate')->with('common.file-upload.table.col.FileName')->once()->andReturnUsing(
-                static fn($arg) => '_TRANSL_' . $arg
+                static fn(string $arg) => '_TRANSL_' . $arg
             );
 
         $sut = new FormFileUploadList();

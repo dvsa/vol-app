@@ -48,7 +48,7 @@ final class ApplicationSafetyReviewServiceTest extends MockeryTestCase
     {
         $this->mockTranslator->shouldReceive('translate')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
         $this->assertSame($expected, $this->sut->getConfigFromData($data));

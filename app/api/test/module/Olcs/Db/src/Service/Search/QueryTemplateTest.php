@@ -28,7 +28,7 @@ final class QueryTemplateTest extends m\Adapter\Phpunit\MockeryTestCase
         if ($searchTypes === true) {
             $transportManagerLicenceStatus = m::mock(TransportManagerLicenceStatus::class);
             $transportManagerLicenceStatus->shouldReceive('applySearch')->once()->andReturnUsing(
-                function (&$params) {
+                function (array &$params) {
                     $params['apple'] = 'banana';
                 }
             );

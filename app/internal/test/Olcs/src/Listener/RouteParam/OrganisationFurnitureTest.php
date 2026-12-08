@@ -45,7 +45,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'organisation',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onOrganisation';
                 }),
@@ -101,7 +101,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                 m::mock()->shouldReceive('set')->once()
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
-                        function ($view) {
+                        function (ViewModel $view) {
                             $this->assertSame('sections/operator/partials/right', $view->getTemplate());
                         }
                     )
@@ -186,7 +186,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                 m::mock()->shouldReceive('set')->once()
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
-                        function ($view) {
+                        function (ViewModel $view) {
                             $this->assertSame('sections/operator/partials/right', $view->getTemplate());
                         }
                     )

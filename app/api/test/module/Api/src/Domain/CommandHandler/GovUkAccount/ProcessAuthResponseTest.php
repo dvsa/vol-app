@@ -295,7 +295,7 @@ final class ProcessAuthResponseTest extends AbstractCommandHandlerTestCase
         string $jwt
     ): void {
         $this->repoMap['DigitalSignature']->expects('save')->andReturnUsing(
-            function ($digitalSignature) use ($digitalSignatureId, $firstName, $familyName, $birthDate, $jwt) {
+            function (DigitalSignature $digitalSignature) use ($digitalSignatureId, $firstName, $familyName, $birthDate, $jwt) {
                 $this->assertInstanceOf(DigitalSignature::class, $digitalSignature);
 
                 $expectedAttributes = [

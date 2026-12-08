@@ -53,7 +53,7 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
 
         $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($dto) use ($response) {
+                function (ApplicationOperatingCentre $dto) use ($response) {
 
                     $this->assertInstanceOf(ApplicationOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();
@@ -80,7 +80,7 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
 
         $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($dto) use ($response) {
+                function (ApplicationOperatingCentre $dto) use ($response) {
 
                     $this->assertInstanceOf(ApplicationOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();
@@ -106,7 +106,7 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
 
         $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($dto) use ($response) {
+                function (LicenceOperatingCentre $dto) use ($response) {
 
                     $this->assertInstanceOf(LicenceOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();

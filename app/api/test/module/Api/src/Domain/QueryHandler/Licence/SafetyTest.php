@@ -35,11 +35,11 @@ final class SafetyTest extends QueryHandlerTestCase
 
         $this->repoMap['Licence']->expects('getCategoryReference')->with(9)
             ->andReturnUsing(
-                fn($category) => $category
+                fn(int $category) => $category
             )
             ->shouldReceive('getSubCategoryReference')->with(190)->once()
             ->andReturnUsing(
-                fn($category) => $category
+                fn(int $category) => $category
             );
 
         parent::setUp();

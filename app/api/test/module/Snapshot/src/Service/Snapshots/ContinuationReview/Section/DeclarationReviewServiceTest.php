@@ -42,7 +42,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->continuationDetail->setLicence($mockLicence);
 
         $mockTranslator = m::mock(TranslatorInterface::class)->shouldReceive('translate')->andReturnUsing(
-            function ($message) {
+            function (string $message) {
                 if (
                     $message == 'markup-continuation-declaration-goods-gb' ||
                     $message == 'markup-continuation-declaration-goods-ni'

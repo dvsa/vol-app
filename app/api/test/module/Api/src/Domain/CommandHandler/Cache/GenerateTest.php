@@ -41,7 +41,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
 
         $this->sut->expects('handleQuery')
             ->with(m::type(ById::class))
-            ->andReturnUsing(function ($query) use ($cacheId, $uniqueId) {
+            ->andReturnUsing(function (ById $query) use ($cacheId, $uniqueId) {
                 $this->assertSame($cacheId, $query->getId());
                 $this->assertSame($uniqueId, $query->getUniqueId());
                 $this->assertTrue($query->getShouldRegen());

@@ -84,7 +84,7 @@ final class GeneratorTest extends MockeryTestCase
             ->once()
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
-                fn($view) => $view
+                fn(ViewModel $view) => $view
             );
 
         /** @var ViewModel $result */

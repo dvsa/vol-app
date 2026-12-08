@@ -50,7 +50,7 @@ final class TransactionTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULTS']);
 
         $this->em->shouldReceive('getReference')->twice()->andReturnUsing(
-            function ($class, $id) {
+            function (string $class, string $id) {
                 $reference = m::mock(RefData::class);
                 $reference->expects('getId')->withNoArgs()->andReturn($id);
 

@@ -148,7 +148,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('upload')
             ->once()
             ->andReturnUsing(
-                function ($fileName, DsFile $file) {
+                function (string $fileName, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
                     $this->assertSame(self::BODY, $file->getContent());
 

@@ -66,7 +66,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->with(m::type(LicenceQry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (LicenceQry $dto) use ($params) {
                     $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
@@ -136,7 +136,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->with(m::type(OcQry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (OcQry $dto) use ($params) {
                     $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }

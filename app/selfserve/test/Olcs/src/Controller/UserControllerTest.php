@@ -80,7 +80,7 @@ final class UserControllerTest extends MockeryTestCase
         $this->mockForm->shouldReceive('get')->with('permission')->andReturnSelf();
 
         $mockTranslationHelper->shouldReceive('translate')->with('name-change.locked.guidance.message')->andReturnUsing(
-            fn($arg) => $arg . "_translated"
+            fn(string $arg) => $arg . "_translated"
         );
 
         $mockGuidanceHelper->shouldReceive('append')->with('name-change.locked.guidance.message_translated')

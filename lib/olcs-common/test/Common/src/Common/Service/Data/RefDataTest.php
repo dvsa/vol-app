@@ -142,7 +142,7 @@ final class RefDataTest extends RefDataTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (Qry $dto) use ($params) {
                     $this->assertSame($params['refDataCategory'], $dto->getRefDataCategory());
                     $this->assertSame($params['language'], $dto->getLanguage());
                     return $this->query;

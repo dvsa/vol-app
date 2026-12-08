@@ -98,7 +98,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
         $this->transferAnnotationBuilder->shouldReceive('createQuery')
             ->once()
             ->andReturnUsing(
-                function ($dto) {
+                function (Qry $dto) {
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\User\UserListInternal::class, $dto);
                     $this->assertSame($this->userListParams['sort'], $dto->getSort());
                     $this->assertSame($this->userListParams['order'], $dto->getOrder());

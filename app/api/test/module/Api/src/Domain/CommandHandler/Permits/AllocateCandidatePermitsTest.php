@@ -108,7 +108,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
         $expectedStatus = $this->refData[IrhpPermit::STATUS_PENDING];
 
         $this->repoMap['IrhpPermit']->shouldReceive('save')
-            ->with(m::on(function ($irhpPermit) use (&$permitSaveExpectations, &$permitSaveCount, $expectedExpiryDate, $expectedStatus, $expectedIssueDate) {
+            ->with(m::on(function (IrhpPermit $irhpPermit) use (&$permitSaveExpectations, &$permitSaveCount, $expectedExpiryDate, $expectedStatus, $expectedIssueDate) {
                 foreach ($permitSaveExpectations as &$expectation) {
                     if (
                         ($irhpPermit->getIrhpCandidatePermit() === $expectation[0]) &&

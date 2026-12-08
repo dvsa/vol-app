@@ -159,7 +159,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
      */
     private function mockServiceLocator()
     {
-        $closure = function ($class): \Mockery\MockInterface|\LmcRbacMvc\Options\ModuleOptions|\LmcRbacMvc\Service\AuthorizationService {
+        $closure = function (string $class): \Mockery\MockInterface|\LmcRbacMvc\Options\ModuleOptions|\LmcRbacMvc\Service\AuthorizationService {
             $map = [
                 AuthorizationService::class => $this->mockAuthSrv,
                 ModuleOptions::class => $this->mockModuleOptions,

@@ -293,7 +293,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->times(2)->andReturnUsing(
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) use ($uriSegment) {
 
                 $this->assertSame('email.transport-manager-submitted-form.subject', $message->getSubject());
                 $this->assertSame('foo@bar.com', $message->getTo());
@@ -310,7 +310,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
                 );
                 $this->assertSame('default', $layout);
             },
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) use ($uriSegment) {
 
                 $this->assertSame('email.transport-manager-submitted-form.subject', $message->getSubject());
                 $this->assertSame('email1', $message->getTo());
@@ -411,7 +411,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->times(2)->andReturnUsing(
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) use ($uriSegment) {
 
                 $this->assertSame('email.transport-manager-submitted-form.subject', $message->getSubject());
                 $this->assertSame('foo@bar.com', $message->getTo());
@@ -428,7 +428,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
                 );
                 $this->assertSame('default', $layout);
             },
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) use ($uriSegment) {
 
                 $this->assertSame('email.transport-manager-submitted-form.subject', $message->getSubject());
                 $this->assertSame('email1', $message->getTo());

@@ -91,7 +91,7 @@ final class ConversationsControllerTest extends TestCase
         $this->mockFormHelperService->shouldReceive('setFormActionFromRequest')
                                     ->once()
                                     ->withArgs(
-                                        function ($form, $request) {
+                                        function (Form $form, Request $request) {
                                             $this->assertInstanceOf(Form::class, $form);
                                             return true;
                                         },
@@ -308,15 +308,15 @@ final class ConversationsControllerTest extends TestCase
                   ->with(
                       $this->mockForm,
                       'form-actions->file',
-                      m::on(function ($listener) {
+                      m::on(function (\Closure $listener) {
                           $rf = new \ReflectionFunction($listener);
                           return $rf->getClosureThis() === $this->sut && $rf->getName() === 'processFileUpload';
                       }),
-                      m::on(function ($listener) {
+                      m::on(function (\Closure $listener) {
                           $rf = new \ReflectionFunction($listener);
                           return $rf->getClosureThis() === $this->sut && $rf->getName() === 'deleteFile';
                       }),
-                      m::on(function ($listener) {
+                      m::on(function (\Closure $listener) {
                           $rf = new \ReflectionFunction($listener);
                           return $rf->getClosureThis() === $this->sut && $rf->getName() === 'getUploadedFiles';
                       }),
@@ -386,15 +386,15 @@ final class ConversationsControllerTest extends TestCase
                   ->with(
                       $this->mockForm,
                       'form-actions->file',
-                      m::on(function ($listener) {
+                      m::on(function (\Closure $listener) {
                           $rf = new \ReflectionFunction($listener);
                           return $rf->getClosureThis() === $this->sut && $rf->getName() === 'processFileUpload';
                       }),
-                      m::on(function ($listener) {
+                      m::on(function (\Closure $listener) {
                           $rf = new \ReflectionFunction($listener);
                           return $rf->getClosureThis() === $this->sut && $rf->getName() === 'deleteFile';
                       }),
-                      m::on(function ($listener) {
+                      m::on(function (\Closure $listener) {
                           $rf = new \ReflectionFunction($listener);
                           return $rf->getClosureThis() === $this->sut && $rf->getName() === 'getUploadedFiles';
                       }),
@@ -423,7 +423,7 @@ final class ConversationsControllerTest extends TestCase
         // prefix, so it must map to licence 710 and leave application unset.
         $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
                   ->once()
-                  ->with(m::on(static function ($command): bool {
+                  ->with(m::on(static function (CreateConversationCommand $command): bool {
                       return $command instanceof CreateConversationCommand
                           && $command->getMessageSubject() === 'Application query'
                           && $command->getMessageContent() === 'hello'
@@ -489,7 +489,7 @@ final class ConversationsControllerTest extends TestCase
         $mockCommandHandler = m::mock(HandleCommand::class);
         $mockCommandHandler->shouldReceive('__invoke')
                            ->once()
-                           ->withArgs(function ($command) {
+                           ->withArgs(function (CreateMessageCommand $command) {
                                $this->assertInstanceOf(CreateMessageCommand::class, $command);
 
                                return true;

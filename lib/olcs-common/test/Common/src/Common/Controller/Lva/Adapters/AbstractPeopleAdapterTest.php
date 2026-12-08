@@ -263,7 +263,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
             ->expects('prepareTable')
             ->with('lva-people', [['id' => 39, 'status' => null], ['id' => 53, 'status' => 'new']])
             ->andReturnUsing(
-                function ($tableConfig, $tableData) use ($expected) {
+                function (string $tableConfig, array $tableData) use ($expected) {
                     $this->assertSame($expected, $tableData);
                     return m::mock(TableBuilder::class);
                 }

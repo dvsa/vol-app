@@ -55,7 +55,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         $sm->shouldReceive('setService')->times(4)
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
+                function (string $alias, $service) use ($sm) {
                     $sm->expects('get')->with($alias)->andReturn($service);
                     return $sm;
                 }

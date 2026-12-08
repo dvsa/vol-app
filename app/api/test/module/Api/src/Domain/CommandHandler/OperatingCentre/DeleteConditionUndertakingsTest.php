@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\Cases\ConditionUndertaking;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Doctrine\Common\Collections\Criteria;
 
 /**
  * Delete Condition/Undertakings Test
@@ -107,7 +108,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $conditionUndertakingsMock->shouldReceive('matching')
             ->once()
             ->andReturnUsing(
-                function ($c) use (&$criteria, $conditionUndertakings) {
+                function (Criteria $c) use (&$criteria, $conditionUndertakings) {
                     $criteria = $c;
                     return $conditionUndertakings->matching($c);
                 }
@@ -163,7 +164,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $conditionUndertakingsMock->shouldReceive('matching')
             ->once()
             ->andReturnUsing(
-                function ($c) use (&$criteria, $conditionUndertakings) {
+                function (Criteria $c) use (&$criteria, $conditionUndertakings) {
                     $criteria = $c;
                     return $conditionUndertakings->matching($c);
                 }

@@ -153,7 +153,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
         $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->times(3)
             ->andReturnUsing(
-                fn($arg) => 'escaped and ' . $arg
+                fn(string $arg) => 'escaped and ' . $arg
             );
 
         $expected =

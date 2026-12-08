@@ -30,7 +30,7 @@ final class AbstractFactoryTest extends MockeryTestCase
         $this->mockSl
             ->shouldReceive('get')->twice()
             ->andReturnUsing(
-                function ($class) {
+                function (string $class) {
                     $map = [
                         'ViewRenderer' => m::mock(PhpRenderer::class),
                         'QueryHandlerManager' => m::mock(QueryHandlerManager::class),

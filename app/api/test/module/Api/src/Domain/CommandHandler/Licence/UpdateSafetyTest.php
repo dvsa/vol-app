@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Licence\UpdateSafety;
 use Dvsa\Olcs\Transfer\Command\Licence\UpdateSafety as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Update Safety Test
@@ -95,7 +96,7 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
                 function (
                     $safetyInsVehicles,
                     $safetyInsTrailers,
-                    $tachographIns,
+                    RefData $tachographIns,
                     $tachographInsName,
                     $safetyInsVaries
                 ) use ($expectedSafetyInsTrailers) {

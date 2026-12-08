@@ -31,7 +31,7 @@ final class SurrenderTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (Qry $dto) use ($params) {
                     $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
@@ -62,7 +62,7 @@ final class SurrenderTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (Qry $dto) use ($params) {
                     $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }

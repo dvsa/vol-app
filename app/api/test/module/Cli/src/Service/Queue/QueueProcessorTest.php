@@ -198,7 +198,7 @@ final class QueueProcessorTest extends MockeryTestCase
             ->shouldReceive('handleQuery')
             ->with(
                 m::on(
-                    function ($cmd) use ($expectedDtoData, $class) {
+                    function (NextQueueItemQry $cmd) use ($expectedDtoData, $class) {
                         $matched = (
                             is_a($cmd, $class)
                             &&

@@ -691,7 +691,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->sut->indexAction($request, $this->routeMatch());
 
         // Assert
-        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn($command) => $this->assertCommandUpdatesVehicleSectionToBeIncomplete($command));
+        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn(UpdateVehicles $command) => $this->assertCommandUpdatesVehicleSectionToBeIncomplete($command));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionIsCallable')]
@@ -727,7 +727,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
         }
 
         // Assert
-        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn($command) => $this->assertCommandUpdatesVehicleSectionToBeIncomplete($command));
+        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn(UpdateVehicles $command) => $this->assertCommandUpdatesVehicleSectionToBeIncomplete($command));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionIsCallable')]
@@ -766,7 +766,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->sut->indexAction($request, $this->routeMatch());
 
         // Assert
-        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn($command) => $this->assertCommandUpdatesVehicleSectionToBeCompleted($command));
+        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn(UpdateVehicles $command) => $this->assertCommandUpdatesVehicleSectionToBeCompleted($command));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionIsCallable')]
@@ -782,7 +782,7 @@ final class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->sut->indexAction($request, $this->routeMatch());
 
         // Assert
-        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn($command) => $this->assertCommandUpdatesVehicleSectionToBeCompleted($command));
+        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn(UpdateVehicles $command) => $this->assertCommandUpdatesVehicleSectionToBeCompleted($command));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

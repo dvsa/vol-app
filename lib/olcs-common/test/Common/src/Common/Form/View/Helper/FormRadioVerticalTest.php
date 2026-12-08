@@ -171,7 +171,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $element = $this->setUpRadio();
 
         // Expect
-        $this->renderer()->expects('render')->withArgs(static function ($template, $vars) use ($element) {
+        $this->renderer()->expects('render')->withArgs(static function ($template, array $vars) use ($element) {
             if (! is_array($vars) || !isset($vars[static::ELEMENT_VARIABLE_KEY]) || ! ($vars[static::ELEMENT_VARIABLE_KEY] instanceof Fieldset)) {
                 return false;
             }
@@ -194,7 +194,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $element = $this->setUpRadio();
 
         // Expect
-        $this->renderer()->expects('render')->withArgs(static function ($template, $vars) use ($element) {
+        $this->renderer()->expects('render')->withArgs(static function ($template, array $vars) use ($element) {
             $fieldset = $vars[static::ELEMENT_VARIABLE_KEY];
             \PHPUnit\Framework\Assert::assertInstanceOf(Fieldset::class, $fieldset, 'Expected instance of Fieldset');
             return $fieldset->getOption('radio-element') === $element->getName();
@@ -258,7 +258,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $element->setValueOptions(static::A_SINGLE_STRING_FORMATTED_VALUE_OPTION);
 
         // Expect
-        $this->renderer()->expects('render')->withArgs(function ($template, $vars) {
+        $this->renderer()->expects('render')->withArgs(function ($template, array $vars) {
             $valueOption = $vars[static::VALUE_OPTIONS_VARIABLE_KEY][static::A_VALUE_OPTION_VALUE];
             $this->assertSame(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
             $this->assertSame(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
@@ -283,7 +283,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $element->setValueOptions([static::AN_ARRAY_FORMATTED_VALUE_OPTION_WITH_CONDITIONAL_CONTENT]);
 
         // Expect
-        $this->renderer()->expects('render')->withArgs(function ($template, $vars) {
+        $this->renderer()->expects('render')->withArgs(function ($template, array $vars) {
             $valueOption = $vars[static::VALUE_OPTIONS_VARIABLE_KEY][0];
             $this->assertSame(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
             $this->assertSame(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
@@ -314,7 +314,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $fieldset->add($conditionContentSibling);
 
         // Expect
-        $this->renderer()->expects('render')->withArgs(function ($template, $vars) use ($conditionContentSibling) {
+        $this->renderer()->expects('render')->withArgs(function ($template, array $vars) use ($conditionContentSibling) {
             $valueOption = $vars[static::VALUE_OPTIONS_VARIABLE_KEY][0];
             $this->assertSame(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
             $this->assertSame(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
@@ -341,7 +341,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $element->setOption(static::HINT, static::AN_ELEMENT_HINT);
 
         // Assert
-        $this->renderer()->expects('render')->withArgs(function ($template, $variables) {
+        $this->renderer()->expects('render')->withArgs(function ($template, array $variables) {
             $this->assertSame(static::AN_ELEMENT_LABEL, $variables[static::LABEL] ?? null);
             $this->assertSame(static::AN_ELEMENT_LABEL_ATTRIBUTES, $variables[static::LABEL_ATTRIBUTES] ?? null);
             $this->assertSame(static::AN_ELEMENT_HINT, $variables[static::HINT] ?? null);

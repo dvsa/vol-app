@@ -48,7 +48,7 @@ final class ByLicenceToOrganisationTest extends QueryHandlerTestCase
         $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($mockOrganisation);
 
         $this->queryHandler->shouldReceive('handleQuery')->with(m::on(
-            function ($argument) {
+            function (ByOrganisation $argument) {
                 $this->assertInstanceOf(ByOrganisation::class, $argument);
                 $this->assertInstanceOf(ByOrganisation::class, $argument);
                 $this->assertSame(1, $argument->getOrganisation());

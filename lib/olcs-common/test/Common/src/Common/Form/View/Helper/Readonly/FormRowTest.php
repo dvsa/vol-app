@@ -30,7 +30,7 @@ final class FormRowTest extends MockeryTestCase
         $mockHtmlHelper
             ->shouldReceive('__invoke')
             ->andReturnUsing(
-                static fn($v) => $v === null ? $v : '@' . $v . '@'
+                static fn(?string $v) => $v === null ? $v : '@' . $v . '@'
             );
 
         $mockElementHelper = m::mock(\Common\Form\View\Helper\Readonly\FormItem::class);
@@ -45,7 +45,7 @@ final class FormRowTest extends MockeryTestCase
         $mockTranslater
             ->shouldReceive('translate')
             ->andReturnUsing(
-                static fn($v) => '_' . $v . '_'
+                static fn(string $v) => '_' . $v . '_'
             );
 
         $mockFormElm = m::mock(Table::class);

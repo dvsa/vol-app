@@ -18,7 +18,7 @@ final class AbstractServiceManagerFactoryTest extends MockeryTestCase
         $mockSl = m::mock(ContainerInterface::class)
             ->expects('get')->with('config')
             ->andReturnUsing(
-                function ($class) {
+                function (string $class) {
                     $map = [
                         'config' => [
                             AbstractServiceManagerFactoryStub::CONFIG_KEY => ['cfg_data'],

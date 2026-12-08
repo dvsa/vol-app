@@ -127,7 +127,7 @@ final class SearchTest extends MockeryTestCase
         $mockRestClient = m::mock(RestClient::class);
         $mockRestClient->shouldReceive('get')
             ->with('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=field_name&order=desc')->once()->andReturnUsing(
-                function ($uri) {
+                function (string $uri) {
                     // This is the main assertion that test the uri is generated correctly
                     $this->assertSame('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=field_name&order=desc', $uri);
                     return ['Filters' => []];
@@ -166,7 +166,7 @@ final class SearchTest extends MockeryTestCase
         $mockRestClient = m::mock(RestClient::class);
         $mockRestClient->shouldReceive('get')
             ->with('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=&order=')->once()->andReturnUsing(
-                function ($uri) {
+                function (string $uri) {
                     // This is the main assertion that test the uri is generated correctly
                     $this->assertSame('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=&order=', $uri);
                     return ['Filters' => []];

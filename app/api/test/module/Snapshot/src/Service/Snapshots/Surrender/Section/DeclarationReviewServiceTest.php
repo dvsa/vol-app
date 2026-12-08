@@ -43,7 +43,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
 
         $this->mockTranslator->expects('translate')->with('markup-licence-surrender-declaration')
             ->andReturnUsing(
-                fn($expected) => $expected . '-translated'
+                fn(string $expected) => $expected . '-translated'
             );
 
         $expected = ['markup' => 'markup-licence-surrender-declaration-translated'];

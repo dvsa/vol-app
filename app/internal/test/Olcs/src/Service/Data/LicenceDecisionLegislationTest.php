@@ -75,7 +75,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) {
+                function (Qry $dto) {
                     $this->assertSame('sectionCode, description', $dto->getSort());
                     $this->assertSame('ASC, ASC', $dto->getOrder());
                     return $this->query;

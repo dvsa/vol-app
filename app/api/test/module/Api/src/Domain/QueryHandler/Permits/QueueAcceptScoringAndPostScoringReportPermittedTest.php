@@ -44,7 +44,7 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
 
         $queryHandler->expects('handleQuery')
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
-            ->andReturnUsing(function ($query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
+            ->andReturnUsing(function (CheckAcceptScoringAndPostScoringReportPrerequisites $query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
                 $this->assertSame($stockId, $query->getId());
 
                 return [

@@ -48,7 +48,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['translator'] = m::mock(Translator::class);
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with('Some subject', 'default', 'en_GB')->andReturnUsing(
-                fn($message) => 'translated-' . $message
+                fn(string $message) => 'translated-' . $message
             );
 
         $this->mockedSmServices['EmailService'] = m::mock(Email::class);
@@ -411,7 +411,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 [],
                 [],
                 false,
-                m::on(fn($payload): bool => is_array($payload) && $payload['markdownBody'] === $expected)
+                m::on(fn(array $payload): bool => is_array($payload) && $payload['markdownBody'] === $expected)
             )
             ->andReturnNull();
 
@@ -453,7 +453,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 [],
                 [],
                 false,
-                m::on(fn($payload): bool => $payload['context'] === [
+                m::on(fn(array $payload): bool => $payload['context'] === [
                     'licence' => 9,
                     'templateName' => 'my-template',
                     'description' => 'translated-Some subject',
@@ -498,7 +498,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 [],
                 [],
                 false,
-                m::on(fn($payload): bool => $payload['context']['templateName'] === null
+                m::on(fn(array $payload): bool => $payload['context']['templateName'] === null
                     && !isset($payload['context']['redirectTo']))
             )
             ->andReturnNull();
@@ -539,7 +539,7 @@ final class SendEmailTest extends AbstractCommandHandlerTestCase
                 [],
                 [],
                 false,
-                m::on(fn($payload): bool => $payload['context']['redirectTo'] === 'terry.valtech@gmail.com'
+                m::on(fn(array $payload): bool => $payload['context']['redirectTo'] === 'terry.valtech@gmail.com'
                     && $payload['context']['originalTo'] === ['foo@bar.com', 'cc@bar.com'])
             )
             ->andReturnNull();

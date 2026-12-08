@@ -58,7 +58,7 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $queryHandler->expects('handleQuery')
             ->with(m::type(TranslationKeyQry::class))
-            ->andReturnUsing(function ($childQuery) use ($cacheId, $uniqueId, $cacheValue) {
+            ->andReturnUsing(function (TranslationKeyQry $childQuery) use ($cacheId, $uniqueId, $cacheValue) {
                 $this->assertSame($uniqueId, $childQuery->getUniqueId());
 
                 return $cacheValue;

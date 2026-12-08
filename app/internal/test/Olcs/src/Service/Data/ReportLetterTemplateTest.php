@@ -33,7 +33,7 @@ final class ReportLetterTemplateTest extends AbstractDataServiceTestCase
             ->with(m::type(GetList::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) {
+                function (GetList $dto) {
                     $this->assertSame(CategoryDataService::CATEGORY_REPORT, $dto->getCategory());
                     $this->assertSame(CategoryDataService::DOC_SUB_CATEGORY_LETTER, $dto->getSubCategory());
                     return $this->query;

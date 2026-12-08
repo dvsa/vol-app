@@ -43,7 +43,7 @@ final class FinanceReviewServiceTest extends MockeryTestCase
 
         $mockTranslator = m::mock(TranslatorInterface::class);
         $mockTranslator->shouldReceive('translate')->andReturnUsing(
-            fn($message) => $message . '_translated'
+            fn(string $message) => $message . '_translated'
         );
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);

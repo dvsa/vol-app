@@ -31,7 +31,7 @@ final class S3ClientFactoryTest extends TestCase
 
         $sm->shouldReceive('setService')->twice()
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
+                function (string $alias, $service) use ($sm) {
                     $sm->shouldReceive('get')->with($alias)->andReturn($service);
                     return $sm;
                 }

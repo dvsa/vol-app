@@ -158,7 +158,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $container = m::mock(\Psr\Container\ContainerInterface::class);
         $container->expects('get')->with('TemplateDatabaseTwigLoader')->andReturn($loader);
         $real = (new PlainTextTwigRendererFactory())($container, 'TemplatePlainTextTwigRenderer');
-        $this->twig->expects('render')->andReturnUsing(fn ($path, $vars) => $real->render($path, $vars));
+        $this->twig->expects('render')->andReturnUsing(fn (string $path, array $vars) => $real->render($path, $vars));
 
         $this->transport->shouldReceive('send')
             ->once()

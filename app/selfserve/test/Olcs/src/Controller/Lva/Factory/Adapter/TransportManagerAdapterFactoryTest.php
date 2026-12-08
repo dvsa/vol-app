@@ -29,7 +29,7 @@ final class TransportManagerAdapterFactoryTest extends MockeryTestCase
     {
         $this->container = m::mock(ContainerInterface::class);
 
-        $closure = function ($class) {
+        $closure = function (string $class) {
             $map = [
                 AnnotationBuilder::class => m::mock(\Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder::class),
                 CachingQueryService::class => m::mock(\Common\Service\Cqrs\Query\CachingQueryService::class),

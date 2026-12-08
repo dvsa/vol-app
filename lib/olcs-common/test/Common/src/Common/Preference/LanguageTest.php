@@ -58,7 +58,7 @@ final class LanguageTest extends MockeryTestCase
         $headers->expects('addHeader')
             ->with(m::type(SetCookie::class))
             ->andReturnUsing(
-                function ($cookie) use ($headers) {
+                function (SetCookie $cookie) use ($headers) {
                     $this->setCookie = $cookie;
                     return $headers;
                 }
