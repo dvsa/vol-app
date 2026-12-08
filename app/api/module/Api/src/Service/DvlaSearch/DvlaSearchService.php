@@ -13,12 +13,8 @@ use Dvsa\Olcs\Api\Service\DvlaSearch\Model\DvlaVehicle;
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Exception\BadResponseException as GuzzleBadResponseException;
 use GuzzleHttp\Exception\GuzzleException;
-use GuzzleHttp\Exception\InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Log\LoggerInterface as Logger;
-
-use function GuzzleHttp\json_decode as json_decode;
-use function GuzzleHttp\json_encode as json_encode;
 
 /**
  * Class Client
@@ -63,8 +59,8 @@ class DvlaSearchService
         $mapper = new DvlaVehicleResponseToModelMapper();
 
         try {
-            $responseArray = json_decode($json, true);
-        } catch (InvalidArgumentException) {
+            $responseArray = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
             throw new BadResponseException($this->generateBrokerExceptionMessage("JSON response cannot be parsed"));
         }
 
@@ -146,7 +142,7 @@ class DvlaSearchService
 
         $responseCode = $response->getStatusCode();
         $responseBody = $response->getBody()->getContents();
-        $requestOptions = json_encode($options);
+        $requestOptions = json_encode($options, JSON_THROW_ON_ERROR);
 
         $logMessage = "Request URI: {$uri} Request Options: {$requestOptions} Response code: {$responseCode} Response body: {$responseBody}";
 
