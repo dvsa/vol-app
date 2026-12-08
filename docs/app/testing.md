@@ -15,11 +15,12 @@ The API has three layers of automated verification:
 This page documents how to run the unit tests in parallel or one at a time, how
 slow tests are reported, how mocks are kept strict, how repository unit tests
 assert against real Doctrine, the integration layer, the two baseline mechanisms
-that guard the Doctrine entity metadata, the Doctrine deprecation report both
-suites print, the three tests that guard output escaping in the table render
-pipeline, the snapshots that guard how API requests are validated and how forms
-are declared, and the API framework tests that pin the application shell for the
-laminas-mvc removal.
+that guard the Doctrine entity metadata, which deprecations fail a run and which
+are only listed, the Doctrine deprecation report both suites print, the three
+tests that guard output escaping in the table render pipeline, the snapshots
+that guard how API requests are validated and how forms are declared, and the
+API framework tests that pin the application shell for the laminas-mvc removal.
+
 
 ## Running the tests
 
@@ -354,6 +355,28 @@ build and compile the same queries but never run one: VOL-7445, where
 `iterate()` → `toIterable()` broke three CSV exports that all had green unit
 tests, would still pass a compiled-DQL assertion today.
 
+## Deprecations
+
+Every package's PHPUnit config sorts a deprecation by where it was raised,
+using the config's `<source>` element: `module/` in the apps, and the directory
+the autoloader maps in each library.
+
+- **In our code, or in a dependency our code calls**, the run fails
+  (`failOnSelfDeprecation`, `failOnDirectDeprecation`). That covers PHP's own
+  deprecations, such as passing null to a built-in function, and a call to a
+  deprecated function of a library. A test counts as our code.
+- **Inside a dependency**, raised by its own code, it is listed but the run
+  still passes. Only upgrading the dependency fixes one of these, so it is
+  notice rather than a broken build.
+
+Each is printed with its file, line and message and the tests that reached it
+(`displayDetailsOnTestsThatTriggerDeprecations`).
+
+A test that raises a deprecation on purpose says so twice.
+`#[IgnoreDeprecations]`, given a pattern that matches the message, keeps it out
+of the list, and `$this->expectUserDeprecationMessage()` fails the test if the
+deprecation stops being raised.
+
 ## Doctrine deprecation report
 
 Both PHPUnit configs register `Support\DoctrineDeprecations` as a bootstrap
@@ -372,8 +395,8 @@ times it was reached — which is why a schema comparison shows thousands of one
 and a single figure of another.
 
 **Reported, never fatal.** The extension uses Doctrine's _tracking_ mode, which
-records deprecations without raising an error, so `failOnDeprecation` is
-unaffected. These are advance notice of the next major, not a broken build.
+records deprecations without raising an error, so the settings described in
+[Deprecations](#deprecations) are unaffected. These are advance notice of the next major, not a broken build.
 
 The `DOCTRINE_DEPRECATIONS` environment variable cannot do this job. In `trigger`
 mode the library calls `@trigger_error()` — with the suppression operator — so

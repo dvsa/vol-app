@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-         bootstrap="test/bootstrap.php" backupGlobals="true" colors="true" executionOrder="random" failOnDeprecation="true" failOnNotice="true" failOnWarning="true" failOnRisky="true" beStrictAboutOutputDuringTests="true" failOnIncomplete="true" failOnSkipped="true" failOnPhpunitDeprecation="true" failOnPhpunitNotice="true" failOnPhpunitWarning="true" displayDetailsOnTestsThatTriggerDeprecations="true" displayDetailsOnTestsThatTriggerNotices="true" displayDetailsOnTestsThatTriggerWarnings="true" displayDetailsOnIncompleteTests="true" displayDetailsOnSkippedTests="true" displayDetailsOnPhpunitDeprecations="true" displayDetailsOnPhpunitNotices="true" cacheDirectory=".phpunit.cache">
+         bootstrap="test/bootstrap.php" backupGlobals="true" colors="true" executionOrder="random" failOnSelfDeprecation="true" failOnDirectDeprecation="true" failOnNotice="true" failOnWarning="true" failOnRisky="true" beStrictAboutOutputDuringTests="true" failOnIncomplete="true" failOnSkipped="true" failOnPhpunitDeprecation="true" failOnPhpunitNotice="true" failOnPhpunitWarning="true" displayDetailsOnTestsThatTriggerDeprecations="true" displayDetailsOnTestsThatTriggerNotices="true" displayDetailsOnTestsThatTriggerWarnings="true" displayDetailsOnIncompleteTests="true" displayDetailsOnSkippedTests="true" displayDetailsOnPhpunitDeprecations="true" displayDetailsOnPhpunitNotices="true" cacheDirectory=".phpunit.cache">
   <php>
     <ini name="date.timezone" value="UTC"/>
     <!-- laminas-session >=2.27 eagerly starts the session when a Container is
@@ -16,6 +16,8 @@
     </testsuite>
   </testsuites>
   <logging/>
+  <!-- A deprecation in our code, or in a dependency our code calls, fails the run. One a
+       dependency raises inside itself is listed without failing: only an upgrade fixes it. -->
   <source>
     <include>
       <directory>src</directory>

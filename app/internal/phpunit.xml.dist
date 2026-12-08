@@ -5,7 +5,8 @@
          backupGlobals="true"
          colors="true"
          executionOrder="random"
-         failOnDeprecation="true"
+         failOnSelfDeprecation="true"
+         failOnDirectDeprecation="true"
          failOnNotice="true"
          failOnWarning="true"
          failOnRisky="true" beStrictAboutOutputDuringTests="true"
@@ -48,9 +49,9 @@
     </testsuite>
   </testsuites>
   <logging/>
-  <!-- failOnDeprecation applies to first-party module/ code only; PHP 8.4
-       deprecations raised inside third-party vendor/ packages don't fail the suite. -->
-  <source ignoreIndirectDeprecations="true">
+  <!-- A deprecation in our code, or in a dependency our code calls, fails the run. One a
+       dependency raises inside itself is listed without failing: only an upgrade fixes it. -->
+  <source>
     <include>
       <directory>module</directory>
     </include>

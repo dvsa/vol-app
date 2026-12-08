@@ -24,8 +24,8 @@ use PHPUnit\TextUI\Configuration\Configuration;
  * report because the repository tests build real queries against real entity metadata; the
  * integration suite adds whatever a real connection and schema comparison reach.
  *
- * Reported, never fatal. Tracking mode raises no error at all, so failOnDeprecation is
- * unaffected: these are advance notice of the next major, not a broken build.
+ * Reported, never fatal. Tracking mode raises no error at all, so the failOn*Deprecation
+ * settings are unaffected: these are advance notice of the next major, not a broken build.
  *
  * Under paratest every worker loads this too, but paratest discards a worker's output and
  * each worker sees only the files it ran. So the first process to load it (phpunit, or

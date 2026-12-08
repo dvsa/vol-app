@@ -49,7 +49,7 @@ return RectorConfig::configure()
         RemoveNeverUsedMockPropertyRector::class,
         // Leave @deprecated PHPDoc as-is. Rewriting it to the PHP 8.4
         // #[\Deprecated] attribute changes runtime behaviour: calling the
-        // symbol then emits E_USER_DEPRECATED, which failOnDeprecation turns
+        // symbol then emits E_USER_DEPRECATED, which failOnSelfDeprecation turns
         // into a failure. These are internal "use the new test format"
         // markers on helpers that ARE called, not runtime deprecations.
         DeprecatedAnnotationToDeprecatedAttributeRector::class,
