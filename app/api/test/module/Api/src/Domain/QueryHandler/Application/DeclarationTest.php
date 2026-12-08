@@ -41,7 +41,7 @@ final class DeclarationTest extends QueryHandlerTestCase
     public function setUp(): void
     {
         $this->toggleService = m::mock(ToggleService::class);
-        $this->toggleService->shouldReceive('isEnabled')->andReturn(false)->byDefault();
+        $this->toggleService->expects('isEnabled')->andReturn(false)->byDefault();
 
         $this->sut = new Declaration();
         $this->mockRepo('Application', ApplicationRepo::class);

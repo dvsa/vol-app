@@ -41,16 +41,16 @@ final class CloseTest extends AbstractCommandHandlerTestCase
                                     ->expects('getRelatedLicence')->withNoArgs()
                                     ->getMock();
         $this->repoMap[Repository\Conversation::class]
-            ->allows('fetchUsingId')
+            ->expects('fetchUsingId')
             ->andReturn($defaultMockConversation)
             ->byDefault();
         $this->repoMap[Repository\Conversation::class]
-            ->allows('save')
+            ->expects('save')
             ->byDefault();
 
         parent::setUp();
 
-        $this->commandHandler->allows('handleCommand')
+        $this->commandHandler->shouldReceive('handleCommand')->times(4)
                              ->andReturn(new Result())
                              ->byDefault();
     }

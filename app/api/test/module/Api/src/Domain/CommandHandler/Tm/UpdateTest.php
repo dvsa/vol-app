@@ -362,7 +362,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('ContactDetails')) {
             $instance = $this->setUpMockService(ContactDetails::class);
-            $instance->allows('fetchById')->andReturnUsing(function ($id) {
+            $instance->expects('fetchById')->andReturnUsing(function ($id) {
                 $entity = new ContactDetailsEntity(new RefData(ContactDetailsEntity::CONTACT_TYPE_TRANSPORT_MANAGER));
                 $entity->setId($id);
                 return $entity;
@@ -385,7 +385,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('TransportManager')) {
             $instance = $this->setUpMockService(TransportManager::class);
-            $instance->allows('fetchById')->andReturnUsing(function ($id) {
+            $instance->expects('fetchById')->andReturnUsing(function ($id) {
                 $entity = new TransportManagerEntity();
                 $entity->setId($id);
                 return $entity;

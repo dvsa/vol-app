@@ -51,7 +51,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $this->mockPreviewService = m::mock(LetterPreviewService::class);
         $this->mockMasterTemplateResolver = m::mock(MasterTemplateResolver::class);
         $this->mockAuthService = m::mock(AuthorizationService::class);
-        $this->mockAuthService->shouldReceive('getIdentity')->andReturnNull()->byDefault();
+        $this->mockAuthService->expects('getIdentity')->andReturnNull()->byDefault();
 
         // The resolver, composer and diagnostics are pure and are the whole point of the shared
         // path -- mocking them here would let the preview drift from real generation, which is

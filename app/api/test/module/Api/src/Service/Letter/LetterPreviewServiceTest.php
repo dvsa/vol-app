@@ -55,16 +55,12 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(null)
             ->byDefault();
 
-        $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
+        $this->mockVolGrabReplacementService->expects('replaceGrabsInHtml')
             ->withAnyArgs()
             ->andReturnUsing(fn(string $html, array $context) => $html)
             ->byDefault();
 
         $mockAppendixRenderer = m::mock(SectionRendererInterface::class);
-        $mockAppendixRenderer->shouldReceive('render')
-            ->withAnyArgs()
-            ->andReturn('')
-            ->byDefault();
 
         $this->mockRendererManager->shouldReceive('get')
             ->with('appendix')
@@ -159,7 +155,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockLetterInstance->expects('getIssuesInLetterOrder')->withNoArgs()->andReturn([$mockIssue]);
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('VOL/LET/12345');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(5)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(5)
@@ -178,10 +174,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '<html>{{LETTER_REFERENCE}} {{SECTIONS_CONTENT}} {{ISSUES_CONTENT}}</html>';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -219,7 +215,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn($mockUser);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -238,10 +234,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '{{CASEWORKER_NAME}}';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -266,7 +262,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -285,10 +281,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '{{CASEWORKER_NAME}}';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -316,7 +312,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -335,10 +331,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '{{ENTITY_REFERENCE}}';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -360,7 +356,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockOrganisation->expects('getName')->withNoArgs()->andReturn('Test Org');
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('isNi')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLicence->shouldReceive('isNi')->withNoArgs()->times(3)->andReturn(false)->byDefault();
         $mockLicence->expects('getLicNo')->withNoArgs()->andReturn('OB1234567');
         $mockLicence->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(999);
         $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($mockOrganisation);
@@ -372,7 +368,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -391,10 +387,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '{{ENTITY_REFERENCE}}';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -423,7 +419,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -442,10 +438,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '{{SALUTATION}}';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -467,7 +463,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockOrganisation->expects('getName')->withNoArgs()->andReturn('Licence Org Ltd');
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('isNi')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLicence->shouldReceive('isNi')->withNoArgs()->times(3)->andReturn(false)->byDefault();
         $mockLicence->expects('getLicNo')->withNoArgs()->andReturn('OB123');
         $mockLicence->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(1);
         $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($mockOrganisation);
@@ -479,7 +475,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -498,10 +494,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '{{SALUTATION}}';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -526,7 +522,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -545,10 +541,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '{{SALUTATION}}';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -581,7 +577,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -601,10 +597,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         // Template content is just the legacy placeholder — should resolve to nothing.
         $templateContent = '[start]{{DVSA_ADDRESS}}[end]';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -649,7 +645,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->withNoArgs()->andReturn([$mockIssue1, $mockIssue2, $mockIssue3]);
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(5)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(5)
@@ -669,10 +665,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         // Issues are rendered via assembly fallback into SECTIONS_CONTENT (no __ISSUES__ meta-section)
         $templateContent = '{{SECTIONS_CONTENT}}';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -699,7 +695,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSection = $this->createMockSection();
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('isNi')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLicence->shouldReceive('isNi')->withNoArgs()->times(3)->andReturn(false)->byDefault();
         $mockLicence->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(123);
 
         $mockApplication = m::mock(Application::class);
@@ -750,7 +746,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSection = $this->createMockSection();
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('isNi')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLicence->shouldReceive('isNi')->withNoArgs()->times(3)->andReturn(false)->byDefault();
         $mockLicence->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(111);
 
         $mockApplication = m::mock(Application::class);
@@ -863,7 +859,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockIssue = $this->createMockIssue('Test Type', 'Test Description', 1);
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('isNi')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLicence->shouldReceive('isNi')->withNoArgs()->times(4)->andReturn(false)->byDefault();
         $mockLicence->shouldReceive('getId')->withNoArgs()->times(4)->andReturn(789);
 
         $mockLetterInstance = m::mock(LetterInstance::class);
@@ -916,7 +912,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockSection = $this->createMockSection();
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('isNi')->withNoArgs()->andReturn(false)->byDefault();
+        $mockLicence->shouldReceive('isNi')->withNoArgs()->times(3)->andReturn(false)->byDefault();
         $mockLicence->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(123);
         $mockLicence->expects('getLicNo')->withNoArgs()->andReturn('OB123');
         $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn(null);
@@ -928,7 +924,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()
             ->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)
             ->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)
@@ -947,10 +943,10 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $templateContent = '<html>{{SECTIONS_CONTENT}} [[TODAYS_DATE]]</html>';
         $mockTemplate = m::mock(MasterTemplate::class);
-        $mockTemplate->shouldReceive('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
-        $mockTemplate->shouldReceive('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderLeftContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getHeaderRightContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getSignoffContent')->withNoArgs()->andReturn(null)->byDefault();
+        $mockTemplate->expects('getFooterContent')->withNoArgs()->andReturn(null)->byDefault();
         $mockTemplate->expects('getTemplateContent')->withNoArgs()
             ->andReturn($templateContent);
 
@@ -1065,9 +1061,8 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->andReturnUsing(fn(string $json, array $context) => $json);
 
         $mockRenderer = m::mock(SectionRendererInterface::class);
-        $mockRenderer->shouldReceive('render')->withAnyArgs()->andReturn('')->byDefault();
         $this->mockRendererManager->shouldReceive('get')
-            ->with(m::type('string'))
+            ->with(m::type('string'))->twice()
             ->andReturn($mockRenderer)
             ->byDefault();
 
@@ -1076,7 +1071,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $mockLetterInstance->expects('getLetterInstanceIssues')->withNoArgs()->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getLetterInstanceAppendices')->withNoArgs()->andReturn(new ArrayCollection());
         $mockLetterInstance->expects('getReference')->withNoArgs()->andReturn('REF123');
-        $mockLetterInstance->shouldReceive('getCreatedOn')->with(true)->andReturn(null)->byDefault();
+        $mockLetterInstance->expects('getCreatedOn')->with(true)->andReturn(null)->byDefault();
         $mockLetterInstance->shouldReceive('getCreatedBy')->withNoArgs()->times(4)->andReturn(null);
         $mockLetterInstance->shouldReceive('getApplication')->withNoArgs()->times(4)->andReturn(null);
         $mockLetterInstance->shouldReceive('getLicence')->withNoArgs()->times(8)->andReturn(null);
@@ -1282,9 +1277,8 @@ final class LetterPreviewServiceTest extends MockeryTestCase
             ->byDefault();
 
         $mockRenderer = m::mock(SectionRendererInterface::class);
-        $mockRenderer->shouldReceive('render')->withAnyArgs()->andReturn('')->byDefault();
         $this->mockRendererManager->shouldReceive('get')
-            ->with(m::type('string'))
+            ->with(m::type('string'))->twice()
             ->andReturn($mockRenderer)
             ->byDefault();
 
@@ -1301,11 +1295,11 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     private function createMinimalLetterInstance(): m\MockInterface
     {
         $mockLetterInstance = m::mock(LetterInstance::class);
-        $mockLetterInstance->shouldReceive('getLetterInstanceSections')
+        $mockLetterInstance->expects('getLetterInstanceSections')
             ->withNoArgs()->andReturn(new ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('getLetterInstanceTodos')->andReturn(new ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceIssues')->andReturn(new ArrayCollection())->byDefault();
-        $mockLetterInstance->shouldReceive('getLetterInstanceAppendices')
+        $mockLetterInstance->expects('getLetterInstanceIssues')->andReturn(new ArrayCollection())->byDefault();
+        $mockLetterInstance->expects('getLetterInstanceAppendices')
             ->withNoArgs()->andReturn(new ArrayCollection())->byDefault();
         $mockLetterInstance->shouldReceive('getReference')->withNoArgs()->andReturn('REF123');
         $mockLetterInstance->shouldReceive('getCreatedOn')->andReturn(null)->byDefault();

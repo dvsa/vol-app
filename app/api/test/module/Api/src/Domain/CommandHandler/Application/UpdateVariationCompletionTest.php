@@ -1295,7 +1295,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     private function overrideUpdateHelperWithMock(): void
     {
         $instance = $this->setUpMockService(UpdateOperatingCentreHelper::class);
-        $instance->allows('getMessages')->andReturn([])->byDefault();
+        $instance->expects('getMessages')->andReturn([])->byDefault();
         $this->serviceManager()->setService('UpdateOperatingCentreHelper', $instance);
     }
 

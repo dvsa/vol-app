@@ -454,17 +454,17 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 
         switch ($userType) {
             case static::IS_SYSTEM_USER:
-                $user->allows('hasRoles')->andReturn(false)->byDefault();
+                $user->shouldReceive('hasRoles')->twice()->andReturn(false)->byDefault();
                 $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_INTERNAL_USER:
-                $user->allows('hasRoles')->andReturn(false)->byDefault();
+                $user->shouldReceive('hasRoles')->twice()->andReturn(false)->byDefault();
                 $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_EXTERNAL_USER:
-                $user->allows('hasRoles')->andReturn(false)->byDefault();
+                $user->shouldReceive('hasRoles')->twice()->andReturn(false)->byDefault();
                 $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
                 break;

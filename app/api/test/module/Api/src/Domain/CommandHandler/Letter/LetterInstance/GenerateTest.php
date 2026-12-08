@@ -66,7 +66,7 @@ final class GenerateTest extends AbstractCommandHandlerTestCase
         // The resolver is pure (no repos, no persistence), so the handler is exercised
         // against the real one — a mock here would let Generate drift from the shared path.
         $this->mockAuthService = m::mock(AuthorizationService::class);
-        $this->mockAuthService->shouldReceive('getIdentity')->andReturnNull()->byDefault();
+        $this->mockAuthService->expects('getIdentity')->andReturnNull()->byDefault();
 
         $this->mockSnapshotter = m::mock(LetterInstanceGrabSnapshotter::class);
         $this->mockSnapshotter->shouldReceive('snapshot')->byDefault();

@@ -908,7 +908,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
     {
         $tableBuilder = m::mock(TableBuilder::class);
         $tableBuilder->shouldIgnoreMissing($tableBuilder);
-        $tableBuilder->shouldReceive('getSettings')->withNoArgs()->andReturn([])->byDefault();
+        $tableBuilder->expects('getSettings')->withNoArgs()->andReturn([])->byDefault();
         $tableBuilder->shouldReceive('getTotal')->withNoArgs()->andReturn(0)->byDefault();
         $tableBuilder->shouldReceive('getLimit')->withNoArgs()->andReturn(9)->byDefault();
         return $tableBuilder;
@@ -956,7 +956,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $form->shouldIgnoreMissing();
         $form->shouldReceive('get')->with(ListVehicleSearch::FIELD_VEHICLE_SEARCH)->andReturnUsing(function () {
             $mockFormElement = m::mock(ElementInterface::class);
-            $mockFormElement->shouldReceive('setOption')
+            $mockFormElement->expects('setOption')
                 ->with('legend', 'licence.vehicle.table.search.list.legend')->andReturnSelf()->byDefault();
             return $mockFormElement;
         })->byDefault();

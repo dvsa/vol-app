@@ -51,7 +51,7 @@ final class ApplicationTest extends QueryHandlerTestCase
         $currentUser = m::mock(User::class)->makePartial();
 
         $this->toggleService = m::mock(ToggleService::class);
-        $this->toggleService->shouldReceive('isEnabled')->andReturn(false)->byDefault();
+        $this->toggleService->expects('isEnabled')->andReturn(false)->byDefault();
 
         $this->mockedSmServices = [
             'FeesHelperService' => m::mock(),

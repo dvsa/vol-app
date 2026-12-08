@@ -40,7 +40,6 @@ trait MocksLicenceRepositoryTrait
                 $this->licenceRepositoryStorage['id'][$entity->getId()] = $entity;
             });
             $instance->allows('fetchUsingId')->andReturnUsing(fn(UpdateOperatingCentres $command) => $this->licenceRepositoryStorage['id'][$command->getId()] ?? null)->byDefault();
-            $instance->allows('fetchById')->andReturnUsing(fn(int $id) => $this->licenceRepositoryStorage['id'][$id] ?? null)->byDefault();
             $repositoryServiceManager->setService('Licence', $instance);
             $repositoryServiceManager->setService('RepositoryFor__' . Licence::class, $instance);
         }
