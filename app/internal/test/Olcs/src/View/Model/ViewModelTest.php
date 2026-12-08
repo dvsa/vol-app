@@ -23,7 +23,7 @@ final class ViewModelTest extends \PHPUnit\Framework\TestCase
     /**
      * @var ViewModel
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

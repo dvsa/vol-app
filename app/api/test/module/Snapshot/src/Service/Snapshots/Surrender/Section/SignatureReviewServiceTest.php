@@ -18,12 +18,12 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     /**
      * @var SignatureReviewService
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var TranslatorInterface
      */
-    protected $translator;
+    private $translator;
 
     #[\Override]
     public function setUp(): void
@@ -83,7 +83,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
         $this->assertSame($expected, $markup);
     }
 
-    protected function mockSurrender(mixed $signatureType): mixed
+    private function mockSurrender(mixed $signatureType): mixed
     {
         $refData = m::mock(RefData::class);
         $refData->expects('getId')->withNoArgs()->andReturn($signatureType);

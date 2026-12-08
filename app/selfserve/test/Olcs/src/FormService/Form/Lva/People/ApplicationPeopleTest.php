@@ -27,12 +27,12 @@ final class ApplicationPeopleTest extends MockeryTestCase
     /**
      * @var Sut
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var FormHelperService|m\Mock
      */
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     public function setUp(): void

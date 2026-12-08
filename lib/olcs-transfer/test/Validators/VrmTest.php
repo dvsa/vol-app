@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 final class VrmTest extends TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

@@ -23,7 +23,7 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
     /**
      * @var ForgotPasswordFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -55,7 +55,7 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new ForgotPasswordFactory();
     }
@@ -71,7 +71,7 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
     /**
      * @return PasswordService|m\MockInterface
      */
-    protected function passwordService(): m\MockInterface
+    private function passwordService(): m\MockInterface
     {
         if (! $this->serviceManager->has(PasswordService::class)) {
             $this->serviceManager->setService(
@@ -86,7 +86,7 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
     /**
      * @return ValidatableAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(

@@ -12,11 +12,11 @@ use Common\Controller\Lva\Adapters\VariationLvaAdapter;
 
 final class VariationLvaAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $container;
+    private $container;
 
-    protected $controller;
+    private $controller;
 
     #[\Override]
     protected function setUp(): void

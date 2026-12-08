@@ -15,7 +15,7 @@ final class AbstractCanEditEntityTest extends MockeryTestCase
     /**
      * @var AbstractCanEditEntity|m\Mock
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

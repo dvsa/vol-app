@@ -18,7 +18,7 @@ final class PublishValidationServiceTest extends \Mockery\Adapter\Phpunit\Mocker
     /**
      * @var \Dvsa\Olcs\Api\Service\Lva\Variation\PublishValidationService
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

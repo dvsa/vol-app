@@ -373,7 +373,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         parent::setUp();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new Login($this->authenticationService(), $this->authenticationAdapter());
     }
@@ -388,7 +388,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     /**
      * @return UserRepo|m\MockInterface
      */
-    protected function userRepository(): m\MockInterface
+    private function userRepository(): m\MockInterface
     {
         if (!array_key_exists('User', $this->repoMap)) {
             $repoMock = m::mock(UserRepo::class);
@@ -404,7 +404,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     /**
      * @return AuthenticationServiceInterface|m\LegacyMockInterface|m\MockInterface
      */
-    protected function authenticationService(): AuthenticationServiceInterface
+    private function authenticationService(): AuthenticationServiceInterface
     {
         if (!$this->serviceManager->has(AuthenticationServiceInterface::class)) {
             $authenticationService = m::mock(AuthenticationServiceInterface::class);
@@ -418,7 +418,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     /**
      * @return ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
      */
-    protected function authenticationAdapter(string $adapterClass = ValidatableAdapterInterface::class): ValidatableAdapterInterface
+    private function authenticationAdapter(string $adapterClass = ValidatableAdapterInterface::class): ValidatableAdapterInterface
     {
         if (!$this->serviceManager->has($adapterClass)) {
             $adapter = m::mock($adapterClass);

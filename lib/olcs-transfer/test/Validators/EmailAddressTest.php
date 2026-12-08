@@ -19,7 +19,7 @@ use Dvsa\Olcs\Transfer\Validators\EmailAddress;
  */
 final class EmailAddressTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

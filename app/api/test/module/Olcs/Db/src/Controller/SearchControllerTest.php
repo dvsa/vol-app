@@ -12,9 +12,9 @@ use Mockery as m;
 
 final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
 {
-    protected $mockSearchService;
+    private $mockSearchService;
 
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

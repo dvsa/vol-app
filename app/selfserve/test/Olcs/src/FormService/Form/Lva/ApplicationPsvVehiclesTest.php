@@ -24,9 +24,9 @@ final class ApplicationPsvVehiclesTest extends MockeryTestCase
     /**
      * @var ApplicationPsvVehicles
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
     #[\Override]
     public function setUp(): void

@@ -567,7 +567,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
     /**
      * @return Licence
      */
-    protected function makeMockLicence(): mixed
+    private function makeMockLicence(): mixed
     {
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
@@ -591,7 +591,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
      *
      * @return m\Mock
      */
-    protected function makeMockApplication(mixed $bundle, mixed $licence, mixed $status): mixed
+    private function makeMockApplication(mixed $bundle, mixed $licence, mixed $status): mixed
     {
         $application = m::mock(Application::class)->makePartial();
         $application->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);

@@ -21,7 +21,7 @@ use Olcs\FormService\Form\Lva\PsvVehiclesVehicle;
  */
 final class PsvVehiclesVehicleTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

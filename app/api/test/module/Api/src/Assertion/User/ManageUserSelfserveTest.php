@@ -18,9 +18,9 @@ use Dvsa\Olcs\Api\Entity\Bus\LocalAuthority;
  */
 final class ManageUserSelfserveTest extends MockeryTestCase
 {
-    protected Sut $sut;
+    private Sut $sut;
 
-    protected $auth;
+    private $auth;
 
     #[\Override]
     public function setUp(): void

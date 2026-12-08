@@ -41,7 +41,7 @@ final class LicenceOperatingCentreEntityTest extends EntityTester
      *
      * @return S4
      */
-    protected function setupS4(mixed $outcomeId = null): mixed
+    private function setupS4(mixed $outcomeId = null): mixed
     {
         $s4 = $this->instantiate(S4::class);
         if ($outcomeId !== null) {

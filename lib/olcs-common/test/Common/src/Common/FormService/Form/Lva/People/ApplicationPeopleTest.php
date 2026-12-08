@@ -17,9 +17,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class ApplicationPeopleTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     protected function setUp(): void

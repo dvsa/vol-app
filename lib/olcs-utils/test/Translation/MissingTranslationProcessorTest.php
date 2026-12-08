@@ -19,12 +19,12 @@ final class MissingTranslationProcessorTest extends TestCase
     /**
      * @var RendererInterface&Stub
      */
-    protected $mockRenderer;
+    private $mockRenderer;
 
     /**
      * @var ResolverInterface&Stub
      */
-    protected $mockResolver;
+    private $mockResolver;
 
     /**
      * Stand-in for the registered `getPlaceholder` view helper, which is
@@ -33,7 +33,7 @@ final class MissingTranslationProcessorTest extends TestCase
      *
      * @var \Closure
      */
-    protected $getPlaceholder;
+    private $getPlaceholder;
 
     public function setUp(): void
     {
@@ -234,7 +234,7 @@ final class MissingTranslationProcessorTest extends TestCase
         $this->assertNull($this->getService()->processEvent($event));
     }
 
-    protected function getService(
+    private function getService(
         ?RendererInterface $renderer = null,
         ?ResolverInterface $resolver = null,
     ): MissingTranslationProcessor {

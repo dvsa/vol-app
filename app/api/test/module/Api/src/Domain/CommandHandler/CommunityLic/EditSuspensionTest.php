@@ -96,7 +96,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
         $this->assertSame($result->getMessages(), ['The community licence has been suspended']);
     }
 
-    protected function mockUpdateSuspensionAndReasons(mixed $command, mixed $mockCommunityLicence, mixed $startDate): void
+    private function mockUpdateSuspensionAndReasons(mixed $command, mixed $mockCommunityLicence, mixed $startDate): void
     {
         $mockCommunityLicSuspension = m::mock(CommunityLicSuspensionEntity::class)
             ->shouldReceive('updateCommunityLicSuspension')

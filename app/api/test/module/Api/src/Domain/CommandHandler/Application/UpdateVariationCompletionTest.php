@@ -66,19 +66,19 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
      * @var  UpdateOperatingCentreHelper
      * @deprecated Use new test structure where possible
      */
-    protected $updateHelper;
+    private $updateHelper;
 
     /**
      * @var  VariationOperatingCentreHelper
      * @deprecated Use new test structure where possible
      */
-    protected $vocHelper;
+    private $vocHelper;
 
     /**
      * @var  FinancialStandingHelperService
      * @deprecated Use new test structure where possible
      */
-    protected $financialStandingHelper;
+    private $financialStandingHelper;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function handleCommandIsCallable(): void
@@ -1269,7 +1269,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->financialStandingHelperService();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new UpdateVariationCompletion();
 
@@ -1281,7 +1281,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|UpdateOperatingCentreHelper
      */
-    protected function updateHelper(): mixed
+    private function updateHelper(): mixed
     {
         $sm = $this->serviceManager();
         if (! $sm->has('UpdateOperatingCentreHelper')) {
@@ -1292,7 +1292,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         return $sm->get('UpdateOperatingCentreHelper');
     }
 
-    protected function overrideUpdateHelperWithMock(): void
+    private function overrideUpdateHelperWithMock(): void
     {
         $instance = $this->setUpMockService(UpdateOperatingCentreHelper::class);
         $instance->allows('getMessages')->andReturn([])->byDefault();
@@ -1302,7 +1302,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return FinancialStandingHelperService
      */
-    protected function financialStandingHelperService(): FinancialStandingHelperService
+    private function financialStandingHelperService(): FinancialStandingHelperService
     {
         $sm = $this->serviceManager();
         if (!$sm->has('FinancialStandingHelperService')) {
@@ -1315,7 +1315,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return VariationOperatingCentreHelper
      */
-    protected function variationOperatingCentreHelper(): VariationOperatingCentreHelper
+    private function variationOperatingCentreHelper(): VariationOperatingCentreHelper
     {
         $sm = $this->serviceManager();
         if (! $sm->has('VariationOperatingCentreHelper')) {
@@ -1329,7 +1329,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|AuthorizationService
      */
-    protected function authService(): m\MockInterface
+    private function authService(): m\MockInterface
     {
         $sm = $this->serviceManager();
         if (! $sm->has(AuthorizationService::class)) {
@@ -1342,7 +1342,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return Cmd
      */
-    protected function commandToUpdateOperatingCentresSectionForApplication(Application $application): Cmd
+    private function commandToUpdateOperatingCentresSectionForApplication(Application $application): Cmd
     {
         return Cmd::create([
             static::ID_PROPERTY => $application->getId(),

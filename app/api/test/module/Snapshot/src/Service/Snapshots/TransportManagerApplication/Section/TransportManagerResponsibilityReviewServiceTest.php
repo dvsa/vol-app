@@ -15,10 +15,10 @@ use Laminas\I18n\Translator\TranslatorInterface;
 final class TransportManagerResponsibilityReviewServiceTest extends MockeryTestCase
 {
     /** @var  TransportManagerApplication\Section\TransportManagerResponsibilityReviewService */
-    protected $sut;
+    private $sut;
 
     /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private $mockTranslator;
 
     #[\Override]
     public function setUp(): void

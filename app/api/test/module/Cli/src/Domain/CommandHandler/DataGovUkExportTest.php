@@ -44,7 +44,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
      */
     private $mockDbalResult;
 
-    protected $mockS3client;
+    private $mockS3client;
 
 
     public function setUp(): void

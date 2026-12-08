@@ -26,7 +26,7 @@ use Laminas\Mvc\Controller\Plugin\Params;
 
 final class UserRegistrationControllerTest extends TestCase
 {
-    protected $sut;
+    private $sut;
 
     private $mockTranslationHelper;
 

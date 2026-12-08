@@ -13,7 +13,7 @@ final class DvlaVehicleResponseToModelMapperTest extends TestCase
     /**
      * @var DvlaVehicleResponseToModelMapper
      */
-    protected $sut;
+    private $sut;
 
     public function setup(): void
     {

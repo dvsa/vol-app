@@ -25,7 +25,7 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
     protected const string JWT_SUBJECT = 'user4574';
     protected const string JWT_DOCUMENT = '0000000000000_OC00000000X_CoverLetter.rtf';
 
-    protected WebDavJsonWebTokenGenerationService $sut;
+    private WebDavJsonWebTokenGenerationService $sut;
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderDefaultLifetimeSecondsNotGreaterThanZero')]
     #[\PHPUnit\Framework\Attributes\Test]

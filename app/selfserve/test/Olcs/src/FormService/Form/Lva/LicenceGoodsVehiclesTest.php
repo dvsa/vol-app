@@ -25,11 +25,11 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
     /**
      * @var LicenceGoodsVehicles
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
-    protected $fsm;
+    private $fsm;
 
     #[\Override]
     public function setUp(): void

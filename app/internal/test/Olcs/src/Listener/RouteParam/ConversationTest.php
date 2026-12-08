@@ -24,7 +24,7 @@ use Olcs\Listener\RouteParams;
 
 final class ConversationTest extends TestCase
 {
-    protected Conversation $sut;
+    private Conversation $sut;
 
     #[\Override]
     public function setUp(): void

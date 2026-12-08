@@ -22,7 +22,7 @@ use Common\Service\Cqrs\Response;
  */
 final class BusShortControllerTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

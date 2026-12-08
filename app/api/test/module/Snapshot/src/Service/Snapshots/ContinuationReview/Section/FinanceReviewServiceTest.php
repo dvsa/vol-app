@@ -21,7 +21,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 final class FinanceReviewServiceTest extends MockeryTestCase
 {
     /** @var DeclarationReviewService */
-    protected $sut;
+    private $sut;
 
     /** @var ContinuationDetail */
     private $continuationDetail;

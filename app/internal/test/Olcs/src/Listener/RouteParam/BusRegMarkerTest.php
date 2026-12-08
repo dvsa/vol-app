@@ -44,7 +44,7 @@ final class BusRegMarkerTest extends TestCase
         $this->sut->attach($mockEventManager);
     }
 
-    protected function setupBusRegMarker(mixed $id, mixed $busRegData): void
+    private function setupBusRegMarker(mixed $id, mixed $busRegData): void
     {
         $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();

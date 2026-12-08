@@ -120,7 +120,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
     /**
      * @return MockInterface|CommunityLicRepo
      */
-    protected function communityLicenceRepository(): MockInterface
+    private function communityLicenceRepository(): MockInterface
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('CommunityLic')) {
@@ -143,7 +143,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
     /**
      * @return MockInterface|AuthorizationService
      */
-    protected function setUpAuthorizationService(): MockInterface
+    private function setUpAuthorizationService(): MockInterface
     {
         $service = m::mock(AuthorizationService::class);
         $service->shouldReceive('isGranted')->andReturn(false)->byDefault();

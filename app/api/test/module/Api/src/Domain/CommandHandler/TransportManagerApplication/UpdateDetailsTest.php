@@ -33,7 +33,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
     protected $sut;
 
     /** @var AcquiredRightsService|m\Mock */
-    protected $acquiredRightsServiceMock;
+    private $acquiredRightsServiceMock;
 
     public function setUp(): void
     {

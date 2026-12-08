@@ -22,10 +22,10 @@ use Laminas\Mvc\Controller\Plugin\Redirect;
 final class SearchControllerTest extends TestCase
 {
     /** @var Sut */
-    protected $sut;
+    private $sut;
 
     /** @var m\MockInterface */
-    protected $authService;
+    private $authService;
 
     #[\Override]
     public function setUp(): void

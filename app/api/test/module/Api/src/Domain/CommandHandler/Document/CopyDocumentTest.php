@@ -670,7 +670,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    protected function getMockDocument(mixed $trafficArea = null, int $getIdentifierCount = 2): m\MockInterface
+    private function getMockDocument(mixed $trafficArea = null, int $getIdentifierCount = 2): m\MockInterface
     {
         return m::mock()
             ->shouldReceive('getIdentifier')->withNoArgs()
@@ -712,7 +712,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
             ->getMock();
     }
 
-    protected function mockCopyDocumentsCommands(mixed $params, bool $emptyDownload = false): void
+    private function mockCopyDocumentsCommands(mixed $params, bool $emptyDownload = false): void
     {
         if (!$emptyDownload) {
             $mockDownloadedFile = m::mock(File::class)

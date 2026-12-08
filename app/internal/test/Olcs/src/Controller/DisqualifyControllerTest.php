@@ -23,9 +23,9 @@ use Laminas\InputFilter\InputInterface;
  */
 final class DisqualifyControllerTest extends MockeryTestCase
 {
-    protected $sut;
-    protected $mockFormHelper;
-    protected $mockFlashMessengerHelper;
+    private $sut;
+    private $mockFormHelper;
+    private $mockFlashMessengerHelper;
 
     #[\Override]
     protected function setUp(): void

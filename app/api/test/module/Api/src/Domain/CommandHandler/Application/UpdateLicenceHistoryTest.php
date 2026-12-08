@@ -170,7 +170,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getCommand(bool $inProgress = false, bool $removeField = false): mixed
+    private function getCommand(bool $inProgress = false, bool $removeField = false): mixed
     {
         $data = [
             'id' => 1,
@@ -191,7 +191,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         return Cmd::create($data);
     }
 
-    protected function getApplication(): m\MockInterface
+    private function getApplication(): m\MockInterface
     {
         return m::mock(ApplicationEntity::class)->makePartial();
     }

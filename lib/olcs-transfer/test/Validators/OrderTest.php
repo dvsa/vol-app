@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Validators\Order;
  */
 final class OrderTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

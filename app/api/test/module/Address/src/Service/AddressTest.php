@@ -18,10 +18,10 @@ use Laminas\Http\Response;
 final class AddressTest extends MockeryTestCase
 {
     /**  @var Client */
-    protected $client;
+    private $client;
 
     /**  @var Address */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void
@@ -58,7 +58,7 @@ final class AddressTest extends MockeryTestCase
         $this->sut->lookupAddress($postcode);
     }
 
-    protected function mockClientLookup(mixed $postcode, mixed $content = null, int $statusCode = 200): void
+    private function mockClientLookup(mixed $postcode, mixed $content = null, int $statusCode = 200): void
     {
         /** @var Response $response */
         $response = m::mock(Response::class)->makePartial();

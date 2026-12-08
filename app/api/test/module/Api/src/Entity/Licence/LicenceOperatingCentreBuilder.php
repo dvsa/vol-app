@@ -16,7 +16,7 @@ final class LicenceOperatingCentreBuilder implements BuilderInterface
     /**
      * @var LicenceOperatingCentre
      */
-    protected $instance;
+    private $instance;
 
     public function __construct(Licence $licence, ?int $id = self::AN_ID)
     {

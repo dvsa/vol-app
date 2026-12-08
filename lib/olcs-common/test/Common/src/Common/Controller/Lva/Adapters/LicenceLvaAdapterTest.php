@@ -14,7 +14,7 @@ use Laminas\Form\FieldsetInterface;
 
 final class LicenceLvaAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void

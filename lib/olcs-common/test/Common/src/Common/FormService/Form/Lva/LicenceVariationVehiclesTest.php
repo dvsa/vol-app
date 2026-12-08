@@ -15,9 +15,9 @@ use Common\FormService\Form\Lva\LicenceVariationVehicles;
  */
 final class LicenceVariationVehiclesTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     protected function setUp(): void

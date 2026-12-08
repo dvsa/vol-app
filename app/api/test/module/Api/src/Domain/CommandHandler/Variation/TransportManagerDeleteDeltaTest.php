@@ -105,7 +105,7 @@ final class TransportManagerDeleteDeltaTest extends AbstractCommandHandlerTestCa
     /**
      * @return \Dvsa\Olcs\Api\Entity\Licence\Licence
      */
-    protected function getLicence(mixed $id = null): mixed
+    private function getLicence(mixed $id = null): mixed
     {
         $organisation = new \Dvsa\Olcs\Api\Entity\Organisation\Organisation();
         $status = new \Dvsa\Olcs\Api\Entity\System\RefData();
@@ -118,7 +118,7 @@ final class TransportManagerDeleteDeltaTest extends AbstractCommandHandlerTestCa
     /**
      * @return \Dvsa\Olcs\Api\Entity\Application\Application
      */
-    protected function getApplication(mixed $licence = null): mixed
+    private function getApplication(mixed $licence = null): mixed
     {
         if ($licence === null) {
             $licence = $this->getLicence();

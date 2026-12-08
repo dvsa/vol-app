@@ -21,7 +21,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
     private $sut;
 
     /** @var LicenceDataService */
-    protected $licenceDataService;
+    private $licenceDataService;
 
     protected function setUp(): void
     {
@@ -110,7 +110,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected function getSingleExpected(): array
+    private function getSingleExpected(): array
     {
         $expected = [
             'val-1' => 'Value 1',
@@ -124,7 +124,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected function getSingleSource(): array
+    private function getSingleSource(): array
     {
         $source = [
             0 => ['id' => 'val-1', 'description' => 'Value 1'],

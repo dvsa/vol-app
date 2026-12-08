@@ -24,9 +24,9 @@ final class ApplicationLicenceHistoryTest extends MockeryTestCase
     /**
      * @var ApplicationLicenceHistory
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
     #[\Override]
     public function setUp(): void

@@ -15,7 +15,7 @@ final class AddressFactoryTest extends MockeryTestCase
     /**
      * @var AddressFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

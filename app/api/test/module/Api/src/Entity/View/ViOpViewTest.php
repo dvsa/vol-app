@@ -16,12 +16,12 @@ final class ViOpViewTest extends \PHPUnit\Framework\TestCase
     /**
      * @var ViOpView
      */
-    protected $entity;
+    private $entity;
 
     /**
      * @var array
      */
-    protected $testData;
+    private $testData;
 
     public function setUp(): void
     {

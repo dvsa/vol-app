@@ -17,7 +17,7 @@ final class ApplicationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
 {
     protected $classToTest = ApplicationPsvVehicles::class;
 
-    protected $formName = 'Lva\PsvVehicles';
+    private $formName = 'Lva\PsvVehicles';
 
     public function setUp(): void
     {

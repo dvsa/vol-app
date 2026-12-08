@@ -15,8 +15,8 @@ use Laminas\Http\Request;
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Olcs\Controller\Traits\DocumentSearchTrait::class)]
 final class DocumentSearchTraitTest extends MockeryTestCase
 {
-    protected $mockFormHelper;
-    protected $docSubCategoryDataService;
+    private $mockFormHelper;
+    private $docSubCategoryDataService;
 
     public const int CAT_ID = 8001;
 

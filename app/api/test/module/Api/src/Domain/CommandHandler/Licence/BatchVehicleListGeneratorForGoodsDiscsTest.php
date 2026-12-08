@@ -20,7 +20,7 @@ use Dvsa\Olcs\Api\Entity\Queue\Queue;
  */
 final class BatchVehicleListGeneratorForGoodsDiscsTest extends AbstractCommandHandlerTestCase
 {
-    protected $batchSize = 180;
+    private $batchSize = 180;
 
     public function setUp(): void
     {
@@ -70,7 +70,7 @@ final class BatchVehicleListGeneratorForGoodsDiscsTest extends AbstractCommandHa
         $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getLicences(): mixed
+    private function getLicences(): mixed
     {
         $licences = [];
         for ($i = 0; $i < $this->batchSize + 2; $i++) {

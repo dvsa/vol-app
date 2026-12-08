@@ -24,7 +24,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationPeopleReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     /** @var PeopleReviewService */
     private $mockPeopleReview;

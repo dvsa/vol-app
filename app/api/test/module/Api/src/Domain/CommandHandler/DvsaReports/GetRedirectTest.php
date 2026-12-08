@@ -28,9 +28,9 @@ final class GetRedirectTest extends AbstractCommandHandlerTestCase
     /**
      * @var Client|(Client&LegacyMockInterface)|(Client&MockInterface)|LegacyMockInterface|MockInterface
      */
-    protected $mockHttpClient;
+    private $mockHttpClient;
 
-    protected $config = [
+    private $config = [
         'top-report-link' => [
             'targetUrl' => 'apiurl',
             'apiKey' => '123',

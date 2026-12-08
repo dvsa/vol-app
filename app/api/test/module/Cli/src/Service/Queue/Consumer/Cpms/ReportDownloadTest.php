@@ -21,7 +21,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
     protected $sut;
 
     /** @var m\MockInterface */
-    protected $qhm;
+    private $qhm;
 
     #[\Override]
     protected function instantiate(): void
@@ -250,7 +250,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
      * @param array $expectedDtoData
      * @param array $result to be returned by $response->getResult()
      */
-    protected function expectQuery(mixed $class, mixed $expectedDtoData, mixed $result): void
+    private function expectQuery(mixed $class, mixed $expectedDtoData, mixed $result): void
     {
         $this->qhm
             ->shouldReceive('handleQuery')
@@ -275,7 +275,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
      * @param array $expectedDtoData
      * @param string|\Exception $exception
      */
-    protected function expectQueryException(mixed $class, mixed $expectedDtoData, mixed $exception, string $exceptionMsg = ''): void
+    private function expectQueryException(mixed $class, mixed $expectedDtoData, mixed $exception, string $exceptionMsg = ''): void
     {
         if (is_string($exception)) {
             $exception = new $exception($exceptionMsg);

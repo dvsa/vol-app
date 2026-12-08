@@ -18,10 +18,10 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     /**
      * @var SignatureReviewService
      */
-    protected $sut;
+    private $sut;
 
     /** @var TranslatorInterface */
-    protected $translator;
+    private $translator;
 
     #[\Override]
     public function setUp(): void

@@ -28,7 +28,7 @@ final class LoginControllerFactoryTest extends MockeryTestCase
     /**
      * @var LoginControllerFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -68,12 +68,12 @@ final class LoginControllerFactoryTest extends MockeryTestCase
         $this->assertInstanceOf(LoginController::class, $result->getDelegate());
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new LoginControllerFactory();
     }
 
-    protected function setUpDefaultServices(ServiceManager $serviceManager): void
+    private function setUpDefaultServices(ServiceManager $serviceManager): void
     {
         $serviceManager->setService(InternalCommandAdapter::class, $this->createStub(InternalCommandAdapter::class));
         $serviceManager->setService(AuthenticationServiceInterface::class, $this->createStub(AuthenticationServiceInterface::class));

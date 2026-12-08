@@ -15,7 +15,7 @@ use Dvsa\Olcs\Email\Domain\Command\SendEmail as SendEmailCmd;
  */
 final class MessageTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

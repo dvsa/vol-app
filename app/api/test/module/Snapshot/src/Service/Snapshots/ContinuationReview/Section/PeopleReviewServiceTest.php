@@ -22,7 +22,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 final class PeopleReviewServiceTest extends MockeryTestCase
 {
     /** @var PeopleReviewService review service */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

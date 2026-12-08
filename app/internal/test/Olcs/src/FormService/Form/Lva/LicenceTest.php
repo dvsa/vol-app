@@ -19,7 +19,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class LicenceTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

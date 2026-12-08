@@ -20,7 +20,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
     /**
      * @var \Mockery\Mock
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

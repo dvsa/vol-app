@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Validators\ApplicationStatus;
  */
 final class ApplicationStatusTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

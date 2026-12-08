@@ -35,32 +35,32 @@ final class GeneratorTest extends MockeryTestCase
     /**
      * @var \Mockery\MockInterface|CurrentDiscsReviewService
      */
-    protected $currentDiscsReviewService;
+    private $currentDiscsReviewService;
 
     /**
      * @var \Mockery\MockInterface|OperatorLicenceReviewService
      */
-    protected $operatorLicenceReviewService;
+    private $operatorLicenceReviewService;
 
     /**
      * @var \Mockery\MockInterface|CommunityLicenceReviewService
      */
-    protected $communityLicenceReviewService;
+    private $communityLicenceReviewService;
 
     /**
      * @var \Mockery\MockInterface|DeclarationReviewService
      */
-    protected $declarationReviewService;
+    private $declarationReviewService;
 
     /**
      * @var \Mockery\MockInterface|SignatureReviewService
      */
-    protected $signatureReviewService;
+    private $signatureReviewService;
 
     /**
      * @var Generator
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -122,7 +122,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->assertSame($expected, $variables);
     }
 
-    protected function setServices(mixed $surrender): void
+    private function setServices(mixed $surrender): void
     {
         $this->licenceDetailsService->shouldReceive('getConfigFromData')
             ->once()->with($surrender)->andReturn('licenceDetails');

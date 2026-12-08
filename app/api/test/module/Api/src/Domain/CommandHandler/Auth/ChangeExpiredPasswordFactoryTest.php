@@ -28,7 +28,7 @@ final class ChangeExpiredPasswordFactoryTest extends MockeryTestCase
     /**
      * @var ChangeExpiredPasswordFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -64,7 +64,7 @@ final class ChangeExpiredPasswordFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new ChangeExpiredPasswordFactory();
     }
@@ -79,7 +79,7 @@ final class ChangeExpiredPasswordFactoryTest extends MockeryTestCase
     /**
      * @return ValidatableAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(

@@ -20,11 +20,11 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
     /**
      * @var ApplicationTypeOfLicence
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
-    protected $fsm;
+    private $fsm;
     private $permission;
 
     #[\Override]

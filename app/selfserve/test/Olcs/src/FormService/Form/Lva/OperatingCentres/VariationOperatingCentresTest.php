@@ -31,18 +31,18 @@ use LmcRbacMvc\Service\AuthorizationService;
 
 final class VariationOperatingCentresTest extends MockeryTestCase
 {
-    protected $form;
+    private $form;
 
     /**
      * @var VariationOperatingCentres
      */
-    protected $sut;
+    private $sut;
 
-    protected $mockFormHelper;
+    private $mockFormHelper;
 
-    protected $tableBuilder;
+    private $tableBuilder;
 
-    protected $translator;
+    private $translator;
 
     #[\Override]
     public function setUp(): void
@@ -258,7 +258,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $this->assertSame($this->form, $form);
     }
 
-    protected function mockPopulateFormTable(array $data): m\LegacyMockInterface
+    private function mockPopulateFormTable(array $data): m\LegacyMockInterface
     {
         $table = m::mock(TableBuilder::class);
         $tableElement = m::mock(Fieldset::class);

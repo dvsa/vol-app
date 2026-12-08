@@ -27,13 +27,13 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
     /**
      * @var ApplicationFinancialEvidence
      */
-    protected $sut;
+    private $sut;
     /** @var  FormHelperService */
-    protected $fh;
+    private $fh;
     /** @var  m\MockInterface */
-    protected $urlHelper;
+    private $urlHelper;
     /** @var  m\MockInterface */
-    protected $translator;
+    private $translator;
 
     private $vpm;
 

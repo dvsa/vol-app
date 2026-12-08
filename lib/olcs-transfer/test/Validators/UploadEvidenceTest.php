@@ -16,7 +16,7 @@ use Laminas\Validator\Translator\TranslatorInterface;
  */
 final class UploadEvidenceTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

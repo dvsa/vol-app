@@ -17,9 +17,9 @@ use Laminas\Form\FieldsetInterface;
  */
 final class ApplicationCommunityLicencesTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     protected function setUp(): void

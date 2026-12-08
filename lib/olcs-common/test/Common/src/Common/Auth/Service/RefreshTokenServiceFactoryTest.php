@@ -16,7 +16,7 @@ final class RefreshTokenServiceFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    protected RefreshTokenServiceFactory $sut;
+    private RefreshTokenServiceFactory $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -48,7 +48,7 @@ final class RefreshTokenServiceFactoryTest extends MockeryTestCase
         $this->assertInstanceOf(RefreshTokenService::class, $result);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new RefreshTokenServiceFactory();
     }

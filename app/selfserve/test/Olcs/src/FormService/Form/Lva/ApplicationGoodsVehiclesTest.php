@@ -27,11 +27,11 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
     /**
      * @var ApplicationGoodsVehicles
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
-    protected $fsm;
+    private $fsm;
 
     #[\Override]
     public function setUp(): void

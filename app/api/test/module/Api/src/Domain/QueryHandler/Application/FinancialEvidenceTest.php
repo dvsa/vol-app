@@ -163,7 +163,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
         $this->assertEquals($expectedResult, $this->sut->handleQuery($query)->serialize());
     }
 
-    protected function getMockOrganisationLicences(): array
+    private function getMockOrganisationLicences(): array
     {
         $values = [
             // id, category, vehicle auth

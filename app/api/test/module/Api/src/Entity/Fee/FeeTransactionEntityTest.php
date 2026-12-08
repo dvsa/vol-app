@@ -23,7 +23,7 @@ final class FeeTransactionEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

@@ -39,52 +39,52 @@ final class GeneratorTest extends MockeryTestCase
     /**
      * @var \Mockery\MockInterface|PhpRenderer
      */
-    protected $viewRenderer;
+    private $viewRenderer;
 
     /**
      * @var \Mockery\MockInterface|NiTextTranslation
      */
-    protected $niTextTranslation;
+    private $niTextTranslation;
 
     /**
      * @var \Mockery\MockInterface|TransportManagerMainReviewService
      */
-    protected $transportManagerMainReviewService;
+    private $transportManagerMainReviewService;
 
     /**
      * @var \Mockery\MockInterface|TransportManagerResponsibilityReviewService
      */
-    protected $transportManagerResponsibilityReviewService;
+    private $transportManagerResponsibilityReviewService;
 
     /**
      * @var \Mockery\MockInterface|TransportManagerOtherEmploymentReviewService
      */
-    protected $transportManagerOtherEmploymentReviewService;
+    private $transportManagerOtherEmploymentReviewService;
 
     /**
      * @var \Mockery\MockInterface|TransportManagerPreviousConvictionReviewService
      */
-    protected $transportManagerPreviousConvictionReviewService;
+    private $transportManagerPreviousConvictionReviewService;
 
     /**
      * @var \Mockery\MockInterface|TransportManagerPreviousLicenceReviewService
      */
-    protected $transportManagerPreviousLicenceReviewService;
+    private $transportManagerPreviousLicenceReviewService;
 
     /**
      * @var \Mockery\MockInterface|TransportManagerDeclarationReviewService
      */
-    protected $transportManagerDeclarationReviewService;
+    private $transportManagerDeclarationReviewService;
 
     /**
      * @var \Mockery\MockInterface|TransportManagerSignatureReviewService
      */
-    protected $transportManagerSignatureReviewService;
+    private $transportManagerSignatureReviewService;
 
     /**
      * @var Generator
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

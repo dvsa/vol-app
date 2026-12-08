@@ -18,7 +18,7 @@ final class SoleTraderDisqualificationMarkerTest extends TestCase
      *
      * @var \Olcs\Service\Marker\BusRegEbsrMarker
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

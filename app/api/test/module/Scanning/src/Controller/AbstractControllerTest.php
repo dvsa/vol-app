@@ -22,8 +22,8 @@ use Laminas\Http\Headers;
  */
 final class AbstractControllerTest extends MockeryTestCase
 {
-    protected $sut;
-    protected $response;
+    private $sut;
+    private $response;
 
     #[\Override]
     protected function setUp(): void
@@ -37,7 +37,7 @@ final class AbstractControllerTest extends MockeryTestCase
         Logger::setLogger(new \Psr\Log\NullLogger());
     }
 
-    protected function shouldErrorWith(mixed $code): void
+    private function shouldErrorWith(mixed $code): void
     {
         $this->response->expects('setStatusCode')
             ->with($code)

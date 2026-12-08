@@ -24,19 +24,19 @@ use Laminas\Form\FormInterface;
  */
 final class CreateVariationProcessingServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface */
-    protected $formHelper;
+    private $formHelper;
 
     /** @var  m\MockInterface */
-    protected $annotationBuilder;
+    private $annotationBuilder;
 
     /** @var  m\MockInterface */
-    protected $commandService;
+    private $commandService;
 
     /** @var  m\MockInterface */
-    protected $dateHelper;
+    private $dateHelper;
 
     #[\Override]
     public function setUp(): void

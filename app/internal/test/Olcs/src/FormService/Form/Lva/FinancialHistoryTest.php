@@ -15,10 +15,10 @@ use Laminas\Form\ElementInterface;
 final class FinancialHistoryTest extends MockeryTestCase
 {
     /** @var  FinancialHistory */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
+    private $formHelper;
 
 
     #[\Override]

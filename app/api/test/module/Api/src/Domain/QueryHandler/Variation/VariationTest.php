@@ -129,7 +129,7 @@ final class VariationTest extends QueryHandlerTestCase
         $this->assertSame($expected, $result->serialize());
     }
 
-    protected function getMockFee(mixed $amount): mixed
+    private function getMockFee(mixed $amount): mixed
     {
         $mock = m::mock(FeeEntity::class)->makePartial();
         return $mock;

@@ -20,7 +20,7 @@ use Laminas\Mvc\Controller\Plugin\Params;
 
 final class UserForgotUsernameControllerTest extends TestCase
 {
-    protected $sut;
+    private $sut;
 
     private $mockflashMessengerHelper;
 

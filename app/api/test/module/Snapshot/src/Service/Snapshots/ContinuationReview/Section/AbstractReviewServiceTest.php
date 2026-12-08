@@ -15,7 +15,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
     private $sut;
 
     /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private $mockTranslator;
 
     #[\Override]
     public function setUp(): void

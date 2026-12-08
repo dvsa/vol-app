@@ -30,17 +30,17 @@ final class VariationOperatingCentreHelperTest extends MockeryTestCase
     /**
      * @var VariationOperatingCentreHelper
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var ApplicationOperatingCentre
      */
-    protected $aocRepo;
+    private $aocRepo;
 
     /**
      * @var LicenceOperatingCentre
      */
-    protected $locRepo;
+    private $locRepo;
 
     #[\Override]
     public function setUp(): void

@@ -12,7 +12,7 @@ final class OrganisationBuilder implements BuilderInterface
     /**
      * @var Organisation
      */
-    protected $instance;
+    private $instance;
 
     /**
      * @param int|null $id

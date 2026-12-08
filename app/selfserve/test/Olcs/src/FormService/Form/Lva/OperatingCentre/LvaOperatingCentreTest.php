@@ -28,9 +28,9 @@ final class LvaOperatingCentreTest extends MockeryTestCase
     protected const string GUIDE_NI_NEW = 'advertising-your-operating-centre-ni-new';
     protected const string GUIDE_GB_NEW = 'advertising-your-operating-centre-gb-new';
     protected const string GUIDE_GB_VAR = 'advertising-your-operating-centre-gb-var';
-    protected $sut;
+    private $sut;
 
-    protected $valueOptions = [
+    private $valueOptions = [
         'adPlaced' => 'lva-oc-adplaced-y-selfserve',
         'adPlacedLater' => 'lva-oc-adplaced-l-selfserve',
     ];

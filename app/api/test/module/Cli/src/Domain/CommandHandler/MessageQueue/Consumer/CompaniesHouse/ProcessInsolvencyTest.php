@@ -30,7 +30,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    protected $config = [
+    private $config = [
         'message_queue' => [
             'ProcessInsolvency_URL' => 'process_insolvency_queue_url'
         ]
@@ -432,7 +432,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         ));
     }
 
-    protected function getMockQueueService(): mixed
+    private function getMockQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -454,7 +454,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         return $queueService;
     }
 
-    protected function getMockCompaniesHouseClient(): m\MockInterface
+    private function getMockCompaniesHouseClient(): m\MockInterface
     {
         $mockClient = m::mock(CompaniesHouseClient::class);
         $mockClient->shouldReceive('getInsolvencyDetails')->with('1234')
@@ -464,7 +464,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         return $mockClient;
     }
 
-    protected function mockInsolvencyDataResponse(): array
+    private function mockInsolvencyDataResponse(): array
     {
         return [
             [
@@ -684,7 +684,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         ];
     }
 
-    protected function setupStandardService(): void
+    private function setupStandardService(): void
     {
         $this->mockedSmServices = [
             CompaniesHouseClient::class => $this->getMockCompaniesHouseClient(),
@@ -727,7 +727,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
         );
     }
 
-    protected function setupMockCHRepo(): void
+    private function setupMockCHRepo(): void
     {
         $mockCompany = m::mock(CHCompanyEntity::class);
         $mockCompany

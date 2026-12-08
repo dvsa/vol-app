@@ -12,9 +12,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class VariationConditionsUndertakingsAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $container;
+    private $container;
 
     #[\Override]
     protected function setUp(): void

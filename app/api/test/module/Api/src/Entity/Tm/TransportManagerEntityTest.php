@@ -33,7 +33,7 @@ final class TransportManagerEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    protected function getRefData(mixed $id): mixed
+    private function getRefData(mixed $id): mixed
     {
         $refData = new RefData();
         $refData->setId($id);

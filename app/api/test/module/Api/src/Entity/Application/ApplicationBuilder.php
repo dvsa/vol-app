@@ -19,7 +19,7 @@ final class ApplicationBuilder implements BuilderInterface
     /**
      * @var Application
      */
-    protected $instance;
+    private $instance;
 
     /**
      * @param int|null $id

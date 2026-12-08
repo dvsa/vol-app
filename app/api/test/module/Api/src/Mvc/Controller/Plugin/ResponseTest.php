@@ -20,7 +20,7 @@ use Laminas\View\Model\JsonModel;
 final class ResponseTest extends MockeryTestCase
 {
     /** @var  Plugin\Response */
-    protected $sut;
+    private $sut;
     /** @var  HttpResponse */
     private $response;
 

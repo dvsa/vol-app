@@ -27,7 +27,7 @@ final class ValidationHandlerManagerTest extends MockeryTestCase
     /**
      * @var ValidationHandlerManager
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

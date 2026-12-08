@@ -24,7 +24,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
         ],
     ];
 
-    protected GovUkAccount $provider;
+    private GovUkAccount $provider;
 
     #[\Override]
     public function setUp(): void

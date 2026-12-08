@@ -24,7 +24,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationControllerTraitTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
 
     #[\Override]
@@ -203,7 +203,7 @@ final class VariationControllerTraitTest extends MockeryTestCase
      *
      * @param array $applicationData
      */
-    protected function setupGetApplicationData(mixed $applicationData): void
+    private function setupGetApplicationData(mixed $applicationData): void
     {
         $mockResponse = m::mock();
         $mockResponse->expects('isOk')->withNoArgs()->andReturn(true);

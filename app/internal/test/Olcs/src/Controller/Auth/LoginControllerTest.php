@@ -33,12 +33,12 @@ use PHPUnit\Framework\Attributes\Test;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class LoginControllerTest extends MockeryTestCase
 {
-    protected $authenticationService;
-    protected $currentUser;
-    protected $flashMessenger;
-    protected $formHelper;
-    protected $redirectHelper;
-    protected $authChallengeContainer;
+    private $authenticationService;
+    private $currentUser;
+    private $flashMessenger;
+    private $formHelper;
+    private $redirectHelper;
+    private $authChallengeContainer;
 
 
     public const array EMPTY_FORM_DATA = [
@@ -207,7 +207,7 @@ final class LoginControllerTest extends MockeryTestCase
 
     #[Depends('postActionIsCallable')]
     #[Test]
-    protected function postActionRedirectsToDashboardWhenUserAlreadyLoggedIn(): void
+    private function postActionRedirectsToDashboardWhenUserAlreadyLoggedIn(): void
     {
         $identity = $this->createMock(User::class);
         $identity->method('isAnonymous')->willReturn(true);
@@ -505,7 +505,7 @@ final class LoginControllerTest extends MockeryTestCase
     /**
      * @return LoginController
      */
-    protected function setUpSut(): LoginController
+    private function setUpSut(): LoginController
     {
         return new LoginController(
             $this->createStub(\Olcs\Auth\Adapter\InternalCommandAdapter::class),
@@ -523,7 +523,7 @@ final class LoginControllerTest extends MockeryTestCase
     /**
      * @return HttpResponse
      */
-    protected function redirect(): HttpResponse
+    private function redirect(): HttpResponse
     {
         $response = new HttpResponse();
         $response->setStatusCode(HttpResponse::STATUS_CODE_302);
@@ -534,7 +534,7 @@ final class LoginControllerTest extends MockeryTestCase
      * @param array|null $data
      * @return Request
      */
-    protected function postRequest(?array $data = null, ?array $query = null): Request
+    private function postRequest(?array $data = null, ?array $query = null): Request
     {
         $request = new Request();
         $request->setMethod(Request::METHOD_POST);

@@ -17,11 +17,11 @@ final class LicenceBusinessTypeTest extends MockeryTestCase
     /**
      * @var LicenceBusinessType
      */
-    protected $sut;
+    private $sut;
 
-    protected $fsm;
+    private $fsm;
 
-    protected $fh;
+    private $fh;
 
     #[\Override]
     protected function setUp(): void

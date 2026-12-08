@@ -22,10 +22,10 @@ final class FinancialHistoryTest extends MockeryTestCase
 {
     public $translator;
     /** @var  FinancialHistory */
-    protected $sut;
+    private $sut;
 
     /** @var FormHelperService|m\Mock */
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     protected function setUp(): void

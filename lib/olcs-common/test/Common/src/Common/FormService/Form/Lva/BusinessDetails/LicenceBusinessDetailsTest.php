@@ -17,11 +17,11 @@ use Common\FormService\Form\Lva\Licence;
  */
 final class LicenceBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $fsl;
+    private $fsl;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     protected function setUp(): void

@@ -20,7 +20,7 @@ use Laminas\Mvc\Controller\PluginManager;
  */
 final class XmlControllerTest extends TestCase
 {
-    protected $commandHandlerManager;
+    private $commandHandlerManager;
 
     #[\Override]
     public function setUp(): void
@@ -32,7 +32,7 @@ final class XmlControllerTest extends TestCase
      * @param $mockSl
      * @return XmlController
      */
-    protected function setupSut(mixed $mockSl): mixed
+    private function setupSut(mixed $mockSl): mixed
     {
         $sut = new XmlController($this->commandHandlerManager);
         $sut->setPluginManager($mockSl);
@@ -101,7 +101,7 @@ final class XmlControllerTest extends TestCase
      * @param $mockCommandHandler
      * @return m\MockInterface
      */
-    protected function getMockSl(mixed $mockResponse, mixed $mockParams): m\MockInterface
+    private function getMockSl(mixed $mockResponse, mixed $mockParams): m\MockInterface
     {
         $mockSl = m::mock(PluginManager::class);
         $mockSl->expects('get')->with('response', null)->andReturn($mockResponse);

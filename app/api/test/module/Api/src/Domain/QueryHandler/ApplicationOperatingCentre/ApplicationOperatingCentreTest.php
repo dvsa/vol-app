@@ -27,7 +27,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
  */
 final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
 {
-    protected $expectedBundle = [
+    private $expectedBundle = [
         'operatingCentre' => [
             'address' => [
                 'countryCode'
@@ -237,7 +237,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         $this->assertSame($expected, $result->serialize());
     }
 
-    protected function setAuthUser(mixed $role = null): void
+    private function setAuthUser(mixed $role = null): void
     {
         if (is_null($role)) {
             $role = new ArrayCollection([]);

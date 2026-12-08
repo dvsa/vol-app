@@ -26,8 +26,8 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
 {
     protected const string COOKIE_NAME = 'cookie';
     private IdentityProviderInterface $identityProviderMock;
-    protected Redirect $redirectHelperMock;
-    protected SessionTimeoutController $sut;
+    private Redirect $redirectHelperMock;
+    private SessionTimeoutController $sut;
 
     #[Test]
     public function indexActionIsCallable(): void
@@ -118,7 +118,7 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         $this->redirectHelperMock = m::mock(Redirect::class);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new SessionTimeoutController(
             $this->identityProviderMock,
@@ -126,7 +126,7 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         );
     }
 
-    protected function setUpRequest(?string $url = null, ?array $input = null): Request
+    private function setUpRequest(?string $url = null, ?array $input = null): Request
     {
         $uri = m::mock(Http::class);
 
@@ -137,7 +137,7 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         return $request;
     }
 
-    protected function setUpIdentityWithClearSession(): void
+    private function setUpIdentityWithClearSession(): void
     {
         $identity = m::mock(User::class);
         $identity->expects('isAnonymous')

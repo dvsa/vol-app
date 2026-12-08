@@ -15,9 +15,9 @@ use Olcs\FormService\Form\Lva\LockBusinessDetails;
  */
 final class LockBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     public function setUp(): void

@@ -18,12 +18,12 @@ final class TaskSearchViewTest extends \PHPUnit\Framework\TestCase
     /**
      * @var TaskSearchView
      */
-    protected $entity;
+    private $entity;
 
     /**
      * @var array
      */
-    protected $testData;
+    private $testData;
 
     public function setUp(): void
     {

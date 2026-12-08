@@ -21,10 +21,10 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
  */
 final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private $mockTranslator;
 
     #[\Override]
     public function setUp(): void

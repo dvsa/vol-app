@@ -16,7 +16,7 @@ final class IdentityProviderFactoryTest extends MockeryTestCase
     /**
      * @var IdentityProviderFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void
@@ -99,7 +99,7 @@ final class IdentityProviderFactoryTest extends MockeryTestCase
         $this->sut->__invoke($this->serviceManager(), null);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new IdentityProviderFactory();
     }

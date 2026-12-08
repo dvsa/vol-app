@@ -24,7 +24,7 @@ final class ResetPasswordFactoryTest extends MockeryTestCase
     use MocksAbstractCommandHandlerServicesTrait;
     use MocksUserRepositoryTrait;
 
-    protected ResetPasswordFactory $sut;
+    private ResetPasswordFactory $sut;
 
     #[\Override]
     public function setUp(): void
@@ -32,7 +32,7 @@ final class ResetPasswordFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new ResetPasswordFactory();
     }

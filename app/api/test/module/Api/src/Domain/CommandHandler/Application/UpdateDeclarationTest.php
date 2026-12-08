@@ -486,7 +486,7 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         $this->assertSame(null, $application->getInterimReason());
     }
 
-    protected function getApplication(mixed $command): mixed
+    private function getApplication(mixed $command): mixed
     {
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId($command->getId());

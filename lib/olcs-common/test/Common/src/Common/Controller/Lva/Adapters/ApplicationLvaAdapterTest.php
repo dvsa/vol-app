@@ -11,9 +11,9 @@ use Common\Controller\Lva\Adapters\ApplicationLvaAdapter;
 
 final class ApplicationLvaAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $controller;
+    private $controller;
 
     #[\Override]
     protected function setUp(): void

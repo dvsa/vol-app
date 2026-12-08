@@ -26,7 +26,7 @@ final class LoginFactoryTest extends MockeryTestCase
     /**
      * @var LoginFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -58,7 +58,7 @@ final class LoginFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new LoginFactory();
     }
@@ -73,7 +73,7 @@ final class LoginFactoryTest extends MockeryTestCase
     /**
      * @return AuthenticationServiceInterface|m\MockInterface
      */
-    protected function authenticationService(): m\MockInterface
+    private function authenticationService(): m\MockInterface
     {
         if (! $this->serviceManager->has(AuthenticationServiceInterface::class)) {
             $this->serviceManager->setService(
@@ -88,7 +88,7 @@ final class LoginFactoryTest extends MockeryTestCase
     /**
      * @return ValidatableAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(

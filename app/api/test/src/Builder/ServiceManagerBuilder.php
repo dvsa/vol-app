@@ -14,7 +14,7 @@ final class ServiceManagerBuilder implements BuilderInterface
     /**
      * @var callable
      */
-    protected $servicesProvider;
+    private $servicesProvider;
 
     public function __construct(callable $servicesProvider)
     {

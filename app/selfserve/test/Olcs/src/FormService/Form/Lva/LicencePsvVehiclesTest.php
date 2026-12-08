@@ -18,11 +18,11 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class LicencePsvVehiclesTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $fsm;
+    private $fsm;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     public function setUp(): void

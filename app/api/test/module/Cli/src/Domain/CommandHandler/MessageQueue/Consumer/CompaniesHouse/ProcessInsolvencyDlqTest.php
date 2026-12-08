@@ -17,7 +17,7 @@ use Mockery as m;
 
 final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    protected $config = [
+    private $config = [
         'message_queue' => [
             'ProcessInsolvencyDlq_URL' => 'process_insolvency_dlq_url'
         ],
@@ -132,7 +132,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
         $this->assertSame($flags, $response->getFlags());
     }
 
-    protected function getMockQueueService(): mixed
+    private function getMockQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -177,7 +177,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
         return $queueService;
     }
 
-    protected function setUpServices(): void
+    private function setUpServices(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getMockQueueService(),
@@ -187,7 +187,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
         $this->setupService();
     }
 
-    protected function getEmptyQueueService(): mixed
+    private function getEmptyQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -199,7 +199,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
         return $queueService;
     }
 
-    protected function setupServicesWithEmptyQueue(): void
+    private function setupServicesWithEmptyQueue(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getEmptyQueueService(),
@@ -209,7 +209,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
         $this->setupService();
     }
 
-    protected function setUpServicesWithDuplicateQueueEntries(): void
+    private function setUpServicesWithDuplicateQueueEntries(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getMockQueueServiceWithDuplicateEntries(),
@@ -219,7 +219,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
         $this->setupService();
     }
 
-    protected function getMockQueueServiceWithDuplicateEntries(): mixed
+    private function getMockQueueServiceWithDuplicateEntries(): mixed
     {
         $queueService = m::mock(Queue::class);
 

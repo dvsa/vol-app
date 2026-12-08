@@ -539,7 +539,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         ];
     }
 
-    protected static function getCommand(
+    private static function getCommand(
         mixed $niFlag,
         mixed $licenceType,
         mixed $operatorType = null,
@@ -561,7 +561,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         return Cmd::create($data);
     }
 
-    protected static function createRefDataMock(mixed $key): ?m\MockInterface
+    private static function createRefDataMock(mixed $key): ?m\MockInterface
     {
         if ($key === null) {
             return null;
@@ -570,7 +570,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         return m::mock(RefData::class)->makePartial()->setId($key);
     }
 
-    protected static function getApplication(mixed $niFlag, mixed $licenceType, mixed $operatorType, mixed $vehicleType = null): mixed
+    private static function getApplication(mixed $niFlag, mixed $licenceType, mixed $operatorType, mixed $vehicleType = null): mixed
     {
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);

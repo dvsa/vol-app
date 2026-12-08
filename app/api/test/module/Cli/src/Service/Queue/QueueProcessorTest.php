@@ -30,7 +30,7 @@ use Olcs\Logging\Log\Logger;
  */
 final class QueueProcessorTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     private $mockQueryHandlerManager;
 

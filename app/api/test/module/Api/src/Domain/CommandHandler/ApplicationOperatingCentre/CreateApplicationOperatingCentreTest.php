@@ -22,7 +22,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\ApplicationOperatingCentre\CreateApplica
  */
 final class CreateApplicationOperatingCentreTest extends AbstractCommandHandlerTestCase
 {
-    protected $s4;
+    private $s4;
 
     public function setUp(): void
     {

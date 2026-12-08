@@ -22,14 +22,14 @@ use Olcs\FormService\Form\Lva\VariationFinancialEvidence;
 final class VariationFinancialEvidenceTest extends MockeryTestCase
 {
     /** @var  VariationFinancialEvidence */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
+    private $formHelper;
     /** @var  m\MockInterface */
-    protected $urlHelper;
+    private $urlHelper;
     /** @var  m\MockInterface */
-    protected $translator;
+    private $translator;
 
     #[\Override]
     public function setUp(): void

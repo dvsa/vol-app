@@ -8,7 +8,7 @@ use Dvsa\Olcs\Transfer\Validators\Sort;
 
 final class SortTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

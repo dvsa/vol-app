@@ -16,7 +16,7 @@ use Mockery as m;
 final class SubmissionActionTypesTest extends AbstractDataServiceTestCase
 {
     /** @var SubmissionActionTypes */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface */
     private $refDataService;

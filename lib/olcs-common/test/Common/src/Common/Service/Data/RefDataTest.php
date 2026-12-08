@@ -65,7 +65,7 @@ final class RefDataTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected static function getGroupExpected()
+    private static function getGroupExpected()
     {
         return [
             'parent' =>  [
@@ -93,7 +93,7 @@ final class RefDataTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'val-1' => 'Value 1',
@@ -105,7 +105,7 @@ final class RefDataTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => 'val-1', 'description' => 'Value 1'],
@@ -119,7 +119,7 @@ final class RefDataTest extends RefDataTestCase
      *
      * @psalm-return list{array{id: 'parent', description: 'Parent'}, array{id: 'val-1', description: 'Value 1', parent: array{id: 'p1', description: 'd1'}}, array{id: 'val-2', description: 'Value 2', parent: array{id: 'p2', description: 'd2'}}, array{id: 'val-3', description: 'Value 3', parent: array{id: 'p3', description: 'd3'}}}
      */
-    protected static function getGroupSource(): array
+    private static function getGroupSource(): array
     {
         return [
             ['id' => 'parent', 'description' => 'Parent'],

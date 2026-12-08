@@ -10,7 +10,7 @@ use Dvsa\Olcs\Api\Service\Lva\RestrictionService;
 final class RestrictionServiceTest extends \PHPUnit\Framework\TestCase
 {
     /** @var  RestrictionService */
-    protected $helper;
+    private $helper;
 
     /**
      * Setup the helper

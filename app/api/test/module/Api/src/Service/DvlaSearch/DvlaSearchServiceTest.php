@@ -25,22 +25,22 @@ final class DvlaSearchServiceTest extends MockeryTestCase
     /**
      * @var DvlaSearchService
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var MockHandler
      */
-    protected $mockHandler;
+    private $mockHandler;
 
     /**
      * @var LoggerInterface
      */
-    protected $logger;
+    private $logger;
 
     /**
      * @var GuzzleHttpClient
      */
-    protected $httpClient;
+    private $httpClient;
 
     public function setUp(): void
     {

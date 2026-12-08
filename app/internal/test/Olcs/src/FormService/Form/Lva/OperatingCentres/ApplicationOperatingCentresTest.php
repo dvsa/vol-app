@@ -26,16 +26,16 @@ use Common\RefData;
  */
 final class ApplicationOperatingCentresTest extends MockeryTestCase
 {
-    protected $form;
+    private $form;
 
     /**
      * @var ApplicationOperatingCentres
      */
-    protected $sut;
+    private $sut;
 
-    protected $mockFormHelper;
+    private $mockFormHelper;
 
-    protected $tableBuilder;
+    private $tableBuilder;
 
     #[\Override]
     public function setUp(): void
@@ -110,7 +110,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->assertSame($this->form, $form);
     }
 
-    protected function mockPopulateFormTable(mixed $data): m\MockInterface
+    private function mockPopulateFormTable(mixed $data): m\MockInterface
     {
         $columns = [
             'noOfVehiclesRequired' => [

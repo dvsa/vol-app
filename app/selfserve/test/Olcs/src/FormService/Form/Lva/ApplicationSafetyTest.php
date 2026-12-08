@@ -23,9 +23,9 @@ final class ApplicationSafetyTest extends MockeryTestCase
     /**
      * @var ApplicationSafety
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
     #[\Override]
     public function setUp(): void

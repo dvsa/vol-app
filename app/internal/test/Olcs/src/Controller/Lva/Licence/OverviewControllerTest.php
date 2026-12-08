@@ -36,8 +36,8 @@ use Laminas\Mvc\Controller\Plugin\Redirect;
  */
 final class OverviewControllerTest extends AbstractLvaControllerTestCase
 {
-    protected $mockLicenceOverviewHelper;
-    protected $mockFormHelper;
+    private $mockLicenceOverviewHelper;
+    private $mockFormHelper;
 
     public function setUp(): void
     {
@@ -505,7 +505,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->assertSame('sections/licence/pages/overview', $view->getTemplate());
     }
 
-    protected function mockTcAreaSelect(mixed $form): void
+    private function mockTcAreaSelect(mixed $form): void
     {
         $tcAreaOptions = [
             'A' => 'Traffic area A',

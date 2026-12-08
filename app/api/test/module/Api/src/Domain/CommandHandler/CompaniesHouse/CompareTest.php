@@ -25,7 +25,7 @@ use Mockery as m;
 final class CompareTest extends AbstractCommandHandlerTestCase
 {
     /** @var  CompaniesHouseApi | m\MockInterface */
-    protected $mockApi;
+    private $mockApi;
 
     public function setUp(): void
     {

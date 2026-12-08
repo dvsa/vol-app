@@ -13,7 +13,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 final class ClientFactoryTest extends MockeryTestCase
 {
     /** @var  ClientFactory */
-    protected $sut;
+    private $sut;
     private $sl;
 
     #[\Override]

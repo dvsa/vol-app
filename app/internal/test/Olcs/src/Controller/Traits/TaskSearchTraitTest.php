@@ -20,8 +20,8 @@ final class TaskSearchTraitTest extends MockeryTestCase
 
     /** @var \OlcsTest\Controller\Traits\Stub\StubTaskSearchTrait */
     private $sut;
-    protected $mockFormHelper;
-    protected $mockSubCategoryDataService;
+    private $mockFormHelper;
+    private $mockSubCategoryDataService;
 
     #[\Override]
     public function setUp(): void

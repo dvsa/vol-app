@@ -84,7 +84,7 @@ final class DeleteOtherLicenceTest extends AbstractCommandHandlerTestCase
         $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getCommand(): mixed
+    private function getCommand(): mixed
     {
         $data = [
             'ids' => [1, 2, 3]

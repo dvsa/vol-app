@@ -121,7 +121,7 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
         $this->assertSame((array)$expected, (array)$this->sut->handleQuery($query));
     }
 
-    protected function createSlaTargetDate(mixed $name, mixed $targetDate): mixed
+    private function createSlaTargetDate(mixed $name, mixed $targetDate): mixed
     {
         $mock = m::mock(SlaTargetDate::class);
         $sla = m::mock(Sla::class);

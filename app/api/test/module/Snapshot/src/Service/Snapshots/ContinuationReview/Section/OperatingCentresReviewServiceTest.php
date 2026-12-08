@@ -22,7 +22,7 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\Address;
 final class OperatingCentresReviewServiceTest extends MockeryTestCase
 {
     /** @var OperatingCentresReviewService review service */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

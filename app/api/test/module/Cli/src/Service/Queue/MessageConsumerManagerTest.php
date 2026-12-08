@@ -19,7 +19,7 @@ use Laminas\ServiceManager\Exception\InvalidServiceException;
 
 final class MessageConsumerManagerTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

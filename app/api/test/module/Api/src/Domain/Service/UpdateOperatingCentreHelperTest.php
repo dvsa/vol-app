@@ -32,7 +32,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
     /**
      * @var UpdateOperatingCentreHelper|null
      */
-    protected $sut;
+    private $sut;
 
     public function testAddMessages(): void
     {
@@ -543,7 +543,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
     /**
      * @return m\MockInterface|AuthorizationService
      */
-    protected function authService(): m\MockInterface
+    private function authService(): m\MockInterface
     {
         if (! $this->serviceManager()->has(AuthorizationService::class)) {
             $instance = m::mock(AuthorizationService::class);

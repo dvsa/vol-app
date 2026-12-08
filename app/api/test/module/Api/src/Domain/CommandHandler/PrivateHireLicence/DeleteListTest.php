@@ -110,7 +110,7 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
         );
     }
 
-    protected function mockCreateTask(): void
+    private function mockCreateTask(): void
     {
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->twice()

@@ -195,7 +195,7 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
     /**
      * @param $constraints
      */
-    protected function expectConstraintsQuery(mixed $constraints): void
+    private function expectConstraintsQuery(mixed $constraints): void
     {
         $mockStatement = m::mock(PDOStatement::class);
         $this->mockPdo->expects('prepare')

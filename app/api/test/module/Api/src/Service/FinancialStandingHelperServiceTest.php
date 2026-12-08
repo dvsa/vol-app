@@ -32,7 +32,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
     /**
      * @var FinancialStandingHelperService
      */
-    protected $sut;
+    private $sut;
 
     private $repoMap = [];
 
@@ -317,7 +317,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         ];
     }
 
-    protected function getStubRate(mixed $firstVehicleRate, mixed $additionalVehicleRate, mixed $goodsOrPsv, mixed $licenceType, mixed $vehicleType): mixed
+    private function getStubRate(mixed $firstVehicleRate, mixed $additionalVehicleRate, mixed $goodsOrPsv, mixed $licenceType, mixed $vehicleType): mixed
     {
         $rate = new FinancialStandingRate();
         $goodsOrPsvChild = new RefData();

@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class XsdTest extends TestCase
 {
-    protected string $xsd = <<<XSD
+    private string $xsd = <<<XSD
 <?xml version="1.0" encoding="UTF-8" ?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
  <xs:element name="test" type="xs:string" />

@@ -15,11 +15,11 @@ use LmcRbacMvc\Service\AuthorizationService;
 
 final class VariationSoleTraderTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
-    protected $mockVariationService;
+    private $mockVariationService;
 
     private $peopleLvaService;
 

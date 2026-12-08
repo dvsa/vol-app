@@ -23,11 +23,11 @@ final class VariationBusinessTypeTest extends MockeryTestCase
     /**
      * @var VariationBusinessType
      */
-    protected $sut;
+    private $sut;
 
-    protected $fsm;
+    private $fsm;
 
-    protected $fh;
+    private $fh;
 
     #[\Override]
     protected function setUp(): void

@@ -17,11 +17,11 @@ use Olcs\FormService\Form\Lva\VariationBusinessDetails;
  */
 final class VariationBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $fsm;
+    private $fsm;
 
-    protected $fh;
+    private $fh;
 
     #[\Override]
     public function setUp(): void

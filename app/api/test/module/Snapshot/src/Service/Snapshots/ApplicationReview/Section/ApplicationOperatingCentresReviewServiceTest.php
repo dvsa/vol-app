@@ -30,7 +30,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationOperatingCentresReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     /** @var PsvOperatingCentreReviewService */
     private $psvOperatingCentreReviewService;

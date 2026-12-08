@@ -22,16 +22,16 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
 {
     public $validatorPluginManager;
     /** @var  VariationFinancialEvidence */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
+    private $formHelper;
 
     /** @var  m\MockInterface */
-    protected $urlHelper;
+    private $urlHelper;
 
     /** @var  m\MockInterface */
-    protected $translator;
+    private $translator;
 
     #[\Override]
     protected function setUp(): void

@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 final class GetPlaceholderTest extends TestCase
 {
-    protected $container;
+    private $container;
 
     public function setUp(): void
     {
@@ -136,7 +136,7 @@ final class GetPlaceholderTest extends TestCase
         ];
     }
 
-    protected function getService(): GetPlaceholder
+    private function getService(): GetPlaceholder
     {
         return new GetPlaceholder($this->container);
     }

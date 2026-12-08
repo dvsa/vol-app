@@ -25,9 +25,9 @@ final class LicenceTransportManagerAdapterTest extends MockeryTestCase
     public const int LICENCE_ID = 612;
 
     /** @var  LicenceTransportManagerAdapter|\Mockery\MockInterface */
-    protected $sut;
+    private $sut;
     /** @var  VariationLvaService|\Mockery\MockInterface */
-    protected $mockLvaVariationSrv;
+    private $mockLvaVariationSrv;
 
     #[\Override]
     public function setUp(): void

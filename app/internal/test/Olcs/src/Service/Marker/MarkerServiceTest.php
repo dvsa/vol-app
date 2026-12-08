@@ -13,7 +13,7 @@ use Olcs\Service\Marker\MarkerInterface;
 
 final class MarkerServiceTest extends TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

@@ -19,7 +19,7 @@ use Laminas\Form\ElementInterface;
  */
 final class ApplicationTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

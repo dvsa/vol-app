@@ -23,7 +23,7 @@ use LmcRbacMvc\Identity\IdentityProviderInterface;
 
 final class HeaderSearchTest extends TestCase
 {
-    protected HeaderSearch $sut;
+    private HeaderSearch $sut;
 
     /** @var  m\MockInterface */
     private $mockFormHlp;

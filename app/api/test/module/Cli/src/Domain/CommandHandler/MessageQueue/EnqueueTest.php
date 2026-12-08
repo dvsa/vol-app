@@ -21,7 +21,7 @@ use Psr\Log\NullLogger;
 final class EnqueueTest extends AbstractCommandHandlerTestCase
 {
     protected $sut;
-    protected $logger;
+    private $logger;
 
     public function setUp(): void
     {

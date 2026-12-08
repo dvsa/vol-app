@@ -26,11 +26,11 @@ final class ApplicationFurnitureTest extends TestCase
     /**
      * @var ApplicationFurniture
      */
-    protected $sut;
+    private $sut;
 
-    protected $mockViewHelperManager;
-    protected $mockQuerySender;
-    protected $mockRouter;
+    private $mockViewHelperManager;
+    private $mockQuerySender;
+    private $mockRouter;
 
     #[\Override]
     public function setUp(): void

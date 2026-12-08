@@ -18,7 +18,7 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
     private $sut;
 
     /** @var ApplicationDataService */
-    protected $applicationDataService;
+    private $applicationDataService;
 
     #[\Override]
     protected function setUp(): void

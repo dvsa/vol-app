@@ -13,7 +13,7 @@ use Laminas\Form\FieldsetInterface;
 
 final class VariationTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void

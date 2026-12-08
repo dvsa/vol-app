@@ -35,7 +35,7 @@ final class LoginControllerTest extends MockeryTestCase
     private $authenticationAdapterMock;
 
     /** @var AuthenticationServiceInterface */
-    protected $authenticationServiceMock;
+    private $authenticationServiceMock;
 
     /**
      * @var CurrentUser
@@ -50,16 +50,16 @@ final class LoginControllerTest extends MockeryTestCase
     /**
      * @var FormHelperService
      */
-    protected $formHelperMock;
+    private $formHelperMock;
 
     /**
      * @var Redirect
      */
-    protected $redirectHelperMock;
+    private $redirectHelperMock;
     /**
      * @var AuthChallengeContainer
      */
-    protected $authChallengeContainerMock;
+    private $authChallengeContainerMock;
 
     public const array EMPTY_FORM_DATA = [
         'username' => null,
@@ -99,7 +99,7 @@ final class LoginControllerTest extends MockeryTestCase
     /**
      * @var LoginController
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -226,7 +226,7 @@ final class LoginControllerTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    protected function postActionRedirectsToDashboardWhenUserAlreadyLoggedIn(): void
+    private function postActionRedirectsToDashboardWhenUserAlreadyLoggedIn(): void
     {
         // Setup
         $this->setUpSut();
@@ -515,7 +515,7 @@ final class LoginControllerTest extends MockeryTestCase
         $this->sut->postAction($request, new RouteMatch([]), new Response());
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->setUpDefaultServices();
         $this->sut = new LoginController(
@@ -529,26 +529,26 @@ final class LoginControllerTest extends MockeryTestCase
         );
     }
 
-    protected function setUpDefaultServices(): void
+    private function setUpDefaultServices(): void
     {
         $this->currentUser();
         $this->formHelper();
         $this->redirectHelper();
     }
 
-    protected function currentUser(): void
+    private function currentUser(): void
     {
         $this->currentUserMock->allows('getIdentity')->andReturn($this->identity())->byDefault();
     }
 
-    protected function identity(bool $isAnonymous = true): m\LegacyMockInterface
+    private function identity(bool $isAnonymous = true): m\LegacyMockInterface
     {
         $identity = m::mock(User::class);
         $identity->shouldReceive('isAnonymous')->withNoArgs()->andReturn($isAnonymous);
         return $identity;
     }
 
-    protected function formHelper(): void
+    private function formHelper(): void
     {
         $this->formHelperMock->allows('createForm')->andReturnUsing(function () {
             $formBuilder = new AttributeBuilder();
@@ -556,7 +556,7 @@ final class LoginControllerTest extends MockeryTestCase
         })->byDefault();
     }
 
-    protected function redirectHelper(): void
+    private function redirectHelper(): void
     {
         $this->redirectHelperMock->allows('toRoute')->andReturn($this->redirect())->byDefault();
     }
@@ -564,7 +564,7 @@ final class LoginControllerTest extends MockeryTestCase
     /**
      * @return HttpResponse
      */
-    protected function redirect(): HttpResponse
+    private function redirect(): HttpResponse
     {
         $response = new HttpResponse();
         $response->setStatusCode(HttpResponse::STATUS_CODE_302);
@@ -575,7 +575,7 @@ final class LoginControllerTest extends MockeryTestCase
      * @param array|null $data
      * @return Request
      */
-    protected function postRequest(?array $data = null, ?array $query = null): Request
+    private function postRequest(?array $data = null, ?array $query = null): Request
     {
         $request = new Request();
         $request->setMethod(Request::METHOD_POST);

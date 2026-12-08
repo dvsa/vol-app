@@ -22,7 +22,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
     private $sut;
 
     /** @var FlashMessengerHelperService */
-    protected $flashMessengerHelper;
+    private $flashMessengerHelper;
 
     protected function setUp(): void
     {

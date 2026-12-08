@@ -24,8 +24,8 @@ use Laminas\View\Model\JsonModel;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Controller\GenericController::class)]
 final class GenericControllerTest extends TestCase
 {
-    protected $commandHandlerManager;
-    protected $queryHandlerManager;
+    private $commandHandlerManager;
+    private $queryHandlerManager;
 
     #[\Override]
     public function setUp(): void
@@ -1145,7 +1145,7 @@ final class GenericControllerTest extends TestCase
      * @param $mockSl
      * @return GenericController
      */
-    protected function setupSut(mixed $mockSl): mixed
+    private function setupSut(mixed $mockSl): mixed
     {
         $sut = new GenericController($this->queryHandlerManager, $this->commandHandlerManager);
         $sut->setPluginManager($mockSl);
@@ -1158,7 +1158,7 @@ final class GenericControllerTest extends TestCase
      * @param $mockQueryHandler
      * @return m\MockInterface
      */
-    protected function getMockSl(
+    private function getMockSl(
         mixed $mockResponse,
         mixed $mockParams
     ): m\MockInterface {

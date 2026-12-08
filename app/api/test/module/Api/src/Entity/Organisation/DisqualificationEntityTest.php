@@ -25,7 +25,7 @@ final class DisqualificationEntityTest extends EntityTester
     /**
      * @var Entity
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

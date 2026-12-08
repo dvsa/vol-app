@@ -16,7 +16,7 @@ final class IrhpApplicationTest extends MockeryTestCase
 {
     private $applicationStepsPostDataTransformer;
 
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

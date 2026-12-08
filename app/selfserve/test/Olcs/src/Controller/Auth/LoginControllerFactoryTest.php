@@ -22,7 +22,7 @@ final class LoginControllerFactoryTest extends TestCase
     /**
      * @var LoginControllerFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -60,7 +60,7 @@ final class LoginControllerFactoryTest extends TestCase
         $this->assertInstanceOf(LoginController::class, $result->getDelegate());
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new LoginControllerFactory();
     }

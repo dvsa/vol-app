@@ -20,10 +20,10 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 final class AbstractTransportManagerAdapterTest extends MockeryTestCase
 {
     /** @var  \CommonTest\Common\Controller\Lva\Adapters\StubAbstractTransportManagerAdapter */
-    protected $sut;
+    private $sut;
 
     /** @var  ContainerInterface|\Mockery\MockInterface */
-    protected $container;
+    private $container;
 
     #[\Override]
     protected function setUp(): void

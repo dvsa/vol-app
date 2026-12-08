@@ -18,7 +18,7 @@ final class LicenceOperatingCentreTest extends AbstractDataServiceTestCase
     private $sut;
 
     /** @var LicenceDataService */
-    protected $licenceDataService;
+    private $licenceDataService;
 
     #[\Override]
     protected function setUp(): void

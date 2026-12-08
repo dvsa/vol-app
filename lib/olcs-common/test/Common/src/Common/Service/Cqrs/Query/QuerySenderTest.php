@@ -15,11 +15,11 @@ use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class QuerySenderTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $mockQueryService;
+    private $mockQueryService;
 
-    protected $mockAnnotationBuilder;
+    private $mockAnnotationBuilder;
 
     #[\Override]
     protected function setUp(): void

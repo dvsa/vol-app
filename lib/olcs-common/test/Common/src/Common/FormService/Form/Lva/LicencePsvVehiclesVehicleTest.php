@@ -19,11 +19,11 @@ use Laminas\Form\Element\DateSelect;
  */
 final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
-    protected $formService;
+    private $formService;
 
     #[\Override]
     protected function setUp(): void

@@ -20,7 +20,7 @@ final class BusRegIdTest extends MockeryTestCase
     /**
      * @var BusRegId
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

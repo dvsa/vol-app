@@ -16,7 +16,7 @@ use Common\FormService\Form\Lva\Addresses;
 final class AddressesTest extends MockeryTestCase
 {
     /** @var  Addresses */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface */
     private $formHelper;
