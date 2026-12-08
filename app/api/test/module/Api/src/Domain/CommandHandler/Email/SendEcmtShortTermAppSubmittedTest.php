@@ -47,7 +47,7 @@ final class SendEcmtShortTermAppSubmittedTest extends AbstractPermitTestCase
         )->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
+        $this->licence->expects('getTranslateToWelsh')
             ->withNoArgs()
             ->andReturn($translateToWelsh);
 
@@ -94,7 +94,7 @@ final class SendEcmtShortTermAppSubmittedTest extends AbstractPermitTestCase
         )->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
+        $this->licence->expects('getTranslateToWelsh')
             ->withNoArgs()
             ->andReturn($translateToWelsh);
 

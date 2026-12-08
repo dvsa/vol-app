@@ -189,8 +189,10 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $this->sut
             ->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest)
             ->shouldReceive('params')->withNoArgs()->andReturn($mockParams)
-            ->shouldReceive('params')->with($paramName)->andReturn(200)
-            ->shouldReceive('redirect->toRoute')
+            ->shouldReceive('params')->with($paramName)->andReturn(200);
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->expects('toRoute')
             ->with('task_action', $expected, ['query' => $query])
             ->andReturn('REDIR');
 

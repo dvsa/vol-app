@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CommonTest\Form\View\Helper\Readonly;
 
 use Common\Form\View\Helper\Readonly\FormDateSelect;
+use Laminas\Form\Element\Select;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 
@@ -32,12 +33,20 @@ final class FormDateSelectTest extends TestCase
     public static function provideTestInvoke()
     {
         $mockDs = m::mock(\Laminas\Form\Element\DateSelect::class);
-        $mockDs->shouldReceive('getYearElement->getValue')->andReturn('2014');
-        $mockDs->shouldReceive('getMonthElement->getValue')->andReturn('11');
-        $mockDs->shouldReceive('getDayElement->getValue')->andReturn('28');
+        $yearElement = m::mock(Select::class);
+        $mockDs->shouldReceive('getYearElement')->andReturn($yearElement);
+        $yearElement->shouldReceive('getValue')->andReturn('2014');
+        $monthElement = m::mock(Select::class);
+        $mockDs->shouldReceive('getMonthElement')->andReturn($monthElement);
+        $monthElement->shouldReceive('getValue')->andReturn('11');
+        $dayElement = m::mock(Select::class);
+        $mockDs->shouldReceive('getDayElement')->andReturn($dayElement);
+        $dayElement->shouldReceive('getValue')->andReturn('28');
 
         $mockDsEmpty = m::mock(\Laminas\Form\Element\DateSelect::class);
-        $mockDsEmpty->shouldReceive('getYearElement->getValue')->andReturn(null);
+        $emptyYearElement = m::mock(Select::class);
+        $mockDsEmpty->shouldReceive('getYearElement')->andReturn($emptyYearElement);
+        $emptyYearElement->shouldReceive('getValue')->andReturn(null);
 
         return [
             [$mockDs, '28/11/2014'],

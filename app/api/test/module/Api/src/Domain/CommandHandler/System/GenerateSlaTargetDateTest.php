@@ -108,8 +108,12 @@ final class GenerateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock($entityClass)->makePartial();
         $entity->setId($params[$entityParam]);
         $entity->setSlaTargetDates(new ArrayCollection());
-        $entity->shouldReceive('getCase->isTm')->once()->andReturn(false);
-        $entity->shouldReceive('getCase->getLicence->getTrafficArea')->once()
+        $case = m::mock();
+        $entity->shouldReceive('getCase')->withNoArgs()->twice()->andReturn($case);
+        $case->shouldReceive('isTm')->withNoArgs()->once()->andReturn(false);
+        $licence = m::mock();
+        $case->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getTrafficArea')->withNoArgs()->once()
             ->andReturn($this->references[TrafficAreaEntity::class][TrafficAreaEntity::SE_MET_TRAFFIC_AREA_CODE]);
         $entity->shouldReceive('getField1')->withNoArgs()->times(3)->andReturn($v1);
         $entity->shouldReceive('getField2')->withNoArgs()->times(3)->andReturn($v2);

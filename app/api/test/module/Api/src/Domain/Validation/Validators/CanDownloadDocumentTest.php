@@ -106,13 +106,15 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $organisation->allows('getId')->andReturn(567890);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->allows('getUser->getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
-        $identity->allows('getUser->getRelatedOrganisation')->andReturn($organisation);
-        $identity->allows('getUser->isSystemUser')->andReturn(false);
-        $identity->allows('getUser->getId')->andReturn(self::USER_ID);
-        $identity->allows('getUser->getLocalAuthority')->andReturn(null);
-        $identity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-        $identity->allows('getUser->hasRoles')
+        $user = m::mock();
+        $identity->allows('getUser')->andReturn($user);
+        $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
+        $user->allows('getRelatedOrganisation')->andReturn($organisation);
+        $user->allows('isSystemUser')->andReturn(false);
+        $user->allows('getId')->andReturn(self::USER_ID);
+        $user->allows('getLocalAuthority')->andReturn(null);
+        $user->allows('hasRoles')->andReturn(false)->byDefault();
+        $user->allows('hasRoles')
             ->with([Entity\User\Role::ROLE_OPERATOR_TM])
             ->andReturn($transportManager);
 

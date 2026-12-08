@@ -81,7 +81,6 @@ Test the hearing text1 filter')]
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
         $publicationLink->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licenceMock);
-        $publicationLink->shouldReceive('getLicence->getOrganisation')->andReturn($organisationMock);
         $piMock = m::mock();
         $publicationLink->expects('getPi')->withNoArgs()->andReturn($piMock);
         $piMock->expects('getId')->withNoArgs()->andReturn($pi);

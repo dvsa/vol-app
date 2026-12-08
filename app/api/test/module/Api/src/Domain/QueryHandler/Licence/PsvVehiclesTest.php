@@ -53,7 +53,9 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
             ->andReturn(1)
             ->once()
             ->getMock();
-        $licence->shouldReceive('getLicenceVehicles->count')->andReturn(3)->once()->getMock();
+        $licenceVehicles = m::mock();
+        $licence->expects('getLicenceVehicles')->withNoArgs()->andReturn($licenceVehicles);
+        $licenceVehicles->shouldReceive('count')->withNoArgs()->andReturn(3)->once()->getMock();
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)

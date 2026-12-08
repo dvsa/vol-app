@@ -92,8 +92,10 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
                     );
                     return 'RENDERED';
                 }
-            )
-            ->shouldReceive('params->fromRoute')->with('reference')->andReturn('REF');
+            );
+        $params = m::mock();
+        $this->sut->expects('params')->withNoArgs()->andReturn($params);
+        $params->expects('fromRoute')->with('reference')->andReturn('REF');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
     }
@@ -138,8 +140,10 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
                     $this->assertSame($expected, $view->getVariable('importantText'));
                     return 'RENDERED';
                 }
-            )
-            ->shouldReceive('params->fromRoute')->with('reference')->andReturn('REF');
+            );
+        $params = m::mock();
+        $this->sut->expects('params')->withNoArgs()->andReturn($params);
+        $params->expects('fromRoute')->with('reference')->andReturn('REF');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
     }

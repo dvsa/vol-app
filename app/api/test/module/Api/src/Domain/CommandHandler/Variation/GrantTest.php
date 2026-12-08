@@ -345,9 +345,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $licence->expects('copyInformationFromApplication')
             ->with($application)
-            ->andReturnNull()
-            ->shouldReceive('getLicenceVehicles->matching')
-            ->andReturn($licenceVehicles);
+            ->andReturnNull();
+        $licenceVehiclesMock = m::mock();
+        $licence->expects('getLicenceVehicles')->withNoArgs()->andReturn($licenceVehiclesMock);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
@@ -548,9 +548,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $licence->expects('copyInformationFromApplication')
             ->with($application)
-            ->andReturnNull()
-            ->shouldReceive('getPsvDiscs->matching')
-            ->andReturn(null);
+            ->andReturnNull();
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)

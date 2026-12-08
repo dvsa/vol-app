@@ -271,8 +271,6 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $organisation->addLicences($licence);
 
         $lic1 = m::mock(Licence::class);
-        $lic1->shouldReceive('getTrafficArea->getId')->andReturn('TA');
-        $lic1->shouldReceive('getTrafficArea->getName')->andReturn('TA_NAME');
         $lic1->expects('getApplications')->withNoArgs()->andReturn(new ArrayCollection());
         $lic1->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
         $organisation->addLicences($lic1);
@@ -331,8 +329,6 @@ final class TrafficAreaValidatorTest extends MockeryTestCase
         $status = m::mock();
         $lic1->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_STATUS_VALID);
-        $lic1->shouldReceive('getTrafficArea->getId')->andReturn('TA');
-        $lic1->shouldReceive('getTrafficArea->getName')->andReturn('TA_NAME');
         $lic1->expects('hasQueuedRevocation')->withNoArgs()->andReturn(true);
         $lic1->expects('getApplications')->withNoArgs()->andReturn(new ArrayCollection());
         $organisation->addLicences($lic1);

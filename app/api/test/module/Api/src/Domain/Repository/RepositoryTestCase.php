@@ -277,7 +277,9 @@ class RepositoryTestCase extends MockeryTestCase
     {
         $instance = m::mock(EntityManager::class);
         $instance->shouldIgnoreMissing();
-        $instance->shouldReceive('getRepository->createQueryBuilder')->andReturnUsing(fn() => $serviceLocator->get(QueryBuilder::class))->byDefault();
+        $repository = m::mock(EntityRepository::class);
+        $instance->shouldReceive('getRepository')->andReturn($repository)->byDefault();
+        $repository->shouldReceive('createQueryBuilder')->andReturnUsing(fn() => $serviceLocator->get(QueryBuilder::class))->byDefault();
         return $instance;
     }
 

@@ -4470,8 +4470,12 @@ final class ApplicationEntityTest extends EntityTester
     {
         $mockFee = m::mock(Entities\Fee\Fee::class);
         $mockFee
-            ->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn($isOutstanding)
-            ->shouldReceive('getFeeType->getFeeType->getId')
+            ->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn($isOutstanding);
+        $feeType = m::mock();
+        $mockFee->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeTypeMock);
+        $feeTypeMock->shouldReceive('getId')->withNoArgs()
             ->times($isOutstanding ? 1 : 0)
             ->andReturn($expectFeeType);
 
@@ -4526,8 +4530,12 @@ final class ApplicationEntityTest extends EntityTester
     {
         $mockFee = m::mock(Entities\Fee\Fee::class);
         $mockFee
-            ->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(true)
-            ->shouldReceive('getFeeType->getFeeType->getId')
+            ->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(true);
+        $feeType = m::mock();
+        $mockFee->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(Entities\Fee\FeeType::FEE_TYPE_GRANTINT);
 

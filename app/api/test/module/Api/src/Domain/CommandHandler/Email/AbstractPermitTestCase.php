@@ -79,6 +79,9 @@ abstract class AbstractPermitTestCase extends AbstractCommandHandlerTestCase
     /** @var Organisation */
     protected $organisation;
 
+    /** @var m\MockInterface */
+    protected $licence;
+
     /** @var User */
     protected $userEntity;
 
@@ -119,13 +122,15 @@ abstract class AbstractPermitTestCase extends AbstractCommandHandlerTestCase
         $this->applicationEntity = m::mock($this->applicationEntityClass);
         $this->applicationEntity->shouldReceive('getApplicationRef')->withNoArgs()->andReturn($this->applicationRef);
         $this->applicationEntity->shouldReceive('getId')->withNoArgs()->andReturn($this->permitAppId);
-        $this->applicationEntity->shouldReceive('getLicence->getOrganisation')
+        $this->licence = m::mock();
+        $this->applicationEntity->shouldReceive('getLicence')->withNoArgs()->andReturn($this->licence);
+        $this->licence->shouldReceive('getOrganisation')
             ->atMost(2)
             ->atLeast(1)
             ->withNoArgs()
             ->andReturn($this->organisation);
         // zero calls only happens in testHandleCommandException, which returns before the licence lookup
-        $this->applicationEntity->shouldReceive('getLicence->getLicNo')
+        $this->licence->shouldReceive('getLicNo')
             ->atMost(1)
             ->withNoArgs()
             ->andReturn($this->licNo);

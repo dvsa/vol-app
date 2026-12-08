@@ -68,8 +68,10 @@ final class DeleteBusTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockEbsrSubmissionList)
             ->shouldReceive('getTxcInboxs')->withNoArgs()
             ->once()
-            ->andReturn($mockTxcInboxList)
-            ->shouldReceive('getLicence->getId')
+            ->andReturn($mockTxcInboxList);
+        $licence = m::mock();
+        $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($licenceId);
 

@@ -30,8 +30,10 @@ final class PublicationLinkTest extends QueryHandlerTestCase
         $publicationLink = m::mock(PublicationLinkEntity::class);
         $publicationLink
             ->shouldReceive('serialize')
-            ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn(['PublicationLink' => 'data'])
-            ->shouldReceive('getPublication->isNew')->once()->andReturn($isNew);
+            ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn(['PublicationLink' => 'data']);
+        $publication = m::mock();
+        $publicationLink->expects('getPublication')->withNoArgs()->andReturn($publication);
+        $publication->shouldReceive('isNew')->withNoArgs()->once()->andReturn($isNew);
 
         $this->repoMap['PublicationLink']->expects('fetchUsingId')
             ->with($query)
