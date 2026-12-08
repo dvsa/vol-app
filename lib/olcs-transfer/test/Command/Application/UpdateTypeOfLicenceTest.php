@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class UpdateTypeOfLicenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 111;
         $version = 2;

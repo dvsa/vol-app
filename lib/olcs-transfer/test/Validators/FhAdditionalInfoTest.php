@@ -20,7 +20,7 @@ final class FhAdditionalInfoTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestIsValid')]
-    public function testIsValid($context, $value, $expect, $errMsg = null)
+    public function testIsValid($context, $value, $expect, $errMsg = null): void
     {
         $this->assertEquals($expect, $this->sut->isValid($value, $context));
 

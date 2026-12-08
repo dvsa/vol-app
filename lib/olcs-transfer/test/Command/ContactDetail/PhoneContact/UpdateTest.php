@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\ContactDetail\PhoneContact\Update;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\ContactDetail\PhoneContact\Update::class)]
 final class UpdateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 9999;
         $phoneNr = 'unit_PhoneNr';

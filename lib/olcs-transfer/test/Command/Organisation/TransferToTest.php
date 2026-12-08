@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Organisation\TransferTo;
  */
 final class TransferToTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,

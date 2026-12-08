@@ -27,7 +27,7 @@ final class PostcodeTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
-    public function testIsValid($value, $context, $expected, $expectedErrors = [], $options = [])
+    public function testIsValid($value, $context, $expected, $expectedErrors = [], $options = []): void
     {
         $this->sut->setOptions($options);
 

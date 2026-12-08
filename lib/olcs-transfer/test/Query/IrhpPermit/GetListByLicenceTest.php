@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpPermit\GetListByLicence;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpPermit\GetListByLicence::class)]
 final class GetListByLicenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = GetListByLicence::create(
             [
@@ -36,7 +36,7 @@ final class GetListByLicenceTest extends \PHPUnit\Framework\TestCase
         ], $sut->getArrayCopy());
     }
 
-    public function testStructureOptional()
+    public function testStructureOptional(): void
     {
         $sut = GetListByLicence::create(
             [

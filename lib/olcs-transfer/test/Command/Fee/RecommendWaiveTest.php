@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Fee\RecommendWaive;
  */
 final class RecommendWaiveTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,

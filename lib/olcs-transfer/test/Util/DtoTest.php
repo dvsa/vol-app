@@ -40,7 +40,7 @@ final class DtoTest extends MockeryTestCase
         $this->annotationBuilder = $annotationBuilder;
     }
 
-    public function testCommand()
+    public function testCommand(): void
     {
         $data = [
             'structured' => [
@@ -96,7 +96,7 @@ final class DtoTest extends MockeryTestCase
         $this->assertEquals($expectedMessages, $messages);
     }
 
-    public function testCommandWithData()
+    public function testCommandWithData(): void
     {
         $data = [
             'id' => 'abc123',

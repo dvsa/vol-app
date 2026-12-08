@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 final class DeleteUserResultTest extends TestCase
 {
     #[\PHPUnit\Framework\Attributes\Test]
-    public function constructThrowsInvalidArgumentExceptionWhenCodeIsNotValid()
+    public function constructThrowsInvalidArgumentExceptionWhenCodeIsNotValid(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('999 is not a valid code');
@@ -21,14 +21,14 @@ final class DeleteUserResultTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\DataProvider('codeDataProvider')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function constructCreatesInstanceWhenCodeIsValid(int $code)
+    public function constructCreatesInstanceWhenCodeIsValid(int $code): void
     {
         $this->assertInstanceOf(DeleteUserResult::class, new DeleteUserResult($code));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('validCodeDataProvider')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function isValidReturnsExpectedResponse(int $code, bool $isValid)
+    public function isValidReturnsExpectedResponse(int $code, bool $isValid): void
     {
         $result = new DeleteUserResult($code);
         $this->assertSame($isValid, $result->isValid());
@@ -50,7 +50,7 @@ final class DeleteUserResultTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\DataProvider('notPresentCodeDataProvider')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function notPresentReturnsExpectedResponse(int $code, bool $isValid)
+    public function notPresentReturnsExpectedResponse(int $code, bool $isValid): void
     {
         $result = new DeleteUserResult($code);
         $this->assertSame($isValid, $result->isUserNotPresent());

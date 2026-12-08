@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Audit\ReadIrhpApplication;
  */
 final class ReadIrhpApplicationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 2,

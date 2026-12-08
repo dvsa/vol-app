@@ -11,7 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Document\DocumentList::class)]
 final class DocumentListTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $data = [
             'isExternal' => 'unit_isExternal',

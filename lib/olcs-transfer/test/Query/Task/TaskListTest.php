@@ -11,7 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Task\TaskList::class)]
 final class TaskListTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $data = [
             'assignedToUser' => 'unit_assignedToUser',

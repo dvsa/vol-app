@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpCandidatePermit\Create;
  */
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'irhpPermitRange' => 21,

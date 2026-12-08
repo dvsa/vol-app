@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Application\Application;
  */
 final class ApplicationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = Application::create(['id' => 111, 'foo' => 'bar', 'validateAppCompletion' => true]);
 

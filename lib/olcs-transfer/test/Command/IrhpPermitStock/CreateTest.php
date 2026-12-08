@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpPermitStock\Create;
  */
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'irhpPermitType' => '1',
@@ -39,7 +39,7 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         $this->assertFalse($command->getHiddenSs());
     }
 
-    public function testStructureWithEmissionsCategory()
+    public function testStructureWithEmissionsCategory(): void
     {
         $data = [
             'irhpPermitType' => '1',

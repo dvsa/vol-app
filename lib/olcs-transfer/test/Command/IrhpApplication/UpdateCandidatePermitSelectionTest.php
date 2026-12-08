@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class UpdateCandidatePermitSelectionTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 114;
         $selectedCandidatePermitIds = [20, 40, 60];

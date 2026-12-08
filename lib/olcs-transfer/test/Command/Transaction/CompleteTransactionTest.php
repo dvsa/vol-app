@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Transaction\CompleteTransaction;
  */
 final class CompleteTransactionTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'reference' => 'OLCS-1234-ABCD',

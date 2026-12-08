@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateCheckAnswers;
  */
 final class UpdateCheckAnswersTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = UpdateCheckAnswers::create(
             [
@@ -30,7 +30,7 @@ final class UpdateCheckAnswersTest extends \PHPUnit\Framework\TestCase
         );
     }
 
-    public function testStructureWithOptionalValues()
+    public function testStructureWithOptionalValues(): void
     {
         $sut = UpdateCheckAnswers::create(
             [

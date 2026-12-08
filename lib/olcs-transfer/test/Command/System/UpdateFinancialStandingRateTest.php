@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\System\UpdateFinancialStandingRate as Sut;
  */
 final class UpdateFinancialStandingRateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => '69',

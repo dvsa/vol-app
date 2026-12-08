@@ -12,7 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AlertListTest extends MockeryTestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $trafficAreas = ['A','B'];
         $includeClosed = false;

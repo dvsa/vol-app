@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpPermitRange\Create;
  */
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'irhpPermitStock' => '1',
@@ -37,7 +37,7 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         $this->assertNull($command->getCabotage());
     }
 
-    public function testStructureWithOptionalData()
+    public function testStructureWithOptionalData(): void
     {
         $data = [
             'irhpPermitStock' => '1',

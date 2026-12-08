@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\TransportManagerApplication\GetList;
  */
 final class GetListTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = GetList::create(
             [

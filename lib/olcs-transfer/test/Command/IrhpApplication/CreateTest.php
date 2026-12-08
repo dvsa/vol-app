@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\Create;
  */
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'irhpPermitType' => 2,

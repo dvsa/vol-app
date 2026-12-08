@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Application\FinancialEvidence;
  */
 final class FinancialEvidenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = FinancialEvidence::create(['id' => 111, 'foo' => 'bar']);
 

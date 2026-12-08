@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpPermitStock\Update;
  */
 final class UpdateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
 
         $data = [
@@ -38,7 +38,7 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
         $this->assertFalse($command->getHiddenSs());
     }
 
-    public function testStructureWithEmissionsCategory()
+    public function testStructureWithEmissionsCategory(): void
     {
         $data = [
             'id' => '2',

@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Fee\RefundFee;
  */
 final class RefundFeeTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 1,

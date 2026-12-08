@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class UpdateTrailerTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 72;
         $trailerNo = 'TRL012';

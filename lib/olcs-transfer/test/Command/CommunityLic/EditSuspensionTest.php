@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\CommunityLic\EditSuspension;
  */
 final class EditSuspensionTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'communityLicenceId' => 3,

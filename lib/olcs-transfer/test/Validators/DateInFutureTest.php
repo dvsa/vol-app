@@ -14,7 +14,7 @@ use Mockery as m;
 final class DateInFutureTest extends MockeryTestCase
 {
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProvider')]
-    public function testIsValid($expected, $value, $options)
+    public function testIsValid($expected, $value, $options): void
     {
         $sut = m::mock(DateInFuture::class)->makePartial()->shouldAllowMockingProtectedMethods();
         $sut->setOptions($options);
@@ -40,7 +40,7 @@ final class DateInFutureTest extends MockeryTestCase
         yield [false, '2015-06-22', ['use_time' => false, 'include_today' => true, 'allow_empty' => false]];
     }
 
-    public function testIsValidNoMock()
+    public function testIsValidNoMock(): void
     {
         $sut = new DateInFuture();
 

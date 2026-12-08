@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Variation\Variation;
  */
 final class VariationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = Variation::create(['id' => 111, 'foo' => 'bar']);
 

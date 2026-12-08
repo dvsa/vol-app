@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\ContinuationDetail\UpdateFinances;
  */
 final class UpdateFinancesTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 1,

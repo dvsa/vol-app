@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\TransportManagerLicence\UpdateForResponsibilities
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\TransportManagerLicence\UpdateForResponsibilities::class)]
 final class UpdateForResponsibilitiesTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 999,

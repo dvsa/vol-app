@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Report\Upload;
  */
 final class UploadTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'reportType' => 'type',

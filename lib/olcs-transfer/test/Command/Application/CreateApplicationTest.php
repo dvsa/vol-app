@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class CreateApplicationTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $operatorType = 'lcat_gv';
         $licenceType = 'ltyp_si';

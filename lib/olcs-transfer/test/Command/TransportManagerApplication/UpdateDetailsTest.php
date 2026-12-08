@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\TransportManagerApplication\UpdateDetails;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\TransportManagerApplication\UpdateDetails::class)]
 final class UpdateDetailsTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 999,

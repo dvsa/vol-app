@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Query\Fee\FeeList;
  */
 final class GetProcessedListTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = GetProcessedList::create(
             [

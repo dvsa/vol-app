@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Util\ChildRoutesGenerator;
 
 final class ChildRoutesGeneratorTest extends MockeryTestCase
 {
-    public function testGetUpdatedRoutes()
+    public function testGetUpdatedRoutes(): void
     {
         $stubDir = __DIR__ . '/child-routes-stub';
         $routes = [

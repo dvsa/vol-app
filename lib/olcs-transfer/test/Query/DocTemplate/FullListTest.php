@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\DocTemplate\FullList;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\DocTemplate\FullList::class)]
 final class FullListTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = FullList::create(
             [

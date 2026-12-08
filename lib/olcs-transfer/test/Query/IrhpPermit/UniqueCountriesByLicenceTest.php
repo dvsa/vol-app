@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpPermit\UniqueCountriesByLicence;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpPermit\UniqueCountriesByLicence::class)]
 final class UniqueCountriesByLicenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = UniqueCountriesByLicence::create(
             [
@@ -27,7 +27,7 @@ final class UniqueCountriesByLicenceTest extends \PHPUnit\Framework\TestCase
         ], $sut->getArrayCopy());
     }
 
-    public function testStructureOptional()
+    public function testStructureOptional(): void
     {
         $sut = UniqueCountriesByLicence::create(
             [

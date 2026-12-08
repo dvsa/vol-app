@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Transaction\PayOutstandingFees;
  */
 final class PayOutstandingFeesTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'feeIds' => [1, 2],

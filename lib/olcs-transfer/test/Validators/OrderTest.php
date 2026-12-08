@@ -21,7 +21,7 @@ final class OrderTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderIsValid')]
-    public function testIsValid($value, $expected)
+    public function testIsValid($value, $expected): void
     {
         $this->assertEquals($expected, $this->sut->isValid($value));
     }

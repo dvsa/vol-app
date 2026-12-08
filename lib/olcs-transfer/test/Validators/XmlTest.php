@@ -19,7 +19,7 @@ final class XmlTest extends TestCase
     /**
      * Test isValid when the security validator throws an exception
      */
-    public function testIsValidRuntimeException()
+    public function testIsValidRuntimeException(): void
     {
         $xmlString = 'xml string';
 
@@ -37,7 +37,7 @@ final class XmlTest extends TestCase
     /**
      * Tests isValid when the validator returns true
      */
-    public function testIsValidWhenValid()
+    public function testIsValidWhenValid(): void
     {
         $xmlString = 'xml string';
 
@@ -53,7 +53,7 @@ final class XmlTest extends TestCase
     /**
      * Tests isValid when the string isn't valid
      */
-    public function testIsValidWhenNotValid()
+    public function testIsValidWhenNotValid(): void
     {
         $xmlString = 'xml string';
 

@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\Audit\ReadIrhpApplication;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Audit\ReadIrhpApplication::class)]
 final class ReadIrhpApplicationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = ReadIrhpApplication::create(
             [

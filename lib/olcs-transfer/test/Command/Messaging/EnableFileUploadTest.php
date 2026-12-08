@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class EnableFileUploadTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'organisation' => 111,

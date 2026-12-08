@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Organisation\Dashboard;
  */
 final class DashboardTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = Dashboard::create(['id' => 111, 'foo' => 'bar']);
 

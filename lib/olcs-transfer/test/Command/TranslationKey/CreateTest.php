@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\TranslationKey\Create;
  */
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'translationKey' => 'STRID',

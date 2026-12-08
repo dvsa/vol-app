@@ -11,7 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\ContactDetail\CountrySelectList::class)]
 final class CountrySelectListTest extends MockeryTestCase
 {
-    public function testCountrySelectList()
+    public function testCountrySelectList(): void
     {
         $sut = CountrySelectList::create(
             [

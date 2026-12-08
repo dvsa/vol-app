@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\CommunityLic\CommunityLicence;
  */
 final class CommunityLicenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = CommunityLicence::create(['id' => 1]);
         $this->assertEquals(1, $query->getId());

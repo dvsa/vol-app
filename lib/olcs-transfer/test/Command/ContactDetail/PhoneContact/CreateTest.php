@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\ContactDetail\PhoneContact\Create;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\ContactDetail\PhoneContact\Create::class)]
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $phoneNr = 'unit_PhoneNr';
         $phoneContactType = 'unit_PhoneContType';

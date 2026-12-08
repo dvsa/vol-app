@@ -10,7 +10,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Dvsa\Olcs\Transfer\Query\PagedTrait::class)]
 final class PagedTraitTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $sut = new class {
             use PagedTrait;

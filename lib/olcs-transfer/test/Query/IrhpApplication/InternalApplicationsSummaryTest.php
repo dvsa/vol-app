@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\InternalApplicationsSummary;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\InternalApplicationsSummary::class)]
 final class InternalApplicationsSummaryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = InternalApplicationsSummary::create(
             [
@@ -27,7 +27,7 @@ final class InternalApplicationsSummaryTest extends \PHPUnit\Framework\TestCase
         );
     }
 
-    public function testStructureOptional()
+    public function testStructureOptional(): void
     {
         $sut = InternalApplicationsSummary::create(
             [

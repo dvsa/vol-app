@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\EmissionsByYear;
  */
 final class EmissionsByYearTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = EmissionsByYear::create(['irhpPermitType' => 1, 'year' => 3000]);
 

@@ -112,7 +112,7 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByQueryConnectExceptionReturnsServiceException()
+    public function fetchByQueryConnectExceptionReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 
@@ -127,7 +127,7 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByQueryRequestExceptionReturnsServiceException()
+    public function fetchByQueryRequestExceptionReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 
@@ -141,7 +141,7 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByQueryInvalidJsonReturnsServiceException()
+    public function fetchByQueryInvalidJsonReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 

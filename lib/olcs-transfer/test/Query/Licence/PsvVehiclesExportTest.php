@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Licence\PsvVehiclesExport;
  */
 final class PsvVehiclesExportTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = PsvVehiclesExport::create(['id' => 111, 'includeRemoved' => true]);
 

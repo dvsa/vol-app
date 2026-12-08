@@ -10,7 +10,7 @@ use Dvsa\Olcs\Transfer\Command\System\PublicHoliday\Create as CreateCommand;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\System\PublicHoliday\Update::class)]
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $holidayDate = new \DateTime();
 

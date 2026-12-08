@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\Terminate;
  */
 final class TerminateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = ['id' => 127];
 

@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Organisation\OutstandingFees;
  */
 final class OutstandingFeesTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = OutstandingFees::create(['id' => 111, 'foo' => 'bar']);
 

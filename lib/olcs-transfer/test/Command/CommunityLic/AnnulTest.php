@@ -10,7 +10,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\CommunityLic\Annul::class)]
 final class AnnulTest extends MockeryTestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'application' => 'unit_App',

@@ -11,7 +11,7 @@ use Psr\Container\ContainerInterface;
 
 final class AssetPathFactoryTest extends TestCase
 {
-    public function test()
+    public function test(): void
     {
         $container = $this->createStub(ContainerInterface::class);
 

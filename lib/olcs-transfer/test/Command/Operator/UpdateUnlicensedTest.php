@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Operator\UpdateUnlicensed as Cmd;
  */
 final class UpdateUnlicensedTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'name' => 'Foo Ltd.',

@@ -15,7 +15,7 @@ final class DateCompareTest extends MockeryTestCase
     /**
      * test setOptions
      */
-    public function testSetOptions()
+    public function testSetOptions(): void
     {
         $sut = new DateCompare();
         $sut->setOptions(
@@ -41,7 +41,7 @@ final class DateCompareTest extends MockeryTestCase
      * @param array $errorMessages
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('provideIsValid')]
-    public function testIsValid($expected, $options, $value, $context, $errorMessages = [])
+    public function testIsValid($expected, $options, $value, $context, $errorMessages = []): void
     {
         $errorMessages = empty($errorMessages) ? ['error' => 'message'] : $errorMessages;
 

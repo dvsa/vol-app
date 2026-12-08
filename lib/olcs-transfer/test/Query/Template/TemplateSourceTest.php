@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class TemplateSourceTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 47;
 

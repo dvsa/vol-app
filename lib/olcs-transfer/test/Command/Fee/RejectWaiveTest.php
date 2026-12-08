@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Fee\RejectWaive;
  */
 final class RejectWaiveTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,

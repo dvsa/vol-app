@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\LicenceVehicle\UpdateUnlicensedOperatorLicenceVeh
  */
 final class UpdateUnlicensedOperatorLicenceVehicleTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 69,

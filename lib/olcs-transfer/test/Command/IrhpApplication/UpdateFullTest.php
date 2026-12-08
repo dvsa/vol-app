@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateFull;
  */
 final class UpdateFullTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 456;
         $dateReceived = '2020-09-01';

@@ -19,7 +19,7 @@ final class GetPlaceholderTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asStringProvider')]
-    public function testAsString($value, $expected)
+    public function testAsString($value, $expected): void
     {
         $this->container->method('getValue')->willReturn($value);
 
@@ -27,7 +27,7 @@ final class GetPlaceholderTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asViewProvider')]
-    public function testAsView($value, $expected)
+    public function testAsView($value, $expected): void
     {
         $this->container->method('getValue')->willReturn($value);
 
@@ -35,7 +35,7 @@ final class GetPlaceholderTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asObjectProvider')]
-    public function testAsObject($value, $expected)
+    public function testAsObject($value, $expected): void
     {
         $this->container->method('getValue')->willReturn($value);
 
@@ -43,7 +43,7 @@ final class GetPlaceholderTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asBoolProvider')]
-    public function testAsBool($value, $expected)
+    public function testAsBool($value, $expected): void
     {
         $this->container->method('getValue')->willReturn($value);
 

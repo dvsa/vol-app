@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpPermitStock\AvailableBilateral;
  */
 class AvailableBilateralTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'country' => 'NO',

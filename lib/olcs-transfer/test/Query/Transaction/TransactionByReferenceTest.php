@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Transaction\TransactionByReference;
  */
 final class TransactionByReferenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = TransactionByReference::create(['reference' => 'OLCS-1234-ABCD', 'foo' => 'bar']);
 

@@ -25,7 +25,7 @@ final class PostcodeTest extends MockeryTestCase
      * @param $output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('provideFilter')]
-    public function testFilter($input, $output)
+    public function testFilter($input, $output): void
     {
         $sut = new Postcode();
         $this->assertEquals($output, $sut->filter($input));

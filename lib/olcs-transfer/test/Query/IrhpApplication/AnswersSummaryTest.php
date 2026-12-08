@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\AnswersSummary;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\AnswersSummary::class)]
 final class AnswersSummaryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = AnswersSummary::create(
             [
@@ -29,7 +29,7 @@ final class AnswersSummaryTest extends \PHPUnit\Framework\TestCase
         );
     }
 
-    public function testStructureWithOptionalValues()
+    public function testStructureWithOptionalValues(): void
     {
         $sut = AnswersSummary::create(
             [

@@ -12,7 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class OpenListTest extends MockeryTestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = OpenList::create(
             [

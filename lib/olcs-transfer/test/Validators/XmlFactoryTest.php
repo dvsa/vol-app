@@ -13,7 +13,7 @@ use Mockery as m;
 
 final class XmlFactoryTest extends TestCase
 {
-    public function testInvoke()
+    public function testInvoke(): void
     {
         $mockXmlSecurity = m::mock(XmlSecurityValidator::class);
 

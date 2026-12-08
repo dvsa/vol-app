@@ -6,7 +6,7 @@ use Dvsa\Olcs\DvsaAddressService\Client\DvsaAddressServiceClient;
 
 class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testLookupAddress()
+    public function testLookupAddress(): void
     {
         $logger = $this->createStub(\Psr\Log\LoggerInterface::class);
         $dvsaAddressServiceClient = $this->createMock(DvsaAddressServiceClient::class);
@@ -22,7 +22,7 @@ class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals([], $dvsaAddressService->lookupAddress($query));
     }
 
-    public function testLookupAddressReturnsEmptyArrayWhenValidationExceptionIsThrown()
+    public function testLookupAddressReturnsEmptyArrayWhenValidationExceptionIsThrown(): void
     {
         $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
         $dvsaAddressServiceClient = $this->createMock(DvsaAddressServiceClient::class);
@@ -45,7 +45,7 @@ class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals([], $dvsaAddressService->lookupAddress($query));
     }
 
-    public function testLookupAddressThrowsServiceExceptionWhenServiceExceptionIsThrown()
+    public function testLookupAddressThrowsServiceExceptionWhenServiceExceptionIsThrown(): void
     {
         $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
         $dvsaAddressServiceClient = $this->createMock(DvsaAddressServiceClient::class);

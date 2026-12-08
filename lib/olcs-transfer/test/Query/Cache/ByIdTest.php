@@ -8,7 +8,7 @@ use Dvsa\Olcs\Transfer\Query\Cache\ById;
 
 final class ByIdTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = ById::create(
             [
