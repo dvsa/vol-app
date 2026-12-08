@@ -1203,9 +1203,10 @@ final class LicenceEntityTest extends EntityTester
         $totAuthVehicles = 12;
 
         $application = m::mock(Application::class);
-        $application->shouldIgnoreMissing();
         $application->shouldReceive('isVariation')->once()->withNoArgs()->andReturn(true);
         $application->shouldReceive('getApplicationCompletion')->once()->withNoArgs()->andReturn($appCompletion);
+        $application->expects('getTotAuthHgvVehicles')->withNoArgs()->andReturnNull();
+        $application->expects('getTotAuthLgvVehicles')->withNoArgs()->andReturnNull();
         $application->shouldReceive('getLicenceType')->once()->withNoArgs()->andReturn($licenceType);
         $application->shouldReceive('getVehicleType')->once()->withNoArgs()->andReturn($vehicleType);
         $application->shouldReceive('getLgvDeclarationConfirmation')->once()->withNoArgs()->andReturnTrue();
