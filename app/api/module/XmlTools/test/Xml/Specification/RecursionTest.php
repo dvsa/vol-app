@@ -11,7 +11,7 @@ use Olcs\XmlTools\Xml\Specification\Recursion;
 /**
  * Also covers iterator classes used internally by recursion algorithm
  */
-class RecursionTest extends \PHPUnit\Framework\TestCase
+final class RecursionTest extends \PHPUnit\Framework\TestCase
 {
     public function testApply(): void
     {

@@ -7,7 +7,7 @@ namespace Dvsa\OlcsTest\Api\Entity\Organisation;
 use Dvsa\OlcsTest\Builder\BuilderInterface;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
-class OrganisationBuilder implements BuilderInterface
+final class OrganisationBuilder implements BuilderInterface
 {
     /**
      * @var Organisation

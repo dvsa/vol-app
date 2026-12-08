@@ -14,7 +14,7 @@ use Olcs\XmlTools\Xml\Specification\RecursionAttribute;
  *
  * @package OlcsTest\XmlTools\Xml\Specification
  */
-class RecursionAttributeTest extends \PHPUnit\Framework\TestCase
+final class RecursionAttributeTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Tests the apply function

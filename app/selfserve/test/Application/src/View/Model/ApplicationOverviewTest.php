@@ -6,7 +6,7 @@ namespace Dvsa\OlcsTest\Application\View\Model;
 
 use Dvsa\Olcs\Application\View\Model\ApplicationOverview;
 
-class ApplicationOverviewTest extends \PHPUnit\Framework\TestCase
+final class ApplicationOverviewTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test constructor with set variables

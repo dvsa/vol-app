@@ -47,7 +47,7 @@ use Psr\Container\ContainerInterface;
 /**
  * Behaviour shared by the licence, application and variation assessment pages.
  */
-class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
+final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 {
     /**
      * A variation is an application in the API, so only the licence page scopes by licence.

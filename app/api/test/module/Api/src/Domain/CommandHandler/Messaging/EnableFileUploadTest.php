@@ -12,7 +12,7 @@ use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 
-class EnableFileUploadTest extends AbstractCommandHandlerTestCase
+final class EnableFileUploadTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {

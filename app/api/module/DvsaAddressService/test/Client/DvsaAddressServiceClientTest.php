@@ -14,7 +14,7 @@ use GuzzleHttp\Psr7\Response;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
-class DvsaAddressServiceClientTest extends MockeryTestCase
+final class DvsaAddressServiceClientTest extends MockeryTestCase
 {
     protected DvsaAddressServiceClient $sut;
     protected Client | (m\MockInterface & m\LegacyMockInterface ) $httpClient;

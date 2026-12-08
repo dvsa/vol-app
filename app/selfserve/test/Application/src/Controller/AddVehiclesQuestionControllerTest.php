@@ -40,7 +40,7 @@ use Common\Service\Helper\FlashMessengerHelperService;
 /**
  * @see AddVehiclesQuestionController
  */
-class AddVehiclesQuestionControllerTest extends MockeryTestCase
+final class AddVehiclesQuestionControllerTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 

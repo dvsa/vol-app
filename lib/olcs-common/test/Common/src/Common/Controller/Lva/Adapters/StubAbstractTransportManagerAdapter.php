@@ -9,7 +9,7 @@ use Common\Controller\Lva\Adapters\AbstractTransportManagerAdapter;
  *
  * @author Alex Peshkov <alex.peshkov@valtech.co.uk>
  */
-class StubAbstractTransportManagerAdapter extends AbstractTransportManagerAdapter
+final class StubAbstractTransportManagerAdapter extends AbstractTransportManagerAdapter
 {
     protected $tableSortMethod;
 

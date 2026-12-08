@@ -15,7 +15,7 @@ use Laminas\Authentication\Result;
  *
  * @see \Dvsa\Olcs\Auth\Adapter\ValidatableAdapterFactory
  */
-class ValidatableAdapterStub extends AbstractAdapter
+final class ValidatableAdapterStub extends AbstractAdapter
 {
     public function __construct(public readonly array $config = [])
     {

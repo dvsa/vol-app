@@ -4,7 +4,7 @@ namespace CommonTest\Common\Service\Cqrs\Stub;
 
 use Common\Service\Cqrs\CqrsTrait;
 
-class CqrsTraitStub
+final class CqrsTraitStub
 {
     use CqrsTrait;
 

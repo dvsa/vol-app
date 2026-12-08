@@ -6,7 +6,7 @@ namespace Dvsa\OlcsTest\Api\Service\Document\Bookmark\Base\Stub;
 
 use Dvsa\Olcs\Api\Service\Document\Bookmark\Base\DynamicBookmark;
 
-class DynamicBookmarkStub extends DynamicBookmark
+final class DynamicBookmarkStub extends DynamicBookmark
 {
     protected $queryResult = 'foo';
 

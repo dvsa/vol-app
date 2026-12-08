@@ -13,7 +13,7 @@ use Mockery as m;
  * Class RecursionValueTest
  * @package OlcsTest\XmlTools\Xml\Specification
  */
-class RecursionValueTest extends TestCase
+final class RecursionValueTest extends TestCase
 {
     public function testApply(): void
     {

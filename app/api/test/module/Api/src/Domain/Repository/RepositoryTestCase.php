@@ -30,7 +30,7 @@ use Doctrine\ORM\Query\Expr;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-class RepositoryTestCase extends MockeryTestCase
+abstract class RepositoryTestCase extends MockeryTestCase
 {
     /**
      * @var m\MockInterface|RepositoryInterface

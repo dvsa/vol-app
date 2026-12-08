@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Command\AbstractCommand;
 
 #[Transfer\RouteName("test/route")]
 #[Transfer\Method("POST")]
-class CommandDtoStub extends AbstractCommand
+final class CommandDtoStub extends AbstractCommand
 {
     #[Transfer\Filter("Laminas\Filter\Digits")]
     #[Transfer\Validator("Laminas\Validator\Digits")]

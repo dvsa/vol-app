@@ -12,7 +12,7 @@ use Laminas\Mvc\Controller\AbstractActionController;
  *
  * @author Dan Eggleston <dan@stolenegg.com>
  */
-class ApplicationControllerTraitStub extends AbstractActionController
+final class ApplicationControllerTraitStub extends AbstractActionController
 {
     use ApplicationControllerTrait;
 

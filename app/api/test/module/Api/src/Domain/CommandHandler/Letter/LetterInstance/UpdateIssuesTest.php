@@ -28,7 +28,7 @@ use Mockery as m;
 /**
  * Change the issues on a letter that has already been generated (VOL-7734)
  */
-class UpdateIssuesTest extends AbstractCommandHandlerTestCase
+final class UpdateIssuesTest extends AbstractCommandHandlerTestCase
 {
     use LetterChangeTestTrait;
 

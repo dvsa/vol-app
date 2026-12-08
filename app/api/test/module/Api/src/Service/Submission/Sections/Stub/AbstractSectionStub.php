@@ -7,7 +7,7 @@ namespace Dvsa\OlcsTest\Api\Service\Submission\Sections\Stub;
 use Dvsa\Olcs\Api\Entity\Cases\Cases as CasesEntity;
 use Dvsa\Olcs\Api\Service\Submission\Sections\AbstractSection;
 
-class AbstractSectionStub extends AbstractSection
+final class AbstractSectionStub extends AbstractSection
 {
     /** @SuppressWarnings("unused") */
     public function generateSection(CasesEntity $casesEntity): void

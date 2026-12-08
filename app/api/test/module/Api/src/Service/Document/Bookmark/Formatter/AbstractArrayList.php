@@ -11,7 +11,7 @@ use Dvsa\Olcs\Api\Service\Document\Bookmark\Formatter\FormatterInterface;
  *
  * @author Ian Lindsay <ian@hemera-business-services.co.uk>
  */
-class AbstractArrayList extends \PHPUnit\Framework\TestCase
+abstract class AbstractArrayList extends \PHPUnit\Framework\TestCase
 {
     public const SUT_CLASS_NAME = '\Dvsa\Olcs\Api\Service\Document\Bookmark\Formatter\FORMATTER_CLASS_NAME';
     public const ARRAY_FIELD = '';

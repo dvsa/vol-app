@@ -19,7 +19,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 
-class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
+final class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {

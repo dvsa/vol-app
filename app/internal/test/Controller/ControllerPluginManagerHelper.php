@@ -6,7 +6,7 @@ namespace Dvsa\OlcsTest\Controller;
 
 use Mockery as m;
 
-class ControllerPluginManagerHelper
+final class ControllerPluginManagerHelper
 {
     /**
      * @param $class

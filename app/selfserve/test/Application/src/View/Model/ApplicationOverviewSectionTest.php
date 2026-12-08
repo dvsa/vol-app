@@ -9,7 +9,7 @@ use Dvsa\Olcs\Application\View\Model\ApplicationOverviewSection;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\View\Model\ViewModel;
 
-class ApplicationOverviewSectionTest extends MockeryTestCase
+final class ApplicationOverviewSectionTest extends MockeryTestCase
 {
     public function testViewWithRequiresAttention(): void
     {
