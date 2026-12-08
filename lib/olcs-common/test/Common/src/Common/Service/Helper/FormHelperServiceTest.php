@@ -1435,7 +1435,7 @@ final class FormHelperServiceTest extends MockeryTestCase
     {
         // mocks
         $field = m::mock(ElementInterface::class);
-        $today = m::mock('\DateTime');
+        $today = m::mock(\DateTime::class);
 
         // expectations
         $field->expects('getValue')->withNoArgs()->andReturn('--');

@@ -279,7 +279,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
+        $response = m::mock(\stdClass::class);
         $response->shouldAllowMockingMethod('isOk')->expects('isOk')->withNoArgs()->andReturn(false);
         $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 

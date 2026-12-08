@@ -73,7 +73,7 @@ final class TransportManagerTest extends MockeryTestCase
         $pageTitle = '<a class="govuk-link" href="' . $url . '">' . $tm['homeCd']['person']['forename'] . ' ';
         $pageTitle .= $tm['homeCd']['person']['familyName'] . '</a>';
 
-        $mockUrl = m::mock('stdClass');
+        $mockUrl = m::mock(\stdClass::class);
 
         $sut = new TransportManager();
 
@@ -180,7 +180,7 @@ final class TransportManagerTest extends MockeryTestCase
 
         $sut = new TransportManager();
 
-        $mockUrl = m::mock('stdClass');
+        $mockUrl = m::mock(\stdClass::class);
 
         $sidebarNav = m::mock(Navigation::class);
 
@@ -262,7 +262,7 @@ final class TransportManagerTest extends MockeryTestCase
 
         $sut = new TransportManager();
 
-        $mockUrl = m::mock('stdClass');
+        $mockUrl = m::mock(\stdClass::class);
 
         $sidebarNav = m::mock(Navigation::class);
         $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
