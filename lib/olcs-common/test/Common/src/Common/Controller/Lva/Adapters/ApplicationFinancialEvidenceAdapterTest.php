@@ -207,7 +207,6 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->getMock();
 
         $method = new \ReflectionMethod($this->sut, 'getAnalysesByDocumentId');
-        $method->setAccessible(true);
 
         $this->assertEquals([], $method->invoke($this->sut, $applicationId));
     }
@@ -252,7 +251,6 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->getMock();
 
         $method = new \ReflectionMethod($this->sut, 'getAnalysesByDocumentId');
-        $method->setAccessible(true);
 
         $result = $method->invoke($this->sut, $applicationId);
 
