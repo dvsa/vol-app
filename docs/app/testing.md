@@ -36,7 +36,9 @@ handling are unchanged.
 `Common\Form\View\Helper\FormErrors` must link to the answer input ID, not a
 `fieldset-attributes` or `label_attributes` ID. Radio and checkbox groups link
 to the first option's ID. Errors attached to non-answer elements, such as the
-current-discs header, must set `error-anchor` to the relevant answer control.
+current-discs header or the financial-evidence upload count, must set
+`error-anchor` to the relevant answer control. The shared financial-evidence
+fieldset targets the prepared file input ID `evidence[files][file]`.
 
 ### PHP tests
 

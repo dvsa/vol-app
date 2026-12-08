@@ -10,7 +10,7 @@ class FinancialEvidenceEvidence
 {
     #[Form\AllowEmpty(true)]
     #[Form\Input('Common\InputFilter\ContinueIfEmptyInput')]
-    #[Form\Options(['fieldset-attributes' => ['id' => 'files']])]
+    #[Form\Options(['error-anchor' => 'evidence[files][file]'])]
     #[Form\Required(true)]
     #[Form\Attributes(['required' => false, 'id' => 'uploadedFileCount'])]
     #[Form\Type('Hidden')]

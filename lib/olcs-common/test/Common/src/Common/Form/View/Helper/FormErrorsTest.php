@@ -109,6 +109,57 @@ final class FormErrorsTest extends MockeryTestCase
         $this->assertStringContainsString('<a href="#add">ERR_OC_V_4-translated</a>', $result);
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('evidenceFormProvider')]
+    public function testMissingUploadLinksToRenderedFileInput(string $formClass): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification($formClass)
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'evidence'
+        ));
+        $spec['elements'] = [];
+        unset($spec['input_filter']);
+        $form = (new \Laminas\Form\Factory())->createForm($spec);
+        $form->setMessages(['evidence' => ['uploadedFileCount' => ['fileCountTooFew' => 'Upload evidence']]]);
+        $summaryBefore = $this->sut->__invoke($form);
+
+        $form->prepare();
+        $file = $form->get('evidence')->get('files')->get('file');
+        $translator = new \CommonTest\Common\Util\DummyTranslator();
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $helpers = $view->getHelperPluginManager();
+        $helpers->configure((new \Laminas\Form\ConfigProvider())->getViewHelperConfig());
+        $translate = new \Laminas\I18n\View\Helper\Translate();
+        $translate->setTranslator($translator);
+        $helpers->setService('translate', $translate);
+        $helpers->setService(
+            'form_element_errors',
+            new \Common\Form\View\Helper\FormElementErrors(new FormElementMessageFormatter($translator), $translator)
+        );
+        $renderer = new \Common\Form\View\Helper\FormElement();
+        $renderer->setView($view);
+        $markup = html_entity_decode($renderer->render($file), ENT_QUOTES, 'UTF-8');
+
+        $this->assertStringContainsString('type="file"', $markup);
+        $this->assertStringContainsString('id="evidence[files][file]"', $markup);
+        foreach ([$summaryBefore, $this->sut->__invoke($form)] as $summary) {
+            $this->assertStringContainsString('href="#evidence[files][file]"', $summary);
+            $this->assertStringNotContainsString('href="#uploadedFileCount"', $summary);
+        }
+    }
+
+    public static function evidenceFormProvider(): array
+    {
+        return [
+            'financial evidence' => [\Common\Form\Model\Form\Lva\FinancialEvidence::class],
+            'knowledge and experience' => [\Common\Form\Model\Form\Lva\KnowledgeExperience::class],
+            'small vehicle declarations' => [\Common\Form\Model\Form\Lva\VehiclesDeclarationsEvidenceSmall::class],
+            'large vehicle declarations' => [\Common\Form\Model\Form\Lva\VehiclesDeclarationsEvidenceLarge::class],
+        ];
+    }
+
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeRenderWithMessagesWithoutLabelOrAnchor(): void
