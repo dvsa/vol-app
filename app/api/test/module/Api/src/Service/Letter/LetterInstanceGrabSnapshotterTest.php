@@ -152,7 +152,7 @@ class LetterInstanceGrabSnapshotterTest extends MockeryTestCase
 
         $this->grabService->shouldReceive('replaceGrabs')
             ->once()
-            ->with(m::type('string'), ['licence' => 77, 'isNi' => false], false)
+            ->with('{"blocks":[{"type":"paragraph","data":{"text":"Dear [[OP_NAME_ONLY]]"}}]}', ['licence' => 77, 'isNi' => false], false)
             ->andReturnUsing(fn (string $json) => $json);
 
         $this->sut->snapshot($instance);

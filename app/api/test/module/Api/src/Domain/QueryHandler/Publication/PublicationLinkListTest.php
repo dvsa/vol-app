@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Query\Publication\PublicationLinkList as Qry;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Api\Entity\Application\Application;
+use Doctrine\ORM\Query;
 
 /**
  * PublicationLinkByLicence Test
@@ -44,7 +45,7 @@ final class PublicationLinkListTest extends QueryHandlerTestCase
             ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn('foo');
 
         $this->repoMap['PublicationLink']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['PublicationLink']->expects('fetchCount')
@@ -84,7 +85,7 @@ final class PublicationLinkListTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['PublicationLink']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['PublicationLink']->expects('fetchCount')

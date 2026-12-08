@@ -999,7 +999,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         // Context now always carries isNi (VOL-7305) even when no licence is attached.
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
             ->once()
-            ->with(m::type('string'), ['isNi' => false])
+            ->with('<div class="letter-content"><div class="sections"><div class="section">Content</div></div></div>', ['isNi' => false])
             ->andReturnUsing(fn($html, $context) => $html);
 
         $result = $this->sut->renderPreview($mockLetterInstance, null);
@@ -1041,7 +1041,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
             ->once()
-            ->with(m::type('string'), ['licence' => 7, 'isNi' => true])
+            ->with('<div class="letter-content"><div class="sections"><div class="section">Content</div></div></div>', ['licence' => 7, 'isNi' => true])
             ->andReturnUsing(fn($html, $context) => $html);
 
         $this->sut->renderPreview($mockLetterInstance, null, isNiOverride: true);

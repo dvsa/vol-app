@@ -15,6 +15,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\LocalAuthority as LocalAuthorityRepo;
 use Dvsa\Olcs\Transfer\Query\LocalAuthority\LocalAuthorityList as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * Local Authority List Test
@@ -40,7 +41,7 @@ final class LocalAuthorityListTest extends QueryHandlerTestCase
         $mockResult->shouldReceive('serialize')->with(['trafficArea'])->once()->andReturn('foo');
 
         $this->repoMap['LocalAuthority']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['LocalAuthority']->expects('fetchCount')

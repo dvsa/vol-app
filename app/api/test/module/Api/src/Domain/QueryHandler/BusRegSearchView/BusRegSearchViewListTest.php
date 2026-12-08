@@ -81,7 +81,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
 
         // check for operator
         $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
-            ->with(m::type('string'), null)->andReturn(true);
+            ->with(Permission::OPERATOR_ADMIN, null)->andReturn(true);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->expects('getIdentity')->withNoArgs()

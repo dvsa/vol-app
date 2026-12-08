@@ -428,7 +428,7 @@ final class UserRegistrationControllerTest extends TestCase
         $mockForm->shouldReceive('setData')->twice()->with($formattedPostData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
-        $mockForm->shouldReceive('setMessages')->once()->with(m::type('array'))->andReturnNull();
+        $mockForm->shouldReceive('setMessages')->once()->with(['fields' => ['licenceNumber' => 'err']])->andReturnNull();
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturnSelf();
         $mockForm->shouldReceive('get')->once()->with('termsAgreed')->andReturn($termsAgreedElement);
 
@@ -586,7 +586,7 @@ final class UserRegistrationControllerTest extends TestCase
         $mockForm->shouldReceive('setData')->twice()->with($formattedPostData)->andReturnNull();
         $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
-        $mockForm->shouldReceive('setMessages')->once()->with(m::type('array'))->andReturnNull();
+        $mockForm->shouldReceive('setMessages')->once()->with(['fields' => ['loginId' => 'err']])->andReturnNull();
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturnSelf();
         $mockForm->shouldReceive('get')->once()->with('termsAgreed')->andReturn($termsAgreedElement);
 

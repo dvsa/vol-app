@@ -15,6 +15,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Complaint as ComplaintRepo;
 use Dvsa\Olcs\Transfer\Query\EnvironmentalComplaint\EnvironmentalComplaintList as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * EnvironmentalComplaintList Test
@@ -40,7 +41,7 @@ final class EnvironmentalComplaintListTest extends QueryHandlerTestCase
             ->with([0 => 'case', 'complainantContactDetails' => ['person'], 'operatingCentres' => ['address']])->once()->andReturn('foo');
 
         $this->repoMap['Complaint']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['Complaint']->expects('fetchCount')

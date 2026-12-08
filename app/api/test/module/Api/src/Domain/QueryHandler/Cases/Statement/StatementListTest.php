@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Statement as StatementRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\Statement\StatementList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * StatementList Test
@@ -40,7 +41,7 @@ final class StatementListTest extends QueryHandlerTestCase
             ->with(['requestorsContactDetails' => ['person']])->once()->andReturn('foo');
 
         $this->repoMap['Statement']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['Statement']->expects('fetchCount')

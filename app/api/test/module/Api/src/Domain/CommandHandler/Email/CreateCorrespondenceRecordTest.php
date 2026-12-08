@@ -198,7 +198,7 @@ final class CreateCorrespondenceRecordTest extends AbstractCommandHandlerTestCas
                     return true;
                 }),
                 'licensing-information-standard',
-                m::type('array'),
+                ['licNo' => 'AB12345678', 'operatorName' => 'org', 'url' => 'http://selfserve/correspondence'],
                 'default'
             )
             ->andReturnNull();

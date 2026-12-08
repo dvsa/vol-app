@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Repository\ConditionUndertaking as ConditionUndertaking
 use Dvsa\Olcs\Transfer\Query\Cases\ConditionUndertaking\ConditionUndertakingList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * ConditionUndertakingList Test
@@ -39,7 +40,7 @@ final class ConditionUndertakingListTest extends QueryHandlerTestCase
         $mockResult->shouldReceive('serialize')->with(['operatingCentre' => ['address']])->once()->andReturn('foo');
 
         $this->repoMap['ConditionUndertaking']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['ConditionUndertaking']->expects('fetchCount')

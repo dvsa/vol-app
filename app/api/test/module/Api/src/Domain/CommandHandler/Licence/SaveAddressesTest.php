@@ -412,7 +412,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $existing->setPhoneNumber('+447700900123');
         $existing->expects('getVersion')->withNoArgs()->andReturn(3);
 
-        $this->repoMap['PhoneContact']->expects('fetchById')->with(99, m::any(), 3)->andReturn($existing);
+        $this->repoMap['PhoneContact']->expects('fetchById')->with(99, Query::HYDRATE_OBJECT, 3)->andReturn($existing);
         $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($existing)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
@@ -477,7 +477,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $second->setContactDetails($correspondenceCd);
 
         if ($postedId !== '') {
-            $this->repoMap['PhoneContact']->expects('fetchById')->with(99, m::any(), 3)->andReturn($second);
+            $this->repoMap['PhoneContact']->expects('fetchById')->with(99, Query::HYDRATE_OBJECT, 3)->andReturn($second);
         }
         $this->repoMap['PhoneContact']->shouldReceive('delete')->once()->with($first)->andReturnNull();
         $this->repoMap['PhoneContact']->shouldReceive('delete')->once()->with($second)->andReturnNull();
@@ -527,7 +527,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $otherRow = m::mock(PhoneContactEntity::class)->makePartial();
         $otherRow->setContactDetails(m::mock(ContactDetailsEntity::class));
 
-        $this->repoMap['PhoneContact']->expects('fetchById')->with(55, m::any(), 2)->andReturn($otherRow);
+        $this->repoMap['PhoneContact']->expects('fetchById')->with(55, Query::HYDRATE_OBJECT, 2)->andReturn($otherRow);
         $this->repoMap['PhoneContact']->shouldReceive('save')->never();
         $this->repoMap['PhoneContact']->shouldReceive('delete')->never();
 
@@ -567,7 +567,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $this->references[ContactDetailsEntity::class][900] = $newCd;
         $this->repoMap['Licence']->shouldReceive('save')->once()->with($licence)->andReturnNull();
         $this->repoMap['ContactDetails']->expects('save')->with($newCd)->andReturnNull();
-        $this->repoMap['PhoneContact']->expects('fetchById')->with(55, m::any(), 2)->andReturn($row);
+        $this->repoMap['PhoneContact']->expects('fetchById')->with(55, Query::HYDRATE_OBJECT, 2)->andReturn($row);
         $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($row)->andReturnNull();
 
         $this->sut->handleCommand($command);
