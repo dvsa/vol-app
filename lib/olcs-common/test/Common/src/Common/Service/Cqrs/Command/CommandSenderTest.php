@@ -13,11 +13,11 @@ use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class CommandSenderTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $commandService;
+    private $commandService;
 
-    protected $annotationBuilder;
+    private $annotationBuilder;
 
     #[\Override]
     protected function setUp(): void

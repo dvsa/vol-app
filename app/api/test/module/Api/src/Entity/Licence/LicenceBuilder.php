@@ -20,7 +20,7 @@ final class LicenceBuilder implements BuilderInterface
     /**
      * @var Licence
      */
-    protected $instance;
+    private $instance;
 
     /**
      * @param int|null $id

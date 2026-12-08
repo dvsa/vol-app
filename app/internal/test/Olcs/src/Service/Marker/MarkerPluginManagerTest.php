@@ -21,7 +21,7 @@ final class MarkerPluginManagerTest extends TestCase
     /**
      * @var \Olcs\Service\Marker\MarkerPluginManager
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

@@ -23,9 +23,9 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
     /**
      * @var ApplicationConvictionsPenalties
      */
-    protected $sut;
+    private $sut;
 
-    protected $formName = 'Lva\ConvictionsPenalties';
+    private $formName = 'Lva\ConvictionsPenalties';
 
     private $urlHelper;
 

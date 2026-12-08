@@ -18,7 +18,7 @@ use Mockery as m;
 
 final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    protected $config = [
+    private $config = [
         'message_queue' => [
             'CompanyProfile_URL' => 'company_profile_queue_url',
             'ProcessInsolvency_URL' => 'process_insolvency_queue_url'
@@ -154,7 +154,7 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         $this->assertSame($messages, $response->getMessages());
     }
 
-    protected function getMockQueueService(): mixed
+    private function getMockQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -171,7 +171,7 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         return $queueService;
     }
 
-    protected function setupStandardService(): void
+    private function setupStandardService(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getMockQueueService(),

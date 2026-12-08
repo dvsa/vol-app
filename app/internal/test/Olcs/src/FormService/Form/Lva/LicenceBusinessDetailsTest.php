@@ -10,11 +10,11 @@ use Olcs\FormService\Form\Lva\LicenceBusinessDetails;
 
 final class LicenceBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
-    protected $fsm;
+    private $fsm;
 
     #[\Override]
     public function setUp(): void

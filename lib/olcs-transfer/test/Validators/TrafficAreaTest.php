@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Validators\TrafficArea;
 final class TrafficAreaTest extends \PHPUnit\Framework\TestCase
 {
     /** @var TrafficArea */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

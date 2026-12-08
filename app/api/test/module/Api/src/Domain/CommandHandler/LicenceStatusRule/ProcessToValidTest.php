@@ -139,7 +139,7 @@ final class ProcessToValidTest extends AbstractCommandHandlerTestCase
      *
      * @return LicenceStatusRule
      */
-    protected function createLicenceStatusRule(mixed $licenceStatus): mixed
+    private function createLicenceStatusRule(mixed $licenceStatus): mixed
     {
         $licence = new \Dvsa\Olcs\Api\Entity\Licence\Licence(
             m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class),

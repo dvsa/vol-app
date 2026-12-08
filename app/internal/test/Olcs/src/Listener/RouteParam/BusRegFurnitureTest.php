@@ -25,7 +25,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
     /**
      * @var BusRegFurniture
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

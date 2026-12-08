@@ -18,7 +18,7 @@ final class CaseStayMarkerTest extends TestCase
      *
      * @var \Olcs\Service\Marker\CaseStayMarker
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

@@ -17,7 +17,7 @@ final class TeamTest extends AbstractDataServiceTestCase
     private Team $sut;
 
     /** @var  m\MockInterface */
-    protected $flashMessengerHelper;
+    private $flashMessengerHelper;
 
     protected function setUp(): void
     {

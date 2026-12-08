@@ -15,7 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 final class TotalContFeeTest extends MockeryTestCase
 {
     /** @var  TotalContFee */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

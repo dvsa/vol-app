@@ -103,7 +103,7 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'FEETYPE1' => 'FEETYPE1',
@@ -115,7 +115,7 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => 'FEETYPE1'],

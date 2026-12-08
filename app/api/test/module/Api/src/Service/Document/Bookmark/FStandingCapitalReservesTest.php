@@ -16,7 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class FStandingCapitalReservesTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

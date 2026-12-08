@@ -13,9 +13,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 
 final class QueueFactoryTest extends TestCase
 {
-    protected $sm;
+    private $sm;
 
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

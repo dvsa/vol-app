@@ -31,32 +31,32 @@ final class GeneratorTest extends MockeryTestCase
     /**
      * @var Generator
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var \Mockery\MockInterface|SectionAccessService
      */
-    protected $sectionAccessService;
+    private $sectionAccessService;
 
     /**
      * @var \Mockery\MockInterface|PhpRenderer
      */
-    protected $viewRenderer;
+    private $viewRenderer;
 
     /**
      * @var \Mockery\MockInterface|SignatureReviewService
      */
-    protected $mockSignature;
+    private $mockSignature;
 
     /**
      * @var Application
      */
-    protected $application;
+    private $application;
 
     /**
      * @var \Mockery\MockInterface|NiTextTranslation
      */
-    protected $niTranslation;
+    private $niTranslation;
 
     #[\Override]
     public function setUp(): void

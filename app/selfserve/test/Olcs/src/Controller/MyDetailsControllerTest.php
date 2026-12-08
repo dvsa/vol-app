@@ -27,7 +27,7 @@ final class MyDetailsControllerTest extends TestCase
     public $mockflashMessengerHelper;
     public $mockscriptFactory;
     public $mockformHelper;
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

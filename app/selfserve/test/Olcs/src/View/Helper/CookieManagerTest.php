@@ -13,7 +13,7 @@ final class CookieManagerTest extends MockeryTestCase
     /**
      * @var CookieManager
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

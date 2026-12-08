@@ -115,7 +115,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'val-1' => 'Value 1',
@@ -127,7 +127,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => 'val-1', 'description' => 'Value 1'],

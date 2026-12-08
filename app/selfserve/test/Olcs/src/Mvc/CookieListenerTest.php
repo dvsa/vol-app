@@ -22,11 +22,11 @@ final class CookieListenerTest extends MockeryTestCase
     /**
      * @var CookieListener
      */
-    protected $sut;
+    private $sut;
 
-    protected $cookieReader;
+    private $cookieReader;
 
-    protected $placeholder;
+    private $placeholder;
 
     #[\Override]
     public function setUp(): void

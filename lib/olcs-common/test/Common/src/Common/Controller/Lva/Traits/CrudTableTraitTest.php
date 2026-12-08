@@ -22,9 +22,9 @@ final class CrudTableTraitTest extends MockeryTestCase
     public $mockFlashMessengerHelper;
     public $mockFormHelper;
     /** @var  Stubs\CrudTableTraitStub|m\MockInterface */
-    protected $sut;
+    private $sut;
 
-    protected Response|m\MockInterface $response;
+    private Response|m\MockInterface $response;
 
     #[\Override]
     protected function setUp(): void

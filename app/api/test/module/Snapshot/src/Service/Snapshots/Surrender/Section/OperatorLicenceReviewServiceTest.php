@@ -16,7 +16,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 final class OperatorLicenceReviewServiceTest extends MockeryTestCase
 {
     /** @var OperatorLicenceReviewService review service */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

@@ -28,7 +28,7 @@ use Dvsa\Olcs\Api\Entity\System\SystemParameter;
  */
 final class PrintDiscsTest extends AbstractCommandHandlerTestCase
 {
-    protected $batchSize = 180;
+    private $batchSize = 180;
 
     public function setUp(): void
     {
@@ -138,7 +138,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         yield 'psv, toggle on' => ['PSV', SystemParameter::PSV_DISC_PINNED_LAYOUT, 'PsvDisc', 'Psv_Disc_Page', '1', 'PSVDiscTemplateGotenberg'];
     }
 
-    protected function getDiscs(): mixed
+    private function getDiscs(): mixed
     {
         $discs = [];
         for ($i = 0; $i <= $this->batchSize +  2; $i++) {
@@ -147,7 +147,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         return $discs;
     }
 
-    protected function getKnownValues(string $bookmark, mixed $startNumber): mixed
+    private function getKnownValues(string $bookmark, mixed $startNumber): mixed
     {
         $knownValues = [
             $bookmark => []

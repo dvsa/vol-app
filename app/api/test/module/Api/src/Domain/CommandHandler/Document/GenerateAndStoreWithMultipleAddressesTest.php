@@ -96,7 +96,7 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
         $this->assertSame(['documents' => 102, 'correspondenceAddress' => 102], $second->getIds());
     }
 
-    protected function getAddresses(): mixed
+    private function getAddresses(): mixed
     {
         $addresses = [];
         $addresses['correspondenceAddress'] = $this->addressProvider('correspondenceAddress')['correspondenceAddress'];
@@ -179,7 +179,7 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
         $this->sut->handleCommand($mockCommand);
     }
 
-    protected function addressProvider(mixed $addressType, bool $skipCorrespondence = false): array
+    private function addressProvider(mixed $addressType, bool $skipCorrespondence = false): array
     {
 
         if ($addressType === 'operatingCentresAddresses') {
@@ -215,7 +215,7 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
      *
      * @param $mockLicence
      */
-    protected function setUpMockLicence(mixed $mockLicence, bool $noCorrespondanceAddress = false): void
+    private function setUpMockLicence(mixed $mockLicence, bool $noCorrespondanceAddress = false): void
     {
         $this->repoMap['Licence']->expects('fetchWithAddressesUsingId')->with(1)->andReturn(
             $mockLicence->shouldAllowMockingMethod('getCorrespondenceCd')->shouldReceive('getCorrespondenceCd')->withNoArgs()->andReturn(

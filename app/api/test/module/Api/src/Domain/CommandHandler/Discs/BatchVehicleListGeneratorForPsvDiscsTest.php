@@ -20,9 +20,9 @@ use Dvsa\Olcs\Api\Entity\Queue\Queue;
  */
 final class BatchVehicleListGeneratorForPsvDiscsTest extends AbstractCommandHandlerTestCase
 {
-    protected $batchSize = 180;
+    private $batchSize = 180;
 
-    protected $additionalSize = 2;
+    private $additionalSize = 2;
 
     public function setUp(): void
     {
@@ -78,7 +78,7 @@ final class BatchVehicleListGeneratorForPsvDiscsTest extends AbstractCommandHand
         $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getBookmarks(): mixed
+    private function getBookmarks(): mixed
     {
         $params = [];
         for ($i = 0; $i < $this->batchSize + $this->additionalSize; $i++) {
@@ -87,7 +87,7 @@ final class BatchVehicleListGeneratorForPsvDiscsTest extends AbstractCommandHand
         return $params;
     }
 
-    protected function getQueries(): mixed
+    private function getQueries(): mixed
     {
         $queries = [];
         for ($i = 0; $i < $this->batchSize + $this->additionalSize; $i++) {

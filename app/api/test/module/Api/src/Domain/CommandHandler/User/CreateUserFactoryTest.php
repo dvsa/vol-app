@@ -29,7 +29,7 @@ final class CreateUserFactoryTest extends MockeryTestCase
     /**
      * @var CreateUserFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -62,7 +62,7 @@ final class CreateUserFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new CreateUserFactory();
     }

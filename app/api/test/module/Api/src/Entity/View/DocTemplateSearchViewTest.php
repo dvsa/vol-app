@@ -10,10 +10,10 @@ use Dvsa\Olcs\Api\Entity\View\DocTemplateSearchView;
 final class DocTemplateSearchViewTest extends \PHPUnit\Framework\TestCase
 {
     /** @var DocTemplateSearchView */
-    protected $sut;
+    private $sut;
 
     /**  @var array */
-    protected $testData;
+    private $testData;
 
     public function setUp(): void
     {

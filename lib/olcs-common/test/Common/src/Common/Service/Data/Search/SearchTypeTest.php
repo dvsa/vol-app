@@ -103,7 +103,7 @@ final class SearchTypeTest extends TestCase
         $this->assertSame($mockRoleService, $service->getRoleService());
     }
 
-    protected function getMockRoleService(bool $match, array $roles): m\MockInterface
+    private function getMockRoleService(bool $match, array $roles): m\MockInterface
     {
         $mockRoleService = m::mock(RoleService::class);
         $mockRoleService->expects('matchIdentityRoles')

@@ -39,7 +39,7 @@ use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit;
  */
 final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 {
-    protected $mockCpmsService;
+    private $mockCpmsService;
 
     public function setUp(): void
     {

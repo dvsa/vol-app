@@ -16,12 +16,12 @@ final class ViVhlViewTest extends \PHPUnit\Framework\TestCase
     /**
      * @var ViVhlView
      */
-    protected $entity;
+    private $entity;
 
     /**
      * @var array
      */
-    protected $testData;
+    private $testData;
 
     public function setUp(): void
     {

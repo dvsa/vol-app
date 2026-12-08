@@ -22,7 +22,7 @@ use Common\Service\Cqrs\Response;
  */
 final class ExternalControllerTraitTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void

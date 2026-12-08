@@ -28,9 +28,9 @@ final class VariationAddressesTest extends MockeryTestCase
     /**
      * @var VariationAddresses
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
     private m\MockInterface $querySender;
 

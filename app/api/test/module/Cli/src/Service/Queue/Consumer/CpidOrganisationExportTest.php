@@ -17,7 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Cli\Service\Queue\Consumer\CpidOrganisationExport::class)]
 final class CpidOrganisationExportTest extends AbstractConsumerTestCase
 {
-    protected $queueEntity = null;
+    private $queueEntity = null;
 
     /** @var Repository\Organisation */
     private $organisationRepo;

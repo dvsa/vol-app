@@ -107,7 +107,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         );
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         /** @var Team $mockTeam */
         $mockTeam = m::mock(Team::class)->makePartial();

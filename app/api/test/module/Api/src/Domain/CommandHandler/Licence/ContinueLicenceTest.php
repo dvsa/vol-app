@@ -788,7 +788,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new CommandHandler();
 
@@ -808,7 +808,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|\Dvsa\Olcs\Api\Domain\Repository\Licence
      */
-    protected function licenceRepository(): m\MockInterface
+    private function licenceRepository(): m\MockInterface
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('Licence')) {
@@ -825,7 +825,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return ContinuationDetailRepo
      */
-    protected function continuationDetailRepository(): ContinuationDetailRepo
+    private function continuationDetailRepository(): ContinuationDetailRepo
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('ContinuationDetail')) {
@@ -872,7 +872,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return ContinuationDetail
      */
-    protected function continuationDetailForLicence(Licence $licence): ContinuationDetail
+    private function continuationDetailForLicence(Licence $licence): ContinuationDetail
     {
         $instance = new ContinuationDetail();
         $instance->setLicence($licence);
@@ -882,7 +882,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return Licence
      */
-    protected function licenceForPsv(mixed $id): Licence
+    private function licenceForPsv(mixed $id): Licence
     {
         $instance = new Licence($this->organisation(), new RefData(Licence::LICENCE_STATUS_VALID));
         $instance->setId($id);
@@ -893,7 +893,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return Organisation
      */
-    protected function organisation(): Organisation
+    private function organisation(): Organisation
     {
         return new Organisation();
     }

@@ -62,7 +62,7 @@ final class LicenceEntityTest extends EntityTester
     /**
      * @var Licence|null
      */
-    protected $sut;
+    private $sut;
 
     /**
      * Define the entity to test
@@ -1552,7 +1552,7 @@ final class LicenceEntityTest extends EntityTester
         $this->assertFalse($licence->isRelatedToApplication(999));
     }
 
-    protected function getRefData(mixed $id): mixed
+    private function getRefData(mixed $id): mixed
     {
         $refData = new RefData();
         $refData->setId($id);
@@ -3308,7 +3308,7 @@ final class LicenceEntityTest extends EntityTester
         ];
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new Licence($this->organisation(), new RefData(Licence::LICENCE_STATUS_VALID));
     }
@@ -3316,7 +3316,7 @@ final class LicenceEntityTest extends EntityTester
     /**
      * @return Organisation
      */
-    protected function organisation(): Organisation
+    private function organisation(): Organisation
     {
         return new Organisation();
     }
@@ -3324,7 +3324,7 @@ final class LicenceEntityTest extends EntityTester
     /**
      * @return Application
      */
-    protected function applicationForNewLicence(): Application
+    private function applicationForNewLicence(): Application
     {
         return new Application($this->sut, new RefData(Application::APPLICATION_STATUS_GRANTED), false);
     }
@@ -3332,7 +3332,7 @@ final class LicenceEntityTest extends EntityTester
     /**
      * @return Application
      */
-    protected function variation(): Application
+    private function variation(): Application
     {
         return new Application($this->sut, new RefData(Application::APPLICATION_STATUS_GRANTED), true);
     }
@@ -3340,7 +3340,7 @@ final class LicenceEntityTest extends EntityTester
     /**
      * @return Application
      */
-    protected function variationWithUpdatedOperatingCentres(): Application
+    private function variationWithUpdatedOperatingCentres(): Application
     {
         $instance = $this->variation();
         $applicationCompletion = new ApplicationCompletion($instance);

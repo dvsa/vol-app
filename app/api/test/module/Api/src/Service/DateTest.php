@@ -22,7 +22,7 @@ use Olcs\Logging\Log\Logger;
  */
 final class DateTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

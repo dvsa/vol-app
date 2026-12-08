@@ -21,11 +21,11 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    protected $sut;
+    private $sut;
 
-    protected $fsm;
+    private $fsm;
 
-    protected $fh;
+    private $fh;
 
     #[\Override]
     public function setUp(): void

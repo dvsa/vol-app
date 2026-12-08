@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Validators\Title;
  */
 final class TitleTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

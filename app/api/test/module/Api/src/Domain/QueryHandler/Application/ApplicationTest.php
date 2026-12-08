@@ -240,7 +240,7 @@ final class ApplicationTest extends QueryHandlerTestCase
         yield 'already submitted' => [true, true, null, ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION, $complete];
     }
 
-    protected function getMockFee(mixed $amount): mixed
+    private function getMockFee(mixed $amount): mixed
     {
         $mock = m::mock(FeeEntity::class)->makePartial();
         return $mock;

@@ -14,13 +14,13 @@ use Laminas\Form\FieldsetInterface;
 
 final class LicenceGoodsVehiclesTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
-    protected $formService;
+    private $formService;
 
-    protected $sm;
+    private $sm;
 
     #[\Override]
     public function setUp(): void

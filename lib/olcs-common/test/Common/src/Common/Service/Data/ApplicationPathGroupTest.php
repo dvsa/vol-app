@@ -103,7 +103,7 @@ final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             '1' => 'APG1',
@@ -115,7 +115,7 @@ final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => '1', 'name' => 'APG1'],

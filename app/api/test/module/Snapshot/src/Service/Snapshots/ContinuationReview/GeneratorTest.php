@@ -29,21 +29,21 @@ final class GeneratorTest extends MockeryTestCase
     /**
      * @var \Mockery\MockInterface|SectionAccessService
      */
-    protected $sectionAccessService;
+    private $sectionAccessService;
 
     /**
      * @var \Mockery\MockInterface|NiTextTranslation
      */
-    protected $niTextTranslation;
+    private $niTextTranslation;
 
     /**
      * @var Generator
      */
-    protected $sut;
+    private $sut;
 
-    protected $services;
+    private $services;
 
-    protected PhpRenderer $viewRenderer;
+    private PhpRenderer $viewRenderer;
 
     #[\Override]
     public function setUp(): void
@@ -106,7 +106,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->assertEquals($expected, $params);
     }
 
-    protected function getSections(): array
+    private function getSections(): array
     {
         return [
             'type_of_licence' => 'foo' ,
@@ -120,7 +120,7 @@ final class GeneratorTest extends MockeryTestCase
         ];
     }
 
-    protected function setUpLicence(bool $isPsv, string $licenceType, string $vehicleType): m\MockInterface
+    private function setUpLicence(bool $isPsv, string $licenceType, string $vehicleType): m\MockInterface
     {
         $isRestricted = $licenceType == Licence::LICENCE_TYPE_RESTRICTED;
 
@@ -171,7 +171,7 @@ final class GeneratorTest extends MockeryTestCase
         return $mockLicence;
     }
 
-    protected function setUpContinuationDetail(mixed $mockLicence): mixed
+    private function setUpContinuationDetail(mixed $mockLicence): mixed
     {
         $continuationDetail = m::mock(ContinuationDetail::class);
         $continuationDetail->expects('getLicence')
@@ -182,7 +182,7 @@ final class GeneratorTest extends MockeryTestCase
         return $continuationDetail;
     }
 
-    protected function setUpServices(mixed $mockLicence, mixed $mockContinuationDetail, mixed $sections): void
+    private function setUpServices(mixed $mockLicence, mixed $mockContinuationDetail, mixed $sections): void
     {
         $this->niTextTranslation
             ->shouldReceive('setLocaleForNiFlag')

@@ -27,13 +27,13 @@ use Laminas\ServiceManager\ServiceLocatorInterface;
 
 final class OperatingCentreHelperTest extends MockeryTestCase
 {
-    protected OperatingCentreHelper $sut;
+    private OperatingCentreHelper $sut;
 
-    protected m\MockInterfac|AddressHelperService $addressService;
+    private m\MockInterfac|AddressHelperService $addressService;
 
-    protected m\MockInterface|DocumentRepository $documentRepo;
+    private m\MockInterface|DocumentRepository $documentRepo;
 
-    protected m\MockInterface|TrafficAreaValidator $trafficAreaValidator;
+    private m\MockInterface|TrafficAreaValidator $trafficAreaValidator;
 
     #[\Override]
     public function setUp(): void

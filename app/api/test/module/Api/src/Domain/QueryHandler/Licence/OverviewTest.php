@@ -205,7 +205,7 @@ final class OverviewTest extends QueryHandlerTestCase
         $this->assertSame([$current], $kept);
     }
 
-    protected function getMockApplication(mixed $id): m\MockInterface
+    private function getMockApplication(mixed $id): m\MockInterface
     {
         return m::mock(ApplicationEntity::class)
             ->makePartial()
@@ -215,7 +215,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->getMock();
     }
 
-    protected function getMockCase(mixed $id): m\MockInterface
+    private function getMockCase(mixed $id): m\MockInterface
     {
         return m::mock(CaseEntity::class)
             ->makePartial()

@@ -26,18 +26,18 @@ use LmcRbacMvc\Service\AuthorizationService;
 
 final class LicenceOperatingCentresTest extends MockeryTestCase
 {
-    protected $form;
+    private $form;
 
     /**
      * @var LicenceOperatingCentres
      */
-    protected $sut;
+    private $sut;
 
-    protected $mockFormHelper;
+    private $mockFormHelper;
 
-    protected $tableBuilder;
+    private $tableBuilder;
 
-    protected $translator;
+    private $translator;
 
     #[\Override]
     protected function setUp(): void
@@ -144,7 +144,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
         $this->assertSame($this->form, $form);
     }
 
-    protected function mockPopulateFormTable(array $data): Table
+    private function mockPopulateFormTable(array $data): Table
     {
         $columns = [
             'noOfVehiclesRequired' => [

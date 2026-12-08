@@ -12,10 +12,10 @@ use Common\FormService\Form\Lva\CommonVehiclesSearch;
 final class CommonVehiclesSearchTest extends MockeryTestCase
 {
     /** @var CommonVehiclesSearch */
-    protected $sut;
+    private $sut;
 
     /** @var \Common\Service\Helper\FormHelperService | m\MockInterface */
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     protected function setUp(): void

@@ -18,7 +18,7 @@ final class DisqualificationMarkerTest extends TestCase
      *
      * @var \Olcs\Service\Marker\DisqualificationMarker
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

@@ -14,9 +14,9 @@ use Common\FormService\FormServiceManager;
 
 final class LicenceBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $fsm;
+    private $fsm;
 
     private $formHelper;
 

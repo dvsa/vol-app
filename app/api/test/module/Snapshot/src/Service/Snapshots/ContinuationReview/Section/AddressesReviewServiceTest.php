@@ -23,7 +23,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 final class AddressesReviewServiceTest extends MockeryTestCase
 {
     /** @var AddressesReviewService review service */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

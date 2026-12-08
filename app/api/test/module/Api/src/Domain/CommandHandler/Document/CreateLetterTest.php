@@ -304,7 +304,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    protected function getGenerateAndStoreData(string $templateIdentifier, array $expectedQueryData): array
+    private function getGenerateAndStoreData(string $templateIdentifier, array $expectedQueryData): array
     {
         $generateAndStoreData = [
             'template' => $templateIdentifier,
@@ -320,7 +320,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         return $generateAndStoreData;
     }
 
-    protected function setupDocTemplateRepo(string $templateIdentifier): void
+    private function setupDocTemplateRepo(string $templateIdentifier): void
     {
         /** @var Entity\Doc\DocTemplate $template */
         $template = m::mock(Entity\Doc\DocTemplate::class)->makePartial();
@@ -335,7 +335,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
             ->andReturn($template);
     }
 
-    protected function setupAuthService(): void
+    private function setupAuthService(): void
     {
         $mockUser = m::mock()
             ->shouldReceive('getId')->withNoArgs()

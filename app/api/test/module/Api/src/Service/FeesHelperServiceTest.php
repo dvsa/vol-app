@@ -26,17 +26,17 @@ final class FeesHelperServiceTest extends MockeryTestCase
     /**
      * @var \Mockery\MockInterface (Dvsa\Olcs\Api\Domain\Repository\Application)
      */
-    protected $applicationRepo;
+    private $applicationRepo;
 
     /**
      * @var \Mockery\MockInterface|IrhpApplicationRepo
      */
-    protected $irhpApplicationRepo;
+    private $irhpApplicationRepo;
 
     /**
      * @var FeesHelperService
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

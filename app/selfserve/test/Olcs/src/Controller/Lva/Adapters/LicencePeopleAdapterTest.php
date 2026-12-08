@@ -30,13 +30,13 @@ use Laminas\ServiceManager\ServiceManager;
 final class LicencePeopleAdapterTest extends MockeryTestCase
 {
     /** @var  LicencePeopleAdapter|m\Mock */
-    protected $sut;
+    private $sut;
     /** @var  Form|m\Mock */
-    protected $mockForm;
+    private $mockForm;
     /** @var  TableBuilder|m\Mock */
-    protected $mockTbl;
+    private $mockTbl;
     /** @var  ContainerInterface|m\Mock */
-    protected $mockPplSrv;
+    private $mockPplSrv;
 
     #[\Override]
     public function setUp(): void

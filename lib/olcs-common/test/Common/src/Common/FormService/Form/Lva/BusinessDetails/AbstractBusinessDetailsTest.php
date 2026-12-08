@@ -17,9 +17,9 @@ use Laminas\Form\ElementInterface;
  */
 final class AbstractBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     protected function setUp(): void

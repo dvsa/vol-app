@@ -24,7 +24,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class PeopleReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

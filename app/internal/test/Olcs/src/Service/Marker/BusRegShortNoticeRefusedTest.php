@@ -18,7 +18,7 @@ final class BusRegShortNoticeRefusedTest extends TestCase
      *
      * @var \Olcs\Service\Marker\BusRegShortNoticeRefused
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

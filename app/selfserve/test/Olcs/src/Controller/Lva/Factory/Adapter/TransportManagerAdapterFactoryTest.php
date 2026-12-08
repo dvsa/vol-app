@@ -23,7 +23,7 @@ use Olcs\Controller\Lva\Factory\Adapter as AdapterFactory;
 final class TransportManagerAdapterFactoryTest extends MockeryTestCase
 {
     /** @var ContainerInterface|\Mockery\MockInterface */
-    protected $container;
+    private $container;
 
     #[\Override]
     public function setUp(): void

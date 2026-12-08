@@ -27,7 +27,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
  */
 final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTestCase
 {
-    protected $dto;
+    private $dto;
 
     public function setUp(): void
     {

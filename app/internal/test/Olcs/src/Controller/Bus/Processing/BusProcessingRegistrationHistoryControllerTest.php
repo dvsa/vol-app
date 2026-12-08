@@ -25,8 +25,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class BusProcessingRegistrationHistoryControllerTest extends MockeryTestCase
 {
-    protected $sut;
-    protected $pluginManagerHelper;
+    private $sut;
+    private $pluginManagerHelper;
 
     public function setUp(): void
     {

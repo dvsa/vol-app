@@ -13,10 +13,10 @@ use Laminas\Form\FieldsetInterface;
 final class ApplicationTaxiPhvTest extends MockeryTestCase
 {
     /** @var  ApplicationTaxiPhv */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     public function setUp(): void

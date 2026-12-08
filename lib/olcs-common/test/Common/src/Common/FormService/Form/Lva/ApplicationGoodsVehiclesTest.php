@@ -11,11 +11,11 @@ use Common\FormService\Form\Lva\Application;
 
 final class ApplicationGoodsVehiclesTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
-    protected $formService;
+    private $formService;
 
     #[\Override]
     protected function setUp(): void

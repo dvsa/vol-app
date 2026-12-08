@@ -29,7 +29,7 @@ final class NamingServiceTest extends MockeryTestCase
     /**
      * @var NamingService
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

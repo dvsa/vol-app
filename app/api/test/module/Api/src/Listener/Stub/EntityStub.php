@@ -12,7 +12,7 @@ use Doctrine\Persistence\PropertyChangedListener;
  */
 final class EntityStub implements NotifyPropertyChanged
 {
-    protected $lastModifiedBy;
+    private $lastModifiedBy;
 
     public function setLastModifiedBy(mixed $lastModifiedBy): void
     {

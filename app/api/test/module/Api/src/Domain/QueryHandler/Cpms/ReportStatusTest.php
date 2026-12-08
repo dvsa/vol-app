@@ -24,7 +24,7 @@ use Mockery as m;
  */
 final class ReportStatusTest extends QueryHandlerTestCase
 {
-    protected $mockCpmsService;
+    private $mockCpmsService;
 
     public function setUp(): void
     {

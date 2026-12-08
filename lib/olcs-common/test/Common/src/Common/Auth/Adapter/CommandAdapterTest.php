@@ -25,7 +25,7 @@ final class CommandAdapterTest extends MockeryTestCase
     /**
      * @var CommandAdapter
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function authenticateReturnsFailureWhenCommandReturnsNotOk(): void
@@ -113,7 +113,7 @@ final class CommandAdapterTest extends MockeryTestCase
         ];
     }
 
-    protected function response(bool $isOk, array $result): MockInterface|Response
+    private function response(bool $isOk, array $result): MockInterface|Response
     {
         $mockResponse = m::mock(Response::class);
         $mockResponse->expects('isOk')->withNoArgs()
@@ -124,7 +124,7 @@ final class CommandAdapterTest extends MockeryTestCase
         return $mockResponse;
     }
 
-    protected function commandSender(Response $response): MockInterface|CommandSender
+    private function commandSender(Response $response): MockInterface|CommandSender
     {
         $mockSender = m::mock(CommandSender::class);
         $mockSender->expects('send')
@@ -133,7 +133,7 @@ final class CommandAdapterTest extends MockeryTestCase
         return $mockSender;
     }
 
-    protected function setupSut(CommandSender $commandSender): CommandAdapter
+    private function setupSut(CommandSender $commandSender): CommandAdapter
     {
         return new CommandAdapter($commandSender);
     }

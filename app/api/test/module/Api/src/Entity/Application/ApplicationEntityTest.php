@@ -41,7 +41,7 @@ final class ApplicationEntityTest extends EntityTester
     /**
      * @var Entity|null
      */
-    protected $sut;
+    private $sut;
 
     /**
      * Define the entity to test
@@ -5324,7 +5324,7 @@ final class ApplicationEntityTest extends EntityTester
         $this->entity->setLicenceType($licence->getLicenceType());
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new Entity($this->licence(), new RefData(Entity::APPLICATION_STATUS_GRANTED), false);
     }
@@ -5332,7 +5332,7 @@ final class ApplicationEntityTest extends EntityTester
     /**
      * @return Licence
      */
-    protected function licence(): Licence
+    private function licence(): Licence
     {
         return new Licence($this->organisation(), new RefData(Licence::LICENCE_STATUS_VALID));
     }
@@ -5340,7 +5340,7 @@ final class ApplicationEntityTest extends EntityTester
     /**
      * @return Organisation
      */
-    protected function organisation(): Organisation
+    private function organisation(): Organisation
     {
         return new Organisation();
     }

@@ -12,7 +12,7 @@ use Mockery as m;
 final class InArrayExtraTest extends MockeryTestCase
 {
     /** @var  InArrayExtra */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

@@ -23,7 +23,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
     /**
      * @var OrganisationFurniture
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

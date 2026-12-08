@@ -36,15 +36,15 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
     public const int CHEQUE_NR = 100001;
 
     /** @var CpmsV2HelperService */
-    protected $sut;
+    private $sut;
 
     /** @var \Mockery\MockInterface (ApiService) */
-    protected $cpmsClient;
+    private $cpmsClient;
 
     /** @var \Dvsa\Olcs\Api\Service\FeesHelperService | m\MockInterface */
-    protected $feesHelper;
+    private $feesHelper;
 
-    protected $identity;
+    private $identity;
 
     public function setUp(): void
     {
@@ -2151,7 +2151,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $this->assertSame($sut->formatAddress($address), $expected);
     }
 
-    protected function mockSchemaIdChange(bool $isNi = false, int $times = 1): void
+    private function mockSchemaIdChange(bool $isNi = false, int $times = 1): void
     {
         $this->identity
             ->shouldReceive('setClientId')

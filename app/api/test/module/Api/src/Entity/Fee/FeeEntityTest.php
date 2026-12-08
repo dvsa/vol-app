@@ -41,7 +41,7 @@ final class FeeEntityTest extends EntityTester
     protected $entityClass = Entity::class;
 
     /** @var  Entity */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

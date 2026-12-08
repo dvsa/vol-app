@@ -25,9 +25,9 @@ use Laminas\Form\Element\MultiCheckbox;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class LvaOperatingCentreTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     public function setUp(): void

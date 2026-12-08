@@ -34,7 +34,7 @@ final class CookieBannerListenerTest extends MockeryTestCase
     private $urlHelper;
 
     /** @var CookieBannerListener */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

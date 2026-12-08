@@ -18,7 +18,7 @@ final class StubListDataTrait
         $this->handleQueryResponse = $response;
     }
 
-    protected function handleQuery(): mixed
+    private function handleQuery(): mixed
     {
         return $this->handleQueryResponse;
     }

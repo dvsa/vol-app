@@ -27,7 +27,7 @@ final class JWTIdentityProviderFactoryTest extends MockeryTestCase
     /**
      * @var JWTIdentityProviderFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void
@@ -63,7 +63,7 @@ final class JWTIdentityProviderFactoryTest extends MockeryTestCase
         $this->assertInstanceOf(JWTIdentityProvider::class, $result);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new JWTIdentityProviderFactory();
     }

@@ -19,9 +19,9 @@ use Laminas\Form\FieldsetInterface;
 
 final class LicenceAddressesTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
     private m\MockInterface $querySender;
 

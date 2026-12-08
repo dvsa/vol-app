@@ -28,7 +28,7 @@ final class IrhpApplicationFurnitureTest extends TestCase
     /**
      * @var IrhpApplicationFurniture
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void
@@ -55,7 +55,7 @@ final class IrhpApplicationFurnitureTest extends TestCase
         $this->sut->attach($mockEventManager);
     }
 
-    protected function onIrhpPermitSetup(mixed $irhpApplicationData): void
+    private function onIrhpPermitSetup(mixed $irhpApplicationData): void
     {
         $mockQuerySender = m::mock(QuerySender::class);
         $this->sut->setQuerySender($mockQuerySender);

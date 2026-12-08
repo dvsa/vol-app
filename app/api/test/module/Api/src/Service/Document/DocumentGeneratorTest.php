@@ -19,18 +19,18 @@ use Psr\Container\ContainerInterface;
 final class DocumentGeneratorTest extends MockeryTestCase
 {
     /** @var  DocumentGenerator */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface */
-    protected $contentStore;
+    private $contentStore;
     /** @var  m\MockInterface */
-    protected $document;
+    private $document;
     /** @var  m\MockInterface */
-    protected $queryHandlerManager;
+    private $queryHandlerManager;
     /** @var  m\MockInterface */
-    protected $fileUploader;
+    private $fileUploader;
     /** @var  m\MockInterface */
-    protected $documentRepo;
+    private $documentRepo;
 
     #[\Override]
     public function setUp(): void

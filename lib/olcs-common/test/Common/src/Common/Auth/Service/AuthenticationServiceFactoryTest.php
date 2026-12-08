@@ -18,7 +18,7 @@ final class AuthenticationServiceFactoryTest extends MockeryTestCase
     /**
      * @var AuthenticationServiceFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -50,7 +50,7 @@ final class AuthenticationServiceFactoryTest extends MockeryTestCase
         $this->assertInstanceOf(AuthenticationService::class, $result);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new AuthenticationServiceFactory();
     }

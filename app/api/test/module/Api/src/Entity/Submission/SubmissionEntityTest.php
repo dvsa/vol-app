@@ -29,7 +29,7 @@ final class SubmissionEntityTest extends EntityTester
     /**
      * @var Entity
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

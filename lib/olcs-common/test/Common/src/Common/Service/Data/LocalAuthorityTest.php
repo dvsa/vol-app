@@ -128,7 +128,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             '1' => 'A1 Council',
@@ -141,7 +141,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getGroupsExpected()
+    private static function getGroupsExpected()
     {
         return [
             'A' => [
@@ -169,7 +169,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => '1', 'description' => 'A1 Council', 'trafficArea' => ['name' => 'AAA', 'id' => 'A']],

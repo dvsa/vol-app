@@ -86,7 +86,7 @@ final class StatementTest extends QueryHandlerTestCase
         $this->assertSame('DUMMY_USER_ID', $serializedResult['assignedCaseworker']['id']);
     }
 
-    protected function createMockStatement(mixed $query, mixed $caseworker): mixed
+    private function createMockStatement(mixed $query, mixed $caseworker): mixed
     {
         $statement = m::mock(StatementEntity::class);
         $statement->expects('getAssignedCaseworker')->withNoArgs()->andReturn($caseworker);

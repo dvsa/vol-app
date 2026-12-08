@@ -19,9 +19,9 @@ use Common\Service\Cqrs\Response;
 
 final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $container;
+    private $container;
 
     #[\Override]
     protected function setUp(): void

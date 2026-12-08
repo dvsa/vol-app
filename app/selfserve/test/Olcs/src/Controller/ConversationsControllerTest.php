@@ -44,7 +44,7 @@ final class ConversationsControllerTest extends TestCase
     public $mockUploadHelper;
     public $mockUser;
     public $mockFormActions;
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

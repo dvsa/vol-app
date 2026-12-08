@@ -19,16 +19,16 @@ use Laminas\InputFilter\InputInterface;
 
 final class CommonOperatingCentreTest extends MockeryTestCase
 {
-    protected $form;
+    private $form;
 
-    protected $request;
+    private $request;
 
     /**
      * @var CommonOperatingCentre
      */
-    protected $sut;
+    private $sut;
 
-    protected $mockFormHelper;
+    private $mockFormHelper;
 
     #[\Override]
     protected function setUp(): void

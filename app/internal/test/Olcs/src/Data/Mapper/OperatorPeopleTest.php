@@ -14,7 +14,7 @@ use Laminas\Form\Form;
  */
 final class OperatorPeopleTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

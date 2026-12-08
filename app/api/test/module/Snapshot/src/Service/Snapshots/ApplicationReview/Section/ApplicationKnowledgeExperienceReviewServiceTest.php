@@ -15,13 +15,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private $mockTranslator;
 
     /** @var QueryHandlerManager */
-    protected $qhManager;
+    private $qhManager;
 
     #[\Override]
     public function setUp(): void

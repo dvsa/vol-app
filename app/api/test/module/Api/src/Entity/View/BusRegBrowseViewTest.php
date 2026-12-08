@@ -11,12 +11,12 @@ use Dvsa\Olcs\Api\Entity\View\BusRegBrowseView;
  */
 final class BusRegBrowseViewTest extends \PHPUnit\Framework\TestCase
 {
-    protected $entity;
+    private $entity;
 
     /**
      * @var array
      */
-    protected $testData;
+    private $testData;
 
     public function setUp(): void
     {

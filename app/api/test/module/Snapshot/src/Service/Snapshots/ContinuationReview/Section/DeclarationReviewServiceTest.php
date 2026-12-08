@@ -22,7 +22,7 @@ use Dvsa\Olcs\Api\Entity\DigitalSignature;
 final class DeclarationReviewServiceTest extends MockeryTestCase
 {
     /** @var DeclarationReviewService */
-    protected $sut;
+    private $sut;
 
     /** @var ContinuationDetail */
     private $continuationDetail;

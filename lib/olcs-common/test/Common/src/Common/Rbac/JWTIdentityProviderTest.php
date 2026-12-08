@@ -92,7 +92,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @var JWTIdentityProvider
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function validateTokenShouldReturnFalseWhenAnonymous(): void
@@ -411,7 +411,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setupSut(): void
+    private function setupSut(): void
     {
         $this->sut = new JWTIdentityProvider(
             $this->identitySession(),
@@ -496,7 +496,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @return MockInterface|RefreshTokenService
      */
-    protected function refreshTokenService()
+    private function refreshTokenService()
     {
         if (!$this->serviceManager->has(RefreshTokenService::class)) {
             $instance = $this->setUpMockService(RefreshTokenService::class);
@@ -509,7 +509,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @return MockInterface|Session
      */
-    protected function tokenSession()
+    private function tokenSession()
     {
         if (!$this->serviceManager->has(Session::class)) {
             $instance = $this->setUpMockService(Session::class);

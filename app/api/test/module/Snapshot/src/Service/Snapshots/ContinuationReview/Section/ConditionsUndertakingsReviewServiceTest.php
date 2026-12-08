@@ -20,7 +20,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
 {
     /** @var VehiclesReviewService review service */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

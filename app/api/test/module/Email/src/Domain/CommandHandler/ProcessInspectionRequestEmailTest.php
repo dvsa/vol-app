@@ -35,7 +35,7 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
      */
     protected $sut;
 
-    protected RecordingLogger $logRecorder;
+    private RecordingLogger $logRecorder;
 
     public function setUp(): void
     {

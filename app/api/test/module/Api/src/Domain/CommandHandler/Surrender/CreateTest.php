@@ -112,7 +112,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    protected function createCommand(): mixed
+    private function createCommand(): mixed
     {
         $data = [
             'id' => self::LIC_ID,

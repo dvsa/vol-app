@@ -54,7 +54,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
     /**
      * @var ValidatableAdapterFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -198,7 +198,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new ValidatableAdapterFactory();
     }
@@ -212,7 +212,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
      * @param array|null $config
      * @return array
      */
-    protected function configService(?array $config = null): array
+    private function configService(?array $config = null): array
     {
         if (! $this->serviceManager->has('config')) {
             $this->serviceManager->setService('config', static::CONFIG_WITH_ADAPTER_DEFINED);
@@ -228,7 +228,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
     /**
      * @param null $adapter
      */
-    protected function configureAdapter(mixed $adapter = null): void
+    private function configureAdapter(mixed $adapter = null): void
     {
         $config = static::CONFIG_WITH_ADAPTER_DEFINED;
         $config[LoginFactory::CONFIG_NAMESPACE][LoginFactory::AUTH_CONFIG_ADAPTERS]['some_adapter'][LoginFactory::ADAPTER_CONFIG_ADAPTER] = $adapter;
@@ -238,7 +238,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
     /**
      * @return ValidatableAdapterInterface
      */
-    protected function getValidatableAdapterMock(): ValidatableAdapterInterface
+    private function getValidatableAdapterMock(): ValidatableAdapterInterface
     {
         return $this->createStub(ValidatableAdapterInterface::class);
     }

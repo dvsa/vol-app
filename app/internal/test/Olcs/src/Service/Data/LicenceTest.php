@@ -22,7 +22,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
     private $sut;
 
     /** @var FlashMessengerHelperService */
-    protected $flashMessengerHelper;
+    private $flashMessengerHelper;
 
     protected function setUp(): void
     {

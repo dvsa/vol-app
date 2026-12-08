@@ -14,7 +14,7 @@ final class BusRegSearchViewTest extends MockeryTestCase
     /** @var  BusRegSearchView */
     private $sut;
     /** @var array */
-    protected $testData;
+    private $testData;
 
     #[\Override]
     public function setUp(): void

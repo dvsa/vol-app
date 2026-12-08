@@ -18,7 +18,7 @@ final class ContinuationDetailMarkerTest extends TestCase
      *
      * @var \Olcs\Service\Marker\ContinuationDetailMarker
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

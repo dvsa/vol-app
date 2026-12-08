@@ -32,12 +32,12 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
     /**
      * @var ApplicationSoleTrader
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var FormHelperService|m
      */
-    protected $formHelper;
+    private $formHelper;
 
     /**
      * @var PeopleLvaService|(PeopleLvaService&m\LegacyMockInterface)|(PeopleLvaService&m\MockInterface)|m\LegacyMockInterface|m\MockInterface

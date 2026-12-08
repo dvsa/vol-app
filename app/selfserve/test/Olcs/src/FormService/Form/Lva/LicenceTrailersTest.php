@@ -22,9 +22,9 @@ final class LicenceTrailersTest extends MockeryTestCase
     /**
      * @var LicenceTrailers
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
     #[\Override]
     public function setUp(): void

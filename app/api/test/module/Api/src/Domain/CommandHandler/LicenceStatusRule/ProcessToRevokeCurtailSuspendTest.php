@@ -228,7 +228,7 @@ final class ProcessToRevokeCurtailSuspendTest extends AbstractCommandHandlerTest
      *
      * @return LicenceStatusRule
      */
-    protected function createLicenceStatusRule(mixed $licenceStatus, mixed $ruleStatus = Licence::LICENCE_STATUS_VALID): mixed
+    private function createLicenceStatusRule(mixed $licenceStatus, mixed $ruleStatus = Licence::LICENCE_STATUS_VALID): mixed
     {
         $licence = new \Dvsa\Olcs\Api\Entity\Licence\Licence(
             m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class),

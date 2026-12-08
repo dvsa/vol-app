@@ -27,7 +27,7 @@ final class QueryServiceFactoryTest extends MockeryTestCase
     /**
      * @var QueryServiceFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -84,7 +84,7 @@ final class QueryServiceFactoryTest extends MockeryTestCase
         $this->sut->__invoke($this->serviceManager(), null);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new QueryServiceFactory();
     }
@@ -99,7 +99,7 @@ final class QueryServiceFactoryTest extends MockeryTestCase
         return $serviceManager;
     }
 
-    protected function config(array $config = []): void
+    private function config(array $config = []): void
     {
         $this->serviceManager->setService('Config', $config);
     }

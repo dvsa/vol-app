@@ -10,10 +10,10 @@ use Dvsa\Olcs\Api\Entity\View\VehicleHistoryView;
 final class VehicleHistoryViewTest extends \PHPUnit\Framework\TestCase
 {
     /** @var VehicleHistoryView */
-    protected $sut;
+    private $sut;
 
     /**  @var array */
-    protected $testData;
+    private $testData;
 
     public function setUp(): void
     {

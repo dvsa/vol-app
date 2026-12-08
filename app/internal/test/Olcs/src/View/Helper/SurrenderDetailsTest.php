@@ -13,7 +13,7 @@ final class SurrenderDetailsTest extends MockeryTestCase
     /**
      * @var SurrenderDetails
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

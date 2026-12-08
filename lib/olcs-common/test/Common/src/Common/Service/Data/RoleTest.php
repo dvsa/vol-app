@@ -54,7 +54,7 @@ final class RoleTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'role1' => 'role1desc',
@@ -65,7 +65,7 @@ final class RoleTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => 1, 'role' => 'role1', 'description' => 'role1desc'],

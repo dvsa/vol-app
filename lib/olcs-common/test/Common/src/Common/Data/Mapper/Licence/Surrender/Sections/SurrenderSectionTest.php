@@ -13,9 +13,9 @@ use Laminas\Mvc\Controller\Plugin\Url;
 
 final class SurrenderSectionTest extends MockeryTestCase
 {
-    protected $mockTranslator;
+    private $mockTranslator;
 
-    protected $mockUrlHelper;
+    private $mockUrlHelper;
 
 
     #[\Override]

@@ -12,10 +12,10 @@ use Common\FormService\Form\Lva\LicenceGoodsVehiclesFilters;
 final class LicenceGoodsVehiclesFiltersTest extends MockeryTestCase
 {
     /** @var  LicenceGoodsVehiclesFilters */
-    protected $sut;
+    private $sut;
 
     /** @var  \Common\Service\Helper\FormHelperService | m\MockInterface */
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     protected function setUp(): void

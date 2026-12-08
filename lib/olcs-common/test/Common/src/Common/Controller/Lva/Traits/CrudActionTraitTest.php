@@ -18,7 +18,7 @@ final class CrudActionTraitTest extends MockeryTestCase
     public const int ID = 9999;
 
     /** @var Stubs\CrudActionTraitStub | m\MockInterface */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void

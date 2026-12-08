@@ -20,7 +20,7 @@ use Olcs\Service\Utility\ApplicationUtility;
  */
 final class ApplicationUtilityTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

@@ -22,7 +22,7 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 final class TransportManagersReviewServiceTest extends MockeryTestCase
 {
     /** @var TransportManagersReviewService review service */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

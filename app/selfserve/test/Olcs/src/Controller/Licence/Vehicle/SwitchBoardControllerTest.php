@@ -460,7 +460,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $this->formValidatorMock  = m::mock(FormValidator::class);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         // Create a mock container (similar to a service manager)
         $this->formHelper();
@@ -479,7 +479,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         );
     }
 
-    protected function formValidator(): void
+    private function formValidator(): void
     {
         $this->formValidatorMock->allows('isValid')->andReturnUsing(function ($form) {
             $form->isValid();
@@ -487,7 +487,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         })->byDefault();
     }
 
-    protected function formHelper(): void
+    private function formHelper(): void
     {
         $this->formHelperMock->shouldReceive('createForm')->with(SwitchBoard::class)->andReturnUsing(function () {
             $annotationBuilder = new AttributeBuilder();
@@ -498,7 +498,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
     /**
      * @return array
      */
-    protected function setUpDefaultLicenceData(): array
+    private function setUpDefaultLicenceData(): array
     {
         return [
             'id' => 1,
@@ -509,7 +509,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         ];
     }
 
-    protected function setupQueryHandler(): void
+    private function setupQueryHandler(): void
     {
         $this->queryHandlerMock->shouldReceive('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Licence::class))
@@ -522,7 +522,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
     /**
      * @param mixed $data
      */
-    protected function setUpQueryResponse(array $data): QueryResponse
+    private function setUpQueryResponse(array $data): QueryResponse
     {
         $response = new QueryResponse(new Response());
         $response->setResult($data);
@@ -532,7 +532,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
     /**
      * @return Request
      */
-    protected function setUpDecisionRequest(string $value): Request
+    private function setUpDecisionRequest(string $value): Request
     {
         $request = new Request();
         $request->setMethod(Request::METHOD_POST);

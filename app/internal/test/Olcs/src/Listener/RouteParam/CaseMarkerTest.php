@@ -17,9 +17,9 @@ use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class CaseMarkerTest extends TestCase
 {
-    protected $sut;
-    protected $mockQueryService;
-    protected $mockAnnotationBuilderService;
+    private $sut;
+    private $mockQueryService;
+    private $mockAnnotationBuilderService;
 
     #[\Override]
     public function setUp(): void
@@ -50,7 +50,7 @@ final class CaseMarkerTest extends TestCase
         $this->sut->attach($mockEventManager);
     }
 
-    protected function mockQuery(mixed $expectedDtoParams, mixed $result = false): void
+    private function mockQuery(mixed $expectedDtoParams, mixed $result = false): void
     {
         $mockResponse = m::mock();
 

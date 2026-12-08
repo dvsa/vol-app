@@ -18,7 +18,7 @@ final class SiQualificationMarkerTest extends TestCase
      *
      * @var \Olcs\Service\Marker\TransportManager\Rule50Marker
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

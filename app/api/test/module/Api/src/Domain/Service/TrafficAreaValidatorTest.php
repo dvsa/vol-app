@@ -18,9 +18,9 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class TrafficAreaValidatorTest extends MockeryTestCase
 {
-    protected TrafficAreaValidator $sut;
+    private TrafficAreaValidator $sut;
 
-    protected m\MockInterface|AddressHelperService $addressService;
+    private m\MockInterface|AddressHelperService $addressService;
 
     #[\Override]
     public function setUp(): void

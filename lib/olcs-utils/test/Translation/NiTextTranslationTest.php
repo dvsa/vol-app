@@ -15,7 +15,7 @@ final class NiTextTranslationTest extends TestCase
     /**
      * @var Translator|MockObject
      */
-    protected $translator;
+    private $translator;
 
     public function setUp(): void
     {
@@ -46,7 +46,7 @@ final class NiTextTranslationTest extends TestCase
         ];
     }
 
-    protected function getService(): NiTextTranslation
+    private function getService(): NiTextTranslation
     {
         $serviceManager = $this->createStub(ServiceManager::class);
         $serviceManager->method('get')->willReturnMap([

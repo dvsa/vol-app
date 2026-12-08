@@ -21,8 +21,8 @@ use Laminas\Form\FieldsetInterface;
 final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
 {
     protected $classToTest = ConvictionsPenalties::class;
-    protected $translator;
-    protected $urlHelper;
+    private $translator;
+    private $urlHelper;
 
 
     public function setUp(): void

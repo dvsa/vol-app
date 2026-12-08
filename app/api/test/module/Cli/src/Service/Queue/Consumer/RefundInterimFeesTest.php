@@ -220,7 +220,7 @@ final class RefundInterimFeesTest extends AbstractConsumerTestCase
         $this->sut->processMessage($this->item);
     }
 
-    protected function setupFee(bool $canRefund): void
+    private function setupFee(bool $canRefund): void
     {
         $this->fee->shouldReceive('canRefund')
             ->withNoArgs()

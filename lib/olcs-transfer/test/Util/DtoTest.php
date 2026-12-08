@@ -25,7 +25,7 @@ final class DtoTest extends MockeryTestCase
     /**
      * @var AnnotationBuilder
      */
-    protected $annotationBuilder;
+    private $annotationBuilder;
 
     #[\Override]
     public function setUp(): void

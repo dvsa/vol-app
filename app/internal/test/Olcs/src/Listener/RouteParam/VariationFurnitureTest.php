@@ -24,11 +24,11 @@ final class VariationFurnitureTest extends TestCase
     /**
      * @var VariationFurniture
      */
-    protected $sut;
+    private $sut;
 
-    protected $mockViewHelperManager;
-    protected $mockQuerySender;
-    protected $mockRouter;
+    private $mockViewHelperManager;
+    private $mockQuerySender;
+    private $mockRouter;
 
     #[\Override]
     public function setUp(): void

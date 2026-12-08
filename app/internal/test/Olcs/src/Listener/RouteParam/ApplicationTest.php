@@ -33,7 +33,7 @@ final class ApplicationTest extends MockeryTestCase
         parent::setUp();
     }
 
-    protected function setupMockApplication(mixed $id, mixed $applicationData): void
+    private function setupMockApplication(mixed $id, mixed $applicationData): void
     {
         $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();

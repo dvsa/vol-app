@@ -214,7 +214,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         parent::setUp();
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         $mockContactDetails = m::mock(ContactDetails::class)->makePartial();
         $mockContactDetails->setEmailAddress('terry@example.com');

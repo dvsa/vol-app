@@ -16,11 +16,11 @@ use Olcs\FormService\Form\Lva\LicenceSafety;
  */
 final class LicenceSafetyTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $fsm;
+    private $fsm;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     public function setUp(): void

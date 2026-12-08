@@ -19,7 +19,7 @@ final class ClientTest extends MockeryTestCase
     public const string COMPANY_NO = '03127414';
 
     /** @var  Client */
-    protected $sut;
+    private $sut;
 
     /** @var  \Laminas\Http\Client|m\MockInterface */
     private $mockHttpClient;

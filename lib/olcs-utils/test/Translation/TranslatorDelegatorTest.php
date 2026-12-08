@@ -17,12 +17,12 @@ final class TranslatorDelegatorTest extends TestCase
     /**
      * @var TranslatorDelegator
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var Translator&Stub
      */
-    protected $mockTranslator;
+    private $mockTranslator;
 
     public function setUp(): void
     {

@@ -24,7 +24,7 @@ final class LicenceFurnitureTest extends TestCase
     /**
      * @var LicenceFurniture
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void
@@ -49,7 +49,7 @@ final class LicenceFurnitureTest extends TestCase
         $this->sut->attach($mockEventManager);
     }
 
-    protected function onLicenceSetup(mixed $licenceData): void
+    private function onLicenceSetup(mixed $licenceData): void
     {
         $mockQuerySender = m::mock(QuerySender::class);
         $this->sut->setQuerySender($mockQuerySender);

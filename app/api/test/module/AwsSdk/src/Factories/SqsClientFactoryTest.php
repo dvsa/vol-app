@@ -13,9 +13,9 @@ use Aws\Credentials\CredentialsInterface;
 
 final class SqsClientFactoryTest extends TestCase
 {
-    protected $sm;
+    private $sm;
 
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

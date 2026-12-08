@@ -38,7 +38,7 @@ final class OrganisationTest extends MockeryTestCase
     private $mockResponse;
 
     /** @var  Organisation */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

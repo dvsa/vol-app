@@ -28,9 +28,9 @@ final class ApplicationAddressesTest extends MockeryTestCase
     /**
      * @var ApplicationAddresses
      */
-    protected $sut;
+    private $sut;
 
-    protected $fh;
+    private $fh;
 
     private m\MockInterface $querySender;
 

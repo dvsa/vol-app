@@ -16,7 +16,7 @@ final class DocumentControllerTest extends MockeryTestCase
     /**
      * @var \Dvsa\Olcs\Scanning\Controller\DocumentController|m\Mock
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var m\Mock

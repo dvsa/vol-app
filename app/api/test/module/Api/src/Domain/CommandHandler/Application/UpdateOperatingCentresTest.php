@@ -1090,7 +1090,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new CommandHandler();
 
@@ -1114,7 +1114,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|AuthorizationService
      */
-    protected function authService(): m\MockInterface
+    private function authService(): m\MockInterface
     {
         if (! $this->serviceManager()->has(AuthorizationService::class)) {
             $instance = $this->setUpMockService(AuthorizationService::class);
@@ -1126,7 +1126,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
     /**
      * @return UpdateOperatingCentreHelper|m\MockInterface
      */
-    protected function updateHelper(): mixed
+    private function updateHelper(): mixed
     {
         if (! $this->serviceManager()->has('UpdateOperatingCentreHelper')) {
             $instance = new UpdateOperatingCentreHelper();
@@ -1139,7 +1139,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|UpdateOperatingCentreHelper
      */
-    protected function overrideUpdateHelperWithMock(): m\MockInterface
+    private function overrideUpdateHelperWithMock(): m\MockInterface
     {
         $instance = $this->setUpMockService(UpdateOperatingCentreHelper::class);
         $this->serviceManager()->setService('UpdateOperatingCentreHelper', $instance);
@@ -1149,7 +1149,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
     /**
      * @return VariationOperatingCentreHelper
      */
-    protected function variationHelper(): VariationOperatingCentreHelper
+    private function variationHelper(): VariationOperatingCentreHelper
     {
         if (! $this->serviceManager()->has('VariationOperatingCentreHelper')) {
             $instance = new VariationOperatingCentreHelper();
@@ -1162,7 +1162,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
     /**
      * @deprecated Use new test format instead
      */
-    protected function setUpLegacy(): void
+    private function setUpLegacy(): void
     {
         $this->setUpSut();
         $this->mockRepo('Application', Repository\Application::class);

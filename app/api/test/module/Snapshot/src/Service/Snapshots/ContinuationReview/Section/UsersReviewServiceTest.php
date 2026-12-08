@@ -19,7 +19,7 @@ use Dvsa\Olcs\Api\Entity\User\User;
 final class UsersReviewServiceTest extends MockeryTestCase
 {
     /** @var UsersReviewService review service */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

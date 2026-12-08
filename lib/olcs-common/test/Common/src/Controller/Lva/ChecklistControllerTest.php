@@ -43,7 +43,7 @@ final class ChecklistControllerTest extends MockeryTestCase
             );
     }
 
-    protected function mockController(string $className, array $constructorParams = []): void
+    private function mockController(string $className, array $constructorParams = []): void
     {
         $this->request = m::mock(\Laminas\Http\Request::class)->makePartial();
 

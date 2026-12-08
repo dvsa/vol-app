@@ -25,10 +25,10 @@ final class TransportManagerFurnitureTest extends TestCase
     /**
      * @var TransportManagerFurniture
      */
-    protected $sut;
+    private $sut;
 
-    protected $mockViewHelperManager;
-    protected $mockQuerySender;
+    private $mockViewHelperManager;
+    private $mockQuerySender;
 
     #[\Override]
     public function setUp(): void

@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 final class SubmissionTest extends TestCase
 {
     /** @var Submission */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface */
     private $refDataService;

@@ -21,7 +21,7 @@ final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
     private $sut;
 
     /** @var Response */
-    protected $response;
+    private $response;
 
     protected function setUp(): void
     {

@@ -17,7 +17,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 final class IndexControllerTest extends MockeryTestCase
 {
     /** @var IndexController|\Mockery\MockInterface  */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

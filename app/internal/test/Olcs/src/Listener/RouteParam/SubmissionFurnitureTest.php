@@ -24,7 +24,7 @@ final class SubmissionFurnitureTest extends MockeryTestCase
     /**
      * @var SubmissionsFurniture
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

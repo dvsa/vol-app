@@ -13,7 +13,7 @@ final class ApplicationCompletionBuilder implements BuilderInterface
     /**
      * @var ApplicationCompletion
      */
-    protected $instance;
+    private $instance;
 
     /**
      * @param int|null $id

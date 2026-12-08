@@ -22,11 +22,11 @@ use LmcRbacMvc\Service\AuthorizationService;
 
 final class LicenceSoleTraderTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
-    protected $mockLicenceService;
+    private $mockLicenceService;
     private $peopleLvaService;
 
     #[\Override]

@@ -34,7 +34,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
  */
 final class CreateHearingTest extends AbstractCommandHandlerTestCase
 {
-    protected $cases;
+    private $cases;
 
     public function setUp(): void
     {

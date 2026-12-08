@@ -23,7 +23,7 @@ final class DeleteUserSelfserveFactoryTest extends MockeryTestCase
     use MocksAbstractCommandHandlerServicesTrait;
     use MocksUserRepositoryTrait;
 
-    protected DeleteUserSelfserveFactory $sut;
+    private DeleteUserSelfserveFactory $sut;
 
     #[\Override]
     public function setUp(): void
@@ -31,7 +31,7 @@ final class DeleteUserSelfserveFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new DeleteUserSelfserveFactory();
     }

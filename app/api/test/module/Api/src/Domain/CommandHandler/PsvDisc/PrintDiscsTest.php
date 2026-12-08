@@ -190,7 +190,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         $this->assertSame($expected, $result->toArray());
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         /** @var User $mockUser */
         $mockUser = m::mock(User::class)->makePartial();

@@ -15,8 +15,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AddressTest extends MockeryTestCase
 {
-    protected $addressFormatter;
-    protected $sut;
+    private $addressFormatter;
+    private $sut;
 
     protected function setUp(): void
     {

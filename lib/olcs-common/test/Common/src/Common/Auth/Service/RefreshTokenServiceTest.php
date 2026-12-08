@@ -38,7 +38,7 @@ final class RefreshTokenServiceTest extends MockeryTestCase
         return $serviceManager;
     }
 
-    protected function setUpSut(): RefreshTokenService
+    private function setUpSut(): RefreshTokenService
     {
         return new RefreshTokenService($this->commandSender());
     }
@@ -177,7 +177,7 @@ final class RefreshTokenServiceTest extends MockeryTestCase
     /**
      * @return Response|MockInterface
      */
-    protected function response(bool $isOk, array $result)
+    private function response(bool $isOk, array $result)
     {
         $instance = m::mock(Response::class);
         $instance->expects('isOk')->withNoArgs()
@@ -192,7 +192,7 @@ final class RefreshTokenServiceTest extends MockeryTestCase
      * @param Response|null $response
      * @return CommandSender|MockInterface
      */
-    protected function commandSender()
+    private function commandSender()
     {
         if (!$this->serviceManager->has(CommandSender::class)) {
             $instance = $this->setUpMockService(CommandSender::class);

@@ -16,12 +16,12 @@ final class ViTnmViewTest extends \PHPUnit\Framework\TestCase
     /**
      * @var ViTnmView
      */
-    protected $entity;
+    private $entity;
 
     /**
      * @var array
      */
-    protected $testData;
+    private $testData;
 
     public function setUp(): void
     {

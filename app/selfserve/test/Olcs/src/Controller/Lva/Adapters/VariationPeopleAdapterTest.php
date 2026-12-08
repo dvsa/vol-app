@@ -22,16 +22,16 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
     public const int APP_ID = 999;
 
     /** @var  VariationPeopleAdapter | m\MockInterface */
-    protected $sut;
+    private $sut;
 
     /** @var  \Laminas\Form\Form | m\MockInterface */
-    protected $mockForm;
+    private $mockForm;
     /** @var  \Common\Service\Table\TableBuilder | m\MockInterface */
-    protected $mockTbl;
+    private $mockTbl;
     /** @var  PeopleLvaService | m\MockInterface */
-    protected $mockPplSrv;
+    private $mockPplSrv;
     /** @var  \Laminas\Http\Response | m\MockInterface */
-    protected $mockResp;
+    private $mockResp;
 
     #[\Override]
     public function setUp(): void

@@ -28,16 +28,16 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    protected $form;
+    private $form;
 
     /**
      * @var ApplicationOperatingCentres
      */
-    protected $sut;
+    private $sut;
 
-    protected $mockFormHelper;
+    private $mockFormHelper;
 
-    protected $tableBuilder;
+    private $tableBuilder;
 
     #[\Override]
     public function setUp(): void
@@ -149,7 +149,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->assertSame($this->form, $form);
     }
 
-    protected function mockPopulateFormTable(array $data): m\LegacyMockInterface
+    private function mockPopulateFormTable(array $data): m\LegacyMockInterface
     {
         $columns = [
             'noOfVehiclesRequired' => [

@@ -83,7 +83,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new RefreshTokens($this->adapter());
 
@@ -103,7 +103,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     /**
      * @return ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
      */
-    protected function adapter(): ValidatableAdapterInterface
+    private function adapter(): ValidatableAdapterInterface
     {
         if (!$this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $adapter = m::mock(CognitoAdapter::class);
@@ -116,7 +116,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|AuthorizationService
      */
-    protected function authService(): m\MockInterface
+    private function authService(): m\MockInterface
     {
         if (! $this->serviceManager()->has(AuthorizationService::class)) {
             $instance = $this->setUpMockService(AuthorizationService::class);
@@ -133,7 +133,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     /**
      * @return MockInterface|User
      */
-    protected function userRepository(): mixed
+    private function userRepository(): mixed
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('User')) {

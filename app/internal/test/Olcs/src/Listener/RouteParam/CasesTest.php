@@ -21,7 +21,7 @@ use Laminas\Navigation\Page\AbstractPage;
 
 final class CasesTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

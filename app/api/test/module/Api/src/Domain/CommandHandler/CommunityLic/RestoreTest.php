@@ -57,7 +57,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
         parent::initReferences();
     }
 
-    protected function mockDeleteSuspensions(mixed $ids): void
+    private function mockDeleteSuspensions(mixed $ids): void
     {
         $mockSuspension = m::mock()
             ->shouldReceive('getId')->withNoArgs()
@@ -86,7 +86,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->andReturnNull();
     }
 
-    protected function mockDeleteWithdrawals(mixed $ids): void
+    private function mockDeleteWithdrawals(mixed $ids): void
     {
         $mockWithdrawal = m::mock()
             ->shouldReceive('getId')->withNoArgs()

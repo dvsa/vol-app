@@ -21,10 +21,10 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
     public const string IDENTIFIER = 'unit_Identifier';
 
     /** @var ContentStoreFileUploader */
-    protected $sut;
+    private $sut;
 
     /** @var m\MockInterface  */
-    protected $mockContentStoreCli;
+    private $mockContentStoreCli;
 
     #[\Override]
     public function setUp(): void

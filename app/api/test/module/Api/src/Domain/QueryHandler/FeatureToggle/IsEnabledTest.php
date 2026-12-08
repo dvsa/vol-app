@@ -15,7 +15,7 @@ use Mockery as m;
  */
 final class IsEnabledTest extends QueryHandlerTestCase
 {
-    protected $qry;
+    private $qry;
 
     public function setUp(): void
     {

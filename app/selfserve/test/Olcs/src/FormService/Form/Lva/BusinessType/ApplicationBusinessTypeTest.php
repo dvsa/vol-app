@@ -21,11 +21,11 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
     /**
      * @var ApplicationBusinessType
      */
-    protected $sut;
+    private $sut;
 
-    protected $fsm;
+    private $fsm;
 
-    protected $fh;
+    private $fh;
 
     private $guidanceHelper;
 

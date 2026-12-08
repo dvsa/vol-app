@@ -23,8 +23,8 @@ use Olcs\Controller\SplitScreenController;
  */
 final class SplitScreenControllerTest extends MockeryTestCase
 {
-    protected $sut;
-    protected $mockScriptFactory;
+    private $sut;
+    private $mockScriptFactory;
 
     #[\Override]
     public function setUp(): void

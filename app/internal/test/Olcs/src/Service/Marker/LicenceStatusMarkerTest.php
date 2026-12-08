@@ -18,7 +18,7 @@ final class LicenceStatusMarkerTest extends TestCase
      *
      * @var \Olcs\Service\Marker\LicenceStatusMarker
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

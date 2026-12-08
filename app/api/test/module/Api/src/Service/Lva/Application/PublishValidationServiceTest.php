@@ -22,12 +22,12 @@ final class PublishValidationServiceTest extends \Mockery\Adapter\Phpunit\Mocker
     /**
      * @var \Dvsa\Olcs\Api\Service\Lva\Application\PublishValidationService
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var \Mockery\MockInterface
      */
-    protected $feesHelperService;
+    private $feesHelperService;
 
     #[\Override]
     public function setUp(): void

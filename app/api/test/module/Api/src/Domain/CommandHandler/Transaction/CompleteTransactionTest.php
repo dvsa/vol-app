@@ -35,7 +35,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
  */
 final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
 {
-    protected $mockCpmsService;
+    private $mockCpmsService;
 
     public function setUp(): void
     {

@@ -30,7 +30,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
     /**
      * @var LoginFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -62,7 +62,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new RefreshTokensFactory();
     }
@@ -78,7 +78,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
     /**
      * @return ValidatableAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(
@@ -90,7 +90,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
         return $this->serviceManager->get(ValidatableAdapterInterface::class);
     }
 
-    protected function authorizationService(): m\MockInterface
+    private function authorizationService(): m\MockInterface
     {
         if (! $this->serviceManager->has(AuthorizationService::class)) {
             $this->serviceManager->setService(
@@ -105,7 +105,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
     /**
      * @return MockInterface|User
      */
-    protected function userRepository(): mixed
+    private function userRepository(): mixed
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('User')) {

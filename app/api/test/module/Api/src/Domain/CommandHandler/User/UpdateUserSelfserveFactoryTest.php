@@ -29,7 +29,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     /**
      * @var UpdateUserSelfserveFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -65,7 +65,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new UpdateUserSelfserveFactory();
     }
@@ -84,7 +84,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     /**
      * @return AuthorizationService|m\MockInterface
      */
-    protected function authorisationService(): m\MockInterface
+    private function authorisationService(): m\MockInterface
     {
         if (! $this->serviceManager->has(AuthorizationService::class)) {
             $this->serviceManager->setService(
@@ -99,7 +99,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     /**
      * @return EventHistoryCreator|m\MockInterface
      */
-    protected function eventHistoryCreator(): m\MockInterface
+    private function eventHistoryCreator(): m\MockInterface
     {
         if (! $this->serviceManager->has(EventHistoryCreator::class)) {
             $this->serviceManager->setService(
@@ -114,7 +114,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     /**
      * @return PasswordService|m\MockInterface
      */
-    protected function passwordService(): m\MockInterface
+    private function passwordService(): m\MockInterface
     {
         if (! $this->serviceManager->has(PasswordService::class)) {
             $this->serviceManager->setService(
@@ -129,7 +129,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     /**
      * @return ValidatableAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(

@@ -25,7 +25,7 @@ final class WebDavClientTest extends MockeryTestCase
     public const string WORKSPACE = 'unit_Workspace';
 
     /** @var  Client */
-    protected $sut;
+    private $sut;
 
     /** @var  m\MockInterface | FilesystemOperator */
     private $mockFileSystem;

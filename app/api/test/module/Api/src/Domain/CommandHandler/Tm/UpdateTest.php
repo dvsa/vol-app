@@ -341,7 +341,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         parent::setUp();
     }
 
-    protected function setUpSut(): mixed
+    private function setUpSut(): mixed
     {
         return $this->sut->__invoke($this->serviceManager, Update::class);
     }
@@ -357,7 +357,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     /**
     * @return ContactDetails|MockInterface
     */
-    protected function contactDetailsRepository(): MockInterface
+    private function contactDetailsRepository(): MockInterface
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('ContactDetails')) {
@@ -380,7 +380,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     /**
      * @return MockInterface
      */
-    protected function transportManagerRepository(): MockInterface
+    private function transportManagerRepository(): MockInterface
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('TransportManager')) {

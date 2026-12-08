@@ -27,7 +27,7 @@ final class NamingModelTest extends MockeryTestCase
     /**
      * @var NamingService
      */
-    protected $sut;
+    private $sut;
 
     public function setUpSut(mixed $date, mixed $description, mixed $extension, mixed $category = null, mixed $subCategory = null, mixed $entity = null): void
     {

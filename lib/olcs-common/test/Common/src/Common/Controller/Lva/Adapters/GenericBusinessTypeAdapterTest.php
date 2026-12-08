@@ -11,7 +11,7 @@ use Common\Controller\Lva\Adapters\GenericBusinessTypeAdapter;
 
 final class GenericBusinessTypeAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void

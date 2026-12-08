@@ -27,17 +27,17 @@ final class IrhpGeneratorTest extends MockeryTestCase
     /**
      * @var IrhpGenerator
      */
-    protected $sut;
+    private $sut;
 
     /**
      * @var PhpRenderer
      */
-    protected $viewRenderer;
+    private $viewRenderer;
 
     /**
      * @var AnswersSummaryGenerator
      */
-    protected $answersSummaryGenerator;
+    private $answersSummaryGenerator;
 
     #[\Override]
     protected function setUp(): void

@@ -20,11 +20,11 @@ use Laminas\Form\Element\Select;
  */
 final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
-    protected $formService;
+    private $formService;
 
     #[\Override]
     protected function setUp(): void

@@ -47,7 +47,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @var EntityAccessLogger
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function logAccessToEntityIsCallable(): void
@@ -285,7 +285,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return MockInterface|AuthorizationService
      */
-    protected function authorizationService(): MockInterface
+    private function authorizationService(): MockInterface
     {
         if (! $this->serviceManager->has(AuthorizationService::class)) {
             $instance = $this->setUpMockService(AuthorizationService::class);
@@ -297,7 +297,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return MockInterface|CommandHandlerManager
      */
-    protected function commandHandler(): MockInterface
+    private function commandHandler(): MockInterface
     {
         if (! $this->serviceManager->has(CommandHandlerManager::class)) {
             $instance = $this->setUpMockService(CommandHandlerManager::class);
@@ -309,7 +309,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return Licence
      */
-    protected static function licence(): Licence
+    private static function licence(): Licence
     {
         $entity = new Licence(self::organisation(), self::notSubmittedLicenceStatus());
         $entity->setId(static::ENTITY_ID);
@@ -319,7 +319,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return Organisation
      */
-    protected static function organisation(): Organisation
+    private static function organisation(): Organisation
     {
         $entity = new Organisation();
         $entity->setId(static::ENTITY_ID);
@@ -329,7 +329,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return TransportManager
      */
-    protected static function transportManager(): TransportManager
+    private static function transportManager(): TransportManager
     {
         $entity = new TransportManager();
         $entity->setId(static::ENTITY_ID);
@@ -339,7 +339,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return Application
      */
-    protected static function application(): Application
+    private static function application(): Application
     {
         $entity = new Application(
             self::licence(),
@@ -353,7 +353,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return BusReg
      */
-    protected static function busRegistration(): BusReg
+    private static function busRegistration(): BusReg
     {
         $entity = new BusReg();
         $entity->setId(static::ENTITY_ID);
@@ -363,7 +363,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return IrhpApplication
      */
-    protected static function irhpApplication(): IrhpApplication
+    private static function irhpApplication(): IrhpApplication
     {
         $entity = new IrhpApplication();
         $entity->setId(static::ENTITY_ID);
@@ -373,7 +373,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return Cases
      */
-    protected static function case(): Cases
+    private static function case(): Cases
     {
         $entity = new Cases(
             new DateTime(),
@@ -393,7 +393,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return RefData
      */
-    protected static function notSubmittedLicenceStatus(): RefData
+    private static function notSubmittedLicenceStatus(): RefData
     {
         return new RefData(Licence::LICENCE_STATUS_NOT_SUBMITTED);
     }
@@ -401,7 +401,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return User
      */
-    protected function entityThatIsNotEnabledForLogging(): User
+    private function entityThatIsNotEnabledForLogging(): User
     {
         return $this->user();
     }
@@ -409,7 +409,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @param User|null $user
      */
-    protected function setUserContext(?User $user = null): void
+    private function setUserContext(?User $user = null): void
     {
         $identity = null === $user ? null : new Identity($user);
         $this->authorizationService()->allows('getIdentity')->andReturn($identity)->byDefault();
@@ -418,7 +418,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return User
      */
-    protected function user(): User
+    private function user(): User
     {
         return new User(static::USER_PID, static::USER_TYPE);
     }
@@ -426,7 +426,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return User
      */
-    protected function anonymousUser(): User
+    private function anonymousUser(): User
     {
         $entity = new User(static::ANONYMOUS_USER_PID, User::USER_TYPE_ANON);
         $entity->setPid(static::ANONYMOUS_USER_PID);
@@ -437,7 +437,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return User
      */
-    protected function internalUser(): User
+    private function internalUser(): User
     {
         $entity = new User(static::USER_PID, User::USER_TYPE_INTERNAL);
         $entity->setLoginId('loginId');
@@ -447,19 +447,19 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     /**
      * @return User
      */
-    protected function partnerUser(): User
+    private function partnerUser(): User
     {
         $entity = new User(static::USER_PID, User::USER_TYPE_PARTNER);
         $entity->setLoginId('loginId');
         return $entity;
     }
 
-    protected function grantAllUsersPermission(string $permission): void
+    private function grantAllUsersPermission(string $permission): void
     {
         $this->authorizationService()->allows('isGranted')->with($permission)->andReturn(static::IS_GRANTED)->byDefault();
     }
 
-    protected function assertThatAuditLogEntryWasMadeForEntity(object $entity): void
+    private function assertThatAuditLogEntryWasMadeForEntity(object $entity): void
     {
         $this->commandHandler()->shouldHaveReceived('handleCommand')->withArgs(function ($command) use ($entity) {
             $this->assertInstanceOf(EntityAccessLogger::ENTITY_AUDIT_LOG_COMMAND_MAP[$entity::class], $command);

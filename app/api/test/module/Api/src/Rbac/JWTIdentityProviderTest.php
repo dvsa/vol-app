@@ -32,7 +32,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @var JWTIdentityProvider
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function getIdentityThrowsBadRequestExceptionWhenHeaderIncorrect(): void
@@ -187,7 +187,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new JWTIdentityProvider(
             $this->userRepository(),
@@ -206,7 +206,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @return MockInterface|User
      */
-    protected function userRepository(): mixed
+    private function userRepository(): mixed
     {
         if (!$this->serviceManager->has(User::class)) {
             $instance = $this->setUpMockService(User::class);
@@ -219,7 +219,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @return Request
      */
-    protected function request(): mixed
+    private function request(): mixed
     {
         if (!$this->serviceManager->has(Request::class)) {
             $instance = new Request();
@@ -232,7 +232,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @return MockInterface|Client
      */
-    protected function client(): mixed
+    private function client(): mixed
     {
         if (!$this->serviceManager->has(Client::class)) {
             $instance = $this->setUpMockService(Client::class);

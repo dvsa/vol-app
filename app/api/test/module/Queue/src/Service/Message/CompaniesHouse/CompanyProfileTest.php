@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 final class CompanyProfileTest extends TestCase
 {
-    protected $sut;
+    private $sut;
 
 
     public function testProcessMessageData(): void

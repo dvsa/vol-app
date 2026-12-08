@@ -23,7 +23,7 @@ final class EntityAccessLoggerFactoryTest extends MockeryTestCase
     /**
      * @var EntityAccessLoggerFactory
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -68,7 +68,7 @@ final class EntityAccessLoggerFactoryTest extends MockeryTestCase
     /**
      * @return MockInterface|AuthorizationService
      */
-    protected function authorizationService(): MockInterface
+    private function authorizationService(): MockInterface
     {
         if (! $this->serviceManager->has(AuthorizationService::class)) {
             $instance = $this->setUpMockService(AuthorizationService::class);
@@ -80,7 +80,7 @@ final class EntityAccessLoggerFactoryTest extends MockeryTestCase
     /**
      * @return MockInterface|CommandHandlerManager
      */
-    protected function commandHandler(): MockInterface
+    private function commandHandler(): MockInterface
     {
         if (! $this->serviceManager->has('CommandHandlerManager')) {
             $instance = $this->setUpMockService(CommandHandlerManager::class);

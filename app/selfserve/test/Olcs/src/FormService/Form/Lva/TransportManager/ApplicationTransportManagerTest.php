@@ -24,9 +24,9 @@ final class ApplicationTransportManagerTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    protected $sut;
+    private $sut;
 
-    protected $formHelper;
+    private $formHelper;
 
     #[\Override]
     public function setUp(): void

@@ -31,8 +31,8 @@ final class LicenceTest extends TestCase
     /**
      * @var Licence
      */
-    protected $sut;
-    protected $signatureType;
+    private $sut;
+    private $signatureType;
 
     public function setUp(): void
     {
@@ -63,7 +63,7 @@ final class LicenceTest extends TestCase
         $this->sut->attach($mockEventManager);
     }
 
-    protected function onLicenceSetup(mixed $licenceId, mixed $licenceData): void
+    private function onLicenceSetup(mixed $licenceId, mixed $licenceData): void
     {
         $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $this->sut->setAnnotationBuilderService($mockAnnotationBuilder);
@@ -775,7 +775,7 @@ final class LicenceTest extends TestCase
      * @param string       $navId
      * @param int          $times
      */
-    protected function mockHideButton(mixed $mockSidebar, mixed $navId, int $times = 1): void
+    private function mockHideButton(mixed $mockSidebar, mixed $navId, int $times = 1): void
     {
         $mockSidebar
             ->shouldReceive('findById')
@@ -790,7 +790,7 @@ final class LicenceTest extends TestCase
             );
     }
 
-    protected function mockMainNavigation(mixed $type, bool $surrender = false): void
+    private function mockMainNavigation(mixed $type, bool $surrender = false): void
     {
         $mainNav = m::mock(Navigation::class);
 

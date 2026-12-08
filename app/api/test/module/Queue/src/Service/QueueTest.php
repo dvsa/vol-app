@@ -16,12 +16,12 @@ use Psr\Log\NullLogger;
 
 final class QueueTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
-    protected $queue;
+    private $queue;
 
     /** @var  m\MockInterface|\Psr\Log\LoggerInterface */
-    protected $logger;
+    private $logger;
 
     public function setUp(): void
     {

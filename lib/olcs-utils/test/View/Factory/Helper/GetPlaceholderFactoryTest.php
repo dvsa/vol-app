@@ -14,7 +14,7 @@ use Laminas\View\HelperPluginManager;
 
 final class GetPlaceholderFactoryTest extends TestCase
 {
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {

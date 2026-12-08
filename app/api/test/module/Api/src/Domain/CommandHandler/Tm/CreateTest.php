@@ -200,7 +200,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->assertSame(4, $res['id']['homeContactDetails']);
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         /** @var Team $mockTeam */
         $mockTeam = m::mock(Team::class)->makePartial();

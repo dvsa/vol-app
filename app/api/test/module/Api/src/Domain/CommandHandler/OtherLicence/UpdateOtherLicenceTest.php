@@ -83,7 +83,7 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
         $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getCommand(): mixed
+    private function getCommand(): mixed
     {
         $data = [
             'id' => 1,
@@ -99,7 +99,7 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
         return Cmd::create($data);
     }
 
-    protected function getOtherLicence(): m\MockInterface
+    private function getOtherLicence(): m\MockInterface
     {
         return m::mock(OtherLicenceEntity::class)->makePartial();
     }

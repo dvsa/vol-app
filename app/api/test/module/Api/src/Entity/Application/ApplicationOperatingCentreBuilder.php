@@ -14,7 +14,7 @@ final class ApplicationOperatingCentreBuilder implements BuilderInterface
     /**
      * @var ApplicationOperatingCentre
      */
-    protected $instance;
+    private $instance;
 
     /**
      * @param int|null $id

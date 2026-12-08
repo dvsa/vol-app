@@ -75,7 +75,7 @@ final class UpdateFinancialEvidenceTest extends AbstractCommandHandlerTestCase
         $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getCommand(): mixed
+    private function getCommand(): mixed
     {
         $data = [
             'id' => 1,
@@ -86,7 +86,7 @@ final class UpdateFinancialEvidenceTest extends AbstractCommandHandlerTestCase
         return Cmd::create($data);
     }
 
-    protected function getApplication(): m\MockInterface
+    private function getApplication(): m\MockInterface
     {
         return m::mock(ApplicationEntity::class)->makePartial();
     }

@@ -41,7 +41,7 @@ use RuntimeException;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 {
-    protected array $config = [
+    private array $config = [
         'message_queue' => [
             'TransXChangeConsumer_URL' => 'QUEUE_URI',
         ],
@@ -356,7 +356,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    protected function createQueueMessage(string $type, string $inputDocumentName, ?string $scale = null): array
+    private function createQueueMessage(string $type, string $inputDocumentName, ?string $scale = null): array
     {
         $body = "<xml></xml>";
 
@@ -376,7 +376,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         ];
     }
 
-    protected function setupMocks(int $maxMessages = 100): void
+    private function setupMocks(int $maxMessages = 100): void
     {
         $transXChangeXmlMapping = m::mock(SpecificationInterface::class);
         $this->xmlParser = m::mock(ParseXmlString::class);

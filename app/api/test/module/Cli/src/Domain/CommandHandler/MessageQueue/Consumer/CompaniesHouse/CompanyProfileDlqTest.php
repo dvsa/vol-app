@@ -17,7 +17,7 @@ use Mockery as m;
 
 final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    protected $config = [
+    private $config = [
         'message_queue' => [
             'CompanyProfileDlq_URL' => 'company_profile_dlq_url'
         ],
@@ -132,7 +132,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         $this->assertSame($flags, $response->getFlags());
     }
 
-    protected function getMockQueueService(): mixed
+    private function getMockQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -177,7 +177,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         return $queueService;
     }
 
-    protected function setUpServices(): void
+    private function setUpServices(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getMockQueueService(),
@@ -187,7 +187,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupService();
     }
 
-    protected function getEmptyQueueService(): mixed
+    private function getEmptyQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -199,7 +199,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         return $queueService;
     }
 
-    protected function setupServicesWithEmptyQueue(): void
+    private function setupServicesWithEmptyQueue(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getEmptyQueueService(),
@@ -209,7 +209,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupService();
     }
 
-    protected function setUpServicesWithDuplicateQueueEntries(): void
+    private function setUpServicesWithDuplicateQueueEntries(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getMockQueueServiceWithDuplicateEntries(),
@@ -219,7 +219,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupService();
     }
 
-    protected function getMockQueueServiceWithDuplicateEntries(): mixed
+    private function getMockQueueServiceWithDuplicateEntries(): mixed
     {
         $queueService = m::mock(Queue::class);
 

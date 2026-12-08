@@ -38,15 +38,15 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
     /** @var  CreateTask */
     protected $sut;
 
-    protected $mockLicence;
+    private $mockLicence;
 
-    protected $mockApplication;
+    private $mockApplication;
 
-    protected $rules;
+    private $rules;
     /** @var  array */
-    protected $rulesForAlphaSplit;
+    private $rulesForAlphaSplit;
     /** @var  m\MockInterface | TaskAllocationRuleEntity */
-    protected $ruleForAlphaSplit;
+    private $ruleForAlphaSplit;
 
     /**
      * Set up
@@ -777,7 +777,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
      * @param int $licenceId
      * @return array
      */
-    protected function getData(?int $licenceId = 222): array
+    private function getData(?int $licenceId = 222): array
     {
         return [
             'category' => 1,
@@ -798,7 +798,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
      *
      * @param Mock|null $user
      */
-    protected function mockSaveTask(mixed $user = null): void
+    private function mockSaveTask(mixed $user = null): void
     {
         $this->repoMap[Repository\Task::class]->shouldReceive('save')
             ->once()
@@ -818,7 +818,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
      * @param sting $operatorType
      * @param bool $mockOrganisation
      */
-    protected function mockLicence(mixed $operatorType = Licence::LICENCE_CATEGORY_PSV, bool $mockOrganisation = false): void
+    private function mockLicence(mixed $operatorType = Licence::LICENCE_CATEGORY_PSV, bool $mockOrganisation = false): void
     {
         $this->mockLicence
             ->shouldReceive('getGoodsOrPsv')->withNoArgs()

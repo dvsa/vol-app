@@ -35,7 +35,7 @@ use Dvsa\Olcs\Api\Entity\User\User;
  */
 final class RefundFeeTest extends AbstractCommandHandlerTestCase
 {
-    protected $mockCpmsService;
+    private $mockCpmsService;
 
     public function setUp(): void
     {

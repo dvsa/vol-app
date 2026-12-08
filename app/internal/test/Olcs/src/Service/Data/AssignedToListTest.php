@@ -17,8 +17,8 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 {
     /** @var AssignedToList */
     private $sut;
-    protected $queryA;
-    protected $queryB;
+    private $queryA;
+    private $queryB;
 
     protected function setUp(): void
     {

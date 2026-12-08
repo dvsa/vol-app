@@ -22,7 +22,7 @@ use Common\Service\Cqrs\Response;
 final class TransportManagerMarkerTest extends MockeryTestCase
 {
     /** @var  TransportManagerMarker */
-    protected $sut;
+    private $sut;
     /** @var  m\MockInterface */
     private $mockQueryService;
     /** @var  m\MockInterface */
@@ -119,7 +119,7 @@ final class TransportManagerMarkerTest extends MockeryTestCase
         $this->assertInstanceOf(TransportManagerMarker::class, $obj);
     }
 
-    protected function mockQuery(mixed $expectedDtoParams, mixed $result = false, mixed $extra = null): void
+    private function mockQuery(mixed $expectedDtoParams, mixed $result = false, mixed $extra = null): void
     {
         $mockResponse = m::mock(Response::class);
 

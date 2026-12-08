@@ -29,7 +29,7 @@ final class EnabledSectionTraitTest extends MockeryTestCase
 {
     public $mockRestrictionHelper;
     public $mockStringHelper;
-    protected $sut;
+    private $sut;
 
     #[\Override]
     protected function setUp(): void

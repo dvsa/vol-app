@@ -14,7 +14,7 @@ final class AbstractCanAccessEntityTest extends MockeryTestCase
     /**
      * @var AbstractCanAccessEntity|m\Mock
      */
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void

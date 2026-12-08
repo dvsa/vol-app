@@ -58,7 +58,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->assertSame(['Surrender data successfully cleared'], $result->getMessages());
     }
 
-    protected function surrenderProperties(): array
+    private function surrenderProperties(): array
     {
         return [
             'CommunityLicenceDocumentInfo' => null,

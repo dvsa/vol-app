@@ -29,7 +29,7 @@ final class UpdateBusinessDetailsStatusTest extends AbstractUpdateStatusTestCase
     /**
      * @var Organisation
      */
-    protected $organisation;
+    private $organisation;
 
     protected $section = 'BusinessDetails';
 
