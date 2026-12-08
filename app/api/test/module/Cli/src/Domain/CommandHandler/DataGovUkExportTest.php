@@ -24,6 +24,7 @@ use Dvsa\Olcs\Email\Service\Email;
 use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
+use Dvsa\Olcs\Api\Service\Exception as ServiceException;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Cli\Domain\CommandHandler\DataGovUkExport::class)]
 final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
@@ -450,7 +451,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
             ->andReturn([]);
 
         //  expect
-        $this->expectException(\Exception::class);
+        $this->expectException(ServiceException::class);
         $this->expectExceptionMessage(DataGovUkExport::ERR_NO_TRAFFIC_AREAS);
 
         //  call
