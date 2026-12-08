@@ -94,7 +94,7 @@ final class DvsaAddressServiceClientTest extends MockeryTestCase
         $this->expectException(ValidationException::class);
 
         $exception = ClientException::create(
-            new Request('get', ''),
+            new Request('GET', ''),
             new Response($httpStatusCode)
         );
 
@@ -118,7 +118,7 @@ final class DvsaAddressServiceClientTest extends MockeryTestCase
 
         $exception = new ConnectException(
             "Oops",
-            new Request('get', '')
+            new Request('GET', '')
         );
 
         $this->httpClient->expects('get')->with('/search', ['query' => ['query' => 'ABC1234']])->andThrow($exception);
@@ -132,7 +132,7 @@ final class DvsaAddressServiceClientTest extends MockeryTestCase
         $this->expectException(ServiceException::class);
 
         $exception = RequestException::create(
-            new Request('get', '')
+            new Request('GET', '')
         );
 
         $this->httpClient->expects('get')->with('/search', ['query' => ['query' => 'ABC1234']])->andThrow($exception);
