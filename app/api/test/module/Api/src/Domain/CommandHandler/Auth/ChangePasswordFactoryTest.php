@@ -6,6 +6,7 @@ namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ChangePassword;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ChangePasswordFactory;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksUserRepositoryTrait;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
@@ -51,7 +52,7 @@ final class ChangePasswordFactoryTest extends MockeryTestCase
     protected function setUpDefaultServices(ServiceManager $serviceManager): void
     {
         $this->setUpAbstractCommandHandlerServices();
-        $this->getMockService(ValidatableAdapterInterface::class);
+        $this->getMockServiceWithName(IdentityProviderAdapterInterface::class, ValidatableAdapterInterface::class);
         $this->getMockService(AuthorizationService::class);
         $this->userRepository();
     }

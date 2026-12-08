@@ -7,6 +7,7 @@ namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\RefreshTokens;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\RefreshTokensFactory;
 use Dvsa\Olcs\Api\Domain\Repository\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
 use Dvsa\OlcsTest\MocksRepositoriesTrait;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
@@ -72,14 +73,14 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
     }
 
     /**
-     * @return ValidatableAdapterInterface|m\MockInterface
+     * @return IdentityProviderAdapterInterface|m\MockInterface
      */
     private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(
                 ValidatableAdapterInterface::class,
-                $this->setUpMockService(ValidatableAdapterInterface::class)
+                $this->setUpMockService(IdentityProviderAdapterInterface::class)
             );
         }
 

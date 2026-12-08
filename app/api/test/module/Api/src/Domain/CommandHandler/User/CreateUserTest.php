@@ -26,27 +26,27 @@ use Dvsa\Olcs\Api\Entity\User\Role as RoleEntity;
 use Dvsa\Olcs\Api\Entity\User\Team;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\User\CreateUser as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\CreateUser as Sut;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * Create User Test
  */
 final class CreateUserTest extends AbstractCommandHandlerTestCase
 {
-    private CognitoAdapter&m\MockInterface $mockedAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
         $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('abcdef123456');
 
-        $this->mockedAdapter = m::mock(CognitoAdapter::class);
+        $this->mockedAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new Sut($mockedPasswordService, $this->mockedAdapter);
         $this->mockRepo('User', User::class);

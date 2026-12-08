@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\MyAccount;
 
 use Dvsa\Olcs\Api\Rbac\JWTIdentityProvider;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery as m;
@@ -51,7 +52,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),
             AuthorizationService::class => m::mock(AuthorizationService::class),
-            ValidatableAdapterInterface::class => m::mock(ValidatableAdapterInterface::class),
+            ValidatableAdapterInterface::class => m::mock(IdentityProviderAdapterInterface::class),
             'config' => $mockConfig
         ];
 
@@ -141,7 +142,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
-        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
+        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
             ->once()
             ->with('login_id', 'email', 'test1@test.me')
             ->andReturnTrue();
@@ -335,7 +336,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
+        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
             ->once()
             ->with('login_id', 'email', 'test1@test.me')
             ->andReturnTrue();
@@ -508,7 +509,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
+        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
             ->once()
             ->with('login_id', 'email', 'test1@test.me')
             ->andReturnTrue();

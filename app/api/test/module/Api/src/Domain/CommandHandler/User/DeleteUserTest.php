@@ -12,7 +12,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Task as TaskRepo;
 use Dvsa\Olcs\Api\Domain\Repository\User as UserRepo;
 use Dvsa\Olcs\Api\Entity\User\Permission as PermissionEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Exception\DeleteUserException;
 use Dvsa\Olcs\Transfer\Command\User\DeleteUser as Cmd;
 use Dvsa\Olcs\Transfer\Result\Auth\DeleteUserResult;
@@ -29,11 +29,11 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
 {
     private UserEntity&m\MockInterface $userEntity;
 
-    private CognitoAdapter&m\MockInterface $adapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $adapter;
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(CognitoAdapter::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new Sut($this->adapter);
         $this->mockRepo('User', UserRepo::class);

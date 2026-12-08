@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ChangePassword;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Exception\ChangePasswordException;
 use Dvsa\Olcs\Transfer\Command\Auth\ChangePassword as ChangePasswordCmd;
 use Dvsa\Olcs\Api\Entity\User\User;
@@ -30,7 +31,7 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(ValidatableAdapterInterface::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->mockedSmServices = [
             ValidatableAdapterInterface::class => $this->adapter,
@@ -94,7 +95,7 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
 
     private function adapterResult(mixed $changeResult): void
     {
-        $this->adapter->shouldAllowMockingMethod('changePassword')->expects('changePassword')
+        $this->adapter->expects('changePassword')
             ->with($this->username, $this->oldPassword, $this->newPassword)
             ->andReturn($changeResult);
     }

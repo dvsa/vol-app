@@ -20,25 +20,25 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation as OrganisationEntity;
 use Dvsa\Olcs\Api\Entity\System\Category as CategoryEntity;
 use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Api\Domain\Command\User\RegisterUserSelfserveByOrganisation as CmdByOrganisation;
 use Dvsa\Olcs\Transfer\Command\User\RegisterUserSelfserve as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\RegisterUserSelfserve as Sut;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 
 final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
 {
-    private ValidatableAdapterInterface&m\MockInterface $mockedAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
         $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('abcdef123456');
 
-        $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockedAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new Sut($mockedPasswordService, $this->mockedAdapter);
         $this->mockRepo('User', User::class);
@@ -152,7 +152,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andReturnNull();
 
@@ -228,7 +228,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull();
 
-        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andReturnNull();
 
@@ -399,7 +399,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedAdapter->shouldAllowMockingMethod('register')->expects('register')
+        $this->mockedAdapter->expects('register')
             ->with($data['loginId'], 'abcdef123456', $data['contactDetails']['emailAddress'])
             ->andReturnNull();
 
@@ -575,7 +575,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('delete')->once()->andReturnNull();
 
-        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andThrow(ClientException::class);
 

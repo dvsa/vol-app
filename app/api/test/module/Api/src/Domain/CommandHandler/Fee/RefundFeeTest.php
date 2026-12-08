@@ -146,7 +146,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee);
 
         $this->mockCpmsService
-            ->shouldAllowMockingMethod('refundFee')->shouldReceive('refundFee')
+            ->shouldReceive('refundFee')
             ->once()
             ->with(
                 $fee,
@@ -232,7 +232,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee);
 
         $this->mockCpmsService
-            ->shouldAllowMockingMethod('refundFee')->shouldReceive('refundFee')
+            ->shouldReceive('refundFee')
             ->once()
             ->with($fee, [])
             ->andThrow(new \Dvsa\Olcs\Api\Service\CpmsResponseException('ohnoes'));
@@ -260,7 +260,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee);
 
         $this->mockCpmsService
-            ->shouldAllowMockingMethod('refundFee')->shouldReceive('refundFee')
+            ->shouldReceive('refundFee')
             ->once()
             ->with($fee, [])
             ->andThrow(new \Dvsa\Olcs\Api\Service\CpmsV2HelperServiceException('error'));
