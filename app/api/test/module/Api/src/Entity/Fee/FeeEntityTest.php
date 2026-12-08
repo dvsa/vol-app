@@ -405,7 +405,7 @@ final class FeeEntityTest extends EntityTester
             12,
         ];
         yield 'no rule' => [
-            null,
+            'acr_unmapped',
             null,
         ];
     }
