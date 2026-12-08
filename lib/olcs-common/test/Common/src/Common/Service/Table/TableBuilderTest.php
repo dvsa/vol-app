@@ -2801,10 +2801,12 @@ final class TableBuilderTest extends MockeryTestCase
     /**
      * Test renderBodyColumn With Invalid Formatter
      */
+    #[\PHPUnit\Framework\Attributes\IgnoreDeprecations('should be using the FQCN')]
     public function testRenderBodyColumnWithInvalidFormatter(): void
     {
         $this->expectException(MissingFormatterException::class);
         $this->expectExceptionMessage('Missing table formatter: Blah');
+        $this->expectUserDeprecationMessage('Table formatter "Blah" should be using the FQCN.');
 
         $column = [
             'formatter' => 'Blah'
