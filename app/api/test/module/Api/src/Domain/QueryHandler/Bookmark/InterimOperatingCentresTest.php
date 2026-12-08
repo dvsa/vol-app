@@ -75,7 +75,7 @@ final class InterimOperatingCentresTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($entity);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => 111,
                 'operatingCentres' => ['foo', 'bar'],

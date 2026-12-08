@@ -67,7 +67,7 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'ConditionUndertaking ID ' . self::CU_ID . ' deleted',
                 'ConditionUndertaking ID ' . self::CU2_ID . ' deleted',

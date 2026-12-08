@@ -65,7 +65,7 @@ final class SuccessfulCandidatePermitsGeneratorTest extends MockeryTestCase
             $emissionsCategoryAvailabilityCounter
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedSuccessful,
             $successfulCandidatePermitsGenerator->generate($candidatePermits, $stockId, $quotaRemaining)
         );

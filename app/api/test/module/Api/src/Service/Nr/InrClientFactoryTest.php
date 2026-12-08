@@ -67,6 +67,6 @@ final class InrClientFactoryTest extends TestCase
         $this->assertInstanceOf(RestClient::class, $restClient);
         $this->assertInstanceOf(ClientAdapterLoggingWrapper::class, $wrapper);
         $this->assertInstanceOf(Curl::class, $curl);
-        $this->assertEquals('Bearer token', $restClient->getHeader('Authorization'));
+        $this->assertSame('Bearer token', $restClient->getHeader('Authorization'));
     }
 }

@@ -25,12 +25,12 @@ final class EditSuspensionTest extends \PHPUnit\Framework\TestCase
 
         $command = EditSuspension::create($data);
 
-        $this->assertEquals(1, $command->getVersion());
-        $this->assertEquals(2, $command->getId());
-        $this->assertEquals(3, $command->getCommunityLicenceId());
-        $this->assertEquals('foo', $command->getStatus());
-        $this->assertEquals('2016-01-01', $command->getStartDate());
-        $this->assertEquals('2017-01-01', $command->getEndDate());
-        $this->assertEquals(['bar', 'cake'], $command->getReasons());
+        $this->assertSame(1, $command->getVersion());
+        $this->assertSame(2, $command->getId());
+        $this->assertSame(3, $command->getCommunityLicenceId());
+        $this->assertSame('foo', $command->getStatus());
+        $this->assertSame('2016-01-01', $command->getStartDate());
+        $this->assertSame('2017-01-01', $command->getEndDate());
+        $this->assertSame(['bar', 'cake'], $command->getReasons());
     }
 }

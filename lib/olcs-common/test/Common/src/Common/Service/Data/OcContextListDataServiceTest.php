@@ -64,7 +64,7 @@ final class OcContextListDataServiceTest extends MockeryTestCase
             ->with('application', false)->andReturn($applicationOperatingCentres);
         $appOptions = $this->sut->fetchListOptions('application', $useGroups);
 
-        $this->assertEquals($applicationOperatingCentres, $appOptions);
+        $this->assertSame($applicationOperatingCentres, $appOptions);
     }
 
     public function testFetchListOptionsLicenceContext(): void
@@ -81,7 +81,7 @@ final class OcContextListDataServiceTest extends MockeryTestCase
             ->with('licence', false)->andReturn($licenceOperatingCentres);
         $lOptions = $this->sut->fetchListOptions('licence', $useGroups);
 
-        $this->assertEquals($licenceOperatingCentres, $lOptions);
+        $this->assertSame($licenceOperatingCentres, $lOptions);
     }
 
     public function testFetchListOptionsNullContext(): void

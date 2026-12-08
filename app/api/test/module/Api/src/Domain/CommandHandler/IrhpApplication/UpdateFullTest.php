@@ -155,7 +155,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandMultilateral(): void
@@ -259,7 +259,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestHandleCommandQandA')]
@@ -342,7 +342,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestHandleCommandQandA')]
@@ -444,7 +444,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpTestHandleCommandQandA(): \Iterator

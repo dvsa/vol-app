@@ -53,8 +53,8 @@ final class IrhpPermitPrintCountryTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(null));
-        $this->assertEquals(RefData::IRHP_BILATERAL_PERMIT_TYPE_ID, $this->sut->getIrhpPermitType());
+        $this->assertSame($expected, $this->sut->fetchListOptions(null));
+        $this->assertSame(RefData::IRHP_BILATERAL_PERMIT_TYPE_ID, $this->sut->getIrhpPermitType());
     }
 
     public static function dpTestFetchListOptions(): \Iterator

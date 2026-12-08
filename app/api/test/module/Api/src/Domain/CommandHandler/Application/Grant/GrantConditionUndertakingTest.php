@@ -73,7 +73,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandAdded(): void
@@ -142,7 +142,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandUpdated(): void
@@ -210,7 +210,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDeleted(): void
@@ -282,6 +282,6 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -131,7 +131,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
         $result = $this->sut->getOutstandingFeesForApplication($applicationId);
 
-        $this->assertEquals($fees, $result);
+        $this->assertSame($fees, $result);
     }
 
     public function testGetOutstandingFeesForIrhpApplication(): void
@@ -158,7 +158,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
         $result = $this->sut->getOutstandingFeesForIrhpApplication($irhpApplicationId);
 
-        $this->assertEquals($fees, $result);
+        $this->assertSame($fees, $result);
     }
 
     public function testGetOutstandingFeesForBrandNewApplication(): void
@@ -195,7 +195,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
         $result = $this->sut->getOutstandingFeesForApplication($applicationId);
 
-        $this->assertEquals([], $result);
+        $this->assertSame([], $result);
     }
 
     /**
@@ -271,7 +271,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
         ];
 
         // minimum is total of fee2 + fee3 then 0.01 allocated to fee1
-        $this->assertEquals('25.01', $this->sut->getMinPaymentForFees($fees));
+        $this->assertSame('25.01', $this->sut->getMinPaymentForFees($fees));
     }
 
     public function testGetTotalOutstanding(): void
@@ -281,7 +281,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
             self::getStubFee('1', '99.99'),
          ];
 
-         $this->assertEquals('199.98', $this->sut->getTotalOutstanding($fees));
+         $this->assertSame('199.98', $this->sut->getTotalOutstanding($fees));
     }
 
     /**

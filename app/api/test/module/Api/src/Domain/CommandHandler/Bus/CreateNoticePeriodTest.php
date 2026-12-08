@@ -61,8 +61,8 @@ final class CreateNoticePeriodTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals($noticeArea, $saved->getNoticeArea());
-        $this->assertEquals($standardPeriod, $saved->getStandardPeriod());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame($noticeArea, $saved->getNoticeArea());
+        $this->assertSame($standardPeriod, $saved->getStandardPeriod());
     }
 }

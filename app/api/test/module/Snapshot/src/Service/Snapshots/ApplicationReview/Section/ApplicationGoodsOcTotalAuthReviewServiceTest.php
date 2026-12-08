@@ -66,7 +66,7 @@ final class ApplicationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public function testGetConfigFromDataWithMixedAndNullLgvAuth(): void
@@ -102,7 +102,7 @@ final class ApplicationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetConfigFromDataWithMixedAndNumericLgvAuth')]
@@ -142,7 +142,7 @@ final class ApplicationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function dpGetConfigFromDataWithMixedAndNumericLgvAuth(): \Iterator
@@ -177,6 +177,6 @@ final class ApplicationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

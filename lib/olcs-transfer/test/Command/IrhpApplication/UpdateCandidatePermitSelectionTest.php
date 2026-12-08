@@ -24,7 +24,7 @@ final class UpdateCandidatePermitSelectionTest extends TestCase
 
         $command = UpdateCandidatePermitSelection::create($data);
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($selectedCandidatePermitIds, $command->getSelectedCandidatePermitIds());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($selectedCandidatePermitIds, $command->getSelectedCandidatePermitIds());
     }
 }

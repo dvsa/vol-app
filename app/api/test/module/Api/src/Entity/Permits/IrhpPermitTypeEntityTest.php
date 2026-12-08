@@ -86,7 +86,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isEcmtAnnual());
+        $this->assertSame($expected, $this->sut->isEcmtAnnual());
     }
 
     public static function dpIsEcmtAnnual(): \Iterator
@@ -105,7 +105,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isEcmtShortTerm());
+        $this->assertSame($expected, $this->sut->isEcmtShortTerm());
     }
 
     public static function dpIsEcmtShortTerm(): \Iterator
@@ -124,7 +124,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isEcmtRemoval());
+        $this->assertSame($expected, $this->sut->isEcmtRemoval());
     }
 
     public static function dpIsEcmtRemoval(): \Iterator
@@ -143,7 +143,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isBilateral());
+        $this->assertSame($expected, $this->sut->isBilateral());
     }
 
     public static function dpIsBilateral(): \Iterator
@@ -162,7 +162,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isMultilateral());
+        $this->assertSame($expected, $this->sut->isMultilateral());
     }
 
     public static function dpIsMultilateral(): \Iterator
@@ -181,7 +181,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isMultiStock());
+        $this->assertSame($expected, $this->sut->isMultiStock());
     }
 
     public static function dpIsMultiStock(): \Iterator
@@ -200,7 +200,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isApplicationPathEnabled());
+        $this->assertSame($expected, $this->sut->isApplicationPathEnabled());
     }
 
     public static function dpIsApplicationPathEnabled(): \Iterator
@@ -237,7 +237,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
 
         $this->assertNotSame($expiryDate, $issueDate);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedExpiryDateString,
             $expiryDate->format('Y-m-d')
         );
@@ -277,7 +277,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isCertificateOfRoadworthiness());
+        $this->assertSame($expected, $this->sut->isCertificateOfRoadworthiness());
     }
 
     public static function dpIsCertificateOfRoadworthiness(): \Iterator
@@ -310,7 +310,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($isCertificateOfRoadworthiness);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->usesMultiStockLicenceBehaviour()
         );
@@ -333,7 +333,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
     {
         $this->sut->setId($id);
 
-        $this->assertEquals($expected, $this->sut->isConstrainedCountriesType());
+        $this->assertSame($expected, $this->sut->isConstrainedCountriesType());
     }
 
     public static function dpIsConstrainedCountriesType(): \Iterator

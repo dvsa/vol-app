@@ -15,6 +15,6 @@ final class AvailableYearsTest extends \PHPUnit\Framework\TestCase
     {
         $query = AvailableYears::create(['type' => 1]);
 
-        $this->assertEquals(1, $query->getType());
+        $this->assertSame(1, $query->getType());
     }
 }

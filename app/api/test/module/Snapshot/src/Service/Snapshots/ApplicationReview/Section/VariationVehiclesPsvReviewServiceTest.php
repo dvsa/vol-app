@@ -58,7 +58,7 @@ final class VariationVehiclesPsvReviewServiceTest extends MockeryTestCase
             ->with($data, [])
             ->andReturn('MAINITEMS');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

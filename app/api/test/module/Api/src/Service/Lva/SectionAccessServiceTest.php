@@ -162,7 +162,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             $expected['financial_evidence_assessment'] = [];
         }
 
-        $this->assertEquals($expected, $sections);
+        $this->assertSame($expected, $sections);
     }
 
     public static function idpToggleProvider(): array
@@ -243,7 +243,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $sections);
+        $this->assertSame($expected, $sections);
     }
 
     public function testGetAccessibleSectionsForLicence(): void
@@ -261,7 +261,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ->andReturn('EXPECTED')
             ->getMock();
 
-        $this->assertEquals('EXPECTED', $sut->getAccessibleSectionsForLicence($mockLic));
+        $this->assertSame('EXPECTED', $sut->getAccessibleSectionsForLicence($mockLic));
     }
 
     public function testGetAccessibleSectionsForLicenceContinuation(): void
@@ -279,7 +279,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ->andReturn('EXPECTED')
             ->getMock();
 
-        $this->assertEquals('EXPECTED', $sut->getAccessibleSectionsForLicenceContinuation($mockLic));
+        $this->assertSame('EXPECTED', $sut->getAccessibleSectionsForLicenceContinuation($mockLic));
     }
 
     /**
@@ -351,7 +351,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $sections);
+        $this->assertSame($expected, $sections);
     }
 
     public function testGetAccessibleSectionsApplicationKnowledgeExperienceNotRequiredWhenToggleDisabled(): void
@@ -416,6 +416,6 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $sections);
+        $this->assertSame($expected, $sections);
     }
 }

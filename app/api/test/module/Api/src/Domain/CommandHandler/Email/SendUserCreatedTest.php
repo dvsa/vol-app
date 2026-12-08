@@ -109,7 +109,7 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandForInternalUser(): void
@@ -171,6 +171,6 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

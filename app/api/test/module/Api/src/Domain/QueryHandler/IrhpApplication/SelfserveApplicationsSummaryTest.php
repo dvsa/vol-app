@@ -35,6 +35,6 @@ final class SelfserveApplicationsSummaryTest extends QueryHandlerTestCase
             ->andReturn($rows);
 
         $result = $this->sut->handleQuery(SelfserveApplicationsSummaryQry::create(['organisation' => $organisationId]));
-        $this->assertEquals($rows, $result);
+        $this->assertSame($rows, $result);
     }
 }

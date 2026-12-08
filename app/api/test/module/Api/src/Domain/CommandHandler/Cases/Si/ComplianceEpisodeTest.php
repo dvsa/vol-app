@@ -636,7 +636,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals($inputFilterErrors, $this->sut->getErrors());
+        $this->assertSame($inputFilterErrors, $this->sut->getErrors());
         $this->assertTrue($result->getFlag('hasErrors'));
     }
 
@@ -672,7 +672,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals($inputFilterErrors, $this->sut->getErrors());
+        $this->assertSame($inputFilterErrors, $this->sut->getErrors());
         $this->assertTrue($result->getFlag('hasErrors'));
     }
 
@@ -715,7 +715,7 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals($inputFilterErrors, $this->sut->getErrors());
+        $this->assertSame($inputFilterErrors, $this->sut->getErrors());
         $this->assertTrue($result->getFlag('hasErrors'));
     }
 

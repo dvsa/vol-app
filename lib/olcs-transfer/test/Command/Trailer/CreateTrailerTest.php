@@ -28,9 +28,9 @@ final class CreateTrailerTest extends TestCase
 
         $command = CreateTrailer::create($data);
 
-        $this->assertEquals($trailerNo, $command->getTrailerNo());
-        $this->assertEquals($isLongerSemiTrailer, $command->getIsLongerSemiTrailer());
-        $this->assertEquals($licence, $command->getLicence());
-        $this->assertEquals($specifiedDate, $command->getSpecifiedDate());
+        $this->assertSame($trailerNo, $command->getTrailerNo());
+        $this->assertSame($isLongerSemiTrailer, $command->getIsLongerSemiTrailer());
+        $this->assertSame($licence, $command->getLicence());
+        $this->assertSame($specifiedDate, $command->getSpecifiedDate());
     }
 }

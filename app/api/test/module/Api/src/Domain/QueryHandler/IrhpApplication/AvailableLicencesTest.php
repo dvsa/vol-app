@@ -87,9 +87,9 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
                     $this->assertInstanceOf(OrganisationAvailableLicences::class, $organisationPermitsQry);
                     $data = $organisationPermitsQry->getArrayCopy();
 
-                    $this->assertEquals($orgId, $data['id']);
-                    $this->assertEquals($permitTypeId, $data['irhpPermitType']);
-                    $this->assertEquals($stockId, $data['irhpPermitStock']);
+                    $this->assertSame($orgId, $data['id']);
+                    $this->assertSame($permitTypeId, $data['irhpPermitType']);
+                    $this->assertSame($stockId, $data['irhpPermitStock']);
 
                     return $queryResult;
                 }
@@ -102,7 +102,7 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $expectedReturnValues = array_merge($queryResult, $additionalValues);
 
-        $this->assertEquals($expectedReturnValues, $this->sut->handleQuery($originalQuery));
+        $this->assertSame($expectedReturnValues, $this->sut->handleQuery($originalQuery));
     }
 
     public static function dpHandleQueryProvider(): \Iterator

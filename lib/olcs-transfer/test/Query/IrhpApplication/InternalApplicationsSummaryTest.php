@@ -16,9 +16,9 @@ final class InternalApplicationsSummaryTest extends \PHPUnit\Framework\TestCase
                 'licence' => 14,
             ]
         );
-        $this->assertEquals(14, $sut->getLicence());
+        $this->assertSame(14, $sut->getLicence());
         $this->assertNull($sut->getStatus());
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'licence' => 14,
                 'status' => null,
@@ -35,9 +35,9 @@ final class InternalApplicationsSummaryTest extends \PHPUnit\Framework\TestCase
                 'status' => 'app_status',
             ]
         );
-        $this->assertEquals(14, $sut->getLicence());
-        $this->assertEquals('app_status', $sut->getStatus());
-        $this->assertEquals(
+        $this->assertSame(14, $sut->getLicence());
+        $this->assertSame('app_status', $sut->getStatus());
+        $this->assertSame(
             [
                 'licence' => 14,
                 'status' => 'app_status',

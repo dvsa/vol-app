@@ -15,6 +15,6 @@ final class OpenWindowsTest extends \PHPUnit\Framework\TestCase
     {
         $query = OpenWindows::create(['permitType' => 1]);
 
-        $this->assertEquals(1, $query->getPermitType());
+        $this->assertSame(1, $query->getPermitType());
     }
 }

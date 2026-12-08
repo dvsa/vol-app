@@ -101,13 +101,13 @@ final class CreateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[Submission::class][$data['submission']],
             $savedSubmissionSectionComment->getSubmission()
         );
 
-        $this->assertEquals($data['comment'], $savedSubmissionSectionComment->getComment());
+        $this->assertSame($data['comment'], $savedSubmissionSectionComment->getComment());
     }
 }

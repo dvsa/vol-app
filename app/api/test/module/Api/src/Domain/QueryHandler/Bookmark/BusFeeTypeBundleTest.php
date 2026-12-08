@@ -93,7 +93,7 @@ final class BusFeeTypeBundleTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($busReg);
 
-        $this->assertEquals($result, $this->sut->handleQuery($query));
+        $this->assertSame($result, $this->sut->handleQuery($query));
     }
 
     /**

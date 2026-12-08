@@ -24,11 +24,11 @@ final class OverviewTest extends \PHPUnit\Framework\TestCase
 
         $command = Overview::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(222, $command->getVersion());
-        $this->assertEquals('B', $command->getLeadTcArea());
-        $this->assertEquals('2015-06-10', $command->getReviewDate());
-        $this->assertEquals('2016-01-02', $command->getExpiryDate());
-        $this->assertEquals('Y', $command->getTranslateToWelsh());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(222, $command->getVersion());
+        $this->assertSame('B', $command->getLeadTcArea());
+        $this->assertSame('2015-06-10', $command->getReviewDate());
+        $this->assertSame('2016-01-02', $command->getExpiryDate());
+        $this->assertSame('Y', $command->getTranslateToWelsh());
     }
 }

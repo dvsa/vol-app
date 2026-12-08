@@ -30,7 +30,7 @@ final class DiscPrintingTest extends MockeryTestCase
                 'label' => 'CD'
             ],
         ];
-        $this->assertEquals($expected, Sut::mapFromResultForPrefixes($prefixes));
+        $this->assertSame($expected, Sut::mapFromResultForPrefixes($prefixes));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('fromFormProvider')]
@@ -160,6 +160,6 @@ final class DiscPrintingTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 }

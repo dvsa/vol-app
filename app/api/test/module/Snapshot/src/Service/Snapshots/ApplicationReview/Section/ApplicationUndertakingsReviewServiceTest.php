@@ -97,7 +97,7 @@ final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
             ->with('markup-application_undertakings_GV79-auth-lgv-NI')
             ->andReturn('GV79-auth-lgv-NI-translated');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

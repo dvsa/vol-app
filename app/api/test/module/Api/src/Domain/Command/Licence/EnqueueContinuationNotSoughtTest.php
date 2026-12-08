@@ -17,7 +17,7 @@ final class EnqueueContinuationNotSoughtTest extends \PHPUnit\Framework\TestCase
     {
         $command = EnqueueContinuationNotSought::create(['licences' => 'foo', 'date' => 'bar']);
 
-        $this->assertEquals('foo', $command->getLicences());
-        $this->assertEquals('bar', $command->getDate());
+        $this->assertSame('foo', $command->getLicences());
+        $this->assertSame('bar', $command->getDate());
     }
 }

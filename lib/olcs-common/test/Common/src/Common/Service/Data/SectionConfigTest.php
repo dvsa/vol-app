@@ -30,7 +30,7 @@ final class SectionConfigTest extends MockeryTestCase
 
         $actual = $sut->getAllRoutes();
 
-        $this->assertEquals([
+        $this->assertSame([
             'lva-application' => [
                 'type' => 'segment',
                 'options' => [

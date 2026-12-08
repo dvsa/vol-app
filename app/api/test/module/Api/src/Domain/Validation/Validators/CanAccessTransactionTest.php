@@ -35,7 +35,7 @@ final class CanAccessTransactionTest extends AbstractValidatorsTestCase
 
         $this->setIsValid('isOwner', [$entity], true);
 
-        $this->assertEquals(true, $this->sut->isValid(111));
+        $this->assertSame(true, $this->sut->isValid(111));
     }
 
     public function testIsValidReference(): void
@@ -49,6 +49,6 @@ final class CanAccessTransactionTest extends AbstractValidatorsTestCase
 
         $this->setIsValid('isOwner', [$entity], true);
 
-        $this->assertEquals(true, $this->sut->isValid('ABC1'));
+        $this->assertSame(true, $this->sut->isValid('ABC1'));
     }
 }

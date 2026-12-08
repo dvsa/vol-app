@@ -32,10 +32,10 @@ final class ResultTest extends \PHPUnit\Framework\TestCase
         $this->sut->addId('licence', 333);
         $this->sut->addId('application', 222);
 
-        $this->assertEquals(333, $this->sut->getId('licence'));
-        $this->assertEquals(222, $this->sut->getId('application'));
+        $this->assertSame(333, $this->sut->getId('licence'));
+        $this->assertSame(222, $this->sut->getId('application'));
 
-        $this->assertEquals(['application' => 222, 'licence' => 333], $this->sut->getIds());
+        $this->assertSame(['application' => 222, 'licence' => 333], $this->sut->getIds());
     }
 
     public function testResultIdMultiple(): void
@@ -44,10 +44,10 @@ final class ResultTest extends \PHPUnit\Framework\TestCase
         $this->sut->addId('licence', 333);
         $this->sut->addId('application', 222, true);
 
-        $this->assertEquals(333, $this->sut->getId('licence'));
-        $this->assertEquals([111, 222], $this->sut->getId('application'));
+        $this->assertSame(333, $this->sut->getId('licence'));
+        $this->assertSame([111, 222], $this->sut->getId('application'));
 
-        $this->assertEquals(['application' => [111, 222], 'licence' => 333], $this->sut->getIds());
+        $this->assertSame(['application' => [111, 222], 'licence' => 333], $this->sut->getIds());
     }
 
     public function testResultMessage(): void
@@ -55,7 +55,7 @@ final class ResultTest extends \PHPUnit\Framework\TestCase
         $this->sut->addMessage('foo');
         $this->sut->addMessage('bar');
 
-        $this->assertEquals(['foo', 'bar'], $this->sut->getMessages());
+        $this->assertSame(['foo', 'bar'], $this->sut->getMessages());
     }
 
     public function testToArray(): void
@@ -74,7 +74,7 @@ final class ResultTest extends \PHPUnit\Framework\TestCase
             'flags' => ['foo' => 'bar']
         ];
 
-        $this->assertEquals($expected, $this->sut->toArray());
+        $this->assertSame($expected, $this->sut->toArray());
     }
 
     public function testMerge(): void
@@ -98,7 +98,7 @@ final class ResultTest extends \PHPUnit\Framework\TestCase
             'flags' => ['foo' => 'bar', 'cake' => 'buz']
         ];
 
-        $this->assertEquals($expected, $this->sut->toArray());
+        $this->assertSame($expected, $this->sut->toArray());
     }
 
     public function testMergeRecursive(): void
@@ -122,6 +122,6 @@ final class ResultTest extends \PHPUnit\Framework\TestCase
             'flags' => ['foo' => 'bar', 'cake' => 'buz']
         ];
 
-        $this->assertEquals($expected, $this->sut->toArray());
+        $this->assertSame($expected, $this->sut->toArray());
     }
 }

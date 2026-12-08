@@ -78,7 +78,7 @@ final class OptionListTest extends MockeryTestCase
             $option2Representation,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->optionList->getRepresentation()
         );

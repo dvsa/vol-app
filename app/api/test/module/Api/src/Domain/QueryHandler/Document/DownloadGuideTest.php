@@ -67,7 +67,7 @@ final class DownloadGuideTest extends QueryHandlerTestCase
         );
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals($file, $actual);
+        $this->assertSame($file, $actual);
     }
 
     public function testHandleQueryIsSlug(): void
@@ -104,6 +104,6 @@ final class DownloadGuideTest extends QueryHandlerTestCase
         );
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals($file, $actual);
+        $this->assertSame($file, $actual);
     }
 }

@@ -54,6 +54,6 @@ final class SlaTargetDateTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 }

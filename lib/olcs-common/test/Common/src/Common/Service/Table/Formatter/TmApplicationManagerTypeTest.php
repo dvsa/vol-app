@@ -87,7 +87,7 @@ final class TmApplicationManagerTypeTest extends MockeryTestCase
                 ->getMock();
         }
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

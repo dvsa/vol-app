@@ -138,7 +138,7 @@ final class QaFormTest extends MockeryTestCase
         $qaForm->setApplicationStep($applicationStep);
         $qaForm->registerIsValidHandler($formControlType, $isValidHandler);
 
-        $this->assertEquals(
+        $this->assertSame(
             $isValidHandlerResponse,
             $qaForm->isValid()
         );
@@ -202,7 +202,7 @@ final class QaFormTest extends MockeryTestCase
         $qaForm = new QaForm();
         $qaForm->setApplicationStep($applicationStep);
 
-        $this->assertEquals(
+        $this->assertSame(
             $applicationStep,
             $qaForm->getApplicationStep()
         );
@@ -241,7 +241,7 @@ final class QaFormTest extends MockeryTestCase
         $qaForm->add($qaFieldset);
         $qaForm->setData($data);
 
-        $this->assertEquals(
+        $this->assertSame(
             $fieldset87Data,
             $qaForm->getQuestionFieldsetData()
         );

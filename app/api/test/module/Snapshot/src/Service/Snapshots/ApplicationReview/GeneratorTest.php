@@ -176,15 +176,15 @@ final class GeneratorTest extends MockeryTestCase
                         ]
                     ];
 
-                    $this->assertEquals('layout/review', $viewModel->getTemplate());
+                    $this->assertSame('layout/review', $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
-                    $this->assertEquals($expected, $viewModel->getVariables());
+                    $this->assertSame($expected, $viewModel->getVariables());
 
                     return 'markup';
                 }
             );
 
-        $this->assertEquals('markup', $this->sut->generate($this->application, true));
+        $this->assertSame('markup', $this->sut->generate($this->application, true));
     }
 
     public function testGenerateApplication(): void
@@ -279,15 +279,15 @@ final class GeneratorTest extends MockeryTestCase
                         ]
                     ];
 
-                    $this->assertEquals('layout/review', $viewModel->getTemplate());
+                    $this->assertSame('layout/review', $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
-                    $this->assertEquals($expected, $viewModel->getVariables());
+                    $this->assertSame($expected, $viewModel->getVariables());
 
                     return 'markup';
                 }
             );
 
-        $this->assertEquals('markup', $this->sut->generate($this->application, true));
+        $this->assertSame('markup', $this->sut->generate($this->application, true));
     }
 
     public function testGenerateApplicationWithMappedSection(): void
@@ -382,15 +382,15 @@ final class GeneratorTest extends MockeryTestCase
                         ]
                     ];
 
-                    $this->assertEquals('layout/review', $viewModel->getTemplate());
+                    $this->assertSame('layout/review', $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
-                    $this->assertEquals($expected, $viewModel->getVariables());
+                    $this->assertSame($expected, $viewModel->getVariables());
 
                     return 'markup';
                 }
             );
 
-        $this->assertEquals('markup', $this->sut->generate($this->application, true));
+        $this->assertSame('markup', $this->sut->generate($this->application, true));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('vehicleSectionProvider')]
@@ -441,7 +441,7 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->viewRenderer->shouldReceive('render')->once()->andReturn('markup');
 
-        $this->assertEquals('markup', $this->sut->generate($this->application, true));
+        $this->assertSame('markup', $this->sut->generate($this->application, true));
         $this->assertSame([$notRemoved], $kept);
     }
 

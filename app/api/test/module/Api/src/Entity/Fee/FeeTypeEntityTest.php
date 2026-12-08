@@ -54,7 +54,7 @@ final class FeeTypeEntityTest extends EntityTester
         $this->sut->setFixedValue($fixedValue);
         $this->sut->setFiveYearValue($fiveYearValue);
 
-        $this->assertEquals($expected, $this->sut->getCalculatedBundleValues());
+        $this->assertSame($expected, $this->sut->getCalculatedBundleValues());
     }
 
     public static function bundleDataProvider(): \Iterator
@@ -113,7 +113,7 @@ final class FeeTypeEntityTest extends EntityTester
     {
         $feeTypeRefData = new RefData($feeType);
         $this->sut->setFeeType($feeTypeRefData);
-        $this->assertEquals($expectedResult, $this->sut->isEcmtApplication());
+        $this->assertSame($expectedResult, $this->sut->isEcmtApplication());
     }
 
     public static function dpIsEcmtApplication(): array
@@ -126,7 +126,7 @@ final class FeeTypeEntityTest extends EntityTester
     {
         $feeTypeRefData = new RefData($feeType);
         $this->sut->setFeeType($feeTypeRefData);
-        $this->assertEquals($expectedResult, $this->sut->isEcmtIssue());
+        $this->assertSame($expectedResult, $this->sut->isEcmtIssue());
     }
 
     public static function dpIsEcmtIssue(): array
@@ -139,7 +139,7 @@ final class FeeTypeEntityTest extends EntityTester
     {
         $feeTypeRefData = new RefData($feeType);
         $this->sut->setFeeType($feeTypeRefData);
-        $this->assertEquals($expectedResult, $this->sut->isIrhpApplicationIssue());
+        $this->assertSame($expectedResult, $this->sut->isIrhpApplicationIssue());
     }
 
     public static function dpIsIrhpApplicationIssue(): array
@@ -152,7 +152,7 @@ final class FeeTypeEntityTest extends EntityTester
     {
         $feeTypeRefData = new RefData($feeType);
         $this->sut->setFeeType($feeTypeRefData);
-        $this->assertEquals($expectedResult, $this->sut->isIrhpApplication());
+        $this->assertSame($expectedResult, $this->sut->isIrhpApplication());
     }
 
     public static function dpIsIrhpApplication(): array

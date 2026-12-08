@@ -72,7 +72,7 @@ final class CheckAcceptScoringAndPostScoringReportPrerequisitesTest extends Quer
             CheckAcceptScoringAndPostScoringReportPrerequisitesQry::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => $expectedResult,
                 'message' => $expectedMessage
@@ -109,7 +109,7 @@ final class CheckAcceptScoringAndPostScoringReportPrerequisitesTest extends Quer
             CheckAcceptScoringAndPostScoringReportPrerequisitesQry::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => false,
                 'message' => 'No under consideration applications currently in scope'

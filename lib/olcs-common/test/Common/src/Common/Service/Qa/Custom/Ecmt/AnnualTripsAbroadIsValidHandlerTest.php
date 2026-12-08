@@ -40,7 +40,7 @@ final class AnnualTripsAbroadIsValidHandlerTest extends MockeryTestCase
 
         $annualTripsAbroadIsValidHandler = new AnnualTripsAbroadIsValidHandler();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsValid,
             $annualTripsAbroadIsValidHandler->isValid($qaForm)
         );

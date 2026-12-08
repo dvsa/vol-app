@@ -26,13 +26,13 @@ final class EnqueueTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(12, $command->getDocumentId());
-        $this->assertEquals([101, 102], $command->getDocuments());
-        $this->assertEquals('TYPE', $command->getType());
-        $this->assertEquals('JOB_NAME', $command->getJobName());
-        $this->assertEquals(1, $command->getUser());
-        $this->assertEquals(10, $command->getCopies());
-        $this->assertEquals(false, $command->getIsDiscPrinting());
+        $this->assertSame(12, $command->getDocumentId());
+        $this->assertSame([101, 102], $command->getDocuments());
+        $this->assertSame('TYPE', $command->getType());
+        $this->assertSame('JOB_NAME', $command->getJobName());
+        $this->assertSame(1, $command->getUser());
+        $this->assertSame(10, $command->getCopies());
+        $this->assertSame(false, $command->getIsDiscPrinting());
         $this->assertEquals(
             [
                 'documentId' => 12,

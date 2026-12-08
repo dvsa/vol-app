@@ -37,7 +37,7 @@ final class RoadworthinessMakeAndModelFieldsetModifierTest extends MockeryTestCa
             ->withNoArgs()
             ->andReturn($fieldsetName);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedShouldModify,
             $this->roadworthinessMakeAndModelFieldsetModifier->shouldModify($this->fieldset)
         );

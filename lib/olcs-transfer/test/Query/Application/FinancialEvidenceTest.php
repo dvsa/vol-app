@@ -15,6 +15,6 @@ final class FinancialEvidenceTest extends \PHPUnit\Framework\TestCase
     {
         $query = FinancialEvidence::create(['id' => 111, 'foo' => 'bar']);
 
-        $this->assertEquals(111, $query->getId());
+        $this->assertSame(111, $query->getId());
     }
 }

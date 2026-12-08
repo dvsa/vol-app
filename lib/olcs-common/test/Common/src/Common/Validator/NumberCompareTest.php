@@ -28,10 +28,10 @@ final class NumberCompareTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('test', $sut->getCompareTo());
-        $this->assertEquals([null], $sut->getCompareToLabel());
-        $this->assertEquals('lt', $sut->getOperator());
-        $this->assertEquals(100, $sut->getMaxDiff());
+        $this->assertSame('test', $sut->getCompareTo());
+        $this->assertSame([null], $sut->getCompareToLabel());
+        $this->assertSame('lt', $sut->getOperator());
+        $this->assertSame(100, $sut->getMaxDiff());
     }
 
     /**
@@ -46,10 +46,10 @@ final class NumberCompareTest extends MockeryTestCase
     {
         $sut = new NumberCompare();
         $sut->setOptions($options);
-        $this->assertEquals($expected, $sut->isValid($value, $context));
+        $this->assertSame($expected, $sut->isValid($value, $context));
 
         if (!$expected) {
-            $this->assertEquals($errorMessages, $sut->getMessages());
+            $this->assertSame($errorMessages, $sut->getMessages());
         }
     }
 

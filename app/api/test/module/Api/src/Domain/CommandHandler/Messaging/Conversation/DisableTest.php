@@ -45,7 +45,7 @@ class DisableTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($mockCommand);
 
-        $this->assertEquals(123, $result->getId('organisation'));
-        $this->assertEquals(['Messaging disabled'], $result->getMessages());
+        $this->assertSame(123, $result->getId('organisation'));
+        $this->assertSame(['Messaging disabled'], $result->getMessages());
     }
 }

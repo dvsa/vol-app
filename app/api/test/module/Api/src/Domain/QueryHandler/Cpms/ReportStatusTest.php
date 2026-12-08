@@ -78,7 +78,7 @@ final class ReportStatusTest extends QueryHandlerTestCase
             'extension' => 'csv',
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testHandleQueryNotFound(): void

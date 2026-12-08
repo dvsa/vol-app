@@ -82,27 +82,27 @@ final class RangesByIrhpApplicationTest extends QueryHandlerTestCase
             $result
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             2,
             $result['count']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             40,
             $result['ranges'][0]['remainingPermits']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             1111,
             $result['ranges'][0]['id']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             2222,
             $result['ranges'][1]['id']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             22,
             $result['ranges'][1]['remainingPermits']
         );

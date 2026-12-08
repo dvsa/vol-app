@@ -125,7 +125,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetConfigFromDataNoEstablishmentAddress(): void
@@ -186,7 +186,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetConfigFromDataSpecialRestricted(): void
@@ -243,7 +243,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     private function smsContact(int $id, string $number, string $modifiedOn): PhoneContact

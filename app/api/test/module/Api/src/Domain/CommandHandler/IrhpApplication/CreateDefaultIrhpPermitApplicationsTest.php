@@ -54,8 +54,8 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->once()
             ->andReturnUsing(
                 function ($irhpPermitTypeIdParam, $now) use ($irhpPermitTypeId, $openWindows) {
-                    $this->assertEquals($irhpPermitTypeId, $irhpPermitTypeIdParam);
-                    $this->assertEquals(
+                    $this->assertSame($irhpPermitTypeId, $irhpPermitTypeIdParam);
+                    $this->assertSame(
                         date('Y-m-d'),
                         $now->format('Y-m-d')
                     );
@@ -89,7 +89,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $this->assertSame($openWindow1, $windowsWithCreatedIrhpPermitApplications[0]);
         $this->assertSame($openWindow2, $windowsWithCreatedIrhpPermitApplications[1]);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Created 2 irhp permit applications'],
             $result->getMessages()
         );
@@ -116,7 +116,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['No default irhp permit applications need to be created'],
             $result->getMessages()
         );
@@ -176,7 +176,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $this->assertSame($openWindow1, $windowsWithCreatedIrhpPermitApplications[0]);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Created 1 irhp permit applications'],
             $result->getMessages()
         );
@@ -207,8 +207,8 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->once()
             ->andReturnUsing(
                 function ($irhpPermitTypeIdParam, $now) use ($irhpPermitTypeId, $openWindows) {
-                    $this->assertEquals($irhpPermitTypeId, $irhpPermitTypeIdParam);
-                    $this->assertEquals(
+                    $this->assertSame($irhpPermitTypeId, $irhpPermitTypeIdParam);
+                    $this->assertSame(
                         date('Y-m-d'),
                         $now->format('Y-m-d')
                     );
@@ -242,7 +242,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $this->assertSame($openWindow1, $windowsWithCreatedIrhpPermitApplications[0]);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Created 1 irhp permit applications'],
             $result->getMessages()
         );

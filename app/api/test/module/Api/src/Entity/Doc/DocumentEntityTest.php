@@ -60,7 +60,7 @@ final class DocumentEntityTest extends EntityTester
 
         $this->sut->$setterMethod($relation);
 
-        $this->assertEquals($organisation, $this->sut->getRelatedOrganisation());
+        $this->assertSame($organisation, $this->sut->getRelatedOrganisation());
     }
 
     /**

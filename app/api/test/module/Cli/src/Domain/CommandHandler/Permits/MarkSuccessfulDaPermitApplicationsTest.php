@@ -155,6 +155,6 @@ final class MarkSuccessfulDaPermitApplicationsTest extends AbstractCommandHandle
             MarkSuccessfulDaPermitApplicationsCommand::create(['stockId' => $stockId])
         );
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

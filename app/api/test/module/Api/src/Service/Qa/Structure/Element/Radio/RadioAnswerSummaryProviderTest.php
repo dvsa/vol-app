@@ -86,7 +86,7 @@ final class RadioAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->radioAnswerSummaryProvider->getTemplateName()
         );
@@ -112,7 +112,7 @@ final class RadioAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $item2Label],
             $templateVariables
         );

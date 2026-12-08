@@ -76,7 +76,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
             ->andReturnUsing(function ($query) use ($activeIrhpPermit1, $activeIrhpPermit2) {
-                $this->assertEquals(self::LICENCE_ID, $query->getLicence());
+                $this->assertSame(self::LICENCE_ID, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
                 return new ArrayCollection([$activeIrhpPermit1, $activeIrhpPermit2]);
@@ -144,7 +144,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Cleared IRHP permits for licence 52'],
             $result->getMessages()
         );
@@ -168,7 +168,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
             ->andReturnUsing(function ($query) use ($activeIrhpPermit1, $activeIrhpPermit2) {
-                $this->assertEquals(self::LICENCE_ID, $query->getLicence());
+                $this->assertSame(self::LICENCE_ID, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
                 return new ArrayCollection([$activeIrhpPermit1, $activeIrhpPermit2]);
@@ -212,7 +212,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Cleared IRHP permits for licence 52'],
             $result->getMessages()
         );
@@ -224,7 +224,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
             ->andReturnUsing(function ($query) {
-                $this->assertEquals(self::LICENCE_ID, $query->getLicence());
+                $this->assertSame(self::LICENCE_ID, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
                 return new ArrayCollection([]);
@@ -280,7 +280,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Cleared IRHP permits for licence 52'],
             $result->getMessages()
         );
@@ -307,7 +307,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
             ->andReturnUsing(function ($query) {
-                $this->assertEquals(self::LICENCE_ID, $query->getLicence());
+                $this->assertSame(self::LICENCE_ID, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
                 return new ArrayCollection([]);
@@ -328,7 +328,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Cleared IRHP permits for licence 52'],
             $result->getMessages()
         );

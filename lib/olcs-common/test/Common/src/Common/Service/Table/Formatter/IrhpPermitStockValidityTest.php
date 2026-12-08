@@ -33,7 +33,7 @@ final class IrhpPermitStockValidityTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $column, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     /**

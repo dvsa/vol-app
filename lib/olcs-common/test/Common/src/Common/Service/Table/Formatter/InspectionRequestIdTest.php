@@ -88,7 +88,7 @@ final class InspectionRequestIdTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals($expectedOutput, $this->sut->format($data, []));
+        $this->assertSame($expectedOutput, $this->sut->format($data, []));
     }
 
     /**

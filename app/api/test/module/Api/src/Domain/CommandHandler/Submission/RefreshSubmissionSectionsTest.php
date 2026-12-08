@@ -147,11 +147,11 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         // assert data has been refreshed
         $newDataSnapshot = json_decode($submissionMock->getDataSnapshot(), true);
-        $this->assertEquals($refreshData, $newDataSnapshot['operating-centres']);
+        $this->assertSame($refreshData, $newDataSnapshot['operating-centres']);
     }
 
     public function testHandleCommandSubSection(): void
@@ -203,13 +203,13 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         // assert data has been refreshed
         $newDataSnapshot = json_decode($submissionMock->getDataSnapshot(), true);
 
         // check that conditions have been updated
-        $this->assertEquals(
+        $this->assertSame(
             $newDataSnapshot['conditions-and-undertakings']['data']['tables']['conditions'],
             $refreshData['data']['tables']['conditions']
         );

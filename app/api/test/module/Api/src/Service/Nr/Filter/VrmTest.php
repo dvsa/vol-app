@@ -33,7 +33,7 @@ final class VrmTest extends MockeryTestCase
         $sut = new Vrm();
         $sut->setVrmFilter($mockTransferFilter);
 
-        $this->assertEquals($expected, $sut->filter($value));
+        $this->assertSame($expected, $sut->filter($value));
     }
 
     /**

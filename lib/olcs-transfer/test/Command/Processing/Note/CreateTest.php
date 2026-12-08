@@ -29,15 +29,15 @@ final class CreateTest extends TestCase
 
         $command = Create::create($data);
 
-        $this->assertEquals(1, $command->getApplication());
-        $this->assertEquals(2, $command->getBusReg());
-        $this->assertEquals(3, $command->getCase());
-        $this->assertEquals(4, $command->getLicence());
-        $this->assertEquals(5, $command->getOrganisation());
-        $this->assertEquals(6, $command->getTransportManager());
-        $this->assertEquals(7, $command->getIrhpApplication());
-        $this->assertEquals('Some text', $command->getComment());
-        $this->assertEquals('Y', $command->getPriority());
+        $this->assertSame(1, $command->getApplication());
+        $this->assertSame(2, $command->getBusReg());
+        $this->assertSame(3, $command->getCase());
+        $this->assertSame(4, $command->getLicence());
+        $this->assertSame(5, $command->getOrganisation());
+        $this->assertSame(6, $command->getTransportManager());
+        $this->assertSame(7, $command->getIrhpApplication());
+        $this->assertSame('Some text', $command->getComment());
+        $this->assertSame('Y', $command->getPriority());
 
         $this->assertEquals(
             [

@@ -52,6 +52,6 @@ final class ApplicationLvaAdapterTest extends MockeryTestCase
             ->with('application')
             ->andReturn(6);
 
-        $this->assertEquals(6, $this->sut->getIdentifier());
+        $this->assertSame(6, $this->sut->getIdentifier());
     }
 }

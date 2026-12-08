@@ -129,7 +129,7 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             'selectedLicence' => null,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 
     public static function dpHandleQueryProvider(): \Iterator
@@ -197,7 +197,7 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             'selectedLicence' => null,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryMultiStockNoStockIdOrWindow(): void
@@ -246,6 +246,6 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             'selectedLicence' => null,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 }

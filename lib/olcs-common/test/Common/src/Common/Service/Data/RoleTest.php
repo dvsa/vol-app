@@ -36,7 +36,7 @@ final class RoleTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('Role', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -92,7 +92,7 @@ final class RoleTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void

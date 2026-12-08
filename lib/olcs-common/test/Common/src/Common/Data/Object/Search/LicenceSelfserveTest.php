@@ -19,7 +19,7 @@ final class LicenceSelfserveTest extends SearchAbstractTest
             'noOfLicencesHeld' => 0,
         ];
 
-        $this->assertEquals('unit_OrgName', $col['formatter']($data));
+        $this->assertSame('unit_OrgName', $col['formatter']($data));
 
         //  count of Licence > 0
         $data = [
@@ -27,6 +27,6 @@ final class LicenceSelfserveTest extends SearchAbstractTest
             'noOfLicencesHeld' => 2,
         ];
 
-        $this->assertEquals('unit_OrgName (MLH)', $col['formatter']($data));
+        $this->assertSame('unit_OrgName (MLH)', $col['formatter']($data));
     }
 }

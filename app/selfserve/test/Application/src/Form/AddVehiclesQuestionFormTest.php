@@ -164,7 +164,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $this->setUpSut(static::A_FORM_NAME);
 
         // Assert
-        $this->assertEquals(static::NEXT_BUTTON_NAME, $this->sut->getNextButtonElement()->getName());
+        $this->assertSame(static::NEXT_BUTTON_NAME, $this->sut->getNextButtonElement()->getName());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getNextButtonElementReturnsAnInstanceOfButton')]
@@ -175,7 +175,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $this->setUpSut(static::A_FORM_NAME);
 
         // Assert
-        $this->assertEquals(static::NEXT_BUTTON_VALUE, $this->sut->getNextButtonElement()->getValue());
+        $this->assertSame(static::NEXT_BUTTON_VALUE, $this->sut->getNextButtonElement()->getValue());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getNextButtonElementReturnsAnInstanceOfButton')]
@@ -186,7 +186,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $this->setUpSut(static::A_FORM_NAME);
 
         // Assert
-        $this->assertEquals(static::NEXT_BUTTON_LABEL, $this->sut->getNextButtonElement()->getLabel());
+        $this->assertSame(static::NEXT_BUTTON_LABEL, $this->sut->getNextButtonElement()->getLabel());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -224,7 +224,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getReturnToOverviewButtonElement()->getName();
 
         // Assert
-        $this->assertEquals(static::RETURN_TO_OVERVIEW_BUTTON_NAME, $result);
+        $this->assertSame(static::RETURN_TO_OVERVIEW_BUTTON_NAME, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getReturnToOverviewButtonElementReturnsAnInstanceOfButton')]
@@ -238,7 +238,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getReturnToOverviewButtonElement()->getValue();
 
         // Assert
-        $this->assertEquals(static::RETURN_TO_OVERVIEW_BUTTON_VALUE, $result);
+        $this->assertSame(static::RETURN_TO_OVERVIEW_BUTTON_VALUE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getReturnToOverviewButtonElementReturnsAnInstanceOfButton')]
@@ -252,7 +252,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getReturnToOverviewButtonElement()->getLabel();
 
         // Assert
-        $this->assertEquals(static::RETURN_TO_OVERVIEW_BUTTON_LABEL, $result);
+        $this->assertSame(static::RETURN_TO_OVERVIEW_BUTTON_LABEL, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -291,7 +291,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioElement();
 
         // Assert
-        $this->assertEquals(static::RADIO_NAME, $result->getName());
+        $this->assertSame(static::RADIO_NAME, $result->getName());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getRadioElementReturnsARadio')]
@@ -305,7 +305,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioElement();
 
         // Assert
-        $this->assertEquals(static::RADIO_LABEL, $result->getLabel());
+        $this->assertSame(static::RADIO_LABEL, $result->getLabel());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getRadioElementReturnsARadio')]
@@ -319,7 +319,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioElement();
 
         // Assert
-        $this->assertEquals(static::RADIO_HINT, $result->getOption('hint'));
+        $this->assertSame(static::RADIO_HINT, $result->getOption('hint'));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getRadioElementReturnsARadio')]
@@ -361,7 +361,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioElement()->getValueOptions()[static::YES_VALUE_OPTION_KEY];
 
         // Assert
-        $this->assertEquals(static::YES_VALUE_OPTION_LABEL, $result[static::VALUE_OPTION_LABEL_KEY]);
+        $this->assertSame(static::YES_VALUE_OPTION_LABEL, $result[static::VALUE_OPTION_LABEL_KEY]);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getRadioElementReturnsARadio')]
@@ -375,7 +375,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioElement()->getValueOptions()[static::YES_VALUE_OPTION_KEY];
 
         // Assert
-        $this->assertEquals(static::YES_VALUE_OPTION_VALUE, $result[static::VALUE_OPTION_VALUE_KEY]);
+        $this->assertSame(static::YES_VALUE_OPTION_VALUE, $result[static::VALUE_OPTION_VALUE_KEY]);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getRadioElementReturnsARadio')]
@@ -417,7 +417,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioElement()->getValueOptions()[static::NO_VALUE_OPTION_KEY];
 
         // Assert
-        $this->assertEquals(static::NO_VALUE_OPTION_LABEL, $result[static::VALUE_OPTION_LABEL_KEY]);
+        $this->assertSame(static::NO_VALUE_OPTION_LABEL, $result[static::VALUE_OPTION_LABEL_KEY]);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getRadioElementReturnsARadioWithNoOption')]
@@ -431,7 +431,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioElement()->getValueOptions()[static::NO_VALUE_OPTION_KEY];
 
         // Assert
-        $this->assertEquals(static::NO_VALUE_OPTION_VALUE, $result[static::VALUE_OPTION_VALUE_KEY]);
+        $this->assertSame(static::NO_VALUE_OPTION_VALUE, $result[static::VALUE_OPTION_VALUE_KEY]);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('getRadioElementReturnsARadioWithNoOption')]
@@ -445,7 +445,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioElement()->getValueOptions()[static::NO_VALUE_OPTION_KEY];
 
         // Assert
-        $this->assertEquals(static::NO_VALUE_OPTION_CONDITIONAL_CONTENT, $result[static::VALUE_OPTION_CONDITIONAL_CONTENT_KEY]);
+        $this->assertSame(static::NO_VALUE_OPTION_CONDITIONAL_CONTENT, $result[static::VALUE_OPTION_CONDITIONAL_CONTENT_KEY]);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -511,7 +511,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $this->sut->isValid();
 
         // Assert
-        $this->assertEquals(static::INVALID_SUBMIT_VALIDATION_MESSAGE, $this->sut->getMessages()[static::SUBMIT_KEY][InArray::NOT_IN_ARRAY]);
+        $this->assertSame(static::INVALID_SUBMIT_VALIDATION_MESSAGE, $this->sut->getMessages()[static::SUBMIT_KEY][InArray::NOT_IN_ARRAY]);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -624,7 +624,7 @@ class AddVehiclesQuestionFormTest extends MockeryTestCase
         $result = $this->sut->getRadioInput()->getMessages()[InArray::NOT_IN_ARRAY];
 
         // Assert
-        $this->assertEquals(static::INVALID_RADIO_VALIDATION_MESSAGE, $result);
+        $this->assertSame(static::INVALID_RADIO_VALIDATION_MESSAGE, $result);
     }
 
     /**

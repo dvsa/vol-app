@@ -30,7 +30,7 @@ final class WorkshopTest extends QueryHandlerTestCase
         $workshop = $this->getWorkshopEntityMock();
         $this->workshopRepo($query, $workshop);
 
-        $this->assertEquals(['foo'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo'], $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryLicenceCheck(): void
@@ -45,7 +45,7 @@ final class WorkshopTest extends QueryHandlerTestCase
 
         $this->workshopRepo($query, $workshop);
 
-        $this->assertEquals(['foo'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo'], $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryLicenceMismatch(): void
@@ -77,7 +77,7 @@ final class WorkshopTest extends QueryHandlerTestCase
 
         $this->workshopRepo($query, $workshop);
 
-        $this->assertEquals(['foo'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo'], $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryApplicationMismatch(): void

@@ -29,7 +29,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
 
     public function testAssertWithoutContext(): void
     {
-        $this->assertEquals(true, $this->sut->assert($this->auth));
+        $this->assertSame(true, $this->sut->assert($this->auth));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('getAssertForPartnerDataProvider')]
@@ -70,7 +70,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
             ->with(Permission::PARTNER_ADMIN)
             ->andReturn($isGranted);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth, $user));
+        $this->assertSame($expected, $this->sut->assert($this->auth, $user));
     }
 
     public static function getAssertForPartnerDataProvider(): \Iterator
@@ -111,7 +111,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
             ->with(Permission::LOCAL_AUTHORITY_ADMIN)
             ->andReturn($isGranted);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth, $user));
+        $this->assertSame($expected, $this->sut->assert($this->auth, $user));
     }
 
     public static function getAssertForLocalAuthorityDataProvider(): \Iterator
@@ -145,7 +145,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
             ->with(Permission::CAN_READ_USER_SELFSERVE, $user)
             ->andReturn($canRead);
 
-        $this->assertEquals($canRead, $this->sut->assert($this->auth, $user));
+        $this->assertSame($canRead, $this->sut->assert($this->auth, $user));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCanRead')]
@@ -161,7 +161,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
             ->with(Permission::CAN_READ_USER_SELFSERVE, $user)
             ->andReturn($canRead);
 
-        $this->assertEquals($canRead, $this->sut->assert($this->auth, $user));
+        $this->assertSame($canRead, $this->sut->assert($this->auth, $user));
     }
 
     public static function dpCanRead(): \Iterator

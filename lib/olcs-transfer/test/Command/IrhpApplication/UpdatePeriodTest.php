@@ -20,7 +20,7 @@ final class UpdatePeriodTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdatePeriod::create($data);
 
-        $this->assertEquals(22, $command->getId());
-        $this->assertEquals(2323, $command->getIrhpPermitStock());
+        $this->assertSame(22, $command->getId());
+        $this->assertSame(2323, $command->getIrhpPermitStock());
     }
 }

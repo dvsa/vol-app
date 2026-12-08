@@ -127,9 +127,9 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $messages = $result->getMessages();
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($caseId, $result->getId('case'));
-        $this->assertEquals($erruRequestId, $result->getId('erruRequest'));
-        $this->assertEquals($documentId, $result->getId('document'));
+        $this->assertSame($caseId, $result->getId('case'));
+        $this->assertSame($erruRequestId, $result->getId('erruRequest'));
+        $this->assertSame($documentId, $result->getId('document'));
         $this->assertContains(CreateResponse::MSG_RESPONSE_CREATED, $messages);
         $this->assertNotContains(CreateResponse::MSG_RESPONSE_NOT_REQUIRED, $messages);
         $this->assertContains($msiSentMessage, $messages);
@@ -166,8 +166,8 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $messages = $result->getMessages();
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($caseId, $result->getId('case'));
-        $this->assertEquals($erruRequestId, $result->getId('erruRequest'));
+        $this->assertSame($caseId, $result->getId('case'));
+        $this->assertSame($erruRequestId, $result->getId('erruRequest'));
         $this->assertContains(CreateResponse::MSG_RESPONSE_NOT_REQUIRED, $messages);
         $this->assertNotContains(CreateResponse::MSG_RESPONSE_CREATED, $messages);
     }

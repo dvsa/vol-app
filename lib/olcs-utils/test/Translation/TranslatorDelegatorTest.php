@@ -58,20 +58,20 @@ final class TranslatorDelegatorTest extends TestCase
 
     public function testTranslate(): void
     {
-        $this->assertEquals('translated-no-replacements', $this->sut->translate('no-replacements'));
+        $this->assertSame('translated-no-replacements', $this->sut->translate('no-replacements'));
 
-        $this->assertEquals('translated-replace-bar', $this->sut->translate('replace-{{foo}}'));
-        $this->assertEquals('translated-replace-foo-bar', $this->sut->translate('replace-{{bar}}-{{foo}}'));
+        $this->assertSame('translated-replace-bar', $this->sut->translate('replace-{{foo}}'));
+        $this->assertSame('translated-replace-foo-bar', $this->sut->translate('replace-{{bar}}-{{foo}}'));
     }
 
     public function testTranslateNull(): void
     {
-        $this->assertEquals('', $this->sut->translate(null));
+        $this->assertSame('', $this->sut->translate(null));
     }
 
     public function testTranslateEmptyString(): void
     {
-        $this->assertEquals('', $this->sut->translate(''));
+        $this->assertSame('', $this->sut->translate(''));
     }
 
     public function testTranslateCastsNonStringTranslationResultBeforeApplyingReplacements(): void
@@ -94,7 +94,7 @@ final class TranslatorDelegatorTest extends TestCase
             ->method('translatePlural')
             ->willReturn('plural-{{foo}}');
 
-        $this->assertEquals('plural-bar', $this->sut->translatePlural('one', 'many', 2));
+        $this->assertSame('plural-bar', $this->sut->translatePlural('one', 'many', 2));
     }
 
     public function testGetTranslatorReturnsWrappedInstance(): void

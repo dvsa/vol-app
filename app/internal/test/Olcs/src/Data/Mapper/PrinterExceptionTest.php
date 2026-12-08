@@ -164,6 +164,6 @@ final class PrinterExceptionTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 }

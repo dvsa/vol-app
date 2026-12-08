@@ -120,7 +120,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryVariationWithTaPsv(): void
@@ -211,7 +211,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryVariationWithTaGoods(): void
@@ -307,7 +307,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryVariationWithTaGoodsUnderConsideration(): void
@@ -404,7 +404,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryVariationWithTaGoodsUnderConsiderationWithoutActiveS4(): void
@@ -492,7 +492,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryReadOnlyUser(): void

@@ -19,6 +19,6 @@ final class DataDvaNiExportTest extends MockeryTestCase
 
         $sut = DataDvaNiExport::create($params);
 
-        $this->assertEquals('unit_ReportName', $sut->getReportName());
+        $this->assertSame('unit_ReportName', $sut->getReportName());
     }
 }

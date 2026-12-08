@@ -50,7 +50,7 @@ final class ApplicationStepEntityTest extends EntityTester
         $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepsValues);
 
-        $this->assertEquals(
+        $this->assertSame(
             $nextStepSlug,
             $currentApplicationStep->getNextStepSlug()
         );
@@ -74,7 +74,7 @@ final class ApplicationStepEntityTest extends EntityTester
         $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepsValues);
 
-        $this->assertEquals(
+        $this->assertSame(
             'check-answers',
             $currentApplicationStep->getNextStepSlug()
         );
@@ -97,7 +97,7 @@ final class ApplicationStepEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($previousApplicationStep);
 
-        $this->assertEquals(
+        $this->assertSame(
             $previousStepSlug,
             $currentApplicationStep->getPreviousStepSlug()
         );
@@ -172,7 +172,7 @@ final class ApplicationStepEntityTest extends EntityTester
         $applicationStep = m::mock(Entity::class)->makePartial();
         $applicationStep->setId(345);
 
-        $this->assertEquals(
+        $this->assertSame(
             'fieldset345',
             $applicationStep->getFieldsetName()
         );
@@ -191,7 +191,7 @@ final class ApplicationStepEntityTest extends EntityTester
         $question->expects('getDecodedOptionSource')->withNoArgs()
             ->andReturn($decodedOptionSource);
 
-        $this->assertEquals(
+        $this->assertSame(
             $decodedOptionSource,
             $applicationStep->getDecodedOptionSource()
         );

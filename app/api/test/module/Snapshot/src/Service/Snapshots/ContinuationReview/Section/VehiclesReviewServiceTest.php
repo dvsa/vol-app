@@ -95,7 +95,7 @@ final class VehiclesReviewServiceTest extends MockeryTestCase
             unset($row);
         }
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     private function licenceVehicle(
@@ -126,7 +126,7 @@ final class VehiclesReviewServiceTest extends MockeryTestCase
         $continuationDetail = new ContinuationDetail();
         $continuationDetail->setLicence($licence);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['emptyTableMessage' => 'Translated empty vehicle message'],
             $this->sut->getConfigFromData($continuationDetail)
         );

@@ -73,7 +73,7 @@ final class AvailableTypesTest extends QueryHandlerTestCase
             $this->irhpPermitType3
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'types' => $expectedIrhpPermitTypes,
                 'hasTypes' => true,
@@ -101,7 +101,7 @@ final class AvailableTypesTest extends QueryHandlerTestCase
             $this->irhpPermitType3
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'types' => $expectedIrhpPermitTypes,
                 'hasTypes' => true,
@@ -119,7 +119,7 @@ final class AvailableTypesTest extends QueryHandlerTestCase
             ->with(m::type(DateTime::class))
             ->andReturn([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'types' => [],
                 'hasTypes' => false,

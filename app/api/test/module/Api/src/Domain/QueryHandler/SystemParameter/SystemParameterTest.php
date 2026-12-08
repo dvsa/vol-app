@@ -75,7 +75,7 @@ final class SystemParameterTest extends QueryHandlerTestCase
 
         $query = Query::create(['id' => $id]);
 
-        $this->assertEquals(
+        $this->assertSame(
             $cacheResult,
             $this->sut->handleQuery($query)
         );

@@ -129,7 +129,7 @@ final class ElementGeneratorContextTest extends MockeryTestCase
             $elementContainer
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $elementGeneratorContext->isSelfservePageContainer()
         );

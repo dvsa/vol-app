@@ -43,7 +43,7 @@ final class QueueRunScoringPermittedTest extends QueryHandlerTestCase
         $queryHandler->expects('handleQuery')
             ->with(m::type(CheckRunScoringPrerequisites::class))
             ->andReturnUsing(function ($query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
-                $this->assertEquals($stockId, $query->getId());
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => $prerequisiteResult,
@@ -58,7 +58,7 @@ final class QueueRunScoringPermittedTest extends QueryHandlerTestCase
             CheckRunScoringPrerequisites::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => $prerequisiteResult,
                 'message' => $prerequisiteMessage
@@ -85,7 +85,7 @@ final class QueueRunScoringPermittedTest extends QueryHandlerTestCase
             CheckRunScoringPrerequisites::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => false,
                 'message' => 'Scoring is not permitted when stock status is \'stock status description\''

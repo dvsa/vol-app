@@ -77,6 +77,6 @@ final class RouteParamsTest extends TestCase
 
         $sut->setParams([$event => $value]);
 
-        $this->assertEquals(false, $sut->trigger($event, $value));
+        $this->assertSame(false, $sut->trigger($event, $value));
     }
 }

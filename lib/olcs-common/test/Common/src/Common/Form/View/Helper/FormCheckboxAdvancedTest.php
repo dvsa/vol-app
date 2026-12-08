@@ -42,6 +42,6 @@ final class FormCheckboxAdvancedTest extends MockeryTestCase
             ->getMock();
 
         $this->sut->setView($mockView);
-        $this->assertEquals($viewContent, $this->sut->__invoke($mockElement));
+        $this->assertSame($viewContent, $this->sut->__invoke($mockElement));
     }
 }

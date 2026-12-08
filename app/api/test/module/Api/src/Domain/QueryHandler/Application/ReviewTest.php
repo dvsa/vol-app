@@ -64,6 +64,6 @@ final class ReviewTest extends QueryHandlerTestCase
             'markup' => '<foo>'
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 }

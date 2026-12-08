@@ -103,7 +103,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
                         function ($view) {
-                            $this->assertEquals('sections/operator/partials/right', $view->getTemplate());
+                            $this->assertSame('sections/operator/partials/right', $view->getTemplate());
                         }
                     )
                     ->getMock()
@@ -188,7 +188,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
                         function ($view) {
-                            $this->assertEquals('sections/operator/partials/right', $view->getTemplate());
+                            $this->assertSame('sections/operator/partials/right', $view->getTemplate());
                         }
                     )
                     ->getMock()

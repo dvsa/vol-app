@@ -69,8 +69,8 @@ final class CreateTrailerTest extends AbstractCommandHandlerTestCase
             ->with(m::type(Trailer::class))
             ->andReturnUsing(
                 function (Trailer $trailer) use ($data, $expectedIsLongerSemiTrailer) {
-                    $this->assertEquals($data['trailerNo'], $trailer->getTrailerNo());
-                    $this->assertEquals($expectedIsLongerSemiTrailer, $trailer->getIsLongerSemiTrailer());
+                    $this->assertSame($data['trailerNo'], $trailer->getTrailerNo());
+                    $this->assertSame($expectedIsLongerSemiTrailer, $trailer->getIsLongerSemiTrailer());
                     $this->assertSame($this->licence, $trailer->getLicence());
                     $this->assertSame($data['specifiedDate'], $trailer->getSpecifiedDate()->format('Y-m-d'));
                 }
@@ -87,7 +87,7 @@ final class CreateTrailerTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpIsLongerSemiTrailer(): \Iterator

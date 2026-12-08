@@ -107,6 +107,6 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
                 'Community licence 1 activated'
             ]
         ];
-        $this->assertEquals($expected, $response->toArray());
+        $this->assertSame($expected, $response->toArray());
     }
 }

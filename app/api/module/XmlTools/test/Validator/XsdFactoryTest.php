@@ -24,6 +24,6 @@ class XsdFactoryTest extends TestCase
         $service = $xsdFactory->__invoke($container, Xsd::class);
 
         $this->assertInstanceOf(Xsd::class, $service);
-        $this->assertEquals($config['xsd_mappings'], $service->getMappings());
+        $this->assertSame($config['xsd_mappings'], $service->getMappings());
     }
 }

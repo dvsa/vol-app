@@ -96,7 +96,7 @@ final class SendUserTemporaryPasswordTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function handleCommandDataProvider(): \Iterator

@@ -37,24 +37,24 @@ final class TaskListTest extends MockeryTestCase
 
         $sut = TaskList::create($data);
 
-        $this->assertEquals('unit_assignedToUser', $sut->getAssignedToUser());
-        $this->assertEquals('unit_assignedToTeam', $sut->getAssignedToTeam());
-        $this->assertEquals('unit_category', $sut->getCategory());
-        $this->assertEquals('unit_taskSubCategory', $sut->getTaskSubCategory());
-        $this->assertEquals('unit_date', $sut->getDate());
-        $this->assertEquals('unit_status', $sut->getStatus());
-        $this->assertEquals('unit_urgent', $sut->getUrgent());
+        $this->assertSame('unit_assignedToUser', $sut->getAssignedToUser());
+        $this->assertSame('unit_assignedToTeam', $sut->getAssignedToTeam());
+        $this->assertSame('unit_category', $sut->getCategory());
+        $this->assertSame('unit_taskSubCategory', $sut->getTaskSubCategory());
+        $this->assertSame('unit_date', $sut->getDate());
+        $this->assertSame('unit_status', $sut->getStatus());
+        $this->assertSame('unit_urgent', $sut->getUrgent());
         $this->assertEquals('unit_messaging', $sut->getMessaging());
-        $this->assertEquals('unit_showTasks', $sut->getShowTasks());
-        $this->assertEquals('unit_transportManager', $sut->getTransportManager());
-        $this->assertEquals('unit_organisation', $sut->getOrganisation());
-        $this->assertEquals('unit_busReg', $sut->getBusReg());
-        $this->assertEquals('unit_case', $sut->getCase());
-        $this->assertEquals('unit_licence', $sut->getLicence());
-        $this->assertEquals('unit_application', $sut->getApplication());
-        $this->assertEquals('unit_page', $sut->getPage());
-        $this->assertEquals('unit_limit', $sut->getLimit());
-        $this->assertEquals('unit_sort', $sut->getSort());
-        $this->assertEquals('unit_order', $sut->getOrder());
+        $this->assertSame('unit_showTasks', $sut->getShowTasks());
+        $this->assertSame('unit_transportManager', $sut->getTransportManager());
+        $this->assertSame('unit_organisation', $sut->getOrganisation());
+        $this->assertSame('unit_busReg', $sut->getBusReg());
+        $this->assertSame('unit_case', $sut->getCase());
+        $this->assertSame('unit_licence', $sut->getLicence());
+        $this->assertSame('unit_application', $sut->getApplication());
+        $this->assertSame('unit_page', $sut->getPage());
+        $this->assertSame('unit_limit', $sut->getLimit());
+        $this->assertSame('unit_sort', $sut->getSort());
+        $this->assertSame('unit_order', $sut->getOrder());
     }
 }

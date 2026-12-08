@@ -34,6 +34,6 @@ final class GenerateReportTest extends AbstractConsumerTestCase
             'user' => 291,
         ];
 
-        $this->assertEquals($expectedData, $this->sut->getCommandData($item));
+        $this->assertSame($expectedData, $this->sut->getCommandData($item));
     }
 }

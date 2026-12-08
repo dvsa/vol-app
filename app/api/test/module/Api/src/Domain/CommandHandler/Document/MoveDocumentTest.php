@@ -57,7 +57,7 @@ final class MoveDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) moved', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) moved', $res['messages'][0]);
     }
 }

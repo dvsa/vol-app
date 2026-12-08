@@ -78,7 +78,7 @@ final class LicenceEntityTest extends EntityTester
         $licence->expects('getGoodsOrPsv')->withNoArgs()->andReturn(null);
         $licence->expects('getLicenceType')->withNoArgs()->andReturn(null);
 
-        $this->assertEquals(true, $licence->canBecomeSpecialRestricted());
+        $this->assertSame(true, $licence->canBecomeSpecialRestricted());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('licenceTypeProvider')]
@@ -93,7 +93,7 @@ final class LicenceEntityTest extends EntityTester
         $licence->shouldReceive('getLicenceType')->withNoArgs()->zeroOrMoreTimes()->andReturn($licenceTypeMock);
         $licenceTypeMock->shouldReceive('getId')->withNoArgs()->andReturn($licenceType);
 
-        $this->assertEquals($expected, $licence->canBecomeSpecialRestricted());
+        $this->assertSame($expected, $licence->canBecomeSpecialRestricted());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('updateSafetyDetails')]
@@ -121,11 +121,11 @@ final class LicenceEntityTest extends EntityTester
         );
 
         if ($expectedException == null) {
-            $this->assertEquals($safetyInsVehicles, $licence->getSafetyInsVehicles());
-            $this->assertEquals($safetyInsTrailers, $licence->getSafetyInsTrailers());
-            $this->assertEquals($tachographIns, $licence->getTachographIns());
-            $this->assertEquals($tachographInsName, $licence->getTachographInsName());
-            $this->assertEquals($safetyInsVaries, $licence->getSafetyInsVaries());
+            $this->assertSame($safetyInsVehicles, $licence->getSafetyInsVehicles());
+            $this->assertSame($safetyInsTrailers, $licence->getSafetyInsTrailers());
+            $this->assertSame($tachographIns, $licence->getTachographIns());
+            $this->assertSame($tachographInsName, $licence->getTachographInsName());
+            $this->assertSame($safetyInsVaries, $licence->getSafetyInsVaries());
         }
     }
 
@@ -157,7 +157,7 @@ final class LicenceEntityTest extends EntityTester
         $licence->setTotAuthVehicles(10);
         $licence->setLicenceVehicles($lvCollection);
 
-        $this->assertEquals(6, $licence->getRemainingSpaces());
+        $this->assertSame(6, $licence->getRemainingSpaces());
     }
 
     public function testGetActiveVehiclesCount(): void
@@ -186,7 +186,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = $this->instantiate(Entity::class);
         $licence->setLicenceVehicles($lvCollection);
 
-        $this->assertEquals(1, $licence->getActiveVehiclesCount());
+        $this->assertSame(1, $licence->getActiveVehiclesCount());
     }
 
     public function testGetActiveVehicles(): void
@@ -382,7 +382,7 @@ final class LicenceEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
         $sut->updateTotalCommunityLicences(10);
-        $this->assertEquals(10, $sut->getTotCommunityLicences());
+        $this->assertSame(10, $sut->getTotCommunityLicences());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('trafficAreaProvider')]
@@ -400,7 +400,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals($expected, $sut->getSerialNoPrefixFromTrafficArea());
+        $this->assertSame($expected, $sut->getSerialNoPrefixFromTrafficArea());
     }
 
     public static function trafficAreaProvider(): \Iterator
@@ -515,7 +515,7 @@ final class LicenceEntityTest extends EntityTester
         $licence->setGoodsOrPsv(new RefData(Entity::LICENCE_CATEGORY_GOODS_VEHICLE));
         $licence->setLicenceType(new RefData($licenceType));
 
-        $this->assertEquals($expectedResult, $licence->isValidSiGoods());
+        $this->assertSame($expectedResult, $licence->isValidSiGoods());
     }
 
     public static function dpValidSiGoods(): \Iterator
@@ -538,7 +538,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = $this->instantiate(Entity::class);
         $licence->setStatus(new RefData($status));
 
-        $this->assertEquals($expectedResult, $licence->isValid());
+        $this->assertSame($expectedResult, $licence->isValid());
     }
 
     public static function dpIsValid(): \Iterator
@@ -571,8 +571,8 @@ final class LicenceEntityTest extends EntityTester
         $licence->setStatus(new RefData($status));
         $licence->setGoodsOrPsv(new RefData($goodsOrPsv));
 
-        $this->assertEquals($expectedResult, $licence->isValidGoods());
-        $this->assertEquals($expectedResult, $licence->isEligibleForPermits()); //should call isValidGoods
+        $this->assertSame($expectedResult, $licence->isValidGoods());
+        $this->assertSame($expectedResult, $licence->isEligibleForPermits()); //should call isValidGoods
     }
 
     public static function dpIsValidGoods(): \Iterator
@@ -619,7 +619,7 @@ final class LicenceEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($totAuthHgvVehicles);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->getTotAuthHgvVehiclesZeroCoalesced()
         );
@@ -633,7 +633,7 @@ final class LicenceEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($totAuthLgvVehicles);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->getTotAuthLgvVehiclesZeroCoalesced()
         );
@@ -651,7 +651,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setVehicleType(new RefData($vehicleType));
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->canHaveLgv()
         );
@@ -671,7 +671,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setVehicleType(new RefData($vehicleType));
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->mustHaveLgv()
         );
@@ -691,7 +691,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setVehicleType(new RefData($vehicleType));
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->isLgv()
         );
@@ -711,7 +711,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setVehicleType(new RefData($vehicleType));
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->canHaveHgv()
         );
@@ -731,7 +731,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setVehicleType(new RefData($vehicleType));
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->canHaveOperatingCentre()
         );
@@ -751,7 +751,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setVehicleType(new RefData($vehicleType));
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->mustHaveOperatingCentre()
         );
@@ -771,7 +771,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setVehicleType(new RefData($vehicleType));
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->canHaveTrailer()
         );
@@ -875,7 +875,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->andReturn([]);
 
-        $this->assertEquals('None', $licence->getTradingName());
+        $this->assertSame('None', $licence->getTradingName());
     }
 
     public function testGetTradingNamesSorting(): void
@@ -903,7 +903,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->andReturn($tradingNames);
 
-        $this->assertEquals('Bar', $licence->getTradingName());
+        $this->assertSame('Bar', $licence->getTradingName());
     }
 
     public function testGetAllTradingNames(): void
@@ -931,7 +931,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->andReturn($tradingNames);
 
-        $this->assertEquals(['Bar', 'Foo', 'Baz'], $licence->getAllTradingNames());
+        $this->assertSame(['Bar', 'Foo', 'Baz'], $licence->getAllTradingNames());
     }
 
     public function testGetOpenComplaintsCount(): void
@@ -970,7 +970,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setCases($cases);
 
-        $this->assertEquals(1, $licence->getOpenComplaintsCount());
+        $this->assertSame(1, $licence->getOpenComplaintsCount());
     }
 
     public function testGetOpenCases(): void
@@ -991,7 +991,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setCases($cases);
 
-        $this->assertEquals([$case1], $licence->getOpenCases());
+        $this->assertSame([$case1], $licence->getOpenCases());
     }
 
     public function testGetOcForInspectionRequest(): void
@@ -1008,7 +1008,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals(['oc'], $mockLicence->getOcForInspectionRequest());
+        $this->assertSame(['oc'], $mockLicence->getOcForInspectionRequest());
     }
 
     public function testIsRestricted(): void
@@ -1156,8 +1156,8 @@ final class LicenceEntityTest extends EntityTester
         $this->assertSame($vehicleType, $licence->getVehicleType());
         $this->assertTrue($licence->getLgvDeclarationConfirmation());
         $this->assertSame($goodsOrPsv, $licence->getGoodsOrPsv());
-        $this->assertEquals(9, $licence->getTotAuthTrailers());
-        $this->assertEquals(12, $licence->getTotAuthVehicles());
+        $this->assertSame(9, $licence->getTotAuthTrailers());
+        $this->assertSame(12, $licence->getTotAuthVehicles());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('copyInformationFromApplicationIsCallable')]
@@ -1225,8 +1225,8 @@ final class LicenceEntityTest extends EntityTester
         $this->assertSame($vehicleType, $licence->getVehicleType());
         $this->assertTrue($licence->getLgvDeclarationConfirmation());
         $this->assertSame($goodsOrPsv, $licence->getGoodsOrPsv());
-        $this->assertEquals($totAuthTrailers, $licence->getTotAuthTrailers());
-        $this->assertEquals($totAuthVehicles, $licence->getTotAuthVehicles());
+        $this->assertSame($totAuthTrailers, $licence->getTotAuthTrailers());
+        $this->assertSame($totAuthVehicles, $licence->getTotAuthVehicles());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('copyInformationFromApplicationIsCallable')]
@@ -1268,8 +1268,8 @@ final class LicenceEntityTest extends EntityTester
         $this->assertSame($originalVehicleType, $licence->getVehicleType());
         $this->assertFalse($licence->getLgvDeclarationConfirmation());
         $this->assertSame($goodsOrPsv, $licence->getGoodsOrPsv());
-        $this->assertEquals($originalTotAuthTrailers, $licence->getTotAuthTrailers());
-        $this->assertEquals($originalTotAuthVehicles, $licence->getTotAuthVehicles());
+        $this->assertSame($originalTotAuthTrailers, $licence->getTotAuthTrailers());
+        $this->assertSame($originalTotAuthVehicles, $licence->getTotAuthVehicles());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('copyInformationFromApplicationIsCallable')]
@@ -1329,7 +1329,7 @@ final class LicenceEntityTest extends EntityTester
         $statusMock->expects('getId')->withNoArgs()
             ->andReturn($status);
 
-        $this->assertEquals($licence->canHaveVariation(), $expected);
+        $this->assertSame($licence->canHaveVariation(), $expected);
     }
 
     public static function dpCanHaveVariationProvider(): \Iterator
@@ -1364,7 +1364,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = $this->instantiate(Entity::class);
         $licence->setGoodsOrPsv($category);
 
-        $this->assertEquals($expected, $licence->getCategoryPrefix());
+        $this->assertSame($expected, $licence->getCategoryPrefix());
     }
 
     public static function categoryPrefixDp(): \Iterator
@@ -1384,7 +1384,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals(-1, $licence->getRemainingSpacesPsv());
+        $this->assertSame(-1, $licence->getRemainingSpacesPsv());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetAuthorisations')]
@@ -1403,7 +1403,7 @@ final class LicenceEntityTest extends EntityTester
         $licenceTypeRefdata = new RefData($licenceTypeId);
         $licence->setLicenceType($licenceTypeRefdata);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAuthorisations,
             $licence->getAuthorisations()
         );
@@ -1453,7 +1453,7 @@ final class LicenceEntityTest extends EntityTester
     {
         $licence = m::mock(Entity::class)->makePartial();
 
-        $this->assertEquals(
+        $this->assertSame(
             [],
             $licence->getAuthorisations()
         );
@@ -1490,7 +1490,7 @@ final class LicenceEntityTest extends EntityTester
         $entity = $this->instantiate(Entity::class);
         $entity->setLicNo(111);
 
-        $this->assertEquals(111, $entity->getContextValue());
+        $this->assertSame(111, $entity->getContextValue());
     }
 
     public function testGetVariations(): void
@@ -1504,7 +1504,7 @@ final class LicenceEntityTest extends EntityTester
         $app2->setId(2);
         $licence->setApplications(new ArrayCollection([$app1, $app2]));
 
-        $this->assertEquals(1, $licence->getVariations()[0]->getId());
+        $this->assertSame(1, $licence->getVariations()[0]->getId());
     }
 
     public function testGetNewApplications(): void
@@ -1518,7 +1518,7 @@ final class LicenceEntityTest extends EntityTester
         $app2->setId(2);
         $licence->setApplications(new ArrayCollection([$app1, $app2]));
 
-        $this->assertEquals(1, $licence->getNewApplications()[0]->getId());
+        $this->assertSame(1, $licence->getNewApplications()[0]->getId());
     }
 
     public function testIsRelatedToApplicationTrue(): void
@@ -1622,7 +1622,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setApplications($applications);
 
-        $this->assertEquals($expected, $licence->getOutstandingApplications($includeNotSubmitted)->contains($application));
+        $this->assertSame($expected, $licence->getOutstandingApplications($includeNotSubmitted)->contains($application));
     }
 
     public static function dpGetOutstandingOrganisations(): \Iterator
@@ -1671,7 +1671,7 @@ final class LicenceEntityTest extends EntityTester
         $applications = new ArrayCollection();
         $applications->add($application);
         $licence->setApplications($applications);
-        $this->assertEquals($firstApplicationId, $licence->getFirstApplicationId());
+        $this->assertSame($firstApplicationId, $licence->getFirstApplicationId());
     }
 
     public static function firstApplicationIdProvider(): \Iterator
@@ -1707,7 +1707,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->setApplications($applications);
 
-        $this->assertEquals(
+        $this->assertSame(
             [$appNotSubmitted, $appGranted, $appUnderConsideration, $appValid],
             $licence->getApplicationsByStatus(
                 [
@@ -1719,7 +1719,7 @@ final class LicenceEntityTest extends EntityTester
             )->getValues()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [$appGranted, $appValid],
             $licence->getApplicationsByStatus(
                 [
@@ -1729,7 +1729,7 @@ final class LicenceEntityTest extends EntityTester
             )->getValues()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [$appValid],
             $licence->getApplicationsByStatus(
                 [
@@ -1762,7 +1762,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals('B', $licence->getTrafficAreaForTaskAllocation());
+        $this->assertSame('B', $licence->getTrafficAreaForTaskAllocation());
     }
 
     public function testGetTrafficAreaForTaskAllocationGoodsMlh(): void
@@ -1785,7 +1785,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals('B', $licence->getTrafficAreaForTaskAllocation());
+        $this->assertSame('B', $licence->getTrafficAreaForTaskAllocation());
     }
 
     public function testGetTrafficAreaForTaskAllocationGoodsMlhLeadTcEmpty(): void
@@ -1814,7 +1814,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals('B', $licence->getTrafficAreaForTaskAllocation());
+        $this->assertSame('B', $licence->getTrafficAreaForTaskAllocation());
     }
 
     public function testIsGoodsApplication(): void
@@ -1930,13 +1930,13 @@ final class LicenceEntityTest extends EntityTester
         $licence = m::mock(Entity::class)->makePartial();
         $licence->shouldReceive('getBusRegs')->withNoArgs()->times(10)->andReturn($collection);
 
-        $this->assertEquals($busReg2, $licence->getLatestBusVariation('1234567'));
-        $this->assertEquals($busReg5, $licence->getLatestBusVariation('1234567', []));
-        $this->assertEquals(
+        $this->assertSame($busReg2, $licence->getLatestBusVariation('1234567'));
+        $this->assertSame($busReg5, $licence->getLatestBusVariation('1234567', []));
+        $this->assertSame(
             $busReg4,
             $licence->getLatestBusVariation('1234567', [BusRegEntity::STATUS_EXPIRED])
         );
-        $this->assertEquals(
+        $this->assertSame(
             $busReg3,
             $licence->getLatestBusVariation(
                 '1234567',
@@ -1946,7 +1946,7 @@ final class LicenceEntityTest extends EntityTester
                 ]
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             $busReg2,
             $licence->getLatestBusVariation(
                 '1234567',
@@ -1957,7 +1957,7 @@ final class LicenceEntityTest extends EntityTester
                 ]
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             $busReg1,
             $licence->getLatestBusVariation(
                 '1234567',
@@ -1970,10 +1970,10 @@ final class LicenceEntityTest extends EntityTester
             )
         );
 
-        $this->assertEquals($busReg6, $licence->getLatestBusVariation('123'));
-        $this->assertEquals($busReg7, $licence->getLatestBusVariation('123', []));
-        $this->assertEquals($busReg6, $licence->getLatestBusVariation('123', [BusRegEntity::STATUS_EXPIRED]));
-        $this->assertEquals($busReg7, $licence->getLatestBusVariation('123', [BusRegEntity::STATUS_REFUSED]));
+        $this->assertSame($busReg6, $licence->getLatestBusVariation('123'));
+        $this->assertSame($busReg7, $licence->getLatestBusVariation('123', []));
+        $this->assertSame($busReg6, $licence->getLatestBusVariation('123', [BusRegEntity::STATUS_EXPIRED]));
+        $this->assertSame($busReg7, $licence->getLatestBusVariation('123', [BusRegEntity::STATUS_REFUSED]));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('operatorLocationProvider')]
@@ -1985,7 +1985,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals($expected, $mockLicence->getOperatorLocation());
+        $this->assertSame($expected, $mockLicence->getOperatorLocation());
     }
 
     public static function operatorLocationProvider(): \Iterator
@@ -2012,8 +2012,8 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals('Goods', $mockLicence1->getOperatorType());
-        $this->assertEquals('PSV', $mockLicence2->getOperatorType());
+        $this->assertSame('Goods', $mockLicence1->getOperatorType());
+        $this->assertSame('PSV', $mockLicence2->getOperatorType());
     }
 
     /**
@@ -2221,7 +2221,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals(0, $licence->getOcPendingChanges());
+        $this->assertSame(0, $licence->getOcPendingChanges());
     }
 
     public function testGetOcPendingChanges(): void
@@ -2256,7 +2256,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals(3, $licence->getOcPendingChanges());
+        $this->assertSame(3, $licence->getOcPendingChanges());
     }
 
     public function testGetTmPendingChangesNoChanges(): void
@@ -2267,7 +2267,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals(0, $licence->getTmPendingChanges());
+        $this->assertSame(0, $licence->getTmPendingChanges());
     }
 
     public function testGetTmPendingChanges(): void
@@ -2290,7 +2290,7 @@ final class LicenceEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals(1, $licence->getTmPendingChanges());
+        $this->assertSame(1, $licence->getTmPendingChanges());
     }
 
     public function testGetGroupedConditionsUndertakings(): void
@@ -3100,7 +3100,7 @@ final class LicenceEntityTest extends EntityTester
         $statusMock->expects('getId')->withNoArgs()
             ->andReturn($status);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut->hasStatusRequiredForCommunityLicenceReprint()
         );
@@ -3115,7 +3115,7 @@ final class LicenceEntityTest extends EntityTester
         $statusMock->expects('getId')->withNoArgs()
             ->andReturn($status);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut->hasStatusRequiredForPostScoringEmail()
         );
@@ -3239,7 +3239,7 @@ final class LicenceEntityTest extends EntityTester
         $licence = $this->instantiate(Entity::class);
         $licence->setIrhpApplications($irhpApplications);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->hasUnderConsiderationOrAwaitingFeeApplicationForStock($irhpPermitStock)
         );
@@ -3280,7 +3280,7 @@ final class LicenceEntityTest extends EntityTester
             new ArrayCollection($irhpApplications)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->hasValidCertificateOfRoadworthinessApplications()
         );
@@ -3366,7 +3366,7 @@ final class LicenceEntityTest extends EntityTester
 
         $licence->setTotAuthLgvVehicles($totAuthLgvVehicles);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAuthProperties,
             $licence->getApplicableAuthProperties()
         );
@@ -3467,7 +3467,7 @@ final class LicenceEntityTest extends EntityTester
 
         $licence->setTotAuthLgvVehicles($totAuthLgvVehicles);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $licence->isVehicleTypeMixedWithLgv()
         );
@@ -3512,7 +3512,7 @@ final class LicenceEntityTest extends EntityTester
         $tmCd = m::mock(ContactDetails::class);
 
         $licence = $this->getLicenceWithContactDetails($correspondenceCd, $establishmentCd, $tmCd);
-        $this->assertEquals($correspondenceCd, $licence->getContactAddress());
+        $this->assertSame($correspondenceCd, $licence->getContactAddress());
     }
 
     /**
@@ -3524,7 +3524,7 @@ final class LicenceEntityTest extends EntityTester
         $tmCd = m::mock(ContactDetails::class);
 
         $licence = $this->getLicenceWithContactDetails(null, $establishmentCd, $tmCd);
-        $this->assertEquals($establishmentCd, $licence->getContactAddress());
+        $this->assertSame($establishmentCd, $licence->getContactAddress());
     }
 
     /**
@@ -3535,7 +3535,7 @@ final class LicenceEntityTest extends EntityTester
         $tmCd = m::mock(ContactDetails::class);
 
         $licence = $this->getLicenceWithContactDetails(null, null, $tmCd);
-        $this->assertEquals($tmCd, $licence->getContactAddress());
+        $this->assertSame($tmCd, $licence->getContactAddress());
     }
 
     /**

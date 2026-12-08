@@ -59,7 +59,7 @@ final class BusRegBrowseViewTest extends \PHPUnit\Framework\TestCase
     {
         foreach ($this->testData as $property => $value) {
             $getter = ($property === 'isShortNotice') ? $property : 'get' . ucfirst((string) $property);
-            $this->assertEquals($value, $this->entity->$getter());
+            $this->assertSame($value, $this->entity->$getter());
         }
     }
 }

@@ -55,7 +55,7 @@ final class TranslateableTextHandlerTest extends MockeryTestCase
             $translationHelper
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $translated,
             $sut->translate($translateableText)
         );

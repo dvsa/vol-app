@@ -33,7 +33,7 @@ final class ReadyToPrintRangeTypeTest extends QueryHandlerTestCase
             ->with($irhpPermitStockId)
             ->andReturn($irhpPermitRangeTypes);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['results' => $irhpPermitRangeTypes],
             $this->sut->handleQuery($query)
         );

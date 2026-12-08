@@ -39,7 +39,7 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($id);
 
-        $this->assertEquals($id, $this->sut->getId());
+        $this->assertSame($id, $this->sut->getId());
     }
 
     public function testFetchListOptionsFullAddress(): void
@@ -75,7 +75,7 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 
         $output = $this->sut->fetchListOptions($context, $useGroups);
 
-        $this->assertEquals([99 => 'a1, a2, a3, a4, anytown, pc'], $output);
+        $this->assertSame([99 => 'a1, a2, a3, a4, anytown, pc'], $output);
     }
 
     public function testFetchListOptionsPartialAddress(): void
@@ -113,6 +113,6 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 
         $output = $this->sut->fetchListOptions($context, $useGroups);
 
-        $this->assertEquals([99 => 'a1, anytown'], $output);
+        $this->assertSame([99 => 'a1, anytown'], $output);
     }
 }

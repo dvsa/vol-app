@@ -56,7 +56,7 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
 
         $result = $this->sut->handleQuery($query);
         $this->assertArrayHasKey('operatorAdminHasLoggedIn', $result);
-        $this->assertEquals($expectedOperatorAdminHasLoggedIn, $result['operatorAdminHasLoggedIn']);
+        $this->assertSame($expectedOperatorAdminHasLoggedIn, $result['operatorAdminHasLoggedIn']);
     }
 
     public static function dpHandleQuery_UsesLastLoggedInFromFromQueryIfProvided(): \Iterator
@@ -81,7 +81,7 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
 
         $result = $this->sut->handleQuery($query);
         $this->assertArrayHasKey('lastLoggedInFrom', $result);
-        $this->assertEquals($expectedLastLoggedInFrom, $result['lastLoggedInFrom']);
+        $this->assertSame($expectedLastLoggedInFrom, $result['lastLoggedInFrom']);
     }
 
     public function testHandleQuery_ResultContainsOrganisationIdFromQuery(): void
@@ -97,7 +97,7 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
 
         $result = $this->sut->handleQuery($query);
         $this->assertArrayHasKey('organisation', $result);
-        $this->assertEquals($organisationId, $result['organisation']);
+        $this->assertSame($organisationId, $result['organisation']);
     }
 
     public function testHandleQuery_ThrowsExceptionIfOrganisationIdNotProvided(): void

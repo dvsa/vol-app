@@ -43,6 +43,6 @@ final class GetSingleTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query)->serialize();
 
-        $this->assertEquals(['foo' => 'bar'], $result);
+        $this->assertSame(['foo' => 'bar'], $result);
     }
 }

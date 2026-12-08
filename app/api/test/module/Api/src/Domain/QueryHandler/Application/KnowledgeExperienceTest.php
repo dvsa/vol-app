@@ -114,7 +114,7 @@ final class KnowledgeExperienceTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($query)->serialize()
         );
@@ -188,7 +188,7 @@ final class KnowledgeExperienceTest extends QueryHandlerTestCase
             'documents' => null,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($query)->serialize()
         );

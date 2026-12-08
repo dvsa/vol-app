@@ -54,7 +54,7 @@ final class FileProcessorTest extends TestCase
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
         $sut->setSubDirPath($extraPath);
 
-        $this->assertEquals(
+        $this->assertSame(
             $xmlFilename,
             str_replace("\\", "/", $sut->fetchXmlFileNameFromDocumentStore($fileIdentifier))
         );

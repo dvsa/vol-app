@@ -48,7 +48,7 @@ final class VariationPsvOcTotalAuthReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetConfigFromData')]
     public function testGetConfigFromData(mixed $data, mixed $expected): void
     {
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function dpGetConfigFromData(): \Iterator

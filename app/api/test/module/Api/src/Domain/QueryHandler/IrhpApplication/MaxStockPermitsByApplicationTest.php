@@ -43,7 +43,7 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
         $queryHandler->expects('handleQuery')
             ->with(m::type(MaxStockPermitsQry::class))
             ->andReturnUsing(function ($query) use ($licenceId, $expectedResult) {
-                $this->assertEquals($licenceId, $query->getLicence());
+                $this->assertSame($licenceId, $query->getLicence());
 
                 return $expectedResult;
             });
@@ -62,6 +62,6 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
             ->andReturn($irhpApplication);
 
         $result = $this->sut->handleQuery(MaxStockPermitsByApplicationQry::create(['id' => $irhpApplicationId]));
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

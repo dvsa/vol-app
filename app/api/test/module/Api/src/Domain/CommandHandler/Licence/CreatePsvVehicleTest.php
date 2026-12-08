@@ -124,8 +124,8 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 function (Entity\Vehicle\Vehicle $vehicle) use (&$savedVehicle) {
                     $savedVehicle = $vehicle;
                     $vehicle->setId(123);
-                    $this->assertEquals('AA11AAA', $vehicle->getVrm());
-                    $this->assertEquals('Foo', $vehicle->getMakeModel());
+                    $this->assertSame('AA11AAA', $vehicle->getVrm());
+                    $this->assertSame('Foo', $vehicle->getMakeModel());
                 }
             );
 
@@ -163,7 +163,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoOtherVehicles(): void
@@ -203,8 +203,8 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 function (Entity\Vehicle\Vehicle $vehicle) use (&$savedVehicle) {
                     $savedVehicle = $vehicle;
                     $vehicle->setId(123);
-                    $this->assertEquals('AA11AAA', $vehicle->getVrm());
-                    $this->assertEquals('Foo', $vehicle->getMakeModel());
+                    $this->assertSame('AA11AAA', $vehicle->getVrm());
+                    $this->assertSame('Foo', $vehicle->getMakeModel());
                 }
             );
 
@@ -238,7 +238,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandVehicleExistsOnOtherLicence(): void
@@ -310,6 +310,6 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -45,7 +45,7 @@ final class IrhpPermitPrintTypeTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(null));
+        $this->assertSame($expected, $this->sut->fetchListOptions(null));
     }
 
     public static function dpTestFetchListOptions(): \Iterator

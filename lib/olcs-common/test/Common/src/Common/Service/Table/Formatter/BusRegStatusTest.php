@@ -66,7 +66,7 @@ final class BusRegStatusTest extends MockeryTestCase
             ->with($statusArray)
             ->andReturn($statusLabel);
 
-        $this->assertEquals($statusLabel, $this->sut->format($data, []));
+        $this->assertSame($statusLabel, $this->sut->format($data, []));
     }
 
     /**

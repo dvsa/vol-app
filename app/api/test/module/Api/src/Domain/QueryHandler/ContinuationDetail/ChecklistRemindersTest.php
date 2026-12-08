@@ -62,7 +62,7 @@ final class ChecklistRemindersTest extends QueryHandlerTestCase
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => [['unit_RepoResult', null, null]],
             'count' => 1,
         ], $actual);

@@ -59,7 +59,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testDelete(): void
@@ -70,7 +70,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testDeleteList(): void
@@ -81,7 +81,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testGet(): void
@@ -92,7 +92,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testGetList(): void
@@ -103,7 +103,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testHead(): void
@@ -114,7 +114,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testOptions(): void
@@ -125,7 +125,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testPatch(): void
@@ -136,7 +136,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testReplaceList(): void
@@ -147,7 +147,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testPatchList(): void
@@ -158,7 +158,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testUpdate(): void
@@ -169,7 +169,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testNotFoundAction(): void
@@ -180,6 +180,6 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Page Not Found', $response->getVariable('title'));
+        $this->assertSame('Page Not Found', $response->getVariable('title'));
     }
 }

@@ -104,7 +104,7 @@ final class AvailableBilateralTest extends QueryHandlerTestCase
 
         $query = AvailableBilateralQuery::create(['country' => $countryId]);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAugmentedStocks,
             $this->sut->handleQuery($query)
         );

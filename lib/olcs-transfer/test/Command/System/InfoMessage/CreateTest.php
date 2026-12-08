@@ -22,9 +22,9 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         ];
         $command = CreateCommand::create($data);
 
-        $this->assertEquals('unit_Desc', $command->getDescription());
-        $this->assertEquals($startDate, $command->getStartDate());
-        $this->assertEquals($endDate, $command->getEndDate());
-        $this->assertEquals('Y', $command->getIsInternal());
+        $this->assertSame('unit_Desc', $command->getDescription());
+        $this->assertSame($startDate, $command->getStartDate());
+        $this->assertSame($endDate, $command->getEndDate());
+        $this->assertSame('Y', $command->getIsInternal());
     }
 }

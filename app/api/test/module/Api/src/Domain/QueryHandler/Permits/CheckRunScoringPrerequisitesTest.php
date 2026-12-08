@@ -67,7 +67,7 @@ final class CheckRunScoringPrerequisitesTest extends QueryHandlerTestCase
             CheckRunScoringPrerequisitesQry::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => $expectedResult,
                 'message' => $expectedMessage

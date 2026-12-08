@@ -147,7 +147,7 @@ final class GrantBusRegTest extends AbstractCommandHandlerTestCase
 
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [
                 'bus' => self::BUS_REG_ID,
             ],

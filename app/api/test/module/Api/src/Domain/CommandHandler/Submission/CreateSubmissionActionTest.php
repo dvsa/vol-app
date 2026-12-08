@@ -87,18 +87,18 @@ final class CreateSubmissionActionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[Submission::class][$data['submission']],
             $savedSubmissionAction->getSubmission()
         );
-        $this->assertEquals($data['isDecision'], $savedSubmissionAction->getIsDecision());
+        $this->assertSame($data['isDecision'], $savedSubmissionAction->getIsDecision());
         $this->assertSame(
             [$this->refData['sub_st_rec_grant_as']],
             $savedSubmissionAction->getActionTypes()
         );
-        $this->assertEquals($data['comment'], $savedSubmissionAction->getComment());
+        $this->assertSame($data['comment'], $savedSubmissionAction->getComment());
         $this->assertSame(
             $this->references[Reason::class][$data['reasons'][0]],
             $savedSubmissionAction->getReasons()[0]

@@ -139,7 +139,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($this->setUpRadio());
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderRendersAFieldset')]
@@ -159,7 +159,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($element);
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderReturnsARenderedViewWithFieldsetElement')]
@@ -182,7 +182,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($element);
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderReturnsARenderedViewWithFieldsetElement')]
@@ -204,7 +204,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($element);
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderRendersARadio')]
@@ -224,7 +224,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($element);
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderRendersARadio')]
@@ -244,7 +244,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($element);
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderRendersARadio')]
@@ -260,8 +260,8 @@ final class FormRadioVerticalTest extends MockeryTestCase
         // Expect
         $this->renderer()->expects('render')->withArgs(function ($template, $vars) {
             $valueOption = $vars[static::VALUE_OPTIONS_VARIABLE_KEY][static::A_VALUE_OPTION_VALUE];
-            $this->assertEquals(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
-            $this->assertEquals(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
+            $this->assertSame(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
+            $this->assertSame(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
             return true;
         })->andReturn(static::RENDERED_TEMPLATE);
 
@@ -269,7 +269,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($element);
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderRendersARadio')]
@@ -285,8 +285,8 @@ final class FormRadioVerticalTest extends MockeryTestCase
         // Expect
         $this->renderer()->expects('render')->withArgs(function ($template, $vars) {
             $valueOption = $vars[static::VALUE_OPTIONS_VARIABLE_KEY][0];
-            $this->assertEquals(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
-            $this->assertEquals(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
+            $this->assertSame(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
+            $this->assertSame(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
             $this->assertSame(static::A_VALUE_OPTION_CONDITIONAL_CONTENT, $valueOption[static::CONDITIONAL_CONTENT_KEY]);
             return true;
         })->andReturn(static::RENDERED_TEMPLATE);
@@ -295,7 +295,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($element);
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderRendersARadio')]
@@ -316,8 +316,8 @@ final class FormRadioVerticalTest extends MockeryTestCase
         // Expect
         $this->renderer()->expects('render')->withArgs(function ($template, $vars) use ($conditionContentSibling) {
             $valueOption = $vars[static::VALUE_OPTIONS_VARIABLE_KEY][0];
-            $this->assertEquals(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
-            $this->assertEquals(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
+            $this->assertSame(static::A_VALUE_OPTION_VALUE, $valueOption[static::VALUE]);
+            $this->assertSame(static::A_VALUE_OPTION_LABEL, $valueOption[static::LABEL]);
             $this->assertSame($conditionContentSibling, $valueOption[static::CONDITIONAL_CONTENT_KEY]);
             return true;
         })->andReturn(static::RENDERED_TEMPLATE);
@@ -326,7 +326,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $result = $this->sut->render($fieldset);
 
         // Assert
-        $this->assertEquals(static::RENDERED_TEMPLATE, $result);
+        $this->assertSame(static::RENDERED_TEMPLATE, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderReturnsARenderedView')]
@@ -342,9 +342,9 @@ final class FormRadioVerticalTest extends MockeryTestCase
 
         // Assert
         $this->renderer()->expects('render')->withArgs(function ($template, $variables) {
-            $this->assertEquals(static::AN_ELEMENT_LABEL, $variables[static::LABEL] ?? null);
-            $this->assertEquals(static::AN_ELEMENT_LABEL_ATTRIBUTES, $variables[static::LABEL_ATTRIBUTES] ?? null);
-            $this->assertEquals(static::AN_ELEMENT_HINT, $variables[static::HINT] ?? null);
+            $this->assertSame(static::AN_ELEMENT_LABEL, $variables[static::LABEL] ?? null);
+            $this->assertSame(static::AN_ELEMENT_LABEL_ATTRIBUTES, $variables[static::LABEL_ATTRIBUTES] ?? null);
+            $this->assertSame(static::AN_ELEMENT_HINT, $variables[static::HINT] ?? null);
             return true;
         })->andReturn(self::RENDERED_TEMPLATE);
 

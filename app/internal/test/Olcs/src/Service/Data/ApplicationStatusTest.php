@@ -35,7 +35,7 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
     {
         $this->sut->setOrgId('unit_Org');
 
-        $this->assertEquals('unit_Org', $this->sut->getOrgId());
+        $this->assertSame('unit_Org', $this->sut->getOrgId());
     }
 
     public function testFetchListData(): void
@@ -48,7 +48,7 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $qry) {
-                    $this->assertEquals(self::ORG_ID, $qry->getOrganisation());
+                    $this->assertSame(self::ORG_ID, $qry->getOrganisation());
 
                     return $this->query;
                 }
@@ -62,8 +62,8 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
 
         $this->sut->setOrgId(self::ORG_ID);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData()); //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData()); //ensure data is cached
     }
 
     public function testFetchListDataWithException(): void

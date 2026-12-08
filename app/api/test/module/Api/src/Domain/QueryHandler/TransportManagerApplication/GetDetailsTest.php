@@ -108,6 +108,6 @@ final class GetDetailsTest extends QueryHandlerTestCase
             'disableSignatures' => 'disable gds verify signatures value',
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 }

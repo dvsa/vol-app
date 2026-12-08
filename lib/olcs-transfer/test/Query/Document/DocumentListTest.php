@@ -35,22 +35,22 @@ final class DocumentListTest extends MockeryTestCase
 
         $sut = DocumentList::create($data);
 
-        $this->assertEquals('unit_isExternal', $sut->getIsExternal());
-        $this->assertEquals('unit_category', $sut->getCategory());
-        $this->assertEquals('unit_documentSubCategory', $sut->getDocumentSubCategory());
-        $this->assertEquals('unit_showDocs', $sut->getShowDocs());
-        $this->assertEquals('unit_irfoOrganisation', $sut->getIrfoOrganisation());
-        $this->assertEquals('unit_transportManager', $sut->getTransportManager());
-        $this->assertEquals('unit_busReg', $sut->getBusReg());
-        $this->assertEquals('unit_case', $sut->getCase());
-        $this->assertEquals('unit_licence', $sut->getLicence());
-        $this->assertEquals('unit_application', $sut->getApplication());
-        $this->assertEquals('unit_irhpApplication', $sut->getIrhpApplication());
-        $this->assertEquals('unit_page', $sut->getPage());
-        $this->assertEquals('unit_limit', $sut->getLimit());
-        $this->assertEquals('unit_sort', $sut->getSort());
-        $this->assertEquals('unit_order', $sut->getOrder());
-        $this->assertEquals('foo', $sut->getFormat());
-        $this->assertEquals('Y', $sut->getOnlyUnlinked());
+        $this->assertSame('unit_isExternal', $sut->getIsExternal());
+        $this->assertSame('unit_category', $sut->getCategory());
+        $this->assertSame('unit_documentSubCategory', $sut->getDocumentSubCategory());
+        $this->assertSame('unit_showDocs', $sut->getShowDocs());
+        $this->assertSame('unit_irfoOrganisation', $sut->getIrfoOrganisation());
+        $this->assertSame('unit_transportManager', $sut->getTransportManager());
+        $this->assertSame('unit_busReg', $sut->getBusReg());
+        $this->assertSame('unit_case', $sut->getCase());
+        $this->assertSame('unit_licence', $sut->getLicence());
+        $this->assertSame('unit_application', $sut->getApplication());
+        $this->assertSame('unit_irhpApplication', $sut->getIrhpApplication());
+        $this->assertSame('unit_page', $sut->getPage());
+        $this->assertSame('unit_limit', $sut->getLimit());
+        $this->assertSame('unit_sort', $sut->getSort());
+        $this->assertSame('unit_order', $sut->getOrder());
+        $this->assertSame('foo', $sut->getFormat());
+        $this->assertSame('Y', $sut->getOnlyUnlinked());
     }
 }

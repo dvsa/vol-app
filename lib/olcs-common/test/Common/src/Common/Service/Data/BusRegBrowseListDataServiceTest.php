@@ -29,7 +29,7 @@ final class BusRegBrowseListDataServiceTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('BusRegBrowse' . ucfirst((string) $context), $result);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions($context));
+        $this->assertSame($expected, $this->sut->fetchListOptions($context));
     }
 
     /**
@@ -73,9 +73,9 @@ final class BusRegBrowseListDataServiceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['context'], $dto->getContext());
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                    $this->assertSame($params['context'], $dto->getContext());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     return $this->query;
                 }
             );
@@ -93,9 +93,9 @@ final class BusRegBrowseListDataServiceTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListData($context));
+        $this->assertSame($expected, $this->sut->fetchListData($context));
         // test caching as well
-        $this->assertEquals($expected, $this->sut->fetchListData($context));
+        $this->assertSame($expected, $this->sut->fetchListData($context));
     }
 
     /**

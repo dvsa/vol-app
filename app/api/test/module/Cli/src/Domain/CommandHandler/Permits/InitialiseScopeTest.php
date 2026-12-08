@@ -75,7 +75,7 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
         $this->sut->expects('handleQuery')
             ->with(m::type(DeviationDataQuery::class))
             ->andReturnUsing(function ($query) use ($deviationSourceValues, $deviationData) {
-                $this->assertEquals($deviationSourceValues, $query->getSourceValues());
+                $this->assertSame($deviationSourceValues, $query->getSourceValues());
                 return $deviationData;
             });
 
@@ -175,7 +175,7 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             '    - Randomised scores set: 2'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );
@@ -232,7 +232,7 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
         $this->sut->expects('handleQuery')
             ->with(m::type(DeviationDataQuery::class))
             ->andReturnUsing(function ($query) use ($deviationSourceValues, $deviationData) {
-                $this->assertEquals($deviationSourceValues, $query->getSourceValues());
+                $this->assertSame($deviationSourceValues, $query->getSourceValues());
                 return $deviationData;
             });
 
@@ -337,7 +337,7 @@ final class InitialiseScopeTest extends AbstractCommandHandlerTestCase
             '    - Randomised scores set: 2'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );

@@ -52,6 +52,6 @@ final class CommunityLicencesForActivationListTest extends QueryHandlerTestCase
             'count' =>  1
         ];
 
-        $this->assertEquals($result, $expected);
+        $this->assertSame($result, $expected);
     }
 }

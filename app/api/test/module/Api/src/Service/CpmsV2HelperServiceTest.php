@@ -110,7 +110,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->with('/api/gateway/' . $ref . '/complete', ApiService::SCOPE_CARD, $data)
             ->andReturn('EXPECTED');
 
-        $this->assertEquals('EXPECTED', $this->sut->handleResponse($ref, $data));
+        $this->assertSame('EXPECTED', $this->sut->handleResponse($ref, $data));
     }
 
     public function testHanldeResponseWithNi(): void
@@ -138,7 +138,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->with('/api/gateway/' . $ref . '/complete', ApiService::SCOPE_CARD, $data)
             ->andReturn('EXPECTED');
 
-        $this->assertEquals('EXPECTED', $this->sut->handleResponse($ref, $data, $mockFee));
+        $this->assertSame('EXPECTED', $this->sut->handleResponse($ref, $data, $mockFee));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetPaymentStatus')]
@@ -155,7 +155,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->andReturn($response)
             ->getMock();
 
-        $this->assertEquals($expect, $sut->getPaymentStatus($ref, 'fee'));
+        $this->assertSame($expect, $sut->getPaymentStatus($ref, 'fee'));
     }
 
     public static function dpTestGetPaymentStatus(): \Iterator
@@ -196,7 +196,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             'message' => 'Payment not found, code: 701'
         ];
 
-        $this->assertEquals($expected, $sut->getPaymentStatus($ref, 'fee'));
+        $this->assertSame($expected, $sut->getPaymentStatus($ref, 'fee'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('miscParamsProvider')]
@@ -1944,7 +1944,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $sut = m::mock(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)->makePartial();
 
-        $this->assertEquals('IR0000001', $sut->getReceiverReference($mockFee));
+        $this->assertSame('IR0000001', $sut->getReceiverReference($mockFee));
     }
 
     public function testGetReceiverReferenceBusFee(): void
@@ -1984,7 +1984,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $sut = m::mock(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)->makePartial();
 
-        $this->assertEquals('OB1234567B', $sut->getReceiverReference($mockFee));
+        $this->assertSame('OB1234567B', $sut->getReceiverReference($mockFee));
     }
 
     public function testGetReceiverReferenceLicenceFee(): void
@@ -2024,7 +2024,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $sut = m::mock(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)->makePartial();
 
-        $this->assertEquals('OB1234567', $sut->getReceiverReference($mockFee));
+        $this->assertSame('OB1234567', $sut->getReceiverReference($mockFee));
     }
 
     public function testGetReceiverReferenceOrgFee(): void
@@ -2064,7 +2064,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $sut = m::mock(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)->makePartial();
 
-        $this->assertEquals(99, $sut->getReceiverReference($mockFee));
+        $this->assertSame(99, $sut->getReceiverReference($mockFee));
     }
 
     public function testGetReceiverReferenceNoFee(): void
@@ -2122,7 +2122,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             'postcode' => null,
         ];
 
-        $this->assertEquals($sut->formatAddress($address), $expected);
+        $this->assertSame($sut->formatAddress($address), $expected);
     }
 
     public function testFormatAddressObject(): void
@@ -2145,7 +2145,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $address->setTown('city');
         $address->setPostcode(null);
 
-        $this->assertEquals($sut->formatAddress($address), $expected);
+        $this->assertSame($sut->formatAddress($address), $expected);
     }
 
     protected function mockSchemaIdChange(bool $isNi = false, int $times = 1): void

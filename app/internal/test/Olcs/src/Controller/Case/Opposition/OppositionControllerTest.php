@@ -145,6 +145,6 @@ final class OppositionControllerTest extends MockeryTestCase
 
         $this->sut->setPluginManager($mockPluginManager);
 
-        $this->assertEquals('redirectResponse', $this->sut->generateAction());
+        $this->assertSame('redirectResponse', $this->sut->generateAction());
     }
 }

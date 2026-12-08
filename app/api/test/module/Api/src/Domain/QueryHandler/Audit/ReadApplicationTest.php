@@ -60,6 +60,6 @@ final class ReadApplicationTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 }

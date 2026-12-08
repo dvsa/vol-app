@@ -42,7 +42,7 @@ final class AddressTest extends MockeryTestCase
 
         $this->assertCount(1, $objAsArray);
         $this->assertArrayHasKey('address_line1', $objAsArray[0]);
-        $this->assertEquals('bar', $objAsArray[0]['address_line1']);
+        $this->assertSame('bar', $objAsArray[0]['address_line1']);
     }
 
     public function testFetchByPostcodeWithoutResults(): void

@@ -23,11 +23,11 @@ class ApplicationOverviewTest extends \PHPUnit\Framework\TestCase
             'targetCompletionDate' => '2014-01-01',
         ];
         $overview = new ApplicationOverview($data);
-        $this->assertEquals($overview->applicationId, 1);
-        $this->assertEquals($overview->createdOn, '01 January 2014');
-        $this->assertEquals($overview->status, 'status');
-        $this->assertEquals($overview->receivedDate, '2014-01-01');
-        $this->assertEquals($overview->completionDate, '2014-01-01');
+        $this->assertSame($overview->applicationId, 1);
+        $this->assertSame($overview->createdOn, '01 January 2014');
+        $this->assertSame($overview->status, 'status');
+        $this->assertSame($overview->receivedDate, '2014-01-01');
+        $this->assertSame($overview->completionDate, '2014-01-01');
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('progressProvider')]
@@ -53,8 +53,8 @@ class ApplicationOverviewTest extends \PHPUnit\Framework\TestCase
         $overview = new ApplicationOverview($data, $sections);
 
         $variables = $overview->getVariables();
-        $this->assertEquals($expectedX, $variables['progressX']);
-        $this->assertEquals($expectedY, $variables['progressY']);
+        $this->assertSame($expectedX, $variables['progressX']);
+        $this->assertSame($expectedY, $variables['progressY']);
     }
 
     /**

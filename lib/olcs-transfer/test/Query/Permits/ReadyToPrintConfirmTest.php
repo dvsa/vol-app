@@ -18,8 +18,8 @@ final class ReadyToPrintConfirmTest extends \PHPUnit\Framework\TestCase
                 'ids' => [1, 2, 3],
             ]
         );
-        $this->assertEquals([1, 2, 3], $sut->getIds());
-        $this->assertEquals(
+        $this->assertSame([1, 2, 3], $sut->getIds());
+        $this->assertSame(
             ['ids' => [1, 2, 3]],
             $sut->getArrayCopy()
         );

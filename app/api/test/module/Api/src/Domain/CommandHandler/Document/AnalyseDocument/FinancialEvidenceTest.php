@@ -143,7 +143,7 @@ final class FinancialEvidenceTest extends TestCase
             $this->assertSame(self::APPLICATION_ID, $detail['application_id']);
             // assertEquals, not assertSame: a whole-number float round-trips through JSON as
             // an int (94600.0 -> 94600). Still a JSON number, so the contract holds.
-            $this->assertEquals(self::PROFILE, $detail['applicant_profile']);
+            $this->assertSame(self::PROFILE, $detail['applicant_profile']);
             $this->assertSame(
                 [
                     'vol_document_id' => $i === 0 ? 111 : 222,

@@ -58,6 +58,6 @@ final class LicenceTransportManagerAdapterTest extends MockeryTestCase
 
         $this->mockCommandSrv->shouldReceive('send')->with($commandContainer)->once()->andReturn($httpResponse);
 
-        $this->assertEquals($responseIsOk, $this->sut->delete([111, 222], 333));
+        $this->assertSame($responseIsOk, $this->sut->delete([111, 222], 333));
     }
 }

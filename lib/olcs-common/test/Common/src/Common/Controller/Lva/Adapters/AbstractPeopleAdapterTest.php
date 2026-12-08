@@ -68,7 +68,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
         $this->sut->loadPeopleData(AbstractController::LVA_LIC, self::LIC_ID);
 
-        $this->assertEquals('unit_EXPECT', $this->sut->hasInforceLicences());
+        $this->assertSame('unit_EXPECT', $this->sut->hasInforceLicences());
     }
 
     public function testIsExceptionalOrganisation(): void
@@ -82,7 +82,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
         $this->sut->loadPeopleData(AbstractController::LVA_LIC, self::LIC_ID);
 
-        $this->assertEquals('unit_EXPECT', $this->sut->isExceptionalOrganisation());
+        $this->assertSame('unit_EXPECT', $this->sut->isExceptionalOrganisation());
     }
 
     public function testIsSoleTrader(): void
@@ -96,7 +96,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
         $this->sut->loadPeopleData(AbstractController::LVA_LIC, self::LIC_ID);
 
-        $this->assertEquals('unit_EXPECT', $this->sut->isSoleTrader());
+        $this->assertSame('unit_EXPECT', $this->sut->isSoleTrader());
     }
 
     public function testIsPartnership(): void
@@ -184,7 +184,7 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
         $this->sut->expects('getOrganisationType')->withNoArgs()
             ->andReturn($type)
             ->getMock();
-        $this->assertEquals($expected, $this->sut->getAddLabelTextForOrganisation());
+        $this->assertSame($expected, $this->sut->getAddLabelTextForOrganisation());
     }
 
 

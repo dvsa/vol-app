@@ -31,8 +31,8 @@ final class CompanySubsidiaryEntityTest extends EntityTester
         $data = $entity->jsonSerialize();
 
         $this->assertSame($licence, $entity->getLicence());
-        $this->assertEquals('Foo', $data['name']);
-        $this->assertEquals('123456789', $data['companyNo']);
+        $this->assertSame('Foo', $data['name']);
+        $this->assertSame('123456789', $data['companyNo']);
         $this->assertNull($data['licence']);
     }
 

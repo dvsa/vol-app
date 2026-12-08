@@ -89,7 +89,7 @@ final class QueueProcessorTest extends MockeryTestCase
             ->andReturn('foo');
 
         // Assertions
-        $this->assertEquals('foo', $this->sut->processNextItem($includeTypes, $excludeTypes));
+        $this->assertSame('foo', $this->sut->processNextItem($includeTypes, $excludeTypes));
     }
 
     public function testProcessMessageHandlesException(): void
@@ -122,7 +122,7 @@ final class QueueProcessorTest extends MockeryTestCase
             ->andReturn('error message');
 
         // Assertions
-        $this->assertEquals('error message', $this->sut->processNextItem($includeTypes, $excludeTypes));
+        $this->assertSame('error message', $this->sut->processNextItem($includeTypes, $excludeTypes));
     }
 
     public function testProcessMessageHandlesOrmException(): void

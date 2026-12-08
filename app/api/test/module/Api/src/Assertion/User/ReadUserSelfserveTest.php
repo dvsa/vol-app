@@ -60,7 +60,7 @@ final class ReadUserSelfserveTest extends MockeryTestCase
         $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
         $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth, $user));
+        $this->assertSame($expected, $this->sut->assert($this->auth, $user));
     }
 
     public static function getAssertForOperatorDataProvider(): \Iterator

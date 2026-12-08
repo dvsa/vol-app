@@ -157,6 +157,6 @@ final class LetterTest extends AbstractCommandHandlerTestCase
             'Processing completed successfully',
         ];
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

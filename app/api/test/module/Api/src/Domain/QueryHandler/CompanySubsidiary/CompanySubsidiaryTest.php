@@ -56,6 +56,6 @@ final class CompanySubsidiaryTest extends QueryHandlerTestCase
             ->andReturn($expected);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

@@ -48,6 +48,6 @@ final class OtherLicenceTest extends QueryHandlerTestCase
             ->once();
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result->serialize(), ['id' => 111]);
+        $this->assertSame($result->serialize(), ['id' => 111]);
     }
 }

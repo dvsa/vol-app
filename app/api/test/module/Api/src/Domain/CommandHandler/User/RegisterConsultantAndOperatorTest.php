@@ -93,6 +93,6 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
         );
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(['User created successfully', 'User created successfully'], $result->getMessages());
+        $this->assertSame(['User created successfully', 'User created successfully'], $result->getMessages());
     }
 }

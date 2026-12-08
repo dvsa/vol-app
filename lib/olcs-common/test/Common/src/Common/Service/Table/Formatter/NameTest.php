@@ -49,7 +49,7 @@ final class NameTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new Name(new DataHelperService())->format($data, []));
+        $this->assertSame($expected, new Name(new DataHelperService())->format($data, []));
     }
 
     /**
@@ -86,7 +86,7 @@ final class NameTest extends MockeryTestCase
                 'familyName' => 'Smith',
             ]
         ];
-        $this->assertEquals('John Smith', new Name(new DataHelperService())->format($data, ['name' => 'foo']));
+        $this->assertSame('John Smith', new Name(new DataHelperService())->format($data, ['name' => 'foo']));
     }
 
     public function testEscapedName(): void
@@ -97,7 +97,7 @@ final class NameTest extends MockeryTestCase
                 'familyName' => 'Smith',
             ]
         ];
-        $this->assertEquals('John&quot; Smith', new Name(new DataHelperService())->format($data, ['name' => 'foo']));
+        $this->assertSame('John&quot; Smith', new Name(new DataHelperService())->format($data, ['name' => 'foo']));
     }
 
     public function testFormatDeepNestedData(): void
@@ -115,6 +115,6 @@ final class NameTest extends MockeryTestCase
             ->with($data, 'foo->name')
             ->andReturn($data['foo']['name']);
 
-        $this->assertEquals('John Smith', $this->sut->format($data, ['name' => 'foo->name']));
+        $this->assertSame('John Smith', $this->sut->format($data, ['name' => 'foo->name']));
     }
 }

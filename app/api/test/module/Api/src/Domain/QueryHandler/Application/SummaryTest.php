@@ -1148,8 +1148,8 @@ final class SummaryTest extends QueryHandlerTestCase
         $this->assertTrue($resultArray['wasAutoGranted']);
         $this->assertArrayHasKey('autoGrantChanges', $resultArray);
         $this->assertIsArray($resultArray['autoGrantChanges']);
-        $this->assertEquals(5, $resultArray['autoGrantChanges']['vehicleReduction']);
-        $this->assertEquals(10, $resultArray['autoGrantChanges']['newTotal']);
+        $this->assertSame(5, $resultArray['autoGrantChanges']['vehicleReduction']);
+        $this->assertSame(10, $resultArray['autoGrantChanges']['newTotal']);
         $this->assertCount(2, $resultArray['autoGrantChanges']['messages']);
     }
 

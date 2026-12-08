@@ -100,7 +100,7 @@ final class FeePerPermitTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public static function dpTestHandleQuerySupportedPermitType(): \Iterator

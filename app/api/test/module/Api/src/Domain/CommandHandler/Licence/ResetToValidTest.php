@@ -67,11 +67,11 @@ final class ResetToValidTest extends AbstractCommandHandlerTestCase
             ->with(m::type(Licence::class))
             ->andReturnUsing(
                 function (Licence $licence) {
-                    $this->assertEquals($this->refData['lsts_valid'], $licence->getStatus());
-                    $this->assertEquals(null, $licence->getCurtailedDate());
-                    $this->assertEquals(null, $licence->getSuspendedDate());
-                    $this->assertEquals(null, $licence->getRevokedDate());
-                    $this->assertEquals(null, $licence->getCnsDate());
+                    $this->assertSame($this->refData['lsts_valid'], $licence->getStatus());
+                    $this->assertSame(null, $licence->getCurtailedDate());
+                    $this->assertSame(null, $licence->getSuspendedDate());
+                    $this->assertSame(null, $licence->getRevokedDate());
+                    $this->assertSame(null, $licence->getCnsDate());
                 }
             );
 
@@ -90,7 +90,7 @@ final class ResetToValidTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result->toArray(),
             [
                 'id' => [],

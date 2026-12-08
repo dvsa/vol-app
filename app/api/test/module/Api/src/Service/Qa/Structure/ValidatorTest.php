@@ -41,7 +41,7 @@ final class ValidatorTest extends MockeryTestCase
             'params' => $this->params
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->validator->getRepresentation()
         );
@@ -73,7 +73,7 @@ final class ValidatorTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->validator->getRepresentation()
         );

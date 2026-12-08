@@ -171,18 +171,18 @@ final class GenerateSlaTargetDateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['SLA Target Dates successfully saved'], $result->getMessages());
+        $this->assertSame(['SLA Target Dates successfully saved'], $result->getMessages());
 
-        $this->assertEquals(2, $entity->getSlaTargetDates()->count());
+        $this->assertSame(2, $entity->getSlaTargetDates()->count());
 
         $std1 = $entity->getSlaTargetDates()->get($sla1->getId());
-        $this->assertEquals($sla1, $std1->getSla());
-        $this->assertEquals($v1, $std1->getAgreedDate());
-        $this->assertEquals($v1Sla, $std1->getTargetDate());
+        $this->assertSame($sla1, $std1->getSla());
+        $this->assertSame($v1, $std1->getAgreedDate());
+        $this->assertSame($v1Sla, $std1->getTargetDate());
 
         $std2 = $entity->getSlaTargetDates()->get($sla2->getId());
-        $this->assertEquals($sla2, $std2->getSla());
-        $this->assertEquals($v2, $std2->getAgreedDate());
-        $this->assertEquals($v2Sla, $std2->getTargetDate());
+        $this->assertSame($sla2, $std2->getSla());
+        $this->assertSame($v2, $std2->getAgreedDate());
+        $this->assertSame($v2Sla, $std2->getTargetDate());
     }
 }

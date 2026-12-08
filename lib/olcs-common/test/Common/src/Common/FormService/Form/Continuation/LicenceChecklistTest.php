@@ -306,7 +306,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                 'users'
             ]
         ];
-        $this->assertEquals($form, $this->sut->getForm($data));
+        $this->assertSame($form, $this->sut->getForm($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpAlterOperatingCentresSection')]
@@ -327,12 +327,12 @@ final class LicenceChecklistTest extends MockeryTestCase
         $sut = m::mock(LicenceChecklist::class)->makePartial();
         $sut->alterOperatingCentresSection($form, $vehicleTypeId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $updatedLabel,
             $operatingCentresCheckbox->getLabel()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $updatedNotCheckedMessage,
             $operatingCentresCheckbox->getOption('not_checked_message')
         );

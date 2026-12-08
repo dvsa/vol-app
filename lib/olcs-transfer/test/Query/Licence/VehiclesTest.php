@@ -197,6 +197,6 @@ final class VehiclesTest extends TestCase
         $dto->exchangeArray([]);
         $sut = $this->createDtoContainer($dto);
         $sut->isValid();
-        $this->assertEquals(true, $sut->getInputFilter()->get('includeActive')->getValue());
+        $this->assertSame(true, $sut->getInputFilter()->get('includeActive')->getValue());
     }
 }

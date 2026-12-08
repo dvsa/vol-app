@@ -29,7 +29,7 @@ final class EmissionsStandardCriteriaTest extends MockeryTestCase
 
         $emissionsStandardCriteria = new EmissionsStandardCriteria($criteriaEmissionsCategoryId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $emissionsStandardCriteria->matches($irhpPermitRange)
         );

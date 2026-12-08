@@ -54,6 +54,6 @@ final class PsvLicenceSurrenderListTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['result' => [1 => 2], 'count' => 1], $result);
+        $this->assertSame(['result' => [1 => 2], 'count' => 1], $result);
     }
 }

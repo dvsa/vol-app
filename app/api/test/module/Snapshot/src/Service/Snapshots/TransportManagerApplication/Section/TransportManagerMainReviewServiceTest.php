@@ -55,7 +55,7 @@ final class TransportManagerMainReviewServiceTest extends MockeryTestCase
                 fn($string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfig($tma));
+        $this->assertSame($expected, $this->sut->getConfig($tma));
     }
 
     public static function provider(): array

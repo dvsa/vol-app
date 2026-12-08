@@ -48,7 +48,7 @@ final class NamedAnswerFetcherTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $this->namedAnswerFetcher->fetch($this->applicationStepEntity, $postData, $elementName)
         );

@@ -52,7 +52,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
     {
         $form = m::mock(\Laminas\Form\Form::class);
 
-        $this->assertEquals([], $this->sut->getDataFromForm($form));
+        $this->assertSame([], $this->sut->getDataFromForm($form));
     }
 
     public function testCreateVariation(): void
@@ -77,8 +77,8 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
                 function (CommandInterface $command) use ($commandContainer) {
                     $data = $command->getArrayCopy();
 
-                    $this->assertEquals(123, $data['id']);
-                    $this->assertEquals('bar', $data['licenceType']);
+                    $this->assertSame(123, $data['id']);
+                    $this->assertSame('bar', $data['licenceType']);
 
                     return $commandContainer;
                 }
@@ -89,7 +89,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
             ->once()
             ->andReturn($response);
 
-        $this->assertEquals(111, $this->sut->createVariation($licenceId, $data));
+        $this->assertSame(111, $this->sut->createVariation($licenceId, $data));
     }
 
     public function testGetForm(): void

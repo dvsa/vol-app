@@ -229,7 +229,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     public function indexActionWhenGettingReturnsViewModelWithTheCorrectTemplate(ViewModel $viewModel): void
     {
         // Assert
-        $this->assertEquals(static::ADD_VEHICLES_VIEW_TEMPLATE, $viewModel->getTemplate());
+        $this->assertSame(static::ADD_VEHICLES_VIEW_TEMPLATE, $viewModel->getTemplate());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionWhenGettingReturnsViewModel')]
@@ -247,7 +247,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction($request, $this->routeMatch());
 
         // Assert
-        $this->assertEquals(static::URL_TO_APPLICATION_OVERVIEW_PAGE, $result->getVariable(static::BACK_URL_VARIABLE));
+        $this->assertSame(static::URL_TO_APPLICATION_OVERVIEW_PAGE, $result->getVariable(static::BACK_URL_VARIABLE));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionWhenGettingReturnsViewModel')]
@@ -304,7 +304,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $form->isValid();
 
         // Assert
-        $this->assertEquals(static::FORM_DATA_FROM_INPUT_WITH_AN_INVALID_RADIO_OPTION, $form->getData());
+        $this->assertSame(static::FORM_DATA_FROM_INPUT_WITH_AN_INVALID_RADIO_OPTION, $form->getData());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionWhenGettingReturnsViewModelWithForm')]
@@ -1210,10 +1210,10 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     {
         $this->assertInstanceOf(UpdateVehicles::class, $command);
         assert($command instanceof UpdateVehicles);
-        $this->assertEquals(static::APPLICATION_ID, $command->getId());
-        $this->assertEquals(static::HAS_NOT_ENTERED_REGISTRATION, $command->getHasEnteredReg());
-        $this->assertEquals(static::IS_PARTIAL_UPDATE, $command->getPartial());
-        $this->assertEquals(static::APPLICATION_VERSION, $command->getVersion());
+        $this->assertSame(static::APPLICATION_ID, $command->getId());
+        $this->assertSame(static::HAS_NOT_ENTERED_REGISTRATION, $command->getHasEnteredReg());
+        $this->assertSame(static::IS_PARTIAL_UPDATE, $command->getPartial());
+        $this->assertSame(static::APPLICATION_VERSION, $command->getVersion());
         return true;
     }
 
@@ -1224,10 +1224,10 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     {
         $this->assertInstanceOf(UpdateVehicles::class, $command);
         assert($command instanceof UpdateVehicles);
-        $this->assertEquals(static::APPLICATION_ID, $command->getId());
-        $this->assertEquals(static::HAS_ENTERED_REGISTRATION, $command->getHasEnteredReg());
-        $this->assertEquals(static::IS_PARTIAL_UPDATE, $command->getPartial());
-        $this->assertEquals(static::APPLICATION_VERSION, $command->getVersion());
+        $this->assertSame(static::APPLICATION_ID, $command->getId());
+        $this->assertSame(static::HAS_ENTERED_REGISTRATION, $command->getHasEnteredReg());
+        $this->assertSame(static::IS_PARTIAL_UPDATE, $command->getPartial());
+        $this->assertSame(static::APPLICATION_VERSION, $command->getVersion());
         return true;
     }
 

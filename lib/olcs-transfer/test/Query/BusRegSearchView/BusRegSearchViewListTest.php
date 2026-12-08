@@ -21,8 +21,8 @@ final class BusRegSearchViewListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals(9999, $sut->getOrganisationId());
-        $this->assertEquals(8888, $sut->getLicId());
-        $this->assertEquals('unit_BusRegStatus', $sut->getBusRegStatus());
+        $this->assertSame(9999, $sut->getOrganisationId());
+        $this->assertSame(8888, $sut->getLicId());
+        $this->assertSame('unit_BusRegStatus', $sut->getBusRegStatus());
     }
 }

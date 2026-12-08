@@ -114,9 +114,9 @@ final class ForCpWithCountriesProviderTest extends MockeryTestCase
             $this->applicationCountryIds
         );
 
-        $this->assertEquals($this->range1, $result);
+        $this->assertSame($this->range1, $result);
 
-        $this->assertEquals([], $this->result->getMessages());
+        $this->assertSame([], $this->result->getMessages());
     }
 
     public function testOneMatchingRange(): void
@@ -134,13 +134,13 @@ final class ForCpWithCountriesProviderTest extends MockeryTestCase
             $this->applicationCountryIds
         );
 
-        $this->assertEquals($this->range2, $result);
+        $this->assertSame($this->range2, $result);
 
         $expectedMessages = [
             '    - range 45 with countries IT, RU has the most matching countries'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->result->getMessages()
         );
@@ -166,8 +166,8 @@ final class ForCpWithCountriesProviderTest extends MockeryTestCase
             $this->applicationCountryIds
         );
 
-        $this->assertEquals($this->range3, $result);
+        $this->assertSame($this->range3, $result);
 
-        $this->assertEquals([], $this->result->getMessages());
+        $this->assertSame([], $this->result->getMessages());
     }
 }

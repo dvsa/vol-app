@@ -42,7 +42,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
     public function testGetSetType(): void
     {
         $this->sut->setType('application');
-        $this->assertEquals('application', $this->sut->getType());
+        $this->assertSame('application', $this->sut->getType());
     }
 
     /**
@@ -52,7 +52,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
     public function testGetSetIdentifier(): void
     {
         $this->sut->setIdentifier(1);
-        $this->assertEquals(1, $this->sut->getIdentifier());
+        $this->assertSame(1, $this->sut->getIdentifier());
     }
 
     /**
@@ -64,7 +64,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
     {
         $this->sut->setData('OperatingCentres', $data);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -116,8 +116,8 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results, $this->sut->fetchListData());
-        $this->assertEquals($results, $this->sut->fetchListData());  //ensure data is cached
+        $this->assertSame($results, $this->sut->fetchListData());
+        $this->assertSame($results, $this->sut->fetchListData());  //ensure data is cached
     }
 
     public function testFetchLicenceDataWithError(): void

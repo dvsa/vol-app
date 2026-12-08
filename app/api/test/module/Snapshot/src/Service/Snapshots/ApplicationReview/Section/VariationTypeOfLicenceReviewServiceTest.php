@@ -63,7 +63,7 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
             ->with('variation-application-type-of-licence-freetext')
             ->andReturn('translated-text-%s-%s');
 
-        $this->assertEquals(['freetext' => 'translated-text-bar-foo'], $this->sut->getConfigFromData($data));
+        $this->assertSame(['freetext' => 'translated-text-bar-foo'], $this->sut->getConfigFromData($data));
     }
 
     public static function dpGetConfigFromData(): \Iterator
@@ -140,7 +140,7 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedConfigFromData,
             $this->sut->getConfigFromData($data)
         );

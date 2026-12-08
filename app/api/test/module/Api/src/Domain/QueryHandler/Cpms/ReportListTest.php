@@ -80,6 +80,6 @@ final class ReportListTest extends QueryHandlerTestCase
             'count' => 2,
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

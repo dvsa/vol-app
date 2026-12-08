@@ -93,7 +93,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
             ->shouldAllowMockingMethod('getRequest')->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
             ->shouldReceive('currentUser')->withNoArgs()->once()->andReturn($mockUser);
 
-        $this->assertEquals($expect, $this->sut->traitMapTaskFilters($extra));
+        $this->assertSame($expect, $this->sut->traitMapTaskFilters($extra));
     }
 
     public static function dpTestMapTaskFilters(): \Iterator
@@ -197,7 +197,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
             ->with('task_action', $expected, ['query' => $query])
             ->andReturn('REDIR');
 
-        $this->assertEquals(
+        $this->assertSame(
             'REDIR',
             $this->sut->traitProcessTasksActions($type)
         );

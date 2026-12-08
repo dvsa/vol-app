@@ -67,7 +67,7 @@ final class UpdateUserLastLoginAtTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 
     private function getMockIdentity(): m\MockInterface

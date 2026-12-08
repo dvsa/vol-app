@@ -57,7 +57,7 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
     {
         $this->sut->expects('isExceptionalOrganisation')->withNoArgs()->andReturn($isExceptionalOrg);
 
-        $this->assertEquals($expect, $this->sut->canModify());
+        $this->assertSame($expect, $this->sut->canModify());
     }
 
     /**
@@ -171,8 +171,8 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
             ->once()
             ->andReturnUsing(
                 function (TransferCmd\Application\CreatePeople $cmd) {
-                    $this->assertEquals(self::APP_ID, $cmd->getId());
-                    $this->assertEquals('unit_familyName', $cmd->getFamilyName());
+                    $this->assertSame(self::APP_ID, $cmd->getId());
+                    $this->assertSame('unit_familyName', $cmd->getFamilyName());
 
                     return $this->mockResp;
                 }
@@ -192,9 +192,9 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
             ->once()
             ->andReturnUsing(
                 function (TransferCmd\Application\UpdatePeople $cmd) {
-                    $this->assertEquals(self::APP_ID, $cmd->getId());
-                    $this->assertEquals('unit_familyName', $cmd->getFamilyName());
-                    $this->assertEquals(8001, $cmd->getPerson());
+                    $this->assertSame(self::APP_ID, $cmd->getId());
+                    $this->assertSame('unit_familyName', $cmd->getFamilyName());
+                    $this->assertSame(8001, $cmd->getPerson());
 
                     return $this->mockResp;
                 }
@@ -215,7 +215,7 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
             ->once()
             ->andReturnUsing(
                 function (TransferCmd\Application\DeletePeople $cmd) {
-                    $this->assertEquals(['unit_personIds'], $cmd->getPersonIds());
+                    $this->assertSame(['unit_personIds'], $cmd->getPersonIds());
 
                     return $this->mockResp;
                 }

@@ -77,7 +77,7 @@ final class ConversationTest extends TestCase
             ->withArgs(
                 function ($licence) {
                     $this->assertInstanceOf(Licence::class, $licence);
-                    $this->assertEquals(7, $licence->getId());
+                    $this->assertSame(7, $licence->getId());
                     return true;
                 },
             )->andReturn($mockQuery);

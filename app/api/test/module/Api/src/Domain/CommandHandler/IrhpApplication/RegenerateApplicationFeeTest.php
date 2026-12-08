@@ -149,8 +149,8 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($irhpApplicationId, $result->getId('irhpApplication'));
-        $this->assertEquals(
+        $this->assertSame($irhpApplicationId, $result->getId('irhpApplication'));
+        $this->assertSame(
             ['Refreshed Application fee list'],
             $result->getMessages()
         );

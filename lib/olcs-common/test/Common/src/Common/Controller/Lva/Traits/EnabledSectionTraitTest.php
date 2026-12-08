@@ -62,7 +62,7 @@ final class EnabledSectionTraitTest extends MockeryTestCase
 
         $result = $this->sut->setEnabledAndCompleteFlagOnSections($sections, $completions);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

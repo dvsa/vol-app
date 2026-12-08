@@ -236,7 +236,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction($request, $routeMatch);
 
         // Assert
-        $this->assertEquals($expectedUrl, $result->getVariables()['exportCurrentAndRemovedCsvAction']);
+        $this->assertSame($expectedUrl, $result->getVariables()['exportCurrentAndRemovedCsvAction']);
     }
 
     #[Test]
@@ -258,7 +258,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction($request, $routeMatch);
 
         // Assert
-        $this->assertEquals($expectedUrl, $result->getVariables()['exportCurrentAndRemovedCsvAction']);
+        $this->assertSame($expectedUrl, $result->getVariables()['exportCurrentAndRemovedCsvAction']);
     }
 
     #[Test]
@@ -356,7 +356,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $title = $result->getVariable('removedVehicleTableTitle');
 
         // Assert
-        $this->assertEquals($expectedTitle, $title);
+        $this->assertSame($expectedTitle, $title);
     }
 
     #[Depends('indexActionRespondsInHtmlFormatWhenHtmlFormatIsProvided')]
@@ -449,7 +449,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
 
         // Assert
         $this->urlHelperMock->shouldHaveReceived('fromRoute')->withArgs(static::ROUTE_CONFIGURATION_FOR_LICENCE_WITH_REMOVED_VEHICLES_SHOWING_AND_FOCUSED);
-        $this->assertEquals(static::A_URL, $result->getVariable('toggleRemovedAction'));
+        $this->assertSame(static::A_URL, $result->getVariable('toggleRemovedAction'));
     }
 
     #[Depends('indexActionIsCallable')]
@@ -472,7 +472,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
 
         // Assert
         $this->urlHelperMock->shouldHaveReceived('fromRoute')->withArgs(static::ROUTE_CONFIGURATION_FOR_LICENCE_WITHOUT_REMOVED_VEHICLES_SHOWING);
-        $this->assertEquals(static::A_URL, $result->getVariable('toggleRemovedAction'));
+        $this->assertSame(static::A_URL, $result->getVariable('toggleRemovedAction'));
     }
 
     /**
@@ -571,7 +571,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         // Assert
         $variables = (array) $result->getVariables();
         $this->assertArrayHasKey($expectedKey, $variables, sprintf('Expected result variables to have a key "%s"', $expectedKey));
-        $this->assertEquals($expectedTitle, $variables[$expectedKey], sprintf('Expected result variable "%s" to have a value of "%s"', $expectedKey, $expectedTitle));
+        $this->assertSame($expectedTitle, $variables[$expectedKey], sprintf('Expected result variable "%s" to have a value of "%s"', $expectedKey, $expectedTitle));
     }
 
     #[DataProvider('buttonTranslationKeyTypes')]

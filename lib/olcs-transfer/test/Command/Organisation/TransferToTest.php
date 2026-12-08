@@ -21,8 +21,8 @@ final class TransferToTest extends \PHPUnit\Framework\TestCase
 
         $command = TransferTo::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(222, $command->getReceivingOrganisation());
-        $this->assertEquals([1, 2, 3], $command->getLicenceIds());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(222, $command->getReceivingOrganisation());
+        $this->assertSame([1, 2, 3], $command->getLicenceIds());
     }
 }

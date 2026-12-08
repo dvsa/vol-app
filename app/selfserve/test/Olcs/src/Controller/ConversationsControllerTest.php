@@ -215,7 +215,7 @@ final class ConversationsControllerTest extends TestCase
 
         $view = $this->sut->viewAction();
         $this->assertInstanceOf(ViewModel::class, $view);
-        $this->assertEquals($table, $view->getVariable('table'));
+        $this->assertSame($table, $view->getVariable('table'));
     }
 
     public function testAdd(): void

@@ -68,7 +68,7 @@ final class SearchControllerTest extends TestCase
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $view);
-        $this->assertEquals('search/index', $view->getTemplate());
+        $this->assertSame('search/index', $view->getTemplate());
     }
 
     public function testIndexActionRedirectsWhenNotAuthorizedForVehicleExternal(): void
@@ -96,6 +96,6 @@ final class SearchControllerTest extends TestCase
 
         $result = $this->sut->indexAction();
 
-        $this->assertEquals('redirectResponse', $result);
+        $this->assertSame('redirectResponse', $result);
     }
 }

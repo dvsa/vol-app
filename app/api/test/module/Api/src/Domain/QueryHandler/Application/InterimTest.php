@@ -62,10 +62,10 @@ final class InterimTest extends QueryHandlerTestCase
 
         $data = $result->serialize();
 
-        $this->assertEquals($isInterimRequested, $data['isInterimRequested']);
-        $this->assertEquals($isInterimInforce, $data['isInterimInforce']);
-        $this->assertEquals($canSetStatus, $data['canSetStatus']);
-        $this->assertEquals($canUpdatedInterim, $data['canUpdateInterim']);
+        $this->assertSame($isInterimRequested, $data['isInterimRequested']);
+        $this->assertSame($isInterimInforce, $data['isInterimInforce']);
+        $this->assertSame($canSetStatus, $data['canSetStatus']);
+        $this->assertSame($canUpdatedInterim, $data['canUpdateInterim']);
     }
 
     public function testHandleQueryBundleKeepsOperatingCentresAddedOrUpdatedAndVehiclesNotRemovedWhenTheListsAreLoaded(): void

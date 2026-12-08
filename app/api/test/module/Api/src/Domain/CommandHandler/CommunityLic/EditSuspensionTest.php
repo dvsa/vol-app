@@ -93,7 +93,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($result->getMessages(), ['The community licence has been suspended']);
+        $this->assertSame($result->getMessages(), ['The community licence has been suspended']);
     }
 
     protected function mockUpdateSuspensionAndReasons(mixed $command, mixed $mockCommunityLicence, mixed $startDate): void
@@ -164,7 +164,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($result->getMessages(), ['The community licence suspension details have been updated']);
+        $this->assertSame($result->getMessages(), ['The community licence suspension details have been updated']);
     }
 
     public function testHandleCommandSuspendedNotToday(): void
@@ -197,7 +197,7 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($result->getMessages(), ['The community licence suspension details have been updated']);
+        $this->assertSame($result->getMessages(), ['The community licence suspension details have been updated']);
     }
 
     public function testHandleCommandSuspendedToday(): void
@@ -257,6 +257,6 @@ final class EditSuspensionTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($result->getMessages(), ['The community licence has been restored to active']);
+        $this->assertSame($result->getMessages(), ['The community licence has been restored to active']);
     }
 }

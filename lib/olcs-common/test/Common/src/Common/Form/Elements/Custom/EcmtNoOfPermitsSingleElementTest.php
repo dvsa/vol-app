@@ -100,7 +100,7 @@ final class EcmtNoOfPermitsSingleElementTest extends MockeryTestCase
 
         $this->assertInstanceOf(EcmtNoOfPermitsElement::class, $ecmtNoOfPermitsSingleElement);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $ecmtNoOfPermitsSingleElement->getInputSpecification()
         );

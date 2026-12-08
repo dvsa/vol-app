@@ -195,18 +195,18 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
             ->once()
             ->andReturnUsing(function ($view) use ($params) {
                 $this->assertInstanceOf(ViewModel::class, $view);
-                $this->assertEquals('pages/auto-grant-success', $view->getTemplate());
+                $this->assertSame('pages/auto-grant-success', $view->getTemplate());
 
                 $variables = $view->getVariables();
                 $this->assertArrayHasKey('changes', $variables);
                 $this->assertCount(2, $variables['changes']);
-                $this->assertEquals($params['autoGrantChanges']['messages'], $variables['changes']);
+                $this->assertSame($params['autoGrantChanges']['messages'], $variables['changes']);
 
                 return 'RENDERED';
             });
 
         $result = $sut->renderSummary($params);
 
-        $this->assertEquals('RENDERED', $result);
+        $this->assertSame('RENDERED', $result);
     }
 }

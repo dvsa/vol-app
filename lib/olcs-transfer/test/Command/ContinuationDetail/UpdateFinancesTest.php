@@ -28,15 +28,15 @@ final class UpdateFinancesTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateFinances::create($data);
 
-        $this->assertEquals(1, $command->getId());
-        $this->assertEquals(2, $command->getVersion());
-        $this->assertEquals($data['averageBalanceAmount'], $command->getAverageBalanceAmount());
-        $this->assertEquals($data['hasOverdraft'], $command->getHasOverdraft());
-        $this->assertEquals($data['overdraftAmount'], $command->getOverdraftAmount());
-        $this->assertEquals($data['hasOtherFinances'], $command->getHasOtherFinances());
-        $this->assertEquals($data['otherFinancesAmount'], $command->getOtherFinancesAmount());
-        $this->assertEquals($data['otherFinancesDetails'], $command->getOtherFinancesDetails());
-        $this->assertEquals($data['hasFactoring'], $command->getHasFactoring());
-        $this->assertEquals($data['factoringAmount'], $command->getFactoringAmount());
+        $this->assertSame(1, $command->getId());
+        $this->assertSame(2, $command->getVersion());
+        $this->assertSame($data['averageBalanceAmount'], $command->getAverageBalanceAmount());
+        $this->assertSame($data['hasOverdraft'], $command->getHasOverdraft());
+        $this->assertSame($data['overdraftAmount'], $command->getOverdraftAmount());
+        $this->assertSame($data['hasOtherFinances'], $command->getHasOtherFinances());
+        $this->assertSame($data['otherFinancesAmount'], $command->getOtherFinancesAmount());
+        $this->assertSame($data['otherFinancesDetails'], $command->getOtherFinancesDetails());
+        $this->assertSame($data['hasFactoring'], $command->getHasFactoring());
+        $this->assertSame($data['factoringAmount'], $command->getFactoringAmount());
     }
 }

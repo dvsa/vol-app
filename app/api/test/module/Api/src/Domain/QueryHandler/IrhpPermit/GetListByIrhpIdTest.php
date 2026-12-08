@@ -180,7 +180,7 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQueryWithEmptyList')]
@@ -248,7 +248,7 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public static function dpHandleQueryWithEmptyList(): \Iterator
@@ -363,6 +363,6 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

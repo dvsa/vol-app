@@ -15,6 +15,6 @@ final class TerminateTest extends \PHPUnit\Framework\TestCase
     {
         $data = [ 'id' => 222 ];
         $command = Terminate::create($data);
-        $this->assertEquals(222, $command->getId());
+        $this->assertSame(222, $command->getId());
     }
 }

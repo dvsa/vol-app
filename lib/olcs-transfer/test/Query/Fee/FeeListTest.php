@@ -30,28 +30,28 @@ final class FeeListTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(11, $query->getApplication());
-        $this->assertEquals(12, $query->getLicence());
-        $this->assertEquals(13, $query->getTask());
-        $this->assertEquals(14, $query->getBusReg());
-        $this->assertEquals(15, $query->getIrfoGvPermit());
-        $this->assertEquals(1, $query->getIsMiscellaneous());
-        $this->assertEquals('current', $query->getStatus());
-        $this->assertEquals([1, 2, 3], $query->getIds());
+        $this->assertSame(11, $query->getApplication());
+        $this->assertSame(12, $query->getLicence());
+        $this->assertSame(13, $query->getTask());
+        $this->assertSame(14, $query->getBusReg());
+        $this->assertSame(15, $query->getIrfoGvPermit());
+        $this->assertSame(1, $query->getIsMiscellaneous());
+        $this->assertSame('current', $query->getStatus());
+        $this->assertSame([1, 2, 3], $query->getIds());
 
-        $this->assertEquals(1, $query->getPage());
-        $this->assertEquals(10, $query->getLimit());
-        $this->assertEquals('id', $query->getSort());
-        $this->assertEquals('ASC', $query->getOrder());
+        $this->assertSame(1, $query->getPage());
+        $this->assertSame(10, $query->getLimit());
+        $this->assertSame('id', $query->getSort());
+        $this->assertSame('ASC', $query->getOrder());
 
         $query->setPage(2);
         $query->setLimit(25);
         $query->setSort('invoicedDate');
         $query->setOrder('DESC');
 
-        $this->assertEquals(2, $query->getPage());
-        $this->assertEquals(25, $query->getLimit());
-        $this->assertEquals('invoicedDate', $query->getSort());
-        $this->assertEquals('DESC', $query->getOrder());
+        $this->assertSame(2, $query->getPage());
+        $this->assertSame(25, $query->getLimit());
+        $this->assertSame('invoicedDate', $query->getSort());
+        $this->assertSame('DESC', $query->getOrder());
     }
 }

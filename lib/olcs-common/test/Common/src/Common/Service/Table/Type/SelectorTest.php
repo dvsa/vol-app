@@ -44,7 +44,7 @@ final class SelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="table[id]" value="7" id="table[id][7]" />',
             $response
         );
@@ -73,7 +73,7 @@ final class SelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="table[id]" value="7" disabled="disabled" id="table[id][7]" />',
             $response
         );
@@ -93,7 +93,7 @@ final class SelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" id="[id][7]" />',
             $response
         );
@@ -118,7 +118,7 @@ final class SelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="blap" id="[id][7]" />',
             $response
         );
@@ -146,7 +146,7 @@ final class SelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="blap" id="[id][7]" />',
             $response
         );
@@ -177,7 +177,7 @@ final class SelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="" id="[id][7]" />',
             $response
         );
@@ -199,7 +199,7 @@ final class SelectorTest extends MockeryTestCase
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" id="[id][7]" />',
             $response
         );
@@ -222,7 +222,7 @@ final class SelectorTest extends MockeryTestCase
             ->andReturn($fieldset)
             ->once();
 
-        $this->assertEquals($expected, $this->sut->render($row, $column));
+        $this->assertSame($expected, $this->sut->render($row, $column));
     }
 
     /**

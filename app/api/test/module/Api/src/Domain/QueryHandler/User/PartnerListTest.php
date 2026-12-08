@@ -53,7 +53,7 @@ final class PartnerListTest extends QueryHandlerTestCase
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals([['foo'], ['bar']], $result['result']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame([['foo'], ['bar']], $result['result']);
     }
 }

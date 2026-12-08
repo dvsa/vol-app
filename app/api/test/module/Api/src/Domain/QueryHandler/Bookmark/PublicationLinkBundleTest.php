@@ -46,6 +46,6 @@ final class PublicationLinkBundleTest extends QueryHandlerTestCase
             ->with(111)
             ->andReturn([$entity]);
 
-        $this->assertEquals(['Results' => [['id' => 111]]], $this->sut->handleQuery($query));
+        $this->assertSame(['Results' => [['id' => 111]]], $this->sut->handleQuery($query));
     }
 }

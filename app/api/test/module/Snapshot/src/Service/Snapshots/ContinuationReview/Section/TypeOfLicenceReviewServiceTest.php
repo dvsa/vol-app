@@ -75,7 +75,7 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($gbContinuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($gbContinuationDetail));
     }
 
     public function testGetConfigFromDataNi(): void
@@ -113,6 +113,6 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($niContinuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($niContinuationDetail));
     }
 }

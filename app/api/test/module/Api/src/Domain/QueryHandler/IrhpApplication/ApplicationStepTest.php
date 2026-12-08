@@ -59,7 +59,7 @@ final class ApplicationStepTest extends QueryHandlerTestCase
         $selfservePage->expects('getRepresentation')->withNoArgs()
             ->andReturn($selfservePageRepresentation);
 
-        $this->assertEquals(
+        $this->assertSame(
             $selfservePageRepresentation,
             $this->sut->handleQuery($query)
         );

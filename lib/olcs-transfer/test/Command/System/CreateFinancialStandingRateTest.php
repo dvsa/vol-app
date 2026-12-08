@@ -24,11 +24,11 @@ final class CreateFinancialStandingRateTest extends \PHPUnit\Framework\TestCase
 
         $command = Sut::create($data);
 
-        $this->assertEquals('lcat_gv', $command->getGoodsOrPsv());
-        $this->assertEquals('ltyp_sn', $command->getLicenceType());
-        $this->assertEquals('fin_sta_veh_typ_lgv', $command->getVehicleType());
-        $this->assertEquals('1234.56', $command->getFirstVehicleRate());
-        $this->assertEquals('345.67', $command->getAdditionalVehicleRate());
-        $this->assertEquals('2015-06-18', $command->getEffectiveFrom());
+        $this->assertSame('lcat_gv', $command->getGoodsOrPsv());
+        $this->assertSame('ltyp_sn', $command->getLicenceType());
+        $this->assertSame('fin_sta_veh_typ_lgv', $command->getVehicleType());
+        $this->assertSame('1234.56', $command->getFirstVehicleRate());
+        $this->assertSame('345.67', $command->getAdditionalVehicleRate());
+        $this->assertSame('2015-06-18', $command->getEffectiveFrom());
     }
 }

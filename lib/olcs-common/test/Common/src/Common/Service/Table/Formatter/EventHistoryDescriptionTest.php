@@ -76,7 +76,7 @@ final class EventHistoryDescriptionTest extends MockeryTestCase
             )
             ->once();
 
-        $this->assertEquals($expectedOutput, $this->sut->format($data, []));
+        $this->assertSame($expectedOutput, $this->sut->format($data, []));
     }
 
     /**

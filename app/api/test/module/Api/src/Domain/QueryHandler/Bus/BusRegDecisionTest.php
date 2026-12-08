@@ -45,6 +45,6 @@ final class BusRegDecisionTest extends QueryHandlerTestCase
         /** @var Result $result */
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['foo', 'decision' => ['bar'], 'isGrantable' => true], $result->serialize());
+        $this->assertSame(['foo', 'decision' => ['bar'], 'isGrantable' => true], $result->serialize());
     }
 }

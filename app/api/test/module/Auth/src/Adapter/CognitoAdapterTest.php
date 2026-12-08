@@ -65,7 +65,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         // Assert
-        $this->assertEquals(Result::SUCCESS, $result->getCode());
+        $this->assertSame(Result::SUCCESS, $result->getCode());
         $this->assertArrayHasKey('Token', $result->getIdentity());
         $this->assertArrayHasKey('AccessToken', $result->getIdentity());
         $this->assertArrayHasKey('IdToken', $result->getIdentity());
@@ -87,7 +87,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         // Assert
-        $this->assertEquals(Result::FAILURE, $result->getCode());
+        $this->assertSame(Result::FAILURE, $result->getCode());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('authenticateCognitoIdentityProviderExceptionDataProvider')]
@@ -113,7 +113,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         // Assert
-        $this->assertEquals($expectedResultCode, $result->getCode());
+        $this->assertSame($expectedResultCode, $result->getCode());
     }
 
     public static function authenticateCognitoIdentityProviderExceptionDataProvider(): \Iterator
@@ -155,7 +155,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         // Assert
-        $this->assertEquals(CognitoAdapter::SUCCESS_WITH_CHALLENGE, $result->getCode());
+        $this->assertSame(CognitoAdapter::SUCCESS_WITH_CHALLENGE, $result->getCode());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -501,15 +501,15 @@ final class CognitoAdapterTest extends MockeryTestCase
         $identity = $result->getIdentity();
 
         // Assert
-        $this->assertEquals(Result::SUCCESS, $result->getCode());
+        $this->assertSame(Result::SUCCESS, $result->getCode());
         $this->assertArrayHasKey('Token', $identity);
         $this->assertInstanceOf(AccessTokenInterface::class, $identity['Token']);
         $this->assertArrayHasKey('AccessToken', $identity);
-        $this->assertEquals('newAccessToken', $identity['AccessToken']);
+        $this->assertSame('newAccessToken', $identity['AccessToken']);
         $this->assertArrayHasKey('IdToken', $identity);
-        $this->assertEquals('newIdToken', $identity['IdToken']);
+        $this->assertSame('newIdToken', $identity['IdToken']);
         $this->assertArrayHasKey('RefreshToken', $identity);
-        $this->assertEquals('newRefreshToken', $identity['RefreshToken']);
+        $this->assertSame('newRefreshToken', $identity['RefreshToken']);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -530,7 +530,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->refreshToken('refreshToken', 'username');
 
         // Assert
-        $this->assertEquals(CognitoAdapter::SUCCESS_WITH_CHALLENGE, $result->getCode());
+        $this->assertSame(CognitoAdapter::SUCCESS_WITH_CHALLENGE, $result->getCode());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('refreshTokenExceptionDataProvider')]
@@ -547,7 +547,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->refreshToken('refreshToken', 'username');
 
         // Assert
-        $this->assertEquals(Result::FAILURE, $result->getCode());
+        $this->assertSame(Result::FAILURE, $result->getCode());
     }
 
     public static function refreshTokenExceptionDataProvider(): \Iterator
@@ -579,7 +579,7 @@ final class CognitoAdapterTest extends MockeryTestCase
 
         // Assert
         $this->assertInstanceOf(ResourceOwnerInterface::class, $result);
-        $this->assertEquals($id, $result->getId());
+        $this->assertSame($id, $result->getId());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -768,8 +768,8 @@ final class CognitoAdapterTest extends MockeryTestCase
         $deleteUserResult = $sut->deleteUser($identifier);
 
         $this->assertInstanceOf(DeleteUserResult::class, $deleteUserResult);
-        $this->assertEquals($expectedCode, $deleteUserResult->getCode());
-        $this->assertEquals($expectedMessage, $deleteUserResult->getMessage());
+        $this->assertSame($expectedCode, $deleteUserResult->getCode());
+        $this->assertSame($expectedMessage, $deleteUserResult->getMessage());
     }
 
     public static function dpDeleteException(): \Iterator

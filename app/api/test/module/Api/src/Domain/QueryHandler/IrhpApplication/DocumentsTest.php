@@ -73,7 +73,7 @@ final class DocumentsTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($irhpApplication);
 
-        $this->assertEquals(
+        $this->assertSame(
             $bundledDocuments,
             $this->sut->handleQuery($query)
         );

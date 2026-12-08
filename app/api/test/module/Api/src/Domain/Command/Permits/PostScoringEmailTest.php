@@ -19,8 +19,8 @@ final class PostScoringEmailTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('document123XYZ', $sut->getDocumentIdentifier());
-        $this->assertEquals([
+        $this->assertSame('document123XYZ', $sut->getDocumentIdentifier());
+        $this->assertSame([
             'documentIdentifier' => 'document123XYZ',
         ], $sut->getArrayCopy());
     }

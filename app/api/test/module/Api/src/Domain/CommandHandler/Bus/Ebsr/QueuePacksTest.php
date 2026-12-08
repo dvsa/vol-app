@@ -117,7 +117,7 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals('2 packs were queued for upload', $result->getMessages()[0]);
+        $this->assertSame('2 packs were queued for upload', $result->getMessages()[0]);
     }
 
     /**

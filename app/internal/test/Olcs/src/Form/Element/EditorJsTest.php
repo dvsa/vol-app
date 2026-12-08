@@ -47,7 +47,7 @@ final class EditorJsTest extends MockeryTestCase
 
         $this->sut->setValue($validJson);
 
-        $this->assertEquals($validJson, $this->sut->getValue());
+        $this->assertSame($validJson, $this->sut->getValue());
     }
 
     public function testSetValueWithHtml(): void
@@ -62,7 +62,7 @@ final class EditorJsTest extends MockeryTestCase
 
         $this->sut->setValue($html);
 
-        $this->assertEquals($expectedJson, $this->sut->getValue());
+        $this->assertSame($expectedJson, $this->sut->getValue());
     }
 
     public function testSetValueWithNull(): void
@@ -75,7 +75,7 @@ final class EditorJsTest extends MockeryTestCase
     public function testIsValidEditorJsJson(mixed $input, mixed $expected): void
     {
         $result = $this->sut->isValidEditorJsJson($input);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public static function isValidEditorJsJsonProvider(): \Iterator

@@ -47,7 +47,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getMessages());
+        $this->assertSame($expected, $this->sut->getMessages());
     }
 
     public static function validateTotalAuthTrailersProvider(): \Iterator
@@ -170,7 +170,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTotalAuthTrailers($entity, UpdateOperatingCentres::create($data), $totals);
 
-        $this->assertEquals($expected, $this->sut->getMessages());
+        $this->assertSame($expected, $this->sut->getMessages());
     }
 
     public static function validatePsvProvider(): \Iterator
@@ -207,7 +207,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validatePsv($entity, UpdateOperatingCentres::create($data));
 
-        $this->assertEquals($expected, $this->sut->getMessages());
+        $this->assertSame($expected, $this->sut->getMessages());
     }
 
     public function testValidateEnforcementAreaValid(): void
@@ -229,7 +229,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateEnforcementArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateEnforcementArea(): void
@@ -252,7 +252,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
 
         $messages = ['enforcementArea' => [['ERR_OC_EA_EMPTY' => 'ERR_OC_EA_EMPTY']]];
 
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

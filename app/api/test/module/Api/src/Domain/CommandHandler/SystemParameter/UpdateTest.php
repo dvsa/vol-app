@@ -52,7 +52,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 'SystemParameter \'NAME\' updated'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('Foo', $systemParameter->getParamValue());
     }

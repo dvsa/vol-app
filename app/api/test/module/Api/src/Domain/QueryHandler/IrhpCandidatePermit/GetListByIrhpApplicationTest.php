@@ -80,7 +80,7 @@ final class GetListByIrhpApplicationTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestHandleQuery')]
@@ -147,7 +147,7 @@ final class GetListByIrhpApplicationTest extends QueryHandlerTestCase
             );
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public static function dpTestHandleQuery(): \Iterator

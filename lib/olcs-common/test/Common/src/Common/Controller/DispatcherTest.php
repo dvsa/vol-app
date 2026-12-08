@@ -47,7 +47,7 @@ final class DispatcherTest extends MockeryTestCase
         $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($this->routeMatch);
         $this->routeMatch->expects('getParam')->with('action')->andReturn('index');
 
-        $this->assertEquals('return value', $this->dispatcher->callAction());
+        $this->assertSame('return value', $this->dispatcher->callAction());
     }
 
     public function testCallActionNotCallable(): void
@@ -64,7 +64,7 @@ final class DispatcherTest extends MockeryTestCase
         $notFoundModel->expects('__invoke')->with($this->response)->andReturn($viewModel);
         $this->pluginManager->expects('get')->with('createHttpNotFoundModel', null)->andReturn($notFoundModel);
 
-        $this->assertEquals($viewModel, $this->dispatcher->callAction());
+        $this->assertSame($viewModel, $this->dispatcher->callAction());
     }
 
     public function testCallActionWithNoAction(): void
@@ -81,6 +81,6 @@ final class DispatcherTest extends MockeryTestCase
         $notFoundModel->expects('__invoke')->with($this->response)->andReturn($viewModel);
         $this->pluginManager->expects('get')->with('createHttpNotFoundModel', null)->andReturn($notFoundModel);
 
-        $this->assertEquals($viewModel, $this->dispatcher->callAction());
+        $this->assertSame($viewModel, $this->dispatcher->callAction());
     }
 }

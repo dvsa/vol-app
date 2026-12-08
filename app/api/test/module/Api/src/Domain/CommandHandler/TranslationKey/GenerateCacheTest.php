@@ -62,6 +62,6 @@ final class GenerateCacheTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create([]);
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

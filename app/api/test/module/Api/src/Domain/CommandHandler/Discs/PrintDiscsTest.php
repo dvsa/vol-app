@@ -121,7 +121,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
             'id' => ['document' => 12],
             'messages' => ['Discs printed']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**

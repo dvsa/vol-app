@@ -70,7 +70,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setFeeTransactions($createFeeTransactions());
 
-        $this->assertEquals($expected, $this->sut->hasOutstandingPayment());
+        $this->assertSame($expected, $this->sut->hasOutstandingPayment());
     }
 
     public static function outstandingPaymentProvider(): \Iterator
@@ -382,7 +382,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->getDefermentPeriod());
+        $this->assertSame($expected, $this->sut->getDefermentPeriod());
     }
 
     public static function defermentPeriodProvider(): \Iterator
@@ -432,7 +432,7 @@ final class FeeEntityTest extends EntityTester
         $feeStatus->setId($status);
         $this->sut->setFeeStatus($feeStatus);
 
-        $this->assertEquals($expected, $this->sut->allowEdit());
+        $this->assertSame($expected, $this->sut->allowEdit());
     }
 
     public static function allowEditProvider(): \Iterator
@@ -492,13 +492,13 @@ final class FeeEntityTest extends EntityTester
         $this->sut->getFeeTransactions()->add($ft3);
         $this->sut->getFeeTransactions()->add($ft4);
 
-        $this->assertEquals($paymentMethod, $this->sut->getPaymentMethod());
-        $this->assertEquals('bob', $this->sut->getProcessedBy());
-        $this->assertEquals('payer', $this->sut->getPayer());
-        $this->assertEquals('12345', $this->sut->getSlipNo());
-        $this->assertEquals('23456', $this->sut->getChequePoNumber());
-        $this->assertEquals('waive reason', $this->sut->getWaiveReason());
-        $this->assertEquals('OLCS-1234', $this->sut->getLatestPaymentRef());
+        $this->assertSame($paymentMethod, $this->sut->getPaymentMethod());
+        $this->assertSame('bob', $this->sut->getProcessedBy());
+        $this->assertSame('payer', $this->sut->getPayer());
+        $this->assertSame('12345', $this->sut->getSlipNo());
+        $this->assertSame('23456', $this->sut->getChequePoNumber());
+        $this->assertSame('waive reason', $this->sut->getWaiveReason());
+        $this->assertSame('OLCS-1234', $this->sut->getLatestPaymentRef());
     }
 
     public function testGetProcessedByNullNoTransaction(): void
@@ -551,7 +551,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeTransactions(new ArrayCollection($feeTransactions));
 
-        $this->assertEquals($expected, $this->sut->getOutstandingWaiveTransaction());
+        $this->assertSame($expected, $this->sut->getOutstandingWaiveTransaction());
     }
 
     public static function outstandingWaiveTransactionProvider(): array
@@ -598,7 +598,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setGrossAmount($feeAmount);
         $this->sut->setFeeTransactions($feeTransactions);
-        $this->assertEquals($expected, $this->sut->getOutstandingAmount());
+        $this->assertSame($expected, $this->sut->getOutstandingAmount());
     }
 
     public static function outstandingAmountProvider(): \Iterator
@@ -669,7 +669,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setGrossAmount($feeAmount);
         $this->sut->setFeeTransactions($feeTransactions);
-        $this->assertEquals($expected, $this->sut->isPartPaid());
+        $this->assertSame($expected, $this->sut->isPartPaid());
     }
 
     public static function partPaidProvider(): \Iterator
@@ -763,7 +763,7 @@ final class FeeEntityTest extends EntityTester
             ->withNoArgs()->once()->andReturn('unit_isAccrualBeforeInvoiceDatePermitted')
             ->getMock();
 
-        $this->assertEquals([
+        $this->assertSame([
             'outstanding' => 'unit_Outstanding',
             'receiptNo' => 'unit_receiptNo',
             'amount' => 'unit_Amount',
@@ -796,7 +796,7 @@ final class FeeEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals($sut->isExpiredForLicence(), $expected);
+        $this->assertSame($sut->isExpiredForLicence(), $expected);
     }
 
     public static function providerExpiredForLicence(): \Iterator
@@ -873,7 +873,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setLicence($createLicence());
         $this->sut->setIrfoGvPermit($createIrfoGvPermit());
-        $this->assertEquals($expected, $this->sut->getCustomerNameForInvoice());
+        $this->assertSame($expected, $this->sut->getCustomerNameForInvoice());
     }
 
     public static function getCustomerNameProvider(): \Iterator
@@ -913,7 +913,7 @@ final class FeeEntityTest extends EntityTester
         $this->sut->setIrfoPsvAuth($createIrfoPsvAuth());
 
         $actual = $this->sut->getCustomerAddressForInvoice();
-        $this->assertEquals($expected, ($actual ? $actual->toArray() : $actual));
+        $this->assertSame($expected, ($actual ? $actual->toArray() : $actual));
     }
 
     public function testGetCustomerAddressForInvoiceEmpty(): void
@@ -1016,7 +1016,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setFeeStatus(new RefData($status));
 
-        $this->assertEquals($expected, $this->sut->isPaid());
+        $this->assertSame($expected, $this->sut->isPaid());
     }
 
     public static function isPaidProvider(): \Iterator
@@ -1036,7 +1036,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setFeeStatus(new RefData($status));
 
-        $this->assertEquals($expected, $this->sut->isOutstanding());
+        $this->assertSame($expected, $this->sut->isOutstanding());
     }
 
     public static function isOutstandingProvider(): \Iterator
@@ -1056,7 +1056,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setFeeStatus(new RefData($status));
 
-        $this->assertEquals($expected, $this->sut->isCancelled());
+        $this->assertSame($expected, $this->sut->isCancelled());
     }
 
     public static function isCancelledProvider(): \Iterator
@@ -1084,7 +1084,7 @@ final class FeeEntityTest extends EntityTester
         $this->sut->setFeeTransactions(new ArrayCollection($createFeeTransactions()));
         $this->sut->setGrossAmount($feeAmount);
 
-        $this->assertEquals($expected, $this->sut->isFullyOutstanding());
+        $this->assertSame($expected, $this->sut->isFullyOutstanding());
     }
 
     public static function isFullyOutstandingProvider(): array
@@ -1128,7 +1128,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->isBalancingFee());
+        $this->assertSame($expected, $this->sut->isBalancingFee());
     }
 
     public static function isBalancingFeeProvider(): \Iterator
@@ -1168,7 +1168,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->isNewApplicationFee());
+        $this->assertSame($expected, $this->sut->isNewApplicationFee());
     }
 
     public static function isNewApplicationFeeProvider(): \Iterator
@@ -1208,7 +1208,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->isVariationFee());
+        $this->assertSame($expected, $this->sut->isVariationFee());
     }
 
     public static function isVariationFeeProvider(): \Iterator
@@ -1248,7 +1248,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->isGrantFee());
+        $this->assertSame($expected, $this->sut->isGrantFee());
     }
 
     public static function isGrantFeeProvider(): \Iterator
@@ -1298,7 +1298,7 @@ final class FeeEntityTest extends EntityTester
         $this->sut->setLicence($licence);
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->getSalesPersonReference());
+        $this->assertSame($expected, $this->sut->getSalesPersonReference());
     }
 
     public static function salesPersonRefProvider(): \Iterator
@@ -1421,7 +1421,7 @@ final class FeeEntityTest extends EntityTester
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [$nonRefundedFeeTransaction],
             $this->sut->getFeeTransactionsForRefund()
         );
@@ -1528,7 +1528,7 @@ final class FeeEntityTest extends EntityTester
     public function testGetAmountAllocatedByTransactionId(mixed $feeTransactions, mixed $transactionId, mixed $expected): void
     {
         $this->sut->setFeeTransactions($feeTransactions);
-        $this->assertEquals($expected, $this->sut->getAmountAllocatedByTransactionId($transactionId));
+        $this->assertSame($expected, $this->sut->getAmountAllocatedByTransactionId($transactionId));
     }
 
     public static function amountByTransactionProvider(): \Iterator

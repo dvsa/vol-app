@@ -98,7 +98,7 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
             ->with($data)
             ->andReturn('TOTAL_AUTH_CONFIG');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('psvProvider')]
@@ -178,7 +178,7 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
             ->with(['action' => 'D', 'foo' => 'blah'])->once()
             ->andReturn('fooblah');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function psvProvider(): \Iterator
@@ -204,7 +204,7 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTranslationKey,
             $this->sut->getHeaderTranslationKey($reviewData, 'section-key')
         );

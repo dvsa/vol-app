@@ -76,7 +76,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->add(static::A_CLASS);
 
         // Assert
-        $this->assertEquals($this->sut, $result);
+        $this->assertSame($this->sut, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('addIsCallable')]
@@ -342,7 +342,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->remove(static::A_CLASS);
 
         // Assert
-        $this->assertEquals($this->sut, $result);
+        $this->assertSame($this->sut, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('addAddsAClassWhenPassedAString')]
@@ -499,7 +499,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->toArray();
 
         // Assert
-        $this->assertEquals(static::AB_CLASS_ARRAY, $result);
+        $this->assertSame(static::AB_CLASS_ARRAY, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('toArrayReturnsAnArrayOfClassNames')]
@@ -513,7 +513,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->toArray();
 
         // Assert
-        $this->assertEquals(array_values($result), $result);
+        $this->assertSame(array_values($result), $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('toArrayReturnsAnArrayOfClassNames')]
@@ -527,7 +527,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->toArray();
 
         // Assert
-        $this->assertEquals(static::A_CLASS_ARRAY, $result);
+        $this->assertSame(static::A_CLASS_ARRAY, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -581,7 +581,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->has(static::A_CLASS);
 
         // Assert
-        $this->assertEquals(false, $result);
+        $this->assertSame(false, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('hasIsCallable')]
@@ -597,7 +597,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->has(static::A_CLASS);
 
         // Assert
-        $this->assertEquals(true, $result);
+        $this->assertSame(true, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('hasIsCallable')]
@@ -611,7 +611,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->has(static::A_CLASS_ARRAY);
 
         // Assert
-        $this->assertEquals(false, $result);
+        $this->assertSame(false, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('hasIsCallable')]
@@ -626,7 +626,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->has(static::A_CLASS_ARRAY);
 
         // Assert
-        $this->assertEquals(true, $result);
+        $this->assertSame(true, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('hasIsCallable')]
@@ -641,7 +641,7 @@ final class ClassListTest extends MockeryTestCase
         $result = $this->sut->has(new ClassList(static::A_CLASS_ARRAY));
 
         // Assert
-        $this->assertEquals(false, $result);
+        $this->assertSame(false, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('hasIsCallable')]

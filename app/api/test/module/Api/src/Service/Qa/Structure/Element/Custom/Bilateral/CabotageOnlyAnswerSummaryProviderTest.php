@@ -25,7 +25,7 @@ final class CabotageOnlyAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->sut->getTemplateName()
         );
@@ -39,7 +39,7 @@ final class CabotageOnlyAnswerSummaryProviderTest extends MockeryTestCase
 
         $templateVariables = $this->sut->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => 'qanda.bilaterals.cabotage.yes-answer'],
             $templateVariables
         );

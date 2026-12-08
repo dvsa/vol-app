@@ -64,7 +64,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public static function licenceProvider(): \Iterator

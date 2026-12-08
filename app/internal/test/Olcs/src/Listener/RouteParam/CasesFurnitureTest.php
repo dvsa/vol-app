@@ -113,7 +113,7 @@ final class CasesFurnitureTest extends MockeryTestCase
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
                         function ($view) {
-                            $this->assertEquals('sections/cases/partials/right', $view->getTemplate());
+                            $this->assertSame('sections/cases/partials/right', $view->getTemplate());
                         }
                     )
                     ->getMock()
@@ -200,7 +200,7 @@ final class CasesFurnitureTest extends MockeryTestCase
     {
         $method = new \ReflectionMethod($this->sut, 'getStatusArray');
 
-        $this->assertEquals($expected, $method->invoke($this->sut, $case));
+        $this->assertSame($expected, $method->invoke($this->sut, $case));
     }
 
     public static function getStatusArrayProvider(): \Iterator

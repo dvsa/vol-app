@@ -26,7 +26,7 @@ final class StandardAndCabotageAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'bilateral-standard-and-cabotage',
             $this->sut->getTemplateName()
         );
@@ -44,7 +44,7 @@ final class StandardAndCabotageAnswerSummaryProviderTest extends MockeryTestCase
 
         $element = m::mock(ElementInterface::class);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTemplateVariables,
             $this->sut->getTemplateVariables($qaContext, $element, $isSnapshot)
         );

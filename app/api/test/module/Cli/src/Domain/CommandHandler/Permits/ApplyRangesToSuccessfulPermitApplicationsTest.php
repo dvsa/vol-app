@@ -199,7 +199,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
             ApplyRangesToSuccessfulPermitApplicationsCommand::create(['stockId' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );

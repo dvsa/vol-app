@@ -96,7 +96,7 @@ final class CreateViExtractFilesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $response->toArray());
+        $this->assertSame($expected, $response->toArray());
 
         $datetime = new DateTime()->format('YmdHis');
         $this->assertFileExists(sprintf('%s/tanopc%s.dat', $params['path'], $datetime));

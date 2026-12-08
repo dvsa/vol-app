@@ -46,8 +46,8 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
         $this->assertSame($requestedEmissionsCategory, $candidatePermit->getRequestedEmissionsCategory());
         $this->assertEquals($intensityOfUse, $candidatePermit->getIntensityOfUse());
         $this->assertEquals($applicationScore, $candidatePermit->getApplicationScore());
-        $this->assertEquals(0, $candidatePermit->getSuccessful());
-        $this->assertEquals(1, $candidatePermit->getWanted());
+        $this->assertSame(0, $candidatePermit->getSuccessful());
+        $this->assertSame(1, $candidatePermit->getWanted());
     }
 
     public function testCreateForApgg(): void
@@ -66,8 +66,8 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
         $this->assertSame($irhpPermitApplication, $candidatePermit->getIrhpPermitApplication());
         $this->assertSame($irhpPermitRange, $candidatePermit->getIrhpPermitRange());
         $this->assertSame($emissionsCategory, $candidatePermit->getAssignedEmissionsCategory());
-        $this->assertEquals(1, $candidatePermit->getSuccessful());
-        $this->assertEquals(1, $candidatePermit->getWanted());
+        $this->assertSame(1, $candidatePermit->getSuccessful());
+        $this->assertSame(1, $candidatePermit->getWanted());
     }
 
     public function testPrepareForScoring(): void
@@ -80,7 +80,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
         $candidatePermit->setIrhpPermitRange(m::mock(IrhpPermitRangeEntity::class));
 
         $candidatePermit->prepareForScoring();
-        $this->assertEquals(0, $candidatePermit->getSuccessful());
+        $this->assertSame(0, $candidatePermit->getSuccessful());
         $this->assertNull($candidatePermit->getIrhpPermitRange());
         $this->assertNull($candidatePermit->getAssignedEmissionsCategory());
     }
@@ -165,7 +165,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
         $assignedEmissionsCategory = m::mock(RefData::class);
         $candidatePermit->markAsSuccessful($assignedEmissionsCategory);
 
-        $this->assertEquals(1, $candidatePermit->getSuccessful());
+        $this->assertSame(1, $candidatePermit->getSuccessful());
         $this->assertSame($assignedEmissionsCategory, $candidatePermit->getAssignedEmissionsCategory());
     }
 
@@ -199,7 +199,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
             $irhpPermitApplication,
             $emissionsCategory
         );
-        $this->assertEquals($expected, $entity->canDelete());
+        $this->assertSame($expected, $entity->canDelete());
     }
 
     public static function canDeleteProvider(): \Iterator
@@ -296,7 +296,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
 
         $candidatePermit->reviveFromUnsuccessful();
 
-        $this->assertEquals(0, $candidatePermit->getSuccessful());
+        $this->assertSame(0, $candidatePermit->getSuccessful());
         $this->assertNull($candidatePermit->getAssignedEmissionsCategory());
         $this->assertNull($candidatePermit->getIrhpPermitRange());
         $this->assertNull($candidatePermit->getRandomizedScore());
@@ -309,9 +309,9 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
         $candidatePermit->setWanted(1);
 
         $candidatePermit->updateWanted(1);
-        $this->assertEquals(1, $candidatePermit->getWanted());
+        $this->assertSame(1, $candidatePermit->getWanted());
 
         $candidatePermit->updateWanted(0);
-        $this->assertEquals(0, $candidatePermit->getWanted());
+        $this->assertSame(0, $candidatePermit->getWanted());
     }
 }

@@ -74,14 +74,14 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $this->assertSame($irhpPermitType, $entity->getIrhpPermitType());
         $this->assertEquals($expectedFrom, $entity->getValidFrom());
         $this->assertEquals($expectedTo, $entity->getValidTo());
-        $this->assertEquals($initialStock, $entity->getInitialStock());
+        $this->assertSame($initialStock, $entity->getInitialStock());
         $this->assertSame($status, $entity->getStatus());
 
         $entity->update($irhpPermitType, null, null, $updateInitialStock, null, $updateValidFrom, $updateValidTo);
 
         $this->assertEquals($updateExpectedFrom, $entity->getValidFrom());
         $this->assertEquals($updateExpectedTo, $entity->getValidTo());
-        $this->assertEquals($updateInitialStock, $entity->getInitialStock());
+        $this->assertSame($updateInitialStock, $entity->getInitialStock());
     }
 
     public function testCreateUpdateAppPath(): void
@@ -123,15 +123,15 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $this->assertSame($irhpPermitType, $entity->getIrhpPermitType());
         $this->assertEquals($expectedFrom, $entity->getValidFrom());
         $this->assertEquals($expectedTo, $entity->getValidTo());
-        $this->assertEquals($initialStock, $entity->getInitialStock());
+        $this->assertSame($initialStock, $entity->getInitialStock());
         $this->assertSame($status, $entity->getStatus());
 
         $entity->update($irhpPermitType, null, null, $updateInitialStock, $updatePeriodNameKey, $updateValidFrom, $updateValidTo);
 
         $this->assertEquals($updateExpectedFrom, $entity->getValidFrom());
         $this->assertEquals($updateExpectedTo, $entity->getValidTo());
-        $this->assertEquals($updateInitialStock, $entity->getInitialStock());
-        $this->assertEquals($updatePeriodNameKey, $entity->getPeriodNameKey());
+        $this->assertSame($updateInitialStock, $entity->getInitialStock());
+        $this->assertSame($updatePeriodNameKey, $entity->getPeriodNameKey());
     }
 
     public function testCreateUpdateAppPathBilateral(): void
@@ -185,8 +185,8 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $this->assertSame($permitCategory, $entity->getPermitCategory());
         $this->assertEquals($expectedFrom, $entity->getValidFrom());
         $this->assertEquals($expectedTo, $entity->getValidTo());
-        $this->assertEquals($initialStock, $entity->getInitialStock());
-        $this->assertEquals($status, $entity->getStatus());
+        $this->assertSame($initialStock, $entity->getInitialStock());
+        $this->assertSame($status, $entity->getStatus());
 
         $entity->update(
             $irhpPermitType,
@@ -202,8 +202,8 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $this->assertSame($updatePermitCategory, $entity->getPermitCategory());
         $this->assertEquals($updateExpectedFrom, $entity->getValidFrom());
         $this->assertEquals($updateExpectedTo, $entity->getValidTo());
-        $this->assertEquals($updateInitialStock, $entity->getInitialStock());
-        $this->assertEquals($updatePeriodNameKey, $entity->getPeriodNameKey());
+        $this->assertSame($updateInitialStock, $entity->getInitialStock());
+        $this->assertSame($updatePeriodNameKey, $entity->getPeriodNameKey());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpBilateralMoroccoException')]
@@ -243,7 +243,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $exceptionRaised = true;
 
             $this->assertInstanceOf(ValidationException::class, $e);
-            $this->assertEquals(
+            $this->assertSame(
                 [$expectedMessage],
                 $e->getMessages()
             );
@@ -304,7 +304,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $exceptionRaised = true;
 
             $this->assertInstanceOf(ValidationException::class, $e);
-            $this->assertEquals(
+            $this->assertSame(
                 [$expectedMessage],
                 $e->getMessages()
             );
@@ -366,7 +366,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
            ->withNoArgs()
            ->andReturn($createOpenWindow());
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $entity->hasOpenWindow()
         );
@@ -400,7 +400,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             '2019-02-01'
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $statusDescription,
             $stock->getStatusDescription()
         );
@@ -429,7 +429,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $stock->setIrhpPermitRanges($data['irhpPermitRanges']);
         $stock->setIrhpPermitWindows($data['irhpPermitWindows']);
 
-        $this->assertEquals($expected, $stock->canDelete());
+        $this->assertSame($expected, $stock->canDelete());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('emissionsRangeProvider')]
@@ -453,7 +453,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
 
         $stock->setIrhpPermitRanges($createRanges());
 
-        $this->assertEquals($expected['euro5'], $stock->hasEuro5Range());
+        $this->assertSame($expected['euro5'], $stock->hasEuro5Range());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('emissionsRangeProvider')]
@@ -477,7 +477,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
 
         $stock->setIrhpPermitRanges($createRanges());
 
-        $this->assertEquals($expected['euro6'], $stock->hasEuro6Range());
+        $this->assertSame($expected['euro6'], $stock->hasEuro6Range());
     }
 
     /**
@@ -537,8 +537,8 @@ final class IrhpPermitStockEntityTest extends EntityTester
 
         $stock->setIrhpPermitRanges($createRanges());
 
-        $this->assertEquals($expected['cabotage'], $stock->hasCabotageRange());
-        $this->assertEquals($expected['standard'], $stock->hasStandardRange());
+        $this->assertSame($expected['cabotage'], $stock->hasCabotageRange());
+        $this->assertSame($expected['standard'], $stock->hasStandardRange());
     }
 
     public static function dpHasCabotageOrStandardRange(): array
@@ -618,7 +618,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
     {
         $stock = $this->createEntityWithStatusId($statusId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $stock->statusAllowsQueueRunScoring()
         );
@@ -644,7 +644,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
     {
         $stock = $this->createEntityWithStatusId($statusId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $stock->statusAllowsRunScoring()
         );
@@ -670,7 +670,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
     {
         $stock = $this->createEntityWithStatusId($statusId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $stock->statusAllowsQueueAcceptScoringAndPostScoringReport()
         );
@@ -696,7 +696,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
     {
         $stock = $this->createEntityWithStatusId($statusId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $stock->statusAllowsAcceptScoring()
         );
@@ -747,7 +747,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToScoringPending(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -801,7 +801,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToScoringPrerequisiteFail(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -880,7 +880,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToScoringInProgress(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -959,7 +959,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToScoringSuccessful(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -1038,7 +1038,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToScoringUnexpectedFail(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -1126,7 +1126,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToAcceptPending(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -1190,7 +1190,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToAcceptPrerequisiteFail(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -1269,7 +1269,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToAcceptInProgress(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -1348,7 +1348,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToAcceptSuccessful(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -1427,7 +1427,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             $stock->proceedToAcceptUnexpectedFail(m::mock(RefData::class));
         } catch (ForbiddenException $e) {
             $exceptionThrown = true;
-            $this->assertEquals($expectedExceptionMessages, $e->getMessages());
+            $this->assertSame($expectedExceptionMessages, $e->getMessages());
         }
 
         $this->assertTrue($exceptionThrown);
@@ -1731,7 +1731,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $entity->setIrhpPermitType($irhpPermitType);
         $entity->setBusinessProcess($businessProcess);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAllocationMode,
             $entity->getAllocationMode()
         );
@@ -1895,7 +1895,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $entity->shouldReceive('getValidityYear')->withNoArgs()
             ->andReturn($validityYear);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedCandidatePermitCreationMode,
             $entity->getCandidatePermitCreationMode()
         );
@@ -2031,7 +2031,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
 
         $entity->setCountry($country);
 
-        $this->assertEquals(
+        $this->assertSame(
             $isMorocco,
             $entity->isMorocco()
         );
@@ -2051,7 +2051,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($isMorocco);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedKey,
             $entity->getBilateralAnswerSummaryLabelKey($isMultiStock)
         );
@@ -2085,7 +2085,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($hasEuro6Range);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $entity->getExcludedRestrictedCountryIds()
         );
@@ -2154,7 +2154,7 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setIrhpPermitType($irhpPermitType);
 
-        $this->assertEquals(
+        $this->assertSame(
             $isCertificateOfRoadworthiness,
             $entity->isCertificateOfRoadworthiness()
         );

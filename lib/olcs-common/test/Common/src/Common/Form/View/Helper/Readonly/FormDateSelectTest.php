@@ -24,7 +24,7 @@ final class FormDateSelectTest extends TestCase
     {
         $sut = new FormDateSelect();
         $expected ??= $sut;
-        $this->assertEquals($expected, $sut($element));
+        $this->assertSame($expected, $sut($element));
     }
 
     /**

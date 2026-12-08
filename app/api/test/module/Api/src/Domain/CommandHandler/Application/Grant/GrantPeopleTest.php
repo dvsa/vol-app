@@ -74,7 +74,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutAdd(): void
@@ -138,7 +138,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutUpdate(): void
@@ -217,7 +217,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutDelete(): void
@@ -275,7 +275,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     private function createMockApplication(mixed $applicationOrganisationPersons): mixed

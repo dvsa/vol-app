@@ -56,6 +56,6 @@ Test the TmDecisionText1 filter')]
         );
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
-        $this->assertEquals($expectedString, $output->getText1());
+        $this->assertSame($expectedString, $output->getText1());
     }
 }

@@ -29,6 +29,6 @@ final class PsvDiscCountTest extends QueryHandlerTestCase
             ->andReturn(4);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(4, $result);
+        $this->assertSame(4, $result);
     }
 }

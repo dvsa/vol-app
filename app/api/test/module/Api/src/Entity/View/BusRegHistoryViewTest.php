@@ -45,7 +45,7 @@ final class BusRegHistoryViewTest extends \PHPUnit\Framework\TestCase
     {
         foreach ($this->testData as $property => $value) {
             $getter = 'get' . ucfirst((string) $property);
-            $this->assertEquals($value, $this->entity->$getter());
+            $this->assertSame($value, $this->entity->$getter());
         }
     }
 }

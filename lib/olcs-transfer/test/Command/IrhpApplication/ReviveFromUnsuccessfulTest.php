@@ -17,6 +17,6 @@ final class ReviveFromUnsuccessfulTest extends \PHPUnit\Framework\TestCase
 
         $command = ReviveFromUnsuccessful::create($data);
 
-        $this->assertEquals(116, $command->getId());
+        $this->assertSame(116, $command->getId());
     }
 }

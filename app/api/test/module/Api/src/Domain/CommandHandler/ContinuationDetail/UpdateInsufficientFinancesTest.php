@@ -44,7 +44,7 @@ final class UpdateInsufficientFinancesTest extends AbstractCommandHandlerTestCas
 
         $this->assertSame($data['financialEvidenceUploaded'], $continuationDetail->getFinancialEvidenceUploaded());
 
-        $this->assertEquals(['ContinuationDetail insufficient finances updated'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail insufficient finances updated'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 }

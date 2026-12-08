@@ -39,8 +39,8 @@ final class TransportManagerApplicationEntityTest extends EntityTester
 
         $sut = m::mock(Entity::class)->makePartial();
         $sut->updateOperatorDigitalSignature($signatureType, $signature);
-        $this->assertEquals($signatureType, $sut->getOpSignatureType());
-        $this->assertEquals($signature, $sut->getOpDigitalSignature());
+        $this->assertSame($signatureType, $sut->getOpSignatureType());
+        $this->assertSame($signature, $sut->getOpDigitalSignature());
     }
 
     public function testUpdateTmDigitalSignature(): void
@@ -50,17 +50,17 @@ final class TransportManagerApplicationEntityTest extends EntityTester
 
         $sut = m::mock(Entity::class)->makePartial();
         $sut->updateTmDigitalSignature($signatureType, $signature);
-        $this->assertEquals($signatureType, $sut->getTmSignatureType());
-        $this->assertEquals($signature, $sut->getTmDigitalSignature());
+        $this->assertSame($signatureType, $sut->getTmSignatureType());
+        $this->assertSame($signature, $sut->getTmDigitalSignature());
     }
 
     public function testUpdateTransportManagerApplication(): void
     {
         $this->sut->updateTransportManagerApplication(1, 2, 'A', 'st');
-        $this->assertEquals(1, $this->sut->getApplication());
-        $this->assertEquals(2, $this->sut->getTransportManager());
-        $this->assertEquals('A', $this->sut->getAction());
-        $this->assertEquals('st', $this->sut->getTmApplicationStatus());
+        $this->assertSame(1, $this->sut->getApplication());
+        $this->assertSame(2, $this->sut->getTransportManager());
+        $this->assertSame('A', $this->sut->getAction());
+        $this->assertSame('st', $this->sut->getTmApplicationStatus());
     }
 
     public function testUpdateTransportManagerApplicationFull(): void
@@ -79,18 +79,18 @@ final class TransportManagerApplicationEntityTest extends EntityTester
             'ai',
             'tmas'
         );
-        $this->assertEquals('tmt', $this->sut->getTmType());
-        $this->assertEquals(1, $this->sut->getIsOwner());
-        $this->assertEquals('Y', $this->sut->getHasUndertakenTraining());
-        $this->assertEquals(1, $this->sut->getHoursMon());
-        $this->assertEquals(2, $this->sut->getHoursTue());
-        $this->assertEquals(3, $this->sut->getHoursWed());
-        $this->assertEquals(4, $this->sut->getHoursThu());
-        $this->assertEquals(5, $this->sut->getHoursFri());
-        $this->assertEquals(6, $this->sut->getHoursSat());
-        $this->assertEquals(7, $this->sut->getHoursSun());
-        $this->assertEquals('ai', $this->sut->getAdditionalInformation());
-        $this->assertEquals('tmas', $this->sut->getTmApplicationStatus());
+        $this->assertSame('tmt', $this->sut->getTmType());
+        $this->assertSame(1, $this->sut->getIsOwner());
+        $this->assertSame('Y', $this->sut->getHasUndertakenTraining());
+        $this->assertSame(1, $this->sut->getHoursMon());
+        $this->assertSame(2, $this->sut->getHoursTue());
+        $this->assertSame(3, $this->sut->getHoursWed());
+        $this->assertSame(4, $this->sut->getHoursThu());
+        $this->assertSame(5, $this->sut->getHoursFri());
+        $this->assertSame(6, $this->sut->getHoursSat());
+        $this->assertSame(7, $this->sut->getHoursSun());
+        $this->assertSame('ai', $this->sut->getAdditionalInformation());
+        $this->assertSame('tmas', $this->sut->getTmApplicationStatus());
     }
 
     public function testUpdateTransportManagerApplicationFullInvalid(): void
@@ -111,7 +111,7 @@ final class TransportManagerApplicationEntityTest extends EntityTester
                 'tmas'
             );
         } catch (ValidationException $e) {
-            $this->assertEquals($e->getMessages(), [
+            $this->assertSame($e->getMessages(), [
                 [
                     'hoursMon' => [Entity::ERROR_MON => 'Mon must be between 0 and 24, inclusively'],
                 ],
@@ -153,6 +153,6 @@ final class TransportManagerApplicationEntityTest extends EntityTester
             'ai',
             'tmas'
         );
-        $this->assertEquals(28, $this->sut->getTotalWeeklyHours());
+        $this->assertSame(28, $this->sut->getTotalWeeklyHours());
     }
 }

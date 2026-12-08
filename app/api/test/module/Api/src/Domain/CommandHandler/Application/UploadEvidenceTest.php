@@ -127,7 +127,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'Financial evidence uploaded'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertSame(
             ApplicationEntity::FINANCIAL_EVIDENCE_UPLOADED,
             $application->getFinancialEvidenceUploaded()
@@ -177,7 +177,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'Financial evidence uploaded'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertSame(
             ApplicationEntity::FINANCIAL_EVIDENCE_UPLOADED,
             $application->getFinancialEvidenceUploaded()
@@ -209,7 +209,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             'messages' => [
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertSame(
             ApplicationEntity::FINANCIAL_EVIDENCE_SEND_IN_POST,
             $application->getFinancialEvidenceUploaded()
@@ -326,7 +326,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'Advert details for OC 222 saved'
             ]
         ];
-        $this->assertEquals($expected, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expected, $this->sut->handleCommand($command)->toArray());
     }
 
     public function testCommandHandlerWithOcTaskExists(): void
@@ -418,7 +418,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'Advert details for OC 222 saved'
             ]
         ];
-        $this->assertEquals($expected, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expected, $this->sut->handleCommand($command)->toArray());
     }
 
     public function testCommandHandlerNoOcException(): void
@@ -510,6 +510,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             'id' => [],
             'messages' => ['Supporting document uploaded']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

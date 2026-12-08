@@ -15,6 +15,6 @@ final class StockAlignmentReportTest extends \PHPUnit\Framework\TestCase
     {
         $query = StockAlignmentReport::create(['id' => 67]);
 
-        $this->assertEquals(67, $query->getId());
+        $this->assertSame(67, $query->getId());
     }
 }

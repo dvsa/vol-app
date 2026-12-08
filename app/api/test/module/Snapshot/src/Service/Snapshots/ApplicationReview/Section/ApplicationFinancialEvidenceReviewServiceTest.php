@@ -93,7 +93,7 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
                 fn($string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function uploadProvider(): \Iterator
@@ -160,6 +160,6 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
                 ]
             );
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

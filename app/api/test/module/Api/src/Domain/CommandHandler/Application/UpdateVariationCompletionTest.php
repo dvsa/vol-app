@@ -984,10 +984,10 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertExpectedStatuses($expectedStatuses, $ac);
         if ($section !== 'declarationsInternal') {
-            $this->assertEquals($expectedDeclarationConfirmation, $application->getDeclarationConfirmation());
+            $this->assertSame($expectedDeclarationConfirmation, $application->getDeclarationConfirmation());
         } else {
             $this->assertEquals($expectedDeclarationConfirmation, $application->getAuthSignature());
         }
@@ -1391,7 +1391,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     private function assertExpectedStatuses(array $expectedStatuses, ApplicationCompletionEntity $ac): void
     {
         foreach ($expectedStatuses as $property => $status) {
-            $this->assertEquals($status, $ac->{'get' . $property . 'Status'}());
+            $this->assertSame($status, $ac->{'get' . $property . 'Status'}());
         }
     }
 

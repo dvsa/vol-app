@@ -48,8 +48,8 @@ final class CommandAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         //Assert
-        $this->assertEquals(Result::FAILURE, $result->getCode());
-        $this->assertEquals($cmdResult['messages'], $result->getMessages());
+        $this->assertSame(Result::FAILURE, $result->getCode());
+        $this->assertSame($cmdResult['messages'], $result->getMessages());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('commandResultDataProvider')]
@@ -76,9 +76,9 @@ final class CommandAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         //Assert
-        $this->assertEquals($code, $result->getCode());
-        $this->assertEquals($identity, $result->getIdentity());
-        $this->assertEquals($messages, $result->getMessages());
+        $this->assertSame($code, $result->getCode());
+        $this->assertSame($identity, $result->getIdentity());
+        $this->assertSame($messages, $result->getMessages());
     }
 
     /**

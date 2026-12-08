@@ -25,7 +25,7 @@ final class VariationConditionsUndertakingsAdapterTest extends MockeryTestCase
 
     public function testGetTableName(): void
     {
-        $this->assertEquals('lva-variation-conditions-undertakings', $this->sut->getTableName());
+        $this->assertSame('lva-variation-conditions-undertakings', $this->sut->getTableName());
     }
 
     public function testAttachMainScripts(): void

@@ -52,7 +52,7 @@ final class SeriousInfringementLinkTest extends TestCase
             ->with($route, $routeParams, [], true)
             ->andReturn('URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a class="govuk-link" href="URL">' . $id . '</a>',
             $this->sut->format($inputData, [])
         );

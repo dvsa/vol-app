@@ -106,7 +106,7 @@ final class MarkSuccessfulRemainingPermitApplicationsTest extends AbstractComman
             MarkSuccessfulRemainingPermitApplicationsCommand::create(['stockId' => $stockId])
         );
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 
     public function testHandleCommandZeroRemainingQuota(): void
@@ -140,6 +140,6 @@ final class MarkSuccessfulRemainingPermitApplicationsTest extends AbstractComman
             MarkSuccessfulRemainingPermitApplicationsCommand::create(['stockId' => $stockId])
         );
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

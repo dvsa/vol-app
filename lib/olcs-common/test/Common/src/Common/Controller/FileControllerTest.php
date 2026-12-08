@@ -56,7 +56,7 @@ final class FileControllerTest extends TestCase
                 static function ($arg) use ($id, $mockResp) {
                     static::assertInstanceOf(TransferQry\Document\Download ::class, $arg);
                     /** @var TransferQry\Document\Download $arg */
-                    static::assertEquals($id, $arg->getIdentifier());
+                    static::assertSame($id, $arg->getIdentifier());
                     static::assertTrue($arg->isInline());
                     return $mockResp;
                 }
@@ -99,7 +99,7 @@ final class FileControllerTest extends TestCase
                 static function ($arg) use ($identifier, $mockResp) {
                     static::assertInstanceOf(TransferQry\Document\DownloadGuide::class, $arg);
                     /** @var TransferQry\Document\DownloadGuide $arg */
-                    static::assertEquals($identifier, $arg->getIdentifier());
+                    static::assertSame($identifier, $arg->getIdentifier());
                     static::assertFalse($arg->isInline());
                     static::assertTrue($arg->getIsSlug());
                     return $mockResp;

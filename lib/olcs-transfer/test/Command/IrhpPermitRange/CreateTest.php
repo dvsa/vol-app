@@ -26,13 +26,13 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         $command = Create::create($data);
 
         $this->assertEquals($data['irhpPermitStock'], $command->getIrhpPermitStock());
-        $this->assertEquals('emissions_cat_na', $command->getEmissionsCategory());
-        $this->assertEquals($data['prefix'], $command->getPrefix());
-        $this->assertEquals($data['fromNo'], $command->getFromNo());
-        $this->assertEquals($data['toNo'], $command->getToNo());
-        $this->assertEquals($data['lostReplacement'], $command->getIsLostReplacement());
-        $this->assertEquals($data['ssReserve'], $command->getSsReserve());
-        $this->assertEquals($data['countrys'], $command->getRestrictedCountries());
+        $this->assertSame('emissions_cat_na', $command->getEmissionsCategory());
+        $this->assertSame($data['prefix'], $command->getPrefix());
+        $this->assertSame($data['fromNo'], $command->getFromNo());
+        $this->assertSame($data['toNo'], $command->getToNo());
+        $this->assertSame($data['lostReplacement'], $command->getIsLostReplacement());
+        $this->assertSame($data['ssReserve'], $command->getSsReserve());
+        $this->assertSame($data['countrys'], $command->getRestrictedCountries());
         $this->assertNull($command->getJourney());
         $this->assertNull($command->getCabotage());
     }
@@ -55,14 +55,14 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         $command = Create::create($data);
 
         $this->assertEquals($data['irhpPermitStock'], $command->getIrhpPermitStock());
-        $this->assertEquals('emissions_cat_euro5', $command->getEmissionsCategory());
-        $this->assertEquals($data['prefix'], $command->getPrefix());
-        $this->assertEquals($data['fromNo'], $command->getFromNo());
-        $this->assertEquals($data['toNo'], $command->getToNo());
-        $this->assertEquals($data['lostReplacement'], $command->getIsLostReplacement());
-        $this->assertEquals($data['ssReserve'], $command->getSsReserve());
-        $this->assertEquals($data['countrys'], $command->getRestrictedCountries());
-        $this->assertEquals($data['journey'], $command->getJourney());
-        $this->assertEquals($data['cabotage'], $command->getCabotage());
+        $this->assertSame('emissions_cat_euro5', $command->getEmissionsCategory());
+        $this->assertSame($data['prefix'], $command->getPrefix());
+        $this->assertSame($data['fromNo'], $command->getFromNo());
+        $this->assertSame($data['toNo'], $command->getToNo());
+        $this->assertSame($data['lostReplacement'], $command->getIsLostReplacement());
+        $this->assertSame($data['ssReserve'], $command->getSsReserve());
+        $this->assertSame($data['countrys'], $command->getRestrictedCountries());
+        $this->assertSame($data['journey'], $command->getJourney());
+        $this->assertSame($data['cabotage'], $command->getCabotage());
     }
 }

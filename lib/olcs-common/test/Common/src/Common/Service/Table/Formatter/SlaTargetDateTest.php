@@ -68,7 +68,7 @@ final class SlaTargetDateTest extends TestCase
             ->with($expectedRoute, $expectedRouteParams, [], true)
             ->andReturn('the_url');
 
-        $this->assertEquals($expectedLink, $this->sut->format($data, []));
+        $this->assertSame($expectedLink, $this->sut->format($data, []));
     }
 
     /**

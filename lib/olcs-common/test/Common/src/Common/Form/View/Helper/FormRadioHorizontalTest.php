@@ -37,6 +37,6 @@ final class FormRadioHorizontalTest extends TestCase
 
         $this->sut->setView($mockView);
 
-        $this->assertEquals($returnValue, $this->sut->__invoke($mockElement));
+        $this->assertSame($returnValue, $this->sut->__invoke($mockElement));
     }
 }

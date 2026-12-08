@@ -73,7 +73,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
             'Email sent'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testHandleCommandRemovesDuplicateOrganisationNumbersFromEmail(): void
@@ -115,7 +115,7 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
             'Email sent'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testHandleCommandWhenQueueIsEmpty(): void
@@ -128,8 +128,8 @@ final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestC
         $messages = ['No messages to process'];
         $flags = ['no_messages' => true];
 
-        $this->assertEquals($messages, $response->getMessages());
-        $this->assertEquals($flags, $response->getFlags());
+        $this->assertSame($messages, $response->getMessages());
+        $this->assertSame($flags, $response->getFlags());
     }
 
     protected function getMockQueueService(): mixed

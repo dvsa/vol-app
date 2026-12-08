@@ -22,6 +22,6 @@ class NodeAttributeTest extends \PHPUnit\Framework\TestCase
 
         $result = $nodeAttribute->apply($element);
 
-        $this->assertEquals(['testprop' => '74'], $result);
+        $this->assertSame(['testprop' => '74'], $result);
     }
 }

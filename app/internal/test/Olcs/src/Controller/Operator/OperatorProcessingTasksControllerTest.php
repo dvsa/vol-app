@@ -86,7 +86,7 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
 
         $result = $this->sut->indexAction();
 
-        $this->assertEquals('view', $result);
+        $this->assertSame('view', $result);
     }
 
     /**
@@ -99,6 +99,6 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
 
         $result = $this->sut->indexAction();
 
-        $this->assertEquals('redir', $result);
+        $this->assertSame('redir', $result);
     }
 }

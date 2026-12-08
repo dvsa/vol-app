@@ -31,7 +31,7 @@ final class MoneyTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
     public function testIsValid($value, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value));
+        $this->assertSame($expected, $this->sut->isValid($value));
     }
 
     public static function isValidProvider(): \Iterator
@@ -90,7 +90,7 @@ final class MoneyTest extends \PHPUnit\Framework\TestCase
     public function testIsValidNegative($value, $expected): void
     {
         $this->sut->setOptions(['allow_negative' => true]);
-        $this->assertEquals($expected, $this->sut->isValid($value));
+        $this->assertSame($expected, $this->sut->isValid($value));
     }
 
     public static function isValidNegativeProvider(): \Iterator

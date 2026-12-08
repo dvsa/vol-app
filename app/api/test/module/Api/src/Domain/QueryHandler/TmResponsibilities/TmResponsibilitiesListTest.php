@@ -87,7 +87,7 @@ final class TmResponsibilitiesListTest extends QueryHandlerTestCase
             ->andReturn([$mockApplication])
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => ['licence'],
                 'count'  => 1,

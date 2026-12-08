@@ -79,7 +79,7 @@ final class UpdateRuleTest extends AbstractCommandHandlerTestCase
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['data-retention-rule' => $id], $response->getIds());
-        $this->assertEquals(['Rule updated successfully'], $response->getMessages());
+        $this->assertSame(['data-retention-rule' => $id], $response->getIds());
+        $this->assertSame(['Rule updated successfully'], $response->getMessages());
     }
 }

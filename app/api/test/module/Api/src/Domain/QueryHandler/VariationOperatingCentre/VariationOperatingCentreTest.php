@@ -58,13 +58,13 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
                     $this->assertInstanceOf(ApplicationOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();
 
-                    $this->assertEquals(111, $data['id']);
+                    $this->assertSame(111, $data['id']);
 
                     return $response;
                 }
             );
 
-        $this->assertEquals($response, $this->sut->handleQuery($query));
+        $this->assertSame($response, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryAddedOperatingCentre(): void
@@ -85,13 +85,13 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
                     $this->assertInstanceOf(ApplicationOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();
 
-                    $this->assertEquals(111, $data['id']);
+                    $this->assertSame(111, $data['id']);
 
                     return $response;
                 }
             );
 
-        $this->assertEquals($response, $this->sut->handleQuery($query));
+        $this->assertSame($response, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryLicence(): void
@@ -111,13 +111,13 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
                     $this->assertInstanceOf(LicenceOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();
 
-                    $this->assertEquals(111, $data['id']);
+                    $this->assertSame(111, $data['id']);
 
                     return $response;
                 }
             );
 
-        $this->assertEquals($response, $this->sut->handleQuery($query));
+        $this->assertSame($response, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryNeither(): void

@@ -88,7 +88,7 @@ final class CreateSlaTargetDateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['SlaTargetDate created successfully'], $result->getMessages());
+        $this->assertSame(['SlaTargetDate created successfully'], $result->getMessages());
     }
 
     public function testHandleCommandInvalidEntityType(): void

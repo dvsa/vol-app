@@ -57,11 +57,11 @@ final class BusRegBrowseExportTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(\Laminas\Http\Response\Stream::class, $result);
         $this->assertNotEmpty($result->getBody());
-        $this->assertEquals(
+        $this->assertSame(
             'Content-Type: text/csv',
             $result->getHeaders()->get('Content-Type')->toString()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Content-Disposition: attachment; filename="Bus_registration_decisions_2016-12-05.csv"',
             $result->getHeaders()->get('Content-Disposition')->toString()
         );

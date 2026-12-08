@@ -47,7 +47,7 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\InterimEndDateEnforcement::create([]));
 
         $this->assertFalse($response->getFlag('dryrun'));
-        $this->assertEquals(count($applications), $response->getFlag('identified_count'));
+        $this->assertSame(count($applications), $response->getFlag('identified_count'));
         $this->assertContains('Complete', $response->getMessages());
     }
 
@@ -65,7 +65,7 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
 
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\InterimEndDateEnforcement::create([]));
 
-        $this->assertEquals(0, $response->getFlag('identified_count'));
+        $this->assertSame(0, $response->getFlag('identified_count'));
         $this->assertContains('Complete', $response->getMessages());
     }
 
@@ -86,7 +86,7 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
         ]));
 
         $this->assertTrue($response->getFlag('dryrun'));
-        $this->assertEquals(count($applications), $response->getFlag('identified_count'));
+        $this->assertSame(count($applications), $response->getFlag('identified_count'));
         $this->assertContains('Complete', $response->getMessages());
     }
 

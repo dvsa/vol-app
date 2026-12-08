@@ -27,7 +27,7 @@ final class StandardAndCabotageSubmittedAnswerGeneratorTest extends MockeryTestC
 
         $standardAndCabotageSubmittedAnswerGenerator = new StandardAndCabotageSubmittedAnswerGenerator();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedSubmittedAnswer,
             $standardAndCabotageSubmittedAnswerGenerator->generate($qaForm)
         );

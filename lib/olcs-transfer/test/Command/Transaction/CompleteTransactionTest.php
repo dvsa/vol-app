@@ -22,9 +22,9 @@ final class CompleteTransactionTest extends \PHPUnit\Framework\TestCase
 
         $command = CompleteTransaction::create($data);
 
-        $this->assertEquals('OLCS-1234-ABCD', $command->getReference());
-        $this->assertEquals('fpm_card_online', $command->getPaymentMethod());
-        $this->assertEquals(['foo' => 'bar'], $command->getCpmsData());
-        $this->assertEquals(69, $command->getSubmitApplicationId());
+        $this->assertSame('OLCS-1234-ABCD', $command->getReference());
+        $this->assertSame('fpm_card_online', $command->getPaymentMethod());
+        $this->assertSame(['foo' => 'bar'], $command->getCpmsData());
+        $this->assertSame(69, $command->getSubmitApplicationId());
     }
 }

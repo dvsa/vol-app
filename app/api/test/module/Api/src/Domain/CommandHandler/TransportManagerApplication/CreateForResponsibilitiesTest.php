@@ -148,7 +148,7 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(UpdateApplicationCompletion::class, $data, $result);
 
         $res = $this->sut->handleCommand($command);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                     'transportManagerApplication' => 111

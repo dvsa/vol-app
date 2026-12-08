@@ -41,7 +41,7 @@ final class WithFewestNonRequestedCountriesProviderTest extends MockeryTestCase
 
         $expectedRanges = [$range2, $range8];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRanges,
             $withFewestNonRequestedCountriesProvider->getRanges($applicationCountryIds, $ranges)
         );

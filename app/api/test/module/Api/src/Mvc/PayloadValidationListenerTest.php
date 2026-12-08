@@ -182,9 +182,9 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $result = $this->sut->onRoute($mockMvcEvent);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(HttpResponse::STATUS_CODE_422, $result->getStatusCode());
-        $this->assertEquals(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
-        $this->assertEquals('["ERROR"]', $result->getContent());
+        $this->assertSame(HttpResponse::STATUS_CODE_422, $result->getStatusCode());
+        $this->assertSame(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
+        $this->assertSame('["ERROR"]', $result->getContent());
     }
 
     public function testOnRoutePostJsonNotValid(): void
@@ -244,9 +244,9 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $result = $this->sut->onRoute($mockMvcEvent);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(Sut::JSON_NOT_VALID_CODE, $result->getStatusCode());
-        $this->assertEquals(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
-        $this->assertEquals('["ERROR"]', $result->getContent());
+        $this->assertSame(Sut::JSON_NOT_VALID_CODE, $result->getStatusCode());
+        $this->assertSame(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
+        $this->assertSame('["ERROR"]', $result->getContent());
     }
 
     public function testOnRoutePostXmlNotValid(): void
@@ -303,9 +303,9 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $result = $this->sut->onRoute($mockMvcEvent);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(Sut::XML_NOT_VALID_CODE, $result->getStatusCode());
-        $this->assertEquals([], $result->getHeaders()->toArray());
-        $this->assertEquals('', $result->getContent());
+        $this->assertSame(Sut::XML_NOT_VALID_CODE, $result->getStatusCode());
+        $this->assertSame([], $result->getHeaders()->toArray());
+        $this->assertSame('', $result->getContent());
     }
 
     public function testOnRoutePostDataNotValid(): void
@@ -369,8 +369,8 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $result = $this->sut->onRoute($mockMvcEvent);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(Sut::JSON_NOT_VALID_CODE, $result->getStatusCode());
-        $this->assertEquals(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
-        $this->assertEquals('["ERROR"]', $result->getContent());
+        $this->assertSame(Sut::JSON_NOT_VALID_CODE, $result->getStatusCode());
+        $this->assertSame(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
+        $this->assertSame('["ERROR"]', $result->getContent());
     }
 }

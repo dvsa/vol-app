@@ -25,8 +25,8 @@ final class QueueReportTest extends \PHPUnit\Framework\TestCase
 
         $command = QueueReport::create($data);
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($startDate, $command->getStartDate());
-        $this->assertEquals($endDate, $command->getEndDate());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($startDate, $command->getStartDate());
+        $this->assertSame($endDate, $command->getEndDate());
     }
 }

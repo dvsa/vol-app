@@ -106,7 +106,7 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
 
         $expectedMessages = [];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );
@@ -278,7 +278,7 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             'Error calling GenerateCoverLetter command with licence id 42: Something failed',
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );
@@ -336,7 +336,7 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             'Community licence with id 11 exists but has an issue number of 3 instead of the expected 2',
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );

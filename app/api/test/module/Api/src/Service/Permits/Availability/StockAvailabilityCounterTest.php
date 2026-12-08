@@ -35,7 +35,7 @@ final class StockAvailabilityCounterTest extends MockeryTestCase
 
         $stockAvailabilityCounter = new StockAvailabilityCounter($emissionsCategoryAvailabilityCounter);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedCount,
             $stockAvailabilityCounter->getCount($irhpPermitStockId)
         );

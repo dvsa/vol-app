@@ -41,6 +41,6 @@ final class ShortNoticeByBusRegTest extends QueryHandlerTestCase
             ->andReturn([$mockResult]);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

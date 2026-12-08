@@ -139,11 +139,11 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('A', $communityLic->getSerialNoPrefix());
-        $this->assertEquals($licenceId, $communityLic->getLicence()->getId());
-        $this->assertEquals(3, $communityLic->getIssueNo());
-        $this->assertEquals(CommunityLicEntity::STATUS_ACTIVE, $communityLic->getStatus()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('A', $communityLic->getSerialNoPrefix());
+        $this->assertSame($licenceId, $communityLic->getLicence()->getId());
+        $this->assertSame(3, $communityLic->getIssueNo());
+        $this->assertSame(CommunityLicEntity::STATUS_ACTIVE, $communityLic->getStatus()->getId());
     }
 
     public function testHandleCommandNotValid(): void

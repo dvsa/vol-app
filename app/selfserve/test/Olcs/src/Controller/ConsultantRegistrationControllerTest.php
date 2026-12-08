@@ -31,7 +31,7 @@ final class ConsultantRegistrationControllerTest extends MockeryTestCase
             ->andReturn($viewModel);
         $result = $this->sut->contactYourAdministratorAction();
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals($expectedViewName, $result->getTemplate());
+        $this->assertSame($expectedViewName, $result->getTemplate());
         $this->assertEmpty($result->getVariable('pageTitle'));
     }
 }

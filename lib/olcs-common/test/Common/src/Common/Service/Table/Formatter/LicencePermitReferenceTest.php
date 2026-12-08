@@ -58,7 +58,7 @@ final class LicencePermitReferenceTest extends MockeryTestCase
             ->with('dashboard-table-permit-application-ref')
             ->andReturn('Reference number');
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->sut->format($row, null)
         );

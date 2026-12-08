@@ -54,7 +54,7 @@ final class BilateralCountryAccessibleTest extends QueryHandlerTestCase
 
         $expected = ['isAccessible' => $expected];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public static function dpHandleQuery(): \Iterator

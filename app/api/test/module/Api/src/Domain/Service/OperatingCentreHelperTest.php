@@ -110,7 +110,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
                 $this->fail('Validation Exception was thrown');
             }
 
-            $this->assertEquals($expected, $ex->getMessages());
+            $this->assertSame($expected, $ex->getMessages());
         }
     }
 
@@ -150,7 +150,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeGbWithoutTa(): void
@@ -174,7 +174,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaValidaetSameTrafficAreas(): void
@@ -204,7 +204,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals(['postcode' => [['CODE' => 'MESSAGE']]], $this->sut->getMessages());
+        $this->assertSame(['postcode' => [['CODE' => 'MESSAGE']]], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeGbWithTaWithoutMatchingPostcode(): void
@@ -228,7 +228,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeGbWithTaWithMatchingPostcodeWithWrongTa(): void
@@ -267,7 +267,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
                 ]
             ]
         ];
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeGbWithTaWithMatchingPostcodeWithMatchingTa(): void
@@ -294,7 +294,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeNiWithoutMatchingPostcode(): void
@@ -318,7 +318,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeNiWithMatchingPostcodeWithNiTa(): void
@@ -345,7 +345,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeNiWithMatchingPostcodeWithoutNiTa(): void
@@ -380,7 +380,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeNiAndNewAppGb(): void
@@ -415,7 +415,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 
     public function testSaveDocuments(): void
@@ -481,7 +481,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         ];
 
         $this->assertSame($address, $oc->getAddress());
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testUpdateOperatingCentreLinkPsv(): void
@@ -506,9 +506,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->updateOperatingCentreLink($loc, $licence, $command, $repo);
 
-        $this->assertEquals(10, $loc->getNoOfVehiclesRequired());
+        $this->assertSame(10, $loc->getNoOfVehiclesRequired());
         $this->assertNull($loc->getNoOfTrailersRequired());
-        $this->assertEquals('Y', $loc->getPermission());
+        $this->assertSame('Y', $loc->getPermission());
     }
 
     public function testUpdateOperatingCentreLink(): void
@@ -536,12 +536,12 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->updateOperatingCentreLink($loc, $licence, $command, $repo);
 
-        $this->assertEquals(10, $loc->getNoOfVehiclesRequired());
-        $this->assertEquals(11, $loc->getNoOfTrailersRequired());
-        $this->assertEquals('Y', $loc->getPermission());
+        $this->assertSame(10, $loc->getNoOfVehiclesRequired());
+        $this->assertSame(11, $loc->getNoOfTrailersRequired());
+        $this->assertSame('Y', $loc->getPermission());
 
-        $this->assertEquals(ApplicationOperatingCentre::AD_UPLOAD_NOW, $loc->getAdPlaced());
-        $this->assertEquals('Foo', $loc->getAdPlacedIn());
+        $this->assertSame(ApplicationOperatingCentre::AD_UPLOAD_NOW, $loc->getAdPlaced());
+        $this->assertSame('Foo', $loc->getAdPlacedIn());
         $this->assertSame('2015-01-01', $loc->getAdPlacedDate()->format('Y-m-d'));
     }
 
@@ -838,6 +838,6 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $messages = [];
 
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 }

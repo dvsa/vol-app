@@ -23,10 +23,10 @@ final class OpenListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals(['unit_Ta'], $sut->getTrafficAreas());
-        $this->assertEquals('unit_CaseType', $sut->getCaseType());
-        $this->assertEquals('unit_Lic', $sut->getLicenceStatus());
-        $this->assertEquals('unit_App', $sut->getApplicationStatus());
+        $this->assertSame(['unit_Ta'], $sut->getTrafficAreas());
+        $this->assertSame('unit_CaseType', $sut->getCaseType());
+        $this->assertSame('unit_Lic', $sut->getLicenceStatus());
+        $this->assertSame('unit_App', $sut->getApplicationStatus());
         $this->assertCount(6, $sut->getArrayCopy());
     }
 }

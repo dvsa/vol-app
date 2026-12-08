@@ -67,7 +67,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escaped and translated yes' . AnswerFormatter::SEPARATOR .
             'escaped and translated no';
 
-        $this->assertEquals($expected, $this->sut->__invoke($input));
+        $this->assertSame($expected, $this->sut->__invoke($input));
     }
 
     public function testInvokeBooleanNoEscape(): void
@@ -99,7 +99,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'translated yes' . AnswerFormatter::SEPARATOR .
             'translated no';
 
-        $this->assertEquals($expected, $this->sut->__invoke($input));
+        $this->assertSame($expected, $this->sut->__invoke($input));
     }
 
     public function testInvokeInteger(): void
@@ -114,7 +114,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $output = '1' . AnswerFormatter::SEPARATOR . '0' . AnswerFormatter::SEPARATOR . '999';
 
-        $this->assertEquals($output, $this->sut->__invoke($input));
+        $this->assertSame($output, $this->sut->__invoke($input));
     }
 
     /**
@@ -163,7 +163,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escaped and translated 0' . AnswerFormatter::SEPARATOR .
             'escaped and translated text';
 
-        $this->assertEquals($expected, $this->sut->__invoke($input));
+        $this->assertSame($expected, $this->sut->__invoke($input));
     }
 
     /**
@@ -194,7 +194,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'translated 0' . AnswerFormatter::SEPARATOR .
             'translated text';
 
-        $this->assertEquals($expected, $this->sut->__invoke($input));
+        $this->assertSame($expected, $this->sut->__invoke($input));
     }
 
     /**

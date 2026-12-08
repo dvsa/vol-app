@@ -56,7 +56,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->andReturn($mockLicence)
             ->getMock();
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => ['SERIALIZED', 'SERIALIZED', 'SERIALIZED'],
             'count' => 3,
         ], $this->sut->handleQuery($query));
@@ -85,7 +85,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => ['SERIALIZED', 'SERIALIZED'],
             'count' => 2,
         ], $this->sut->handleQuery($query));

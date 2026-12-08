@@ -21,8 +21,8 @@ final class CreateChangeOfEntityTest extends \PHPUnit\Framework\TestCase
 
         $command = Cmd::create($data);
 
-        $this->assertEquals(69, $command->getApplicationId());
-        $this->assertEquals('oldNo', $command->getOldLicenceNo());
-        $this->assertEquals('oldName', $command->getOldOrganisationName());
+        $this->assertSame(69, $command->getApplicationId());
+        $this->assertSame('oldNo', $command->getOldLicenceNo());
+        $this->assertSame('oldName', $command->getOldOrganisationName());
     }
 }

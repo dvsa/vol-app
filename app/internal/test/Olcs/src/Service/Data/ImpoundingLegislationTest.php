@@ -46,7 +46,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
 
         $this->sut->setData('impound_legislation_goods_gb', $this->getSingleSource());
 
-        $this->assertEquals($this->getSingleExpected(), $this->sut->fetchListOptions([]));
+        $this->assertSame($this->getSingleExpected(), $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -71,7 +71,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
 
         $this->sut->setData($expectedList, $this->getSingleSource());
 
-        $this->assertEquals($this->getSingleExpected(), $this->sut->fetchListOptions([]));
+        $this->assertSame($this->getSingleExpected(), $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -92,7 +92,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
 
         $this->sut->setData('impound_legislation_goods_ni', '');
 
-        $this->assertEquals([], $this->sut->fetchListOptions([]));
+        $this->assertSame([], $this->sut->fetchListOptions([]));
     }
 
     /**

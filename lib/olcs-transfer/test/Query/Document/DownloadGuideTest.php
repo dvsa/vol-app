@@ -19,6 +19,6 @@ final class DownloadGuideTest extends MockeryTestCase
 
         $sut = DownloadGuide::create($data);
 
-        $this->assertEquals('unit_id', $sut->getIdentifier());
+        $this->assertSame('unit_id', $sut->getIdentifier());
     }
 }

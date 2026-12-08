@@ -64,6 +64,6 @@ final class AgreeTermsTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expectedResult, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expectedResult, $this->sut->handleCommand($command)->toArray());
     }
 }

@@ -39,6 +39,6 @@ final class ApplicationUtilityTest extends \PHPUnit\Framework\TestCase
             'status' => RefData::APPLICATION_STATUS_UNDER_CONSIDERATION
         ];
 
-        $this->assertEquals($expectedData, $this->sut->alterCreateApplicationData($data));
+        $this->assertSame($expectedData, $this->sut->alterCreateApplicationData($data));
     }
 }

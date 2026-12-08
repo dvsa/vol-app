@@ -41,7 +41,7 @@ final class TemplateEntityTest extends EntityTester
         $template = m::mock(Entity::class)->makePartial();
         $template->setTemplateTestData($templateTestData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $decodedJson,
             $template->getDecodedTestData()
         );
@@ -57,7 +57,7 @@ final class TemplateEntityTest extends EntityTester
         $template->setCategoryName($categoryName);
         $template->setCategory($createLinkedCategoryEntity());
 
-        $this->assertEquals($expectedCategoryName, $template->getComputedCategoryName());
+        $this->assertSame($expectedCategoryName, $template->getComputedCategoryName());
     }
 
     public static function dpTestGetComputedCategoryName(): array

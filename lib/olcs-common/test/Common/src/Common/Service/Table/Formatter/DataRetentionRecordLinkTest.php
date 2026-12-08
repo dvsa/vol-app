@@ -68,7 +68,7 @@ final class DataRetentionRecordLinkTest extends TestCase
         $this->getUrlHelperMock();
         $this->getViewHelperWithStatusMock($statusArray, $statusLabel);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a class="govuk-link" href="DATA_RETENTION_RECORD_URL" target="_self">' . $queryData['organisationName'] . '</a> / ' .
             '<a class="govuk-link" href="DATA_RETENTION_RECORD_URL" target="_self">' . $queryData['licNo'] . '</a> / ' .
             '<a class="govuk-link" href="DATA_RETENTION_RECORD_URL" target="_self">' .
@@ -170,7 +170,7 @@ final class DataRetentionRecordLinkTest extends TestCase
             'nextReviewDate' => null
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $queryData['organisationName'] . ' / ' .
             $queryData['licNo'] . ' / ' .
             $queryData['entityName'] . ' ' .
@@ -197,7 +197,7 @@ final class DataRetentionRecordLinkTest extends TestCase
             'nextReviewDate' => null
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $queryData['organisationName'] . ' / ' .
             $queryData['licNo'] . ' / ' .
             $queryData['entityName'] . ' ' .

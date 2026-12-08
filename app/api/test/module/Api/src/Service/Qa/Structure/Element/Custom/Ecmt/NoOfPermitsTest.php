@@ -60,7 +60,7 @@ final class NoOfPermitsTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $noOfPermits->getRepresentation()
         );

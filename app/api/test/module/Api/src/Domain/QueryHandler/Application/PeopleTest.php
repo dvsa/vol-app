@@ -92,7 +92,7 @@ final class PeopleTest extends QueryHandlerTestCase
         $responseArray = $response->serialize();
 
         $this->assertIsArray($responseArray);
-        $this->assertEquals(111, $responseArray['id']);
+        $this->assertSame(111, $responseArray['id']);
         $this->assertFalse($responseArray['hasInforceLicences']);
         $this->assertFalse($responseArray['isExceptionalType']);
         $this->assertFalse($responseArray['isSoleTrader']);
@@ -102,11 +102,11 @@ final class PeopleTest extends QueryHandlerTestCase
 
         $this->assertIsArray($responseArray['people']);
         $this->assertCount(1, $responseArray['people']);
-        $this->assertEquals(['OP'], $responseArray['people'][0]);
+        $this->assertSame(['OP'], $responseArray['people'][0]);
 
         $this->assertIsArray($responseArray['application-people']);
         $this->assertCount(1, $responseArray['application-people']);
-        $this->assertEquals(['AOP'], $responseArray['application-people'][0]);
+        $this->assertSame(['AOP'], $responseArray['application-people'][0]);
     }
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCompaniesHouse')]
     public function testCompaniesHouseFlags(

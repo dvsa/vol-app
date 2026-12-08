@@ -20,9 +20,9 @@ final class AbstractBookmarkTest extends MockeryTestCase
 
         $expectToken = 'unit_Token';
         $sut->setToken($expectToken);
-        $this->assertEquals($expectToken, $sut->getToken());
+        $this->assertSame($expectToken, $sut->getToken());
 
-        $this->assertEquals(AbstractBookmarkStub::PREFORMATTED, $sut->isPreformatted());
+        $this->assertSame(AbstractBookmarkStub::PREFORMATTED, $sut->isPreformatted());
         $this->assertTrue($sut->isStatic());
 
         /** @var ParserInterface $mockParser */
@@ -50,6 +50,6 @@ final class AbstractBookmarkTest extends MockeryTestCase
         $sut->setParser($mockParser);
         $sut->setSnippetPath($vfs->url() . '/');
 
-        $this->assertEquals($expectContent, $sut->getSnippet());
+        $this->assertSame($expectContent, $sut->getSnippet());
     }
 }

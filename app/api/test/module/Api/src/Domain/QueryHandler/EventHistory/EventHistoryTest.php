@@ -83,7 +83,7 @@ final class EventHistoryTest extends QueryHandlerTestCase
             'eventHistoryDetails' => $details
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public static function eventHistoryDetailsProvider(): \Iterator
@@ -144,6 +144,6 @@ final class EventHistoryTest extends QueryHandlerTestCase
             'eventHistoryDetails' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

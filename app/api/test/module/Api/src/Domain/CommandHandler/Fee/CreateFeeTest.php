@@ -136,9 +136,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('Some fee', $savedFee->getDescription());
+        $this->assertSame('Some fee', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[Licence::class][33], $savedFee->getLicence());
         $this->assertSame($this->references[Application::class][22], $savedFee->getApplication());
@@ -201,7 +201,7 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[Licence::class][33], $savedFee->getLicence());
@@ -260,13 +260,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[Licence::class][33], $savedFee->getLicence());
         $this->assertSame($this->references[BusReg::class][44], $savedFee->getBusReg());
-        $this->assertEquals('123.45', $savedFee->getNetAmount());
+        $this->assertSame('123.45', $savedFee->getNetAmount());
         $this->assertEquals('123.45', $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[FeeEntity::STATUS_OUTSTANDING], $savedFee->getFeeStatus());
@@ -318,17 +318,17 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[IrfoGvPermit::class][55], $savedFee->getIrfoGvPermit());
-        $this->assertEquals('123.45', $savedFee->getNetAmount());
+        $this->assertSame('123.45', $savedFee->getNetAmount());
         $this->assertEquals('123.45', $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[FeeEntity::STATUS_OUTSTANDING], $savedFee->getFeeStatus());
         $this->assertSame($this->references[FeeType::class][99], $savedFee->getFeeType());
-        $this->assertEquals('Y', $savedFee->getIrfoFeeExempt());
+        $this->assertSame('Y', $savedFee->getIrfoFeeExempt());
     }
 
     public function testHandleCommandForIrfoPsvAuthFee(): void
@@ -375,12 +375,12 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[IrfoPsvAuth::class][66], $savedFee->getIrfoPsvAuth());
-        $this->assertEquals('123.45', $savedFee->getNetAmount());
+        $this->assertSame('123.45', $savedFee->getNetAmount());
         $this->assertEquals('123.45', $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[FeeEntity::STATUS_OUTSTANDING], $savedFee->getFeeStatus());
@@ -427,11 +427,11 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
-        $this->assertEquals('123.45', $savedFee->getNetAmount());
+        $this->assertSame('123.45', $savedFee->getNetAmount());
         $this->assertEquals('123.45', $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[FeeEntity::STATUS_OUTSTANDING], $savedFee->getFeeStatus());
@@ -568,11 +568,11 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
-        $this->assertEquals($amount, $savedFee->getNetAmount());
+        $this->assertSame($amount, $savedFee->getNetAmount());
         $this->assertEquals($amount, $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[$status], $savedFee->getFeeStatus());

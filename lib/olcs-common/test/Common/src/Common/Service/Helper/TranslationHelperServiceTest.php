@@ -67,7 +67,7 @@ final class TranslationHelperServiceTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\Group('translation_helper_service')]
     public function testTranslate(): void
     {
-        $this->assertEquals('*foo*', $this->sut->translate('foo'));
+        $this->assertSame('*foo*', $this->sut->translate('foo'));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('helper_service')]
@@ -78,7 +78,7 @@ final class TranslationHelperServiceTest extends \PHPUnit\Framework\TestCase
         $translation = 'translation';
         $expected = 'This is a wrapped <div>*translation*</div>';
 
-        $this->assertEquals($expected, $this->sut->wrapTranslation($format, $translation));
+        $this->assertSame($expected, $this->sut->wrapTranslation($format, $translation));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('helper_service')]
@@ -93,7 +93,7 @@ final class TranslationHelperServiceTest extends \PHPUnit\Framework\TestCase
         ];
         $expected = 'This is a formatted <div>*translation*</div> message to *demonstrate* multiple *replacements*';
 
-        $this->assertEquals($expected, $this->sut->formatTranslation($format, $translations));
+        $this->assertSame($expected, $this->sut->formatTranslation($format, $translations));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('helper_service')]
@@ -104,7 +104,7 @@ final class TranslationHelperServiceTest extends \PHPUnit\Framework\TestCase
         $translations = 'translation';
         $expected = 'This is a formatted <div>*translation*</div>';
 
-        $this->assertEquals($expected, $this->sut->formatTranslation($format, $translations));
+        $this->assertSame($expected, $this->sut->formatTranslation($format, $translations));
     }
 
     public function testFormatReplace(): void
@@ -114,12 +114,12 @@ final class TranslationHelperServiceTest extends \PHPUnit\Framework\TestCase
 
         $response = $this->sut->translateReplace($index, $arguments);
 
-        $this->assertEquals('*this foo is baring awesome*', $response);
+        $this->assertSame('*this foo is baring awesome*', $response);
     }
 
     public function testTranslateWelsh(): void
     {
-        $this->assertEquals('WELSH*foo*', $this->sut->translate('foo', 'Y'));
+        $this->assertSame('WELSH*foo*', $this->sut->translate('foo', 'Y'));
     }
 
     public function testFormatReplaceWelsh(): void
@@ -129,7 +129,7 @@ final class TranslationHelperServiceTest extends \PHPUnit\Framework\TestCase
 
         $response = $this->sut->translateReplace($index, $arguments, 'Y');
 
-        $this->assertEquals('WELSH*this foo is baring awesome*', $response);
+        $this->assertSame('WELSH*this foo is baring awesome*', $response);
     }
 
     public function testFormatReplaceEscapesArguments(): void

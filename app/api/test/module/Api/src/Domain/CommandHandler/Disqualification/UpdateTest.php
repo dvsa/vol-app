@@ -65,7 +65,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Disqualification updated'], $result->getMessages());
-        $this->assertEquals(['disqualification' => 154], $result->getIds());
+        $this->assertSame(['Disqualification updated'], $result->getMessages());
+        $this->assertSame(['disqualification' => 154], $result->getIds());
     }
 }

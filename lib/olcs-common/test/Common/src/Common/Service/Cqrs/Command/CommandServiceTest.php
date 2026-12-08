@@ -214,8 +214,8 @@ final class CommandServiceTest extends MockeryTestCase
         $this->mockRouter
             ->shouldReceive('assemble')->once()->andReturnUsing(
                 static function ($data, $path) use ($dtoData) {
-                    static::assertEquals($dtoData, $data);
-                    static::assertEquals(['name' => 'api/backend/api/aaa/bbb/' . self::METHOD], $path);
+                    static::assertSame($dtoData, $data);
+                    static::assertSame(['name' => 'api/backend/api/aaa/bbb/' . self::METHOD], $path);
                     return 'unit_uri';
                 }
             );
@@ -248,9 +248,9 @@ final class CommandServiceTest extends MockeryTestCase
         //  call & check
         $actual = $this->sut->send($mockCmd);
 
-        $this->assertEquals(1, $this->mockClient->getRequest()->getHeaders()->count());
+        $this->assertSame(1, $this->mockClient->getRequest()->getHeaders()->count());
         $this->assertInstanceOf(CqrsResponse::class, $actual);
-        $this->assertEquals(['key' => 'EXPECTED'], $actual->getResult());
+        $this->assertSame(['key' => 'EXPECTED'], $actual->getResult());
     }
 
     public function testWhenCommandHasSecureTokenThenTokenIsApplied(): void
@@ -293,11 +293,11 @@ final class CommandServiceTest extends MockeryTestCase
 
         $actual = $this->sut->send($mockCmd);
 
-        $this->assertEquals(1, $this->mockClient->getRequest()->getHeaders()->count());
+        $this->assertSame(1, $this->mockClient->getRequest()->getHeaders()->count());
         $this->assertTrue($this->mockClient->getRequest()->getHeaders()->has('Cookie'));
-        $this->assertEquals('secureToken=exampleSecureToken', $this->mockClient->getRequest()->getCookie()->getFieldValue());
+        $this->assertSame('secureToken=exampleSecureToken', $this->mockClient->getRequest()->getCookie()->getFieldValue());
         $this->assertInstanceOf(CqrsResponse::class, $actual);
-        $this->assertEquals(['key' => 'EXPECTED'], $actual->getResult());
+        $this->assertSame(['key' => 'EXPECTED'], $actual->getResult());
     }
 
     public function testWhenCommandHasSecureTokenThenTokenIsOverridden(): void
@@ -341,11 +341,11 @@ final class CommandServiceTest extends MockeryTestCase
 
         $actual = $this->sut->send($mockCmd);
 
-        $this->assertEquals(1, $this->mockClient->getRequest()->getHeaders()->count());
+        $this->assertSame(1, $this->mockClient->getRequest()->getHeaders()->count());
         $this->assertTrue($this->mockClient->getRequest()->getHeaders()->has('Cookie'));
-        $this->assertEquals('secureToken=exampleSecureToken', $this->mockClient->getRequest()->getCookie()->getFieldValue());
+        $this->assertSame('secureToken=exampleSecureToken', $this->mockClient->getRequest()->getCookie()->getFieldValue());
         $this->assertInstanceOf(CqrsResponse::class, $actual);
-        $this->assertEquals(['key' => 'EXPECTED'], $actual->getResult());
+        $this->assertSame(['key' => 'EXPECTED'], $actual->getResult());
     }
 
     public function testWhenCommandHasNoSecureTokenThenTokenIsLeftIntact(): void
@@ -387,11 +387,11 @@ final class CommandServiceTest extends MockeryTestCase
 
         $actual = $this->sut->send($mockCmd);
 
-        $this->assertEquals(1, $this->mockClient->getRequest()->getHeaders()->count());
+        $this->assertSame(1, $this->mockClient->getRequest()->getHeaders()->count());
         $this->assertTrue($this->mockClient->getRequest()->getHeaders()->has('Cookie'));
-        $this->assertEquals('secureToken=theDefaultValue', $this->mockClient->getRequest()->getCookie()->getFieldValue());
+        $this->assertSame('secureToken=theDefaultValue', $this->mockClient->getRequest()->getCookie()->getFieldValue());
         $this->assertInstanceOf(CqrsResponse::class, $actual);
-        $this->assertEquals(['key' => 'EXPECTED'], $actual->getResult());
+        $this->assertSame(['key' => 'EXPECTED'], $actual->getResult());
     }
 
     /**
@@ -402,7 +402,7 @@ final class CommandServiceTest extends MockeryTestCase
     {
         $this->assertInstanceOf(CqrsResponse::class, $actual);
         $this->assertStringStartsWith($message, current($actual->getResult()['messages']));
-        $this->assertEquals($statusCode, $actual->getHttpResponse()->getStatusCode());
+        $this->assertSame($statusCode, $actual->getHttpResponse()->getStatusCode());
     }
 
     public function testAddAuthorizationHeader(): void

@@ -18,7 +18,7 @@ final class InterimVehiclesTest extends MockeryTestCase
         $query = $bookmark->getQuery(['application' => 123]);
 
         $this->assertInstanceOf(QueryInterface::class, $query);
-        $this->assertEquals(123, $query->getId());
+        $this->assertSame(123, $query->getId());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpRender')]
@@ -32,7 +32,7 @@ final class InterimVehiclesTest extends MockeryTestCase
 
         $bookmark->setData($data);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $bookmark->render()
         );

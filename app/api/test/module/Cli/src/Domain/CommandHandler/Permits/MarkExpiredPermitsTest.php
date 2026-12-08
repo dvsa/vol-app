@@ -73,7 +73,7 @@ final class MarkExpiredPermitsTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand(MarkExpiredPermitsCommand::create([]));
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Roadworthiness certificate ID ' . $appId1 . ' with MOT expiry ' . $appExpiryDate1 . ' has been expired',
                 'Roadworthiness certificate ID ' . $appId2 . ' with MOT expiry ' . $appExpiryDate2 . ' was not expired: ' . $app2ExceptionMessage,

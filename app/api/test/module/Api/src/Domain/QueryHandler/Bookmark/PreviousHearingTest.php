@@ -47,7 +47,7 @@ final class PreviousHearingTest extends QueryHandlerTestCase
             ->with($pi, m::type(\DateTime::class))
             ->andReturn($entity);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryEmpty(): void

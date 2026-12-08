@@ -85,7 +85,7 @@ final class DateSelectMustBeBeforeTest extends MockeryTestCase
 
         $dateSelectMustBeBefore->setOptions($options);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $dateSelectMustBeBefore->getInputSpecification()
         );

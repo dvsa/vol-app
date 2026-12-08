@@ -22,9 +22,9 @@ final class GetListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('unit_Task', $sut->getIsTaskCategory());
-        $this->assertEquals('unit_Doc', $sut->getIsDocCategory());
-        $this->assertEquals('unit_Scan', $sut->getIsScanCategory());
-        $this->assertEquals('unit_isOnlyWithItems', $sut->getIsOnlyWithItems());
+        $this->assertSame('unit_Task', $sut->getIsTaskCategory());
+        $this->assertSame('unit_Doc', $sut->getIsDocCategory());
+        $this->assertSame('unit_Scan', $sut->getIsScanCategory());
+        $this->assertSame('unit_isOnlyWithItems', $sut->getIsOnlyWithItems());
     }
 }

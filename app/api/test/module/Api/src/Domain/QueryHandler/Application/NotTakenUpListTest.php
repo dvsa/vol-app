@@ -97,7 +97,7 @@ final class NotTakenUpListTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(1, $result['count']);
-        $this->assertEquals(999, $result['result'][0]['id']);
+        $this->assertSame(1, $result['count']);
+        $this->assertSame(999, $result['result'][0]['id']);
     }
 }

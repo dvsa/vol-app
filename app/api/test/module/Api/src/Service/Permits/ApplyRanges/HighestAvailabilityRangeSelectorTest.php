@@ -39,7 +39,7 @@ final class HighestAvailabilityRangeSelectorTest extends MockeryTestCase
             $this->createMockRange(7, 35)
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRange,
             $this->highestAvailabilityRangeSelector->getRange($this->result, $ranges)
         );
@@ -49,7 +49,7 @@ final class HighestAvailabilityRangeSelectorTest extends MockeryTestCase
             '    - Using range 4 with 45 permits remaining'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->result->getMessages()
         );
@@ -68,7 +68,7 @@ final class HighestAvailabilityRangeSelectorTest extends MockeryTestCase
             $this->createMockRange(45, 10)
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRange,
             $this->highestAvailabilityRangeSelector->getRange($this->result, $ranges)
         );
@@ -79,7 +79,7 @@ final class HighestAvailabilityRangeSelectorTest extends MockeryTestCase
             '    - using range with lowest id instead - range id is 5'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->result->getMessages()
         );

@@ -38,7 +38,7 @@ final class EbsrListTest extends MockeryTestCase
 
         $this->auth->expects('getIdentity')->withNoArgs()->andReturn($currentUser);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth));
+        $this->assertSame($expected, $this->sut->assert($this->auth));
     }
 
     /**

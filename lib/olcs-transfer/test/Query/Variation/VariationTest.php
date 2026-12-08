@@ -15,6 +15,6 @@ final class VariationTest extends \PHPUnit\Framework\TestCase
     {
         $command = Variation::create(['id' => 111, 'foo' => 'bar']);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
     }
 }

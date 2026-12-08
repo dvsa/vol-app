@@ -21,8 +21,8 @@ final class CorrespondencesTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('unit_Page', $sut->getPage());
-        $this->assertEquals('unit_Limit', $sut->getLimit());
-        $this->assertEquals('unit_OrgId', $sut->getOrganisation());
+        $this->assertSame('unit_Page', $sut->getPage());
+        $this->assertSame('unit_Limit', $sut->getLimit());
+        $this->assertSame('unit_OrgId', $sut->getOrganisation());
     }
 }

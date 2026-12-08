@@ -80,12 +80,12 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['licenceVehicle' => $id],
             $result->getIds()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['LicenceVehicle updated'],
             $result->getMessages()
         );
@@ -135,12 +135,12 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['licenceVehicle' => $id],
             $result->getIds()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['LicenceVehicle updated'],
             $result->getMessages()
         );

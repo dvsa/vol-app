@@ -22,8 +22,8 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
 
         $command = Create::create($data);
 
-        $this->assertEquals('2020-01-01', $command->getStartDate());
-        $this->assertEquals('2020-02-02', $command->getEndDate());
+        $this->assertSame('2020-01-01', $command->getStartDate());
+        $this->assertSame('2020-02-02', $command->getEndDate());
         $this->assertEquals('2', $command->getIrhpPermitStock());
         $this->assertEquals('14', $command->getDaysForPayment());
     }

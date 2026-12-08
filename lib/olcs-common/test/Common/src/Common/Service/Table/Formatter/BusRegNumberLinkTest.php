@@ -73,7 +73,7 @@ final class BusRegNumberLinkTest extends MockeryTestCase
             ->andReturn($url);
 
         $expected = '<a class="govuk-link" href="' . $url . '">&quot;5678</a>' . ' ' . $expectedOutputStatus;
-        $this->assertEquals($expected, $this->sut->format($inputData, []));
+        $this->assertSame($expected, $this->sut->format($inputData, []));
     }
 
     /**

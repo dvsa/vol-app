@@ -54,8 +54,8 @@ final class RoleListTest extends QueryHandlerTestCase
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals([['role' => Role::ROLE_OPERATOR_TC], ['role' => Role::ROLE_OPERATOR_ADMIN]], $result['result']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame([['role' => Role::ROLE_OPERATOR_TC], ['role' => Role::ROLE_OPERATOR_ADMIN]], $result['result']);
     }
 
     public function testHandleQueryTcConsultantDisabled(): void
@@ -86,7 +86,7 @@ final class RoleListTest extends QueryHandlerTestCase
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(1, $result['count']);
-        $this->assertEquals([1 => ['role' => Role::ROLE_OPERATOR_ADMIN]], $result['result']);
+        $this->assertSame(1, $result['count']);
+        $this->assertSame([1 => ['role' => Role::ROLE_OPERATOR_ADMIN]], $result['result']);
     }
 }

@@ -20,7 +20,7 @@ final class UpdatePeopleTest extends MockeryTestCase
 
         $sut = UpdatePeople::create($data);
 
-        $this->assertEquals(9999, $sut->getVersion());
-        $this->assertEquals('unit_person', $sut->getPerson());
+        $this->assertSame(9999, $sut->getVersion());
+        $this->assertSame('unit_person', $sut->getPerson());
     }
 }

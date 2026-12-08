@@ -73,7 +73,7 @@ final class CloseExpiredWindowsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWhenNoWindowsToBeClosed(): void
@@ -96,6 +96,6 @@ final class CloseExpiredWindowsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

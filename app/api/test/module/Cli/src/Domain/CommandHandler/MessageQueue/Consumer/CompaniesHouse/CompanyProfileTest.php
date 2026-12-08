@@ -151,7 +151,7 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
             AbstractConsumer::NOTHING_TO_PROCESS_MESSAGE
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     protected function getMockQueueService(): mixed

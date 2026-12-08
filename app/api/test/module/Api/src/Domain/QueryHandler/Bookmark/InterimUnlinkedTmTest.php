@@ -70,7 +70,7 @@ final class InterimUnlinkedTmTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($entity);
 
-        $this->assertEquals(['id' => 111, 'transportManagers' => ['foo', 'bar']], $this->sut->handleQuery($query));
+        $this->assertSame(['id' => 111, 'transportManagers' => ['foo', 'bar']], $this->sut->handleQuery($query));
     }
 
     private function transportManager(string $action): m\MockInterface

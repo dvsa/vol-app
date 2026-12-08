@@ -42,7 +42,7 @@ final class DeltaActionLinksTest extends MockeryTestCase
 
         $this->sm->setService('translator', $mockTranslate);
 
-        $this->assertEquals($expected, $this->sut->render($data, []));
+        $this->assertSame($expected, $this->sut->render($data, []));
     }
 
     /**

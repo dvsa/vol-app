@@ -98,7 +98,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             'appliedVia' => 'foo'
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryWithUpdated(): void
@@ -161,7 +161,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             'appliedVia' => 'foo'
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryReadOnlyUser(): void
@@ -233,7 +233,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             'niFlag' => 'Y',
             'appliedVia' => 'foo'
         ];
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     protected function setAuthUser(mixed $role = null): void

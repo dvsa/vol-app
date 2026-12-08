@@ -30,7 +30,7 @@ final class CurrentUserTest extends MockeryTestCase
 
         $sut = new CurrentUser($mockAuth);
 
-        $this->assertEquals($data, $sut->getUserData());
+        $this->assertSame($data, $sut->getUserData());
     }
 
     public function testHasPermission(): void
@@ -40,6 +40,6 @@ final class CurrentUserTest extends MockeryTestCase
         $mockAuth->shouldReceive('isGranted')->with('PERMISSION1')->once()->andReturn('RESULT');
 
         $sut = new CurrentUser($mockAuth);
-        $this->assertEquals('RESULT', $sut->hasPermission('PERMISSION1'));
+        $this->assertSame('RESULT', $sut->hasPermission('PERMISSION1'));
     }
 }

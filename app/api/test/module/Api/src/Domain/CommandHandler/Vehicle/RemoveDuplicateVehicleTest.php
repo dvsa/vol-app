@@ -69,6 +69,6 @@ final class RemoveDuplicateVehicleTest extends AbstractCommandHandlerTestCase
             'messages' => ['Goods discs ceased for licence vehicle: 1']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

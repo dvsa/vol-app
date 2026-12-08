@@ -35,6 +35,6 @@ final class SelfserveIssuedPermitsSummaryTest extends QueryHandlerTestCase
             ->andReturn($rows);
 
         $result = $this->sut->handleQuery(SelfserveIssuedPermitsSummaryQry::create(['organisation' => $organisationId]));
-        $this->assertEquals($rows, $result);
+        $this->assertSame($rows, $result);
     }
 }

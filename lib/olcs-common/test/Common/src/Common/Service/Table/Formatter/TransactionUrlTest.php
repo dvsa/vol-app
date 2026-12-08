@@ -82,6 +82,6 @@ final class TransactionUrlTest extends MockeryTestCase
             )
             ->andReturn('the_url');
 
-        $this->assertEquals('<a class="govuk-link" href="the_url">1</a>', $this->sut->format(['transactionId' => 1], []));
+        $this->assertSame('<a class="govuk-link" href="the_url">1</a>', $this->sut->format(['transactionId' => 1], []));
     }
 }

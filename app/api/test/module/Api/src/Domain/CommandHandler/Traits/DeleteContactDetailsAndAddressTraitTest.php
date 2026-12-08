@@ -35,7 +35,7 @@ final class DeleteContactDetailsAndAddressTraitTest extends AbstractCommandHandl
     {
         $this->sut = new DeleteContactDetailsAndAddressTraitStub();
         $this->sut->injectReposStub();
-        $this->assertEquals(['ContactDetails', 'Address'], $this->sut->getExtraRepos());
+        $this->assertSame(['ContactDetails', 'Address'], $this->sut->getExtraRepos());
     }
 
     public function testInjectRepos(): void
@@ -43,7 +43,7 @@ final class DeleteContactDetailsAndAddressTraitTest extends AbstractCommandHandl
         $this->sut = new DeleteContactDetailsAndAddressTraitStub();
         $this->sut->setExtraRepos(['ContactDetails', 'Address']);
         $this->sut->injectReposStub();
-        $this->assertEquals(['ContactDetails', 'Address'], $this->sut->getExtraRepos());
+        $this->assertSame(['ContactDetails', 'Address'], $this->sut->getExtraRepos());
     }
 
     public function testMaybeDeleteContactDetailsAndAddressWithAddressNull(): void

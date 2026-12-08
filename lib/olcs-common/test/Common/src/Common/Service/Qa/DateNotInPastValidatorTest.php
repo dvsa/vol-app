@@ -71,7 +71,7 @@ final class DateNotInPastValidatorTest extends MockeryTestCase
             DateNotInPastValidator::ERR_DATE_IN_PAST => 'Date is in the past'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->dateNotInPastValidator->getMessages()
         );

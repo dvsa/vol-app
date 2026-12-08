@@ -56,7 +56,7 @@ final class SearchTest extends MockeryTestCase
     {
         $this->sut->setQuery($query);
 
-        $this->assertEquals($expected, $this->sut->getLimit());
+        $this->assertSame($expected, $this->sut->getLimit());
     }
 
     /**
@@ -77,7 +77,7 @@ final class SearchTest extends MockeryTestCase
     {
         $this->sut->setQuery($query);
 
-        $this->assertEquals($expected, $this->sut->getPage());
+        $this->assertSame($expected, $this->sut->getPage());
     }
 
     /**
@@ -105,7 +105,7 @@ final class SearchTest extends MockeryTestCase
         $this->sut->setIndex('application');
         $this->sut->setRequest($mockRequest);
 
-        $this->assertEquals('table', $this->sut->fetchResultsTable());
+        $this->assertSame('table', $this->sut->fetchResultsTable());
     }
 
     public function testFetchResultsTableNoResults(): void
@@ -120,7 +120,7 @@ final class SearchTest extends MockeryTestCase
         $this->sut->setIndex('application');
         $this->sut->setRequest($mockRequest);
 
-        $this->assertEquals('table', $this->sut->fetchResultsTable());
+        $this->assertSame('table', $this->sut->fetchResultsTable());
     }
 
     public function testFetchResults(): void

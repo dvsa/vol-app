@@ -41,6 +41,6 @@ final class VariationLvaAdapterTest extends MockeryTestCase
             ->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(5);
 
-        $this->assertEquals(5, $this->sut->getIdentifier());
+        $this->assertSame(5, $this->sut->getIdentifier());
     }
 }

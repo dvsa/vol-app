@@ -119,8 +119,8 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) copied', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) copied', $res['messages'][0]);
     }
 
     public function testHandleCommandWithException(): void
@@ -247,8 +247,8 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) copied', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) copied', $res['messages'][0]);
     }
 
     public function testHandleCommandWithBusReg(): void
@@ -309,8 +309,8 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) copied', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) copied', $res['messages'][0]);
     }
 
     public function testHandleCommandWithCases(): void
@@ -393,8 +393,8 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) copied', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) copied', $res['messages'][0]);
     }
 
     public function testHandleCommandWithIrfo(): void
@@ -449,8 +449,8 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) copied', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) copied', $res['messages'][0]);
     }
 
     public function testHandleCommandWithIrhpApplication(): void
@@ -509,8 +509,8 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) copied', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) copied', $res['messages'][0]);
     }
 
     public function testHandleCommandWithTransportManager(): void
@@ -565,8 +565,8 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) copied', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) copied', $res['messages'][0]);
     }
 
     /**
@@ -627,8 +627,8 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) copied', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) copied', $res['messages'][0]);
     }
 
     public function testHandleCommandWithWrongType(): void

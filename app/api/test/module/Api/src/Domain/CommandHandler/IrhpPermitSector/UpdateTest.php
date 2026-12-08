@@ -85,6 +85,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ['Irhp Permit Sector Quota updated'],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -26,13 +26,13 @@ final class UpdateGoodsVehicleTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateGoodsVehicle::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(2, $command->getVersion());
-        $this->assertEquals(1000, $command->getPlatedWeight());
-        $this->assertEquals('01/01/2017', $command->getReceivedDate());
-        $this->assertEquals('02/01/2017', $command->getSpecifiedDate());
-        $this->assertEquals('03/01/2017', $command->getSeedDate());
-        $this->assertEquals('04/01/2017', $command->getSentDate());
-        $this->assertEquals('05/01/2017', $command->getRemovalDate());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(2, $command->getVersion());
+        $this->assertSame(1000, $command->getPlatedWeight());
+        $this->assertSame('01/01/2017', $command->getReceivedDate());
+        $this->assertSame('02/01/2017', $command->getSpecifiedDate());
+        $this->assertSame('03/01/2017', $command->getSeedDate());
+        $this->assertSame('04/01/2017', $command->getSentDate());
+        $this->assertSame('05/01/2017', $command->getRemovalDate());
     }
 }

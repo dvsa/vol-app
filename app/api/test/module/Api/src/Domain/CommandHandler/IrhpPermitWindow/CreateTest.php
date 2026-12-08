@@ -80,7 +80,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'messages' => ["IRHP Permit Window '1' created"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**

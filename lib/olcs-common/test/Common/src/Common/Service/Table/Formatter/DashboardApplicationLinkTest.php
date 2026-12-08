@@ -42,7 +42,7 @@ final class DashboardApplicationLinkTest extends MockeryTestCase
             ->andReturn($expectedRoute . '/' . $value)
             ->getMock();
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     /**

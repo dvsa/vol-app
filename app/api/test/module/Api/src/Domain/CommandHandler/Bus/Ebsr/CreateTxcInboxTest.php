@@ -80,6 +80,6 @@ final class CreateTxcInboxTest extends AbstractCommandHandlerTestCase
             'Txc Inbox record created for ' . $organisationName
         ];
 
-        $this->assertEquals($expected, $result->getMessages());
+        $this->assertSame($expected, $result->getMessages());
     }
 }

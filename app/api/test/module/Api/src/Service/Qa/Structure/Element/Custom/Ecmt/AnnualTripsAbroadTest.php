@@ -38,7 +38,7 @@ final class AnnualTripsAbroadTest extends MockeryTestCase
             'text' => $textRepresentation,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $annualTripsAbroad->getRepresentation()
         );

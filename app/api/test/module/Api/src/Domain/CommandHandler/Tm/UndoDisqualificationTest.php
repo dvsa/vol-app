@@ -83,7 +83,7 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             'messages' => ['Disqualification removed']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithCurrentStatus(): void
@@ -119,6 +119,6 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             'messages' => ['TM status is not disqualified']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

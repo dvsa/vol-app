@@ -74,7 +74,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
         //  call & check
         $actual = $this->sut->fetchListOptions(null);
 
-        $this->assertEquals([], $actual);
+        $this->assertSame([], $actual);
     }
 
     public function testFetchListOptionsEmptyLicenceId(): void
@@ -109,7 +109,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
         //  call & check
         $actual = $this->sut->fetchListOptions($ctx);
 
-        $this->assertEquals('EXPECT', $actual);
+        $this->assertSame('EXPECT', $actual);
     }
 
     public function testFetchListOptionsEmptyLicenceIdUseGroup(): void
@@ -140,6 +140,6 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
         //  call & check
         $actual = $this->sut->fetchListOptions(null, true);
 
-        $this->assertEquals('EXPECT', $actual);
+        $this->assertSame('EXPECT', $actual);
     }
 }

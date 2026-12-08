@@ -23,7 +23,7 @@ final class MaxPermittedReachedByTypeAndOrganisationTest extends \PHPUnit\Framew
             ]
         );
 
-        $this->assertEquals($irhpPermitTypeId, $query->getIrhpPermitType());
-        $this->assertEquals($organisationId, $query->getOrganisation());
+        $this->assertSame($irhpPermitTypeId, $query->getIrhpPermitType());
+        $this->assertSame($organisationId, $query->getOrganisation());
     }
 }

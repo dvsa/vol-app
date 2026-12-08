@@ -58,8 +58,8 @@ final class RequestReportTest extends AbstractCommandHandlerTestCase
             ->with($reportCode, m::type(\DateTime::class), m::type(\DateTime::class))
             ->andReturnUsing(
                 function ($code, $startDatetime, $endDatetime) use ($start, $end) {
-                    $this->assertEquals($start, $startDatetime->format('Y-m-d H:i:s'));
-                    $this->assertEquals($end, $endDatetime->format('Y-m-d H:i:s'));
+                    $this->assertSame($start, $startDatetime->format('Y-m-d H:i:s'));
+                    $this->assertSame($end, $endDatetime->format('Y-m-d H:i:s'));
                     return [
                         'reference' => 'OLCS-1234-FOO',
                         'code' => \Dvsa\Olcs\Api\Service\CpmsHelperInterface::RESPONSE_SUCCESS,
@@ -93,8 +93,8 @@ final class RequestReportTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         // assertions
-        $this->assertEquals(['Queue created', 'Report requested'], $result->getMessages());
-        $this->assertEquals(['queue' => 99, 'cpmsReport' => 'OLCS-1234-FOO'], $result->getIds());
+        $this->assertSame(['Queue created', 'Report requested'], $result->getMessages());
+        $this->assertSame(['queue' => 99, 'cpmsReport' => 'OLCS-1234-FOO'], $result->getIds());
     }
 
     public function testHandleCommandErrorFromCpms(): void
@@ -111,8 +111,8 @@ final class RequestReportTest extends AbstractCommandHandlerTestCase
             ->with($reportCode, m::type(\DateTime::class), m::type(\DateTime::class))
             ->andReturnUsing(
                 function ($code, $startDatetime, $endDatetime) use ($start, $end) {
-                    $this->assertEquals($start, $startDatetime->format('Y-m-d H:i:s'));
-                    $this->assertEquals($end, $endDatetime->format('Y-m-d H:i:s'));
+                    $this->assertSame($start, $startDatetime->format('Y-m-d H:i:s'));
+                    $this->assertSame($end, $endDatetime->format('Y-m-d H:i:s'));
                     return [
                         'message' => 'MESSAGE',
                         'code' => 'XXX',

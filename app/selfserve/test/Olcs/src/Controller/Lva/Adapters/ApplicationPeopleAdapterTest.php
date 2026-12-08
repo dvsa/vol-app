@@ -42,7 +42,7 @@ final class ApplicationPeopleAdapterTest extends MockeryTestCase
 
         $sut->loadPeopleData(AbstractController::LVA_LIC, 999);
 
-        $this->assertEquals($expect, $sut->canModify());
+        $this->assertSame($expect, $sut->canModify());
     }
 
     /**

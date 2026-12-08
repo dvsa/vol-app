@@ -65,7 +65,7 @@ final class ModifyTest extends AbstractHandlerTestCase
 
         $this->setIsValid('canAccessLicence', [123], false);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('licenceProviderProvider')]
@@ -85,7 +85,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         $this->setIsValid('canAccessCompanySubsidiary', [111], false);
         $this->setIsValid('canAccessLicence', [123], true);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('licenceProviderProvider')]
@@ -111,7 +111,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         $this->setIsValid('canAccessCompanySubsidiary', [111], true);
         $this->setIsValid('canAccessLicence', [123], true);
 
-        $this->assertEquals(true, $this->sut->isValid($dto));
+        $this->assertSame(true, $this->sut->isValid($dto));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('licenceProviderProvider')]
@@ -139,7 +139,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         $this->setIsValid('canAccessCompanySubsidiary', [111], true);
         $this->setIsValid('canAccessLicence', [123], true);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     public static function licenceProviderProvider(): array

@@ -54,8 +54,8 @@ final class UpdateFinancesTest extends AbstractCommandHandlerTestCase
         $this->assertSame($data['otherFinancesAmount'], $continuationDetail->getOtherFinancesAmount());
         $this->assertSame($data['otherFinancesDetails'], $continuationDetail->getOtherFinancesDetails());
 
-        $this->assertEquals(['ContinuationDetail finances updated'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail finances updated'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandNo(): void
@@ -89,8 +89,8 @@ final class UpdateFinancesTest extends AbstractCommandHandlerTestCase
         $this->assertNull($continuationDetail->getOtherFinancesAmount());
         $this->assertNull($continuationDetail->getOtherFinancesDetails());
 
-        $this->assertEquals(['ContinuationDetail finances updated'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail finances updated'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandFactoringYes(): void
@@ -122,8 +122,8 @@ final class UpdateFinancesTest extends AbstractCommandHandlerTestCase
         $this->assertSame($data['hasFactoring'], $continuationDetail->getHasFactoring());
         $this->assertSame($data['factoringAmount'], $continuationDetail->getFactoringAmount());
 
-        $this->assertEquals(['ContinuationDetail finances updated'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail finances updated'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandFactoringNo(): void
@@ -155,7 +155,7 @@ final class UpdateFinancesTest extends AbstractCommandHandlerTestCase
         $this->assertSame($data['hasFactoring'], $continuationDetail->getHasFactoring());
         $this->assertNull($continuationDetail->getFactoringAmount());
 
-        $this->assertEquals(['ContinuationDetail finances updated'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail finances updated'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 }

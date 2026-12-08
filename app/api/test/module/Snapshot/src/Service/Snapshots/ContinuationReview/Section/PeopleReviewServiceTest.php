@@ -135,7 +135,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetConfigFromDataNoPersons(): void
@@ -167,7 +167,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
 
         $continuationDetail->setLicence($mockLicence);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['emptyTableMessage' => 'continuations.people-empty-table-message.org_t_rc_translated'],
             $this->sut->getConfigFromData($continuationDetail)
         );

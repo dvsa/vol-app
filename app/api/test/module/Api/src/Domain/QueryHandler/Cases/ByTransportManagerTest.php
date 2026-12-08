@@ -43,7 +43,7 @@ final class ByTransportManagerTest extends QueryHandlerTestCase
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

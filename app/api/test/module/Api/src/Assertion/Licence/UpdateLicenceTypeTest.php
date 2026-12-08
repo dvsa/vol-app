@@ -47,7 +47,7 @@ final class UpdateLicenceTypeTest extends MockeryTestCase
             ->with(Permission::INTERNAL_USER)
             ->andReturn($isInternal);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth, $licence));
+        $this->assertSame($expected, $this->sut->assert($this->auth, $licence));
     }
 
     public static function providerAssert(): \Iterator

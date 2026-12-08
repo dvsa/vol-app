@@ -68,7 +68,7 @@ final class InterimConditionsUndertakingsTest extends QueryHandlerTestCase
             ->with('CONDITION')->once()
             ->andReturn(m::mock());
 
-        $this->assertEquals(['id' => 111], $this->sut->handleQuery($query));
+        $this->assertSame(['id' => 111], $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryBundleKeepsOnlyConditionsOfTheRequestedTypeHoldingIntZeroWhenTheConditionListIsLoaded(): void

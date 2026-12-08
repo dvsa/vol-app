@@ -41,7 +41,7 @@ final class AddressesTest extends MockeryTestCase
         $form->expects('has')->with('establishment_address')->andReturn(false);
         $this->expectConsultantAddressUsesNamesAsIds($form);
 
-        $this->assertEquals(
+        $this->assertSame(
             $form,
             $this->sut->getForm(
                 [

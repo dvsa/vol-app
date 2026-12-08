@@ -36,7 +36,7 @@ final class StockBasedRestrictedCountryIdsProviderTest extends MockeryTestCase
             $stockBasedPermitTypeConfigProvider
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $restrictedCountryIds,
             $stockBasedRestrictedCountryIdsProvider->getIds($irhpPermitStockId)
         );

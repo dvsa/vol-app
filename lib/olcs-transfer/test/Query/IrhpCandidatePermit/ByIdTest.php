@@ -16,7 +16,7 @@ final class ByIdTest extends \PHPUnit\Framework\TestCase
               'id' => 2,
             ]
         );
-        $this->assertEquals([
+        $this->assertSame([
         'id' => 2
         ], $sut->getArrayCopy());
     }

@@ -151,14 +151,14 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -192,7 +192,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $savedUser = $this->commonHandleCommandTest();
 
-        $this->assertEquals(UserEntity::USER_TYPE_PARTNER, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_PARTNER, $savedUser->getUserType());
     }
 
     public function testHandleCommandForLocalAuthority(): void
@@ -221,7 +221,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $savedUser = $this->commonHandleCommandTest();
 
-        $this->assertEquals(UserEntity::USER_TYPE_LOCAL_AUTHORITY, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_LOCAL_AUTHORITY, $savedUser->getUserType());
     }
 
     public function testHandleCommandForOperator(): void
@@ -250,7 +250,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $savedUser = $this->commonHandleCommandTest();
 
-        $this->assertEquals(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
     }
 
     public function testHandleCommandForTm(): void
@@ -284,7 +284,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $savedUser = $this->commonHandleCommandTest();
 
-        $this->assertEquals(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
     }
 
     public function testHandleCommandThrowsIncorrectUserTypeException(): void

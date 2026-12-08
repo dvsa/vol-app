@@ -19,6 +19,6 @@ final class ResetToNotYetSubmittedFromCancelledTest extends \PHPUnit\Framework\T
 
         $command = ResetToNotYetSubmittedFromCancelled::create($data);
 
-        $this->assertEquals($id, $command->getId());
+        $this->assertSame($id, $command->getId());
     }
 }

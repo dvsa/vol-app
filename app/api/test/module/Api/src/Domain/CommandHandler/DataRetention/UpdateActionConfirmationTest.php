@@ -56,7 +56,7 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testActionConfirmationIfStatusIsDelete(): void
@@ -90,7 +90,7 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testActionConfirmationReviewButCannotSetToTrue(): void
@@ -122,7 +122,7 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testActionConfirmationTrueButCannotDeleteSoResetToFalse(): void
@@ -156,7 +156,7 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testMultipleActionConfirmationToReview(): void
@@ -198,6 +198,6 @@ final class UpdateActionConfirmationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

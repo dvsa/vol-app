@@ -40,6 +40,6 @@ final class AddressTest extends MockeryTestCase
             ->with($address, ['addressFields' => ['addressLine1', 'addressLine2', 'addressLine3', 'addressLine4', 'town', 'postcode', 'countryCode']])
             ->andReturn($string);
 
-        $this->assertEquals($string, $this->sut->__invoke($address));
+        $this->assertSame($string, $this->sut->__invoke($address));
     }
 }

@@ -41,6 +41,6 @@ final class InternalApplicationsSummaryTest extends QueryHandlerTestCase
                 ['licence' => $licenceId, 'status' => $status]
             )
         );
-        $this->assertEquals($rows, $result);
+        $this->assertSame($rows, $result);
     }
 }

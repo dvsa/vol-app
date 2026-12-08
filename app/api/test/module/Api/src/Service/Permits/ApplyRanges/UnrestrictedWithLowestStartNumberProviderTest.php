@@ -27,7 +27,7 @@ final class UnrestrictedWithLowestStartNumberProviderTest extends MockeryTestCas
         $ranges = [$range1, $range2, $range3, $range4, $range5];
         $unrestrictedWithLowestStartNumberProvider = new UnrestrictedWithLowestStartNumberProvider();
 
-        $this->assertEquals(
+        $this->assertSame(
             $range4,
             $unrestrictedWithLowestStartNumberProvider->getRange($ranges)
         );

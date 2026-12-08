@@ -55,8 +55,8 @@ final class GovUkAccountServiceTest extends MockeryTestCase
         $this->assertArrayHasKey('nbf', $payload);
         $this->assertArrayHasKey('exp', $payload);
 
-        $this->assertEquals('value_1', $payload['property_1']);
-        $this->assertEquals('value_2', $payload['property_2']);
+        $this->assertSame('value_1', $payload['property_1']);
+        $this->assertSame('value_2', $payload['property_2']);
 
         $this->assertMatchesRegularExpression('/^guka_state_[a-f0-9]{32}$/', $payload['jti']);
 
@@ -83,7 +83,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
         $this->assertArrayHasKey('jti', $payload);
         $this->assertArrayHasKey('exp', $payload);
 
-        $this->assertEquals('value_1', $payload['property_1']);
+        $this->assertSame('value_1', $payload['property_1']);
         $this->assertMatchesRegularExpression('/^guka_state_[a-f0-9]{32}$/', $payload['jti']);
         $this->assertGreaterThanOrEqual($currentTimestamp + 60, $payload['exp']);
     }
@@ -100,8 +100,8 @@ final class GovUkAccountServiceTest extends MockeryTestCase
             m::on(function ($params) {
                 $this->assertArrayHasKey('scope', $params);
                 $this->assertArrayHasKey('redirect_uri', $params);
-                $this->assertEquals($this->provider::DEFAULT_SCOPES, $params['scope']);
-                $this->assertEquals('logged_in_uri', $params['redirect_uri']);
+                $this->assertSame($this->provider::DEFAULT_SCOPES, $params['scope']);
+                $this->assertSame('logged_in_uri', $params['redirect_uri']);
                 return true;
             })
         )->andReturn('some_url');
@@ -145,7 +145,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
     {
         $result = GovUkAccountService::meetsVectorOfTrust($actual, $minimumConfidence);
 
-        $this->assertEquals($shouldPass, $result);
+        $this->assertSame($shouldPass, $result);
     }
 
     public static function dataProviderMeetsVectorOfTrust(): \Iterator
@@ -189,7 +189,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpProcessNames')]
     public function testProcessNames(array $nameData, array $expectedOutput): void
     {
-        $this->assertEquals($expectedOutput, GovUkAccountService::processNames($nameData));
+        $this->assertSame($expectedOutput, GovUkAccountService::processNames($nameData));
     }
 
     public static function dpProcessNames(): \Iterator

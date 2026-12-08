@@ -72,6 +72,6 @@ Test the Bus Reg GrantNewText3 filter')]
         $publicationLink->expects('getBusReg')->withNoArgs()->andReturn($busRegMock);
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
-        $this->assertEquals($expectedString, $output->getText3());
+        $this->assertSame($expectedString, $output->getText3());
     }
 }

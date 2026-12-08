@@ -84,7 +84,7 @@ final class FeeListTest extends QueryHandlerTestCase
             'totalOutstanding' => '200.00',
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testHandleQueryWithLicence(): void
@@ -143,7 +143,7 @@ final class FeeListTest extends QueryHandlerTestCase
             'totalOutstanding' => '200.00',
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testHandleQueryWithApplication(): void
@@ -202,6 +202,6 @@ final class FeeListTest extends QueryHandlerTestCase
             'totalOutstanding' => '200.00',
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

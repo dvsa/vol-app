@@ -44,7 +44,7 @@ final class RefDataTest extends MockeryTestCase
             'separator' => '@unit_Sepr@',
         ];
 
-        $this->assertEquals($expect, $this->sut->format($data, $col));
+        $this->assertSame($expect, $this->sut->format($data, $col));
     }
 
     /**

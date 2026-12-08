@@ -50,7 +50,7 @@ final class DataGovUkTest extends MockeryTestCase
             ->with(m::pattern('/data_gov_uk_psv_operator_list$/'))
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchPsvOperatorList());
+        $this->assertSame($this->mockResult, $this->sut->fetchPsvOperatorList());
     }
 
     public function testFetchOperatorLicences(): void
@@ -69,7 +69,7 @@ final class DataGovUkTest extends MockeryTestCase
             ->with(m::pattern('/data_gov_uk_operator_licence_view (.*)IN \(\?, \?, \?\)$/'))
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchOperatorLicences($areas));
+        $this->assertSame($this->mockResult, $this->sut->fetchOperatorLicences($areas));
     }
 
     public function testBusRegisteredOnly(): void
@@ -88,7 +88,7 @@ final class DataGovUkTest extends MockeryTestCase
             ->with(m::pattern('/data_gov_uk_bus_registered_only_view (.*)IN \(\?, \?, \?\)$/'))
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchBusRegisteredOnly($areas));
+        $this->assertSame($this->mockResult, $this->sut->fetchBusRegisteredOnly($areas));
     }
 
     public function testBusVariation(): void
@@ -108,6 +108,6 @@ final class DataGovUkTest extends MockeryTestCase
             ->with(m::pattern('/data_gov_uk_bus_variation_view (.*)IN \(\?\)$/'))
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchBusVariation($areas));
+        $this->assertSame($this->mockResult, $this->sut->fetchBusVariation($areas));
     }
 }

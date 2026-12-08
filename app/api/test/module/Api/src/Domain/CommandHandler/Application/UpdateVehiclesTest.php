@@ -118,9 +118,9 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('Y', $application->getHasEnteredReg());
+        $this->assertSame('Y', $application->getHasEnteredReg());
     }
 
     public function testHandleCommandWithoutVehiclesWithPartial(): void
@@ -164,8 +164,8 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('Y', $application->getHasEnteredReg());
+        $this->assertSame('Y', $application->getHasEnteredReg());
     }
 }

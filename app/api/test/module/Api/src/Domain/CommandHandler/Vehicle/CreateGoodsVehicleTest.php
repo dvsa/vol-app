@@ -391,7 +391,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $vehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
@@ -403,7 +403,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             $savedLicenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $savedLicenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
     }
 
     public function testHandleCommandIdentifyDuplicates(): void
@@ -473,14 +473,14 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $savedVehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
 
         $this->assertSame($savedVehicle, $savedLicenceVehicle->getVehicle());
-        $this->assertEquals('ABC123', $savedVehicle->getVrm());
-        $this->assertEquals(100, $savedVehicle->getPlatedWeight());
+        $this->assertSame('ABC123', $savedVehicle->getVrm());
+        $this->assertSame(100, $savedVehicle->getPlatedWeight());
 
         $this->assertSame($licence, $savedLicenceVehicle->getLicence());
         $this->assertSame(
@@ -558,14 +558,14 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $savedVehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
 
         $this->assertSame($savedVehicle, $savedLicenceVehicle->getVehicle());
-        $this->assertEquals('ABC123', $savedVehicle->getVrm());
-        $this->assertEquals(100, $savedVehicle->getPlatedWeight());
+        $this->assertSame('ABC123', $savedVehicle->getVrm());
+        $this->assertSame(100, $savedVehicle->getPlatedWeight());
 
         $this->assertSame($licence, $savedLicenceVehicle->getLicence());
         $this->assertSame(
@@ -651,14 +651,14 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $savedVehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
 
         $this->assertSame($savedVehicle, $savedLicenceVehicle->getVehicle());
-        $this->assertEquals('ABC123', $savedVehicle->getVrm());
-        $this->assertEquals(100, $savedVehicle->getPlatedWeight());
+        $this->assertSame('ABC123', $savedVehicle->getVrm());
+        $this->assertSame(100, $savedVehicle->getPlatedWeight());
 
         $this->assertSame($licence, $savedLicenceVehicle->getLicence());
         $this->assertSame(
@@ -741,7 +741,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $vehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
@@ -754,7 +754,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             $savedLicenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $savedLicenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
     }
 
     public function testHandleCommandForApplicationNoActivevehicles(): void
@@ -819,7 +819,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $vehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
@@ -832,7 +832,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             $savedLicenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $savedLicenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
     }
 
     public function testHandleCommandForApplicationWithException(): void

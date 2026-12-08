@@ -147,7 +147,7 @@ final class FormElementMessageFormatterTest extends MockeryTestCase
 
         // Assert
         $provider = $this->sut->getReplacementFor(static::MESSAGE_KEY);
-        $this->assertEquals(static::DEFAULT_MESSAGE, call_user_func($provider));
+        $this->assertSame(static::DEFAULT_MESSAGE, call_user_func($provider));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

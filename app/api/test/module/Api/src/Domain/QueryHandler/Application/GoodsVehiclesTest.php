@@ -124,6 +124,6 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
             'allVehicleCount' => 4
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

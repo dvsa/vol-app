@@ -63,7 +63,7 @@ final class CommunityLicenceStatusTest extends MockeryTestCase
             ->andReturn('the_url')
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             $url,
             $this->sut->format($data, [])
         );

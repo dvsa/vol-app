@@ -179,14 +179,14 @@ final class StopTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals(111, $communityLicSuspension->getId());
-        $this->assertEquals(10, $communityLicSuspension->getCommunityLic()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame(111, $communityLicSuspension->getId());
+        $this->assertSame(10, $communityLicSuspension->getCommunityLic()->getId());
         $this->assertEquals(new DateTime($startDate), $communityLicSuspension->getStartDate());
         $this->assertEquals(new DateTime($endDate), $communityLicSuspension->getEndDate());
-        $this->assertEquals(222, $communityLicSuspensionReason->getId());
-        $this->assertEquals(111, $communityLicSuspensionReason->getCommunityLicSuspension()->getId());
-        $this->assertEquals('reason', $communityLicSuspensionReason->getType()->getId());
+        $this->assertSame(222, $communityLicSuspensionReason->getId());
+        $this->assertSame(111, $communityLicSuspensionReason->getCommunityLicSuspension()->getId());
+        $this->assertSame('reason', $communityLicSuspensionReason->getType()->getId());
     }
 
     public static function dataProvider(): \Iterator
@@ -310,14 +310,14 @@ final class StopTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals(111, $communityLicSuspension->getId());
-        $this->assertEquals(10, $communityLicSuspension->getCommunityLic()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame(111, $communityLicSuspension->getId());
+        $this->assertSame(10, $communityLicSuspension->getCommunityLic()->getId());
         $this->assertEquals(new DateTime($startDate), $communityLicSuspension->getStartDate());
         $this->assertEquals(new DateTime($endDate), $communityLicSuspension->getEndDate());
-        $this->assertEquals(222, $communityLicSuspensionReason->getId());
-        $this->assertEquals(111, $communityLicSuspensionReason->getCommunityLicSuspension()->getId());
-        $this->assertEquals('reason', $communityLicSuspensionReason->getType()->getId());
+        $this->assertSame(222, $communityLicSuspensionReason->getId());
+        $this->assertSame(111, $communityLicSuspensionReason->getCommunityLicSuspension()->getId());
+        $this->assertSame('reason', $communityLicSuspensionReason->getType()->getId());
     }
 
     public function testHandleCommandWithdrawal(): void
@@ -408,12 +408,12 @@ final class StopTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals(111, $communityLicWithdrawal->getId());
-        $this->assertEquals(10, $communityLicWithdrawal->getCommunityLic()->getId());
-        $this->assertEquals(222, $communityLicWithdrawalReason->getId());
-        $this->assertEquals(111, $communityLicWithdrawalReason->getCommunityLicWithdrawal()->getId());
-        $this->assertEquals('reason', $communityLicWithdrawalReason->getType()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame(111, $communityLicWithdrawal->getId());
+        $this->assertSame(10, $communityLicWithdrawal->getCommunityLic()->getId());
+        $this->assertSame(222, $communityLicWithdrawalReason->getId());
+        $this->assertSame(111, $communityLicWithdrawalReason->getCommunityLicWithdrawal()->getId());
+        $this->assertSame('reason', $communityLicWithdrawalReason->getType()->getId());
     }
 
     public function testCommandHandlerWithException(): void

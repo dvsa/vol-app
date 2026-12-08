@@ -134,7 +134,7 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
 
         $multilateralFeeBreakdownGenerator = new MultilateralFeeBreakdownGenerator();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $multilateralFeeBreakdownGenerator->generate($irhpApplication)
         );

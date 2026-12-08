@@ -96,6 +96,6 @@ final class DeleteBusTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($previousId, $result->getId('previousBusRegId'));
+        $this->assertSame($previousId, $result->getId('previousBusRegId'));
     }
 }

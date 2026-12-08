@@ -189,6 +189,6 @@ final class ProcessInspectionRequestEmailTest extends AbstractCommandHandlerTest
         $expectedLogMessage = '==Unable to find the inspection request from the email subject line: '
             . '[ Maintenance Inspection ] REQUEST=23456,STATUS=S';
 
-        $this->assertEquals($expectedLogMessage, $this->logRecorder->records[0]['message']);
+        $this->assertSame($expectedLogMessage, $this->logRecorder->records[0]['message']);
     }
 }

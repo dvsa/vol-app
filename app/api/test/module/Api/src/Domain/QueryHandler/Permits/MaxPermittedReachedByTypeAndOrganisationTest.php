@@ -117,7 +117,7 @@ final class MaxPermittedReachedByTypeAndOrganisationTest extends QueryHandlerTes
             'maxPermittedReached' => $expectedMaxPermittedReached
         ];
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public static function dpHandleQueryEcmtAnnual(): \Iterator
@@ -143,7 +143,7 @@ final class MaxPermittedReachedByTypeAndOrganisationTest extends QueryHandlerTes
             )
         );
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public static function dpHandleQueryNotEcmtAnnual(): \Iterator

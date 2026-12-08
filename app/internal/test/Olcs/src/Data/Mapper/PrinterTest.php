@@ -26,7 +26,7 @@ final class PrinterTest extends MockeryTestCase
     {
         $data = ['foo' => 'bar'];
         $expected = ['printer-details' => ['foo' => 'bar']];
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public function testMapFromForm(): void
@@ -34,7 +34,7 @@ final class PrinterTest extends MockeryTestCase
         $data = ['printer-details' => ['foo' => 'bar']];
         $expected = ['foo' => 'bar'];
 
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     public function testMapFromErrors(): void
@@ -65,6 +65,6 @@ final class PrinterTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 }

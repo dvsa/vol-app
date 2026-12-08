@@ -32,7 +32,7 @@ final class InsMoreFreqNoTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $bookmark->render()
         );

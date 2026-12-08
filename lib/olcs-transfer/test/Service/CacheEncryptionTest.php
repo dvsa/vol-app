@@ -227,7 +227,7 @@ final class CacheEncryptionTest extends MockeryTestCase
 
         $sut = new CacheEncryption($cache, self::NODE_KEY, self::SHARED_KEY, self::NODE_SUFFIX);
 
-        $this->assertEquals($sut->hasItem($this->cacheIdentifier, $encryptionMode), $hasItem);
+        $this->assertSame($sut->hasItem($this->cacheIdentifier, $encryptionMode), $hasItem);
     }
 
     public static function dpHasItemProvider(): \Iterator
@@ -254,7 +254,7 @@ final class CacheEncryptionTest extends MockeryTestCase
         $cache->expects('hasItem')->with($cacheIdentifier)->andReturn($hasItem);
 
         $sut = new CacheEncryption($cache, self::NODE_KEY, self::SHARED_KEY, self::NODE_SUFFIX);
-        $this->assertEquals($sut->hasCustomItem($identifier, $uniqueId), $hasItem);
+        $this->assertSame($sut->hasCustomItem($identifier, $uniqueId), $hasItem);
     }
 
     public static function dpTrueFalseProvider(): \Iterator
@@ -324,7 +324,7 @@ final class CacheEncryptionTest extends MockeryTestCase
             ->expects('get')->withNoArgs()
             ->andReturnUsing(static fn () => $storedValue);
 
-        $this->assertEquals($originalValue, $sut->getItem($this->cacheIdentifier, $encryptionMode));
+        $this->assertSame($originalValue, $sut->getItem($this->cacheIdentifier, $encryptionMode));
     }
 
     public function testGetCustomCacheIdentifierForCqrs(): void
@@ -337,7 +337,7 @@ final class CacheEncryptionTest extends MockeryTestCase
 
         foreach ($map as $dtoClass => $cacheIdentifier) {
             $dto->expects('getDtoClassName')->withNoArgs()->andReturn($dtoClass);
-            $this->assertEquals($cacheIdentifier, $sut->getCustomCacheIdentifierForCqrs($dto));
+            $this->assertSame($cacheIdentifier, $sut->getCustomCacheIdentifierForCqrs($dto));
         }
 
         $dto->expects('getDtoClassName')->withNoArgs()->andReturn('dto');
@@ -364,7 +364,7 @@ final class CacheEncryptionTest extends MockeryTestCase
         $map = CacheEncryption::QUERY_MAP;
 
         foreach ($map as $dtoClass => $cacheIdentifier) {
-            $this->assertEquals($dtoClass, $sut->getQueryFromCustomIdentifier($cacheIdentifier));
+            $this->assertSame($dtoClass, $sut->getQueryFromCustomIdentifier($cacheIdentifier));
         }
     }
 

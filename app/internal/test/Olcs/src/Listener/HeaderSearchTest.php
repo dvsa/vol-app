@@ -175,12 +175,12 @@ final class HeaderSearchTest extends TestCase
     public function testGetViewHelperManager(): void
     {
         $this->sut->setViewHelperManager('foo');
-        $this->assertEquals('foo', $this->sut->getViewHelperManager());
+        $this->assertSame('foo', $this->sut->getViewHelperManager());
     }
 
     public function testSetViewHelperManager(): void
     {
         $this->assertSame($this->sut->setViewHelperManager('foo'), $this->sut);
-        $this->assertEquals('foo', $this->sut->getViewHelperManager());
+        $this->assertSame('foo', $this->sut->getViewHelperManager());
     }
 }

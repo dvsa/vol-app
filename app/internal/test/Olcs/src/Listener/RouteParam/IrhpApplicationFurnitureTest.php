@@ -128,7 +128,7 @@ final class IrhpApplicationFurnitureTest extends TestCase
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
                         function ($view) {
-                            $this->assertEquals('sections/irhp-application/partials/right', $view->getTemplate());
+                            $this->assertSame('sections/irhp-application/partials/right', $view->getTemplate());
                         }
                     )
                     ->getMock()

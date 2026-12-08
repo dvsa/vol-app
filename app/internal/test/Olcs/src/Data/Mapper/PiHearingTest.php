@@ -188,7 +188,7 @@ final class PiHearingTest extends MockeryTestCase
         $mockForm = m::mock(FormInterface::class);
         $errors = ['field' => 'data', 'messages' => []];
 
-        $this->assertEquals($errors, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, Sut::mapFromErrors($mockForm, $errors));
     }
 
     public function testMapFromErrorsHearDateBeforePi(): void
@@ -204,6 +204,6 @@ final class PiHearingTest extends MockeryTestCase
             ->andReturnNull();
         $errors = ['messages' => ['HEARING_DATE_BEFORE_PI' => '2017-05-26']];
 
-        $this->assertEquals(['messages' => []], Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame(['messages' => []], Sut::mapFromErrors($mockForm, $errors));
     }
 }

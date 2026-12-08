@@ -98,7 +98,7 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
             ->with($this->ranges)
             ->andReturn([$this->range2]);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range2,
             $this->forCpWithNoCountriesProvider->selectRange($this->result, $this->ranges)
         );
@@ -108,7 +108,7 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
             '    - using restricted range with fewest countries: id 45 with countries IT, RU'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->result->getMessages()
         );
@@ -153,7 +153,7 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
             ->with($this->result, $rangesWithFewestCountries)
             ->andReturn($this->range1);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range1,
             $this->forCpWithNoCountriesProvider->selectRange($this->result, $this->ranges)
         );
@@ -163,7 +163,7 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
             '    - multiple ranges have the fewest countries',
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->result->getMessages()
         );
@@ -176,7 +176,7 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
             ->once()
             ->andReturn($this->range2);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range2,
             $this->forCpWithNoCountriesProvider->selectRange($this->result, $this->ranges)
         );
@@ -185,7 +185,7 @@ final class ForCpWithNoCountriesProviderTest extends MockeryTestCase
             '    - using unrestricted range with lowest start number: id 45 starts at 400'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->result->getMessages()
         );

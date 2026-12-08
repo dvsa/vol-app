@@ -91,6 +91,6 @@ final class MaxStockPermitsTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery(MaxStockPermitsQry::create(['licence' => $licenceId]));
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

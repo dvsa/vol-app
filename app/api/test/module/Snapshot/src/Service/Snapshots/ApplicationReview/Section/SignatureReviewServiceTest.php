@@ -71,7 +71,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
             'markup' => "markup-application_undertakings_signature-translated"
         ];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 
     public function testDigitalSignature(): void
@@ -95,7 +95,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
         ]);
         $expected = ['markup' => "test-name__29 Jan 2019__29 Jan 2019__translated"];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 
     public static function physicalSignatureDataProvider(): \Iterator

@@ -30,6 +30,6 @@ final class PluginManagerFactoryTest extends MockeryTestCase
         $service = $sut->__invoke($mockSl, PluginManager::class);
 
         $this->assertInstanceOf(PluginManager::class, $service);
-        $this->assertEquals('dataService', $service->get('test'));
+        $this->assertSame('dataService', $service->get('test'));
     }
 }

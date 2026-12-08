@@ -115,8 +115,8 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($this->sut->getMessage()->getSubjectVariables(), [$subjectSentAt, $notificationNumber]);
-        $this->assertEquals($this->sut->getMessage()->getDocs(), [$documentId]);
+        $this->assertSame($this->sut->getMessage()->getSubjectVariables(), [$subjectSentAt, $notificationNumber]);
+        $this->assertSame($this->sut->getMessage()->getDocs(), [$documentId]);
     }
 
     /**
@@ -177,7 +177,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $this->assertInstanceOf(Result::class, $result);
         $expectedSubjectVars = [SendErruErrors::UNKNOWN_DATE, SendErruErrors::UNKNOWN_BUSINESS_CASE];
-        $this->assertEquals($this->sut->getMessage()->getSubjectVariables(), $expectedSubjectVars);
-        $this->assertEquals($this->sut->getMessage()->getDocs(), [$documentId]);
+        $this->assertSame($this->sut->getMessage()->getSubjectVariables(), $expectedSubjectVars);
+        $this->assertSame($this->sut->getMessage()->getDocs(), [$documentId]);
     }
 }

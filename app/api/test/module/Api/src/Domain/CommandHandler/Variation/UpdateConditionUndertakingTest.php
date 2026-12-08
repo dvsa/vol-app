@@ -98,8 +98,8 @@ final class UpdateConditionUndertakingTest extends AbstractCommandHandlerTestCas
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['ConditionUndertaking updated'], $result->getMessages());
-        $this->assertEquals(['conditionUndertaking' => 154], $result->getIds());
+        $this->assertSame(['ConditionUndertaking updated'], $result->getMessages());
+        $this->assertSame(['conditionUndertaking' => 154], $result->getIds());
     }
 
     public function testHandleCommandNoDeltaWithOperatingCentre(): void
@@ -139,8 +139,8 @@ final class UpdateConditionUndertakingTest extends AbstractCommandHandlerTestCas
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['ConditionUndertaking updated'], $result->getMessages());
-        $this->assertEquals(['conditionUndertaking' => 154], $result->getIds());
+        $this->assertSame(['ConditionUndertaking updated'], $result->getMessages());
+        $this->assertSame(['conditionUndertaking' => 154], $result->getIds());
     }
 
     public function testHandleCommandWithDelta(): void
@@ -185,7 +185,7 @@ final class UpdateConditionUndertakingTest extends AbstractCommandHandlerTestCas
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['ConditionUndertaking updated'], $result->getMessages());
-        $this->assertEquals(['conditionUndertaking' => 154], $result->getIds());
+        $this->assertSame(['ConditionUndertaking updated'], $result->getMessages());
+        $this->assertSame(['conditionUndertaking' => 154], $result->getIds());
     }
 }

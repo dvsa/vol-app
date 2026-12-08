@@ -37,7 +37,7 @@ final class AvailableCountriesTest extends TestCase
 
         $availableCountries = new AvailableCountries();
 
-        $this->assertEquals($expected, $availableCountries->mapForFormOptions($data, $mockForm));
+        $this->assertSame($expected, $availableCountries->mapForFormOptions($data, $mockForm));
     }
 
     /**

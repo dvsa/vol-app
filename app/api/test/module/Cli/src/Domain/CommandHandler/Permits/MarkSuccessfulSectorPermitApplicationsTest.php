@@ -165,7 +165,7 @@ final class MarkSuccessfulSectorPermitApplicationsTest extends AbstractCommandHa
             MarkSuccessfulSectorPermitApplicationsCommand::create(['stockId' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );

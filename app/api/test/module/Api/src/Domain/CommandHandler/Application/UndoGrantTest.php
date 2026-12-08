@@ -123,15 +123,15 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(Licence::LICENCE_STATUS_UNDER_CONSIDERATION, $licence->getStatus()->getId());
-        $this->assertEquals(
+        $this->assertSame(Licence::LICENCE_STATUS_UNDER_CONSIDERATION, $licence->getStatus()->getId());
+        $this->assertSame(
             ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION,
             $application->getStatus()->getId()
         );
 
-        $this->assertEquals('Y', $task->getIsClosed());
+        $this->assertSame('Y', $task->getIsClosed());
     }
 
     #[\PHPUnit\Framework\Attributes\Group('pins-current-behaviour')]
@@ -168,8 +168,8 @@ final class UndoGrantTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['0 Task(s) closed'], $result->toArray()['messages']);
-        $this->assertEquals('N', $task->getIsClosed());
+        $this->assertSame(['0 Task(s) closed'], $result->toArray()['messages']);
+        $this->assertSame('N', $task->getIsClosed());
     }
 
     private function newGrantTask(string $isClosed): Task

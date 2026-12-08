@@ -52,7 +52,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
             ->andReturn('URL');
 
         $expected = '<a class="govuk-link" href="URL" >Foo file</a>';
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatNoIdentifier(): void
@@ -64,7 +64,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
         $column = [];
 
         $expected = 'Foo file';
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatEmptyIdentifier(): void
@@ -77,7 +77,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
         $column = [];
 
         $expected = 'Foo file';
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatWithFilename(): void
@@ -89,7 +89,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
         $column = [];
 
         $expected = 'Foofile.txt';
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatWithNoDecriptionNoFilename(): void
@@ -108,7 +108,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
             ->getMock();
 
         $expected = 'File description missing';
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatWithHtml(): void
@@ -128,7 +128,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
         $this->translator->expects('translate')->with('link.opens-new-window')->andReturn('(opens in new tab)');
 
         $expected = '<a class="govuk-link" href="URL" target="_blank">Foo file (opens in new tab)</a>';
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testDescriptionIsEscaped(): void
@@ -144,7 +144,7 @@ final class DocumentDescriptionTest extends MockeryTestCase
             ->andReturn('URL');
 
         $expected = '<a class="govuk-link" href="URL" >&lt;script&gt;alert(document.domain)&lt;/script&gt;</a>';
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     public function testFilenameIsEscaped(): void

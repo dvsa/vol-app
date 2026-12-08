@@ -18,8 +18,8 @@ final class BilateralMetadataTest extends \PHPUnit\Framework\TestCase
                 'irhpApplication' => $irhpApplicationId,
             ]
         );
-        $this->assertEquals($irhpApplicationId, $sut->getIrhpApplication());
-        $this->assertEquals(
+        $this->assertSame($irhpApplicationId, $sut->getIrhpApplication());
+        $this->assertSame(
             [
                 'irhpApplication' => $irhpApplicationId,
             ],

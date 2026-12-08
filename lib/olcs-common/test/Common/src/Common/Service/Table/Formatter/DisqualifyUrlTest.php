@@ -63,7 +63,7 @@ final class DisqualifyUrlTest extends MockeryTestCase
         $this->permissionService->expects('isInternalReadOnly')->withNoArgs()->andReturnTrue();
         $data = ['disqualificationStatus' => 'foo>'];
 
-        $this->assertEquals('foo&gt;', $this->sut->format($data));
+        $this->assertSame('foo&gt;', $this->sut->format($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -93,7 +93,7 @@ final class DisqualifyUrlTest extends MockeryTestCase
                 ->andReturn('the_url');
         }
 
-        $this->assertEquals($expectedLink, $this->sut->format($data, []));
+        $this->assertSame($expectedLink, $this->sut->format($data, []));
     }
 
     public static function provider(): \Iterator

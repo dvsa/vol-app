@@ -37,10 +37,10 @@ final class AddressTest extends \PHPUnit\Framework\TestCase
     {
         if (!empty($input['fields'])) {
             // specified fields to return
-            $this->assertEquals($expected, $this->viewHelper->__invoke($input['address'], $input['fields']));
+            $this->assertSame($expected, $this->viewHelper->__invoke($input['address'], $input['fields']));
         } else {
             // use default
-            $this->assertEquals($expected, $this->viewHelper->__invoke($input['address']));
+            $this->assertSame($expected, $this->viewHelper->__invoke($input['address']));
         }
     }
 

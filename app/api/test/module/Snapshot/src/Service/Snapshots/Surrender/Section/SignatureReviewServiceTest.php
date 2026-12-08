@@ -59,7 +59,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
             'markup' => "directors-signature-translated__return-address-translated__translated"
         ];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 
     public function testDigitalSignature(): void
@@ -80,7 +80,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
         $markup = $this->sut->getConfigFromData($surrender);
         $expected = ['markup' => "test-name__29 Jan 2019__29 Jan 2019__translated"];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 
     protected function mockSurrender(mixed $signatureType): mixed

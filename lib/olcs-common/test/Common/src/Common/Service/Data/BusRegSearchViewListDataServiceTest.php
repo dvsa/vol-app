@@ -35,7 +35,7 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
     {
         $this->sut->setData('BusRegSearchView' . ucfirst((string) $context), $mockResultData);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions($context));
+        $this->assertSame($expected, $this->sut->fetchListOptions($context));
     }
 
     public function testFetchListOptionsInvalidContext(): void
@@ -61,7 +61,7 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['context'], $dto->getContext());
+                    $this->assertSame($params['context'], $dto->getContext());
                     return $this->query;
                 }
             );
@@ -79,7 +79,7 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListData($context));
+        $this->assertSame($expected, $this->sut->fetchListData($context));
     }
 
     /**

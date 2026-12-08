@@ -52,7 +52,7 @@ final class CeaseGoodsDiscsForApplicationTest extends AbstractCommandHandlerTest
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandVariationApp(): void
@@ -83,6 +83,6 @@ final class CeaseGoodsDiscsForApplicationTest extends AbstractCommandHandlerTest
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

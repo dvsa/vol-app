@@ -104,11 +104,11 @@ final class SubmissionGeneratorTest extends MockeryTestCase
             ->andReturn('foo');
 
         $result = $sut->generateSubmission($mockSubmission, $sections);
-        $this->assertEquals('{"section1":"foo","section2":"foo"}', $mockSubmission->getDataSnapshot());
+        $this->assertSame('{"section1":"foo","section2":"foo"}', $mockSubmission->getDataSnapshot());
         $this->assertArrayHasKey('section1', $mockSubmission->getSectionData());
         $this->assertCount(count($mockConfig['section-types'][$sectionId]), $mockSubmission->getSectionData());
         $this->assertArrayHasKey('section2', $mockSubmission->getSectionData());
-        $this->assertEquals('foo', $mockSubmission->getSectionData()['section1']);
+        $this->assertSame('foo', $mockSubmission->getSectionData()['section1']);
         $this->assertSame($result, $mockSubmission);
     }
 
@@ -171,7 +171,7 @@ final class SubmissionGeneratorTest extends MockeryTestCase
         $this->assertSame($actual, $mockSubmission);
 
         $actualSectionData = $mockSubmission->getSectionData();
-        $this->assertEquals($expectSections, $actualSectionData);
+        $this->assertSame($expectSections, $actualSectionData);
 
         $this->assertNotContains('case-outline', $actualSectionData);
         $this->assertNotContains('outstanding-applications', $actualSectionData);
@@ -199,7 +199,7 @@ final class SubmissionGeneratorTest extends MockeryTestCase
 
         $sut = new SubmissionGenerator([], $mockSerctionGenPluginMngr);
 
-        $this->assertEquals($expect, $sut->generateSubmissionSectionData($mockSubmission, $sectionId, $subSection));
+        $this->assertSame($expect, $sut->generateSubmissionSectionData($mockSubmission, $sectionId, $subSection));
     }
 
     public static function dpTestGenerateSubmissionSectionData(): \Iterator

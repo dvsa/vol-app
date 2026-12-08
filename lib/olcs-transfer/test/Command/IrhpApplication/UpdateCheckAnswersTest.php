@@ -19,9 +19,9 @@ final class UpdateCheckAnswersTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1, $sut->getId());
+        $this->assertSame(1, $sut->getId());
         $this->assertNull($sut->getIrhpPermitApplication());
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => 1,
                 'irhpPermitApplication' => null,
@@ -38,9 +38,9 @@ final class UpdateCheckAnswersTest extends \PHPUnit\Framework\TestCase
                 'irhpPermitApplication' => 100,
             ]
         );
-        $this->assertEquals(1, $sut->getId());
-        $this->assertEquals(100, $sut->getIrhpPermitApplication());
-        $this->assertEquals(
+        $this->assertSame(1, $sut->getId());
+        $this->assertSame(100, $sut->getIrhpPermitApplication());
+        $this->assertSame(
             [
                 'id' => 1,
                 'irhpPermitApplication' => 100,

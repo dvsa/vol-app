@@ -94,7 +94,7 @@ XSD;
         $sut->setXmlMessageExclude(['message 2', 'message 3']); //message 2 and 3 are excluded
 
         $sut->expects('getXmlErrors')->withNoArgs()->andReturn($libXmlErrors);
-        $this->assertEquals(false, $sut->isValid($domDocument));
+        $this->assertSame(false, $sut->isValid($domDocument));
 
         $messages = $sut->getMessages();
         $expectedMessage1 = 'XML error "*error message*" on line 111 column 222';
@@ -153,7 +153,7 @@ XSD;
         $sut->setXmlMessageExclude(['error message']); //will exclude both messages
 
         $sut->expects('getXmlErrors')->withNoArgs()->andReturn($libXmlErrors);
-        $this->assertEquals(false, $sut->isValid($domDocument));
+        $this->assertSame(false, $sut->isValid($domDocument));
 
         $messages = $sut->getMessages();
 
@@ -183,7 +183,7 @@ XSD;
                 ]
         );
         $xsd->setXsd('http://schemafile.com/xsdfile.xsd');
-        $this->assertEquals(true, $xsd->isValid($domDocument));
+        $this->assertSame(true, $xsd->isValid($domDocument));
     }
 
     public static function provideIsValid(): array
@@ -212,7 +212,7 @@ XSD;
             ['http://www.w3.org/2001/XMLSchema' => __DIR__ . '/../../../../data/xsd/xml.xsd']
         );
         $xsd->setXsd($xsdFile);
-        $this->assertEquals($valid, $xsd->isValid($domDocument));
+        $this->assertSame($valid, $xsd->isValid($domDocument));
     }
 
     public function testIsValidWithInvalidXsd(): void
@@ -294,7 +294,7 @@ XSD;
 
         $xsd = new Xsd();
         $xsd->setMaxErrors($maxErrors);
-        $this->assertEquals($maxErrors, $xsd->getMaxErrors());
+        $this->assertSame($maxErrors, $xsd->getMaxErrors());
     }
 
     /**
@@ -304,7 +304,7 @@ XSD;
     {
         libxml_clear_errors();
         $xsd = new Xsd();
-        $this->assertEquals([], $xsd->getXmlErrors());
+        $this->assertSame([], $xsd->getXmlErrors());
     }
 
     /**

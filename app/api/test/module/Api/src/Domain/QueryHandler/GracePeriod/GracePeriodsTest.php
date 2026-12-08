@@ -42,7 +42,7 @@ final class GracePeriodsTest extends QueryHandlerTestCase
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => ['unit_SERIALIZED'],
             'count' => 'unit_Count',
         ], $actual);

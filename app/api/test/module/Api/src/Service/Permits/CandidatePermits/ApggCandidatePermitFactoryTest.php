@@ -33,6 +33,6 @@ final class ApggCandidatePermitFactoryTest extends MockeryTestCase
         $this->assertSame($irhpPermitApplication, $irhpCandidatePermit->getIrhpPermitApplication());
         $this->assertSame($irhpPermitRange, $irhpCandidatePermit->getIrhpPermitRange());
         $this->assertSame($emissionsCategory, $irhpCandidatePermit->getAssignedEmissionsCategory());
-        $this->assertEquals(1, $irhpCandidatePermit->getSuccessful());
+        $this->assertSame(1, $irhpCandidatePermit->getSuccessful());
     }
 }

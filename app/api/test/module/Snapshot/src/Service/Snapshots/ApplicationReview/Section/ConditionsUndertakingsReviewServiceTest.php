@@ -70,7 +70,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->formatLicenceSubSection($list, $lva, $conditionOrUndertaking, $action)
         );
@@ -134,7 +134,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->formatOcSubSection($list, $lva, $conditionOrUndertaking, $action)
         );
@@ -149,7 +149,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
         ];
         $expected = ['abc', 'def'];
 
-        $this->assertEquals($expected, $this->sut->formatConditionsList($conditions));
+        $this->assertSame($expected, $this->sut->formatConditionsList($conditions));
     }
 
     public function testSplitUpConditionsAndUndertakingsWithEmptyLists(): void
@@ -165,10 +165,10 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
 
         [$licConds, $licUnds, $ocConds, $ocUnds] = $this->sut->splitUpConditionsAndUndertakings($data);
 
-        $this->assertEquals($expectedLicConds, $licConds);
-        $this->assertEquals($expectedLicUnds, $licUnds);
-        $this->assertEquals($expectedOcConds, $ocConds);
-        $this->assertEquals($expectedOcUnds, $ocUnds);
+        $this->assertSame($expectedLicConds, $licConds);
+        $this->assertSame($expectedLicUnds, $licUnds);
+        $this->assertSame($expectedOcConds, $ocConds);
+        $this->assertSame($expectedOcUnds, $ocUnds);
     }
 
     public function testSplitUpConditionsAndUndertakings(): void
@@ -645,10 +645,10 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
 
         [$licConds, $licUnds, $ocConds, $ocUnds] = $this->sut->splitUpConditionsAndUndertakings($data);
 
-        $this->assertEquals($expectedLicConds, $licConds);
-        $this->assertEquals($expectedLicUnds, $licUnds);
-        $this->assertEquals($expectedOcConds, $ocConds);
-        $this->assertEquals($expectedOcUnds, $ocUnds);
+        $this->assertSame($expectedLicConds, $licConds);
+        $this->assertSame($expectedLicUnds, $licUnds);
+        $this->assertSame($expectedOcConds, $ocConds);
+        $this->assertSame($expectedOcUnds, $ocUnds);
     }
 
     public function testSplitUpConditionsAndUndertakingsWithoutAction(): void
@@ -1093,9 +1093,9 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
 
         [$licConds, $licUnds, $ocConds, $ocUnds] = $this->sut->splitUpConditionsAndUndertakings($data, false);
 
-        $this->assertEquals($expectedLicConds, $licConds);
-        $this->assertEquals($expectedLicUnds, $licUnds);
-        $this->assertEquals($expectedOcConds, $ocConds);
-        $this->assertEquals($expectedOcUnds, $ocUnds);
+        $this->assertSame($expectedLicConds, $licConds);
+        $this->assertSame($expectedLicUnds, $licUnds);
+        $this->assertSame($expectedOcConds, $ocConds);
+        $this->assertSame($expectedOcUnds, $ocUnds);
     }
 }

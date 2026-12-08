@@ -49,6 +49,6 @@ final class PaymentTypeTest extends RefDataTestCase
             ]
         ];
 
-        $this->assertEquals($result, $this->sut->fetchListData());
+        $this->assertSame($result, $this->sut->fetchListData());
     }
 }

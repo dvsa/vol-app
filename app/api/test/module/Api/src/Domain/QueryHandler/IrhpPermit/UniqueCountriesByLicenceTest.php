@@ -106,8 +106,8 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
                 $irhpPermitTypeId,
                 $getListByLicenceResults
             ) {
-                $this->assertEquals($licenceId, $query->getLicence());
-                $this->assertEquals($irhpPermitTypeId, $query->getIrhpPermitType());
+                $this->assertSame($licenceId, $query->getLicence());
+                $this->assertSame($irhpPermitTypeId, $query->getIrhpPermitType());
 
                 return $getListByLicenceResults;
             });
@@ -118,7 +118,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
             'SE' => 'Sweden',
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($this->query)
         );
@@ -133,7 +133,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
 
         $expected = [];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($this->query)
         );

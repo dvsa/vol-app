@@ -93,9 +93,9 @@ final class UpdateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals($data['comment'], $savedSubmissionSectionComment->getComment());
+        $this->assertSame($data['comment'], $savedSubmissionSectionComment->getComment());
     }
 
     /**

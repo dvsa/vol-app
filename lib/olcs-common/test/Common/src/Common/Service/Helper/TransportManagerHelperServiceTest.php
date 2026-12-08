@@ -92,7 +92,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
 
         $response = $this->sut->getCertificateFileData($tmId, $file);
 
-        $this->assertEquals($expected, $response);
+        $this->assertSame($expected, $response);
     }
 
     public function testRemoveTmTypeBothOption(): void
@@ -140,7 +140,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         // Assertions
         $data = $this->sut->getResponsibilityFileData($tmId);
 
-        $this->assertEquals($expected, $data);
+        $this->assertSame($expected, $data);
     }
 
     public function testGetConvictionsAndPenaltiesTable(): void

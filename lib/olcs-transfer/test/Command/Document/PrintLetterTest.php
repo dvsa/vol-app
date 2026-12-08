@@ -19,8 +19,8 @@ final class PrintLetterTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('unit_id', $command->getId());
-        $this->assertEquals('unit_method', $command->getMethod());
-        $this->assertEquals(true, $command->getForceCorrespondence());
+        $this->assertSame('unit_id', $command->getId());
+        $this->assertSame('unit_method', $command->getMethod());
+        $this->assertSame(true, $command->getForceCorrespondence());
     }
 }

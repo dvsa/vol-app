@@ -89,7 +89,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'messages' => ["IRHP Permit Stock '1' created"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandBilateral(): void
@@ -116,11 +116,11 @@ final class CreateTest extends AbstractCommandHandlerTestCase
                 function (PermitStockEntity $permitStock) {
                     $permitStock->setId(1);
 
-                    $this->assertEquals(
+                    $this->assertSame(
                         $this->references[Country::class][Country::ID_MOROCCO],
                         $permitStock->getCountry()
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         $this->refData[RefData::PERMIT_CAT_HORS_CONTINGENT],
                         $permitStock->getPermitCategory()
                     );
@@ -137,7 +137,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'messages' => ["IRHP Permit Stock '1' created"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**

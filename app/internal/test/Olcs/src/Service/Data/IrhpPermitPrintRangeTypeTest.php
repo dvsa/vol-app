@@ -59,8 +59,8 @@ final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($results);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions());
-        $this->assertEquals($irhpPermitStockId, $this->sut->getIrhpPermitStock());
+        $this->assertSame($expected, $this->sut->fetchListOptions());
+        $this->assertSame($irhpPermitStockId, $this->sut->getIrhpPermitStock());
     }
 
     public static function dpTestFetchListOptions(): \Iterator

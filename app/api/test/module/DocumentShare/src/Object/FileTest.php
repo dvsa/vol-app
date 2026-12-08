@@ -25,14 +25,14 @@ final class FileTest extends \PHPUnit\Framework\TestCase
         //  check set/get content
         $content = '<html></html>';
 
-        $this->assertEquals($sut, $sut->setContent($content));
-        $this->assertEquals($content, $sut->getContent());
+        $this->assertSame($sut, $sut->setContent($content));
+        $this->assertSame($content, $sut->getContent());
 
         //  check mime
-        $this->assertEquals('text/html', $sut->getMimeType());
+        $this->assertSame('text/html', $sut->getMimeType());
 
         //  check size
-        $this->assertEquals(strlen($content), $sut->getSize());
+        $this->assertSame(strlen($content), $sut->getSize());
     }
 
     public function testSetResource(): void
@@ -43,15 +43,15 @@ final class FileTest extends \PHPUnit\Framework\TestCase
         $sut = new File();
 
         //  assing resource
-        $this->assertEquals($sut, $sut->setResource($fsFilePath1));
-        $this->assertEquals($fsFilePath1, $sut->getResource());
+        $this->assertSame($sut, $sut->setResource($fsFilePath1));
+        $this->assertSame($fsFilePath1, $sut->getResource());
 
         $this->assertTrue(is_file($fsFilePath1));
         $this->assertTrue(is_file($fsFilePath2));
 
         //  set other resource, previous one should be removed
         $sut->setResource($fsFilePath2);
-        $this->assertEquals($fsFilePath2, $sut->getResource());
+        $this->assertSame($fsFilePath2, $sut->getResource());
         $this->assertFalse(is_file($fsFilePath1));
         $this->assertTrue(is_file($fsFilePath2));
 

@@ -93,7 +93,7 @@ final class ClientAdapterLoggingWrapperTest extends TestCase
 
         $this->sut->setShouldLogData(false);
 
-        $this->assertEquals($response, $this->sut->read());
+        $this->assertSame($response, $this->sut->read());
     }
 
     public function testClose(): void

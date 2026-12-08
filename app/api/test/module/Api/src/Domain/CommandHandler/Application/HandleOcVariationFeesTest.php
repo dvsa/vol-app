@@ -105,7 +105,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAddedOcPsv(): void
@@ -156,7 +156,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAddedOcWithFeesGoods(): void
@@ -205,7 +205,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommandForGoodsWithIncreasedAuthWithoutFees(): \Iterator
@@ -280,7 +280,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommandForPsvWithUpdatedAuthWithoutFees(): \Iterator
@@ -329,7 +329,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithUpdatedOcWithIncreasedVehiclesWithoutFees(): void
@@ -391,7 +391,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithUpdatedOcWithIncreasedTrailersWithoutFees(): void
@@ -455,7 +455,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithUpdatedOcWithoutIncreaseWithoutFees(): void
@@ -515,7 +515,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithUpdatedOcWithoutIncreaseWithFees(): void
@@ -592,7 +592,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAddedOcWithoutFeesInternal(): void
@@ -633,7 +633,7 @@ final class HandleOcVariationFeesTest extends AbstractCommandHandlerTestCase
             'messages' => [],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandPSVWithIncreasedAuthShouldCreateFee(): void

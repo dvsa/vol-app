@@ -78,7 +78,7 @@ final class RemovedCountriesTest extends TestCase
 
         $removedCountries = new RemovedCountries();
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $removedCountries->mapForFormOptions($data, $form)
         );

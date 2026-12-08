@@ -39,6 +39,6 @@ final class TranslationKeyTest extends QueryHandlerTestCase
     public function testHandleQuery(): void
     {
         $query = Qry::create(['uniqueId' => 'en_GB']);
-        $this->assertEquals(['messages'], $this->sut->handleQuery($query));
+        $this->assertSame(['messages'], $this->sut->handleQuery($query));
     }
 }

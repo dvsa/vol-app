@@ -82,6 +82,6 @@ final class ImageBookmarkTest extends MockeryTestCase
         $sut->setParser($mockParser);
         $sut->setFileStore($mockFs);
 
-        $this->assertEquals('EXPECTED', $sut->getImage($name));
+        $this->assertSame('EXPECTED', $sut->getImage($name));
     }
 }

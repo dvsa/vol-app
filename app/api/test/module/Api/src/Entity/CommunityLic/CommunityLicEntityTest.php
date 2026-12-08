@@ -41,19 +41,19 @@ final class CommunityLicEntityTest extends EntityTester
         $sut = m::mock(CommunityLicEntity::class)->makePartial();
         $sut->updateCommunityLic($data);
 
-        $this->assertEquals('status', $sut->getStatus());
-        $this->assertEquals('2015-01-01', $sut->getSpecifiedDate());
-        $this->assertEquals('A', $sut->getSerialNoPrefix());
-        $this->assertEquals(1, $sut->getLicence());
-        $this->assertEquals(0, $sut->getIssueNo());
+        $this->assertSame('status', $sut->getStatus());
+        $this->assertSame('2015-01-01', $sut->getSpecifiedDate());
+        $this->assertSame('A', $sut->getSerialNoPrefix());
+        $this->assertSame(1, $sut->getLicence());
+        $this->assertSame(0, $sut->getIssueNo());
     }
 
     public function testChangeStatusAndExpiryDate(): void
     {
         $sut = m::mock(CommunityLicEntity::class)->makePartial();
         $sut->changeStatusAndExpiryDate('status', '2015-01-01');
-        $this->assertEquals('status', $sut->getStatus());
-        $this->assertEquals('2015-01-01', $sut->getExpiredDate());
+        $this->assertSame('status', $sut->getStatus());
+        $this->assertSame('2015-01-01', $sut->getExpiredDate());
     }
 
     public function testGetCalculatedBundleValues(): void
@@ -76,7 +76,7 @@ final class CommunityLicEntityTest extends EntityTester
             'currentWithdrawal' => null,
         ];
 
-        $this->assertEquals($expected, $sut->getCalculatedBundleValues());
+        $this->assertSame($expected, $sut->getCalculatedBundleValues());
     }
 
     public function testGetFutureSuspension(): void

@@ -100,6 +100,6 @@ final class UnlicensedVehiclesTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

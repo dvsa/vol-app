@@ -100,7 +100,7 @@ final class IndexControllerTest extends MockeryTestCase
         $view = $this->sut->entityListAction();
 
         $this->assertInstanceOf(JsonModel::class, $view);
-        $this->assertEquals($expected, $view->serialize());
+        $this->assertSame($expected, $view->serialize());
     }
 
     public static function dpTestEntityListAction(): \Iterator

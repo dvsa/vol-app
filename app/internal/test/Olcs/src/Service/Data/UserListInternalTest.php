@@ -95,10 +95,10 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals($params['team'], $dto->getTeam());
-                    $this->assertEquals($params['excludeLimitedReadOnly'], $dto->getExcludeLimitedReadOnly());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame($params['team'], $dto->getTeam());
+                    $this->assertSame($params['excludeLimitedReadOnly'], $dto->getExcludeLimitedReadOnly());
                     return $this->query;
                 }
             );
@@ -112,10 +112,10 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
 
         $this->sut->setTeamId(1);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
 
         // test cached results
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     /**
@@ -149,7 +149,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
         $this->sut->setData('userlist', $this->userList);
 
         // tests formatGroups is called to give the array structure below
-        $this->assertEquals(
+        $this->assertSame(
             [
                 4 => [
                     'label' => 'admin',
@@ -196,7 +196,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
     {
         $this->sut->setData('userlist', false);
 
-        $this->assertEquals([], $this->sut->fetchListOptions([]));
+        $this->assertSame([], $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -205,7 +205,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
     public function testSetTeamId(): void
     {
         $this->sut->setTeamId(1);
-        $this->assertEquals(1, $this->sut->getTeamId());
+        $this->assertSame(1, $this->sut->getTeamId());
     }
 
     public function testExcludeLimitedReadOnly(): void

@@ -38,6 +38,6 @@ final class BusinessDetailsTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn(['id' => 111]);
 
-        $this->assertEquals(['id' => 111], $this->sut->handleQuery($query));
+        $this->assertSame(['id' => 111], $this->sut->handleQuery($query));
     }
 }

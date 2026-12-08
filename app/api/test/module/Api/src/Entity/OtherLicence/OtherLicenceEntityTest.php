@@ -142,12 +142,12 @@ final class OtherLicenceEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
         $sut->updateOtherLicenceForTml('role', 'tml', 'hpw', 'ln', 'oc', 'tav');
-        $this->assertEquals('role', $sut->getRole());
-        $this->assertEquals('tml', $sut->getTransportManagerLicence());
-        $this->assertEquals('hpw', $sut->getHoursPerWeek());
-        $this->assertEquals('ln', $sut->getLicNo());
-        $this->assertEquals('oc', $sut->getOperatingCentres());
-        $this->assertEquals('tav', $sut->getTotalAuthVehicles());
+        $this->assertSame('role', $sut->getRole());
+        $this->assertSame('tml', $sut->getTransportManagerLicence());
+        $this->assertSame('hpw', $sut->getHoursPerWeek());
+        $this->assertSame('ln', $sut->getLicNo());
+        $this->assertSame('oc', $sut->getOperatingCentres());
+        $this->assertSame('tav', $sut->getTotalAuthVehicles());
     }
 
     public function testGetRelatedOrganisationWithNoApplication(): void

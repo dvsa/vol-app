@@ -142,7 +142,7 @@ final class UnmergeTest extends AbstractCommandHandlerTestCase
         $this->assertNull($mockTm->getMergeToTransportManager());
         $this->assertNull($mockTm->getRemovedDate());
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->refData[TransportManagerEntity::TRANSPORT_MANAGER_STATUS_CURRENT],
             $mockTm->getTmStatus()
         );
@@ -152,7 +152,7 @@ final class UnmergeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Unmerged Transport Manager id 3']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandUnknownEntity(): void

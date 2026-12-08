@@ -192,9 +192,9 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         // assertions
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals('FEE PAID', $fee->getFeeStatus()->getDescription());
-        $this->assertEquals($guid, $payment->getReference());
-        $this->assertEquals($now->format('Y-m-d'), $payment->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('FEE PAID', $fee->getFeeStatus()->getDescription());
+        $this->assertSame($guid, $payment->getReference());
+        $this->assertSame($now->format('Y-m-d'), $payment->getCompletedDate()->format('Y-m-d'));
 
         $expected = [
             'id' => [
@@ -206,7 +206,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandSuccessTotalAmountEqualToGrossAmount(): void
@@ -332,9 +332,9 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         // assertions
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals('FEE PAID', $fee->getFeeStatus()->getDescription());
-        $this->assertEquals($guid, $payment->getReference());
-        $this->assertEquals($now->format('Y-m-d'), $payment->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('FEE PAID', $fee->getFeeStatus()->getDescription());
+        $this->assertSame($guid, $payment->getReference());
+        $this->assertSame($now->format('Y-m-d'), $payment->getCompletedDate()->format('Y-m-d'));
 
         $expected = [
             'id' => [
@@ -346,7 +346,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('irfoDataProfider')]
@@ -576,9 +576,9 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         // assertions
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals('FEE PAID', $fee->getFeeStatus()->getDescription());
-        $this->assertEquals($guid, $payment->getReference());
-        $this->assertEquals($now->format('Y-m-d'), $payment->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('FEE PAID', $fee->getFeeStatus()->getDescription());
+        $this->assertSame($guid, $payment->getReference());
+        $this->assertSame($now->format('Y-m-d'), $payment->getCompletedDate()->format('Y-m-d'));
 
         $expected = [
             'id' => [
@@ -590,7 +590,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function irfoDataProfider(): \Iterator
@@ -661,7 +661,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         // assertions
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expectedPaymentStatus, $payment->getStatus()->getId());
+        $this->assertSame($expectedPaymentStatus, $payment->getStatus()->getId());
 
         $expected = [
             'id' => [
@@ -672,7 +672,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function failureStatusProvider(): \Iterator
@@ -756,7 +756,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function otherStatusProvider(): \Iterator
@@ -881,8 +881,8 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($guid, $payment->getReference());
-        $this->assertEquals($now->format('Y-m-d'), $payment->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame($guid, $payment->getReference());
+        $this->assertSame($now->format('Y-m-d'), $payment->getCompletedDate()->format('Y-m-d'));
 
         $expected = [
             'id' => [
@@ -894,7 +894,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandResolved(): void
@@ -924,6 +924,6 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->andReturn($payment);
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

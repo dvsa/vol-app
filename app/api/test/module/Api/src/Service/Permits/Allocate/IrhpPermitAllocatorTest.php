@@ -81,7 +81,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
                 $this->assertSame($irhpPermitRange1, $irhpPermit->getIrhpPermitRange());
                 $this->assertSame($issueDate, $irhpPermit->getIssueDate());
                 $this->assertSame($expiryDate, $irhpPermit->getExpiryDate());
-                $this->assertEquals(502, $irhpPermit->getPermitNumber());
+                $this->assertSame(502, $irhpPermit->getPermitNumber());
                 $this->assertSame($pendingStatus, $irhpPermit->getStatus());
                 return true;
             }))
@@ -96,7 +96,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
             $expiryDate
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Allocated permit number 502 in range 100 for irhp permit application 305'],
             $result->getMessages()
         );
@@ -155,7 +155,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
                 $this->assertSame($irhpPermitRange2, $irhpPermit->getIrhpPermitRange());
                 $this->assertSame($issueDate, $irhpPermit->getIssueDate());
                 $this->assertSame($expiryDate, $irhpPermit->getExpiryDate());
-                $this->assertEquals(752, $irhpPermit->getPermitNumber());
+                $this->assertSame(752, $irhpPermit->getPermitNumber());
                 $this->assertSame($pendingStatus, $irhpPermit->getStatus());
                 return true;
             }))
@@ -170,7 +170,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
             $expiryDate
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Allocated permit number 752 in range 102 for irhp permit application 400'],
             $result->getMessages()
         );

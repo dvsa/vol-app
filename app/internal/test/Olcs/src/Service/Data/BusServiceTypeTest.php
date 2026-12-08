@@ -25,7 +25,7 @@ final class BusServiceTypeTest extends AbstractDataServiceTestCase
 
     public function testFormatData(): void
     {
-        $this->assertEquals(self::SINGLE_EXPECTED, $this->sut->formatData(self::SINGLE_SOURCE));
+        $this->assertSame(self::SINGLE_EXPECTED, $this->sut->formatData(self::SINGLE_SOURCE));
     }
 
     /**
@@ -37,7 +37,7 @@ final class BusServiceTypeTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('BusServiceType', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     public function testFetchListData(): void
@@ -60,8 +60,8 @@ final class BusServiceTypeTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData()); //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData()); //ensure data is cached
     }
 
     /**

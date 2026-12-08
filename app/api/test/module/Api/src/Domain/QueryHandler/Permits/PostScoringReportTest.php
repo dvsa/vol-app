@@ -87,6 +87,6 @@ final class PostScoringReportTest extends QueryHandlerTestCase
             )
         );
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

@@ -122,10 +122,10 @@ final class FlashMessengerHelperServiceTest extends MockeryTestCase
         $this->sut->addCurrentMessage('success', 'success message 2');
         $this->sut->addCurrentUnknownError();
 
-        $this->assertEquals(['info message', 'info message 2'], $this->sut->getCurrentMessages('info'));
-        $this->assertEquals(['success message', 'success message 2'], $this->sut->getCurrentMessages('success'));
-        $this->assertEquals(['error message', 'unknown-error'], $this->sut->getCurrentMessages('error'));
-        $this->assertEquals(['warning message'], $this->sut->getCurrentMessages('warning'));
+        $this->assertSame(['info message', 'info message 2'], $this->sut->getCurrentMessages('info'));
+        $this->assertSame(['success message', 'success message 2'], $this->sut->getCurrentMessages('success'));
+        $this->assertSame(['error message', 'unknown-error'], $this->sut->getCurrentMessages('error'));
+        $this->assertSame(['warning message'], $this->sut->getCurrentMessages('warning'));
     }
 
     public function testAddUnknownError(): void

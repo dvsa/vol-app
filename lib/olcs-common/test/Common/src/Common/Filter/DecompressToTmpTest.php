@@ -49,6 +49,6 @@ final class DecompressToTmpTest extends MockeryTestCase
 
         $result = $sut->filter($filename);
 
-        $this->assertEquals($filePath, $result);
+        $this->assertSame($filePath, $result);
     }
 }

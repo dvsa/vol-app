@@ -66,7 +66,7 @@ final class MyAccountTest extends QueryHandlerTestCase
 
         $query = Qry::create([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             $cacheResult,
             $this->sut->handleQuery($query)
         );
@@ -132,7 +132,7 @@ final class MyAccountTest extends QueryHandlerTestCase
             ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $result->serialize()
         );
@@ -222,7 +222,7 @@ final class MyAccountTest extends QueryHandlerTestCase
             ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $result->serialize()
         );
@@ -297,7 +297,7 @@ final class MyAccountTest extends QueryHandlerTestCase
             ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $result->serialize()
         );

@@ -67,7 +67,7 @@ final class TranslateableTextTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->translateableText->getRepresentation()
         );
@@ -87,7 +87,7 @@ final class TranslateableTextTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->translateableText->getRepresentation()
         );
@@ -95,7 +95,7 @@ final class TranslateableTextTest extends MockeryTestCase
 
     public function testGetKey(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $this->key,
             $this->translateableText->getKey()
         );

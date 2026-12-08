@@ -88,7 +88,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Successfully processed message: 99 {"reference":"OLCS-1234-ABCD", "name": "FILENAME"} Download using '
             . 'reference OLCS-1234-ABCD and token secrettoken and extension csv|Report downloaded|File '
             . 'uploaded|Document created',
@@ -118,7 +118,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 {"reference":"OLCS-1234-ABCD"} ' . QueueEntity::ERR_MAX_ATTEMPTS,
             $result
         );
@@ -152,7 +152,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Requeued message: 99 {"reference":"OLCS-1234-ABCD"} for retry in 60 ' . $exceptionMessage,
             $result
         );
@@ -187,7 +187,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 {"reference":"OLCS-1234-ABCD"} unknown fail',
             $result
         );
@@ -239,7 +239,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 {"reference":"OLCS-1234-ABCD", "name": "FILENAME"} backend fail',
             $result
         );

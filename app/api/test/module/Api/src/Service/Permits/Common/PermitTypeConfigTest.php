@@ -32,7 +32,7 @@ final class PermitTypeConfigTest extends MockeryTestCase
 
     public function testGetRestrictedCountriesQuestionKey(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             self::RESTRICTED_COUNTRIES_QUESTION_KEY,
             $this->permitTypeConfig->getRestrictedCountriesQuestionKey()
         );
@@ -40,7 +40,7 @@ final class PermitTypeConfigTest extends MockeryTestCase
 
     public function testGetRestrictedCountryIds(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             self::RESTRICTED_COUNTRY_IDS,
             $this->permitTypeConfig->getRestrictedCountryIds()
         );

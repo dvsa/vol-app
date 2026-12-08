@@ -24,6 +24,6 @@ final class ProcessPackFailedTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['foo' => 'bar'], $result);
+        $this->assertSame(['foo' => 'bar'], $result);
     }
 }

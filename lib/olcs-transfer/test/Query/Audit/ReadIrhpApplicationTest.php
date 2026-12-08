@@ -18,7 +18,7 @@ final class ReadIrhpApplicationTest extends \PHPUnit\Framework\TestCase
                 'limit' => 10,
             ]
         );
-        $this->assertEquals([
+        $this->assertSame([
             'id' => 2,
             'page' => 1,
             'limit' => 10,

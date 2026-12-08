@@ -131,7 +131,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Irhp Permit Range '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**

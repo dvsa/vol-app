@@ -36,7 +36,7 @@ final class DiscPrefixesTest extends QueryHandlerTestCase
     public function testHandleQueryEmpty(mixed $params): void
     {
         $query = Qry::create($params);
-        $this->assertEquals(['result' => [], 'count' => 0], $this->sut->handleQuery($query));
+        $this->assertSame(['result' => [], 'count' => 0], $this->sut->handleQuery($query));
     }
 
     public static function emptyParamsProvider(): \Iterator
@@ -71,6 +71,6 @@ final class DiscPrefixesTest extends QueryHandlerTestCase
             ->once()
             ->andReturn([$mockDiscSequence]);
 
-        $this->assertEquals(['result' => [1 => 'AB'], 'count' => 1], $this->sut->handleQuery($query));
+        $this->assertSame(['result' => [1 => 'AB'], 'count' => 1], $this->sut->handleQuery($query));
     }
 }

@@ -146,7 +146,7 @@ final class GeneratorTest extends MockeryTestCase
         $result = $this->sut->generate($tma);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/review', $result->getTemplate());
+        $this->assertSame('layout/review', $result->getTemplate());
 
         $params = $result->getVariables();
 
@@ -180,7 +180,7 @@ final class GeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $params);
+        $this->assertSame($expected, $params);
     }
 
     public function testGenerateWithSignatureOpSigned(): void
@@ -215,7 +215,7 @@ final class GeneratorTest extends MockeryTestCase
         $result = $this->sut->generate($tma);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/review', $result->getTemplate());
+        $this->assertSame('layout/review', $result->getTemplate());
 
         $params = $result->getVariables();
 
@@ -228,7 +228,7 @@ final class GeneratorTest extends MockeryTestCase
             'sections' => $this->getWithSignatureSections()
         ];
 
-        $this->assertEquals($expected, $params);
+        $this->assertSame($expected, $params);
     }
 
     public function testGenerateWithSignatureOpSignedDigitally(): void
@@ -263,7 +263,7 @@ final class GeneratorTest extends MockeryTestCase
         $result = $this->sut->generate($tma);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/review', $result->getTemplate());
+        $this->assertSame('layout/review', $result->getTemplate());
 
         $params = $result->getVariables();
 
@@ -276,7 +276,7 @@ final class GeneratorTest extends MockeryTestCase
             'sections' => $this->getWithSignatureSections()
         ];
 
-        $this->assertEquals($expected, $params);
+        $this->assertSame($expected, $params);
     }
 
     /**

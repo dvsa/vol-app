@@ -16,10 +16,10 @@ final class AnswersSummaryTest extends \PHPUnit\Framework\TestCase
                 'id' => 1,
             ]
         );
-        $this->assertEquals(1, $sut->getId());
+        $this->assertSame(1, $sut->getId());
         $this->assertNull($sut->getIrhpPermitApplication());
         $this->assertNull($sut->getTranslateToWelsh());
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => 1,
                 'irhpPermitApplication' => null,
@@ -38,10 +38,10 @@ final class AnswersSummaryTest extends \PHPUnit\Framework\TestCase
                 'translateToWelsh' => 'Y',
             ]
         );
-        $this->assertEquals(1, $sut->getId());
-        $this->assertEquals(100, $sut->getIrhpPermitApplication());
-        $this->assertEquals('Y', $sut->getTranslateToWelsh());
-        $this->assertEquals(
+        $this->assertSame(1, $sut->getId());
+        $this->assertSame(100, $sut->getIrhpPermitApplication());
+        $this->assertSame('Y', $sut->getTranslateToWelsh());
+        $this->assertSame(
             [
                 'id' => 1,
                 'irhpPermitApplication' => 100,

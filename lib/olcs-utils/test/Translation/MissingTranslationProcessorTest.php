@@ -75,7 +75,7 @@ final class MissingTranslationProcessorTest extends TestCase
                 ['en_GB/markup-some-partial', 'markup'],
             ]);
 
-        $this->assertEquals('markup', $this->getService()->processEvent($event));
+        $this->assertSame('markup', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventForPartialNi(): void
@@ -101,7 +101,7 @@ final class MissingTranslationProcessorTest extends TestCase
                 ['en_NI/markup-some-partial', 'markup'],
             ]);
 
-        $this->assertEquals('markup', $this->getService()->processEvent($event));
+        $this->assertSame('markup', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventForPartialNiFallsBackToGb(): void
@@ -127,7 +127,7 @@ final class MissingTranslationProcessorTest extends TestCase
                 ['en_GB/markup-some-partial', 'gb-markup'],
             ]);
 
-        $this->assertEquals('gb-markup', $this->getService()->processEvent($event));
+        $this->assertSame('gb-markup', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventForNestedTranslation(): void
@@ -152,7 +152,7 @@ final class MissingTranslationProcessorTest extends TestCase
         $renderer = $this->createMock(RendererInterface::class);
         $renderer->expects($this->never())->method('render');
 
-        $this->assertEquals(
+        $this->assertSame(
             'text with a translated substring in it',
             $this->getService($renderer, $resolver)->processEvent($event),
         );
@@ -205,7 +205,7 @@ final class MissingTranslationProcessorTest extends TestCase
                 ['en_GB/markup-some-partial', 'markup {{PLACEHOLDER:FOO}} bar'],
             ]);
 
-        $this->assertEquals('markup foo-placeholder bar', $this->getService()->processEvent($event));
+        $this->assertSame('markup foo-placeholder bar', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventReturnsNullWhenTargetIsNotATranslator(): void

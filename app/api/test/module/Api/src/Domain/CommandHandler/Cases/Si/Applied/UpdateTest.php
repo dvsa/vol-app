@@ -89,7 +89,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(\Dvsa\Olcs\Api\Domain\Command\Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandThrowsExceptionWhenCaseClosed(): void

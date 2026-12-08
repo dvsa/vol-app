@@ -78,7 +78,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             'licence'     => $licenceId,
         ];
 
-        $this->assertEquals($expected, $this->sut->getUploadMetaData($file, $applicationId));
+        $this->assertSame($expected, $this->sut->getUploadMetaData($file, $applicationId));
     }
 
     public function testGetData(): void
@@ -114,9 +114,9 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals('foo', $this->sut->getData($applicationId, true));
+        $this->assertSame('foo', $this->sut->getData($applicationId, true));
         // testing cache
-        $this->assertEquals('foo', $this->sut->getData($applicationId, false));
+        $this->assertSame('foo', $this->sut->getData($applicationId, false));
     }
 
     public function testGetDocumentsMergesAnalysisStatus(): void
@@ -141,7 +141,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
 
         $result = $this->sut->getDocuments($applicationId, true);
 
-        $this->assertEquals('SUCCESS', $result[0]['analysisStatus']);
+        $this->assertSame('SUCCESS', $result[0]['analysisStatus']);
         $this->assertNull($result[1]['analysisStatus']);
     }
 
@@ -183,7 +183,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->andReturn([])
             ->once();
 
-        $this->assertEquals([], $this->sut->getDocuments($applicationId, true));
+        $this->assertSame([], $this->sut->getDocuments($applicationId, true));
     }
 
     public function testGetAnalysesByDocumentIdReturnsEmptyArrayWhenResponseNotOk(): void
@@ -211,7 +211,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $method = new \ReflectionMethod($this->sut, 'getAnalysesByDocumentId');
         $method->setAccessible(true);
 
-        $this->assertEquals([], $method->invoke($this->sut, $applicationId));
+        $this->assertSame([], $method->invoke($this->sut, $applicationId));
     }
 
     /**

@@ -35,7 +35,7 @@ final class LogoutControllerTest extends MockeryTestCase
             ->with(self::REDIRECT_URL)
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $controller->indexAction());
+        $this->assertSame('REDIRECT', $controller->indexAction());
     }
 
     public function testIsRealmNotSelfServeThenRedirectToLogin(): void
@@ -56,6 +56,6 @@ final class LogoutControllerTest extends MockeryTestCase
             ->with('auth/login/GET')
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $controller->indexAction());
+        $this->assertSame('REDIRECT', $controller->indexAction());
     }
 }

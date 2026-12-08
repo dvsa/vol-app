@@ -267,7 +267,7 @@ final class MsiResponseTest extends MockeryTestCase
             'Body' => $body
         ];
 
-        $this->assertEquals($expectedXmlData, $sut->getXmlBuilder()->getData());
+        $this->assertSame($expectedXmlData, $sut->getXmlBuilder()->getData());
         $this->assertSame($expectedXmlResponse, $actualXmlResponse);
     }
 }

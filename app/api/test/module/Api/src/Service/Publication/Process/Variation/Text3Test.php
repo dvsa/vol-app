@@ -165,7 +165,7 @@ final class Text3Test extends MockeryTestCase
 
         $this->sut->process($publicationLink, $context);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedText,
             $publicationLink->getText3()
         );

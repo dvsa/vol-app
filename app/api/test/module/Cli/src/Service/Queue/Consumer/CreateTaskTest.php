@@ -28,6 +28,6 @@ final class CreateTaskTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals($taskData, $result);
+        $this->assertSame($taskData, $result);
     }
 }

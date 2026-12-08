@@ -87,7 +87,7 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals(RequestMapQueue::CONFIRM_MESSAGE, $result->getMessages()[0]);
+        $this->assertSame(RequestMapQueue::CONFIRM_MESSAGE, $result->getMessages()[0]);
     }
 
     /**

@@ -46,7 +46,7 @@ final class BusServiceTypeTest extends QueryHandlerTestCase
             ->with($query)->once()
             ->andReturn(1);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'results' => ['foo'],
                 'count' => 1

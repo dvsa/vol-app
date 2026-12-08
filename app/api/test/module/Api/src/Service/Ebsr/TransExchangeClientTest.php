@@ -65,7 +65,7 @@ final class TransExchangeClientTest extends TestCase
         $mockFilter = m::mock(MapXmlFile::class);
         $mockFilter->shouldReceive('filter')->once()->with($domDocument)->andReturn($result);
         $sut = new TransExchangeClient($mockClient, $mockFilter, $mockParser, $mockXsd, 'TEST_CORRELATION_ID');
-        $this->assertEquals($result, $sut->makeRequest($requestBody));
+        $this->assertSame($result, $sut->makeRequest($requestBody));
     }
 
     /**

@@ -55,7 +55,7 @@ final class QaContextTest extends MockeryTestCase
             ->with($this->applicationStep)
             ->andReturn($answerValue);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $this->qaContext->getAnswerValue()
         );
@@ -80,7 +80,7 @@ final class QaContextTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($enabledAfterSubmission);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->qaContext->isApplicationStepEnabled()
         );

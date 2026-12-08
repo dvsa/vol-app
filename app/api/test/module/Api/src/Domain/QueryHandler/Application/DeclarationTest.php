@@ -138,7 +138,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => false,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryWithSignature(): void
@@ -221,7 +221,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => true,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryInterimFeeNotExist(): void
@@ -343,7 +343,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => true,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryInterimFeeNotExistAndNotApplicable(): void
@@ -471,7 +471,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => true,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryInterimFeeTypeNotExist(): void
@@ -584,7 +584,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => true,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testStaleAddressesCompletionShownIncompleteSoSubmitIsNotOffered(): void

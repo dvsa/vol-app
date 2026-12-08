@@ -68,7 +68,7 @@ final class DownloadTest extends QueryHandlerTestCase
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals($download, $actual);
+        $this->assertSame($download, $actual);
     }
 
     public static function dpTestHandleQuery(): \Iterator

@@ -189,7 +189,7 @@ final class LoginControllerTest extends MockeryTestCase
             'password' => 'abc',
             'submit' => null
         ];
-        $this->assertEquals($expected, $result->getVariable('form')->getData());
+        $this->assertSame($expected, $result->getVariable('form')->getData());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -211,7 +211,7 @@ final class LoginControllerTest extends MockeryTestCase
 
         // Assert
         $this->assertArrayHasKey('failureReason', $result->getVariables());
-        $this->assertEquals('unit test failure reason', $result->getVariable('failureReason'));
+        $this->assertSame('unit test failure reason', $result->getVariable('failureReason'));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

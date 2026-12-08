@@ -56,7 +56,7 @@ final class NoOfPermitsAnswerFetcherTest extends MockeryTestCase
             ->with($this->applicationStep, $this->postData, $this->elementName)
             ->andReturn($fetchedAnswer);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAnswer,
             $this->noOfPermitsAnswerFetcher->fetch($this->applicationStep, $this->postData, $this->elementName)
         );

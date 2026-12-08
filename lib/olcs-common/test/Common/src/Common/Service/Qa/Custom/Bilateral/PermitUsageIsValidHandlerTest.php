@@ -40,7 +40,7 @@ final class PermitUsageIsValidHandlerTest extends MockeryTestCase
 
         $permitUsageIsValidHandler = new PermitUsageIsValidHandler();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsValid,
             $permitUsageIsValidHandler->isValid($qaForm)
         );

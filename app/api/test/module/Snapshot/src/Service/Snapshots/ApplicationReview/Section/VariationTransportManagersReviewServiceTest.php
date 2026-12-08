@@ -104,7 +104,7 @@ final class VariationTransportManagersReviewServiceTest extends MockeryTestCase
             ->with([$tm3])
             ->andReturn(['foo' => 'bar']);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public function testGetConfigFromDataMultipleAndNone(): void
@@ -156,6 +156,6 @@ final class VariationTransportManagersReviewServiceTest extends MockeryTestCase
             ->with([$tm3])
             ->andReturn(['foo' => 'bar']);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

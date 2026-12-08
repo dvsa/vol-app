@@ -372,7 +372,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandIsCallable')]
@@ -487,7 +487,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandIsCallable')]
@@ -596,7 +596,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandIsCallable')]
@@ -706,7 +706,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->references[EnforcementArea::class]['A111'], $licence->getEnforcementArea());
     }
@@ -917,7 +917,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         try {
             $this->sut->handleCommand($command);
         } catch (ValidationException $ex) {
-            $this->assertEquals(
+            $this->assertSame(
                 static::COMMUNITY_LICENCE_COUNT_TOO_HIGH_VALIDATION_ERROR_CODE,
                 $ex->getMessages()[static::TOT_COMMUNITY_LICENCES_COMMAND_PROPERTY][0]['ERR_OC_CL_1'] ?? null
             );
@@ -948,7 +948,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         try {
             $this->sut->handleCommand($command);
         } catch (ValidationException $ex) {
-            $this->assertEquals(
+            $this->assertSame(
                 static::COMMUNITY_LICENCE_COUNT_TOO_HIGH_VALIDATION_ERROR_CODE,
                 $ex->getMessages()[static::TOT_COMMUNITY_LICENCES_COMMAND_PROPERTY][0][static::COMMUNITY_LICENCE_COUNT_TOO_HIGH_VALIDATION_ERROR_CODE] ?? null
             );

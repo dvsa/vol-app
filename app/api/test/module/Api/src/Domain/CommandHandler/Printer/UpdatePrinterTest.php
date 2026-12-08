@@ -69,7 +69,7 @@ final class UpdatePrinterTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['printer']);
-        $this->assertEquals('Printer updated successfully', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['printer']);
+        $this->assertSame('Printer updated successfully', $res['messages'][0]);
     }
 }

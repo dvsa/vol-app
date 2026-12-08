@@ -108,8 +108,8 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(1, $res['id']['team']);
-        $this->assertEquals(['Printer exception updated successfully'], $res['messages']);
+        $this->assertSame(1, $res['id']['team']);
+        $this->assertSame(['Printer exception updated successfully'], $res['messages']);
     }
 
     public function testHandleCommandWithNoUserAndSubCategory(): void
@@ -162,8 +162,8 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(1, $res['id']['team']);
-        $this->assertEquals(['Printer exception updated successfully'], $res['messages']);
+        $this->assertSame(1, $res['id']['team']);
+        $this->assertSame(['Printer exception updated successfully'], $res['messages']);
     }
 
     public function testHandleCommandWithVaidationException(): void

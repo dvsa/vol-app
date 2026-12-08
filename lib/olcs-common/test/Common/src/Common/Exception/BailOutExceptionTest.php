@@ -18,6 +18,6 @@ final class BailOutExceptionTest extends \PHPUnit\Framework\TestCase
         $exception = new BailOutException('foo', 'bar');
 
         $this->assertSame('foo', $exception->getMessage());
-        $this->assertEquals('bar', $exception->getResponse());
+        $this->assertSame('bar', $exception->getResponse());
     }
 }

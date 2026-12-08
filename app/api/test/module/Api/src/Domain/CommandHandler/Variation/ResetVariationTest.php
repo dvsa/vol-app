@@ -149,7 +149,7 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
             'Variation removed'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );

@@ -44,23 +44,23 @@ final class TotalContFeeTest extends MockeryTestCase
         $query = $this->sut->getQuery($data);
 
         $this->assertInstanceOf(DomainQry\Bookmark\TotalContFee::class, $query);
-        $this->assertEquals(TrafficArea::NORTHERN_IRELAND_TRAFFIC_AREA_CODE, $query->getTrafficArea());
-        $this->assertEquals(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL, $query->getLicenceType());
-        $this->assertEquals(Licence::LICENCE_CATEGORY_GOODS_VEHICLE, $query->getGoodsOrPsv());
-        $this->assertEquals('2015-05-01', $query->getEffectiveFrom());
+        $this->assertSame(TrafficArea::NORTHERN_IRELAND_TRAFFIC_AREA_CODE, $query->getTrafficArea());
+        $this->assertSame(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL, $query->getLicenceType());
+        $this->assertSame(Licence::LICENCE_CATEGORY_GOODS_VEHICLE, $query->getGoodsOrPsv());
+        $this->assertSame('2015-05-01', $query->getEffectiveFrom());
     }
 
     public function testRenderWithNoTotalContFee(): void
     {
         $this->sut->setData(null);
-        $this->assertEquals('', $this->sut->render());
+        $this->assertSame('', $this->sut->render());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('resultsProvider')]
     public function testRenderWithTotalContFee(mixed $results): void
     {
         $this->sut->setData($results);
-        $this->assertEquals('123,456', $this->sut->render());
+        $this->assertSame('123,456', $this->sut->render());
     }
 
     public static function resultsProvider(): \Iterator

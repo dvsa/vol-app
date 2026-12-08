@@ -20,13 +20,13 @@ final class OtherLicenceTest extends MockeryTestCase
         $expected = [
             'data' => ['foo']
         ];
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromFormProvider')]
     public function testMapFromForm(mixed $data, mixed $expected): void
     {
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     public static function mapFromFormProvider(): \Iterator
@@ -128,6 +128,6 @@ final class OtherLicenceTest extends MockeryTestCase
         ];
 
         $global = Sut::mapFromErrors($mockForm, $errors);
-        $this->assertEquals(['global' => ['some' => 'error']], $global);
+        $this->assertSame(['global' => ['some' => 'error']], $global);
     }
 }

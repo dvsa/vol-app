@@ -46,7 +46,7 @@ final class SubmissionSectionMultipleTablesTest extends TestCase
             $input['data']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $result
         );

@@ -149,7 +149,7 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIrhpApplicationCanBeSubmitted(): void
@@ -250,7 +250,7 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIrhpApplicationIsAwaitingFee(): void
@@ -353,7 +353,7 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInvalidPaymentStatus(): void

@@ -128,6 +128,6 @@ final class ApplicationPeopleReviewServiceTest extends MockeryTestCase
             ->with($person4, true)->once()
             ->andReturn('PERSON4');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

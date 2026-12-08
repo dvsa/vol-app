@@ -31,14 +31,14 @@ final class AbstractSaveBusinessDetailsTest extends MockeryTestCase
         $sut = m::mock(AbstractSaveBusinessDetails::class)->makePartial();
         $sut->exchangeArray($data);
 
-        $this->assertEquals(111, $sut->getId());
-        $this->assertEquals(2, $sut->getVersion());
-        $this->assertEquals('myname', $sut->getName());
-        $this->assertEquals('mynob', $sut->getNatureOfBusiness());
-        $this->assertEquals('mynumber', $sut->getCompanyOrLlpNo());
-        $this->assertEquals('myaddress', $sut->getRegisteredAddress());
-        $this->assertEquals(['mytradingnames'], $sut->getTradingNames());
-        $this->assertEquals(false, $sut->getPartial());
-        $this->assertEquals('unit_AllowEmail', $sut->getAllowEmail());
+        $this->assertSame(111, $sut->getId());
+        $this->assertSame(2, $sut->getVersion());
+        $this->assertSame('myname', $sut->getName());
+        $this->assertSame('mynob', $sut->getNatureOfBusiness());
+        $this->assertSame('mynumber', $sut->getCompanyOrLlpNo());
+        $this->assertSame('myaddress', $sut->getRegisteredAddress());
+        $this->assertSame(['mytradingnames'], $sut->getTradingNames());
+        $this->assertSame(false, $sut->getPartial());
+        $this->assertSame('unit_AllowEmail', $sut->getAllowEmail());
     }
 }

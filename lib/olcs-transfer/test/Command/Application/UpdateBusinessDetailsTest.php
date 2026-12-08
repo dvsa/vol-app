@@ -17,6 +17,6 @@ final class UpdateBusinessDetailsTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateBusinessDetails::create($data);
 
-        $this->assertEquals(7777, $command->getLicence());
+        $this->assertSame(7777, $command->getLicence());
     }
 }

@@ -79,6 +79,6 @@ final class ReturnAllCommunityLicencesTest extends AbstractCommandHandlerTestCas
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

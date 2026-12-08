@@ -66,6 +66,6 @@ final class AddressesTest extends QueryHandlerTestCase
             'LicenceData' => 'EXPECTED',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

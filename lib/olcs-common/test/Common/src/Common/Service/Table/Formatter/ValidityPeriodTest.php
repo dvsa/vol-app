@@ -69,7 +69,7 @@ final class ValidityPeriodTest extends MockeryTestCase
             ->with('DateFormat')
             ->andReturn($dateFormatService);
 
-        $this->assertEquals(
+        $this->assertSame(
             '1 Jan to 31 Dec',
             $this->sut->format($row, [])
         );

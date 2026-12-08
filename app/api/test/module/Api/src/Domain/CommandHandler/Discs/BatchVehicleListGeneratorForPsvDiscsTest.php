@@ -75,7 +75,7 @@ final class BatchVehicleListGeneratorForPsvDiscsTest extends AbstractCommandHand
         $this->expectedSideEffect(CreatQueue::class, $data, new Result());
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     protected function getBookmarks(): mixed

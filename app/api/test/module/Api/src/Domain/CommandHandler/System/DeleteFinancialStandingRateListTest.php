@@ -58,7 +58,7 @@ final class DeleteFinancialStandingRateListTest extends AbstractCommandHandlerTe
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Financial Standing Rate ID 69 deleted',
                 'Financial Standing Rate ID 99 deleted',

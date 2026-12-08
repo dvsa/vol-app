@@ -27,14 +27,14 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals($data['id'], $command->getId());
-        $this->assertEquals($data['validFrom'], $command->getValidFrom());
-        $this->assertEquals($data['validTo'], $command->getValidTo());
+        $this->assertSame($data['id'], $command->getId());
+        $this->assertSame($data['validFrom'], $command->getValidFrom());
+        $this->assertSame($data['validTo'], $command->getValidTo());
         $this->assertEquals($data['irhpPermitType'], $command->getIrhpPermitType());
-        $this->assertEquals($data['initialStock'], $command->getInitialStock());
-        $this->assertEquals('emissions_cat_na', $command->getEmissionsCategory());
-        $this->assertEquals('this.is.a.key', $command->getPeriodNameKey());
-        $this->assertEquals('permit_cat_hors_contingent', $command->getPermitCategory());
+        $this->assertSame($data['initialStock'], $command->getInitialStock());
+        $this->assertSame('emissions_cat_na', $command->getEmissionsCategory());
+        $this->assertSame('this.is.a.key', $command->getPeriodNameKey());
+        $this->assertSame('permit_cat_hors_contingent', $command->getPermitCategory());
         $this->assertFalse($command->getHiddenSs());
     }
 
@@ -53,13 +53,13 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals($data['id'], $command->getId());
-        $this->assertEquals($data['validFrom'], $command->getValidFrom());
-        $this->assertEquals($data['validTo'], $command->getValidTo());
+        $this->assertSame($data['id'], $command->getId());
+        $this->assertSame($data['validFrom'], $command->getValidFrom());
+        $this->assertSame($data['validTo'], $command->getValidTo());
         $this->assertEquals($data['irhpPermitType'], $command->getIrhpPermitType());
-        $this->assertEquals($data['initialStock'], $command->getInitialStock());
-        $this->assertEquals('emissions_cat_euro6', $command->getEmissionsCategory());
-        $this->assertEquals('permit_cat_hors_contingent', $command->getPermitCategory());
+        $this->assertSame($data['initialStock'], $command->getInitialStock());
+        $this->assertSame('emissions_cat_euro6', $command->getEmissionsCategory());
+        $this->assertSame('permit_cat_hors_contingent', $command->getPermitCategory());
         $this->assertTrue($command->getHiddenSs());
     }
 }

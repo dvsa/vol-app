@@ -110,11 +110,11 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
                 'Task updated'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('foo bar', $task->getDescription());
+        $this->assertSame('foo bar', $task->getDescription());
         $this->assertSame('2015-01-01', $task->getActionDate()->format('Y-m-d'));
-        $this->assertEquals('Y', $task->getUrgent());
+        $this->assertSame('Y', $task->getUrgent());
         $this->assertSame($this->categoryReferences[self::CAT_ID], $task->getCategory());
         $this->assertSame($this->subCategoryReferences[self::SUB_CAT_ID], $task->getSubCategory());
         $this->assertSame($this->mockUser, $task->getAssignedToUser());
@@ -154,11 +154,11 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('foo bar', $task->getDescription());
+        $this->assertSame('foo bar', $task->getDescription());
         $this->assertSame('2015-01-01', $task->getActionDate()->format('Y-m-d'));
-        $this->assertEquals('Y', $task->getUrgent());
+        $this->assertSame('Y', $task->getUrgent());
         $this->assertSame($this->categoryReferences[self::CAT_ID], $task->getCategory());
         $this->assertSame($this->subCategoryReferences[self::SUB_CAT_ID], $task->getSubCategory());
         $this->assertNull($task->getAssignedToUser());
@@ -190,7 +190,7 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
                 'Task updated',
             ],
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->mockUser, $task->getAssignedToUser());
         $this->assertSame($this->mockTeam2, $task->getAssignedToTeam());

@@ -45,6 +45,6 @@ final class DataDvaNiTest extends MockeryTestCase
             ->with('SELECT * FROM data_dva_ni_operator_licence_view')
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchNiOperatorLicences());
+        $this->assertSame($this->mockResult, $this->sut->fetchNiOperatorLicences());
     }
 }

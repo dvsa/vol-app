@@ -62,7 +62,7 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
         $this->adapterResult(new ChangePasswordResult(ChangePasswordResult::SUCCESS));
 
         $result = $this->sut->handleCommand($this->command);
-        $this->assertEquals(ChangePasswordResult::SUCCESS, $result->getFlag('code'));
+        $this->assertSame(ChangePasswordResult::SUCCESS, $result->getFlag('code'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpChangeResult')]
@@ -72,8 +72,8 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals($changeResult->getCode(), $result->getFlag('code'));
-        $this->assertEquals($changeResult->getMessage(), $result->getFlag('message'));
+        $this->assertSame($changeResult->getCode(), $result->getFlag('code'));
+        $this->assertSame($changeResult->getMessage(), $result->getFlag('message'));
     }
 
     public static function dpChangeResult(): \Iterator

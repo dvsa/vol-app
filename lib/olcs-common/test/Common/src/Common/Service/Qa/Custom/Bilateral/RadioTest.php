@@ -39,7 +39,7 @@ final class RadioTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $radio->getInputSpecification()
         );

@@ -20,7 +20,7 @@ final class SystemInfoMessageTest extends MockeryTestCase
             'unit_Fld' => 'unit_Val',
         ];
 
-        $this->assertEquals([
+        $this->assertSame([
             SystemInfoMessage::DETAILS => [
                 'id' => self::ID,
                 'unit_Fld' => 'unit_Val',
@@ -37,7 +37,7 @@ final class SystemInfoMessageTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals([
+        $this->assertSame([
             'id' => self::ID,
             'unit_Fld' => 'unit_Val',
         ], SystemInfoMessage::mapFromForm($data));
@@ -65,6 +65,6 @@ final class SystemInfoMessageTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($errors, SystemInfoMessage::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, SystemInfoMessage::mapFromErrors($mockForm, $errors));
     }
 }

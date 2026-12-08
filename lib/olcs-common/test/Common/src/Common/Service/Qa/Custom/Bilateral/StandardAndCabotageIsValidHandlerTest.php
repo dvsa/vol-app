@@ -48,7 +48,7 @@ final class StandardAndCabotageIsValidHandlerTest extends MockeryTestCase
             $standardAndCabotageSubmittedAnswerGenerator
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsValid,
             $standardAndCabotageIsValidHandler->isValid($qaForm)
         );

@@ -28,7 +28,7 @@ final class StockAvailabilityCheckerTest extends MockeryTestCase
 
         $stockAvailabilityChecker = new StockAvailabilityChecker($stockAvailabilityCounter);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $stockAvailabilityChecker->hasAvailability($irhpPermitStockId)
         );

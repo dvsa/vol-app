@@ -84,7 +84,7 @@ final class PeriodGeneratorTest extends MockeryTestCase
             'fields' => $fieldsResponse
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->periodGenerator->generate(self::STOCK_ID, self::BEHAVIOUR_NAME, $irhpPermitApplication)
         );

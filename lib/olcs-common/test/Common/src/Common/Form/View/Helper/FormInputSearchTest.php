@@ -38,6 +38,6 @@ final class FormInputSearchTest extends TestCase
 
         $this->sut->setView($mockView);
 
-        $this->assertEquals($returnedValue, $this->sut->__invoke($mockElement));
+        $this->assertSame($returnedValue, $this->sut->__invoke($mockElement));
     }
 }

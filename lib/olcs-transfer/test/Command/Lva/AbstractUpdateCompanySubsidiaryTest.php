@@ -24,9 +24,9 @@ final class AbstractUpdateCompanySubsidiaryTest extends \PHPUnit\Framework\TestC
             ]
         );
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(2, $command->getVersion());
-        $this->assertEquals('unit_name', $command->getName());
-        $this->assertEquals('unit_CompNo', $command->getCompanyNo());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(2, $command->getVersion());
+        $this->assertSame('unit_name', $command->getName());
+        $this->assertSame('unit_CompNo', $command->getCompanyNo());
     }
 }

@@ -36,7 +36,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
         $view = new \Laminas\View\Model\ViewModel();
 
-        $this->assertEquals(
+        $this->assertSame(
             $view,
             $this->sut->callRender($view)
         );
@@ -75,14 +75,14 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
         $view = $this->sut->callRender('my-page');
 
-        $this->assertEquals('layout/layout', $view->getTemplate());
+        $this->assertSame('layout/layout', $view->getTemplate());
         $this->assertTrue($view->terminate());
 
-        $this->assertEquals(1, $view->count());
+        $this->assertSame(1, $view->count());
 
         $children = $view->getChildren();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'title' => 'lva.section.title.my-page',
                 'form' => null,
@@ -129,7 +129,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
         $view = $this->sut->callRender('my-page');
 
-        $this->assertEquals('layout/ajax', $view->getTemplate());
+        $this->assertSame('layout/ajax', $view->getTemplate());
         $this->assertTrue($view->terminate());
     }
 }

@@ -43,7 +43,7 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->notFound();
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(HttpResponse::STATUS_CODE_404, $result->getStatusCode());
+        $this->assertSame(HttpResponse::STATUS_CODE_404, $result->getStatusCode());
     }
 
     public function testNotReady(): void
@@ -51,7 +51,7 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->notReady();
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(HttpResponse::STATUS_CODE_503, $result->getStatusCode());
+        $this->assertSame(HttpResponse::STATUS_CODE_503, $result->getStatusCode());
         $this->assertNotContains('Retry-After', $result->getHeaders()->toArray());
     }
 
@@ -62,8 +62,8 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->notReady($retryAfter);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(HttpResponse::STATUS_CODE_503, $result->getStatusCode());
-        $this->assertEquals(['Retry-After' => $retryAfter], $result->getHeaders()->toArray());
+        $this->assertSame(HttpResponse::STATUS_CODE_503, $result->getStatusCode());
+        $this->assertSame(['Retry-After' => $retryAfter], $result->getHeaders()->toArray());
     }
 
     public function testError(): void
@@ -71,7 +71,7 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->error(HttpResponse::STATUS_CODE_400);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(HttpResponse::STATUS_CODE_400, $result->getStatusCode());
+        $this->assertSame(HttpResponse::STATUS_CODE_400, $result->getStatusCode());
     }
 
     public function testErrorWithMessages(): void
@@ -81,8 +81,8 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->error(HttpResponse::STATUS_CODE_400, $messages);
 
         $this->assertInstanceOf(JsonModel::class, $result);
-        $this->assertEquals('{"messages":["MSG1"]}', $result->serialize());
-        $this->assertEquals(HttpResponse::STATUS_CODE_400, $this->response->getStatusCode());
+        $this->assertSame('{"messages":["MSG1"]}', $result->serialize());
+        $this->assertSame(HttpResponse::STATUS_CODE_400, $this->response->getStatusCode());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('getSingleResultDataProvider')]
@@ -93,8 +93,8 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->singleResult($data);
 
         $this->assertInstanceOf(JsonModel::class, $result);
-        $this->assertEquals('["item"]', $result->serialize());
-        $this->assertEquals(HttpResponse::STATUS_CODE_200, $this->response->getStatusCode());
+        $this->assertSame('["item"]', $result->serialize());
+        $this->assertSame(HttpResponse::STATUS_CODE_200, $this->response->getStatusCode());
     }
 
     public static function getSingleResultDataProvider(): \Iterator
@@ -120,11 +120,11 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->multipleResults(2, ['item1', 'item2'], 10, ['extra1']);
 
         $this->assertInstanceOf(JsonModel::class, $result);
-        $this->assertEquals(
+        $this->assertSame(
             '{"count":2,"results":["item1","item2"],"count-unfiltered":10,"extra":["extra1"]}',
             $result->serialize()
         );
-        $this->assertEquals(HttpResponse::STATUS_CODE_200, $this->response->getStatusCode());
+        $this->assertSame(HttpResponse::STATUS_CODE_200, $this->response->getStatusCode());
     }
 
     #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
@@ -156,7 +156,7 @@ final class ResponseTest extends MockeryTestCase
         $output = ob_get_contents();
         ob_end_clean();
 
-        $this->assertEquals(false, $actual);
+        $this->assertSame(false, $actual);
 
         $this->assertSame($streanContent, $output);
     }
@@ -170,8 +170,8 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->successfulUpdate($data);
 
         $this->assertInstanceOf(JsonModel::class, $result);
-        $this->assertEquals('{"id":{"item":1},"messages":["msg"]}', $result->serialize());
-        $this->assertEquals(HttpResponse::STATUS_CODE_200, $this->response->getStatusCode());
+        $this->assertSame('{"id":{"item":1},"messages":["msg"]}', $result->serialize());
+        $this->assertSame(HttpResponse::STATUS_CODE_200, $this->response->getStatusCode());
     }
 
     public function testSuccessfulCreate(): void
@@ -183,8 +183,8 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->successfulCreate($data);
 
         $this->assertInstanceOf(JsonModel::class, $result);
-        $this->assertEquals('{"id":{"item":1},"messages":["msg"]}', $result->serialize());
-        $this->assertEquals(HttpResponse::STATUS_CODE_201, $this->response->getStatusCode());
+        $this->assertSame('{"id":{"item":1},"messages":["msg"]}', $result->serialize());
+        $this->assertSame(HttpResponse::STATUS_CODE_201, $this->response->getStatusCode());
     }
 
     public function testXmlAccepted(): void
@@ -192,7 +192,7 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->xmlAccepted();
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(HttpResponse::STATUS_CODE_202, $result->getStatusCode());
+        $this->assertSame(HttpResponse::STATUS_CODE_202, $result->getStatusCode());
     }
 
     public function testXmlBadRequest(): void
@@ -200,6 +200,6 @@ final class ResponseTest extends MockeryTestCase
         $result = $this->sut->xmlBadRequest();
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(HttpResponse::STATUS_CODE_400, $result->getStatusCode());
+        $this->assertSame(HttpResponse::STATUS_CODE_400, $result->getStatusCode());
     }
 }

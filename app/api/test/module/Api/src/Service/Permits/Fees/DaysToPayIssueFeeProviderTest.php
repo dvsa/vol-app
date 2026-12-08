@@ -29,7 +29,7 @@ final class DaysToPayIssueFeeProviderTest extends MockeryTestCase
         $daysToPayIssueFeeProvider = new DaysToPayIssueFeeProvider($systemParameterRepo);
 
         $daysToPayIssueFeeActual = $daysToPayIssueFeeProvider->getDays();
-        $this->assertEquals($daysToPayIssueFeeActual, $daysToPayIssueFee);
+        $this->assertSame($daysToPayIssueFeeActual, $daysToPayIssueFee);
         $this->assertIsInt($daysToPayIssueFeeActual);
     }
 }

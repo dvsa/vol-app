@@ -54,7 +54,7 @@ final class InterimTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, Interim::mapFromResult($data));
+        $this->assertSame($expected, Interim::mapFromResult($data));
     }
 
     public function testMapFromForm(): void
@@ -92,7 +92,7 @@ final class InterimTest extends MockeryTestCase
             'status' => '123'
         ];
 
-        $this->assertEquals($expected, Interim::mapFromForm($data));
+        $this->assertSame($expected, Interim::mapFromForm($data));
     }
 
     public function testMapFormErrors(): void

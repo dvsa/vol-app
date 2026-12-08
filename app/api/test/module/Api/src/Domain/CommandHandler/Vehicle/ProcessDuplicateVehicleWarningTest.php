@@ -122,8 +122,8 @@ final class ProcessDuplicateVehicleWarningTest extends AbstractCommandHandlerTes
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $today = new DateTime();
-        $this->assertEquals($today->format('Y-m-d'), $licenceVehicle->getWarningLetterSentDate()->format('Y-m-d'));
+        $this->assertSame($today->format('Y-m-d'), $licenceVehicle->getWarningLetterSentDate()->format('Y-m-d'));
     }
 }

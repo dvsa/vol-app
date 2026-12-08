@@ -78,7 +78,7 @@ final class CreateChangeOfEntityTest extends AbstractCommandHandlerTestCase
         $this->assertTrue(property_exists($result, 'ids'));
         $this->assertTrue(property_exists($result, 'messages'));
         $this->assertContains('ChangeOfEntity Created', $result->getMessages());
-        $this->assertEquals(99, $result->getId('changeOfEntity'));
+        $this->assertSame(99, $result->getId('changeOfEntity'));
         $this->assertSame($mockLicence, $changeOfEntity->getLicence());
     }
 }

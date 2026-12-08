@@ -95,12 +95,12 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
             ->with($this->ranges)
             ->andReturn($matchingRanges);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range2,
             $this->forCpWithCountriesAndNoMatchingRangesProvider->selectRange($this->result, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - no restricted ranges found with matching countries',
                 '    - no unrestricted ranges found with lowest start number',
@@ -149,12 +149,12 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
             ->with($this->result, $matchingRanges)
             ->andReturn($this->range1);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range1,
             $this->forCpWithCountriesAndNoMatchingRangesProvider->selectRange($this->result, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - no restricted ranges found with matching countries',
                 '    - no unrestricted ranges found with lowest start number',
@@ -170,12 +170,12 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
             ->with($this->ranges)
             ->andReturn($this->range3);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range3,
             $this->forCpWithCountriesAndNoMatchingRangesProvider->selectRange($this->result, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - no restricted ranges found with matching countries',
                 '    - using unrestricted range with lowest start number: id 55 starts at 400',

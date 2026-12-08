@@ -48,11 +48,11 @@ final class PublicationPoliceDataEntityTest extends EntityTester
 
         $sut = new Entity($publicationLinkMock, $personMock);
 
-        $this->assertEquals($publicationLinkMock, $sut->getPublicationLink());
-        $this->assertEquals($personMock, $sut->getPerson());
-        $this->assertEquals($birthDate, $sut->getBirthDate());
-        $this->assertEquals($forename, $sut->getForename());
-        $this->assertEquals($familyName, $sut->getFamilyName());
+        $this->assertSame($publicationLinkMock, $sut->getPublicationLink());
+        $this->assertSame($personMock, $sut->getPerson());
+        $this->assertSame($birthDate, $sut->getBirthDate());
+        $this->assertSame($forename, $sut->getForename());
+        $this->assertSame($familyName, $sut->getFamilyName());
     }
 
     public static function birthDateProvider(): \Iterator

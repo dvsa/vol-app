@@ -43,6 +43,6 @@ final class ByDocumentStoreIdTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($results);
 
-        $this->assertEquals($results, $this->sut->handleQuery($query));
+        $this->assertSame($results, $this->sut->handleQuery($query));
     }
 }

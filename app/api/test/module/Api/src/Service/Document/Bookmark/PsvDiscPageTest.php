@@ -38,7 +38,7 @@ final class PsvDiscPageTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $result = $bookmark->render();
 
-        $this->assertEquals('', $result);
+        $this->assertSame('', $result);
     }
 
     public function testRenderWithSixDiscsStillReturnsFullPage(): void
@@ -145,7 +145,7 @@ final class PsvDiscPageTest extends m\Adapter\Phpunit\MockeryTestCase
         $bookmark->setParser($parser);
 
         $result = $bookmark->render();
-        $this->assertEquals('foo', $result);
+        $this->assertSame('foo', $result);
     }
 
     public function testRenderWithPinnedLayoutToggleOnIncludesAlignmentTokens(): void

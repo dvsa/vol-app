@@ -125,7 +125,7 @@ final class VariationTest extends QueryHandlerTestCase
             'canHaveInspectionRequest' => true
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     protected function getMockFee(mixed $amount): mixed

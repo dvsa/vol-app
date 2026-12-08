@@ -228,7 +228,7 @@ final class GetScoredPermitListTest extends QueryHandlerTestCase
         $query->expects('getStockId')->withNoArgs()
             ->andReturn($stockId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($query)
         );

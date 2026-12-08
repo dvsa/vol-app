@@ -18,9 +18,9 @@ final class GetListByLicenceTest extends \PHPUnit\Framework\TestCase
                 'limit' => 10,
             ]
         );
-        $this->assertEquals(7, $sut->getLicence());
-        $this->assertEquals(1, $sut->getPage());
-        $this->assertEquals(10, $sut->getLimit());
+        $this->assertSame(7, $sut->getLicence());
+        $this->assertSame(1, $sut->getPage());
+        $this->assertSame(10, $sut->getLimit());
         $this->assertNull($sut->getIrhpPermitType());
         $this->assertNull($sut->getCountry());
         $this->assertNull($sut->getStatus());
@@ -49,13 +49,13 @@ final class GetListByLicenceTest extends \PHPUnit\Framework\TestCase
                 'validOnly' => true,
             ]
         );
-        $this->assertEquals(7, $sut->getLicence());
-        $this->assertEquals(1, $sut->getPage());
-        $this->assertEquals(10, $sut->getLimit());
-        $this->assertEquals(2, $sut->getIrhpPermitType());
-        $this->assertEquals('DE', $sut->getCountry());
-        $this->assertEquals('permit_status', $sut->getStatus());
-        $this->assertEquals(true, $sut->getValidOnly());
+        $this->assertSame(7, $sut->getLicence());
+        $this->assertSame(1, $sut->getPage());
+        $this->assertSame(10, $sut->getLimit());
+        $this->assertSame(2, $sut->getIrhpPermitType());
+        $this->assertSame('DE', $sut->getCountry());
+        $this->assertSame('permit_status', $sut->getStatus());
+        $this->assertSame(true, $sut->getValidOnly());
         $this->assertEquals([
             'licence' => 7,
             'irhpPermitType' => 2,

@@ -104,7 +104,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleCommandWithChangeWhenNotAllowed')]
@@ -400,7 +400,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $expectedLicenceType = $commandData['licenceType'];
 
@@ -547,7 +547,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL],
@@ -644,7 +644,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->shouldReceive('save')
             ->withArgs(function ($aoc) use ($application) {
-                $this->assertEquals(ApplicationOperatingCentreEntity::ACTION_DELETE, $aoc->getAction());
+                $this->assertSame(ApplicationOperatingCentreEntity::ACTION_DELETE, $aoc->getAction());
                 $this->assertSame($application, $aoc->getApplication());
                 return true;
             })
@@ -687,7 +687,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL],

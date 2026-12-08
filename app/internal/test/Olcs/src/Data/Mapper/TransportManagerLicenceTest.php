@@ -17,7 +17,7 @@ final class TransportManagerLicenceTest extends MockeryTestCase
             'results' => ['res']
         ];
         $expected = ['res'];
-        $this->assertEquals($expected, Sut::mapFromResultForTable($data));
+        $this->assertSame($expected, Sut::mapFromResultForTable($data));
     }
 
     public function testMapFromResult(): void
@@ -60,12 +60,12 @@ final class TransportManagerLicenceTest extends MockeryTestCase
             'otherLicences' => 'ol',
             'licence' => 'lic'
         ];
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public function testMapFromEmptyResult(): void
     {
-        $this->assertEquals([], Sut::mapFromResult([]));
+        $this->assertSame([], Sut::mapFromResult([]));
     }
 
     public function testMapFromFrom(): void
@@ -104,7 +104,7 @@ final class TransportManagerLicenceTest extends MockeryTestCase
             'hoursSun' => 7,
             'isOwner' => 1
         ];
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     public function testMapFromErrors(): void
@@ -168,6 +168,6 @@ final class TransportManagerLicenceTest extends MockeryTestCase
         ];
 
         $global = Sut::mapFromErrors($mockForm, $errors);
-        $this->assertEquals(['global' => ['some' => 'error']], $global);
+        $this->assertSame(['global' => ['some' => 'error']], $global);
     }
 }

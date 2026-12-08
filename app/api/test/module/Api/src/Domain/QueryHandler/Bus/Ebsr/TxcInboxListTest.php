@@ -94,6 +94,6 @@ final class TxcInboxListTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
         $this->assertCount(2, $result);
-        $this->assertEquals(1, $result['count']);
+        $this->assertSame(1, $result['count']);
     }
 }

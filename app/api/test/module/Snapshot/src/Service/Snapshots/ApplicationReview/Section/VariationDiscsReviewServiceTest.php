@@ -53,6 +53,6 @@ final class VariationDiscsReviewServiceTest extends MockeryTestCase
             'freetext' => 'variation-review-discs-change-translated'
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

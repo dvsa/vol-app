@@ -61,6 +61,6 @@ final class FinancialStandingRateTest extends QueryHandlerTestCase
             'foo' => 'bar',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

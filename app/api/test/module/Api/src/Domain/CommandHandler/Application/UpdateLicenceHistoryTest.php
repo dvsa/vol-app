@@ -80,7 +80,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNotInProgressWithErrors(): void
@@ -167,7 +167,7 @@ final class UpdateLicenceHistoryTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     protected function getCommand(bool $inProgress = false, bool $removeField = false): mixed

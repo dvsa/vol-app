@@ -40,6 +40,6 @@ final class OrganisationsTest extends QueryHandlerTestCase
             ['company_or_llp_no' => 456],
         ];
 
-        $this->assertEquals($result, $expected);
+        $this->assertSame($result, $expected);
     }
 }

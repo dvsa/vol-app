@@ -59,7 +59,7 @@ final class SendTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Successfully processed message: 99 ' . $options . ' Email sent',
             $result
         );
@@ -100,7 +100,7 @@ final class SendTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Requeued message: 99 ' . $options . ' for retry in 900 ' . $message,
             $result
         );
@@ -140,7 +140,7 @@ final class SendTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 ' . $options . ' ' . $message,
             $result
         );
@@ -180,7 +180,7 @@ final class SendTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 ' . $options . ' ' . $message,
             $result
         );
@@ -218,7 +218,7 @@ final class SendTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 ' . $options . ' ' . QueueEntity::ERR_MAX_ATTEMPTS,
             $result
         );

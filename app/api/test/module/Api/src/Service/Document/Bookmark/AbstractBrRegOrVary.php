@@ -26,7 +26,7 @@ class AbstractBrRegOrVary extends \PHPUnit\Framework\TestCase
     public function testRender(mixed $data, mixed $expected): void
     {
         $bookmark = $this->getBookmark($data);
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     /**

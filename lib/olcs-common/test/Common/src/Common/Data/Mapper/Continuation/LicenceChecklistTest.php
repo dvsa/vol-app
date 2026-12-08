@@ -451,7 +451,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                 'continuations.people.section-header.' . RefData::ORG_TYPE_REGISTERED_COMPANY . '_translated'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $out,
             LicenceChecklist::mapPeopleSectionToView($in, RefData::ORG_TYPE_REGISTERED_COMPANY, $this->mockTranslator)
         );
@@ -496,7 +496,7 @@ final class LicenceChecklistTest extends MockeryTestCase
             'totalVehiclesMessage' => 'continuations.vehicles.section-header_translated',
         ];
 
-        $this->assertEquals($out, LicenceChecklist::mapVehiclesSectionToView($in, $this->mockTranslator));
+        $this->assertSame($out, LicenceChecklist::mapVehiclesSectionToView($in, $this->mockTranslator));
     }
 
     public function testMapUsersSectionToView(): void
@@ -579,7 +579,7 @@ final class LicenceChecklistTest extends MockeryTestCase
             'totalCount' => 2
         ];
 
-        $this->assertEquals($out, LicenceChecklist::mapUsersSectionToView($in, $this->mockTranslator));
+        $this->assertSame($out, LicenceChecklist::mapUsersSectionToView($in, $this->mockTranslator));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpMapOperatingCentresSectionToView')]
@@ -768,7 +768,7 @@ final class LicenceChecklistTest extends MockeryTestCase
             'totalTransportManagersMessage' => 'continuations.tm.section-header_translated',
         ];
 
-        $this->assertEquals($out, LicenceChecklist::mapTransportManagerSectionToView($in, $this->mockTranslator));
+        $this->assertSame($out, LicenceChecklist::mapTransportManagerSectionToView($in, $this->mockTranslator));
     }
 
     public function testMapSafetyInspectorsSectionToView(): void
@@ -815,7 +815,7 @@ final class LicenceChecklistTest extends MockeryTestCase
             'totalSafetyInspectorsMessage' => 'continuations.safety.section-header_translated',
         ];
 
-        $this->assertEquals($out, LicenceChecklist::mapSafetyInspectorsSectionToView($in, $this->mockTranslator));
+        $this->assertSame($out, LicenceChecklist::mapSafetyInspectorsSectionToView($in, $this->mockTranslator));
     }
 
     public function testDuplicateSmsRowsShowTheMostRecentlyModified(): void

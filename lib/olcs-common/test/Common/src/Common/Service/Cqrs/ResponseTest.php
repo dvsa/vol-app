@@ -40,19 +40,19 @@ final class ResponseTest extends MockeryTestCase
             ->shouldReceive('getBody')->withNoArgs()->times(2)->andReturn($expectBody)
             ->shouldReceive('getReasonPhrase')->withNoArgs()->once()->andReturn('unit_Phrase');
 
-        $this->assertEquals('unit_IsCliErr', $this->sut->isClientError());
-        $this->assertEquals('unit_isSrvError', $this->sut->isServerError());
-        $this->assertEquals('unit_IsNotFnd', $this->sut->isNotFound());
-        $this->assertEquals('unit_isOk', $this->sut->isOk());
-        $this->assertEquals('unit_Code', $this->sut->getStatusCode());
-        $this->assertEquals($expectBody, $this->sut->getBody());
-        $this->assertEquals($expectResult, $this->sut->getResult());
+        $this->assertSame('unit_IsCliErr', $this->sut->isClientError());
+        $this->assertSame('unit_isSrvError', $this->sut->isServerError());
+        $this->assertSame('unit_IsNotFnd', $this->sut->isNotFound());
+        $this->assertSame('unit_isOk', $this->sut->isOk());
+        $this->assertSame('unit_Code', $this->sut->getStatusCode());
+        $this->assertSame($expectBody, $this->sut->getBody());
+        $this->assertSame($expectResult, $this->sut->getResult());
 
         $this->assertSame($this->mockHttpResp, $this->sut->getHttpResponse());
 
         //  test direct set of result
         $this->sut->setResult('unit_Result');
-        $this->assertEquals('unit_Result', $this->sut->getResult());
+        $this->assertSame('unit_Result', $this->sut->getResult());
 
         //  test to string
         $this->assertSame('Status = unit_Code unit_Phrase

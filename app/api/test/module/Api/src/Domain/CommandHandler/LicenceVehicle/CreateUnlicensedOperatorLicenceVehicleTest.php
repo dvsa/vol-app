@@ -73,8 +73,8 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
                     $licenceVehicleId
                 ) {
                     $savedLicenceVehicle = $licenceVehicle;
-                    $this->assertEquals('ABC1234', $licenceVehicle->getVehicle()->getVrm());
-                    $this->assertEquals(895, $licenceVehicle->getVehicle()->getPlatedWeight());
+                    $this->assertSame('ABC1234', $licenceVehicle->getVehicle()->getVrm());
+                    $this->assertSame(895, $licenceVehicle->getVehicle()->getPlatedWeight());
                     $licenceVehicle->setId($licenceVehicleId);
                     $licenceVehicle->getVehicle()->setId($vehicleId);
                 }
@@ -82,7 +82,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'licenceVehicle' => $licenceVehicleId,
                 'vehicle' => $vehicleId,
@@ -90,7 +90,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             $result->getIds()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'LicenceVehicle created',
                 'Vehicle created',
@@ -143,7 +143,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
                     $licenceVehicleId
                 ) {
                     $savedLicenceVehicle = $licenceVehicle;
-                    $this->assertEquals('ABC1234', $licenceVehicle->getVehicle()->getVrm());
+                    $this->assertSame('ABC1234', $licenceVehicle->getVehicle()->getVrm());
                     $licenceVehicle->setId($licenceVehicleId);
                     $licenceVehicle->getVehicle()->setId($vehicleId);
                 }
@@ -151,7 +151,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'licenceVehicle' => $licenceVehicleId,
                 'vehicle' => $vehicleId,
@@ -159,7 +159,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             $result->getIds()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'LicenceVehicle created',
                 'Vehicle created',

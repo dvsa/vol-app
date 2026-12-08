@@ -85,15 +85,15 @@ final class IrfoPsvAuthEntityTest extends EntityTester
             $copiesRequiredTotal
         );
 
-        $this->assertEquals($irfoPsvAuthType, $this->entity->getIrfoPsvAuthType());
-        $this->assertEquals($validityPeriod, $this->entity->getValidityPeriod());
-        $this->assertEquals($inForceDate, $this->entity->getInForceDate());
-        $this->assertEquals($serviceRouteFrom, $this->entity->getServiceRouteFrom());
-        $this->assertEquals($serviceRouteTo, $this->entity->getServiceRouteTo());
-        $this->assertEquals($journeyFrequency, $this->entity->getJourneyFrequency());
-        $this->assertEquals($copiesRequired, $this->entity->getCopiesRequired());
-        $this->assertEquals($copiesRequiredTotal, $this->entity->getCopiesRequiredTotal());
-        $this->assertEquals('blah/999', $this->entity->getIrfoFileNo());
+        $this->assertSame($irfoPsvAuthType, $this->entity->getIrfoPsvAuthType());
+        $this->assertSame($validityPeriod, $this->entity->getValidityPeriod());
+        $this->assertSame($inForceDate, $this->entity->getInForceDate());
+        $this->assertSame($serviceRouteFrom, $this->entity->getServiceRouteFrom());
+        $this->assertSame($serviceRouteTo, $this->entity->getServiceRouteTo());
+        $this->assertSame($journeyFrequency, $this->entity->getJourneyFrequency());
+        $this->assertSame($copiesRequired, $this->entity->getCopiesRequired());
+        $this->assertSame($copiesRequiredTotal, $this->entity->getCopiesRequiredTotal());
+        $this->assertSame('blah/999', $this->entity->getIrfoFileNo());
     }
 
     public function testPopulateIrfoFeeId(): void
@@ -103,7 +103,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
         $entity = new Entity($this->mockOrg, $this->mockType, $this->status);
         $entity->populateIrfoFeeId();
 
-        $this->assertEquals('IR0000044', $entity->getIrfoFeeId());
+        $this->assertSame('IR0000044', $entity->getIrfoFeeId());
     }
 
     public function testIsGrantableWithApplicationFee(): void
@@ -170,7 +170,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
 
         $this->entity->grant($newStatus, $fee);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
     }
 
     public function testGrantFeeNotPaidThrowsException(): void
@@ -224,7 +224,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
         $status->setId($input);
         $this->entity->setStatus($status);
 
-        $this->assertEquals($expected, $this->entity->isRefusable());
+        $this->assertSame($expected, $this->entity->isRefusable());
     }
 
     public function testIsRefusableInvalidState(): void
@@ -247,7 +247,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
 
         $this->entity->refuse($newStatus);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
     }
 
     public function testRefuseThrowsException(): void
@@ -271,7 +271,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
         $status->setId($input);
         $this->entity->setStatus($status);
 
-        $this->assertEquals($expected, $this->entity->isWithdrawable());
+        $this->assertSame($expected, $this->entity->isWithdrawable());
     }
 
     public function testWithdraw(): void
@@ -285,7 +285,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
 
         $this->entity->withdraw($newStatus);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
     }
 
     public function testWithdrawThrowsException(): void
@@ -331,7 +331,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
         $status->setId($input);
         $this->entity->setStatus($status);
 
-        $this->assertEquals($expected, $this->entity->isCnsable());
+        $this->assertSame($expected, $this->entity->isCnsable());
     }
 
     public static function isCnsableStates(): \Iterator
@@ -356,7 +356,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
 
         $this->entity->continuationNotSought($newStatus);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
     }
 
     public function testContinuationNotSoughtThrowsException(): void
@@ -380,7 +380,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
         $status->setId($statusId);
         $this->entity->setStatus($status);
 
-        $this->assertEquals($expected, $this->entity->isApprovable($outstandingFees));
+        $this->assertSame($expected, $this->entity->isApprovable($outstandingFees));
     }
 
     public static function isApprovableStates(): \Iterator
@@ -408,7 +408,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
 
         $this->entity->approve($newStatus, []);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
         $this->assertInstanceOf(\DateTime::class, $this->entity->getRenewalDate());
     }
 
@@ -433,7 +433,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
         $status->setId($input);
         $this->entity->setStatus($status);
 
-        $this->assertEquals($expected, $this->entity->isRenewable());
+        $this->assertSame($expected, $this->entity->isRenewable());
     }
 
     public static function isRenewableStates(): \Iterator
@@ -458,7 +458,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
 
         $this->entity->renew($newStatus);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
     }
 
     public function testRenewThrowsException(): void
@@ -482,7 +482,7 @@ final class IrfoPsvAuthEntityTest extends EntityTester
         $status->setId($statusId);
         $this->entity->setStatus($status);
 
-        $this->assertEquals($expected, $this->entity->isGeneratable($outstandingFees));
+        $this->assertSame($expected, $this->entity->isGeneratable($outstandingFees));
     }
 
     public static function isGeneratableDataProvider(): \Iterator
@@ -511,10 +511,10 @@ final class IrfoPsvAuthEntityTest extends EntityTester
 
         $this->entity->generate([]);
 
-        $this->assertEquals(0, $this->entity->getCopiesRequired());
-        $this->assertEquals(0, $this->entity->getCopiesRequiredTotal());
-        $this->assertEquals(22, $this->entity->getCopiesIssued());
-        $this->assertEquals(55, $this->entity->getCopiesIssuedTotal());
+        $this->assertSame(0, $this->entity->getCopiesRequired());
+        $this->assertSame(0, $this->entity->getCopiesRequiredTotal());
+        $this->assertSame(22, $this->entity->getCopiesIssued());
+        $this->assertSame(55, $this->entity->getCopiesIssuedTotal());
     }
 
     public function testGenerateThrowsException(): void

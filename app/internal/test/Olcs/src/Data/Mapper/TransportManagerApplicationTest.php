@@ -20,7 +20,7 @@ final class TransportManagerApplicationTest extends MockeryTestCase
             ]
         ];
         $expected = ['some'];
-        $this->assertEquals($expected, Sut::mapFromResultForTable($data));
+        $this->assertSame($expected, Sut::mapFromResultForTable($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestMapFromResult')]
@@ -68,7 +68,7 @@ final class TransportManagerApplicationTest extends MockeryTestCase
             'otherLicences' => 'ol',
             'application' => 'app'
         ];
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public static function dpTestMapFromResult(): \Iterator
@@ -191,6 +191,6 @@ final class TransportManagerApplicationTest extends MockeryTestCase
         ];
 
         $global = Sut::mapFromErrors($mockForm, $errors);
-        $this->assertEquals(['global' => ['some' => 'error']], $global);
+        $this->assertSame(['global' => ['some' => 'error']], $global);
     }
 }

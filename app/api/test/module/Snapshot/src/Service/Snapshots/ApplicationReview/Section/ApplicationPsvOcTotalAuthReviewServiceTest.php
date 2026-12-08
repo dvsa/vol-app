@@ -48,7 +48,7 @@ final class ApplicationPsvOcTotalAuthReviewServiceTest extends MockeryTestCase
             'totCommunityLicences' => 50
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function licenceTypeProvider(): \Iterator

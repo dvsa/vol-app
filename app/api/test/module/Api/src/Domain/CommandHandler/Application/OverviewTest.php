@@ -118,12 +118,12 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-06-10', $application->getReceivedDate()->format('Y-m-d'));
         $this->assertSame('2016-01-02', $application->getTargetCompletionDate()->format('Y-m-d'));
-        $this->assertEquals(2, $application->getApplicationTracking()->getAddressesStatus());
-        $this->assertEquals(
+        $this->assertSame(2, $application->getApplicationTracking()->getAddressesStatus());
+        $this->assertSame(
             $this->mapReference(TrafficAreaEntity::class, 'B'),
             $application->getLicence()->getOrganisation()->getLeadTcArea()
         );
@@ -187,12 +187,12 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-06-10', $application->getReceivedDate()->format('Y-m-d'));
         $this->assertSame('2016-01-02', $application->getTargetCompletionDate()->format('Y-m-d'));
-        $this->assertEquals(2, $application->getApplicationTracking()->getAddressesStatus());
-        $this->assertEquals(
+        $this->assertSame(2, $application->getApplicationTracking()->getAddressesStatus());
+        $this->assertSame(
             $this->mapReference(TrafficAreaEntity::class, 'B'),
             $application->getLicence()->getOrganisation()->getLeadTcArea()
         );

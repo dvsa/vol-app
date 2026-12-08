@@ -93,7 +93,7 @@ final class BilateralMetadataTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($this->country2Response);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->expectedResponse,
             $this->sut->handleQuery($query)
         );
@@ -112,7 +112,7 @@ final class BilateralMetadataTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($this->country2Response);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->expectedResponse,
             $this->sut->handleQuery($query)
         );

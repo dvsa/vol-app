@@ -61,7 +61,7 @@ final class QuestionArrayProviderTest extends MockeryTestCase
             'questionArgs' => $formattedQuestionParameters
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedArray,
             $this->sut->get($question)
         );

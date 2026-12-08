@@ -22,7 +22,7 @@ final class DocumentSubCategoryWithDocsTest extends AbstractListDataServiceTestC
 
     public function testFetchListData(): void
     {
-        $this->assertEquals(DocumentSubCategoryWithDocs::TYPE_IS_DOC, $this->sut->getCategoryType());
+        $this->assertSame(DocumentSubCategoryWithDocs::TYPE_IS_DOC, $this->sut->getCategoryType());
         $this->assertTrue($this->sut->getIsOnlyWithItems());
     }
 }

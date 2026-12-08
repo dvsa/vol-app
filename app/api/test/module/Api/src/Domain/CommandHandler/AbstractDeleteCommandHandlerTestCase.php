@@ -57,7 +57,7 @@ abstract class AbstractDeleteCommandHandlerTestCase extends AbstractCommandHandl
             'messages' => ['Id ' . $id . ' deleted']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -114,6 +114,6 @@ abstract class AbstractDeleteCommandHandlerTestCase extends AbstractCommandHandl
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expected, $this->sut->handleCommand($command)->toArray());
     }
 }

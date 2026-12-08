@@ -98,7 +98,7 @@ final class LanguageTest extends MockeryTestCase
 
         $this->assertInstanceOf(SetCookie::class, $this->setCookie);
 
-        $this->assertEquals('en', $this->setCookie->getValue());
+        $this->assertSame('en', $this->setCookie->getValue());
     }
 
     public function testInvokeWithCookie(): void
@@ -111,8 +111,8 @@ final class LanguageTest extends MockeryTestCase
 
         $this->assertInstanceOf(SetCookie::class, $this->setCookie);
 
-        $this->assertEquals('cy', $this->setCookie->getValue());
-        $this->assertEquals('Strict', $this->setCookie->getSameSite());
+        $this->assertSame('cy', $this->setCookie->getValue());
+        $this->assertSame('Strict', $this->setCookie->getSameSite());
     }
 
     public function testInvokeIgnoresUnknownLanguageInCookie(): void
@@ -123,8 +123,8 @@ final class LanguageTest extends MockeryTestCase
 
         $this->sut->__invoke($this->sm, SetCookie::class);
 
-        $this->assertEquals('en', $this->setCookie->getValue());
-        $this->assertEquals('en', $this->sut->getPreference());
+        $this->assertSame('en', $this->setCookie->getValue());
+        $this->assertSame('en', $this->sut->getPreference());
     }
 
     public function testInvokeWithSettingsConsentKeepsLanguageForNextVisit(): void
@@ -137,8 +137,8 @@ final class LanguageTest extends MockeryTestCase
 
         $this->sut->__invoke($this->sm, SetCookie::class);
 
-        $this->assertEquals('cy', $this->setCookie->getValue());
-        $this->assertEquals('cy', $this->sut->getPreference());
+        $this->assertSame('cy', $this->setCookie->getValue());
+        $this->assertSame('cy', $this->sut->getPreference());
         $this->assertGreaterThan(strtotime('+9 years'), $this->setCookie->getExpires(true));
     }
 
@@ -152,10 +152,10 @@ final class LanguageTest extends MockeryTestCase
 
         $this->sut->__invoke($this->sm, SetCookie::class);
 
-        $this->assertEquals('cy', $this->sut->getPreference());
-        $this->assertEquals('cy', $this->setCookie->getValue());
+        $this->assertSame('cy', $this->sut->getPreference());
+        $this->assertSame('cy', $this->setCookie->getValue());
         $this->assertNull($this->setCookie->getExpires());
-        $this->assertEquals('Strict', $this->setCookie->getSameSite());
+        $this->assertSame('Strict', $this->setCookie->getSameSite());
     }
 
     public function testInvokeWithoutSettingsConsentOrChoiceSetsNoCookie(): void
@@ -168,7 +168,7 @@ final class LanguageTest extends MockeryTestCase
 
         $this->sut->__invoke($this->sm, SetCookie::class);
 
-        $this->assertEquals('en', $this->sut->getPreference());
+        $this->assertSame('en', $this->sut->getPreference());
     }
 
     public function testSetPreferenceWithoutSettingsConsentSetsSessionCookie(): void
@@ -182,8 +182,8 @@ final class LanguageTest extends MockeryTestCase
         $this->sut->__invoke($this->sm, SetCookie::class);
         $this->sut->setPreference('cy');
 
-        $this->assertEquals('cy', $this->sut->getPreference());
-        $this->assertEquals('cy', $this->setCookie->getValue());
+        $this->assertSame('cy', $this->sut->getPreference());
+        $this->assertSame('cy', $this->setCookie->getValue());
         $this->assertNull($this->setCookie->getExpires());
     }
 
@@ -210,7 +210,7 @@ final class LanguageTest extends MockeryTestCase
 
         $this->sut->setPreference('en');
 
-        $this->assertEquals('en', $this->setCookie->getValue());
-        $this->assertEquals('en', $this->sut->getPreference());
+        $this->assertSame('en', $this->setCookie->getValue());
+        $this->assertSame('en', $this->sut->getPreference());
     }
 }

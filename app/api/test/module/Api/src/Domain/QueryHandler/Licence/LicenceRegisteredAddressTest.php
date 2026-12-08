@@ -49,6 +49,6 @@ final class LicenceRegisteredAddressTest extends QueryHandlerTestCase
             'foo' => 'bar',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

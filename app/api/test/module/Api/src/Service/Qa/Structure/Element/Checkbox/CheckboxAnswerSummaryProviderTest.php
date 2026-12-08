@@ -28,7 +28,7 @@ final class CheckboxAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->checkboxAnswerSummaryProvider->getTemplateName()
         );
@@ -54,7 +54,7 @@ final class CheckboxAnswerSummaryProviderTest extends MockeryTestCase
 
         $templateVariables = $this->checkboxAnswerSummaryProvider->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $labelKey],
             $templateVariables
         );

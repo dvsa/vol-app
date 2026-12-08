@@ -58,6 +58,6 @@ final class LinkTest extends MockeryTestCase
             ->with('foo', ['id' => 123])
             ->andReturn('URL');
 
-        $this->assertEquals($expected, $this->sut->render($data, $column, $formattedContent));
+        $this->assertSame($expected, $this->sut->render($data, $column, $formattedContent));
     }
 }

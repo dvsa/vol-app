@@ -79,7 +79,7 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
             $surrenderRepo->shouldAllowMockingMethod('fetchOneByLicenceId')->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrender);
         }
 
-        $this->assertEquals($expected, $this->sut->isValid($entityId));
+        $this->assertSame($expected, $this->sut->isValid($entityId));
     }
 
     public static function dpLicencePermissions(): \Iterator

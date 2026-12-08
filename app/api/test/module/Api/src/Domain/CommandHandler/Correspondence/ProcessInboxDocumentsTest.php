@@ -199,7 +199,7 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'Found 1 records to email',
             sprintf(ProcessInboxDocuments::ERR_SEND_REMINDER, self::LIC_ID, self::ORG_ID),
         ], $actual->getMessages());

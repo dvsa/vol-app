@@ -102,7 +102,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             'No messages to process'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testMaxMessagesPerRun(): void

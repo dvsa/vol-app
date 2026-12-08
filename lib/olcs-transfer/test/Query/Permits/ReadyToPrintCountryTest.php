@@ -18,7 +18,7 @@ final class ReadyToPrintCountryTest extends \PHPUnit\Framework\TestCase
                 'irhpPermitType' => 100,
             ]
         );
-        $this->assertEquals([
+        $this->assertSame([
             'irhpPermitType' => 100,
         ], $sut->getArrayCopy());
     }

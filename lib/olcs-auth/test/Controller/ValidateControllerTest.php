@@ -23,6 +23,6 @@ final class ValidateControllerTest extends MockeryTestCase
 
         $sut = new ValidateController($identityProvider);
 
-        $this->assertEquals($returnedArray, $sut->indexAction()->getVariables());
+        $this->assertSame($returnedArray, $sut->indexAction()->getVariables());
     }
 }

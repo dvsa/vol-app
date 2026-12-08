@@ -68,6 +68,6 @@ final class GoodsVehiclesExportTest extends QueryHandlerTestCase
         //  call & check
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals('EXPECT_RESULT', $actual);
+        $this->assertSame('EXPECT_RESULT', $actual);
     }
 }

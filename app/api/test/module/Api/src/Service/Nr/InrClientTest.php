@@ -66,6 +66,6 @@ final class InrClientTest extends MockeryTestCase
     {
         $mockRestClient = m::mock(RestClient::class);
         $sut = new InrClient($mockRestClient);
-        $this->assertEquals($mockRestClient, $sut->getRestClient());
+        $this->assertSame($mockRestClient, $sut->getRestClient());
     }
 }

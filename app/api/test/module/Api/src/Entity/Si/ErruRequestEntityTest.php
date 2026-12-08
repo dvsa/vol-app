@@ -60,18 +60,18 @@ final class ErruRequestEntityTest extends EntityTester
             $workflowId
         );
 
-        $this->assertEquals($case, $entity->getCase());
-        $this->assertEquals($msiType, $entity->getMsiType());
-        $this->assertEquals($memberStateCode, $entity->getMemberStateCode());
-        $this->assertEquals($requestDocument, $entity->getRequestDocument());
-        $this->assertEquals($originatingAuthority, $entity->getOriginatingAuthority());
-        $this->assertEquals($transportUndertakingName, $entity->getTransportUndertakingName());
-        $this->assertEquals($vrm, $entity->getVrm());
-        $this->assertEquals($notificationNumber, $entity->getNotificationNumber());
-        $this->assertEquals($workflowId, $entity->getWorkflowId());
-        $this->assertEquals($totAuthVehicles, $entity->getTotAuthVehicles());
-        $this->assertEquals($communityLicenceStatus, $entity->getCommunityLicenceStatus());
-        $this->assertEquals($communityLicenceNumber, $entity->getCommunityLicenceNumber());
+        $this->assertSame($case, $entity->getCase());
+        $this->assertSame($msiType, $entity->getMsiType());
+        $this->assertSame($memberStateCode, $entity->getMemberStateCode());
+        $this->assertSame($requestDocument, $entity->getRequestDocument());
+        $this->assertSame($originatingAuthority, $entity->getOriginatingAuthority());
+        $this->assertSame($transportUndertakingName, $entity->getTransportUndertakingName());
+        $this->assertSame($vrm, $entity->getVrm());
+        $this->assertSame($notificationNumber, $entity->getNotificationNumber());
+        $this->assertSame($workflowId, $entity->getWorkflowId());
+        $this->assertSame($totAuthVehicles, $entity->getTotAuthVehicles());
+        $this->assertSame($communityLicenceStatus, $entity->getCommunityLicenceStatus());
+        $this->assertSame($communityLicenceNumber, $entity->getCommunityLicenceNumber());
     }
 
     public function testQueueErruResponse(): void
@@ -85,9 +85,9 @@ final class ErruRequestEntityTest extends EntityTester
 
         $entity->queueErruResponse($user, $date, $document);
 
-        $this->assertEquals($user, $entity->getResponseUser());
-        $this->assertEquals($date, $entity->getResponseTime());
-        $this->assertEquals($document, $entity->getResponseDocument());
+        $this->assertSame($user, $entity->getResponseUser());
+        $this->assertSame($date, $entity->getResponseTime());
+        $this->assertSame($document, $entity->getResponseDocument());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('canModifyProvider')]
@@ -99,7 +99,7 @@ final class ErruRequestEntityTest extends EntityTester
         $entity = $this->instantiate(Entity::class);
         $entity->setMsiType($msiType);
 
-        $this->assertEquals($isNew, $entity->canModify());
+        $this->assertSame($isNew, $entity->canModify());
     }
 
     /**

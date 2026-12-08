@@ -68,11 +68,11 @@ final class DvlaSearchServiceTest extends MockeryTestCase
 
         $vehicle = $this->sut->getVehicle("ABC123");
 
-        $this->assertEquals(
+        $this->assertSame(
             'vehicle',
             $this->mockHandler->getLastRequest()->getUri()->getPath()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'identifier=ABC123',
             $this->mockHandler->getLastRequest()->getUri()->getQuery()
         );

@@ -20,7 +20,7 @@ final class VehicleVrmAnyTest extends MockeryTestCase
 
         $actual = $sut->getInputSpecification();
 
-        $this->assertEquals('unit_Name', $actual['name']);
+        $this->assertSame('unit_Name', $actual['name']);
         $this->assertTrue($actual['required']);
         $this->assertInstanceOf(\Laminas\Filter\StringTrim::class, current($actual['filters']));
 

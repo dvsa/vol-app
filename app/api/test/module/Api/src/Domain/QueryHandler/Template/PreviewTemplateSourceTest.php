@@ -104,7 +104,7 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expectedResponse, $result);
+        $this->assertSame($expectedResponse, $result);
     }
 
     public function testSmsPreviewIncludesLength(): void

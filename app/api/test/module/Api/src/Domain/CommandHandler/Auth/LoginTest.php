@@ -126,7 +126,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         $this->assertInstanceOf(Result::class, $result);
         $this->assertNotNull($result->getFlag('isValid'));
         $this->assertNotNull($result->getFlag('code'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE, $result->getFlag('code'));
         $this->assertNotNull($result->getFlag('identity'));
         $this->assertNotNull($result->getFlag('messages'));
     }
@@ -180,12 +180,12 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE_CREDENTIAL_INVALID, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE_CREDENTIAL_INVALID, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $userRealm = $isInternal ? 'internal' : 'selfserve';
         $expectedMessage = sprintf('User with login_id "%s" with realm "%s" is attempting to log in to realm "%s"', 'testUsername', $userRealm, $realm);
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     public static function returnsExpectedResultWhenUserCannotAccessRealmProvider(): \Iterator
@@ -228,11 +228,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE_CREDENTIAL_INVALID, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE_CREDENTIAL_INVALID, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $expectedMessage = sprintf('User with login_id "%s" with selfserve realm has no organisation attached', 'testUsername');
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandAdapterSetsUsernameAndPasswordFromCommand')]
@@ -271,7 +271,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertTrue($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::SUCCESS, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::SUCCESS, $result->getFlag('code'));
         $this->assertNotEmpty($result->getFlag('identity'));
     }
 
@@ -294,11 +294,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE_IDENTITY_NOT_FOUND, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE_IDENTITY_NOT_FOUND, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $expectedMessage = sprintf('User with login_id "%s" does not exist in the database.', 'testUsername');
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -325,11 +325,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE_IDENTITY_NOT_FOUND, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE_IDENTITY_NOT_FOUND, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $expectedMessage = sprintf('User with login_id "%s" has been soft-deleted', 'testUsername');
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -358,11 +358,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(-5, $result->getFlag('code'));
+        $this->assertSame(-5, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $expectedMessage = sprintf('User with login_id "%s" is disabled', 'testUsername');
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     public function setUp(): void

@@ -101,7 +101,7 @@ final class ResolveOutstandingPaymentsTest extends AbstractCommandHandlerTestCas
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithException(): void
@@ -149,6 +149,6 @@ final class ResolveOutstandingPaymentsTest extends AbstractCommandHandlerTestCas
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

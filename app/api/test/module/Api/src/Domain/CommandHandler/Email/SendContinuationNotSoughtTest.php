@@ -110,6 +110,6 @@ final class SendContinuationNotSoughtTest extends AbstractCommandHandlerTestCase
             1 => 'Continuation Not Sought email sent to: ' . $emailList . ' and CC to ' . $ccList,
         ];
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

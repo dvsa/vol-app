@@ -24,10 +24,10 @@ final class PreviewTemplateSourceTest extends TestCase
 
         $sut = PreviewTemplateSource::create($data);
 
-        $this->assertEquals($id, $sut->getId());
-        $this->assertEquals($source, $sut->getSource());
+        $this->assertSame($id, $sut->getId());
+        $this->assertSame($source, $sut->getSource());
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $sut->getArrayCopy()
         );

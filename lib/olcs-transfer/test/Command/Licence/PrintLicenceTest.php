@@ -17,8 +17,8 @@ final class PrintLicenceTest extends \PHPUnit\Framework\TestCase
 
         $command = PrintLicence::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(true, $command->getDispatch());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(true, $command->getDispatch());
     }
 
     public function testStructureDispatch(): void
@@ -30,7 +30,7 @@ final class PrintLicenceTest extends \PHPUnit\Framework\TestCase
 
         $command = PrintLicence::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(false, $command->getDispatch());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(false, $command->getDispatch());
     }
 }

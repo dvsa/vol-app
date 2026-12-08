@@ -59,9 +59,9 @@ final class GenerateChecklistReminderTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['id' => 87, 'user' => 4]);
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(true, $continuationDetail->getDigitalReminderSent());
-        $this->assertEquals($this->references[Document::class][76], $continuationDetail->getChecklistDocument());
-        $this->assertEquals(['Reminder sent'], $result->getMessages());
+        $this->assertSame(true, $continuationDetail->getDigitalReminderSent());
+        $this->assertSame($this->references[Document::class][76], $continuationDetail->getChecklistDocument());
+        $this->assertSame(['Reminder sent'], $result->getMessages());
     }
 
     public function testHandleCommandAlreadySent(): void
@@ -74,6 +74,6 @@ final class GenerateChecklistReminderTest extends AbstractCommandHandlerTestCase
 
         $command = Command::create(['id' => 87]);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(['Reminder has already been sent'], $result->getMessages());
+        $this->assertSame(['Reminder has already been sent'], $result->getMessages());
     }
 }

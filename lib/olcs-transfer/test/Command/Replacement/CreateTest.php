@@ -21,7 +21,7 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
 
         $command = Create::create($data);
 
-        $this->assertEquals($data['placeholder'], $command->getPlaceholder());
-        $this->assertEquals($data['replacementText'], $command->getReplacementText());
+        $this->assertSame($data['placeholder'], $command->getPlaceholder());
+        $this->assertSame($data['replacementText'], $command->getReplacementText());
     }
 }

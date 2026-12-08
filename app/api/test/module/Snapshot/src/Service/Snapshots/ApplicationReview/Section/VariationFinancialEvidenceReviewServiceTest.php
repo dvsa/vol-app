@@ -57,6 +57,6 @@ final class VariationFinancialEvidenceReviewServiceTest extends MockeryTestCase
             ->with($data)
             ->andReturn('CONFIG');
 
-        $this->assertEquals('CONFIG', $this->sut->getConfigFromData($data));
+        $this->assertSame('CONFIG', $this->sut->getConfigFromData($data));
     }
 }

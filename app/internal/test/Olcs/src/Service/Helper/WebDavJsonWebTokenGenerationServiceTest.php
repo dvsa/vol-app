@@ -124,10 +124,10 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
         $decodedJwt = JWT::decode($result, new Key(base64_decode((string) static::JWT_PUBLIC_KEY_BASE64, true), WebDavJsonWebTokenGenerationService::TOKEN_ALGORITHM));
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_SUBJECT, $decodedJwt);
-        $this->assertEquals(static::JWT_SUBJECT, $decodedJwt->sub);
+        $this->assertSame(static::JWT_SUBJECT, $decodedJwt->sub);
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_DOCUMENT, $decodedJwt);
-        $this->assertEquals(static::JWT_DOCUMENT, $decodedJwt->doc);
+        $this->assertSame(static::JWT_DOCUMENT, $decodedJwt->doc);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('generateTokenIsCallable')]
@@ -147,10 +147,10 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
         $decodedJwt = JWT::decode($result, new Key(base64_decode((string) static::JWT_PUBLIC_KEY_BASE64, true), WebDavJsonWebTokenGenerationService::TOKEN_ALGORITHM));
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_SUBJECT, $decodedJwt);
-        $this->assertEquals(static::JWT_SUBJECT, $decodedJwt->sub);
+        $this->assertSame(static::JWT_SUBJECT, $decodedJwt->sub);
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_DOCUMENT, $decodedJwt);
-        $this->assertEquals(static::JWT_DOCUMENT, $decodedJwt->doc);
+        $this->assertSame(static::JWT_DOCUMENT, $decodedJwt->doc);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('generateTokenIsCallable')]
@@ -185,7 +185,7 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
         $decodedJwt = JWT::decode($result, new Key(base64_decode((string) static::JWT_PUBLIC_KEY_BASE64, true), WebDavJsonWebTokenGenerationService::TOKEN_ALGORITHM));
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_DOCUMENT_SIZE, $decodedJwt);
-        $this->assertEquals(98765, $decodedJwt->dsz);
+        $this->assertSame(98765, $decodedJwt->dsz);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

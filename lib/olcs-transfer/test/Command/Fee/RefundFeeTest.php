@@ -22,9 +22,9 @@ final class RefundFeeTest extends \PHPUnit\Framework\TestCase
 
         $command = RefundFee::create($data);
 
-        $this->assertEquals(1, $command->getId());
-        $this->assertEquals('foo', $command->getCustomerReference());
-        $this->assertEquals('bar', $command->getCustomerName());
-        $this->assertEquals('cake', $command->getAddress());
+        $this->assertSame(1, $command->getId());
+        $this->assertSame('foo', $command->getCustomerReference());
+        $this->assertSame('bar', $command->getCustomerName());
+        $this->assertSame('cake', $command->getAddress());
     }
 }

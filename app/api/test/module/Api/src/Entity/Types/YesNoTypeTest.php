@@ -26,7 +26,7 @@ final class YesNoTypeTest extends \PHPUnit\Framework\TestCase
     {
         $mockPlatform = $this->createStub(MySQLPlatform::class);
 
-        $this->assertEquals(
+        $this->assertSame(
             'tinyint(1) NOT NULL COMMENT \'(DC2Type:yesno)\'',
             $this->type->getSqlDeclaration([], $mockPlatform)
         );
@@ -40,7 +40,7 @@ final class YesNoTypeTest extends \PHPUnit\Framework\TestCase
     {
         $mockPlatform = $this->createStub(MySQLPlatform::class);
 
-        $this->assertEquals($output, $this->type->convertToPHPValue($input, $mockPlatform));
+        $this->assertSame($output, $this->type->convertToPHPValue($input, $mockPlatform));
     }
 
     /**
@@ -62,7 +62,7 @@ final class YesNoTypeTest extends \PHPUnit\Framework\TestCase
     {
         $mockPlatform = $this->createStub(MySQLPlatform::class);
 
-        $this->assertEquals($output, $this->type->convertToDatabaseValue($input, $mockPlatform));
+        $this->assertSame($output, $this->type->convertToDatabaseValue($input, $mockPlatform));
     }
 
     /**

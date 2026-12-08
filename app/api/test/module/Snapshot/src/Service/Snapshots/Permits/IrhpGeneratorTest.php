@@ -141,8 +141,8 @@ final class IrhpGeneratorTest extends MockeryTestCase
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
                 function (ViewModel $viewModel) use ($config, $template, $html) {
-                    $this->assertEquals($config, $viewModel->getVariables());
-                    $this->assertEquals($template, $viewModel->getTemplate());
+                    $this->assertSame($config, $viewModel->getVariables());
+                    $this->assertSame($template, $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
 
                     return $html;

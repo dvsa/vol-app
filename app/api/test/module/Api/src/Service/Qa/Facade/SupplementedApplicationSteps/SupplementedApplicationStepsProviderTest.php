@@ -72,7 +72,7 @@ final class SupplementedApplicationStepsProviderTest extends MockeryTestCase
             $supplementedApplicationStep2
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $supplementedApplicationStepsProvider->get($irhpApplication)
         );

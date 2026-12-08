@@ -65,7 +65,7 @@ final class BusRegEntityTest extends EntityTester
         $entity->setStatus($statusRefData);
         $entity->setFees(new ArrayCollection($fees));
 
-        $this->assertEquals($expectedResult, $entity->shouldCreateFee());
+        $this->assertSame($expectedResult, $entity->shouldCreateFee());
     }
 
     /**
@@ -163,7 +163,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg->shouldReceive('isLatestVariation')->withNoArgs()->once()->andReturn($isLatestVariation);
         $busReg->setStatus($busRegStatus);
 
-        $this->assertEquals($expected, $busReg->isReadOnly());
+        $this->assertSame($expected, $busReg->isReadOnly());
     }
 
     /**
@@ -208,7 +208,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg = m::mock(Entity::class)->makePartial();
         $busReg->setStatus($busRegStatus);
 
-        $this->assertEquals($expected, $busReg->isCancellation());
+        $this->assertSame($expected, $busReg->isCancellation());
     }
 
     /**
@@ -242,7 +242,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg = m::mock(Entity::class)->makePartial();
         $busReg->setStatus($busRegStatus);
 
-        $this->assertEquals($expected, $busReg->isCancelled());
+        $this->assertSame($expected, $busReg->isCancelled());
     }
 
     /**
@@ -273,7 +273,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg = new Entity();
         $busReg->setIsTxcApp($isTxcApp);
 
-        $this->assertEquals($expected, $busReg->isFromEbsr());
+        $this->assertSame($expected, $busReg->isFromEbsr());
     }
 
     /**
@@ -303,7 +303,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg = new Entity();
         $busReg->setEbsrSubmissions($submissions);
 
-        $this->assertEquals($isDataRefresh, $busReg->isEbsrRefresh());
+        $this->assertSame($isDataRefresh, $busReg->isEbsrRefresh());
     }
 
     /**
@@ -329,7 +329,7 @@ final class BusRegEntityTest extends EntityTester
 
         $busReg = new Entity();
         $busReg->setBusNoticePeriod($noticePeriod);
-        $this->assertEquals($expected, $busReg->isScottishRules());
+        $this->assertSame($expected, $busReg->isScottishRules());
     }
 
     /**
@@ -389,11 +389,11 @@ final class BusRegEntityTest extends EntityTester
 
         $result = $sut->getCalculatedValues();
 
-        $this->assertEquals(null, $result['licence']);
-        $this->assertEquals(true, $result['isLatestVariation']);
-        $this->assertEquals(true, $result['isScottishRules']);
-        $this->assertEquals(true, $result['isFromEbsr']);
-        $this->assertEquals(true, $result['isReadOnly']);
+        $this->assertSame(null, $result['licence']);
+        $this->assertSame(true, $result['isLatestVariation']);
+        $this->assertSame(true, $result['isScottishRules']);
+        $this->assertSame(true, $result['isFromEbsr']);
+        $this->assertSame(true, $result['isReadOnly']);
     }
 
     /**
@@ -451,7 +451,7 @@ final class BusRegEntityTest extends EntityTester
     public function testCanDeleteTrue(): void
     {
         $this->getAssertionsForCanEditIsTrue();
-        $this->assertEquals(true, $this->entity->canDelete());
+        $this->assertSame(true, $this->entity->canDelete());
     }
 
     /**
@@ -528,15 +528,15 @@ final class BusRegEntityTest extends EntityTester
             $subsidyDetail
         );
 
-        $this->assertEquals($useAllStops, $this->entity->getUseAllStops());
-        $this->assertEquals($hasManoeuvre, $this->entity->getHasManoeuvre());
-        $this->assertEquals($manoeuvreDetail, $this->entity->getManoeuvreDetail());
-        $this->assertEquals($needNewStop, $this->entity->getNeedNewStop());
-        $this->assertEquals($newStopDetail, $this->entity->getNewStopDetail());
-        $this->assertEquals($hasNotFixedStop, $this->entity->getHasNotFixedStop());
-        $this->assertEquals($notFixedStopDetail, $this->entity->getNotFixedStopDetail());
-        $this->assertEquals($subsidised, $this->entity->getSubsidised());
-        $this->assertEquals($subsidyDetail, $this->entity->getSubsidyDetail());
+        $this->assertSame($useAllStops, $this->entity->getUseAllStops());
+        $this->assertSame($hasManoeuvre, $this->entity->getHasManoeuvre());
+        $this->assertSame($manoeuvreDetail, $this->entity->getManoeuvreDetail());
+        $this->assertSame($needNewStop, $this->entity->getNeedNewStop());
+        $this->assertSame($newStopDetail, $this->entity->getNewStopDetail());
+        $this->assertSame($hasNotFixedStop, $this->entity->getHasNotFixedStop());
+        $this->assertSame($notFixedStopDetail, $this->entity->getNotFixedStopDetail());
+        $this->assertSame($subsidised, $this->entity->getSubsidised());
+        $this->assertSame($subsidyDetail, $this->entity->getSubsidyDetail());
     }
 
     /**
@@ -560,11 +560,11 @@ final class BusRegEntityTest extends EntityTester
             $qualityContractDetails
         );
 
-        $this->assertEquals($isQualityPartnership, $this->entity->getIsQualityPartnership());
-        $this->assertEquals($qualityPartnershipDetails, $this->entity->getQualityPartnershipDetails());
-        $this->assertEquals($qualityPartnershipFacilitiesUsed, $this->entity->getQualityPartnershipFacilitiesUsed());
-        $this->assertEquals($isQualityContract, $this->entity->getIsQualityContract());
-        $this->assertEquals($qualityContractDetails, $this->entity->getQualityContractDetails());
+        $this->assertSame($isQualityPartnership, $this->entity->getIsQualityPartnership());
+        $this->assertSame($qualityPartnershipDetails, $this->entity->getQualityPartnershipDetails());
+        $this->assertSame($qualityPartnershipFacilitiesUsed, $this->entity->getQualityPartnershipFacilitiesUsed());
+        $this->assertSame($isQualityContract, $this->entity->getIsQualityContract());
+        $this->assertSame($qualityContractDetails, $this->entity->getQualityContractDetails());
     }
 
     /**
@@ -580,7 +580,7 @@ final class BusRegEntityTest extends EntityTester
             $stoppingArrangements
         );
 
-        $this->assertEquals($stoppingArrangements, $this->entity->getStoppingArrangements());
+        $this->assertSame($stoppingArrangements, $this->entity->getStoppingArrangements());
     }
 
     public function testUpdateServiceDetails(): void
@@ -613,16 +613,16 @@ final class BusRegEntityTest extends EntityTester
             $busNoticePeriod
         );
 
-        $this->assertEquals($serviceNo, $this->entity->getServiceNo());
-        $this->assertEquals($startPoint, $this->entity->getStartPoint());
-        $this->assertEquals($finishPoint, $this->entity->getFinishPoint());
-        $this->assertEquals($via, $this->entity->getVia());
-        $this->assertEquals($otherDetails, $this->entity->getOtherDetails());
-        $this->assertEquals($receivedDate, $this->entity->getReceivedDate());
-        $this->assertEquals($effectiveDate, $this->entity->getEffectiveDate());
-        $this->assertEquals($endDate, $this->entity->getEndDate());
-        $this->assertEquals($applicationCompleteDate, $this->entity->getApplicationCompleteDate());
-        $this->assertEquals($busNoticePeriod, $this->entity->getBusNoticePeriod());
+        $this->assertSame($serviceNo, $this->entity->getServiceNo());
+        $this->assertSame($startPoint, $this->entity->getStartPoint());
+        $this->assertSame($finishPoint, $this->entity->getFinishPoint());
+        $this->assertSame($via, $this->entity->getVia());
+        $this->assertSame($otherDetails, $this->entity->getOtherDetails());
+        $this->assertSame($receivedDate, $this->entity->getReceivedDate());
+        $this->assertSame($effectiveDate, $this->entity->getEffectiveDate());
+        $this->assertSame($endDate, $this->entity->getEndDate());
+        $this->assertSame($applicationCompleteDate, $this->entity->getApplicationCompleteDate());
+        $this->assertSame($busNoticePeriod, $this->entity->getBusNoticePeriod());
     }
 
     public function testCreateNew(): void
@@ -650,30 +650,30 @@ final class BusRegEntityTest extends EntityTester
         $busReg = Entity::createNew($licenceEntityMock, $status, $revertStatus, $subsidised, $busNoticePeriod);
 
         // test some values from $defaultAll
-        $this->assertEquals('N', $busReg->getIsShortNotice());
+        $this->assertSame('N', $busReg->getIsShortNotice());
         $this->assertNull($busReg->getEndDate());
 
         // test some database metadata
         $this->assertNull($busReg->getId());
-        $this->assertEquals(1, $busReg->getVersion());
+        $this->assertSame(1, $busReg->getVersion());
 
         // test new specific values
-        $this->assertEquals($licenceEntityMock, $busReg->getLicence());
-        $this->assertEquals($status, $busReg->getStatus());
-        $this->assertEquals($revertStatus, $busReg->getRevertStatus());
-        $this->assertEquals($subsidised, $busReg->getSubsidised());
-        $this->assertEquals($busNoticePeriod, $busReg->getBusNoticePeriod());
-        $this->assertEquals($latestBusRouteNo + 1, $busReg->getRouteNo());
-        $this->assertEquals('123/4', $busReg->getRegNo());
+        $this->assertSame($licenceEntityMock, $busReg->getLicence());
+        $this->assertSame($status, $busReg->getStatus());
+        $this->assertSame($revertStatus, $busReg->getRevertStatus());
+        $this->assertSame($subsidised, $busReg->getSubsidised());
+        $this->assertSame($busNoticePeriod, $busReg->getBusNoticePeriod());
+        $this->assertSame($latestBusRouteNo + 1, $busReg->getRouteNo());
+        $this->assertSame('123/4', $busReg->getRegNo());
 
         // test some short notice values
         $busRegSN = $busReg->getShortNotice();
         $this->assertInstanceOf(BusShortNoticeEntity::class, $busRegSN);
         $this->assertNull($busRegSN->getId());
-        $this->assertEquals(1, $busRegSN->getVersion());
-        $this->assertEquals(0, $busRegSN->getBankHolidayChange());
+        $this->assertSame(1, $busRegSN->getVersion());
+        $this->assertSame(0, $busRegSN->getBankHolidayChange());
         $this->assertNull($busRegSN->getHolidayDetail());
-        $this->assertEquals($busReg, $busRegSN->getBusReg());
+        $this->assertSame($busReg, $busRegSN->getBusReg());
     }
 
     /**
@@ -739,7 +739,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg = $this->entity->createVariation($status, $revertStatus);
 
         // test some values from $defaultAll
-        $this->assertEquals('N', $busReg->getIsShortNotice());
+        $this->assertSame('N', $busReg->getIsShortNotice());
         $this->assertNull($busReg->getEndDate());
 
         // test some database metadata
@@ -749,29 +749,29 @@ final class BusRegEntityTest extends EntityTester
         $this->assertNull($busReg->getOlbsKey());
 
         // test variation specific values
-        $this->assertEquals($this->entity, $busReg->getParent());
-        $this->assertEquals($status, $busReg->getStatus());
+        $this->assertSame($this->entity, $busReg->getParent());
+        $this->assertSame($status, $busReg->getStatus());
         $this->assertInstanceOf(\DateTime::class, $busReg->getStatusChangeDate());
-        $this->assertEquals($revertStatus, $busReg->getRevertStatus());
-        $this->assertEquals($newVariationNo, $busReg->getVariationNo());
+        $this->assertSame($revertStatus, $busReg->getRevertStatus());
+        $this->assertSame($newVariationNo, $busReg->getVariationNo());
 
         // test some short notice values
         $busRegSN = $busReg->getShortNotice();
         $this->assertInstanceOf(BusShortNoticeEntity::class, $busRegSN);
         $this->assertNull($busRegSN->getId());
-        $this->assertEquals(1, $busRegSN->getVersion());
-        $this->assertEquals(0, $busRegSN->getBankHolidayChange());
+        $this->assertSame(1, $busRegSN->getVersion());
+        $this->assertSame(0, $busRegSN->getBankHolidayChange());
         $this->assertNull($busRegSN->getHolidayDetail());
-        $this->assertEquals($busReg, $busRegSN->getBusReg());
+        $this->assertSame($busReg, $busRegSN->getBusReg());
 
         // test other services
         $this->assertCount(2, $busReg->getOtherServices());
         $this->assertNull($busReg->getOtherServices()->first()->getId());
         $this->assertNull($busReg->getOtherServices()->first()->getVersion());
         $this->assertNull($busReg->getOtherServices()->first()->getOlbsKey());
-        $this->assertEquals($busReg, $busReg->getOtherServices()->first()->getBusReg());
-        $this->assertEquals('otherService1', $busReg->getOtherServices()->first()->getServiceNo());
-        $this->assertEquals('otherService2', $busReg->getOtherServices()->last()->getServiceNo());
+        $this->assertSame($busReg, $busReg->getOtherServices()->first()->getBusReg());
+        $this->assertSame('otherService1', $busReg->getOtherServices()->first()->getServiceNo());
+        $this->assertSame('otherService2', $busReg->getOtherServices()->last()->getServiceNo());
     }
 
     /**
@@ -814,15 +814,15 @@ final class BusRegEntityTest extends EntityTester
             $routeDescription
         );
 
-        $this->assertEquals($trcConditionChecked, $this->entity->getTrcConditionChecked());
-        $this->assertEquals($trcNotes, $this->entity->getTrcNotes());
-        $this->assertEquals($copiedToLaPte, $this->entity->getCopiedToLaPte());
-        $this->assertEquals($laShortNote, $this->entity->getLaShortNote());
-        $this->assertEquals($opNotifiedLaPte, $this->entity->getOpNotifiedLaPte());
-        $this->assertEquals($applicationSigned, $this->entity->getApplicationSigned());
-        $this->assertEquals($timetableAcceptable, $this->entity->getTimetableAcceptable());
-        $this->assertEquals($mapSupplied, $this->entity->getMapSupplied());
-        $this->assertEquals($routeDescription, $this->entity->getRouteDescription());
+        $this->assertSame($trcConditionChecked, $this->entity->getTrcConditionChecked());
+        $this->assertSame($trcNotes, $this->entity->getTrcNotes());
+        $this->assertSame($copiedToLaPte, $this->entity->getCopiedToLaPte());
+        $this->assertSame($laShortNote, $this->entity->getLaShortNote());
+        $this->assertSame($opNotifiedLaPte, $this->entity->getOpNotifiedLaPte());
+        $this->assertSame($applicationSigned, $this->entity->getApplicationSigned());
+        $this->assertSame($timetableAcceptable, $this->entity->getTimetableAcceptable());
+        $this->assertSame($mapSupplied, $this->entity->getMapSupplied());
+        $this->assertSame($routeDescription, $this->entity->getRouteDescription());
     }
 
     /**
@@ -886,8 +886,8 @@ final class BusRegEntityTest extends EntityTester
 
         $this->entity->resetStatus();
 
-        $this->assertEquals($revertStatus, $this->entity->getStatus());
-        $this->assertEquals($status, $this->entity->getRevertStatus());
+        $this->assertSame($revertStatus, $this->entity->getStatus());
+        $this->assertSame($status, $this->entity->getRevertStatus());
         $this->assertInstanceOf(\DateTime::class, $this->entity->getStatusChangeDate());
     }
 
@@ -917,10 +917,10 @@ final class BusRegEntityTest extends EntityTester
 
         $this->entity->cancelByAdmin($newStatus, $reason);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
-        $this->assertEquals($status, $this->entity->getRevertStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
+        $this->assertSame($status, $this->entity->getRevertStatus());
         $this->assertInstanceOf(\DateTime::class, $this->entity->getStatusChangeDate());
-        $this->assertEquals($reason, $this->entity->getReasonCancelled());
+        $this->assertSame($reason, $this->entity->getReasonCancelled());
     }
 
     /**
@@ -968,10 +968,10 @@ final class BusRegEntityTest extends EntityTester
 
         $this->entity->withdraw($newStatus, $reason);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
-        $this->assertEquals($status, $this->entity->getRevertStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
+        $this->assertSame($status, $this->entity->getRevertStatus());
         $this->assertInstanceOf(\DateTime::class, $this->entity->getStatusChangeDate());
-        $this->assertEquals($reason, $this->entity->getWithdrawnReason());
+        $this->assertSame($reason, $this->entity->getWithdrawnReason());
     }
 
     /**
@@ -1023,10 +1023,10 @@ final class BusRegEntityTest extends EntityTester
 
         $this->entity->refuse($newStatus, $reason);
 
-        $this->assertEquals($newStatus, $this->entity->getStatus());
-        $this->assertEquals($status, $this->entity->getRevertStatus());
+        $this->assertSame($newStatus, $this->entity->getStatus());
+        $this->assertSame($status, $this->entity->getRevertStatus());
         $this->assertInstanceOf(\DateTime::class, $this->entity->getStatusChangeDate());
-        $this->assertEquals($reason, $this->entity->getReasonRefused());
+        $this->assertSame($reason, $this->entity->getReasonRefused());
     }
 
     /**
@@ -1093,9 +1093,9 @@ final class BusRegEntityTest extends EntityTester
 
         $this->entity->refuseByShortNotice($reason);
 
-        $this->assertEquals('Y', $this->entity->getShortNoticeRefused());
-        $this->assertEquals($reason, $this->entity->getReasonSnRefused());
-        $this->assertEquals('N', $this->entity->getIsShortNotice());
+        $this->assertSame('Y', $this->entity->getShortNoticeRefused());
+        $this->assertSame($reason, $this->entity->getReasonSnRefused());
+        $this->assertSame('N', $this->entity->getIsShortNotice());
 
         $this->assertEquals($expectedEffectiveDate, $this->entity->getEffectiveDate());
     }
@@ -1280,10 +1280,10 @@ final class BusRegEntityTest extends EntityTester
 
         $sut->grant($newStatus, $reasons);
 
-        $this->assertEquals($newStatus, $sut->getStatus());
-        $this->assertEquals($status, $sut->getRevertStatus());
+        $this->assertSame($newStatus, $sut->getStatus());
+        $this->assertSame($status, $sut->getRevertStatus());
         $this->assertInstanceOf(\DateTime::class, $sut->getStatusChangeDate());
-        $this->assertEquals($reasons, $sut->getVariationReasons());
+        $this->assertSame($reasons, $sut->getVariationReasons());
     }
 
     /**
@@ -1350,7 +1350,7 @@ final class BusRegEntityTest extends EntityTester
         $status->setId($statusId);
         $this->entity->setStatus($status);
 
-        $this->assertEquals($expected, $this->entity->getStatusForGrant());
+        $this->assertSame($expected, $this->entity->getStatusForGrant());
     }
 
     public static function getStatusForGrantDataProvider(): \Iterator
@@ -1370,7 +1370,7 @@ final class BusRegEntityTest extends EntityTester
     {
         $this->entity->setShortNoticeRefused($shortNoticeRefused);
 
-        $this->assertEquals($expected, $this->entity->isShortNoticeRefused());
+        $this->assertSame($expected, $this->entity->isShortNoticeRefused());
     }
 
     public static function isShortNoticeRefusedDataProvider(): \Iterator
@@ -1407,7 +1407,7 @@ final class BusRegEntityTest extends EntityTester
         $this->entity->setReasonRefused('Reason Refused');
         $this->entity->setReasonCancelled('Reason Cancelled');
 
-        $this->assertEquals($expected, $this->entity->getDecision());
+        $this->assertSame($expected, $this->entity->getDecision());
     }
 
     public static function getDecisionDataProvider(): \Iterator
@@ -1513,7 +1513,7 @@ final class BusRegEntityTest extends EntityTester
         $this->entity->setStatus(new RefDataEntity($status));
 
         // Grantable - Rule: Other - isShortNotice: N - Fee: none
-        $this->assertEquals($expected, $this->entity->isGrantable());
+        $this->assertSame($expected, $this->entity->isGrantable());
     }
 
     /**
@@ -1528,7 +1528,7 @@ final class BusRegEntityTest extends EntityTester
     {
         $this->getAssertionsForIsGrantable();
         $this->entity->setStatus(new RefDataEntity($status));
-        $this->assertEquals($expected, $this->entity->isGrantable());
+        $this->assertSame($expected, $this->entity->isGrantable());
     }
 
     public static function provideIsGrantableForStatusCases(): \Generator
@@ -1555,7 +1555,7 @@ final class BusRegEntityTest extends EntityTester
         $this->getAssertionsForIsGrantable();
 
         // Grantable - Rule: Other - isShortNotice: N - Fee: none
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutTimetableAcceptable(): void
@@ -1565,7 +1565,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // timetableAcceptable: N
         $this->entity->setTimetableAcceptable('N');
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutMapSupplied(): void
@@ -1575,7 +1575,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // mapSupplied: N
         $this->entity->setMapSupplied('N');
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutTrcConditionChecked(): void
@@ -1585,7 +1585,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // trcConditionChecked: N
         $this->entity->setTrcConditionChecked('N');
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutCopiedToLaPte(): void
@@ -1595,7 +1595,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // copiedToLaPte: N
         $this->entity->setCopiedToLaPte('N');
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutLaShortNote(): void
@@ -1612,7 +1612,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // laShortNote: N
         $this->entity->setLaShortNote('N');
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutApplicationSigned(): void
@@ -1622,7 +1622,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // applicationSigned: N
         $this->entity->setApplicationSigned('N');
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutEffectiveDate(): void
@@ -1632,7 +1632,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // effectiveDate empty
         $this->entity->setEffectiveDate(null);
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutReceivedDate(): void
@@ -1660,7 +1660,7 @@ final class BusRegEntityTest extends EntityTester
         $this->getAssertionsForIsGrantable();
 
         $this->entity->setServiceNo($serviceNo);
-        $this->assertEquals($expectedResult, $this->entity->isGrantable());
+        $this->assertSame($expectedResult, $this->entity->isGrantable());
     }
 
     public static function dpTestIsGrantableServiceNo(): \Iterator
@@ -1678,7 +1678,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // startPoint empty
         $this->entity->setStartPoint(null);
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutFinishPoint(): void
@@ -1688,7 +1688,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // finishPoint empty
         $this->entity->setFinishPoint(null);
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutBusServiceTypes(): void
@@ -1698,7 +1698,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // busServiceTypes empty
         $this->entity->setBusServiceTypes(null);
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutTrafficAreas(): void
@@ -1708,7 +1708,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // trafficAreas empty
         $this->entity->setTrafficAreas(null);
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutLocalAuthoritys(): void
@@ -1718,7 +1718,7 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: none
         // localAuthoritys empty
         $this->entity->setLocalAuthoritys(null);
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithNoticePeriodScotland(): void
@@ -1736,12 +1736,12 @@ final class BusRegEntityTest extends EntityTester
         // nonGrantable - Rule: Scotland - isShortNotice: N - Fee: none
         // extra data required from Scotland missing
         $this->entity->setOpNotifiedLaPte('N');
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // nonGrantable - Rule: Scotland - isShortNotice: N - Fee: none
         // missing short notice info
         $this->entity->setOpNotifiedLaPte('Y');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithFeePaid(): void
@@ -1758,7 +1758,7 @@ final class BusRegEntityTest extends EntityTester
         $this->entity->setFees(new ArrayCollection([$fee]));
 
         // Grantable - Rule: Other - isShortNotice: N - Fee: paid
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithFeeOutstanding(): void
@@ -1775,7 +1775,7 @@ final class BusRegEntityTest extends EntityTester
         $this->entity->setFees(new ArrayCollection([$fee]));
 
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: outstanding
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithMixedFeesGrantable(): void
@@ -1798,7 +1798,7 @@ final class BusRegEntityTest extends EntityTester
         $this->entity->setFees(new ArrayCollection([$fee1, $fee2, $fee3]));
 
         // Grantable - Rule: Other - isShortNotice: N - Fee: paid
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithMixedFeesNonGrantable(): void
@@ -1824,7 +1824,7 @@ final class BusRegEntityTest extends EntityTester
         $this->entity->setFees(new ArrayCollection([$fee1, $fee2, $fee3, $fee4]));
 
         // nonGrantable - Rule: Other - isShortNotice: N - Fee: outstanding
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithoutShortNotice(): void
@@ -1839,7 +1839,7 @@ final class BusRegEntityTest extends EntityTester
         $busNoticePeriod->setId(BusNoticePeriodEntity::NOTICE_PERIOD_OTHER);
         $this->entity->setBusNoticePeriod($busNoticePeriod);
 
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeBankHoliday(): void
@@ -1858,7 +1858,7 @@ final class BusRegEntityTest extends EntityTester
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // bankHolidayChange: Y
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeConnection(): void
@@ -1877,12 +1877,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // connectionChange: Y, connectionDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // connectionChange: Y, connectionDetail: not empty
         $shortNotice->setConnectionDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeHoliday(): void
@@ -1901,12 +1901,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // holidayChange: Y, holidayDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // holidayChange: Y, holidayDetail: not empty
         $shortNotice->setHolidayDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeNotAvailable(): void
@@ -1925,12 +1925,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // notAvailableChange: Y, notAvailableDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // notAvailableChange: Y, notAvailableDetail: not empty
         $shortNotice->setNotAvailableDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticePolice(): void
@@ -1949,12 +1949,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // policeChange: Y, policeDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // policeChange: Y, policeDetail: not empty
         $shortNotice->setPoliceDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeReplacement(): void
@@ -1973,12 +1973,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // replacementChange: Y, replacementDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // replacementChange: Y, replacementDetail: not empty
         $shortNotice->setReplacementDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeSpecialOccasion(): void
@@ -1997,12 +1997,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // specialOccasionChange: Y, specialOccasionDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // specialOccasionChange: Y, specialOccasionDetail: not empty
         $shortNotice->setSpecialOccasionDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeTimetable(): void
@@ -2021,12 +2021,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // timetableChange: Y, timetableDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // timetableChange: Y, timetableDetail: not empty
         $shortNotice->setTimetableDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeTrc(): void
@@ -2045,12 +2045,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // trcChange: Y, trcDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // trcChange: Y, trcDetail: not empty
         $shortNotice->setTrcDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testIsGrantableWithShortNoticeUnforseen(): void
@@ -2069,12 +2069,12 @@ final class BusRegEntityTest extends EntityTester
 
         // nonGrantable - Rule: Other - isShortNotice: Y - Fee: none
         // unforseenChange: Y, unforseenDetail: empty
-        $this->assertEquals(false, $this->entity->isGrantable());
+        $this->assertSame(false, $this->entity->isGrantable());
 
         // Grantable - Rule: Other - isShortNotice: Y - Fee: none
         // unforseenChange: Y, unforseenDetail: not empty
         $shortNotice->setUnforseenDetail('any value');
-        $this->assertEquals(true, $this->entity->isGrantable());
+        $this->assertSame(true, $this->entity->isGrantable());
     }
 
     public function testGetContextValue(): void
@@ -2087,7 +2087,7 @@ final class BusRegEntityTest extends EntityTester
 
         $entity->setLicence($licence);
 
-        $this->assertEquals(111, $entity->getContextValue());
+        $this->assertSame(111, $entity->getContextValue());
     }
 
     /**
@@ -2107,7 +2107,7 @@ final class BusRegEntityTest extends EntityTester
         $entity->setRevertStatus($revertStatus);
         $entity->setIsShortNotice($shortNotice);
 
-        $this->assertEquals($section, $entity->getPublicationSectionForGrantEmail());
+        $this->assertSame($section, $entity->getPublicationSectionForGrantEmail());
     }
 
     public static function dpGetPublicationSectionForGrantEmailProvider(): \Iterator
@@ -2256,7 +2256,7 @@ final class BusRegEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setPublicationLinks($publicationLinks);
 
-        $this->assertEquals($expectedResult, $entity->getPublicationLinksForGrantEmail($matchPubSection));
+        $this->assertSame($expectedResult, $entity->getPublicationLinksForGrantEmail($matchPubSection));
     }
 
     /**
@@ -2272,7 +2272,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg->setOtherServices($otherServiceNumbers);
         $busReg->setServiceNo($serviceNo);
 
-        $this->assertEquals($expected, $busReg->getFormattedServiceNumbers());
+        $this->assertSame($expected, $busReg->getFormattedServiceNumbers());
     }
 
     /**
@@ -2327,7 +2327,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg->setBusNoticePeriod($standardRules);
         $busReg->populateShortNotice();
 
-        $this->assertEquals($expected, $busReg->getIsShortNotice());
+        $this->assertSame($expected, $busReg->getIsShortNotice());
     }
 
     /**
@@ -2388,7 +2388,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg->setBusNoticePeriod($standardRules);
         $busReg->populateShortNotice();
 
-        $this->assertEquals($expected, $busReg->getIsShortNotice());
+        $this->assertSame($expected, $busReg->getIsShortNotice());
     }
 
     /**
@@ -2429,7 +2429,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg->populateShortNotice();
         $actual = $busReg->getIsShortNotice();
 
-        $this->assertEquals($expected, $actual);
+        $this->assertSame($expected, $actual);
     }
 
     /**
@@ -2484,7 +2484,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg->setParent($parentBusReg);
         $busReg->populateShortNotice();
 
-        $this->assertEquals($expected, $busReg->getIsShortNotice());
+        $this->assertSame($expected, $busReg->getIsShortNotice());
     }
 
     /**
@@ -2525,7 +2525,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg->setParent($parent);
         $busReg->populateShortNotice();
 
-        $this->assertEquals('N', $busReg->getIsShortNotice());
+        $this->assertSame('N', $busReg->getIsShortNotice());
     }
 
     /**
@@ -2555,7 +2555,7 @@ final class BusRegEntityTest extends EntityTester
         $busReg->setBusNoticePeriod(new BusNoticePeriodEntity());
         $busReg->populateShortNotice();
 
-        $this->assertEquals('N', $busReg->getIsShortNotice());
+        $this->assertSame('N', $busReg->getIsShortNotice());
     }
 
     /**
@@ -2589,7 +2589,7 @@ final class BusRegEntityTest extends EntityTester
 
         $busReg->setTasks(new ArrayCollection([$task1, $task2, $task3]));
 
-        $this->assertEquals([1, 3], $busReg->getOpenTaskIds());
+        $this->assertSame([1, 3], $busReg->getOpenTaskIds());
     }
 
     /**
@@ -2599,7 +2599,7 @@ final class BusRegEntityTest extends EntityTester
     {
         $busReg = new Entity();
         $busReg->setTasks(new ArrayCollection());
-        $this->assertEquals([], $busReg->getOpenTaskIds());
+        $this->assertSame([], $busReg->getOpenTaskIds());
     }
 
     public function testIsLatestVariation(): void
@@ -2670,7 +2670,7 @@ final class BusRegEntityTest extends EntityTester
 
         $busReg->setLicence($mockLicence);
 
-        $this->assertEquals('foo', $busReg->getRelatedOrganisation());
+        $this->assertSame('foo', $busReg->getRelatedOrganisation());
     }
 
     public function testGetRelatedOrganisationNoLicence(): void

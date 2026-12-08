@@ -104,7 +104,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
                 IsAllowedListener::class
             );
 
-        $this->assertEquals($expect, $sut->isGranted($mockPage));
+        $this->assertSame($expect, $sut->isGranted($mockPage));
     }
 
     /**

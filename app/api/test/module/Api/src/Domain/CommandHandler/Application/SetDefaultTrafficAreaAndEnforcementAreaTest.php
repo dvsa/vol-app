@@ -91,7 +91,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNi(): void
@@ -135,7 +135,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[EnforcementArea::class][EnforcementArea::NORTHERN_IRELAND_ENFORCEMENT_AREA_CODE],
@@ -174,7 +174,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithOperatingCentre(): void
@@ -243,7 +243,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[EnforcementArea::class][EnforcementArea::NORTHERN_IRELAND_ENFORCEMENT_AREA_CODE],
@@ -304,7 +304,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[EnforcementArea::class][EnforcementArea::NORTHERN_IRELAND_ENFORCEMENT_AREA_CODE],
@@ -354,7 +354,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             'id' => [],
             'messages' => [],
         ];
-        $this->assertEquals($result->toArray(), $expected);
+        $this->assertSame($result->toArray(), $expected);
     }
 
     public function testHandleCommandWithNoAddressServiceWorkingSetTa(): void
@@ -401,6 +401,6 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
             'id' => [],
             'messages' => [],
         ];
-        $this->assertEquals($result->toArray(), $expected);
+        $this->assertSame($result->toArray(), $expected);
     }
 }

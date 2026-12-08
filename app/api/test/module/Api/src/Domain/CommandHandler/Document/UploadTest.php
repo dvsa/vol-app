@@ -129,7 +129,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function ($fileName, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -163,7 +163,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpLinkedEntity(): \Iterator
@@ -254,7 +254,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
                     $this->assertSame(self::IDENTIFIER, $fileName);
 
                     $this->assertSame(self::BODY, gzuncompress($file->getContent()));
-                    $this->assertEquals($expectMimeType, $file->getMimeType());
+                    $this->assertSame($expectMimeType, $file->getMimeType());
 
                     $file->setIdentifier(self::IDENTIFIER);
                     return $file;
@@ -286,7 +286,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -428,7 +428,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function ($fileName, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -477,6 +477,6 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

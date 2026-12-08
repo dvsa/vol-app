@@ -84,7 +84,7 @@ final class PeriodArrayGeneratorTest extends MockeryTestCase
             $responsePeriod2
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $periodArrayGenerator->generate($behaviour, $country, $irhpPermitApplication)
         );

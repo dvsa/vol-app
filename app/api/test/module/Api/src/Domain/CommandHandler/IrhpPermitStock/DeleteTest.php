@@ -228,6 +228,6 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             'messages' => ['Id 1 not found']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

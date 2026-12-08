@@ -29,10 +29,10 @@ final class ValidateIfTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('test', $sut->getContextField());
-        $this->assertEquals([null], $sut->getContextValues());
-        $this->assertEquals(false, $sut->getContextTruth());
-        $this->assertEquals(true, $sut->allowEmpty());
+        $this->assertSame('test', $sut->getContextField());
+        $this->assertSame([null], $sut->getContextValues());
+        $this->assertSame(false, $sut->getContextTruth());
+        $this->assertSame(true, $sut->allowEmpty());
     }
 
     /**
@@ -76,10 +76,10 @@ final class ValidateIfTest extends MockeryTestCase
         $sut = new ValidateIf();
         $sut->setValidatorChain($mockValidatorChain);
         $sut->setOptions($options);
-        $this->assertEquals($expected, $sut->isValid($value, $context));
+        $this->assertSame($expected, $sut->isValid($value, $context));
 
         if (!$expected) {
-            $this->assertEquals($errorMessages, $sut->getMessages());
+            $this->assertSame($errorMessages, $sut->getMessages());
         }
     }
 
@@ -131,6 +131,6 @@ final class ValidateIfTest extends MockeryTestCase
         );
         $sut->setValidatorChain($mockValidatorChain);
 
-        $this->assertEquals(true, $sut->isValid('XXX'));
+        $this->assertSame(true, $sut->isValid('XXX'));
     }
 }

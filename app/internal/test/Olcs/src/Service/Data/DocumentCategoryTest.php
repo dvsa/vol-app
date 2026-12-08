@@ -36,9 +36,9 @@ final class DocumentCategoryTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals($params['isDocCategory'], $dto->getIsDocCategory());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame($params['isDocCategory'], $dto->getIsDocCategory());
                     return $this->query;
                 }
             );
@@ -56,6 +56,6 @@ final class DocumentCategoryTest extends AbstractListDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData([]));
+        $this->assertSame($results['results'], $this->sut->fetchListData([]));
     }
 }

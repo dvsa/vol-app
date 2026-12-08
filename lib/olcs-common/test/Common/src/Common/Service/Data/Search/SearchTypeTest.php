@@ -56,7 +56,7 @@ final class SearchTypeTest extends TestCase
         $sut->setNavigationFactory($mockNavFactory);
         $sut->setRoleService($mockRoleService);
 
-        $this->assertEquals($returnedNav, $sut->getNavigation());
+        $this->assertSame($returnedNav, $sut->getNavigation());
     }
 
     public function testFetchListOptions(): void

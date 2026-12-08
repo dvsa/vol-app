@@ -19,7 +19,7 @@ final class ReadyToPrintStockTest extends \PHPUnit\Framework\TestCase
                 'country' => 'DE',
             ]
         );
-        $this->assertEquals([
+        $this->assertSame([
             'irhpPermitType' => 100,
             'country' => 'DE',
         ], $sut->getArrayCopy());
@@ -32,7 +32,7 @@ final class ReadyToPrintStockTest extends \PHPUnit\Framework\TestCase
                 'irhpPermitType' => 100,
             ]
         );
-        $this->assertEquals([
+        $this->assertSame([
             'irhpPermitType' => 100,
             'country' => null,
         ], $sut->getArrayCopy());

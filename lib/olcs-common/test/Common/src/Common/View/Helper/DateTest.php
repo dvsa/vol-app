@@ -36,7 +36,7 @@ final class DateTest extends MockeryTestCase
     {
         $sut = $this->sut;
 
-        $this->assertEquals($expected, $sut($timestamp, $format, $altIfNull));
+        $this->assertSame($expected, $sut($timestamp, $format, $altIfNull));
     }
 
     /**

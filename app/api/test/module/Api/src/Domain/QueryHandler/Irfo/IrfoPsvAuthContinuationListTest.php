@@ -44,7 +44,7 @@ final class IrfoPsvAuthContinuationListTest extends QueryHandlerTestCase
             ->andReturn($count);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['count'], $count);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame($result['count'], $count);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

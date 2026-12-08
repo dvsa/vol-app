@@ -38,7 +38,7 @@ final class GracePeriodTest extends QueryHandlerTestCase
         /** @var \Dvsa\Olcs\Api\Domain\QueryHandler\Result $actual */
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals([
+        $this->assertSame([
             'unitKey' => 'unitVal',
         ], $actual->serialize());
     }

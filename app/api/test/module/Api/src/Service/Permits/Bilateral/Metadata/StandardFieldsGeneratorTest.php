@@ -64,7 +64,7 @@ final class StandardFieldsGeneratorTest extends MockeryTestCase
             ->with($this->irhpPermitStock, $irhpPermitApplication)
             ->andReturn($currentFieldValues);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->standardFieldsGenerator->generate($this->irhpPermitStock, $irhpPermitApplication)
         );

@@ -53,7 +53,7 @@ final class ContactDetailsEntityTest extends EntityTester
 
         $entity->updateContactDetailsWithPersonAndEmailAddress($person, 'email@address.com');
         $this->assertSame($person, $entity->getPerson());
-        $this->assertEquals('email@address.com', $entity->getEmailAddress());
+        $this->assertSame('email@address.com', $entity->getEmailAddress());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestCreate')]
@@ -73,8 +73,8 @@ final class ContactDetailsEntityTest extends EntityTester
             $this->assertNull($sut->getAddress());
         }
 
-        $this->assertEquals($expect['email'] ?? null, $sut->getEmailAddress());
-        $this->assertEquals($expect['desc'] ?? null, $sut->getDescription());
+        $this->assertSame($expect['email'] ?? null, $sut->getEmailAddress());
+        $this->assertSame($expect['desc'] ?? null, $sut->getDescription());
 
         if (isset($expect['person'])) {
             $this->assertEquals($expect['person'], $sut->getPerson());
@@ -209,10 +209,10 @@ final class ContactDetailsEntityTest extends EntityTester
 
         $sut->update($contactParams, false);
 
-        $this->assertEquals($emailAddress, $sut->getEmailAddress());
-        $this->assertEquals($address, $sut->getAddress());
-        $this->assertEquals($person, $sut->getPerson());
-        $this->assertEquals($phoneContacts, $sut->getPhoneContacts());
+        $this->assertSame($emailAddress, $sut->getEmailAddress());
+        $this->assertSame($address, $sut->getAddress());
+        $this->assertSame($person, $sut->getPerson());
+        $this->assertSame($phoneContacts, $sut->getPhoneContacts());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestUpdate')]
@@ -252,8 +252,8 @@ final class ContactDetailsEntityTest extends EntityTester
 
         $person = $sut->getPerson();
 
-        $this->assertEquals(self::DEF_ADDRESS_ID, $sut->getAddress()->getId());
-        $this->assertEquals(self::DEF_PERSON_ID, $person->getId());
+        $this->assertSame(self::DEF_ADDRESS_ID, $sut->getAddress()->getId());
+        $this->assertSame(self::DEF_PERSON_ID, $person->getId());
 
         $this->assertEquals($expect, array_filter(
             [
@@ -722,7 +722,7 @@ final class ContactDetailsEntityTest extends EntityTester
         );
         $sut->setPhoneContacts($mockPhoneCollection);
 
-        $this->assertEquals(self::DEF_PHONE_NR, $sut->getPhoneContactNumber(self::DEF_PHONE_TYPE));
+        $this->assertSame(self::DEF_PHONE_NR, $sut->getPhoneContactNumber(self::DEF_PHONE_TYPE));
     }
 
     public function testGetPhoneContactNumberEmpty(): void

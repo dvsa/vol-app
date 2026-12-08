@@ -135,9 +135,9 @@ final class ByConversationTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('count', $result);
         $this->assertCount(8, $result['result']);
-        $this->assertEquals(10, $result['count']);
-        $this->assertEquals(456, $result['application']['id']);
-        $this->assertEquals(123, $result['licence']['id']);
+        $this->assertSame(10, $result['count']);
+        $this->assertSame(456, $result['application']['id']);
+        $this->assertSame(123, $result['licence']['id']);
         $this->assertNotEmpty($result['result'][0]['userMessageReads']);
         $this->assertEmpty($result['result'][1]['userMessageReads']);
     }

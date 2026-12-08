@@ -89,7 +89,7 @@ final class OperatingCentreTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromFormProvider')]
     public function testMapFromForm($data, $expected): void
     {
-        $this->assertEquals($expected, OperatingCentre::mapFromForm($data));
+        $this->assertSame($expected, OperatingCentre::mapFromForm($data));
     }
 
     /**
@@ -255,7 +255,7 @@ final class OperatingCentreTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromPostProvider')]
     public function testMapFromPost($data, $expected): void
     {
-        $this->assertEquals($expected, OperatingCentre::mapFromPost($data));
+        $this->assertSame($expected, OperatingCentre::mapFromPost($data));
     }
 
     /**

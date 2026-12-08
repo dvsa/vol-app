@@ -120,7 +120,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         $result = $this->sut->validate($application);
 
-        $this->assertEquals($expectedMessages, $result);
+        $this->assertSame($expectedMessages, $result);
     }
 
     public function testHandleQueryNewAppSr(): void
@@ -208,7 +208,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
             ->andReturn($sections);
 
         $result = $this->sut->validate($application);
-        $this->assertEquals($expectedMessages, $result);
+        $this->assertSame($expectedMessages, $result);
     }
 
     public function testHandleQueryNewAppCanGrant(): void
@@ -250,7 +250,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
             ->andReturn($sections);
 
         $result = $this->sut->validate($application);
-        $this->assertEquals([], $result);
+        $this->assertSame([], $result);
     }
 
     public function testHandleQueryVariation(): void
@@ -315,7 +315,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         $result = $this->sut->validate($application);
 
-        $this->assertEquals($expectedMessages, $result);
+        $this->assertSame($expectedMessages, $result);
     }
 
     public function testHandleQueryVariationAlt(): void
@@ -383,7 +383,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         $result = $this->sut->validate($application);
 
-        $this->assertEquals($expectedMessages, $result);
+        $this->assertSame($expectedMessages, $result);
     }
 
     public function testHandleCommandS4Validation(): void
@@ -536,7 +536,7 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         $result = $this->sut->validate($application);
 
         $this->assertArrayNotHasKey('application-grant-error-tracking', $result);
-        $this->assertEquals([], $result);
+        $this->assertSame([], $result);
     }
 
     public static function untrackedSectionProvider(): array

@@ -22,7 +22,7 @@ final class VehicleVrmTest extends MockeryTestCase
 
         $actual = $sut->getInputSpecification();
 
-        $this->assertEquals('unit_Name', $actual['name']);
+        $this->assertSame('unit_Name', $actual['name']);
         $this->assertTrue($actual['required']);
 
         $notEmptyValidator = current($actual['validators']);

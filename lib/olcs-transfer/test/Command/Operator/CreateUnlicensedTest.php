@@ -23,10 +23,10 @@ final class CreateUnlicensedTest extends \PHPUnit\Framework\TestCase
 
         $command = Cmd::create($data);
 
-        $this->assertEquals('Foo Ltd.', $command->getName());
-        $this->assertEquals('lcat_psv', $command->getOperatorType());
-        $this->assertEquals('B', $command->getTrafficArea());
-        $this->assertEquals(['foo'], $command->getContactDetails());
-        $this->assertEquals('Y', $command->getIsExempt());
+        $this->assertSame('Foo Ltd.', $command->getName());
+        $this->assertSame('lcat_psv', $command->getOperatorType());
+        $this->assertSame('B', $command->getTrafficArea());
+        $this->assertSame(['foo'], $command->getContactDetails());
+        $this->assertSame('Y', $command->getIsExempt());
     }
 }

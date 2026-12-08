@@ -29,7 +29,7 @@ final class UsernameTest extends MockeryTestCase
     {
         $outcome = $this->validator->isValid($input);
 
-        $this->assertEquals($isValid, $outcome);
+        $this->assertSame($isValid, $outcome);
     }
 
     public static function provider(): \Iterator

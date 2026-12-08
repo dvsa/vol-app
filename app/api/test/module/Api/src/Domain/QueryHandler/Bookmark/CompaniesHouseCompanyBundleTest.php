@@ -44,6 +44,6 @@ final class CompaniesHouseCompanyBundleTest extends QueryHandlerTestCase
 
         $query = Qry::create(['id' => 111, 'bundle' => []]);
 
-        $this->assertEquals(['SERIALIZED'], $this->sut->handleQuery($query));
+        $this->assertSame(['SERIALIZED'], $this->sut->handleQuery($query));
     }
 }

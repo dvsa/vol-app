@@ -42,7 +42,7 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'ecmt-restricted-countries',
             $this->restrictedCountriesAnswerSummaryProvider->getTemplateName()
         );
@@ -97,7 +97,7 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals($expectedTemplateVariables, $templateVariables);
+        $this->assertSame($expectedTemplateVariables, $templateVariables);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
@@ -123,7 +123,7 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals($expectedTemplateVariables, $templateVariables);
+        $this->assertSame($expectedTemplateVariables, $templateVariables);
     }
 
     public static function dpSnapshot(): \Iterator

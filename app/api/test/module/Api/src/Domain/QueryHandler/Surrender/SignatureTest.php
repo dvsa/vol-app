@@ -31,6 +31,6 @@ final class SignatureTest extends QueryHandlerTestCase
         $this->repoMap['Surrender']->shouldAllowMockingMethod('fetchOneByLicence')->
         shouldReceive('fetchOneByLicence')->once()->with(1, 1)->andReturn($mockSurrender);
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(['test'], $result->serialize());
+        $this->assertSame(['test'], $result->serialize());
     }
 }

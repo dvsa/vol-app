@@ -41,7 +41,7 @@ final class VrmTest extends \PHPUnit\Framework\TestCase
         $sut = new Vrm($mockUrlHelper);
         $output = $sut->format($data, $column);
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 
     /**

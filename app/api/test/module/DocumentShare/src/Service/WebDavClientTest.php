@@ -77,7 +77,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         $actual = $this->sut->read($testPath);
 
-        $this->assertEquals(false, $actual);
+        $this->assertSame(false, $actual);
     }
 
     public function testReadFileNotFound(): void
@@ -87,7 +87,7 @@ final class WebDavClientTest extends MockeryTestCase
         $this->mockFileSystem->expects('readStream')->with($testPath)->andThrow(new UnableToReadFile($testPath));
 
         $actual = $this->sut->read($testPath);
-        $this->assertEquals(false, $actual);
+        $this->assertSame(false, $actual);
     }
 
     public function testWriteSuccess(): void
@@ -110,7 +110,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         $actual = $this->sut->write($expectPath, $mockFile);
 
-        $this->assertEquals(true, $actual->isSuccess());
+        $this->assertSame(true, $actual->isSuccess());
     }
 
     public function testWriteFail(): void
@@ -135,7 +135,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         $actual = $this->sut->write($expectPath, $mockFile);
 
-        $this->assertEquals(false, $actual->isSuccess());
+        $this->assertSame(false, $actual->isSuccess());
     }
 
     public function testWriteFileAlreadyExists(): void
@@ -157,7 +157,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         $actual = $this->sut->write($expectPath, $mockFile);
 
-        $this->assertEquals(false, $actual->isSuccess());
+        $this->assertSame(false, $actual->isSuccess());
     }
 
     public function testUpdateSuccess(): void

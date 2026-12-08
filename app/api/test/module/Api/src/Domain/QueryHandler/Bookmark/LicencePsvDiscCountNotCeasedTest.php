@@ -39,7 +39,7 @@ final class LicencePsvDiscCountNotCeasedTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($entity);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => 1102, 'notCeasedPsvDiscCount' => 321],
             $this->sut->handleQuery($query)
         );
@@ -53,7 +53,7 @@ final class LicencePsvDiscCountNotCeasedTest extends QueryHandlerTestCase
             ->with($query)
             ->andThrow(\Dvsa\Olcs\Api\Domain\Exception\NotFoundException::class);
 
-        $this->assertEquals(
+        $this->assertSame(
             null,
             $this->sut->handleQuery($query)
         );

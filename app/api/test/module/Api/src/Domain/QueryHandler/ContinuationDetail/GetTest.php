@@ -419,7 +419,7 @@ final class GetTest extends QueryHandlerTestCase
             ->shouldReceive('getDeclarationMarkup')->with($continuationDetail)->once()
             ->andReturn('DECLARATIONS');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'licence_entity',
                 'financeRequired' => '123.99',

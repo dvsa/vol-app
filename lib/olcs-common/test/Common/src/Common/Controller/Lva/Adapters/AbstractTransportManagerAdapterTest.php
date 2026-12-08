@@ -47,7 +47,7 @@ final class AbstractTransportManagerAdapterTest extends MockeryTestCase
 
     public function testGetNumberOfRows(): void
     {
-        $this->assertEquals(2, $this->sut->getNumberOfRows(888, 999));
+        $this->assertSame(2, $this->sut->getNumberOfRows(888, 999));
     }
 
     public function testGetTable(): void
@@ -57,7 +57,7 @@ final class AbstractTransportManagerAdapterTest extends MockeryTestCase
         $this->container->expects('get')->with('Common\\Service\\Table\\TableFactory')->andReturn($get);
         $get->shouldReceive('prepareTable')->once()->with('template')->andReturn($mockTable);
 
-        $this->assertEquals($mockTable, $this->sut->getTable('template'));
+        $this->assertSame($mockTable, $this->sut->getTable('template'));
     }
 
     public function testMustHaveAtLeastOneTm(): void
@@ -230,7 +230,7 @@ final class AbstractTransportManagerAdapterTest extends MockeryTestCase
     {
         $actual = $this->sut->sortResultForTable($data, $method);
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     /**

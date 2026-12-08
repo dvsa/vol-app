@@ -75,7 +75,7 @@ final class ApplicationPathTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($formFragment);
 
-        $this->assertEquals(
+        $this->assertSame(
             $formFragmentRepresentation,
             $this->sut->handleQuery($query)
         );

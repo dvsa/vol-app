@@ -56,7 +56,7 @@ final class SubmissionTest extends QueryHandlerTestCase
             ->andReturn('title');
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'foo',
                 'canClose' => true,

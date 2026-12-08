@@ -114,14 +114,14 @@ final class RejectWaiveTest extends AbstractCommandHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'fee' => $feeId,
                 'transaction' => $transactionId,
             ],
             $result->getIds()
         );
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Fee updated',
                 'Waive transaction cancelled',

@@ -76,18 +76,18 @@ final class CreateApplicationOperatingCentreTest extends AbstractCommandHandlerT
 
         $this->assertSame($mockApplication, $savedAoc->getApplication());
         $this->assertSame($mockOperatingCentre, $savedAoc->getOperatingCentre());
-        $this->assertEquals(ApplicationOperatingCentre::ACTION_ADD, $savedAoc->getAction());
-        $this->assertEquals(ApplicationOperatingCentre::AD_POST, $savedAoc->getAdPlaced());
-        $this->assertEquals(1, $savedAoc->getNoOfVehiclesRequired());
-        $this->assertEquals(2, $savedAoc->getNoOfTrailersRequired());
+        $this->assertSame(ApplicationOperatingCentre::ACTION_ADD, $savedAoc->getAction());
+        $this->assertSame(ApplicationOperatingCentre::AD_POST, $savedAoc->getAdPlaced());
+        $this->assertSame(1, $savedAoc->getNoOfVehiclesRequired());
+        $this->assertSame(2, $savedAoc->getNoOfTrailersRequired());
         $this->assertSame($this->s4, $savedAoc->getS4());
-        $this->assertEquals(111, $savedAoc->getId());
+        $this->assertSame(111, $savedAoc->getId());
 
         $expected = [
             'id' => [],
             'messages' => ['Application operating centre saved.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

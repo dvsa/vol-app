@@ -18,6 +18,6 @@ class AvailableBilateralTest extends \PHPUnit\Framework\TestCase
 
         $command = AvailableBilateral::create($data);
 
-        $this->assertEquals($data['country'], $command->getCountry());
+        $this->assertSame($data['country'], $command->getCountry());
     }
 }

@@ -63,6 +63,6 @@ final class ApplicationTransportManagersReviewServiceTest extends MockeryTestCas
             ->with(['bar' => 'foo'])
             ->andReturn(['foo' => 'bar']);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

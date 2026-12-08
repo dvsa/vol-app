@@ -51,7 +51,7 @@ final class GetGrantabilityTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturn($canBeGranted);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($query)
         );

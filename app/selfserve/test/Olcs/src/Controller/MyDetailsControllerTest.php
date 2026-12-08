@@ -265,7 +265,7 @@ final class MyDetailsControllerTest extends TestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->editAction());
+        $this->assertSame('REDIRECT', $this->sut->editAction());
     }
 
     public function testEditActionForPostWithError(): void
@@ -426,6 +426,6 @@ final class MyDetailsControllerTest extends TestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->editAction());
+        $this->assertSame('REDIRECT', $this->sut->editAction());
     }
 }

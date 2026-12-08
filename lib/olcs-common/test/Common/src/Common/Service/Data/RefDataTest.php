@@ -30,7 +30,7 @@ final class RefDataTest extends RefDataTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     public function testFormatDataForGroups(): void
@@ -38,7 +38,7 @@ final class RefDataTest extends RefDataTestCase
         $source = self::getGroupSource();
         $expected = self::getGroupExpected();
 
-        $this->assertEquals($expected, $this->sut->formatDataForGroups($source));
+        $this->assertSame($expected, $this->sut->formatDataForGroups($source));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provideFetchListOptions')]
@@ -46,7 +46,7 @@ final class RefDataTest extends RefDataTestCase
     {
         $this->sut->setData('test', $source);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions('test', $useGroups));
+        $this->assertSame($expected, $this->sut->fetchListOptions('test', $useGroups));
     }
 
     /**
@@ -143,8 +143,8 @@ final class RefDataTest extends RefDataTestCase
             ->once()
             ->andReturnUsing(
                 function ($dto) use ($params) {
-                    $this->assertEquals($params['refDataCategory'], $dto->getRefDataCategory());
-                    $this->assertEquals($params['language'], $dto->getLanguage());
+                    $this->assertSame($params['refDataCategory'], $dto->getRefDataCategory());
+                    $this->assertSame($params['language'], $dto->getLanguage());
                     return $this->query;
                 }
             );
@@ -164,7 +164,7 @@ final class RefDataTest extends RefDataTestCase
             ->once()
             ->andReturn('en');
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData('cat'));
+        $this->assertSame($results['results'], $this->sut->fetchListData('cat'));
     }
 
     public function testFetchListDataWithException(): void

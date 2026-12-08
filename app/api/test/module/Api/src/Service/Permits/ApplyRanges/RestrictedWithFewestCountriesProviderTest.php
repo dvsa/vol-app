@@ -58,7 +58,7 @@ final class RestrictedWithFewestCountriesProviderTest extends MockeryTestCase
 
         $restrictedWithFewestCountriesProvider = new RestrictedWithFewestCountriesProvider($restrictedRangesProvider);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRestrictedRangesWithFewestCountries,
             $restrictedWithFewestCountriesProvider->getRanges($ranges)
         );

@@ -55,7 +55,7 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($countries);
 
-        $this->assertEquals(
+        $this->assertSame(
             ClientReturnCodeHandler::FRONTEND_DESTINATION_CANCEL,
             $this->clientReturnCodeHandler->handle($this->qaContext)
         );
@@ -80,7 +80,7 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             ClientReturnCodeHandler::FRONTEND_DESTINATION_OVERVIEW,
             $this->clientReturnCodeHandler->handle($this->qaContext)
         );

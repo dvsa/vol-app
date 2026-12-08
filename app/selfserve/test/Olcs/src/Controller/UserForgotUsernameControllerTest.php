@@ -68,7 +68,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-forgot-username/index', $view->getTemplate());
+        $this->assertSame('olcs/user-forgot-username/index', $view->getTemplate());
     }
 
     public function testIndexActionForPostWithCancel(): void
@@ -94,7 +94,7 @@ final class UserForgotUsernameControllerTest extends TestCase
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionForPostSingle(): void
@@ -146,7 +146,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-forgot-username/check-email', $view->getTemplate());
+        $this->assertSame('olcs/user-forgot-username/check-email', $view->getTemplate());
     }
 
     public function testIndexActionForPostMultiple(): void
@@ -198,7 +198,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-forgot-username/ask-admin', $view->getTemplate());
+        $this->assertSame('olcs/user-forgot-username/ask-admin', $view->getTemplate());
     }
 
     public function testIndexActionForPostNotFound(): void
@@ -246,7 +246,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-forgot-username/index', $view->getTemplate());
+        $this->assertSame('olcs/user-forgot-username/index', $view->getTemplate());
     }
 
     public function testIndexActionForPostWithError(): void
@@ -292,6 +292,6 @@ final class UserForgotUsernameControllerTest extends TestCase
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-forgot-username/index', $view->getTemplate());
+        $this->assertSame('olcs/user-forgot-username/index', $view->getTemplate());
     }
 }

@@ -52,7 +52,7 @@ final class EmissionsCategoriesGrantabilityCheckerTest extends MockeryTestCase
             $emissionsCategoryAvailabilityCounter
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $isGrantable,
             $emissionsCategoriesGrantabilityChecker->isGrantable($irhpApplication)
         );

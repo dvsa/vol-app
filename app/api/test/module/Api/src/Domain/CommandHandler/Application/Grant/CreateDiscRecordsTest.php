@@ -90,7 +90,7 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithLicenceVehicles(): void
@@ -150,12 +150,12 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-01-01', $licenceVehicle1->getSpecifiedDate()->format('Y-m-d'));
         $this->assertSame(date('Y-m-d'), $licenceVehicle2->getSpecifiedDate()->format('Y-m-d'));
-        $this->assertEquals(null, $licenceVehicle1->getInterimApplication());
-        $this->assertEquals(null, $licenceVehicle2->getInterimApplication());
+        $this->assertSame(null, $licenceVehicle1->getInterimApplication());
+        $this->assertSame(null, $licenceVehicle2->getInterimApplication());
     }
 
     public function testHandleCommandWithLicenceVehiclesGoods(): void
@@ -217,6 +217,6 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -91,7 +91,7 @@ final class OpenWindowsTest extends QueryHandlerTestCase
             ->with(300, m::type(DataTime::class))
             ->never();
 
-        $this->assertEquals(
+        $this->assertSame(
             ['windows' => [$irhpPermitWindowB]],
             $this->sut->handleQuery($query)
         );
@@ -124,7 +124,7 @@ final class OpenWindowsTest extends QueryHandlerTestCase
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindows')->times(3)
             ->andReturn([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['windows' => []],
             $this->sut->handleQuery($query)
         );

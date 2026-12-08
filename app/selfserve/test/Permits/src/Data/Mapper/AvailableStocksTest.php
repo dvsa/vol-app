@@ -112,7 +112,7 @@ final class AvailableStocksTest extends TestCase
 
         $returnedData = $this->sut->mapForFormOptions($data, $form);
 
-        $this->assertEquals($expectedData, $returnedData);
+        $this->assertSame($expectedData, $returnedData);
     }
 
     public function testEcmtShortTermMultipleOptions(): void
@@ -187,6 +187,6 @@ final class AvailableStocksTest extends TestCase
 
         $returnedData = $this->sut->mapForFormOptions($data, $form);
 
-        $this->assertEquals($expectedData, $returnedData);
+        $this->assertSame($expectedData, $returnedData);
     }
 }

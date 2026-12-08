@@ -58,8 +58,8 @@ final class CompleteTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Queue item marked complete'], $result->getMessages());
+        $this->assertSame(['Queue item marked complete'], $result->getMessages());
 
-        $this->assertEquals(QueueEntity::STATUS_COMPLETE, $item->getStatus()->getId());
+        $this->assertSame(QueueEntity::STATUS_COMPLETE, $item->getStatus()->getId());
     }
 }

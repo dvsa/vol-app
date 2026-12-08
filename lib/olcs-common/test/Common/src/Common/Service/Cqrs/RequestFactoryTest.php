@@ -31,7 +31,7 @@ final class RequestFactoryTest extends TestCase
         $service = $sut->__invoke($mockSl, Request::class);
 
         $this->assertInstanceOf(Request::class, $service);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Accept' => 'application/json',
                 'Content-Type' => 'application/json',

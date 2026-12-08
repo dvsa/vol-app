@@ -170,12 +170,12 @@ final class ViewControllerTest extends MockeryTestCase
         $this->assertInstanceOf(ViewModel::class, $result);
         $this->assertInstanceOf(ViewModel::class, $content);
 
-        $this->assertEquals('MYCOMPANY', $result->pageTitle);
-        $this->assertEquals('OB12345', $result->pageSubtitle);
-        $this->assertEquals(ViewController::USER_TYPE_ANONYMOUS, $result->userType);
-        $this->assertEquals('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
-        $this->assertEquals('transportManagersTableResult', $content->transportManagerTable);
-        $this->assertEquals($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
+        $this->assertSame('MYCOMPANY', $result->pageTitle);
+        $this->assertSame('OB12345', $result->pageSubtitle);
+        $this->assertSame(ViewController::USER_TYPE_ANONYMOUS, $result->userType);
+        $this->assertSame('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
+        $this->assertSame('transportManagersTableResult', $content->transportManagerTable);
+        $this->assertSame($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
     }
 
     /**
@@ -250,12 +250,12 @@ final class ViewControllerTest extends MockeryTestCase
         $this->assertInstanceOf(ViewModel::class, $result);
         $this->assertInstanceOf(ViewModel::class, $content);
 
-        $this->assertEquals('MYCOMPANY', $result->pageTitle);
-        $this->assertEquals('OB12345', $result->pageSubtitle);
-        $this->assertEquals(ViewController::USER_TYPE_ANONYMOUS, $result->userType);
-        $this->assertEquals('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
-        $this->assertEquals('transportManagersTableResult', $content->transportManagerTable);
-        $this->assertEquals($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
+        $this->assertSame('MYCOMPANY', $result->pageTitle);
+        $this->assertSame('OB12345', $result->pageSubtitle);
+        $this->assertSame(ViewController::USER_TYPE_ANONYMOUS, $result->userType);
+        $this->assertSame('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
+        $this->assertSame('transportManagersTableResult', $content->transportManagerTable);
+        $this->assertSame($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
     }
 
     /**
@@ -367,15 +367,15 @@ final class ViewControllerTest extends MockeryTestCase
         $this->assertInstanceOf(ViewModel::class, $result);
         $this->assertInstanceOf(ViewModel::class, $content);
 
-        $this->assertEquals('MYCOMPANY', $result->pageTitle);
-        $this->assertEquals('OB12345', $result->pageSubtitle);
-        $this->assertEquals(ViewController::USER_TYPE_PARTNER, $result->userType);
-        $this->assertEquals('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
-        $this->assertEquals('transportManagersTableResult', $content->transportManagerTable);
-        $this->assertEquals($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
-        $this->assertEquals('vehiclesTableResult', $content->vehiclesTable);
-        $this->assertEquals('currentApplicationsTableResult', $content->currentApplicationsTable);
-        $this->assertEquals('conditionsUndertakingsTableResult', $content->conditionsUndertakingsTable);
+        $this->assertSame('MYCOMPANY', $result->pageTitle);
+        $this->assertSame('OB12345', $result->pageSubtitle);
+        $this->assertSame(ViewController::USER_TYPE_PARTNER, $result->userType);
+        $this->assertSame('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
+        $this->assertSame('transportManagersTableResult', $content->transportManagerTable);
+        $this->assertSame($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
+        $this->assertSame('vehiclesTableResult', $content->vehiclesTable);
+        $this->assertSame('currentApplicationsTableResult', $content->currentApplicationsTable);
+        $this->assertSame('conditionsUndertakingsTableResult', $content->conditionsUndertakingsTable);
     }
 
     /**
@@ -465,14 +465,14 @@ final class ViewControllerTest extends MockeryTestCase
         $this->assertInstanceOf(ViewModel::class, $result);
         $this->assertInstanceOf(ViewModel::class, $content);
 
-        $this->assertEquals('MYCOMPANY', $result->pageTitle);
-        $this->assertEquals('OB12345', $result->pageSubtitle);
-        $this->assertEquals(ViewController::USER_TYPE_PARTNER, $result->userType);
-        $this->assertEquals('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
-        $this->assertEquals('transportManagersTableResult', $content->transportManagerTable);
-        $this->assertEquals($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
-        $this->assertEquals('vehiclesTableResult', $content->vehiclesTable);
-        $this->assertEquals('currentApplicationsTableResult', $content->currentApplicationsTable);
-        $this->assertEquals('conditionsUndertakingsTableResult', $content->conditionsUndertakingsTable);
+        $this->assertSame('MYCOMPANY', $result->pageTitle);
+        $this->assertSame('OB12345', $result->pageSubtitle);
+        $this->assertSame(ViewController::USER_TYPE_PARTNER, $result->userType);
+        $this->assertSame('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
+        $this->assertSame('transportManagersTableResult', $content->transportManagerTable);
+        $this->assertSame($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
+        $this->assertSame('vehiclesTableResult', $content->vehiclesTable);
+        $this->assertSame('currentApplicationsTableResult', $content->currentApplicationsTable);
+        $this->assertSame('conditionsUndertakingsTableResult', $content->conditionsUndertakingsTable);
     }
 }

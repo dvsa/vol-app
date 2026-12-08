@@ -72,7 +72,7 @@ final class SlaCalculatorTest extends MockeryTestCase
 
         $result = $slaCalculator->applySla($date, $sla, $ta);
 
-        $this->assertEquals($expected, $result->format('Y-m-d'));
+        $this->assertSame($expected, $result->format('Y-m-d'));
     }
 
     private function generateTa(mixed $trafficArea): mixed

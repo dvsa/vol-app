@@ -108,7 +108,7 @@ final class CompanySearchTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCompanyNumbers')]
     public function testisValidCompanyNumber($comanyNumber, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValidCompanyNumber($comanyNumber));
+        $this->assertSame($expected, $this->sut->isValidCompanyNumber($comanyNumber));
     }
 
     public static function dpCompanyNumbers(): \Iterator

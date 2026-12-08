@@ -90,7 +90,7 @@ final class UpdateTmApplicationTest extends AbstractCommandHandlerTestCase
         );
 
         $result = $this->sut->handleCommand($cmd);
-        $this->assertEquals($this->expectedResultMessages(), $result->getMessages());
+        $this->assertSame($this->expectedResultMessages(), $result->getMessages());
     }
 
     public static function dpRoleProvider(): \Iterator

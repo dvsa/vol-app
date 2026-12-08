@@ -36,13 +36,13 @@ final class UpdateTypeOfLicenceTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateTypeOfLicence::create($data);
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($version, $command->getVersion());
-        $this->assertEquals($operatorType, $command->getOperatorType());
-        $this->assertEquals($licenceType, $command->getLicenceType());
-        $this->assertEquals($vehicleType, $command->getVehicleType());
-        $this->assertEquals($lgvDeclarationConfirmation, $command->getLgvDeclarationConfirmation());
-        $this->assertEquals($niFlag, $command->getNiFlag());
-        $this->assertEquals($confirm, $command->getConfirm());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($version, $command->getVersion());
+        $this->assertSame($operatorType, $command->getOperatorType());
+        $this->assertSame($licenceType, $command->getLicenceType());
+        $this->assertSame($vehicleType, $command->getVehicleType());
+        $this->assertSame($lgvDeclarationConfirmation, $command->getLgvDeclarationConfirmation());
+        $this->assertSame($niFlag, $command->getNiFlag());
+        $this->assertSame($confirm, $command->getConfirm());
     }
 }

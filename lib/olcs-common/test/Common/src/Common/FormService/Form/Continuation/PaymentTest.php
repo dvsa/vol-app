@@ -82,6 +82,6 @@ final class PaymentTest extends MockeryTestCase
             'disableCardPayments' => true
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($data));
+        $this->assertSame($form, $this->sut->getForm($data));
     }
 }

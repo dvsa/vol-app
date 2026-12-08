@@ -51,7 +51,7 @@ final class AnswersSummaryTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $answersSummary->getRepresentation()
         );

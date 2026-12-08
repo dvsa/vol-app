@@ -163,7 +163,7 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[Organisation::class][$data['organisation']],
@@ -182,26 +182,26 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             $savedIrfoPsvAuth->getJourneyFrequency()
         );
 
-        $this->assertEquals('SC/111', $savedIrfoPsvAuth->getIrfoFileNo());
+        $this->assertSame('SC/111', $savedIrfoPsvAuth->getIrfoFileNo());
 
-        $this->assertEquals($data['validityPeriod'], $savedIrfoPsvAuth->getValidityPeriod());
+        $this->assertSame($data['validityPeriod'], $savedIrfoPsvAuth->getValidityPeriod());
         $this->assertSame($data['inForceDate'], $savedIrfoPsvAuth->getInForceDate()->format('Y-m-d'));
         $this->assertSame($data['expiryDate'], $savedIrfoPsvAuth->getExpiryDate()->format('Y-m-d'));
         $this->assertSame($data['applicationSentDate'], $savedIrfoPsvAuth->getApplicationSentDate()->format('Y-m-d'));
-        $this->assertEquals($data['serviceRouteFrom'], $savedIrfoPsvAuth->getServiceRouteFrom());
-        $this->assertEquals($data['serviceRouteTo'], $savedIrfoPsvAuth->getServiceRouteTo());
-        $this->assertEquals($data['isFeeExemptApplication'], $savedIrfoPsvAuth->getIsFeeExemptApplication());
-        $this->assertEquals($data['isFeeExemptAnnual'], $savedIrfoPsvAuth->getIsFeeExemptAnnual());
-        $this->assertEquals($data['exemptionDetails'], $savedIrfoPsvAuth->getExemptionDetails());
-        $this->assertEquals($data['copiesRequired'], $savedIrfoPsvAuth->getCopiesRequired());
-        $this->assertEquals($data['copiesRequiredTotal'], $savedIrfoPsvAuth->getCopiesRequiredTotal());
+        $this->assertSame($data['serviceRouteFrom'], $savedIrfoPsvAuth->getServiceRouteFrom());
+        $this->assertSame($data['serviceRouteTo'], $savedIrfoPsvAuth->getServiceRouteTo());
+        $this->assertSame($data['isFeeExemptApplication'], $savedIrfoPsvAuth->getIsFeeExemptApplication());
+        $this->assertSame($data['isFeeExemptAnnual'], $savedIrfoPsvAuth->getIsFeeExemptAnnual());
+        $this->assertSame($data['exemptionDetails'], $savedIrfoPsvAuth->getExemptionDetails());
+        $this->assertSame($data['copiesRequired'], $savedIrfoPsvAuth->getCopiesRequired());
+        $this->assertSame($data['copiesRequiredTotal'], $savedIrfoPsvAuth->getCopiesRequiredTotal());
 
         $this->assertSame(
             [$this->references[Country::class][$data['countrys'][0]]],
             $savedIrfoPsvAuth->getCountrys()
         );
 
-        $this->assertEquals($data['irfoPsvAuthNumbers'][0]['name'], $savedIrfoPsvAuthNumber->getName());
+        $this->assertSame($data['irfoPsvAuthNumbers'][0]['name'], $savedIrfoPsvAuthNumber->getName());
     }
 
     public function testHandleCommandApplicationFeeApplied(): void
@@ -294,7 +294,7 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[Organisation::class][$data['organisation']],
@@ -313,25 +313,25 @@ final class CreateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             $savedIrfoPsvAuth->getJourneyFrequency()
         );
 
-        $this->assertEquals('SC/111', $savedIrfoPsvAuth->getIrfoFileNo());
+        $this->assertSame('SC/111', $savedIrfoPsvAuth->getIrfoFileNo());
 
-        $this->assertEquals($data['validityPeriod'], $savedIrfoPsvAuth->getValidityPeriod());
+        $this->assertSame($data['validityPeriod'], $savedIrfoPsvAuth->getValidityPeriod());
         $this->assertSame($data['inForceDate'], $savedIrfoPsvAuth->getInForceDate()->format('Y-m-d'));
         $this->assertSame($data['expiryDate'], $savedIrfoPsvAuth->getExpiryDate()->format('Y-m-d'));
         $this->assertSame($data['applicationSentDate'], $savedIrfoPsvAuth->getApplicationSentDate()->format('Y-m-d'));
-        $this->assertEquals($data['serviceRouteFrom'], $savedIrfoPsvAuth->getServiceRouteFrom());
-        $this->assertEquals($data['serviceRouteTo'], $savedIrfoPsvAuth->getServiceRouteTo());
-        $this->assertEquals($data['isFeeExemptApplication'], $savedIrfoPsvAuth->getIsFeeExemptApplication());
-        $this->assertEquals($data['isFeeExemptAnnual'], $savedIrfoPsvAuth->getIsFeeExemptAnnual());
-        $this->assertEquals($data['exemptionDetails'], $savedIrfoPsvAuth->getExemptionDetails());
-        $this->assertEquals($data['copiesRequired'], $savedIrfoPsvAuth->getCopiesRequired());
-        $this->assertEquals($data['copiesRequiredTotal'], $savedIrfoPsvAuth->getCopiesRequiredTotal());
+        $this->assertSame($data['serviceRouteFrom'], $savedIrfoPsvAuth->getServiceRouteFrom());
+        $this->assertSame($data['serviceRouteTo'], $savedIrfoPsvAuth->getServiceRouteTo());
+        $this->assertSame($data['isFeeExemptApplication'], $savedIrfoPsvAuth->getIsFeeExemptApplication());
+        $this->assertSame($data['isFeeExemptAnnual'], $savedIrfoPsvAuth->getIsFeeExemptAnnual());
+        $this->assertSame($data['exemptionDetails'], $savedIrfoPsvAuth->getExemptionDetails());
+        $this->assertSame($data['copiesRequired'], $savedIrfoPsvAuth->getCopiesRequired());
+        $this->assertSame($data['copiesRequiredTotal'], $savedIrfoPsvAuth->getCopiesRequiredTotal());
 
         $this->assertSame(
             [$this->references[Country::class][$data['countrys'][0]]],
             $savedIrfoPsvAuth->getCountrys()
         );
 
-        $this->assertEquals($data['irfoPsvAuthNumbers'][0]['name'], $savedIrfoPsvAuthNumber->getName());
+        $this->assertSame($data['irfoPsvAuthNumbers'][0]['name'], $savedIrfoPsvAuthNumber->getName());
     }
 }

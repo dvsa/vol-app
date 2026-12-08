@@ -70,7 +70,7 @@ final class TransactionFeeStatusTest extends MockeryTestCase
             ->with($route, $expectedRouteParams, [], true)
             ->andReturn('the_url');
 
-        $this->assertEquals($expectedOutput, $this->sut->format($data, []));
+        $this->assertSame($expectedOutput, $this->sut->format($data, []));
     }
 
     /**

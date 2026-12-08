@@ -35,22 +35,22 @@ final class PayOutstandingFeesTest extends \PHPUnit\Framework\TestCase
 
         $command = PayOutstandingFees::create($data);
 
-        $this->assertEquals([1, 2], $command->getFeeIds());
-        $this->assertEquals(69, $command->getOrganisationId());
-        $this->assertEquals(99, $command->getApplicationId());
-        $this->assertEquals(8, $command->getIrhpApplication());
-        $this->assertEquals('http://olcs-selfserve/foo', $command->getCpmsRedirectUrl());
-        $this->assertEquals('fpm_card_online', $command->getPaymentMethod());
-        $this->assertEquals('1234.56', $command->getReceived());
-        $this->assertEquals('2015-06-18', $command->getReceiptDate());
-        $this->assertEquals('Dan', $command->getPayer());
-        $this->assertEquals('1234', $command->getSlipNo());
-        $this->assertEquals('2345', $command->getChequeNo());
-        $this->assertEquals('2015-06-17', $command->getChequeDate());
-        $this->assertEquals('3456', $command->getPoNo());
-        $this->assertEquals('foo', $command->getCustomerReference());
-        $this->assertEquals('bar', $command->getCustomerName());
-        $this->assertEquals('cake', $command->getAddress());
+        $this->assertSame([1, 2], $command->getFeeIds());
+        $this->assertSame(69, $command->getOrganisationId());
+        $this->assertSame(99, $command->getApplicationId());
+        $this->assertSame(8, $command->getIrhpApplication());
+        $this->assertSame('http://olcs-selfserve/foo', $command->getCpmsRedirectUrl());
+        $this->assertSame('fpm_card_online', $command->getPaymentMethod());
+        $this->assertSame('1234.56', $command->getReceived());
+        $this->assertSame('2015-06-18', $command->getReceiptDate());
+        $this->assertSame('Dan', $command->getPayer());
+        $this->assertSame('1234', $command->getSlipNo());
+        $this->assertSame('2345', $command->getChequeNo());
+        $this->assertSame('2015-06-17', $command->getChequeDate());
+        $this->assertSame('3456', $command->getPoNo());
+        $this->assertSame('foo', $command->getCustomerReference());
+        $this->assertSame('bar', $command->getCustomerName());
+        $this->assertSame('cake', $command->getAddress());
         $this->assertTrue($command->getShouldResovleOnly());
     }
 }

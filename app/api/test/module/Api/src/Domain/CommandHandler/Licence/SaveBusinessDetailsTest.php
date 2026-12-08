@@ -230,7 +230,7 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
         //  call
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [],
             'messages' => [
                 'Trading names are not changed',

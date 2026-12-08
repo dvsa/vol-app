@@ -58,7 +58,7 @@ final class FlashMessengerTest extends MockeryTestCase
             ->with('foo')
             ->andReturn(['foo', 'bar']);
 
-        $this->assertEquals(['foo', 'bar'], $this->sut->getMessagesFromNamespace($namespace));
+        $this->assertSame(['foo', 'bar'], $this->sut->getMessagesFromNamespace($namespace));
     }
 
     public function testInvokeNoRender(): void
@@ -82,7 +82,7 @@ final class FlashMessengerTest extends MockeryTestCase
 
         $markup = $this->sut->render();
 
-        $this->assertEquals('', $markup);
+        $this->assertSame('', $markup);
     }
 
     #[\PHPUnit\Framework\Attributes\Group('view_helper')]
@@ -101,7 +101,7 @@ final class FlashMessengerTest extends MockeryTestCase
 
         $markup = $obj();
 
-        $this->assertEquals('', $markup);
+        $this->assertSame('', $markup);
     }
 
     #[\PHPUnit\Framework\Attributes\Group('view_helper')]
@@ -136,12 +136,12 @@ final class FlashMessengerTest extends MockeryTestCase
         $markup = $this->sut->render();
 
         //check initial markup
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
 
         //make sure get is rendered has been set
-        $this->assertEquals(true, $this->sut->getIsRendered());
+        $this->assertSame(true, $this->sut->getIsRendered());
 
         //check messages don't render twice
-        $this->assertEquals('', $this->sut->render());
+        $this->assertSame('', $this->sut->render());
     }
 }

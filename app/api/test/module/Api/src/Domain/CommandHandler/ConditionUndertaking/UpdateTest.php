@@ -103,8 +103,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['ConditionUndertaking updated'], $result->getMessages());
-        $this->assertEquals(['conditionUndertaking' => 154], $result->getIds());
+        $this->assertSame(['ConditionUndertaking updated'], $result->getMessages());
+        $this->assertSame(['conditionUndertaking' => 154], $result->getIds());
     }
 
     public function testHandleCommandWithOperatingCentre(): void
@@ -152,7 +152,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['ConditionUndertaking updated'], $result->getMessages());
-        $this->assertEquals(['conditionUndertaking' => 154], $result->getIds());
+        $this->assertSame(['ConditionUndertaking updated'], $result->getMessages());
+        $this->assertSame(['conditionUndertaking' => 154], $result->getIds());
     }
 }

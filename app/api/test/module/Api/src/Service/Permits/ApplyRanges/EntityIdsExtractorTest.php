@@ -46,7 +46,7 @@ final class EntityIdsExtractorTest extends MockeryTestCase
         ];
 
         $entityIdsExtractor = new EntityIdsExtractor();
-        $this->assertEquals(
+        $this->assertSame(
             $expectedCountryIds,
             $entityIdsExtractor->getExtracted($countries)
         );

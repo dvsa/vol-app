@@ -24,6 +24,6 @@ final class CookieManagerTest extends MockeryTestCase
 
     public function testInvoke(): void
     {
-        $this->assertEquals('"TEST"', $this->sut->__invoke());
+        $this->assertSame('"TEST"', $this->sut->__invoke());
     }
 }

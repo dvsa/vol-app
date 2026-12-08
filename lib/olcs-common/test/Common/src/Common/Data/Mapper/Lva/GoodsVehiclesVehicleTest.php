@@ -68,7 +68,7 @@ final class GoodsVehiclesVehicleTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 
     public function testMapFromErrors(): void
@@ -106,6 +106,6 @@ final class GoodsVehiclesVehicleTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($expected, GoodsVehiclesVehicle::mapFromErrors($errors, $mockForm));
+        $this->assertSame($expected, GoodsVehiclesVehicle::mapFromErrors($errors, $mockForm));
     }
 }

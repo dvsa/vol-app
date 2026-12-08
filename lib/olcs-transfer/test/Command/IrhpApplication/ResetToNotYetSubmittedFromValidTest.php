@@ -17,6 +17,6 @@ final class ResetToNotYetSubmittedFromValidTest extends \PHPUnit\Framework\TestC
 
         $command = ResetToNotYetSubmittedFromValid::create($data);
 
-        $this->assertEquals(114, $command->getId());
+        $this->assertSame(114, $command->getId());
     }
 }

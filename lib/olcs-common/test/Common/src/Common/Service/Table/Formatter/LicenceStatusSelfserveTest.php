@@ -42,7 +42,7 @@ final class LicenceStatusSelfserveTest extends MockeryTestCase
             static fn($message) => 'TRANSLATED_' . $message
         );
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

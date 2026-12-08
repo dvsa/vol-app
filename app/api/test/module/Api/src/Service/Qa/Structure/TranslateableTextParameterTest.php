@@ -35,7 +35,7 @@ final class TranslateableTextParameterTest extends MockeryTestCase
             'formatter' => $this->formatter
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $translateableTextParameter->getRepresentation()
         );
@@ -49,7 +49,7 @@ final class TranslateableTextParameterTest extends MockeryTestCase
             'value' => $this->value
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $translateableTextParameter->getRepresentation()
         );
@@ -68,7 +68,7 @@ final class TranslateableTextParameterTest extends MockeryTestCase
 
         $translateableTextParameter->setValue($newValue);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $translateableTextParameter->getRepresentation()
         );

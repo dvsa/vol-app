@@ -24,10 +24,10 @@ final class UpdateTemplateSourceTest extends TestCase
 
         $command = UpdateTemplateSource::create($data);
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($source, $command->getSource());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($source, $command->getSource());
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $command->getArrayCopy()
         );

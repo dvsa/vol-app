@@ -82,7 +82,7 @@ final class StoreSubmissionSnapshotTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function getLicence(bool $hasLicence, string $licNo): mixed

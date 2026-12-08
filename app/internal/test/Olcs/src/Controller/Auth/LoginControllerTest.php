@@ -191,7 +191,7 @@ final class LoginControllerTest extends MockeryTestCase
 
         // Assert
         $this->assertArrayHasKey('failureReason', $result->getVariables());
-        $this->assertEquals('unit test failure reason', $result->getVariable('failureReason'));
+        $this->assertSame('unit test failure reason', $result->getVariable('failureReason'));
     }
 
     #[Test]

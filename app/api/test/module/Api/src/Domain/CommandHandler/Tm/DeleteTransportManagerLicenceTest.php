@@ -76,6 +76,6 @@ final class DeleteTransportManagerLicenceTest extends AbstractCommandHandlerTest
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

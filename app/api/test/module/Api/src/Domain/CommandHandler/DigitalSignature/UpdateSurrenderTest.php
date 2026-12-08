@@ -96,7 +96,7 @@ final class UpdateSurrenderTest extends AbstractCommandHandlerTestCase
             ->andReturnNull();
 
         $result = $this->sut->handleCommand($cmd);
-        $this->assertEquals($this->expectedResultMessages(), $result->getMessages());
+        $this->assertSame($this->expectedResultMessages(), $result->getMessages());
     }
 
     public function testHandleCommandRejectsQueuedRevocationBeforeMutation(): void

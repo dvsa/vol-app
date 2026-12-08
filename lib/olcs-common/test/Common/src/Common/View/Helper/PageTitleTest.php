@@ -44,7 +44,7 @@ final class PageTitleTest extends MockeryTestCase
 
         $sut = new PageTitle($this->translate, $this->placeholder, $matchedRouteName, 'someaction');
 
-        $this->assertEquals('translated', $sut->__invoke());
+        $this->assertSame('translated', $sut->__invoke());
     }
 
     /**

@@ -189,9 +189,9 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(5, $fee->getFeeTransactions()->count()); // payment_ref_3 not refunded
+        $this->assertSame(5, $fee->getFeeTransactions()->count()); // payment_ref_3 not refunded
 
         $this->assertSame($ft1, $fee->getFeeTransactions()->get(3)->getReversedFeeTransaction());
         $this->assertEquals('-10.00', $fee->getFeeTransactions()->get(3)->getAmount());
@@ -205,12 +205,12 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         $this->assertSame($this->mapRefData(TransactionEntity::TYPE_REFUND), $transaction->getType());
         $this->assertSame($this->mapRefData(TransactionEntity::STATUS_COMPLETE), $transaction->getStatus());
         $this->assertSame($this->mapRefData(FeeEntity::METHOD_REFUND), $transaction->getPaymentMethod());
-        $this->assertEquals(
+        $this->assertSame(
             'Non over payment refund refund_ref_1, refund_ref_2',
             $transaction->getComment()
         );
         $this->assertEquals($now, $transaction->getCompletedDate());
-        $this->assertEquals('bob', $transaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('bob', $transaction->getProcessedByUser()->getLoginId());
         $this->assertNull($transaction->getReference());
     }
 

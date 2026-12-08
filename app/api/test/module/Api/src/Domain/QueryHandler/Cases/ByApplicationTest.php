@@ -66,16 +66,16 @@ final class ByApplicationTest extends QueryHandlerTestCase
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Cases\ByLicence::class, $dto);
                     $data = $dto->getArrayCopy();
 
-                    $this->assertEquals($query->getSort(), $data['sort']);
-                    $this->assertEquals($query->getOrder(), $data['order']);
-                    $this->assertEquals($query->getPage(), $data['page']);
-                    $this->assertEquals($query->getLimit(), $data['limit']);
-                    $this->assertEquals($query->getApplication(), $applicationId);
+                    $this->assertSame($query->getSort(), $data['sort']);
+                    $this->assertSame($query->getOrder(), $data['order']);
+                    $this->assertSame($query->getPage(), $data['page']);
+                    $this->assertSame($query->getLimit(), $data['limit']);
+                    $this->assertSame($query->getApplication(), $applicationId);
 
                     return $mockResult;
                 }
             );
 
-        $this->assertEquals($mockResult, $this->sut->handleQuery($query));
+        $this->assertSame($mockResult, $this->sut->handleQuery($query));
     }
 }

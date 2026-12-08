@@ -208,8 +208,8 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals($specifiedDate, $communityLic->getSpecifiedDate());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame($specifiedDate, $communityLic->getSpecifiedDate());
     }
 
     public static function statusProvider(): \Iterator

@@ -88,7 +88,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/change-password', $result->getTemplate());
+        $this->assertSame('auth/change-password', $result->getTemplate());
     }
 
     public function testIndexActionForPostWithInvalidData(): void
@@ -111,7 +111,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/change-password', $result->getTemplate());
+        $this->assertSame('auth/change-password', $result->getTemplate());
     }
 
     public function testIndexActionForPostWithCancel(): void
@@ -133,7 +133,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $this->redirect->expects('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionForPostWithValidDataSuccess(): void
@@ -176,7 +176,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $this->redirect->expects('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionForPostWithValidDataFailure(): void
@@ -216,9 +216,9 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/change-password', $result->getTemplate());
-        $this->assertEquals(true, $result->getVariable('failed'));
-        $this->assertEquals('error message', $result->getVariable('failureReason'));
+        $this->assertSame('auth/change-password', $result->getTemplate());
+        $this->assertSame(true, $result->getVariable('failed'));
+        $this->assertSame('error message', $result->getVariable('failureReason'));
     }
 
     public function testIndexActionForPostWithValidDataBadResult(): void

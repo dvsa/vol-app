@@ -102,7 +102,7 @@ final class UpdateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(
+        $this->assertSame(
             $result->toArray(),
             [
                 'id' => [

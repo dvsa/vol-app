@@ -116,7 +116,7 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
             ->withArgs(
                 function ($view, $title) {
                     $this->assertInstanceOf(ViewModel::class, $view);
-                    $this->assertEquals('Enable messaging', $title);
+                    $this->assertSame('Enable messaging', $title);
                     return true;
                 },
             )
@@ -212,7 +212,7 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
             ->withArgs(
                 function ($command) {
                     $this->assertInstanceOf(Enable::class, $command);
-                    $this->assertEquals(7, $command->getOrganisation());
+                    $this->assertSame(7, $command->getOrganisation());
 
                     return true;
                 },

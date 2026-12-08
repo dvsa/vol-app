@@ -56,7 +56,7 @@ final class BusProcessingRegistrationHistoryControllerTest extends MockeryTestCa
 
         $this->sut->setPluginManager($mockPluginManager);
 
-        $this->assertEquals($output, $this->sut->redirectConfig($restResponse));
+        $this->assertSame($output, $this->sut->redirectConfig($restResponse));
     }
 
     /**

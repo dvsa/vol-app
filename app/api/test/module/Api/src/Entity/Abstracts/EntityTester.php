@@ -76,13 +76,13 @@ abstract class EntityTester extends MockeryTestCase
         if (method_exists($entity, 'setCreatedOnBeforePersist')) {
             $tested = true;
             $entity->setCreatedOnBeforePersist();
-            $this->assertEquals(date('Y-m-d'), $entity->getCreatedOn()->format('Y-m-d'));
+            $this->assertSame(date('Y-m-d'), $entity->getCreatedOn()->format('Y-m-d'));
         }
 
         if (method_exists($entity, 'setLastModifiedOnBeforeUpdate')) {
             $tested = true;
             $entity->setLastModifiedOnBeforeUpdate();
-            $this->assertEquals(date('Y-m-d'), $entity->getLastModifiedOn()->format('Y-m-d'));
+            $this->assertSame(date('Y-m-d'), $entity->getLastModifiedOn()->format('Y-m-d'));
         }
 
         if ($tested === false) {
@@ -111,7 +111,7 @@ abstract class EntityTester extends MockeryTestCase
 
             //add as a datetime
             $entity->$setMethod($dateTime);
-            $this->assertEquals($dateTime, $entity->$getMethod(true));
+            $this->assertSame($dateTime, $entity->$getMethod(true));
 
             //test when date is null
             $entity->$setMethod(null);

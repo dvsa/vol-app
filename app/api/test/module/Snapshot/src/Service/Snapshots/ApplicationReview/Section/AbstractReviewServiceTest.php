@@ -29,7 +29,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
 
     public function testGetHeaderTranslationKey(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'review-section-name',
             $this->sut->getHeaderTranslationKey([], 'section-name')
         );

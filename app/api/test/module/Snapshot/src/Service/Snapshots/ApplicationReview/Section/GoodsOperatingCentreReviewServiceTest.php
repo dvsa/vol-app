@@ -139,7 +139,7 @@ final class GoodsOperatingCentreReviewServiceTest extends MockeryTestCase
             ->with($data)
             ->andReturn($psvConfig);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

@@ -84,6 +84,6 @@ final class CreateForIrhpApplicationTest extends AbstractCommandHandlerTestCase
             'messages' => ['IrhpPermitApplication Created']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

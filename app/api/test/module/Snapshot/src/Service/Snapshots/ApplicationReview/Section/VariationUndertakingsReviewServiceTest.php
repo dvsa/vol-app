@@ -126,7 +126,7 @@ final class VariationUndertakingsReviewServiceTest extends MockeryTestCase
             ->with('markup-application_undertakings_GV81-NI-declare')
             ->andReturn('GV81-NI-declare-translated');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

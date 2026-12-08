@@ -15,6 +15,6 @@ final class ExpireTest extends \PHPUnit\Framework\TestCase
     {
         $data = ['id' => 1];
         $command = Expire::create($data);
-        $this->assertEquals(1, $command->getId());
+        $this->assertSame(1, $command->getId());
     }
 }

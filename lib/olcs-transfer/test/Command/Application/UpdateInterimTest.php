@@ -26,16 +26,16 @@ final class UpdateInterimTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateInterim::create($data);
 
-        $this->assertEquals('Y', $command->getRequested());
-        $this->assertEquals('many reasons', $command->getReason());
-        $this->assertEquals('2018-01-02', $command->getStartDate());
-        $this->assertEquals('2018-05-30', $command->getEndDate());
-        $this->assertEquals(4, $command->getAuthHgvVehicles());
-        $this->assertEquals(5, $command->getAuthLgvVehicles());
-        $this->assertEquals(6, $command->getAuthTrailers());
-        $this->assertEquals(1, $command->getOperatingCentres());
-        $this->assertEquals(2, $command->getVehicles());
-        $this->assertEquals('int_sts_requested', $command->getStatus());
-        $this->assertEquals('grant', $command->getAction());
+        $this->assertSame('Y', $command->getRequested());
+        $this->assertSame('many reasons', $command->getReason());
+        $this->assertSame('2018-01-02', $command->getStartDate());
+        $this->assertSame('2018-05-30', $command->getEndDate());
+        $this->assertSame(4, $command->getAuthHgvVehicles());
+        $this->assertSame(5, $command->getAuthLgvVehicles());
+        $this->assertSame(6, $command->getAuthTrailers());
+        $this->assertSame(1, $command->getOperatingCentres());
+        $this->assertSame(2, $command->getVehicles());
+        $this->assertSame('int_sts_requested', $command->getStatus());
+        $this->assertSame('grant', $command->getAction());
     }
 }

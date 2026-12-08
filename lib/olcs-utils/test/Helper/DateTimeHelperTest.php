@@ -18,7 +18,7 @@ final class DateTimeHelperTest extends TestCase
             $actual = DateTimeHelper::format($date);
         }
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     public static function dpTestFormat(): \Iterator

@@ -32,7 +32,7 @@ final class MethodToggleTraitTest extends MockeryTestCase
             ->with(['default' => 'some-feature-toggle'], 'someMethod')->andReturn(true);
         $this->sut->togglableMethod($this->sut, 'someMethod');
 
-        $this->assertEquals('method was called', $this->sut->someMethodString);
+        $this->assertSame('method was called', $this->sut->someMethodString);
     }
 
     public function testTogglableMethodWhenToggleOff(): void
@@ -41,6 +41,6 @@ final class MethodToggleTraitTest extends MockeryTestCase
             ->with(['default' => 'some-feature-toggle'], 'someMethod')->andReturn(false);
         $this->sut->togglableMethod($this->sut, 'someMethod');
 
-        $this->assertEquals('method was not called', $this->sut->someMethodString);
+        $this->assertSame('method was not called', $this->sut->someMethodString);
     }
 }

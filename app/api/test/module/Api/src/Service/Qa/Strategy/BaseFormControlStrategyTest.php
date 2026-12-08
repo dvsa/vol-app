@@ -67,7 +67,7 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
 
     public function testGetFrontendType(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $this->frontendType,
             $this->baseFormControlStrategy->getFrontendType()
         );
@@ -140,7 +140,7 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
             ->once()
             ->andReturn($inDestinationName);
 
-        $this->assertEquals(
+        $this->assertSame(
             $outDestinationName,
             $this->baseFormControlStrategy->saveFormData($qaContext, $postData)
         );

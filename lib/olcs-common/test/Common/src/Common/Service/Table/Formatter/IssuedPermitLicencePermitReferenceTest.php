@@ -39,7 +39,7 @@ final class IssuedPermitLicencePermitReferenceTest extends MockeryTestCase
             ->with('licence/irhp-application/irhp-permits', ['irhpAppId' => $row['id'], 'licence' => $row['licenceId'], 'permitTypeId' => $row['typeId']])
             ->andReturn('http://internal/licence/' . $row['licenceId'] . '/irhp-application/' . $row['id'] . '/' . $row['typeId'] . '/irhp-permits/');
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->sut->format($row, null)
         );
@@ -106,7 +106,7 @@ final class IssuedPermitLicencePermitReferenceTest extends MockeryTestCase
             ->with('licence/irhp-application/application', ['licence' => $row['licenceId'], 'action' => 'edit', 'irhpAppId' => $row['id']])
             ->andReturn('http://internal/licence/' . $row['licenceId'] . '/irhp-application/edit/' . $row['id'] . '/');
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->sut->format($row, null)
         );

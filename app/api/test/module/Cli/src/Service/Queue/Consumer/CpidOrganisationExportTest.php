@@ -80,7 +80,7 @@ final class CpidOrganisationExportTest extends AbstractConsumerTestCase
                 ->once()
                 ->andReturnUsing(
                     function (TransferCmd\Document\Upload $cmd) {
-                        $this->assertEquals(base64_encode("A1,B1,C1\n"), $cmd->getContent());
+                        $this->assertSame(base64_encode("A1,B1,C1\n"), $cmd->getContent());
                     }
                 );
 
@@ -92,7 +92,7 @@ final class CpidOrganisationExportTest extends AbstractConsumerTestCase
                 ->andReturn($expectResult);
         }
 
-        $this->assertEquals($this->sut->processMessage($this->queueEntity), $expectResult);
+        $this->assertSame($this->sut->processMessage($this->queueEntity), $expectResult);
     }
 
     public static function dpTestMessageProvider(): \Iterator

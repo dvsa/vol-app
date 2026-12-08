@@ -35,7 +35,7 @@ final class TeamTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('teamlist', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     public static function provideFetchListOptions(): \Iterator
@@ -70,8 +70,8 @@ final class TeamTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchTeamListData());
-        $this->assertEquals($results['results'], $this->sut->fetchTeamListData());  //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchTeamListData());
+        $this->assertSame($results['results'], $this->sut->fetchTeamListData());  //ensure data is cached
     }
 
     public function testFetchLicenceDataWithError(): void

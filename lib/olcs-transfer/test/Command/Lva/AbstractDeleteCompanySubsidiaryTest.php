@@ -20,6 +20,6 @@ final class AbstractDeleteCompanySubsidiaryTest extends \PHPUnit\Framework\TestC
             ]
         );
 
-        $this->assertEquals([111, 222, 333], $command->getIds());
+        $this->assertSame([111, 222, 333], $command->getIds());
     }
 }

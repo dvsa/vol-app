@@ -79,7 +79,7 @@ final class ValidatorListTest extends MockeryTestCase
             $validator2Representation
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->validatorList->getRepresentation()
         );

@@ -42,7 +42,7 @@ final class BusRegBrowseContextListTest extends QueryHandlerTestCase
             ->with($context)
             ->andReturn(['foo']);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => ['foo'],
                 'count' => 1

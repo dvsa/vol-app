@@ -50,6 +50,6 @@ final class BrCouncilsNotifiedTest extends \PHPUnit\Framework\TestCase
 
         $bookmark->setData($data);
 
-        $this->assertEquals('LA 1, L A2', $bookmark->render());
+        $this->assertSame('LA 1, L A2', $bookmark->render());
     }
 }

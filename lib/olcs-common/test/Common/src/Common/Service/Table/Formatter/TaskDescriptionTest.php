@@ -75,7 +75,7 @@ final class TaskDescriptionTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($query);
 
-        $this->assertEquals('<a href="URL" class="govuk-link js-modal-ajax">DESC</a>', $this->sut->format($data, []));
+        $this->assertSame('<a href="URL" class="govuk-link js-modal-ajax">DESC</a>', $this->sut->format($data, []));
     }
 
     /**

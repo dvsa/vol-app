@@ -49,7 +49,7 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 
     public function testGetTableName(): void
     {
-        $this->assertEquals('lva-conditions-undertakings', $this->sut->getTableName());
+        $this->assertSame('lva-conditions-undertakings', $this->sut->getTableName());
     }
 
     public function testAlterTable(): void
@@ -77,7 +77,7 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 
         $return = $this->sut->processDataForSave($data, $id);
 
-        $this->assertEquals($expected, $return);
+        $this->assertSame($expected, $return);
     }
 
     public function testProcessDataForSaveWithOperatingCentre(): void
@@ -97,6 +97,6 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 
         $return = $this->sut->processDataForSave($data, $id);
 
-        $this->assertEquals($expected, $return);
+        $this->assertSame($expected, $return);
     }
 }

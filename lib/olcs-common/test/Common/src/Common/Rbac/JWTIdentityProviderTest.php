@@ -215,7 +215,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
 
         // Execute
         $this->assertTrue($result['valid']);
-        $this->assertEquals($result['uid'], $this->defaultLoginId);
+        $this->assertSame($result['uid'], $this->defaultLoginId);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

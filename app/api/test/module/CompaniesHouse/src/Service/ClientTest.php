@@ -53,7 +53,7 @@ final class ClientTest extends MockeryTestCase
 
         $this->mockHttpClient->shouldReceive('send')->with()->once()->andReturn($response);
 
-        $this->assertEquals(['company_number' => '1234'], $this->sut->getCompanyProfile(self::COMPANY_NO, false));
+        $this->assertSame(['company_number' => '1234'], $this->sut->getCompanyProfile(self::COMPANY_NO, false));
     }
 
     public function testGetCompanyProfileFailInvalidJson(): void
@@ -91,7 +91,7 @@ final class ClientTest extends MockeryTestCase
             ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($this->mockRequest)
             ->shouldReceive('send')->withNoArgs()->twice()->andReturn($companyResponse, $officersResponse);
 
-        $this->assertEquals([
+        $this->assertSame([
             'company_number' => 'bar',
             'officer_summary' => [
                 'officers' => [

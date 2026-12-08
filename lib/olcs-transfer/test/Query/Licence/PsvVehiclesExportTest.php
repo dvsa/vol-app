@@ -15,7 +15,7 @@ final class PsvVehiclesExportTest extends \PHPUnit\Framework\TestCase
     {
         $command = PsvVehiclesExport::create(['id' => 111, 'includeRemoved' => true]);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
         $this->assertTrue($command->getIncludeRemoved());
     }
 }

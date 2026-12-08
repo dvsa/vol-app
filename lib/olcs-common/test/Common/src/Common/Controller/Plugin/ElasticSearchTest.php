@@ -82,16 +82,16 @@ final class ElasticSearchTest extends MockeryTestCase
 
         $result = $this->sut->pluginInvoke($options);
 
-        $this->assertEquals($result->getContainerName(), $options['container_name']);
-        $this->assertEquals($result->getPageRoute(), $options['page_route']);
+        $this->assertSame($result->getContainerName(), $options['container_name']);
+        $this->assertSame($result->getPageRoute(), $options['page_route']);
     }
 
     public function testInvokeDefaultOptions(): void
     {
         $result = $this->sut->pluginInvoke([]);
 
-        $this->assertEquals('global_search', $result->getContainerName());
-        $this->assertEquals('testindex', $result->getPageRoute());
+        $this->assertSame('global_search', $result->getContainerName());
+        $this->assertSame('testindex', $result->getPageRoute());
     }
 
     public function testProcessSearchData(): void
@@ -195,8 +195,8 @@ final class ElasticSearchTest extends MockeryTestCase
 
         $resultView = $plugin->searchAction();
 
-        $this->assertEquals($resultView->indexes, $indexes);
-        $this->assertEquals($resultView->results, $results);
+        $this->assertSame($resultView->indexes, $indexes);
+        $this->assertSame($resultView->results, $results);
     }
 
     public function testSetNavigationCurrentLocation(): void
@@ -219,7 +219,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $result = $plugin->extractSearchData();
 
         $this->assertArrayHasKey('index', $result);
-        $this->assertEquals('SEARCHINDEX', $result['index']);
+        $this->assertSame('SEARCHINDEX', $result['index']);
     }
 
     public function testConfigureNavigation(): void
@@ -296,7 +296,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $view = new ViewModel();
         $result = $plugin->generateResults($view);
 
-        $this->assertEquals('RESULTS', $result->results);
+        $this->assertSame('RESULTS', $result->results);
     }
 
     public function testGetSetContainerName(): void
@@ -304,7 +304,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $plugin = $this->sut->pluginInvoke([]);
 
         $plugin->setContainerName('testContainerName');
-        $this->assertEquals('testContainerName', $plugin->getContainerName());
+        $this->assertSame('testContainerName', $plugin->getContainerName());
     }
 
     public function testGetSetSearchData(): void
@@ -312,7 +312,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $plugin = $this->sut->pluginInvoke([]);
 
         $plugin->setSearchData('testsearchdata');
-        $this->assertEquals('testsearchdata', $plugin->getSearchData());
+        $this->assertSame('testsearchdata', $plugin->getSearchData());
     }
 
     public function testGetSetPageRoute(): void
@@ -320,6 +320,6 @@ final class ElasticSearchTest extends MockeryTestCase
         $plugin = $this->sut->pluginInvoke([]);
 
         $plugin->setPageRoute('testpageroute');
-        $this->assertEquals('testpageroute', $plugin->getPageRoute());
+        $this->assertSame('testpageroute', $plugin->getPageRoute());
     }
 }

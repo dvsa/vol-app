@@ -104,7 +104,7 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
                 '_' . $digitalSignatureDate->format('d M Y');
         }
 
-        $this->assertEquals(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
+        $this->assertSame(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
     }
 
     public static function getConfigProvider(): array
@@ -220,7 +220,7 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         $type->shouldReceive('getId')->with()->once()
             ->andReturn(Organisation::ORG_TYPE_SOLE_TRADER);
 
-        $this->assertEquals(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
+        $this->assertSame(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
     }
 
     private function createDigitalSignature(

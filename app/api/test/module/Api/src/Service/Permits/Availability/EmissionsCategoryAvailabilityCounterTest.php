@@ -119,7 +119,7 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             18,
             $this->emissionsCategoryAvailabilityCounter->getCount($irhpPermitStockId, $emissionsCategoryId)
         );
@@ -180,7 +180,7 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             16,
             $this->emissionsCategoryAvailabilityCounter->getCount($irhpPermitStockId, $emissionsCategoryId)
         );
@@ -213,7 +213,7 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $this->emissionsCategoryAvailabilityCounter->getCount($irhpPermitStockId, $emissionsCategoryId)
         );

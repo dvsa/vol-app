@@ -88,6 +88,6 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

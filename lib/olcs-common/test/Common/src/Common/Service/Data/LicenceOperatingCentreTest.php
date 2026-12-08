@@ -41,7 +41,7 @@ final class LicenceOperatingCentreTest extends AbstractDataServiceTestCase
             ->withNoArgs()
             ->andReturn($licenceId);
 
-        $this->assertEquals($licenceId, $this->sut->getId());
+        $this->assertSame($licenceId, $this->sut->getId());
     }
 
     #[\PHPUnit\Framework\Attributes\Group('licenceOperatingCentreTest')]
@@ -122,6 +122,6 @@ final class LicenceOperatingCentreTest extends AbstractDataServiceTestCase
     {
         $this->sut->setOutputType(LicenceOperatingCentre::OUTPUT_TYPE_FULL);
 
-        $this->assertEquals(LicenceOperatingCentre::OUTPUT_TYPE_FULL, $this->sut->getOutputType());
+        $this->assertSame(LicenceOperatingCentre::OUTPUT_TYPE_FULL, $this->sut->getOutputType());
     }
 }

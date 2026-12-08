@@ -77,7 +77,7 @@ final class PreviewTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('letterInstance', $result);
         $this->assertArrayHasKey('previewHtml', $result);
         $this->assertArrayHasKey('sectionsList', $result);
-        $this->assertEquals('<html>VOL/LET/123</html>', $result['previewHtml']);
+        $this->assertSame('<html>VOL/LET/123</html>', $result['previewHtml']);
     }
 
     public function testHandleQueryWhenResolverReturnsNull(): void
@@ -183,7 +183,7 @@ final class PreviewTest extends QueryHandlerTestCase
             $this->assertArrayHasKey('id', $section);
             $this->assertArrayHasKey('name', $section);
             $this->assertArrayHasKey('type', $section);
-            $this->assertEquals('issueType', $section['type']);
+            $this->assertSame('issueType', $section['type']);
         }
     }
 

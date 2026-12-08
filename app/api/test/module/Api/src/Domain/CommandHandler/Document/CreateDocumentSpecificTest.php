@@ -84,17 +84,17 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function (Entity $document) {
                     $document->setId(111);
-                    $this->assertEquals('ABCDEF', $document->getIdentifier());
+                    $this->assertSame('ABCDEF', $document->getIdentifier());
                     $this->assertNull($document->getIsExternal());
-                    $this->assertEquals('foo.pdf', $document->getFilename());
-                    $this->assertEquals(1024, $document->getSize());
+                    $this->assertSame('foo.pdf', $document->getFilename());
+                    $this->assertSame(1024, $document->getSize());
                     $this->assertSame($this->categoryReferences[1], $document->getCategory());
                     $this->assertSame($this->subCategoryReferences[2], $document->getSubCategory());
                     $this->assertNull($document->getLicence());
                     $this->assertInstanceOf('\DateTime', $document->getIssuedDate());
                     $this->assertSame('2015-01-01', $document->getIssuedDate()->format('Y-m-d'));
-                    $this->assertEquals('foo', $document->getMetadata());
-                    $this->assertEquals(1, $document->getIsPostSubmissionUpload());
+                    $this->assertSame('foo', $document->getMetadata());
+                    $this->assertSame(1, $document->getIsPostSubmissionUpload());
                 }
             );
 
@@ -112,7 +112,7 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -140,17 +140,17 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
                 function (Entity $document) {
                     $document->setId(111);
 
-                    $this->assertEquals('ABCDEF', $document->getIdentifier());
+                    $this->assertSame('ABCDEF', $document->getIdentifier());
                     $this->assertNull($document->getIsExternal());
-                    $this->assertEquals('foo.pdf', $document->getFilename());
-                    $this->assertEquals(1024, $document->getSize());
+                    $this->assertSame('foo.pdf', $document->getFilename());
+                    $this->assertSame(1024, $document->getSize());
                     $this->assertSame($this->categoryReferences[1], $document->getCategory());
                     $this->assertSame($this->subCategoryReferences[2], $document->getSubCategory());
                     $this->assertNull($document->getLicence());
                     $this->assertInstanceOf('\DateTime', $document->getIssuedDate());
                     $this->assertSame('2015-01-01', $document->getIssuedDate()->format('Y-m-d'));
-                    $this->assertEquals('foo', $document->getMetadata());
-                    $this->assertEquals(0, $document->getIsPostSubmissionUpload());
+                    $this->assertSame('foo', $document->getMetadata());
+                    $this->assertSame(0, $document->getIsPostSubmissionUpload());
                 }
             );
 
@@ -169,7 +169,7 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternal(): void
@@ -193,14 +193,14 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
                 function (Entity $document) {
                     $document->setId(111);
 
-                    $this->assertEquals('ABCDEF', $document->getIdentifier());
+                    $this->assertSame('ABCDEF', $document->getIdentifier());
                     $this->assertNull($document->getIsExternal());
-                    $this->assertEquals('foo.pdf', $document->getFilename());
-                    $this->assertEquals(1024, $document->getSize());
+                    $this->assertSame('foo.pdf', $document->getFilename());
+                    $this->assertSame(1024, $document->getSize());
                     $this->assertSame($this->categoryReferences[1], $document->getCategory());
                     $this->assertSame($this->subCategoryReferences[2], $document->getSubCategory());
                     $this->assertNull($document->getLicence());
-                    $this->assertEquals(0, $document->getIsPostSubmissionUpload());
+                    $this->assertSame(0, $document->getIsPostSubmissionUpload());
                 }
             );
 
@@ -218,7 +218,7 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIsExternalSet(): void
@@ -242,10 +242,10 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
                 function (Entity $document) {
                     $document->setId(111);
 
-                    $this->assertEquals('ABCDEF', $document->getIdentifier());
+                    $this->assertSame('ABCDEF', $document->getIdentifier());
                     $this->assertTrue($document->getIsExternal());
-                    $this->assertEquals('foo.pdf', $document->getFilename());
-                    $this->assertEquals(1024, $document->getSize());
+                    $this->assertSame('foo.pdf', $document->getFilename());
+                    $this->assertSame(1024, $document->getSize());
                     $this->assertSame($this->categoryReferences[1], $document->getCategory());
                     $this->assertSame($this->subCategoryReferences[2], $document->getSubCategory());
                     $this->assertNull($document->getLicence());
@@ -266,6 +266,6 @@ final class CreateDocumentSpecificTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

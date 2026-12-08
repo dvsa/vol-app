@@ -76,7 +76,7 @@ final class ConditionsUndertakingsTest extends QueryHandlerTestCase
             ->with('CONDITION')->once()
             ->andReturn($conditionType);
 
-        $this->assertEquals(['id' => 111, 'conditionUndertakings' => ['foo', 'bar']], $this->sut->handleQuery($query));
+        $this->assertSame(['id' => 111, 'conditionUndertakings' => ['foo', 'bar']], $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryKeepsOnlyConditionsOfTheRequestedTypeHoldingIntZeroWhenTheConditionListIsLoaded(): void

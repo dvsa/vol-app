@@ -100,8 +100,8 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['financialStandingRate' => $id], $response->getIds());
-        $this->assertEquals(['Financial Standing Rate updated'], $response->getMessages());
+        $this->assertSame(['financialStandingRate' => $id], $response->getIds());
+        $this->assertSame(['Financial Standing Rate updated'], $response->getMessages());
     }
 
     public static function dpHandleCommand(): \Iterator

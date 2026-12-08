@@ -59,10 +59,10 @@ final class PeopleTest extends QueryHandlerTestCase
         $response = $this->sut->handleQuery($query);
         $responseArray = $response->serialize();
 
-        $this->assertEquals(432, $responseArray['id']);
+        $this->assertSame(432, $responseArray['id']);
         $this->assertFalse($responseArray['hasInforceLicences']);
         $this->assertArrayHasKey('people', $responseArray);
         $this->assertCount(1, $responseArray['people']);
-        $this->assertEquals(['OP'], $responseArray['people'][0]);
+        $this->assertSame(['OP'], $responseArray['people'][0]);
     }
 }

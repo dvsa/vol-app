@@ -42,7 +42,7 @@ final class ApplicationPathEntityTest extends EntityTester
             ->with($questionId)
             ->andReturn($applicationStep);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $applicationPath->getAnswerValueByQuestionId($questionId, $qaEntity)
         );

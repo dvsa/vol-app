@@ -66,7 +66,7 @@ final class EbsrDocumentStatusTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($statusLabel, $this->sut->format($data, []));
+        $this->assertSame($statusLabel, $this->sut->format($data, []));
     }
 
     /**

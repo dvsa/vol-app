@@ -22,6 +22,6 @@ final class TaskCategoryTest extends AbstractListDataServiceTestCase
 
     public function testFetchListData(): void
     {
-        $this->assertEquals(TaskCategory::TYPE_IS_TASK, $this->sut->getCategoryType());
+        $this->assertSame(TaskCategory::TYPE_IS_TASK, $this->sut->getCategoryType());
     }
 }

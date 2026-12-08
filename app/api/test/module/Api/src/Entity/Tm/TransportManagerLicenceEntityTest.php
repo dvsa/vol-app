@@ -51,16 +51,16 @@ final class TransportManagerLicenceEntityTest extends EntityTester
             'ai',
             1
         );
-        $this->assertEquals('tmt', $this->sut->getTmType());
-        $this->assertEquals(1, $this->sut->getHoursMon());
-        $this->assertEquals(2, $this->sut->getHoursTue());
-        $this->assertEquals(3, $this->sut->getHoursWed());
-        $this->assertEquals(4, $this->sut->getHoursThu());
-        $this->assertEquals(5, $this->sut->getHoursFri());
-        $this->assertEquals(6, $this->sut->getHoursSat());
-        $this->assertEquals(7, $this->sut->getHoursSun());
-        $this->assertEquals('ai', $this->sut->getAdditionalInformation());
-        $this->assertEquals(1, $this->sut->getIsOwner());
+        $this->assertSame('tmt', $this->sut->getTmType());
+        $this->assertSame(1, $this->sut->getHoursMon());
+        $this->assertSame(2, $this->sut->getHoursTue());
+        $this->assertSame(3, $this->sut->getHoursWed());
+        $this->assertSame(4, $this->sut->getHoursThu());
+        $this->assertSame(5, $this->sut->getHoursFri());
+        $this->assertSame(6, $this->sut->getHoursSat());
+        $this->assertSame(7, $this->sut->getHoursSun());
+        $this->assertSame('ai', $this->sut->getAdditionalInformation());
+        $this->assertSame(1, $this->sut->getIsOwner());
     }
 
     public function testUpdateTransportManagerLicenceInvalid(): void
@@ -79,7 +79,7 @@ final class TransportManagerLicenceEntityTest extends EntityTester
                 1
             );
         } catch (ValidationException $e) {
-            $this->assertEquals($e->getMessages(), [
+            $this->assertSame($e->getMessages(), [
                 [
                     'hoursMon' => [Entity::ERROR_MON => 'Mon must be between 0 and 24, inclusively'],
                 ],
@@ -119,7 +119,7 @@ final class TransportManagerLicenceEntityTest extends EntityTester
             'ai',
             1
         );
-        $this->assertEquals(28, $this->sut->getTotalWeeklyHours());
+        $this->assertSame(28, $this->sut->getTotalWeeklyHours());
     }
 
     public function testGetRelatedOrganisation(): void
@@ -128,6 +128,6 @@ final class TransportManagerLicenceEntityTest extends EntityTester
 
         $this->mockLic->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($mockOrg);
 
-        $this->assertEquals($mockOrg, $this->sut->getRelatedOrganisation());
+        $this->assertSame($mockOrg, $this->sut->getRelatedOrganisation());
     }
 }

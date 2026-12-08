@@ -38,6 +38,6 @@ final class PageIdTest extends MockeryTestCase
 
         $sm = m::mock(ContainerInterface::class);
 
-        $this->assertEquals('pg:foo/bar:someaction', $this->sut->__invoke());
+        $this->assertSame('pg:foo/bar:someaction', $this->sut->__invoke());
     }
 }

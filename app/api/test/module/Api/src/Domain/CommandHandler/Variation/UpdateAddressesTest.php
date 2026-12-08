@@ -131,7 +131,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
             'flags' => ['isDirty' => true, 'hasChanged' => true]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertTrue($result->getFlag('hasChanged'));
     }

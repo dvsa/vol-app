@@ -74,9 +74,9 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
         $this->assertSame(['person' => 1], $response->getIds());
         $this->assertSame(['Person updated'], $response->getMessages());
         $this->assertEquals(new \DateTime('2015-01-01'), $person->getBirthDate());
-        $this->assertEquals('bp', $person->getBirthPlace());
-        $this->assertEquals('fn', $person->getForename());
-        $this->assertEquals('ln', $person->getFamilyName());
-        $this->assertEquals('title', $person->getTitle()->getId());
+        $this->assertSame('bp', $person->getBirthPlace());
+        $this->assertSame('fn', $person->getForename());
+        $this->assertSame('ln', $person->getFamilyName());
+        $this->assertSame('title', $person->getTitle()->getId());
     }
 }

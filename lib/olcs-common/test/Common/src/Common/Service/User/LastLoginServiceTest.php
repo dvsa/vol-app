@@ -40,7 +40,7 @@ final class LastLoginServiceTest extends MockeryTestCase
             ->with(
                 m::on(function ($command) {
                     $this->assertInstanceOf(UpdateUserLastLoginAt::class, $command);
-                    $this->assertEquals(self::TOKEN, $command->getSecureToken());
+                    $this->assertSame(self::TOKEN, $command->getSecureToken());
                     return true;
                 })
             )

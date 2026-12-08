@@ -16,8 +16,8 @@ final class SelfserveApplicationsSummaryTest extends \PHPUnit\Framework\TestCase
               'organisation' => 17,
             ]
         );
-        $this->assertEquals(17, $sut->getOrganisation());
-        $this->assertEquals(
+        $this->assertSame(17, $sut->getOrganisation());
+        $this->assertSame(
             [
                 'organisation' => 17,
             ],

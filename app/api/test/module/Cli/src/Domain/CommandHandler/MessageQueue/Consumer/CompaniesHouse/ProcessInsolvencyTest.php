@@ -69,7 +69,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             '3 insolvency practitioners added for company 1234'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     #[DataProvider('addressData')]
@@ -111,7 +111,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             '3 insolvency practitioners added for company 1234'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     #[DataProvider('emailTestsDataProvider')]
@@ -152,7 +152,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             '3 insolvency practitioners added for company 1234'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testHandleCommandSendsEmailsWithNoRegisteredUsers(): void
@@ -192,7 +192,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             '3 insolvency practitioners added for company 1234'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testHandleCommandSendsEmailsWithNoCorrespondenceEmail(): void
@@ -233,7 +233,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             'Unable to send emails: No email addresses found'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testHandleCommandNoMessages(): void
@@ -261,7 +261,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             AbstractConsumer::NOTHING_TO_PROCESS_MESSAGE
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testEachLicencePrintsAndAttachesOnlyItsOwnLetters(): void

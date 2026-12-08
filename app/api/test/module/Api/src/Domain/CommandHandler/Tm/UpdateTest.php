@@ -191,11 +191,11 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals($res['id']['transportManager'], $id);
-        $this->assertEquals($res['id']['homeAddress'], $data['homeAddressId']);
-        $this->assertEquals(10, $res['id']['workAddress']);
-        $this->assertEquals($res['id']['homeContactDetails'], $data['homeCdId']);
-        $this->assertEquals($res['id']['person'], $data['personId']);
+        $this->assertSame($res['id']['transportManager'], $id);
+        $this->assertSame($res['id']['homeAddress'], $data['homeAddressId']);
+        $this->assertSame(10, $res['id']['workAddress']);
+        $this->assertSame($res['id']['homeContactDetails'], $data['homeCdId']);
+        $this->assertSame($res['id']['person'], $data['personId']);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandIsCallable')]

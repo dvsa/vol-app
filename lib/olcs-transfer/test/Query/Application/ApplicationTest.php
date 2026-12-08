@@ -15,7 +15,7 @@ final class ApplicationTest extends \PHPUnit\Framework\TestCase
     {
         $command = Application::create(['id' => 111, 'foo' => 'bar', 'validateAppCompletion' => true]);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
         $this->assertTrue($command->getValidateAppCompletion());
     }
 }

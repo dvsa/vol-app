@@ -21,8 +21,8 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends \PHPUnit\Framewor
 
         $command = CreateUnlicensedOperatorLicenceVehicle::create($data);
 
-        $this->assertEquals(69, $command->getOrganisation());
-        $this->assertEquals('ABC123', $command->getVrm());
-        $this->assertEquals(895, $command->getPlatedWeight());
+        $this->assertSame(69, $command->getOrganisation());
+        $this->assertSame('ABC123', $command->getVrm());
+        $this->assertSame(895, $command->getPlatedWeight());
     }
 }

@@ -60,6 +60,6 @@ final class DeclarationUndertakingsTest extends QueryHandlerTestCase
             'undertakings' => 'markup'
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 }
