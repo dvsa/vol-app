@@ -120,7 +120,7 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
 
         $eventHistoryType = new EventHistoryType();
         $this->repoMap['EventHistoryType']
-            ->expects('fetchOneByEventCode')
+            ->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with(EventHistoryType::EVENT_CODE_SURRENDER_UNDER_CONSIDERATION)
             ->andReturn($eventHistoryType);
 

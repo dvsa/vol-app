@@ -16,6 +16,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Licence\AbstractContinuationDetail;
 
 /**
  * Continuation Get test
@@ -42,7 +43,7 @@ final class GetTest extends QueryHandlerTestCase
         ];
         $data = array_merge($defaultData, $data);
 
-        $continuationDetail = m::mock(BundleSerializableInterface::class);
+        $continuationDetail = m::mock(AbstractContinuationDetail::class);
         $continuationDetail
             ->shouldReceive('getLicence')->withNoArgs()
             ->times(1)

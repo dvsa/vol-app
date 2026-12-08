@@ -15,6 +15,9 @@ use Olcs\Controller\Entity\ViewController;
 use OlcsTest\TestHelpers\ControllerPluginManagerHelper;
 use Laminas\View\Model\ViewModel;
 use LmcRbacMvc\Mvc\Controller\Plugin\IsGranted;
+use Common\Controller\Plugin\HandleQuery;
+use Common\Service\Cqrs\Response;
+use Dvsa\Olcs\Transfer\Query\Search\Licence as SearchLicence;
 
 /**
  * Entity View Controller Test
@@ -37,7 +40,7 @@ final class ViewControllerTest extends MockeryTestCase
         //  mock plugins
         $this->mockPluginManager = new ControllerPluginManagerHelper()->getMockPluginManager(
             [
-                'handleQuery' => 'handleQuery',
+                'handleQuery' => HandleQuery::class,
                 'url' => 'Url',
                 'params' => 'Params',
             ]
@@ -96,11 +99,15 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         //  mock plugins
+        $response = m::mock(Response::class);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isServerError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($mockResult);
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->expects('isClientError')->withNoArgs()->andReturn(false);
-        $mockQueryHandler->expects('isServerError')->withNoArgs()->andReturn(false);
-        $mockQueryHandler->expects('isOk')->withNoArgs()->andReturn(true);
-        $mockQueryHandler->expects('getResult')->withNoArgs()->andReturn($mockResult);
+        $mockQueryHandler->expects('__invoke')
+            ->with(m::on(fn (SearchLicence $query): bool => $query->getId() === $entityId))
+            ->andReturn($response);
 
         $mockParams = $this->mockPluginManager->get('params');
         $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
@@ -194,11 +201,15 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         //  mock plugins
+        $response = m::mock(Response::class);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isServerError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($mockResult);
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->expects('isClientError')->withNoArgs()->andReturn(false);
-        $mockQueryHandler->expects('isServerError')->withNoArgs()->andReturn(false);
-        $mockQueryHandler->expects('isOk')->withNoArgs()->andReturn(true);
-        $mockQueryHandler->expects('getResult')->withNoArgs()->andReturn($mockResult);
+        $mockQueryHandler->expects('__invoke')
+            ->with(m::on(fn (SearchLicence $query): bool => $query->getId() === $entityId))
+            ->andReturn($response);
 
         $mockParams = $this->mockPluginManager->get('params');
         $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
@@ -274,11 +285,15 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         //  mock plugins
+        $response = m::mock(Response::class);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isServerError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($mockResult);
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->expects('isClientError')->withNoArgs()->andReturn(false);
-        $mockQueryHandler->expects('isServerError')->withNoArgs()->andReturn(false);
-        $mockQueryHandler->expects('isOk')->withNoArgs()->andReturn(true);
-        $mockQueryHandler->expects('getResult')->withNoArgs()->andReturn($mockResult);
+        $mockQueryHandler->expects('__invoke')
+            ->with(m::on(fn (SearchLicence $query): bool => $query->getId() === $entityId))
+            ->andReturn($response);
 
         $mockParams = $this->mockPluginManager->get('params');
         $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
@@ -390,11 +405,15 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         //  mock plugins
+        $response = m::mock(Response::class);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isServerError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($mockResult);
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->expects('isClientError')->withNoArgs()->andReturn(false);
-        $mockQueryHandler->expects('isServerError')->withNoArgs()->andReturn(false);
-        $mockQueryHandler->expects('isOk')->withNoArgs()->andReturn(true);
-        $mockQueryHandler->expects('getResult')->withNoArgs()->andReturn($mockResult);
+        $mockQueryHandler->expects('__invoke')
+            ->with(m::on(fn (SearchLicence $query): bool => $query->getId() === $entityId))
+            ->andReturn($response);
 
         $mockParams = $this->mockPluginManager->get('params');
         $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);

@@ -7,6 +7,7 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\ApplicationGoodsVehicles;
+use Common\FormService\Form\Lva\Application;
 
 final class ApplicationGoodsVehiclesTest extends MockeryTestCase
 {
@@ -53,7 +54,7 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
             ->andReturn($mockTableElement);
 
         // <<--- START SUT::alterForm
-        $mockApplication = m::mock('\Common\FormService\FormServiceInterface');
+        $mockApplication = m::mock(Application::class);
         $this->formService->setService('lva-application', $mockApplication);
 
         $mockApplication->expects('alterForm')

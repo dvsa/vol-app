@@ -15,6 +15,7 @@ use Olcs\FormService\Form\Lva\Addresses\LicenceAddresses;
 use Laminas\Form\Form;
 use Laminas\InputFilter\Input;
 use Laminas\InputFilter\InputFilter;
+use Laminas\Form\FieldsetInterface;
 
 final class LicenceAddressesTest extends MockeryTestCase
 {
@@ -36,7 +37,7 @@ final class LicenceAddressesTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCaptureToggle')]
     public function testGetForm(bool $captureOn): void
     {
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(

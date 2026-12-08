@@ -43,7 +43,7 @@ final class ApplicationCountryRemoverTest extends MockeryTestCase
         $irhpApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationId);
-        $irhpApplication->expects('getCountrys')
+        $irhpApplication->shouldAllowMockingMethod('getCountrys')->expects('getCountrys')
             ->withNoArgs()
             ->andReturn(new ArrayCollection([$country1, $country2, $country3]));
 

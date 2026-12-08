@@ -8,6 +8,7 @@ use Common\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\BusinessDetails\LicenceBusinessDetails;
+use Common\FormService\Form\Lva\Licence;
 
 /**
  * Licence Business Details Test
@@ -40,7 +41,7 @@ final class LicenceBusinessDetailsTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockLva = m::mock('\Common\FormService\FormServiceInterface');
+        $mockLva = m::mock(Licence::class);
 
         $this->fsl->setService('lva-licence', $mockLva);
 

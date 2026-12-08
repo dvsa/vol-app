@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaContext;
 use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\Answer;
 
 /**
  * GenericAnswerWriterTest
@@ -67,7 +68,7 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->andReturn($this->question);
 
         $this->qaEntity = m::mock(QaEntityInterface::class);
-        $this->qaEntity->shouldReceive('addAnswers')
+        $this->qaEntity->shouldAllowMockingMethod('addAnswers')->shouldReceive('addAnswers')
             ->with($this->answer)
             ->once()
             ->andReturnNull();

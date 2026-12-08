@@ -48,7 +48,7 @@ final class FileProcessorTest extends TestCase
         $mockFileSystem->expects('createTmpDir')->with($tmpDir . $extraPath, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setTarget')->with($extractDir)->andReturnNull();
+        $mockFilter->shouldAllowMockingMethod('setTarget')->expects('setTarget')->with($extractDir)->andReturnNull();
         $mockFilter->expects('filter')->with($tmpEbsrFile)->andReturnNull();
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
@@ -89,7 +89,7 @@ final class FileProcessorTest extends TestCase
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setTarget')->with($extractDir)->andReturnNull();
+        $mockFilter->shouldAllowMockingMethod('setTarget')->expects('setTarget')->with($extractDir)->andReturnNull();
         $mockFilter->expects('filter')->with($tmpEbsrFile)->andReturnNull();
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
@@ -122,7 +122,7 @@ final class FileProcessorTest extends TestCase
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setTarget')->with($extractDir)->andReturnNull();
+        $mockFilter->shouldAllowMockingMethod('setTarget')->expects('setTarget')->with($extractDir)->andReturnNull();
         $mockFilter->expects('filter')->with($tmpEbsrFile)->andReturnNull();
 
         $sut = new FileProcessor($mockFileUploader, $mockFileSystem, $mockFilter, $tmpDir);
@@ -156,7 +156,7 @@ final class FileProcessorTest extends TestCase
         $mockFileSystem->expects('createTmpDir')->with($tmpDir, 'zip')->andReturn($extractDir);
 
         $mockFilter = m::mock(Decompress::class);
-        $mockFilter->expects('setTarget')->with($extractDir)->andReturnNull();
+        $mockFilter->shouldAllowMockingMethod('setTarget')->expects('setTarget')->with($extractDir)->andReturnNull();
         $mockFilter->expects('filter')
             ->with($tmpEbsrFile)
             ->andThrow(LaminasFilterRuntimeException::class, $exceptionMessage);

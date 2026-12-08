@@ -82,7 +82,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockAuthAdapter = m::mock(ValidatableAdapterInterface::class)
-            ->shouldReceive('registerIfNotPresent')->with('login_id', 'GENERATED_PASSWORD', 'test1@test.me')
+            ->shouldAllowMockingMethod('registerIfNotPresent')->shouldReceive('registerIfNotPresent')->with('login_id', 'GENERATED_PASSWORD', 'test1@test.me')
             ->andReturnNull()
             ->getMock();
 
@@ -167,7 +167,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn($this->getMockIdentity());
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldReceive('changeAttribute')
+            ->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
             ->once()
             ->andReturnNull();
@@ -455,7 +455,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
 
         $eventHistoryType = m::mock(EventHistoryTypeEntity::class)->makePartial();
         $this->repoMap['EventHistoryType']
-            ->shouldReceive('fetchOneByEventCode')
+            ->shouldAllowMockingMethod('fetchOneByEventCode')->shouldReceive('fetchOneByEventCode')
             ->once()
             ->with(EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
             ->andReturn($eventHistoryType);
@@ -475,7 +475,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             );
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnNull();
+            ->shouldAllowMockingMethod('resetPassword')->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnNull();
 
         $this->expectedUserCacheClear([$userId]);
         $result = $this->sut->handleCommand($command);
@@ -540,13 +540,13 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn($loggedInUser);
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldReceive('changeAttribute')
+            ->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
             ->once()
             ->andReturnNull();
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnNull();
+            ->shouldAllowMockingMethod('resetPassword')->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnNull();
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
@@ -630,7 +630,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
 
         $eventHistoryType = m::mock(EventHistoryTypeEntity::class)->makePartial();
         $this->repoMap['EventHistoryType']
-            ->shouldReceive('fetchOneByEventCode')
+            ->shouldAllowMockingMethod('fetchOneByEventCode')->shouldReceive('fetchOneByEventCode')
             ->once()
             ->with(EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
             ->andReturn($eventHistoryType);
@@ -1071,7 +1071,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn($this->getMockIdentity());
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldReceive('disableUser')
+            ->shouldAllowMockingMethod('disableUser')->shouldReceive('disableUser')
             ->with('login_id')
             ->once()
             ->andReturnNull();

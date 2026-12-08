@@ -6,11 +6,11 @@ namespace CommonTest\Common\Controller\Lva\Adapters;
 
 use Common\Form\Form;
 use Psr\Container\ContainerInterface;
-use Laminas\Form\ElementInterface;
 use Laminas\Mvc\Controller\AbstractController;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Controller\Lva\Adapters\LicenceLvaAdapter;
+use Laminas\Form\FieldsetInterface;
 
 final class LicenceLvaAdapterTest extends MockeryTestCase
 {
@@ -34,7 +34,7 @@ final class LicenceLvaAdapterTest extends MockeryTestCase
         $mockForm->expects('get')
             ->with('form-actions')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->expects('remove')
                 ->with('saveAndContinue')
                 ->andReturnNull()

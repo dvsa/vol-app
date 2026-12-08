@@ -70,7 +70,7 @@ final class ConditionUndertakingTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getCase')->withNoArgs()->andReturn(1);
+        $query->shouldAllowMockingMethod('getCase')->expects('getCase')->withNoArgs()->andReturn(1);
 
         $this->sut->applyListFilters($qb, $query);
 

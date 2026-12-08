@@ -19,6 +19,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Transfer\Query\Application\Safety as Qry;
 use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Safety Test
@@ -49,7 +50,7 @@ final class SafetyTest extends QueryHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('trailersProvider')]
     public function testHandleQuery(mixed $canHaveTrailer): void
     {
-        $application = m::mock(BundleSerializableInterface::class);
+        $application = m::mock(Application::class);
 
         $application->expects('canHaveTrailer')
             ->withNoArgs()

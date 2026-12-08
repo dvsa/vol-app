@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Service\Qa\Strategy\FormControlStrategyInterface;
 
 /**
  * ApplicationAnswersClearerTest

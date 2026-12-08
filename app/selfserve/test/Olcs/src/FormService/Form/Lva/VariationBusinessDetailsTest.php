@@ -50,7 +50,7 @@ final class VariationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-lock-business_details', $mockLockBusinessDetailsFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();
@@ -65,7 +65,7 @@ final class VariationBusinessDetailsTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
-        $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
+        $mockLockBusinessDetailsFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();

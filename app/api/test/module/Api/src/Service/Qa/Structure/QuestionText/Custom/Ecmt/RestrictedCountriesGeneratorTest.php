@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableText;
 
 /**
  * RestrictedCountriesGeneratorTest

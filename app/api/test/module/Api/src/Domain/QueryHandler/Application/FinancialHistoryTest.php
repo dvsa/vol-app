@@ -18,6 +18,7 @@ use Mockery as m;
 use Dvsa\Olcs\Api\Entity\System\Category;
 use Dvsa\Olcs\Api\Entity\System\SubCategory;
 use Doctrine\ORM\Query;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Financial History Test
@@ -44,7 +45,7 @@ final class FinancialHistoryTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockApplication = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class)
+        $mockApplication = m::mock(Application::class)
             ->shouldReceive('getApplicationDocuments')
             ->with('category', 'subCategory')
             ->andReturn([$mockFinancialDocument])

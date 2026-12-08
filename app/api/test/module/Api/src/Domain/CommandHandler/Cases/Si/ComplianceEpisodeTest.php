@@ -616,19 +616,19 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
             ->andReturn($licence);
 
         $this->mockedSmServices['SeriousInfringementInput']
-            ->expects('setValue')
+            ->shouldAllowMockingMethod('setValue')->expects('setValue')
             ->with($si)
             ->andReturnSelf();
 
         $this->mockedSmServices['SeriousInfringementInput']
-            ->expects('isValid')
+            ->shouldAllowMockingMethod('isValid')->expects('isValid')
             ->with([])
             ->andReturn(false);
 
         $inputFilterErrors = ['message 1', 'message2'];
 
         $this->mockedSmServices['SeriousInfringementInput']
-            ->expects('getMessages')->withNoArgs()
+            ->shouldAllowMockingMethod('getMessages')->expects('getMessages')->withNoArgs()
             ->andReturn($inputFilterErrors);
 
         $this->handleErrors();
@@ -652,19 +652,19 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $this->fetchDocumentAndXml($command, $xmlString, $documentId);
 
         $this->mockedSmServices['ComplianceXmlStructure']
-            ->expects('setValue')
+            ->shouldAllowMockingMethod('setValue')->expects('setValue')
             ->with($xmlString)
             ->andReturnSelf();
 
         $this->mockedSmServices['ComplianceXmlStructure']
-            ->expects('isValid')
+            ->shouldAllowMockingMethod('isValid')->expects('isValid')
             ->with([])
             ->andReturn(false);
 
         $inputFilterErrors = ['message 1', 'message2'];
 
         $this->mockedSmServices['ComplianceXmlStructure']
-            ->expects('getMessages')->withNoArgs()
+            ->shouldAllowMockingMethod('getMessages')->expects('getMessages')->withNoArgs()
             ->andReturn($inputFilterErrors);
 
         $this->handleErrors();
@@ -695,19 +695,19 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
         $this->mapXmlFile($xmlData, $xmlDomDocument);
 
         $this->mockedSmServices['ComplianceEpisodeInput']
-            ->expects('setValue')
+            ->shouldAllowMockingMethod('setValue')->expects('setValue')
             ->with($xmlData)
             ->andReturnSelf();
 
         $this->mockedSmServices['ComplianceEpisodeInput']
-            ->expects('isValid')
+            ->shouldAllowMockingMethod('isValid')->expects('isValid')
             ->with([])
             ->andReturn(false);
 
         $inputFilterErrors = ['message 1', 'message2'];
 
         $this->mockedSmServices['ComplianceEpisodeInput']
-            ->expects('getMessages')->withNoArgs()
+            ->shouldAllowMockingMethod('getMessages')->expects('getMessages')->withNoArgs()
             ->andReturn($inputFilterErrors);
 
         $this->handleErrors();
@@ -791,17 +791,17 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
     private function validXml(mixed $xmlString, mixed $xmlDomDocument): void
     {
         $this->mockedSmServices['ComplianceXmlStructure']
-            ->expects('setValue')
+            ->shouldAllowMockingMethod('setValue')->expects('setValue')
             ->with($xmlString)
             ->andReturnSelf();
 
         $this->mockedSmServices['ComplianceXmlStructure']
-            ->expects('isValid')
+            ->shouldAllowMockingMethod('isValid')->expects('isValid')
             ->with([])
             ->andReturn(true);
 
         $this->mockedSmServices['ComplianceXmlStructure']
-            ->expects('getValue')->withNoArgs()
+            ->shouldAllowMockingMethod('getValue')->expects('getValue')->withNoArgs()
             ->andReturn($xmlDomDocument);
     }
 
@@ -814,17 +814,17 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
     private function validComplianceEpisodeInput(mixed $erruData, mixed $xmlData): void
     {
         $this->mockedSmServices['ComplianceEpisodeInput']
-            ->expects('setValue')
+            ->shouldAllowMockingMethod('setValue')->expects('setValue')
             ->with($xmlData)
             ->andReturnSelf();
 
         $this->mockedSmServices['ComplianceEpisodeInput']
-            ->expects('isValid')
+            ->shouldAllowMockingMethod('isValid')->expects('isValid')
             ->with([])
             ->andReturn(true);
 
         $this->mockedSmServices['ComplianceEpisodeInput']
-            ->expects('getValue')->withNoArgs()
+            ->shouldAllowMockingMethod('getValue')->expects('getValue')->withNoArgs()
             ->andReturn($erruData);
     }
 
@@ -835,17 +835,17 @@ final class ComplianceEpisodeTest extends AbstractCommandHandlerTestCase
     private function validSiInput(mixed $si, mixed $filteredSi): void
     {
         $this->mockedSmServices['SeriousInfringementInput']
-            ->expects('setValue')
+            ->shouldAllowMockingMethod('setValue')->expects('setValue')
             ->with($si)
             ->andReturnSelf();
 
         $this->mockedSmServices['SeriousInfringementInput']
-            ->expects('isValid')
+            ->shouldAllowMockingMethod('isValid')->expects('isValid')
             ->with([])
             ->andReturn(true);
 
         $this->mockedSmServices['SeriousInfringementInput']
-            ->expects('getValue')->withNoArgs()
+            ->shouldAllowMockingMethod('getValue')->expects('getValue')->withNoArgs()
             ->andReturn($filteredSi);
     }
 

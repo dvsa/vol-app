@@ -26,9 +26,9 @@ use Dvsa\Olcs\Transfer\Command\Licence\ProposeToRevoke as ProposeToRevokeCmd;
 use Dvsa\Olcs\Api\Entity\User\Team;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
-use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
 {
@@ -51,7 +51,7 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $mockUser->expects('getId')->withNoArgs()->andReturn(291);
         $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam)->getMock();
 
-        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')
+        $mockIdentity = m::mock(Identity::class)->expects('getUser')
             ->withNoArgs()->andReturn($mockUser)->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->withNoArgs()
@@ -156,7 +156,7 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $mockUser->expects('getId')->withNoArgs()->andReturn(291);
         $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam)->getMock();
 
-        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')
+        $mockIdentity = m::mock(Identity::class)->expects('getUser')
             ->withNoArgs()->andReturn($mockUser)->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->withNoArgs()
@@ -278,7 +278,7 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $mockUser->expects('getId')->withNoArgs()->andReturn(291);
         $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam)->getMock();
 
-        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')
+        $mockIdentity = m::mock(Identity::class)->expects('getUser')
             ->withNoArgs()->andReturn($mockUser)->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->withNoArgs()
@@ -378,7 +378,7 @@ final class ProposeToRevokeTest extends AbstractCommandHandlerTestCase
         $mockUser->expects('getId')->withNoArgs()->andReturn(291);
         $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam)->getMock();
 
-        $mockIdentity = m::mock(IdentityInterface::class)->expects('getUser')
+        $mockIdentity = m::mock(Identity::class)->expects('getUser')
             ->withNoArgs()->andReturn($mockUser)->getMock();
 
         $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')->withNoArgs()

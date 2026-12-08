@@ -11,10 +11,10 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication as IrhpApplicationEntity;
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath as ApplicationPathEntity;
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep as ApplicationStepEntity;
 use Dvsa\Olcs\Api\Service\Qa\Element\FormFragment;
-use Dvsa\Olcs\Api\Service\Qa\Element\FormFragmentGenerator;
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\ApplicationPath as ApplicationPathQry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FormFragmentGenerator;
 
 final class ApplicationPathTest extends QueryHandlerTestCase
 {
@@ -25,7 +25,7 @@ final class ApplicationPathTest extends QueryHandlerTestCase
         $this->mockRepo('IrhpApplication', IrhpApplicationRepo::class);
 
         $this->mockedSmServices = [
-            'QaFormFragmentGenerator' => m::mock(SelfservePageGenerator::class),
+            'QaFormFragmentGenerator' => m::mock(FormFragmentGenerator::class),
         ];
 
         parent::setUp();
@@ -65,7 +65,7 @@ final class ApplicationPathTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($irhpApplicationEntity);
 
-        $formFragment = m::mock(FormFragment::class);
+        $formFragment = m::mock(\Dvsa\Olcs\Api\Service\Qa\Structure\FormFragment::class);
         $formFragmentRepresentation = ['formFragmentRepresentation'];
         $formFragment->expects('getRepresentation')->withNoArgs()
             ->andReturn($formFragmentRepresentation);

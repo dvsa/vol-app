@@ -60,7 +60,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
         $rowsInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
         $tableElement = m::mock(Table::class);
-        $tableElement->expects('get')->with('rows')->andReturn($rowsInput);
+        $tableElement->shouldAllowMockingMethod('get')->expects('get')->with('rows')->andReturn($rowsInput);
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->expects('get')->with('table')->andReturn($tableElement);

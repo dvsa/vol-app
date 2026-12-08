@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Domain\Validation;
 
 use Dvsa\Olcs\Api\Domain\Repository\RepositoryInterface;
-use Dvsa\Olcs\Api\Domain\Validation\Validators\ValidatorInterface;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Mockery as m;
@@ -20,6 +19,7 @@ use Laminas\ServiceManager\ServiceManager;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Domain\ValidatorManager;
 use Mockery\MockInterface;
+use Dvsa\Olcs\Api\Domain\Validation\Validators\AbstractDoesOwnEntity;
 
 /**
  * Validation Helper Test Case Trait
@@ -88,7 +88,7 @@ trait ValidationHelperTestCaseTrait
     public function setIsValid(mixed $validator, mixed $arguments, bool $isValid = true): void
     {
         if ($this->validatorManager->has($validator) === false) {
-            $mockValidator = m::mock(ValidatorInterface::class);
+            $mockValidator = m::mock(AbstractDoesOwnEntity::class);
             $this->validatorManager->setService($validator, $mockValidator);
         } else {
             $mockValidator = $this->validatorManager->get($validator);

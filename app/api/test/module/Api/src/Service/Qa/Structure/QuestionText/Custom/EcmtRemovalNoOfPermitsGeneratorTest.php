@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionText;
 use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableTextParameter;
 
 /**
  * EcmtRemovalNoOfPermitsGeneratorTest

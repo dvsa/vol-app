@@ -116,7 +116,7 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         // Expectations
         $get = m::mock(ElementInterface::class);
         $mockForm->expects('get')->with('data')->andReturn($get);
-        $get->expects('get')
+        $get->shouldAllowMockingMethod('get')->expects('get')
             ->with('name')
             ->andReturn($mockName);
 
@@ -154,7 +154,7 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         // Expectations
         $get = m::mock(ElementInterface::class);
         $mockForm->expects('get')->with('data')->andReturn($get);
-        $get->expects('get')
+        $get->shouldAllowMockingMethod('get')->expects('get')
             ->with('name')
             ->andReturn($mockName);
 

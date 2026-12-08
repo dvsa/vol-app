@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Service\Template\TwigRenderer;
 use Dvsa\Olcs\Transfer\Command\Template\UpdateTemplateSource as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Template\Template;
 
 /**
  * Validator behaviour specifically for `format='md'` rows — the Markdown-Twig path for

@@ -89,12 +89,12 @@ final class EmailTest extends AbstractCommandHandlerTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getDocumentIdentifier')
+        $command->shouldAllowMockingMethod('getDocumentIdentifier')->shouldReceive('getDocumentIdentifier')
             ->once()
             ->withNoArgs()
             ->andReturn($documentIdentifier);
 
-        $command->shouldReceive('getTemplateName')
+        $command->shouldAllowMockingMethod('getTemplateName')->shouldReceive('getTemplateName')
             ->once()
             ->withNoArgs()
             ->andReturn('template-name');

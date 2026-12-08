@@ -33,6 +33,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\User\CreateUser as Sut;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * Create User Test
@@ -49,7 +50,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
         $mockedPasswordService = m::mock(PasswordService::class);
         $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('abcdef123456');
 
-        $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockedAdapter = m::mock(CognitoAdapter::class);
 
         $this->sut = new Sut($mockedPasswordService, $this->mockedAdapter);
         $this->mockRepo('User', User::class);

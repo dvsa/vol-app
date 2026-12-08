@@ -93,7 +93,7 @@ final class EventHistoryTest extends RepositoryTestCase
             'getIrhpApplication' => 7,
             ] as $getter => $value
         ) {
-            $query->shouldReceive($getter)->withNoArgs()->twice()->andReturn($value);
+            $query->shouldAllowMockingMethod($getter)->shouldReceive($getter)->withNoArgs()->twice()->andReturn($value);
         }
 
         $this->sut->applyListFilters($qb, $query);

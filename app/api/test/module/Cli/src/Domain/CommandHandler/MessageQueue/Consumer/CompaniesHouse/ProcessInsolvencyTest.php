@@ -93,7 +93,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             )->getMock();
 
         $this->repoMap['Team']
-            ->expects('fetchOneByName')
+            ->shouldAllowMockingMethod('fetchOneByName')->expects('fetchOneByName')
             ->with($team)
             ->andReturn(
                 m::mock(TeamEntity::class)
@@ -135,7 +135,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             )->getMock();
 
         $this->repoMap['Team']
-            ->expects('fetchOneByName')
+            ->shouldAllowMockingMethod('fetchOneByName')->expects('fetchOneByName')
             ->andReturn(
                 m::mock(TeamEntity::class)
                     ->expects('getId')->withNoArgs()
@@ -175,7 +175,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             )->getMock();
 
         $this->repoMap['Team']
-            ->expects('fetchOneByName')->with(ProcessInsolvency::NI_TEAMLEADER_TASK)
+            ->shouldAllowMockingMethod('fetchOneByName')->expects('fetchOneByName')->with(ProcessInsolvency::NI_TEAMLEADER_TASK)
             ->andReturn(
                 m::mock(TeamEntity::class)
                     ->expects('getId')->withNoArgs()
@@ -215,7 +215,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
             )->getMock();
 
         $this->repoMap['Team']
-            ->expects('fetchOneByName')->with(ProcessInsolvency::NI_TEAMLEADER_TASK)
+            ->shouldAllowMockingMethod('fetchOneByName')->expects('fetchOneByName')->with(ProcessInsolvency::NI_TEAMLEADER_TASK)
             ->andReturn(
                 m::mock(TeamEntity::class)
                     ->expects('getId')->withNoArgs()
@@ -284,8 +284,8 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
 
         $team = m::mock(TeamEntity::class);
         $team->shouldReceive('getId')->withNoArgs()->twice()->andReturn(1);
-        $this->repoMap['Team']->expects('fetchOneByName')->with(ProcessInsolvency::GB_TEAMLEADER_TASK)->andReturn($team);
-        $this->repoMap['Team']->expects('fetchOneByName')->with(ProcessInsolvency::NI_TEAMLEADER_TASK)->andReturn($team);
+        $this->repoMap['Team']->shouldAllowMockingMethod('fetchOneByName')->expects('fetchOneByName')->with(ProcessInsolvency::GB_TEAMLEADER_TASK)->andReturn($team);
+        $this->repoMap['Team']->shouldAllowMockingMethod('fetchOneByName')->expects('fetchOneByName')->with(ProcessInsolvency::NI_TEAMLEADER_TASK)->andReturn($team);
 
         // first licence: a correspondence address letter and two insolvency practitioner letters
         $this->expectedSideEffect(
@@ -349,7 +349,7 @@ final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
 
         $team = m::mock(TeamEntity::class);
         $team->expects('getId')->withNoArgs()->andReturn(1);
-        $this->repoMap['Team']->expects('fetchOneByName')->with(ProcessInsolvency::GB_TEAMLEADER_TASK)->andReturn($team);
+        $this->repoMap['Team']->shouldAllowMockingMethod('fetchOneByName')->expects('fetchOneByName')->with(ProcessInsolvency::GB_TEAMLEADER_TASK)->andReturn($team);
 
         // one letter leaves 'documents' as a bare id rather than a list
         $this->expectedSideEffect(

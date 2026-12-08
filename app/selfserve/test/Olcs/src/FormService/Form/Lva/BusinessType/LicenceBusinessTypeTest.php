@@ -6,13 +6,13 @@ namespace OlcsTest\FormService\Form\Lva\BusinessType;
 
 use Common\Form\Elements\InputFilters\Lva\BackToLicenceActionLink;
 use Common\Service\Helper\FormHelperService;
-use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\BusinessType\LicenceBusinessType;
 use Laminas\Form\Form;
 use Laminas\Form\Element;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 final class LicenceBusinessTypeTest extends MockeryTestCase
 {
@@ -42,7 +42,7 @@ final class LicenceBusinessTypeTest extends MockeryTestCase
     {
         $mockElement = m::mock(Element::class);
 
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->expects('has')->with('cancel')->andReturn(true);
@@ -56,7 +56,7 @@ final class LicenceBusinessTypeTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
         $mockForm->expects('get')->with('data')
             ->andReturn(
-                m::mock(ElementInterface::class)->expects('get')
+                m::mock(FieldsetInterface::class)->expects('get')
                     ->with('type')
                     ->andReturn($mockElement)
                     ->getMock()
@@ -84,7 +84,7 @@ final class LicenceBusinessTypeTest extends MockeryTestCase
             ->getMock();
 
         $mockLicence = m::mock(Form::class);
-        $mockLicence->shouldReceive('alterForm')
+        $mockLicence->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($mockForm)
             ->andReturnNull();

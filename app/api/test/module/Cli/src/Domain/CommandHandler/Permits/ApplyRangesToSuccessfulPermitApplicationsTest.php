@@ -19,6 +19,7 @@ use Dvsa\Olcs\Cli\Domain\Command\Permits\ApplyRangesToSuccessfulPermitApplicatio
 use Dvsa\Olcs\Cli\Domain\CommandHandler\Permits\ApplyRangesToSuccessfulPermitApplications as ApplyRangesToSuccessfulPermitApplicationsHandler;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
 
 /**
  * Apply ranges to successful permit applications test

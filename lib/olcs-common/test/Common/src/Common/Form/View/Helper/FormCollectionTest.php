@@ -255,7 +255,7 @@ final class FormCollectionTest extends MockeryTestCase
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock($viewHelper->getView())->makePartial();
         $mockView
-            ->shouldReceive('translate')->twice()->andReturnUsing(
+            ->shouldAllowMockingMethod('translate')->shouldReceive('translate')->twice()->andReturnUsing(
                 static fn($arg) => '_TRANSL_' . $arg
             );
         $viewHelper->setView($mockView);

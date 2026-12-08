@@ -52,7 +52,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->form = m::mock(Form::class);
 
         $lvaApplication = m::mock(\Common\Form\Form::class);
-        $lvaApplication->shouldReceive('alterForm')
+        $lvaApplication->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($this->form)
             ->andReturnNull();
@@ -95,14 +95,14 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->twice()->andReturnSelf();
-        $inputFilter->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
+        $inputFilter->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
         $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $get = m::mock();
-        $mockTaElement->shouldReceive('get')->withAnyArgs()->twice()->andReturn($get);
+        $mockTaElement->shouldAllowMockingMethod('get')->shouldReceive('get')->withAnyArgs()->twice()->andReturn($get);
         $get->shouldReceive('setValueOptions')->with('POSSIBLE_TRAFFIC_AREAS')->once()->andReturnNull();
-        $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once()->andReturnNull();
+        $mockTaElement->shouldAllowMockingMethod('remove')->shouldReceive('remove')->with('trafficAreaSet')->once()->andReturnNull();
 
         $get->shouldReceive('setValueOptions')->with('POSSIBLE_ENFORCEMENT_AREAS')->once()->andReturnNull();
 

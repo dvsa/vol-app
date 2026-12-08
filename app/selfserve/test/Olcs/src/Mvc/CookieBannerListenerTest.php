@@ -107,7 +107,7 @@ final class CookieBannerListenerTest extends MockeryTestCase
             ->twice();
 
         $response->expects('setStatusCode')->with(302)->andReturnNull();
-        $response->expects('sendHeaders')->withNoArgs()->andReturnNull();
+        $response->shouldAllowMockingMethod('sendHeaders')->expects('sendHeaders')->withNoArgs()->andReturnNull();
 
         $event = m::mock(MvcEvent::class);
         $event->expects('getRequest')->withNoArgs()->andReturn($request);
@@ -147,7 +147,7 @@ final class CookieBannerListenerTest extends MockeryTestCase
             ->andReturns($responseHeaders)
             ->twice();
         $response->expects('setStatusCode')->with(302)->andReturnNull();
-        $response->expects('sendHeaders')->withNoArgs()->andReturnNull();
+        $response->shouldAllowMockingMethod('sendHeaders')->expects('sendHeaders')->withNoArgs()->andReturnNull();
 
         $event = m::mock(MvcEvent::class);
         $event->expects('getRequest')->withNoArgs()->andReturn($request);

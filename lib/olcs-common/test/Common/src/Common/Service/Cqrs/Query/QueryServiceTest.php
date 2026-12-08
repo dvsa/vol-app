@@ -71,7 +71,7 @@ final class QueryServiceTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $mockQuery = m::mock(LoggerOmitResponseInterface::class)
-            ->shouldReceive('getArrayCopy')->withNoArgs()->atMost(1)->andReturn(self::$queryData)
+            ->shouldAllowMockingMethod('getArrayCopy')->shouldReceive('getArrayCopy')->withNoArgs()->atMost(1)->andReturn(self::$queryData)
             ->getMock();
 
         $this->mockQueryCntr = m::mock(QueryContainerInterface::class)

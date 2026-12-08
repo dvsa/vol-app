@@ -43,7 +43,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
         $irhpPermitApplicationId = 472;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitApplicationId);
 

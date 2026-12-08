@@ -26,6 +26,7 @@ use Dvsa\Olcs\Transfer\Command\Transaction\ReverseTransaction as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Reverse Transaction Test
@@ -50,7 +51,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Transaction', Repository\Transaction::class);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
+        $mockUser = m::mock(User::class)
             ->shouldReceive('getLoginId')->withNoArgs()
             ->andReturn('bob')
             ->getMock();

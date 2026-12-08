@@ -43,8 +43,9 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
             ],
             null,
             null,
-            $this->recorder = m::mock(NotifyMessageRecorderInterface::class)->shouldIgnoreMissing(),
+            $this->recorder = m::mock(NotifyMessageRecorderInterface::class),
         );
+        $this->recorder->shouldReceive('recordEmail')->zeroOrMoreTimes()->andReturnNull()->byDefault();
     }
 
     public function testRecordsAcceptedRecipient(): void

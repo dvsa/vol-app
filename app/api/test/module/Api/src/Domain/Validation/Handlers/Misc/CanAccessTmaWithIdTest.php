@@ -33,7 +33,7 @@ final class CanAccessTmaWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->withNoArgs()->andReturn(111);
+        $dto->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(111);
 
         $this->setIsValid('canAccessTransportManagerApplication', [111], $canAccess);
 

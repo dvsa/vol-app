@@ -56,7 +56,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $this->form = m::mock(Form::class);
 
         $lvaVariation = m::mock(Form::class);
-        $lvaVariation->shouldReceive('alterForm')
+        $lvaVariation->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($this->form)
             ->andReturnNull();
@@ -114,19 +114,19 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $totCommunityLicences = m::mock(Element::class);
 
         $data = m::mock(ElementInterface::class);
-        $data->expects('has')
+        $data->shouldAllowMockingMethod('has')->expects('has')
             ->with('totAuthLgvVehiclesFieldset')
             ->andReturn(true)
-            ->shouldReceive('has')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
             ->with('totAuthHgvVehiclesFieldset')->once()
             ->andReturn(true)
-            ->shouldReceive('has')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
             ->with('totAuthTrailersFieldset')->once()
             ->andReturn(true)
-            ->shouldReceive('has')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
             ->with('totCommunityLicencesFieldset')->twice()
             ->andReturn(true)
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('totAuthHgvVehiclesFieldset')->once()
             ->andReturn(
                 m::mock()->expects('get')
@@ -139,7 +139,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     )
                     ->getMock()
             )
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('totAuthLgvVehiclesFieldset')->once()
             ->andReturn(
                 m::mock()->expects('get')
@@ -152,7 +152,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     )
                     ->getMock()
             )
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('totAuthTrailersFieldset')->once()
             ->andReturn(
                 m::mock()->expects('get')
@@ -166,7 +166,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     )
                     ->getMock()
             )
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('totCommunityLicencesFieldset')->once()
             ->andReturn(
                 m::mock()->expects('get')
@@ -210,7 +210,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
 
         $get = m::mock(ElementInterface::class);
         $tableElement->shouldReceive('get')->with('table')->twice()->andReturn($get);
-        $get->shouldReceive('getTable')
+        $get->shouldAllowMockingMethod('getTable')->shouldReceive('getTable')
             ->withNoArgs()->twice()
             ->andReturn($tableBuilder);
 
@@ -226,7 +226,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->with('dataTrafficArea')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                    ->expects('remove')
+                    ->shouldAllowMockingMethod('remove')->expects('remove')
                     ->with('enforcementArea')
                     ->andReturnNull()
                     ->getMock()
@@ -239,7 +239,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
 
         // Set up the input filter mock to return table input and rows input mocks
         $inputFilterMock->expects('get')->with('table')->andReturn($tableInputMock);
-        $tableInputMock->expects('get')->with('rows')->andReturn($rowsInputMock);
+        $tableInputMock->shouldAllowMockingMethod('get')->expects('get')->with('rows')->andReturn($rowsInputMock);
 
         // Set up the rows input mock to return the validator chain mock
         $rowsInputMock->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChainMock);

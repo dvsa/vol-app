@@ -14,6 +14,7 @@ use Laminas\Http\Client\Adapter\Curl;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Psr\Container\ContainerInterface;
+use Laminas\ServiceManager\ServiceLocatorInterface;
 
 final class InrClientFactoryTest extends TestCase
 {
@@ -43,12 +44,12 @@ final class InrClientFactoryTest extends TestCase
         ];
 
         $restClient = m::mock(RestClient::class)
-            ->shouldReceive('getHeaders')->andReturn(['Authorization' => 'Bearer token']);
+            ->shouldAllowMockingMethod('getHeaders')->shouldReceive('getHeaders')->andReturn(['Authorization' => 'Bearer token']);
 
         $mockTokenProvider = m::mock(Provider::class)
             ->expects('getToken')->withNoArgs()->andReturn('token')->getMock();
 
-        $mockSl = m::mock(ContainerInterface::class);
+        $mockSl = m::mock(ServiceLocatorInterface::class);
 
         $mockSl->expects('get')->with('config')->andReturn($config);
         $mockSl->expects('build')->with(Provider::class, $oauth2)->andReturn($mockTokenProvider);

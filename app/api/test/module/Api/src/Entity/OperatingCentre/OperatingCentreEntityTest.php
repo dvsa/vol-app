@@ -149,11 +149,11 @@ final class OperatingCentreEntityTest extends EntityTester
     public function testGetRelatedOrganisation(): void
     {
         $expectOrg = new Organisation();
-        $mockApp = m::mock(ApplicationEntity\Application::class)
+        $mockApp = m::mock(ApplicationEntity::class)
             ->shouldReceive('getRelatedOrganisation')->never()
             ->getMock();
 
-        $mockApp2 = m::mock(ApplicationEntity\Application::class)
+        $mockApp2 = m::mock(ApplicationEntity::class)
             ->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($expectOrg)
             ->getMock();
 

@@ -49,7 +49,7 @@ final class TranslateableTextParameterHandlerTest extends MockeryTestCase
         $unformattedValue = '42.00';
         $formattedValue = '42';
 
-        $this->helper->expects('__invoke')
+        $this->helper->shouldAllowMockingMethod('__invoke')->expects('__invoke')
             ->with($unformattedValue)
             ->andReturn($formattedValue);
 

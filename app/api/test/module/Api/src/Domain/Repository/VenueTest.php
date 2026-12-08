@@ -26,7 +26,7 @@ final class VenueTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn('B');
+        $query->shouldAllowMockingMethod('getTrafficArea')->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn('B');
 
         $this->sut->applyListFilters($qb, $query);
 

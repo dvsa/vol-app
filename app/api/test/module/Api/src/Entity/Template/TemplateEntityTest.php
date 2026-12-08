@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\Template\Template as Entity;
 use Dvsa\Olcs\Api\Entity\Template\TemplateTestData;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\System\Category;
 
 /**
  * Template Entity Unit Tests

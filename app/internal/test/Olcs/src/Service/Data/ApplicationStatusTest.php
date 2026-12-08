@@ -56,7 +56,7 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
 
         $this->mockResp
             ->shouldReceive('isOk')->withNoArgs()->once()->andReturn(true)
-            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn($results);
+            ->getMock()->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()->once()->andReturn($results);
 
         $this->mockHandleQuery($this->mockResp);
 

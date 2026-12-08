@@ -40,7 +40,7 @@ final class CanAccessCorrespondenceInboxWithIdTest extends AbstractHandlerTestCa
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->withNoArgs()->andReturn(76);
+        $dto->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(76);
 
         $this->setIsValid('canAccessCorrespondenceInbox', [76], $canAccess);
 

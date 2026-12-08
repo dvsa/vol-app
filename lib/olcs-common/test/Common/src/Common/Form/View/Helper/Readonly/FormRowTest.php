@@ -9,6 +9,7 @@ use Common\Form\View\Helper\Readonly\FormRow;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\Form\Element as LaminasElement;
+use Common\Form\Elements\Types\Table;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Form\View\Helper\Readonly\FormRow::class)]
 final class FormRowTest extends MockeryTestCase
@@ -47,7 +48,7 @@ final class FormRowTest extends MockeryTestCase
                 static fn($v) => '_' . $v . '_'
             );
 
-        $mockFormElm = m::mock(\Laminas\Form\ElementInterface::class);
+        $mockFormElm = m::mock(Table::class);
         $mockFormElm->shouldReceive('render')->andReturn(self::STANDARD_RENDER_RESULT);
 
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);

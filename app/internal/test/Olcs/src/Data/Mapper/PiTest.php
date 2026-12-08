@@ -29,7 +29,7 @@ final class PiTest extends MockeryTestCase
         $get = m::mock(ElementInterface::class);
         $mockForm->expects('get')->with('fields')->andReturn($get);
         $getMock = m::mock();
-        $get->expects('get')->with('decisionDate')->andReturn($getMock);
+        $get->shouldAllowMockingMethod('get')->expects('get')->with('decisionDate')->andReturn($getMock);
         $getMock->shouldReceive('setMessages')
             ->with(['Decision date must be after or the same as the PI hearing date 26/05/2017'])
             ->once()

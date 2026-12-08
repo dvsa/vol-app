@@ -180,7 +180,7 @@ final class LicenceEnableDisableMessagingControllerTest extends AbstractLvaContr
         $mockQueryResponse->shouldReceive('isOk')->withNoArgs()
                           ->once()
                           ->andReturnTrue();
-        $mockQueryResponse->shouldReceive('getResult')->withNoArgs()
+        $mockQueryResponse->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()
                           ->once()
                           ->andReturn(
                               [

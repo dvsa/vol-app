@@ -66,8 +66,8 @@ final class SlaExceptionControllerTest extends MockeryTestCase
         $form = $this->createSlaExceptionForm($slaExceptionId);
 
         $controller->shouldReceive('plugin')->with('params')->andReturn($params)->once();
-        $controller->shouldReceive('params')->withNoArgs()->times(3)->andReturn($params);
-        $controller->shouldReceive('placeholder')->withNoArgs()->andReturn($placeholder)->twice();
+        $controller->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->times(3)->andReturn($params);
+        $controller->shouldAllowMockingMethod('placeholder')->shouldReceive('placeholder')->withNoArgs()->andReturn($placeholder)->twice();
         $controller->shouldReceive('getRequest')->withNoArgs()->andReturn($request)->twice();
         $controller->shouldReceive('getForm')->with(PublicInquirySlaException::class)->andReturn($form)->once();
 
@@ -77,7 +77,7 @@ final class SlaExceptionControllerTest extends MockeryTestCase
         $response->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once();
         $response->shouldReceive('getResult')->withNoArgs()->andReturn([])->once();
 
-        $controller->shouldReceive('handleCommand')
+        $controller->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
             ->with(m::on(function ($command) use ($caseId, $slaExceptionId): bool {
                 self::assertInstanceOf(CreatePiSlaException::class, $command);
                 self::assertSame($caseId, $command->getCase());

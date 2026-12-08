@@ -30,7 +30,7 @@ final class CanAccessIrhpApplicationWithIdTest extends AbstractHandlerTestCase
         /** @var CommandInterface $dto */
         $id = 111;
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->withNoArgs()->andReturn($id);
+        $dto->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn($id);
 
         $this->setIsValid('canAccessIrhpApplicationWithId', [$id], $canAccess);
 

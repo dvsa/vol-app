@@ -9,6 +9,7 @@ use Common\Service\Helper\FormHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Licence Taxi Phv Test
@@ -38,7 +39,7 @@ final class LicenceTaxiPhvTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('has')->with('cancel')->twice()->andReturn(true);

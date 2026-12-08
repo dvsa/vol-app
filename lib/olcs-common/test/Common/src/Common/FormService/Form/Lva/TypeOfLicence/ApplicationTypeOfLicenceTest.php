@@ -17,6 +17,7 @@ use Laminas\InputFilter\InputFilter;
 use Laminas\Form\Element;
 use Laminas\Form\Fieldset;
 use Laminas\Form\Form;
+use Laminas\Form\FieldsetInterface;
 
 final class ApplicationTypeOfLicenceTest extends MockeryTestCase
 {
@@ -110,7 +111,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->with('type-of-licence')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                 ->with('operator-location')
                 ->once()
@@ -158,7 +159,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->with('type-of-licence')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('operator-location')
                     ->once()
@@ -171,12 +172,12 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
                 ->shouldReceive('get')
                 ->with('type-of-licence')
                 ->andReturn(
-                    m::mock(ElementInterface::class)
+                    m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('operator-type')
                     ->andReturn(
                         m::mock(ElementInterface::class)
-                        ->shouldReceive('setRequired')
+                        ->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')
                         ->with(false)
                         ->once()
                         ->andReturnNull()

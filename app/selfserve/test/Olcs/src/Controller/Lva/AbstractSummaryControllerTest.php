@@ -61,10 +61,10 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
         ];
         $this->sut
             ->shouldReceive('getIdentifier')->with()->once()->andReturn(712)
-            ->shouldReceive('handleQuery')->once()->andReturn(
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturn(
                 m::mock()->expects('getResult')->withNoArgs()->andReturn($applicationData)->getMock()
             )
-            ->shouldReceive('render')->once()->andReturnUsing(
+            ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')->once()->andReturnUsing(
                 function ($view) use ($isNi) {
                     $this->assertSame(
                         [
@@ -94,7 +94,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
                 }
             );
         $params = m::mock();
-        $this->sut->expects('params')->withNoArgs()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
         $params->expects('fromRoute')->with('reference')->andReturn('REF');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
@@ -132,17 +132,17 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
         ];
         $this->sut
             ->shouldReceive('getIdentifier')->with()->once()->andReturn(712)
-            ->shouldReceive('handleQuery')->once()->andReturn(
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturn(
                 m::mock()->expects('getResult')->withNoArgs()->andReturn($applicationData)->getMock()
             )
-            ->shouldReceive('render')->once()->andReturnUsing(
+            ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')->once()->andReturnUsing(
                 function ($view) use ($expected) {
                     $this->assertSame($expected, $view->getVariable('importantText'));
                     return 'RENDERED';
                 }
             );
         $params = m::mock();
-        $this->sut->expects('params')->withNoArgs()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
         $params->expects('fromRoute')->with('reference')->andReturn('REF');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
@@ -191,7 +191,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('render')
+        $sut->shouldAllowMockingMethod('render')->shouldReceive('render')
             ->once()
             ->andReturnUsing(function ($view) use ($params) {
                 $this->assertInstanceOf(ViewModel::class, $view);

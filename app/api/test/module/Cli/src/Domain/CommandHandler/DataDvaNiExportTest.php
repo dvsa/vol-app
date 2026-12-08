@@ -122,7 +122,7 @@ final class DataDvaNiExportTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($this->mockDbalResult);
 
-        $this->mockS3client->shouldReceive('putObject')->once()->andReturn([]);
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')->once()->andReturn([]);
 
         //  call & check
         $actual = $this->sut->handleCommand($cmd);

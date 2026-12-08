@@ -43,7 +43,8 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         (new ReflectionClass(Sut::class))->getProperty('replayStore')->setValue($this->sut, $this->store);
         (new ReflectionClass(Sut::class))->getProperty('flashMessengerHelper')->setValue($this->sut, $this->flashMessengerHelper);
 
-        $this->logger = m::mock(LoggerInterface::class)->shouldIgnoreMissing();
+        $this->logger = m::mock(LoggerInterface::class);
+        $this->logger->shouldReceive('warning')->zeroOrMoreTimes()->andReturnNull()->byDefault();
         Logger::setLogger($this->logger);
 
         $this->setUpRequest(self::CODE);
@@ -67,15 +68,15 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
 
         $currentUser = m::mock();
         $currentUser->shouldReceive('getUserData')->withNoArgs()->andReturn(['id' => self::USER]);
-        $this->sut->shouldReceive('currentUser')->withNoArgs()->andReturn($currentUser);
+        $this->sut->shouldAllowMockingMethod('currentUser')->shouldReceive('currentUser')->withNoArgs()->andReturn($currentUser);
     }
 
     private function apiReturns(array $flags): void
     {
         $response = m::mock('stdClass');
-        $response->shouldReceive('getResult')->withNoArgs()->andReturn(['flags' => $flags]);
-        $response->shouldReceive('getStatusCode')->withNoArgs()->andReturn(201);
-        $this->sut->expects('handleCommand')
+        $response->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()->andReturn(['flags' => $flags]);
+        $response->shouldAllowMockingMethod('getStatusCode')->shouldReceive('getStatusCode')->withNoArgs()->andReturn(201);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
             ->with(m::type(ProcessAuthResponse::class))
             ->andReturn($response);
     }
@@ -84,7 +85,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     {
         $redirect = m::mock();
         $redirect->shouldReceive('toUrl')->once()->with($url)->andReturn(new Response());
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
     }
 
     #[Test]
@@ -92,7 +93,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     {
         $this->store->shouldReceive('claim')->once()->with(self::CODE, self::USER)
             ->andReturn(CallbackClaim::replayComplete(self::SUCCESS));
-        $this->sut->shouldNotReceive('handleCommand');
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldNotReceive('handleCommand');
         $this->logger->shouldReceive('warning')->once()
             ->with('GOV.UK One Login callback replayed; reusing the first outcome', m::type('array'))
             ->andReturnNull();
@@ -198,21 +199,21 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
 
         $currentUser = m::mock();
         $currentUser->expects('getUserData')->withNoArgs()->andReturn(['id' => self::USER]);
-        $sut->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
 
         // '' rather than the string 'Array', which would collide across requests.
         $this->store->shouldReceive('claim')->once()->with('', self::USER)
             ->andReturn(CallbackClaim::claimed());
 
         $response = m::mock('stdClass');
-        $response->expects('getResult')->withNoArgs()->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
-        $sut->expects('handleCommand')->andReturn($response);
+        $response->shouldAllowMockingMethod('getResult')->expects('getResult')->withNoArgs()->andReturn(['flags' => ['redirect_url' => self::SUCCESS]]);
+        $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->andReturn($response);
 
         $this->store->shouldReceive('recordOutcome')->once()->with('', self::USER, self::SUCCESS)->andReturnNull();
 
         $redirect = m::mock();
         $redirect->shouldReceive('toUrl')->once()->with(self::SUCCESS)->andReturn(new Response());
-        $sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $sut->indexAction();
     }

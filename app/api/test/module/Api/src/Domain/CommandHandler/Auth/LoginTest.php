@@ -423,10 +423,13 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         if (!$this->serviceManager->has($adapterClass)) {
             $adapter = m::mock($adapterClass);
             $adapter->shouldIgnoreMissing();
-            $adapter->allows('isValid')->andReturns(true)->byDefault();
-            $adapter->allows('code')->andReturns(1)->byDefault();
-            $adapter->allows('identity')->andReturns('user')->byDefault();
-            $adapter->allows('getMessages')->andReturns(['Authentication was successful'])->byDefault();
+            // shouldIgnoreMissing() absorbs nothing on an interface mock once Mockery refuses unknown methods
+            $adapter->shouldReceive('setIdentity')->zeroOrMoreTimes()->andReturnNull()->byDefault();
+            $adapter->shouldReceive('setCredential')->zeroOrMoreTimes()->andReturnNull()->byDefault();
+            $adapter->shouldAllowMockingMethod('isValid')->allows('isValid')->andReturns(true)->byDefault();
+            $adapter->shouldAllowMockingMethod('code')->allows('code')->andReturns(1)->byDefault();
+            $adapter->shouldAllowMockingMethod('identity')->allows('identity')->andReturns('user')->byDefault();
+            $adapter->shouldAllowMockingMethod('getMessages')->allows('getMessages')->andReturns(['Authentication was successful'])->byDefault();
             $this->serviceManager->setService($adapterClass, $adapter);
         }
 

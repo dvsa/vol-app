@@ -21,6 +21,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use ReflectionClass;
+use Dvsa\Olcs\Api\Entity\User\Team;
 
 /**
  * UserListSelfserveTest

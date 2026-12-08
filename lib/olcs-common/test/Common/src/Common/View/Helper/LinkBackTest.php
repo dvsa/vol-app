@@ -24,7 +24,7 @@ final class LinkBackTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->mockView = m::mock(\Laminas\View\Renderer\RendererInterface::class)
-            ->shouldReceive('translate')
+            ->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->zeroOrMoreTimes()
             ->andReturnUsing(
                 static fn($arg) => '_TRLTD_' . $arg
@@ -56,7 +56,7 @@ final class LinkBackTest extends MockeryTestCase
     {
         $mockHeader = m::mock(\Laminas\Http\Header\HeaderInterface::class);
         $uri = m::mock();
-        $mockHeader->shouldReceive('uri')->andReturn($uri);
+        $mockHeader->shouldAllowMockingMethod('uri')->shouldReceive('uri')->andReturn($uri);
         $uri->shouldReceive('getPath')->atMost(1)->andReturn('unit_URL');
 
         return [

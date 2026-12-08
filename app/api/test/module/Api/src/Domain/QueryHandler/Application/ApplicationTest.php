@@ -25,6 +25,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture;
 use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Application Test
@@ -46,7 +47,7 @@ final class ApplicationTest extends QueryHandlerTestCase
         $this->mockRepo('SystemParameter', \Dvsa\Olcs\Api\Domain\Repository\SystemParameter::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
+        $currentUser = m::mock(User::class)->makePartial();
 
         $this->toggleService = m::mock(ToggleService::class);
         $this->toggleService->shouldReceive('isEnabled')->andReturn(false)->byDefault();
@@ -89,7 +90,7 @@ final class ApplicationTest extends QueryHandlerTestCase
                 ->andReturn(222)
                 ->once()
                 ->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn(
-                    m::mock(Organisation::class)
+                    m::mock(OrganisationEntity::class)
                         ->shouldReceive('isMlh')->withNoArgs()
                         ->once()
                         ->andReturn(true)

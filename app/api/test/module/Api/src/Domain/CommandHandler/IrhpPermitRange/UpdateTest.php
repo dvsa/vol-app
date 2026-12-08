@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitRange as PermitRangeEntity;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 use Dvsa\Olcs\Api\Entity\Traits\ProcessDateTrait;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Update IrhpPermitRange Test
@@ -102,7 +103,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 $this->refData[RefData::JOURNEY_SINGLE],
                 0
             )
-            ->andReturn(m::mock(IrhpPermitRange::class));
+            ->andReturn(m::mock(PermitRangeEntity::class));
 
         $entity->shouldReceive('getId')->withNoArgs()
             ->twice()

@@ -12,9 +12,9 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Transfer;
 use Exception;
-use LmcRbacMvc\Identity\IdentityInterface;
 use Mockery as m;
 use Mockery\MockInterface;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 {
@@ -128,7 +128,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             })
             ->andReturn(new ArrayCollection([]));
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 [m::mock(Entity\Ebsr\TxcInbox::class)]
@@ -160,7 +160,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             })
             ->andReturn(new ArrayCollection([]));
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([]);
 
@@ -183,7 +183,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->never()
             ->andReturn(new ArrayCollection([]));
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([]);
 
@@ -236,7 +236,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
@@ -264,7 +264,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
@@ -293,7 +293,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
@@ -327,7 +327,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthorityA);
 
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
@@ -352,7 +352,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([
                 m::mock(Entity\Ebsr\TxcInbox::class)
@@ -377,7 +377,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity($localAuthorityUserType, $org = $this->getMockOrganisation(), 123456, $mockLocalAuthority);
 
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturn([]);
 
@@ -430,7 +430,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
      */
     private function setupMockIdentity(int $userType, ?m\MockInterface $organisation = null, int $userId = 123456, ?m\MockInterface $localAuthority = null): void
     {
-        $mockIdentity = m::mock(IdentityInterface::class);
+        $mockIdentity = m::mock(Identity::class);
         $user = m::mock();
         $mockIdentity->allows('getUser')->andReturn($user);
         if ($organisation === null) {
@@ -553,7 +553,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ));
 
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(static::DOCUMENT_ID)
             ->andReturnFalse();
 

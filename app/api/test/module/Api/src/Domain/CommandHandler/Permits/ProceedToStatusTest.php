@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository\IrhpPermit as IrhpPermitRepo;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermit;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow as PermitWindowEntity;
 
 /**
  * Proceed to status test
@@ -49,7 +50,7 @@ final class ProceedToStatusTest extends AbstractCommandHandlerTestCase
         $p1 = m::mock(PermitWindowEntity::class);
         $p1->expects('getId')->withNoArgs()
             ->andReturn($p1Id)
-            ->shouldReceive('proceedToStatus')
+            ->getMock()->shouldAllowMockingMethod('proceedToStatus')->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_AWAITING_PRINTING])
             ->once()
             ->andReturnNull();
@@ -57,7 +58,7 @@ final class ProceedToStatusTest extends AbstractCommandHandlerTestCase
         $p2 = m::mock(PermitWindowEntity::class);
         $p2->expects('getId')->withNoArgs()
             ->andReturn($p2Id)
-            ->shouldReceive('proceedToStatus')
+            ->getMock()->shouldAllowMockingMethod('proceedToStatus')->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_AWAITING_PRINTING])
             ->once()
             ->andReturnNull();

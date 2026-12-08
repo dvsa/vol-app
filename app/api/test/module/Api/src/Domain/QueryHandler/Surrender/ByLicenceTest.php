@@ -43,7 +43,7 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $licenceType = m::mock();
         $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
         $licenceType->expects('getId')->withNoArgs()->andReturn('ltyp_si');
-        $this->repoMap['Surrender']->expects(
+        $this->repoMap['Surrender']->shouldAllowMockingMethod('fetchOneByLicence')->expects(
             'fetchOneByLicence'
         )->with(1, 1)->andReturn($surrender);
 

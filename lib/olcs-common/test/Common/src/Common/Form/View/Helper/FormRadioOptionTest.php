@@ -32,7 +32,8 @@ final class FormRadioOptionTest extends TestCase
         $radioElement->setValueOptions(['A' => 'aaa', 'B' => 'bbb']);
 
         $view = $this->createPartialMock(PhpRenderer::class, []);
-        $container = m::mock(ContainerInterface::class)->shouldIgnoreMissing();
+        $container = m::mock(ContainerInterface::class);
+        $container->shouldReceive('has')->once()->andReturn(false);
 
         $helpers = new HelperPluginManager($container);
         $helpers->setService('form_label', new FormLabel());

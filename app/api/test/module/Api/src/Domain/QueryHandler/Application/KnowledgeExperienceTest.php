@@ -89,7 +89,7 @@ final class KnowledgeExperienceTest extends QueryHandlerTestCase
             ->andReturn('subCategory');
 
         $identity = m::mock(IdentityInterface::class)
-            ->expects('getUser')->withNoArgs()
+            ->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()
             ->andReturn(
                 m::mock(User::class)
                     ->expects('getRoles')->withNoArgs()
@@ -172,7 +172,7 @@ final class KnowledgeExperienceTest extends QueryHandlerTestCase
 
         $identity = m::mock(IdentityInterface::class);
         $identity
-            ->shouldReceive('getUser')->withNoArgs()
+            ->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn($user);
 

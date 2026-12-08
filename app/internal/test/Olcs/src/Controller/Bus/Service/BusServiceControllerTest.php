@@ -13,6 +13,7 @@ use Laminas\Navigation\Navigation;
 use Olcs\Controller\Bus\Service\BusServiceController as Sut;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Laminas\Form\Fieldset;
 
 final class BusServiceControllerTest extends MockeryTestCase
 {
@@ -53,7 +54,7 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->getMock();
 
         $this->sut
-            ->shouldReceive('params')->withNoArgs()
+            ->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 
@@ -101,7 +102,7 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->getMock();
 
         $this->sut
-            ->shouldReceive('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->andReturn($response);
 
@@ -140,16 +141,16 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->getMock();
 
         $this->sut
-            ->shouldReceive('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->andReturn($response);
 
         $this->sut
-            ->shouldReceive('params')->withNoArgs()
+            ->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 
-        $mockFieldset = m::mock(\Laminas\Form\Element::class);
+        $mockFieldset = m::mock(Fieldset::class);
         $mockFieldset->shouldReceive('remove')
             ->times($opNotifiedLaPteRemoved ? 1 : 0)
             ->with('opNotifiedLaPte')

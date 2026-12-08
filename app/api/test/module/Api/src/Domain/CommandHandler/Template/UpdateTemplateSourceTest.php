@@ -16,6 +16,7 @@ use Dvsa\Olcs\Transfer\Command\Template\UpdateTemplateSource as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Template\Template;
 
 /**
  * Update Template Source Test

@@ -8,6 +8,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\LicenceGoodsVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\FormService\Form\Lva\Licence;
+use Common\FormService\Form\Lva\LicenceVariationVehicles;
 
 /**
  * Licence Goods Vehicles Test
@@ -56,10 +58,10 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
             ->andReturn($mockTableElement);
 
         // <<--- START SUT::alterForm
-        $mockLicence = m::mock('\Common\FormService\FormServiceInterface');
+        $mockLicence = m::mock(Licence::class);
         $this->formService->setService('lva-licence', $mockLicence);
 
-        $mockLicenceVariationVehicles = m::mock('\Common\FormService\FormServiceInterface');
+        $mockLicenceVariationVehicles = m::mock(LicenceVariationVehicles::class);
         $this->formService->setService('lva-licence-variation-vehicles', $mockLicenceVariationVehicles);
 
         $mockLicence->expects('alterForm')

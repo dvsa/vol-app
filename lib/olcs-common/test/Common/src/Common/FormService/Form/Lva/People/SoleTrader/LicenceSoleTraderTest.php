@@ -6,7 +6,7 @@ namespace CommonTest\FormService\Form\Lva\People\SoleTrader;
 
 use Common\FormService\FormServiceManager;
 use Common\Service\Lva\PeopleLvaService;
-use Common\Service\Lva\VariationLvaService;
+use Common\FormService\Form\Lva\Licence as LicenceFormService;
 use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
@@ -29,7 +29,7 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         $this->formHelper = m::mock(\Common\Service\Helper\FormHelperService::class);
         $authService = m::mock(AuthorizationService::class);
         $this->peopleLvaService = m::mock(PeopleLvaService::class);
-        $this->mockLicenceService = m::mock(VariationLvaService::class);
+        $this->mockLicenceService = m::mock(LicenceFormService::class);
         $fsl = m::mock(FormServiceManager::class)->makePartial();
 
         $fsl->expects('get')
@@ -50,8 +50,8 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         $params['canModify'] = true;
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->expects('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('disqualify')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
 
@@ -82,7 +82,7 @@ final class LicenceSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $get = m::mock();
-        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('disqualify')->andReturn($get);
         $get->shouldReceive('setValue')
             ->once()
             ->with('foo')
@@ -117,7 +117,7 @@ final class LicenceSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $get = m::mock();
-        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('disqualify')->andReturn($get);
         $get->shouldReceive('setValue')
             ->once()
             ->with('foo')

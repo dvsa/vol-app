@@ -28,6 +28,7 @@ use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
 
 /**
  * IrhpPermitApplication Entity Unit Tests

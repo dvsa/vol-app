@@ -18,6 +18,7 @@ use Dvsa\Olcs\Email\Domain\Command\SendEmail;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Laminas\I18n\Translator\TranslatorInterface;
 
 /**
  * Test Bulk Send email
@@ -32,7 +33,7 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices = [
             TemplateRenderer::class => m::mock(TemplateRenderer::class),
-            'translator' => m::mock(Translator::class),
+            'translator' => m::mock(TranslatorInterface::class),
         ];
 
         parent::setUp();

@@ -313,7 +313,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
     public function testIndexActionNoParam(): void
     {
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(false);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
 
@@ -330,7 +330,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         ];
 
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
 
@@ -367,7 +367,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         ];
 
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
 
@@ -418,7 +418,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         ];
 
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
 
@@ -455,7 +455,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         ];
 
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(false);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(191);
 
@@ -498,7 +498,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleQuery')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Organisation\Organisation::class, $dto);
                 $this->assertSame(512, $dto->getId());
@@ -533,7 +533,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleQuery')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Organisation\Organisation::class, $dto);
                 $this->assertSame(512, $dto->getId());
@@ -557,7 +557,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
     {
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleQuery')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Organisation\Organisation::class, $dto);
                 $this->assertSame(512, $dto->getId());
@@ -575,7 +575,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
     {
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleQuery')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertSame(512, $dto->getId());
                 return $mockResponse;
@@ -607,7 +607,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleQuery')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Person\Person::class, $dto);
                 $this->assertSame(512, $dto->getId());
@@ -648,7 +648,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleQuery')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Person\Person::class, $dto);
                 $this->assertSame(512, $dto->getId());
@@ -679,7 +679,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleCommand')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Command\Disqualification\Create::class, $dto);
                 $this->assertSame(
@@ -716,7 +716,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleCommand')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Command\Disqualification\Create::class, $dto);
                 $this->assertSame(
@@ -754,7 +754,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleCommand')->once()->andReturnUsing(
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->once()->andReturnUsing(
             function ($dto) use ($mockResponse) {
                 $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Command\Disqualification\Update::class, $dto);
                 $this->assertSame(
@@ -792,7 +792,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockResponse = m::mock(\Common\Service\Cqrs\Response::class);
 
-        $this->sut->shouldReceive('handleCommand')->once()->andReturn($mockResponse);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->once()->andReturn($mockResponse);
 
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(false);
 
@@ -805,11 +805,11 @@ final class DisqualifyControllerTest extends MockeryTestCase
     public function testCloseAjaxOperator(): void
     {
         $params = m::mock();
-        $this->sut->expects('params')->withNoArgs()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(null);
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRouteAjax')->with('operator', [], [], true)->once()
             ->andReturn('RESPONSE');
 
@@ -819,12 +819,12 @@ final class DisqualifyControllerTest extends MockeryTestCase
     public function testCloseAjaxPersonOperator(): void
     {
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(912);
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRouteAjax')->with('operator/people', [], [], true)->once()
             ->andReturn('RESPONSE');
 
@@ -834,13 +834,13 @@ final class DisqualifyControllerTest extends MockeryTestCase
     public function testCloseAjaxPersonLicence(): void
     {
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->times(3)->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->times(3)->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
         $params->shouldReceive('fromRoute')->with('licence')->once()->andReturn(912);
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRouteAjax')->with('lva-licence/people', [], [], true)->once()
             ->andReturn('RESPONSE');
 
@@ -850,14 +850,14 @@ final class DisqualifyControllerTest extends MockeryTestCase
     public function testCloseAjaxPersonApplication(): void
     {
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->times(4)->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->times(4)->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
         $params->shouldReceive('fromRoute')->with('licence')->once()->andReturn(false);
         $params->shouldReceive('fromRoute')->with('application')->once()->andReturn(912);
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRouteAjax')->with('lva-application/people', [], [], true)->once()
             ->andReturn('RESPONSE');
 
@@ -867,7 +867,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
     public function testCloseAjaxPersonVariation(): void
     {
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->times(6)->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->times(6)->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
         $params->shouldReceive('fromRoute')->with('licence')->once()->andReturn(false);
@@ -875,7 +875,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $params->shouldReceive('fromRoute')->with('variation')->twice()->andReturn(912);
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRouteAjax')->with('lva-variation/people', ['application' => 912])->once()
             ->andReturn('RESPONSE');
 
@@ -885,7 +885,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
     public function testCloseAjaxError(): void
     {
         $params = m::mock();
-        $this->sut->shouldReceive('params')->withNoArgs()->times(5)->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->times(5)->andReturn($params);
         $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
         $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
         $params->shouldReceive('fromRoute')->with('licence')->once()->andReturn(false);

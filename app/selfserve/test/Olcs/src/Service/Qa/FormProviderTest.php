@@ -74,7 +74,7 @@ final class FormProviderTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setApplicationStep')
+        $form->shouldAllowMockingMethod('setApplicationStep')->shouldReceive('setApplicationStep')
             ->with(self::OPTIONS)
             ->once()
             ->andReturnNull();

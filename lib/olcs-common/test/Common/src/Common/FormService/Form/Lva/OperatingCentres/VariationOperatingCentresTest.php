@@ -60,7 +60,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $rowsInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
         $tableElement = m::mock(Table::class);
-        $tableElement->expects('get')->with('rows')->andReturn($rowsInput);
+        $tableElement->shouldAllowMockingMethod('get')->expects('get')->with('rows')->andReturn($rowsInput);
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->expects('get')->with('table')->andReturn($tableElement);
@@ -120,19 +120,19 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->andReturn('current-authorisation-hint-12');
 
         $data = m::mock(ElementInterface::class);
-        $data->expects('has')
+        $data->shouldAllowMockingMethod('has')->expects('has')
             ->with('totAuthLgvVehiclesFieldset')
             ->andReturn(true)
-            ->shouldReceive('has')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
             ->with('totAuthHgvVehiclesFieldset')->once()
             ->andReturn(true)
-            ->shouldReceive('has')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
             ->with('totAuthTrailersFieldset')->once()
             ->andReturn(true)
-            ->shouldReceive('has')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
             ->with('totCommunityLicencesFieldset')->once()
             ->andReturn(true)
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('totAuthLgvVehiclesFieldset')->once()
             ->andReturn(
                 m::mock()
@@ -144,7 +144,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     )
                     ->getMock()
             )
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('totAuthHgvVehiclesFieldset')->once()
             ->andReturn(
                 m::mock()
@@ -156,7 +156,7 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     )
                     ->getMock()
             )
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('totAuthTrailersFieldset')->once()
             ->andReturn(
                 m::mock()

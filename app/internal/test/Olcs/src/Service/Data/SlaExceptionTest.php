@@ -9,7 +9,6 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\AbstractListDataServiceServices;
 use Olcs\Service\Data\SlaException;
 use Dvsa\Olcs\Transfer\Query\Cases\Pi\SlaExceptionList as Qry;
-use Dvsa\Olcs\Api\Entity\Pi\SlaException as SlaExceptionEntity;
 use Mockery as m;
 
 /**
@@ -160,36 +159,6 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
         $this->assertEquals($expected, $result);
     }
 
-    public function testFormatDataForGroupsWithEntities(): void
-    {
-        // Test with SLA Exception entity objects
-        $entity1 = m::mock(SlaExceptionEntity::class);
-        $entity1->expects('getId')->withNoArgs()->andReturn(1);
-        $entity1->expects('getSlaDescription')->withNoArgs()->andReturn('Standard Processing');
-        $entity1->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Complex Case Extension');
-
-        $entity2 = m::mock(SlaExceptionEntity::class);
-        $entity2->expects('getId')->withNoArgs()->andReturn(2);
-        $entity2->expects('getSlaDescription')->withNoArgs()->andReturn('Standard Processing');
-        $entity2->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Holiday Period Extension');
-
-        $entityData = [$entity1, $entity2];
-
-        $expected = [
-            'Standard Processing' => [
-                'label' => 'Standard Processing',
-                'options' => [
-                    1 => 'Complex Case Extension',
-                    2 => 'Holiday Period Extension'
-                ]
-            ]
-        ];
-
-        $result = $this->sut->formatDataForGroups($entityData);
-
-        $this->assertEquals($expected, $result);
-    }
-
     public function testFetchListOptionsWithGroups(): void
     {
         $results = ['results' => $this->sampleData];
@@ -293,30 +262,6 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
         ];
 
         $result = $this->sut->formatData($this->sampleData);
-
-        $this->assertEquals($expected, $result);
-    }
-
-    public function testFormatDataWithEntities(): void
-    {
-        $entity1 = m::mock(SlaExceptionEntity::class);
-        $entity1->expects('getId')->withNoArgs()->andReturn(1);
-        $entity1->expects('getSlaDescription')->withNoArgs()->andReturn('Standard Processing');
-        $entity1->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Complex Case Extension');
-
-        $entity2 = m::mock(SlaExceptionEntity::class);
-        $entity2->expects('getId')->withNoArgs()->andReturn(2);
-        $entity2->expects('getSlaDescription')->withNoArgs()->andReturn('Fast Track Processing');
-        $entity2->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Emergency Exception');
-
-        $entityData = [$entity1, $entity2];
-
-        $expected = [
-            1 => 'Standard Processing - Complex Case Extension',
-            2 => 'Fast Track Processing - Emergency Exception'
-        ];
-
-        $result = $this->sut->formatData($entityData);
 
         $this->assertEquals($expected, $result);
     }

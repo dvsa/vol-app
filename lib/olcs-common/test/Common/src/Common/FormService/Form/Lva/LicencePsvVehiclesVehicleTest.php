@@ -7,6 +7,10 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\LicencePsvVehiclesVehicle;
+use Laminas\Form\FieldsetInterface;
+use Common\FormService\Form\Lva\GenericVehiclesVehicle;
+use Laminas\Form\Element\DateTimeSelect;
+use Laminas\Form\Element\DateSelect;
 
 /**
  * Licence Psv Vehicles Vehicle Test
@@ -41,8 +45,8 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
@@ -59,8 +63,8 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock();
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class);
 
         // Expectations
         $this->formHelper->expects('createFormWithRequest')
@@ -104,8 +108,8 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
@@ -124,8 +128,8 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock();
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class);
 
         $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\PsvVehiclesVehicle', $mockRequest)
@@ -169,8 +173,8 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
@@ -188,9 +192,9 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock();
-        $mockRemovalDate = m::mock();
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class);
+        $mockRemovalDate = m::mock(DateSelect::class);
 
         $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\PsvVehiclesVehicle', $mockRequest)
@@ -226,7 +230,7 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // <<-- END SUT::alterForm
 
-        $mockData = m::mock(\Laminas\Form\ElementInterface::class);
+        $mockData = m::mock(FieldsetInterface::class);
 
         $mockForm->expects('get')
             ->with('data')

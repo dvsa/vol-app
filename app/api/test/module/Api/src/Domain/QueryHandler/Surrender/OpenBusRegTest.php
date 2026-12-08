@@ -29,7 +29,7 @@ final class OpenBusRegTest extends QueryHandlerTestCase
                 ->shouldReceive('serialize')->with([])->once()->andReturn('foo')->getMock()
         ];
 
-        $this->repoMap['BusRegSearchView']->expects(
+        $this->repoMap['BusRegSearchView']->shouldAllowMockingMethod('fetchActiveByLicence')->expects(
             'fetchActiveByLicence'
         )->with(null)->andReturn($expected);
 

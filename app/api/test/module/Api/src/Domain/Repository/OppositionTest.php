@@ -21,7 +21,7 @@ final class OppositionTest extends RepositoryTestCase
     public function testFetchUsingId(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->expects('getId')->withNoArgs()->andReturn(99);
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(99);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(['result']);
@@ -57,9 +57,9 @@ final class OppositionTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getCase')->with()->andReturn($case);
-        $query->shouldReceive('getLicence')->with()->andReturn($licence);
-        $query->shouldReceive('getApplication')->with()->andReturn($application);
+        $query->shouldAllowMockingMethod('getCase')->shouldReceive('getCase')->with()->andReturn($case);
+        $query->shouldAllowMockingMethod('getLicence')->shouldReceive('getLicence')->with()->andReturn($licence);
+        $query->shouldAllowMockingMethod('getApplication')->shouldReceive('getApplication')->with()->andReturn($application);
 
         $this->sut->buildDefaultListQuery($qb, $query);
         $this->sut->applyListFilters($qb, $query);

@@ -21,6 +21,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Unlicensed Cases Test
@@ -36,7 +37,7 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
         $this->mockRepo('Cases', CasesRepo::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
+        $currentUser = m::mock(User::class)->makePartial();
 
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class),

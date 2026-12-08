@@ -14,8 +14,8 @@ use Dvsa\Olcs\Transfer\Query\Organisation\OrganisationAvailableLicences;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
-use LmcRbacMvc\Identity\IdentityInterface;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 final class AvailableLicencesTest extends QueryHandlerTestCase
 {
@@ -65,7 +65,7 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
         $organisation = m::mock(OrganisationEntity::class);
         $organisation->expects('getId')->withNoArgs()->andReturn($orgId);
 
-        $identity = m::mock(IdentityInterface::class);
+        $identity = m::mock(Identity::class);
         $user = m::mock();
         $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
         $organisationUsers = m::mock();

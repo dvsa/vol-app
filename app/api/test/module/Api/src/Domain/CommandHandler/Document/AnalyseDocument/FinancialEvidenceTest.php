@@ -114,7 +114,7 @@ final class FinancialEvidenceTest extends TestCase
         $this->expectPendingRowCreatedFor([111, 222]);
 
         $captured = [];
-        $this->eventBridgeClient->shouldReceive('putEvents')
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldReceive('putEvents')
             ->twice()
             ->andReturnUsing(function (array $payload) use (&$captured) {
                 $captured[] = $payload['Entries'][0];
@@ -181,7 +181,7 @@ final class FinancialEvidenceTest extends TestCase
 
         $this->expectPendingRowCreatedFor([222]);
 
-        $this->eventBridgeClient->shouldReceive('putEvents')->once()->andReturnNull();
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldReceive('putEvents')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(
             AnalyseFinancialEvidence::create(['application' => self::APPLICATION_ID])
@@ -198,7 +198,7 @@ final class FinancialEvidenceTest extends TestCase
         $this->analysisRepo->shouldReceive('fetchDocumentIdsWithActiveAnalysis')->once()->andReturn([]);
         $this->expectPendingRowCreatedFor([111]);
 
-        $this->eventBridgeClient->shouldReceive('putEvents')
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldReceive('putEvents')
             ->once()
             ->andThrow(new \RuntimeException('EventBridge unavailable'));
 
@@ -217,7 +217,7 @@ final class FinancialEvidenceTest extends TestCase
         $this->givenApplicationWithDocuments([]);
 
         $this->analysisRepo->shouldNotReceive('createPending');
-        $this->eventBridgeClient->shouldNotReceive('putEvents');
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldNotReceive('putEvents');
 
         $result = $this->sut->handleCommand(
             AnalyseFinancialEvidence::create(['application' => self::APPLICATION_ID])
@@ -245,7 +245,7 @@ final class FinancialEvidenceTest extends TestCase
             ->with([999], m::type(\DateTimeInterface::class))->once()->andReturn([]);
         $this->expectPendingRowCreatedFor([999]);
 
-        $this->eventBridgeClient->shouldReceive('putEvents')->once()->andReturnNull();
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldReceive('putEvents')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(AnalyseFinancialEvidence::create([
             'application' => self::APPLICATION_ID,

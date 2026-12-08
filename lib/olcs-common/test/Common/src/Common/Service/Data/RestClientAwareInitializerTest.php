@@ -52,7 +52,7 @@ final class RestClientAwareInitializerTest extends MockeryTestCase
             ->andReturn($restClient);
 
         $translator = m::mock(Translator::class);
-        $translator->expects('getLocale')
+        $translator->shouldAllowMockingMethod('getLocale')->expects('getLocale')
             ->withNoArgs()
             ->andReturn($lang);
 

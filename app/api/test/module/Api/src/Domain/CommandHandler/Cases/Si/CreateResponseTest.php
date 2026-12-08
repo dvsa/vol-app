@@ -20,8 +20,8 @@ use Dvsa\Olcs\Api\Entity\Doc\Document as DocumentEntity;
 use Dvsa\Olcs\Api\Entity\System\Category as CategoryEntity;
 use Dvsa\Olcs\Api\Service\Nr\MsiResponse as MsiResponseService;
 use LmcRbacMvc\Service\AuthorizationService;
-use LmcRbacMvc\Identity\IdentityInterface;
 use Dvsa\Olcs\Transfer\Command\Document\Upload as UploadCmd;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 final class CreateResponseTest extends AbstractCommandHandlerTestCase
 {
@@ -98,7 +98,7 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class))->andReturnNull();
         $this->repoMap['Document']->expects('fetchById')->with($documentId)->andReturn($responseDocument);
 
-        $rbacIdentity = m::mock(IdentityInterface::class);
+        $rbacIdentity = m::mock(Identity::class);
         $rbacIdentity->expects('getUser')->withNoArgs()->andReturn($user);
 
         $this->mockedSmServices[AuthorizationService::class]

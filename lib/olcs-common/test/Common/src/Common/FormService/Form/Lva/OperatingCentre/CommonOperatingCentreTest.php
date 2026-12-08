@@ -14,6 +14,7 @@ use Laminas\Form\Form;
 use Laminas\Http\Request;
 use Common\Service\Helper\FormHelperService;
 use Laminas\InputFilter\InputFilterInterface;
+use Laminas\Form\FieldsetInterface;
 
 final class CommonOperatingCentreTest extends MockeryTestCase
 {
@@ -60,7 +61,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->expects('get')
             ->with('form-actions')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('remove')
                 ->once()
                 ->with('addAnother')
@@ -71,7 +72,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->shouldReceive('get')
             ->with('address')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                 ->with('postcode')
                 ->andReturn(
@@ -119,7 +120,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->expects('get')
             ->with('permission')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('permission')
                     ->andReturn($permission)
@@ -154,7 +155,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->expects('get')
             ->with('form-actions')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('remove')
                     ->once()
                     ->with('addAnother')
@@ -175,7 +176,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->shouldReceive('get')
             ->with('address')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('postcode')
                     ->andReturn(
@@ -212,7 +213,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->shouldReceive('get')
             ->with('form-actions')->twice()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('has')
                     ->once()
                     ->with('addAnother')
@@ -237,7 +238,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->shouldReceive('get')
             ->with('address')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('postcode')
                     ->andReturn(
@@ -274,7 +275,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->expects('get')
             ->with('form-actions')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('remove')
                     ->once()
                     ->with('addAnother')
@@ -290,7 +291,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
-        $addressElement = m::mock(ElementInterface::class);
+        $addressElement = m::mock(FieldsetInterface::class);
         $addressElement->shouldReceive('remove')
             ->once()
             ->with('searchPostcode')
@@ -349,7 +350,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->expects('get')
             ->with('form-actions')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('remove')
                     ->once()
                     ->with('addAnother')
@@ -367,7 +368,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->with(false)
             ->andReturnNull();
 
-        $data = m::mock(ElementInterface::class);
+        $data = m::mock(FieldsetInterface::class);
         $data->expects('has')
             ->with('noOfTrailersRequired')
             ->andReturn(true);
@@ -399,7 +400,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->shouldReceive('get')
             ->with('address')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('postcode')
                     ->andReturn(

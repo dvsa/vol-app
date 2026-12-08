@@ -41,22 +41,22 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escape' => true,
         ];
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->twice()
             ->with('Yes')
             ->andReturn('translated yes');
 
-        $this->view->shouldReceive('escapeHtml')
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->twice()
             ->with('translated yes')
             ->andReturn('escaped and translated yes');
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->twice()
             ->with('No')
             ->andReturn('translated no');
 
-        $this->view->shouldReceive('escapeHtml')
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->twice()
             ->with('translated no')
             ->andReturn('escaped and translated no');
@@ -81,17 +81,17 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escape' => false,
         ];
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->twice()
             ->with('Yes')
             ->andReturn('translated yes');
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->twice()
             ->with('No')
             ->andReturn('translated no');
 
-        $this->view->shouldReceive('escapeHtml')->never();
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')->never();
 
         $expected =
             'translated yes' . AnswerFormatter::SEPARATOR .
@@ -146,13 +146,13 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escape' => true,
         ];
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->times(3)
             ->andReturnUsing(
                 fn($arg) => 'translated ' . $arg
             );
 
-        $this->view->shouldReceive('escapeHtml')
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->times(3)
             ->andReturnUsing(
                 fn($arg) => 'escaped and ' . $arg
@@ -181,13 +181,13 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escape' => false,
         ];
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->times(3)
             ->andReturnUsing(
                 fn($arg) => 'translated ' . $arg
             );
 
-        $this->view->shouldReceive('escapeHtml')->never();
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')->never();
 
         $expected =
             'translated 1' . AnswerFormatter::SEPARATOR .

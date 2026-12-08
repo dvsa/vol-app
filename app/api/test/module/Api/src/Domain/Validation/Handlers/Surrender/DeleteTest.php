@@ -30,7 +30,7 @@ final class DeleteTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->withNoArgs()->andReturn(7);
+        $dto->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->andReturn(7);
 
         $canAccessLicence = m::mock(CanAccessLicence::class);
         $this->validatorManager->setService('canAccessLicence', $canAccessLicence);

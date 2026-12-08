@@ -18,6 +18,7 @@ use Mockery\MockInterface;
 use Dvsa\OlcsTest\MocksServicesTrait;
 use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * @see RefreshTokens
@@ -105,7 +106,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     protected function adapter(): ValidatableAdapterInterface
     {
         if (!$this->serviceManager->has(ValidatableAdapterInterface::class)) {
-            $adapter = m::mock(ValidatableAdapterInterface::class);
+            $adapter = m::mock(CognitoAdapter::class);
             $this->serviceManager->setService(ValidatableAdapterInterface::class, $adapter);
         }
 

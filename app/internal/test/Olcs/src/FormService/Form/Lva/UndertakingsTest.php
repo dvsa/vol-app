@@ -13,6 +13,7 @@ namespace OlcsTest\FormService\Form\Lva;
 use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Olcs\FormService\Form\Lva\Undertakings;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Undertakings (Declarations) Form Service Test
@@ -37,7 +38,7 @@ final class UndertakingsTest extends AbstractLvaFormServiceTestCase
             ->with('form-actions')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('save')
                     ->once()

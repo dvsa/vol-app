@@ -29,7 +29,7 @@ final class CanAccessBusRegWithIdTest extends AbstractHandlerTestCase
 
         /** @var CommandInterface | m\MockInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->withNoArgs()->andReturn($id);
+        $dto->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn($id);
 
         $this->setIsValid('canAccessBusReg', [$id], $canAccess);
 

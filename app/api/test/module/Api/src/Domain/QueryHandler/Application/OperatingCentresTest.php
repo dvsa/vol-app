@@ -27,6 +27,8 @@ use Dvsa\Olcs\Api\Domain\QueryHandler\Application\OperatingCentres as QueryHandl
 use Dvsa\Olcs\Transfer\Query\Application\OperatingCentres as Qry;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Domain\Repository;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 /**
  * Operating Centres Test
@@ -85,7 +87,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(true)->getMock();
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
@@ -176,7 +178,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
@@ -272,7 +274,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
@@ -369,7 +371,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
@@ -457,7 +459,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false)->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
@@ -504,7 +506,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         $mockedRole = m::mock(Role::class)->expects('getRole')
             ->withNoArgs()->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY)->getMock();
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')
                 ->withNoArgs()->andReturn(new ArrayCollection([$mockedRole]))->getMock()
         )->getMock();

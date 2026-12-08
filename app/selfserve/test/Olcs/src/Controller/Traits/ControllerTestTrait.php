@@ -154,7 +154,7 @@ trait ControllerTestTrait
             ->getMock();
 
         $this->sut
-            ->shouldReceive($method)
+            ->shouldAllowMockingMethod($method)->shouldReceive($method)
             ->with(
                 m::on(
                     function ($cmd) use ($expectedDtoData, $class) {

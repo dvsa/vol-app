@@ -15,8 +15,8 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails as ContactDetailsEntity;
 use Dvsa\Olcs\Api\Entity\User\UserPasswordReset as UserPasswordResetEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery as m;
+use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * @see ForgotPassword
@@ -37,7 +37,7 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->command = $this->getCommand();
-        $this->sut = new ForgotPassword(m::mock(ValidatableAdapterInterface::class)->shouldIgnoreMissing(), m::mock(PasswordService::class)->shouldIgnoreMissing());
+        $this->sut = new ForgotPassword(m::mock(CognitoAdapter::class)->shouldIgnoreMissing(), m::mock(PasswordService::class)->shouldIgnoreMissing());
 
         parent::setUp();
     }
@@ -72,7 +72,7 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class);
         $user->expects('canResetPassword')->withNoArgs()->andReturnTrue();
-        $user->expects('getLoginId')->withNoArgs()->andReturn($id);
+        $user->expects('getLoginId')->withNoArgs()->andReturn($this->username);
         $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
 
         $this->repoMap['User']->expects('fetchEnabledIdentityByLoginId')->with($this->username)->andReturn($user);

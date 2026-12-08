@@ -28,7 +28,7 @@ final class SignatureTest extends QueryHandlerTestCase
         $mockSurrender = m::mock(\Dvsa\Olcs\Api\Entity\Surrender::class);
         $mockSurrender->expects('serialize')
             ->with(['signatureType', 'digitalSignature', 'licence'])->andReturn(['test']);
-        $this->repoMap['Surrender']->
+        $this->repoMap['Surrender']->shouldAllowMockingMethod('fetchOneByLicence')->
         shouldReceive('fetchOneByLicence')->once()->with(1, 1)->andReturn($mockSurrender);
         $result = $this->sut->handleQuery($query);
         $this->assertEquals(['test'], $result->serialize());

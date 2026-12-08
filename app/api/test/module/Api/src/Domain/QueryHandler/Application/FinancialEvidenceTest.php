@@ -24,8 +24,8 @@ use Dvsa\Olcs\Api\Entity\Application\Application;
 use Doctrine\ORM\Query;
 use Dvsa\Olcs\Api\Service\FinancialStandingHelperService;
 use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
-use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 /**
  * Financial Evidence Test
@@ -128,7 +128,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             ->expects('getRequiredFinance')
             ->with($mockApplication)
             ->andReturn($totalRequired);
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 

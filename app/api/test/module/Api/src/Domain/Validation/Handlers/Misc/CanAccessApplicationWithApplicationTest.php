@@ -39,7 +39,7 @@ final class CanAccessApplicationWithApplicationTest extends AbstractHandlerTestC
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getApplication')->withNoArgs()->andReturn(111);
+        $dto->shouldAllowMockingMethod('getApplication')->expects('getApplication')->withNoArgs()->andReturn(111);
 
         $this->setIsValid('canAccessApplication', [111], $canAccess);
 

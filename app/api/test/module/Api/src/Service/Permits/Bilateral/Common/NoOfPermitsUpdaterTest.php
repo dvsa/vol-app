@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\ApplicationFeesClearer;
 use Dvsa\Olcs\Api\Service\Permits\Bilateral\Common\NoOfPermitsUpdater;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Fee\FeeType;
 
 /**
  * NoOfPermitsUpdaterTest

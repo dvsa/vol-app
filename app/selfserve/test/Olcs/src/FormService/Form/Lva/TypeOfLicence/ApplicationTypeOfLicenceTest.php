@@ -13,6 +13,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\TypeOfLicence\ApplicationTypeOfLicence;
 use Laminas\Form\Form;
 use Common\FormService\FormServiceManager;
+use Laminas\Form\FieldsetInterface;
 
 final class ApplicationTypeOfLicenceTest extends MockeryTestCase
 {
@@ -44,7 +45,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('form-actions')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                 ->with('saveAndContinue')
                 ->andReturn(
@@ -76,7 +77,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->once()
             ->andReturn(
                 m::mock(ElementInterface::class)
-                ->shouldReceive('alterForm')
+                ->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
                 ->andReturnNull()

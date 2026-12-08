@@ -125,7 +125,7 @@ final class ConversationTest extends TestCase
                 'isMessagingFileUploadEnabled' => true,
             ],
         ];
-        $mockResponse->shouldReceive('getResult')->withNoArgs()
+        $mockResponse->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()
                      ->once()
                      ->andReturn($result);
         $mockNavigationPlugin->shouldReceive('findBy')
@@ -139,7 +139,7 @@ final class ConversationTest extends TestCase
                 'isMessagingDisabled' => true,
             ],
         ];
-        $mockResponse->shouldReceive('getResult')->withNoArgs()
+        $mockResponse->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()
                      ->once()
                      ->andReturn($result);
         $mockNavigationPlugin->shouldReceive('findBy')

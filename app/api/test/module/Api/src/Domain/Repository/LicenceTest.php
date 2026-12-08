@@ -120,7 +120,7 @@ final class LicenceTest extends RepositoryTestCase
         yield 'an int id' => [1];
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(1);
+        $query->shouldAllowMockingMethod('getId')->shouldReceive('getId')->andReturn(1);
         yield 'a query object' => [$query];
     }
 
@@ -327,8 +327,8 @@ final class LicenceTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn(723);
-        $query->shouldReceive('getExcludeStatuses')->withNoArgs()->twice()->andReturn(['status1', 'status2']);
+        $query->shouldAllowMockingMethod('getOrganisation')->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn(723);
+        $query->shouldAllowMockingMethod('getExcludeStatuses')->shouldReceive('getExcludeStatuses')->withNoArgs()->twice()->andReturn(['status1', 'status2']);
 
         $this->sut->applyListFilters($qb, $query);
 

@@ -43,7 +43,7 @@ final class PhoneContactTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $mockQuery = m::mock(QueryInterface::class)
-            ->expects('getContactDetailsId')->with()->andReturn(self::CONTACT_DETAILS_ID)
+            ->shouldAllowMockingMethod('getContactDetailsId')->expects('getContactDetailsId')->with()->andReturn(self::CONTACT_DETAILS_ID)
             ->getMock();
 
         $this->sut->applyListFilters($qb, $mockQuery);

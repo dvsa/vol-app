@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\ById as QryClass;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Exception;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
 
 /**
  * ById Test

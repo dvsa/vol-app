@@ -42,7 +42,7 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
     public function testInvokeFromLoginPage(): void
     {
         $instance = m::mock(LoginController::class);
-        $instance->shouldNotReceive('getEventManager->attach');
+        $instance->shouldAllowMockingMethod('getEventManager')->shouldNotReceive('getEventManager');
         $container = m::mock(ContainerInterface::class);
         $container->shouldNotReceive('get');
 

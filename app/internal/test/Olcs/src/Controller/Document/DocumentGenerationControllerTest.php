@@ -35,7 +35,7 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
 
     public function testNewLetterEntryRedirectsToTheLettersFlow(): void
     {
-        $this->sut->expects('params')->with('id')->andReturn('new-7');
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->with('id')->andReturn('new-7');
         $this->sut->expects('isLettersDatabaseDrivenEnabled')->withNoArgs()->andReturn(true);
 
         $result = $this->sut->listTemplateBookmarksAction();
@@ -52,12 +52,12 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
      */
     public function testPlainTemplateIdLoadsBookmarksEvenWhenLinkedToALetterType(): void
     {
-        $this->sut->expects('params')->with('id')->andReturn('7');
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->with('id')->andReturn('7');
         $this->sut->expects('isLettersDatabaseDrivenEnabled')->withNoArgs()->andReturn(true);
 
         $paragraphs = m::mock(CqrsResponse::class);
         $paragraphs->expects('isOk')->withNoArgs()->andReturn(false);
-        $this->sut->shouldReceive('handleQuery')->once()->andReturn($paragraphs);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturn($paragraphs);
 
         $result = $this->sut->listTemplateBookmarksAction();
 
@@ -107,7 +107,7 @@ final class DocumentGenerationControllerTest extends MockeryTestCase
             ]])
             ->once()
             ->andReturn($response);
-        $sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $method = new \ReflectionMethod(DocumentGenerationController::class, 'redirectToLetterChoices');
 

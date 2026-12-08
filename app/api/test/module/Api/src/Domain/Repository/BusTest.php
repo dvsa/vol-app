@@ -41,7 +41,7 @@ final class BusTest extends RepositoryTestCase
         $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getId')->withNoArgs()->andReturn(15);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(15);
 
         $this->assertSame($result, $this->sut->fetchUsingId($query, Query::HYDRATE_OBJECT, 1));
 
@@ -63,7 +63,7 @@ final class BusTest extends RepositoryTestCase
         $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getId')->withNoArgs()->andReturn(15);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(15);
 
         $this->expectException(NotFoundException::class);
         $this->expectExceptionMessage('Resource not found');
@@ -81,7 +81,7 @@ final class BusTest extends RepositoryTestCase
         $this->em->shouldReceive('lock')->never();
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getId')->withNoArgs()->andReturn(15);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(15);
 
         $this->assertSame(['id' => 15], $this->sut->fetchUsingId($query, Query::HYDRATE_ARRAY, 1));
     }
@@ -101,7 +101,7 @@ final class BusTest extends RepositoryTestCase
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(['RESULT']);
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getId')->withNoArgs()->andReturn(15);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(15);
 
         $this->assertSame('RESULT', $this->sut->{$method}($query, $owner));
 
@@ -147,7 +147,7 @@ final class BusTest extends RepositoryTestCase
         $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getId')->withNoArgs()->andReturn(15);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(15);
 
         $this->expectException(NotFoundException::class);
         $this->expectExceptionMessage('Resource not found');
@@ -177,7 +177,8 @@ final class BusTest extends RepositoryTestCase
         $query = m::mock($queryClass);
 
         foreach ($stubs as $method => $value) {
-            $query->shouldReceive($method)->withNoArgs()->andReturn($value);
+            // the last case mocks the bare QueryInterface, which declares no getters
+            $query->shouldAllowMockingMethod($method)->shouldReceive($method)->withNoArgs()->andReturn($value);
         }
 
         $this->sut->applyListFilters($qb, $query);

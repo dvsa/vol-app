@@ -8,6 +8,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\VariationGoodsVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
+use Common\FormService\Form\Lva\LicenceVariationVehicles;
 
 /**
  * Variation Goods Vehicles Test
@@ -60,7 +62,7 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
             ->with('table')
             ->andReturn($mockTableElement);
 
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);
@@ -73,7 +75,7 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
 
         // <<--- START SUT::alterForm
 
-        $mockLicenceVariationVehicles = m::mock('\Common\FormService\FormServiceInterface');
+        $mockLicenceVariationVehicles = m::mock(LicenceVariationVehicles::class);
         $this->formService->setService('lva-licence-variation-vehicles', $mockLicenceVariationVehicles);
 
         $mockLicenceVariationVehicles->expects('alterForm')

@@ -14,6 +14,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Doctrine\Persistence\Mapping\ClassMetadata;
 
 /**
  * OlcsBlameableListener Test
@@ -81,7 +82,7 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $meta = m::mock(\stdClass::class);
+        $meta = m::mock(ClassMetadata::class);
         $meta->shouldReceive('hasAssociation')->with('field')->once()->andReturn(true);
         $field = 'field';
         $eventAdapter = m::mock(AdapterInterface::class);
@@ -138,7 +139,7 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $meta = m::mock(\stdClass::class);
+        $meta = m::mock(ClassMetadata::class);
         $meta->shouldReceive('hasAssociation')->with('field')->once()->andReturn(true);
         $field = 'field';
         $eventAdapter = m::mock(AdapterInterface::class);

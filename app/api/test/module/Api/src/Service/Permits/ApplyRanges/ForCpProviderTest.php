@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Service\Permits\ApplyRanges\ForCpWithNoCountriesProvider;
 use Dvsa\Olcs\Api\Service\Permits\ApplyRanges\RangeSubsetGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
 
 /**
  * ForCpProviderTest

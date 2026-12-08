@@ -36,7 +36,7 @@ final class DeleteTest extends AbstractHandlerTestCase
 
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getIds')->withNoArgs()->andReturn([19, 11, 2015]);
+        $dto->shouldAllowMockingMethod('getIds')->shouldReceive('getIds')->withNoArgs()->andReturn([19, 11, 2015]);
 
         $mockValidator = m::mock(CanAccessTransportManagerApplication::class);
         $this->validatorManager->setService('canAccessTransportManagerApplication', $mockValidator);

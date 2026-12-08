@@ -29,6 +29,7 @@ use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use ReflectionClass;
+use Dvsa\Olcs\Api\Entity\User\Team;
 
 /**
  * Create User Selfserve Test
@@ -82,7 +83,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             'permission' => UserEntity::PERMISSION_ADMIN,
         ];
 
-        $this->mockedAdapter->shouldReceive('register')
+        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')
             ->with('login_id', 'abcdef123456', 'test1@test.me')->once()->byDefault()->andReturnNull();
 
         $command = Cmd::create($data);
@@ -405,7 +406,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             'permission' => UserEntity::PERMISSION_ADMIN,
         ];
 
-        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
+        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andThrow(ClientException::class);
 

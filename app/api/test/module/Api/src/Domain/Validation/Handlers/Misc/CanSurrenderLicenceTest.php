@@ -35,7 +35,7 @@ final class CanSurrenderLicenceTest extends AbstractHandlerTestCase
     {
         $licenceId = 1;
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->withNoArgs()->andReturn($licenceId);
+        $dto->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->andReturn($licenceId);
 
         $this->setIsValid('canAccessLicence', [$licenceId], $canAccess);
         $this->setIsValid('isLicenceSurrenderable', [$licenceId], $isSurrenderable);

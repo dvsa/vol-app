@@ -217,14 +217,14 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
     {
         $fieldset = m::mock(\Laminas\Form\Fieldset::class);
         $hasConvictions = m::mock(\Laminas\Form\Fieldset::class);
-        $hasConvictions->expects('unsetValueOption')->with('Y')->andReturnNull();
-        $hasConvictions->expects('unsetValueOption')->with('N')->andReturnNull();
+        $hasConvictions->shouldAllowMockingMethod('unsetValueOption')->expects('unsetValueOption')->with('Y')->andReturnNull();
+        $hasConvictions->shouldAllowMockingMethod('unsetValueOption')->expects('unsetValueOption')->with('N')->andReturnNull();
         $hasConvictions->expects('setOption')->with('hint', 'string')->andReturnNull();
         $convictions = m::mock(\Laminas\Form\Fieldset::class);
         $convictions->expects('removeAttribute')->with('class')->andReturnNull();
         $hasPreviousLicences = m::mock(\Laminas\Form\Fieldset::class);
-        $hasPreviousLicences->expects('unsetValueOption')->with('Y')->andReturnNull();
-        $hasPreviousLicences->expects('unsetValueOption')->with('N')->andReturnNull();
+        $hasPreviousLicences->shouldAllowMockingMethod('unsetValueOption')->expects('unsetValueOption')->with('Y')->andReturnNull();
+        $hasPreviousLicences->shouldAllowMockingMethod('unsetValueOption')->expects('unsetValueOption')->with('N')->andReturnNull();
         $previousLicences = m::mock(\Laminas\Form\Fieldset::class);
         $previousLicences->expects('removeAttribute')->with('class')->andReturnNull();
         $fieldset->shouldReceive('get')->with('hasConvictions')->times(3)->andReturn($hasConvictions);

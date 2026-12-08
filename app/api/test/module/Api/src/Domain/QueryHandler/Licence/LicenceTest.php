@@ -101,7 +101,7 @@ final class LicenceTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->shouldAllowMockingMethod('fetchOpenApplicationsForLicence')->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 
@@ -176,7 +176,7 @@ final class LicenceTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->shouldAllowMockingMethod('fetchOpenApplicationsForLicence')->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 
@@ -252,7 +252,7 @@ final class LicenceTest extends QueryHandlerTestCase
         $this->repoMap['SystemParameter']->shouldReceive('getDisabledDigitalContinuations')->with()
             ->andReturn($isSystemParamDisabled);
 
-        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->shouldAllowMockingMethod('fetchOpenApplicationsForLicence')->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 
@@ -348,7 +348,7 @@ final class LicenceTest extends QueryHandlerTestCase
         $this->repoMap['Note']->shouldReceive('fetchForOverview')->with(111)->once()->andReturn('latest note');
         $this->repoMap['Licence']->expects('fetchUsingId')->with($query)->andReturn($licence);
 
-        $this->repoMap['Application']->expects('fetchOpenApplicationsForLicence')
+        $this->repoMap['Application']->shouldAllowMockingMethod('fetchOpenApplicationsForLicence')->expects('fetchOpenApplicationsForLicence')
             ->with($query->getId())
             ->andReturn($openApplicationsForLicence);
 

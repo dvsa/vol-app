@@ -50,7 +50,7 @@ final class RepoQuerySourceTest extends MockeryTestCase
         ];
 
         $sectorsRepo = m::mock(AbstractReadonlyRepository::class);
-        $sectorsRepo->shouldReceive($methodName)->withNoArgs()
+        $sectorsRepo->shouldAllowMockingMethod($methodName)->shouldReceive($methodName)->withNoArgs()
             ->once()
             ->andReturn($queryResponse);
 

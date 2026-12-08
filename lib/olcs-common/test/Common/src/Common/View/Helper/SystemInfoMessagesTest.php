@@ -46,12 +46,12 @@ final class SystemInfoMessagesTest extends MockeryTestCase
             ->andReturn($mockQryCntr);
 
         $mockResp = m::mock(ResponseInterface::class);
-        $mockResp->shouldReceive('getResult')
+        $mockResp->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')
             ->withNoArgs()
             ->times((int)$isOk)
             ->andReturn($data)
             //
-            ->shouldReceive('isOk')
+            ->getMock()->shouldAllowMockingMethod('isOk')->shouldReceive('isOk')
             ->withNoArgs()->once()
             ->andReturn($isOk);
 

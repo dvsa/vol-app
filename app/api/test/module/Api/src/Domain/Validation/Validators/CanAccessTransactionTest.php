@@ -45,7 +45,7 @@ final class CanAccessTransactionTest extends AbstractValidatorsTestCase
         $entity = m::mock(Transaction::class);
 
         $repo = $this->mockRepo('Transaction');
-        $repo->expects('fetchByReference')->with('ABC1')->andReturn($entity);
+        $repo->shouldAllowMockingMethod('fetchByReference')->expects('fetchByReference')->with('ABC1')->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], true);
 

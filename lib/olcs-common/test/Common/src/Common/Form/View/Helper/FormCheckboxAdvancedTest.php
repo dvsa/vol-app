@@ -33,7 +33,7 @@ final class FormCheckboxAdvancedTest extends MockeryTestCase
         $mockView = m::mock(RendererInterface::class)->makePartial();
         $mockView->data = 'data';
         $mockView
-            ->expects('partial')
+            ->shouldAllowMockingMethod('partial')->expects('partial')
             ->with(
                 'partials/form/checkbox-advanced',
                 ['element' => $mockElement, 'content' => 'content', 'data' => 'data']

@@ -134,7 +134,7 @@ final class CrudActionTraitTest extends MockeryTestCase
             )
             ->andReturn($baseRoute);
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRoute')
             ->once()
             ->with($expectRoute, $expectRoutePrms, ['query' => null], true)
@@ -242,7 +242,7 @@ final class CrudActionTraitTest extends MockeryTestCase
             ->andReturnNull();
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('refresh')->withNoArgs()
             ->once()
             ->andReturn('RESPONSE');

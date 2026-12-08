@@ -48,7 +48,7 @@ final class AddressFormatterInitializerTest extends MockeryTestCase
         $container = m::mock(ContainerInterface::class);
 
         $instance = m::mock(stdClass::class);
-        $instance->shouldReceive('setAddressFormatter')
+        $instance->shouldAllowMockingMethod('setAddressFormatter')->shouldReceive('setAddressFormatter')
             ->never();
 
         $this->assertSame(
@@ -83,7 +83,7 @@ final class AddressFormatterInitializerTest extends MockeryTestCase
         $container = m::mock(ContainerInterface::class);
 
         $instance = m::mock(stdClass::class);
-        $instance->shouldReceive('setAddressFormatter')
+        $instance->shouldAllowMockingMethod('setAddressFormatter')->shouldReceive('setAddressFormatter')
             ->never();
 
         $this->assertSame(

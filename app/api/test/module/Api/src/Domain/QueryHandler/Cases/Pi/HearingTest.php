@@ -49,7 +49,7 @@ final class HearingTest extends QueryHandlerTestCase
             ->withNoArgs()->once()->andReturn(['slaTarget' => $slaTargetDate]);
 
         $mockResult = m::mock(BundleSerializableInterface::class);
-        $mockResult->shouldReceive('getPi')->withNoArgs()->twice()->andReturn($mockPi);
+        $mockResult->shouldAllowMockingMethod('getPi')->shouldReceive('getPi')->withNoArgs()->twice()->andReturn($mockPi);
 
         $this->repoMap['PiHearing']->expects('fetchUsingId')
             ->with($query)

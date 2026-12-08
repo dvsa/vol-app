@@ -32,7 +32,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithViewModelReturnsViewModel(): void
     {
-        $this->sut->expects('attachCurrentMessages')->withNoArgs()->andReturnNull();
+        $this->sut->shouldAllowMockingMethod('attachCurrentMessages')->expects('attachCurrentMessages')->withNoArgs()->andReturnNull();
 
         $view = new \Laminas\View\Model\ViewModel();
 
@@ -44,7 +44,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithNormalRequest(): void
     {
-        $this->sut->expects('attachCurrentMessages')->withNoArgs()->andReturnNull()
+        $this->sut->shouldAllowMockingMethod('attachCurrentMessages')->expects('attachCurrentMessages')->withNoArgs()->andReturnNull()
             ->shouldReceive('getRequest')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
@@ -52,7 +52,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
                 ->andReturn(false)
                 ->getMock()
             )
-            ->shouldReceive('handleQuery')
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->andReturn(
                 m::mock()
                 ->shouldReceive('getResult')->withNoArgs()
@@ -68,7 +68,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicenceId')->withNoArgs()
+            ->getMock()->shouldAllowMockingMethod('getLicenceId')->shouldReceive('getLicenceId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
@@ -98,7 +98,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithXmlHttpRequest(): void
     {
-        $this->sut->expects('attachCurrentMessages')->withNoArgs()->andReturnNull()
+        $this->sut->shouldAllowMockingMethod('attachCurrentMessages')->expects('attachCurrentMessages')->withNoArgs()->andReturnNull()
             ->shouldReceive('getRequest')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
@@ -106,7 +106,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
                 ->andReturn(true)
                 ->getMock()
             )
-            ->shouldReceive('handleQuery')
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('getResult')->withNoArgs()
@@ -122,7 +122,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicenceId')->withNoArgs()
+            ->getMock()->shouldAllowMockingMethod('getLicenceId')->shouldReceive('getLicenceId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();

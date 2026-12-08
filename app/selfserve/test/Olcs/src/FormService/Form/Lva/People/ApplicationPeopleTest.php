@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace OlcsTest\FormService\Form\Lva\People;
 
-use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Common\Form\Form;
 use Common\FormService\FormServiceManager;
@@ -14,6 +13,7 @@ use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Olcs\FormService\Form\Lva\People\ApplicationPeople as Sut;
 use Common\Form\Elements\Validators\TableRequiredValidator;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\Element;
 
 /**
  * Application People Test
@@ -72,7 +72,7 @@ final class ApplicationPeopleTest extends MockeryTestCase
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(Element::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
@@ -111,7 +111,7 @@ final class ApplicationPeopleTest extends MockeryTestCase
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(Element::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()

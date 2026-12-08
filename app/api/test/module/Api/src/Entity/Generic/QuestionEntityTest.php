@@ -158,7 +158,7 @@ final class QuestionEntityTest extends EntityTester
         $answersArrayCollection = new ArrayCollection([$answer1, $answer2, $answer3]);
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->expects('getAnswers')
+        $qaEntity->shouldAllowMockingMethod('getAnswers')->expects('getAnswers')
             ->withNoArgs()
             ->andReturn($answersArrayCollection);
 

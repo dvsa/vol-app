@@ -163,10 +163,10 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $this->validateMockRepoType($name, $class);
 
         $class
-            ->shouldReceive('getRefdataReference')->andReturnUsing($this->mapRefData(...))
-            ->shouldReceive('getReference')->andReturnUsing($this->mapReference(...))
-            ->shouldReceive('getCategoryReference')->andReturnUsing($this->mapCategoryReference(...))
-            ->shouldReceive('getSubCategoryReference')->andReturnUsing($this->mapSubCategoryReference(...));
+            ->shouldAllowMockingMethod('getRefdataReference')->shouldReceive('getRefdataReference')->andReturnUsing($this->mapRefData(...))
+            ->getMock()->shouldAllowMockingMethod('getReference')->shouldReceive('getReference')->andReturnUsing($this->mapReference(...))
+            ->getMock()->shouldAllowMockingMethod('getCategoryReference')->shouldReceive('getCategoryReference')->andReturnUsing($this->mapCategoryReference(...))
+            ->getMock()->shouldAllowMockingMethod('getSubCategoryReference')->shouldReceive('getSubCategoryReference')->andReturnUsing($this->mapSubCategoryReference(...));
 
         $this->repoMap[$name] = $class;
 

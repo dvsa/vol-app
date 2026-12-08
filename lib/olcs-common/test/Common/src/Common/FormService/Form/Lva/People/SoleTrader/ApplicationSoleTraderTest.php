@@ -40,8 +40,8 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         $params['canModify'] = true;
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->expects('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('disqualify')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(Form::class);
 
@@ -67,7 +67,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $get = m::mock();
-        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('disqualify')->andReturn($get);
         $get->shouldReceive('setValue')
             ->once()
             ->with('foo')
@@ -97,7 +97,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $formActions = m::mock(ElementInterface::class);
         $get = m::mock();
-        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('disqualify')->andReturn($get);
         $get->shouldReceive('setValue')
             ->once()
             ->with('foo')

@@ -38,7 +38,7 @@ final class EcmtPermitFeesTest extends QueryHandlerTestCase
         $queryProductReferences = [$feeProductReference1, $feeProductReference2];
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getProductReferences')->withNoArgs()
+        $query->shouldAllowMockingMethod('getProductReferences')->expects('getProductReferences')->withNoArgs()
             ->andReturn($queryProductReferences);
 
         $result = $this->sut->handleQuery($query);

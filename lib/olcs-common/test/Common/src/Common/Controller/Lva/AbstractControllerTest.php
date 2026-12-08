@@ -30,9 +30,9 @@ class AbstractControllerTest extends MockeryTestCase
         $event = $this->createEvent($sut, $skipPreDispatch);
 
         if ($toggleAware) {
-            $sut->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturn($enabled);
+            $sut->shouldAllowMockingMethod('featuresEnabled')->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturn($enabled);
         } else {
-            $sut->shouldNotReceive('featuresEnabled');
+            $sut->shouldAllowMockingMethod('featuresEnabled')->shouldNotReceive('featuresEnabled');
         }
 
         $allowed = !$toggleAware || $enabled;
@@ -87,7 +87,7 @@ class AbstractControllerTest extends MockeryTestCase
         $event = $this->createEvent($sut, false);
         $redirect = new Response();
         $redirect->setStatusCode(302);
-        $sut->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturnTrue();
+        $sut->shouldAllowMockingMethod('featuresEnabled')->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturnTrue();
         $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once()->andReturnNull();
         $sut->shouldReceive('preDispatch')->withNoArgs()->once()->andReturn($redirect);
         $sut->shouldNotReceive('indexAction');
@@ -99,7 +99,7 @@ class AbstractControllerTest extends MockeryTestCase
     public function testMissingRouteMatchStillThrows(): void
     {
         $sut = $this->createController(true);
-        $sut->shouldNotReceive('featuresEnabled');
+        $sut->shouldAllowMockingMethod('featuresEnabled')->shouldNotReceive('featuresEnabled');
 
         $this->expectException(DomainException::class);
         $sut->onDispatch(new MvcEvent());

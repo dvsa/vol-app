@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OlcsTest\FormService\Form\Lva\BusinessType;
 
 use Common\Service\Helper\FormHelperService;
-use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\BusinessType\ApplicationBusinessType;
@@ -13,6 +12,7 @@ use Laminas\Form\Form;
 use Laminas\Form\Element;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 final class ApplicationBusinessTypeTest extends MockeryTestCase
 {
@@ -54,7 +54,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
             ->andReturn($mockForm);
 
         $mockApplication = m::mock(Form::class);
-        $mockApplication->shouldReceive('alterForm')
+        $mockApplication->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($mockForm)
             ->andReturnNull();
@@ -73,7 +73,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
 
         $mockElement = m::mock(Element::class);
 
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
@@ -81,7 +81,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(Element::class)
                 ->shouldReceive('setLabel')
                 ->with('lva.external.return.link')
                 ->once()
@@ -102,7 +102,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
         $mockForm->expects('get')->with('data')
             ->andReturn(
-                m::mock(ElementInterface::class)->expects('get')
+                m::mock(FieldsetInterface::class)->expects('get')
                     ->with('type')
                     ->andReturn($mockElement)
                     ->getMock()
@@ -125,7 +125,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
             ->andReturnNull();
 
         $mockApplication = m::mock(Form::class);
-        $mockApplication->shouldReceive('alterForm')
+        $mockApplication->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($mockForm)
             ->andReturnNull();
@@ -150,7 +150,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
 
         $mockElement = m::mock(Element::class);
 
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
@@ -158,7 +158,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(Element::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
@@ -179,7 +179,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
         $mockForm->expects('get')->with('data')
             ->andReturn(
-                m::mock(ElementInterface::class)->expects('get')
+                m::mock(FieldsetInterface::class)->expects('get')
                     ->with('type')
                     ->andReturn($mockElement)
                     ->getMock()
@@ -202,7 +202,7 @@ final class ApplicationBusinessTypeTest extends MockeryTestCase
             ->andReturnNull();
 
         $mockApplication = m::mock(Form::class);
-        $mockApplication->shouldReceive('alterForm')
+        $mockApplication->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($mockForm)
             ->andReturnNull();

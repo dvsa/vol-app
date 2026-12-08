@@ -97,10 +97,11 @@ trait MocksAbstractCommandHandlerServicesTrait
     protected function transactionManager(): MockInterface
     {
         if (! $this->serviceManager()->has('TransactionManager')) {
-            $this->serviceManager()->setService(
-                'TransactionManager',
-                $this->setUpMockService(TransactionManagerInterface::class)
-            );
+            $instance = $this->setUpMockService(TransactionManagerInterface::class);
+            foreach (['beginTransaction', 'commit', 'rollback'] as $method) {
+                $instance->shouldReceive($method)->withNoArgs()->zeroOrMoreTimes()->andReturnNull()->byDefault();
+            }
+            $this->serviceManager()->setService('TransactionManager', $instance);
         }
         return $this->serviceManager()->get('TransactionManager');
     }

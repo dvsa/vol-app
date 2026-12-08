@@ -30,8 +30,8 @@ final class CreateTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getApplication')->withNoArgs()->andReturn(24);
-        $dto->shouldReceive('getUser')->withNoArgs()->andReturn(11);
+        $dto->shouldAllowMockingMethod('getApplication')->expects('getApplication')->withNoArgs()->andReturn(24);
+        $dto->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()->andReturn(11);
 
         $mockApplicationValidator = m::mock(CanAccessApplication::class);
         $this->validatorManager->setService('canAccessApplication', $mockApplicationValidator);

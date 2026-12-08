@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Entity\Person\Person as PersonEntity;
 use Dvsa\Olcs\Transfer\Query\Search\Licence as Qry;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact;
 
 /**
  * @see LicenceQueryHandler
@@ -183,7 +184,7 @@ final class LicenceTest extends QueryHandlerTestCase
         $address = m::mock(AddressEntity ::class)->makePartial();
 
         /** @var PhoneContactEntity $phoneContact */
-        $phoneContact = m::mock(PhoneContactEntity::class)->makePartial();
+        $phoneContact = m::mock(PhoneContact::class)->makePartial();
         $phoneContact->expects('serialize')->with(['phoneContactType'])
             ->andReturn(['foo' => 'bar']);
         $phoneContacts = [

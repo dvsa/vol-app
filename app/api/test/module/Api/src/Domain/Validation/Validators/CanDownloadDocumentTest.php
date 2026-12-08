@@ -56,7 +56,7 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
             ->expects('fetchList')
             ->andReturn(new ArrayCollection([]));
         $this->mockRepo(Repository\TxcInbox::class)
-            ->expects('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(self::DOCUMENT_ID)
             ->andReturn([]);
 
@@ -107,7 +107,7 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
 
         $identity = m::mock(IdentityInterface::class);
         $user = m::mock();
-        $identity->allows('getUser')->andReturn($user);
+        $identity->shouldAllowMockingMethod('getUser')->allows('getUser')->andReturn($user);
         $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
         $user->allows('getRelatedOrganisation')->andReturn($organisation);
         $user->allows('isSystemUser')->andReturn(false);

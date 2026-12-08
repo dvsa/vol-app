@@ -13,6 +13,7 @@ use Olcs\FormService\Form\Lva\LicenceTrailers;
 use Laminas\Form\Form;
 use Laminas\Http\Request;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
+use Laminas\Form\FieldsetInterface;
 
 final class LicenceTrailersTest extends MockeryTestCase
 {
@@ -41,12 +42,12 @@ final class LicenceTrailersTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('table')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                 ->with('table')
                 ->andReturn(
                     m::mock(ElementInterface::class)
-                    ->shouldReceive('setTable')
+                    ->shouldAllowMockingMethod('setTable')->shouldReceive('setTable')
                     ->with($mockTable)
                     ->once()
                     ->andReturnNull()
@@ -59,7 +60,7 @@ final class LicenceTrailersTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('form-actions')->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                 ->with('save')
                 ->andReturn(

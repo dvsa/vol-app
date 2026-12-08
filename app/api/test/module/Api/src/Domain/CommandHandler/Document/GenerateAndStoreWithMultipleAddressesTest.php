@@ -149,7 +149,7 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
             ]);
         $mockLicence = m::mock(Licence::class);
         $organisation = m::mock();
-        $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $mockLicence->shouldAllowMockingMethod('getOrganisation')->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
         $organisation->expects('getCompanyOrLlpNo')->withNoArgs()->andReturn('1234567');
         $this->setUpMockLicence($mockLicence, true);
 
@@ -218,7 +218,7 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
     protected function setUpMockLicence(mixed $mockLicence, bool $noCorrespondanceAddress = false): void
     {
         $this->repoMap['Licence']->expects('fetchWithAddressesUsingId')->with(1)->andReturn(
-            $mockLicence->shouldReceive('getCorrespondenceCd')->withNoArgs()->andReturn(
+            $mockLicence->shouldAllowMockingMethod('getCorrespondenceCd')->shouldReceive('getCorrespondenceCd')->withNoArgs()->andReturn(
                 $this->addressProvider('correspondenceAddress', $noCorrespondanceAddress)['correspondenceAddress']
             )->getMock()
         );

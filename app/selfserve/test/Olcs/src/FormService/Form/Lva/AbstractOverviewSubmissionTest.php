@@ -37,7 +37,7 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
 
         $this->mockTranslationHelper = m::mock(Translate::class);
         $this->mockTranslationHelper
-            ->shouldReceive('translateReplace')->with('application.payment-submission.amount.value', ['999.00'])
+            ->shouldAllowMockingMethod('translateReplace')->shouldReceive('translateReplace')->with('application.payment-submission.amount.value', ['999.00'])
             ->andReturnUsing(
                 fn($text, $params) => '_TRLTD_' . $text . '[' . implode('|', $params) . ']'
             );

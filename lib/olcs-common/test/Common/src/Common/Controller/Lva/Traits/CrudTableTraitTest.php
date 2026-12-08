@@ -56,16 +56,16 @@ final class CrudTableTraitTest extends MockeryTestCase
             ->andReturn('redirect')
             ->getMock();
 
-        $this->sut->expects('getIdentifierIndex')->withNoArgs()
+        $this->sut->shouldAllowMockingMethod('getIdentifierIndex')->expects('getIdentifierIndex')->withNoArgs()
             ->andReturn('application')
-            ->shouldReceive('getIdentifier')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('getIdentifier')->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(123)
-            ->shouldReceive('isButtonPressed')
+            ->getMock()->shouldAllowMockingMethod('isButtonPressed')->shouldReceive('isButtonPressed')
             ->with('addAnother')->once()
             ->andReturn(true)
-            ->shouldReceive('redirect')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->withNoArgs()->once()
             ->andReturn($redirectMock)
-            ->shouldReceive('params')
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')
             ->with('action')->once()
             ->andReturn('add');
 
@@ -95,16 +95,16 @@ final class CrudTableTraitTest extends MockeryTestCase
 
         $this->sut->shouldReceive('getBaseRoute')->withNoArgs()->once()->andReturn($route);
 
-        $this->sut->expects('getIdentifierIndex')->withNoArgs()
+        $this->sut->shouldAllowMockingMethod('getIdentifierIndex')->expects('getIdentifierIndex')->withNoArgs()
             ->andReturn('application')
-            ->shouldReceive('getIdentifier')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('getIdentifier')->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(123)
-            ->shouldReceive('isButtonPressed')
+            ->getMock()->shouldAllowMockingMethod('isButtonPressed')->shouldReceive('isButtonPressed')
             ->with('addAnother')->once()
             ->andReturn(false)
-            ->shouldReceive('redirect')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->withNoArgs()->once()
             ->andReturn($redirectMock)
-            ->shouldReceive('params')
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')
             ->with('action')->once()
             ->andReturn('add');
 
@@ -130,7 +130,7 @@ final class CrudTableTraitTest extends MockeryTestCase
 
         $this->sut
             ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($request)
-            ->shouldReceive('render')
+            ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')
             ->with('delete', $form, ['sectionText' => 'delete.confirmation.text'])->once()
             ->andReturn($this->response);
 
@@ -176,15 +176,15 @@ final class CrudTableTraitTest extends MockeryTestCase
         $this->sut
             ->shouldReceive('getBaseRoute')->withNoArgs()->once()->andReturn($route)
             ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
-            ->shouldReceive('getIdentifierIndex')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('getIdentifierIndex')->shouldReceive('getIdentifierIndex')->withNoArgs()->once()
             ->andReturn('application')
-            ->shouldReceive('getIdentifier')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('getIdentifier')->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(123)
-            ->shouldReceive('params')
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')
             ->with('action')->once()
             ->andReturn('delete')
             ->shouldReceive('delete')->withNoArgs()->once()->andReturnNull()
-            ->shouldReceive('redirect')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->withNoArgs()->once()
             ->andReturn($redirectMock);
 
         $this->assertSame(
@@ -203,7 +203,7 @@ final class CrudTableTraitTest extends MockeryTestCase
         $this->sut
             ->shouldReceive('getRequest')->once()->withNoArgs()->andReturn($mockRequest)
             ->shouldReceive('delete')->once()->withNoArgs()->andReturn($viewModel)
-            ->shouldReceive('redirect')->never();
+            ->getMock()->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->never();
 
         $this->assertSame(
             $viewModel,

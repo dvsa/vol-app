@@ -81,7 +81,7 @@ final class RedirectTest extends MockeryTestCase
             ->andReturn(true);
 
         $url = m::mock();
-        $mockController->expects('url')->withNoArgs()->andReturn($url);
+        $mockController->shouldAllowMockingMethod('url')->expects('url')->withNoArgs()->andReturn($url);
         $url->expects('fromRoute')
             ->with($route, $params, m::type('array'), false)
             ->andReturnUsing(

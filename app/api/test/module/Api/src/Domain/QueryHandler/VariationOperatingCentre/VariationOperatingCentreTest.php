@@ -18,6 +18,7 @@ use Dvsa\Olcs\Transfer\Query\ApplicationOperatingCentre\ApplicationOperatingCent
 use Dvsa\Olcs\Transfer\Query\LicenceOperatingCentre\LicenceOperatingCentre;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Variation Operating Centre Test
@@ -31,7 +32,7 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
         $this->sut = new VariationOperatingCentre();
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
+        $currentUser = m::mock(User::class)->makePartial();
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];

@@ -96,7 +96,7 @@ final class StoreDocumentAnalysisResultTest extends TestCase
 
         $this->analysisRepo->shouldReceive('fetchByToken')->once()->andReturn($analysis);
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => self::EXECUTION_ARN])
             ->once()
             ->andReturn(new Result(['output' => $this->makeExecutionOutput()]));
@@ -107,7 +107,7 @@ final class StoreDocumentAnalysisResultTest extends TestCase
             'analysis' => ['checks' => ['passed' => true]],
         ];
 
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => self::BUCKET, 'Key' => self::KEY])
             ->once()
             ->andReturn(new Result(['Body' => json_encode($resultPayload)]));
@@ -140,14 +140,14 @@ final class StoreDocumentAnalysisResultTest extends TestCase
 
         $this->analysisRepo->shouldReceive('fetchByToken')->once()->andReturn($analysis);
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => 'arn:aws:states:eu-west-1:123456789:execution:test-state-machine:abc-123'])
             ->once()
             ->andReturn(new Result(['output' => $this->makeExecutionOutput()]));
 
         $resultPayload = ['checks' => ['passed' => true]];
 
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => 'test-analysis-output-bucket', 'Key' => 'some/key/analysis/result.json'])
             ->once()
             ->andReturn(new Result(['Body' => json_encode($resultPayload)]));
@@ -182,12 +182,12 @@ final class StoreDocumentAnalysisResultTest extends TestCase
             'analysisResult' => ['smOutput' => ['status' => 'SUCCEEDED', 'analysisResultKey' => self::KEY]],
         ];
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => self::EXECUTION_ARN])
             ->once()
             ->andReturn(new Result(['output' => json_encode($orchestratorOutput)]));
 
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => self::BUCKET, 'Key' => self::KEY])
             ->once()
             ->andReturn(new Result(['Body' => json_encode(['metadata' => [], 'analysis' => []])]));
@@ -209,12 +209,12 @@ final class StoreDocumentAnalysisResultTest extends TestCase
 
         $this->analysisRepo->shouldReceive('fetchByToken')->once()->andReturn($analysis);
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => 'arn:aws:states:eu-west-1:123456789:execution:test-state-machine:abc-123'])
             ->once()
             ->andReturn(new Result(['output' => $this->makeExecutionOutput()]));
 
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => 'test-analysis-output-bucket', 'Key' => 'some/key/analysis/result.json'])
             ->once()
             ->andReturn(new Result(['Body' => '{"ok":true}']));
@@ -247,12 +247,12 @@ final class StoreDocumentAnalysisResultTest extends TestCase
         $analysis = $this->makeAnalysis(1);
         $this->analysisRepo->shouldReceive('fetchByToken')->once()->andReturn($analysis);
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => 'arn:aws:states:eu-west-1:123456789:execution:test-state-machine:abc-123'])
             ->once()
             ->andReturn(new Result(['output' => $this->makeExecutionOutput()]));
 
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => 'test-analysis-output-bucket', 'Key' => 'some/key/analysis/result.json'])
             ->once()
             ->andReturn(new Result(['Body' => 'not json at all']));
@@ -275,14 +275,14 @@ final class StoreDocumentAnalysisResultTest extends TestCase
         $analysis = $this->makeAnalysis(1);
         $this->analysisRepo->shouldReceive('fetchByToken')->once()->andReturn($analysis);
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => 'arn:aws:states:eu-west-1:123456789:execution:test-state-machine:abc-123'])
             ->once()
             ->andReturn(new Result(['output' => $this->makeExecutionOutput()]));
 
         $s3Exception = $this->makeS3Exception('NoSuchKey');
 
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => 'test-analysis-output-bucket', 'Key' => 'some/key/analysis/result.json'])->once()->andThrow($s3Exception);
 
         $this->expectException(RuntimeException::class);
@@ -298,14 +298,14 @@ final class StoreDocumentAnalysisResultTest extends TestCase
         $analysis = $this->makeAnalysis(1);
         $this->analysisRepo->shouldReceive('fetchByToken')->once()->andReturn($analysis);
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => 'arn:aws:states:eu-west-1:123456789:execution:test-state-machine:abc-123'])
             ->once()
             ->andReturn(new Result(['output' => $this->makeExecutionOutput()]));
 
         $s3Exception = $this->makeS3Exception('ServiceUnavailable');
 
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => 'test-analysis-output-bucket', 'Key' => 'some/key/analysis/result.json'])->once()->andThrow($s3Exception);
 
         $this->expectException(S3Exception::class);
@@ -321,7 +321,7 @@ final class StoreDocumentAnalysisResultTest extends TestCase
         $analysis = $this->makeAnalysis(1);
         $this->analysisRepo->shouldReceive('fetchByToken')->once()->andReturn($analysis);
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => 'arn:aws:states:eu-west-1:123456789:execution:test-state-machine:abc-123'])
             ->once()
             ->andReturn(new Result(['output' => json_encode([
@@ -392,12 +392,12 @@ final class StoreDocumentAnalysisResultTest extends TestCase
         $analysis = $this->makeAnalysis(5);
         $this->analysisRepo->shouldReceive('fetchByToken')->once()->andReturn($analysis);
 
-        $this->sfnClient->shouldReceive('describeExecution')
+        $this->sfnClient->shouldAllowMockingMethod('describeExecution')->shouldReceive('describeExecution')
             ->with(['executionArn' => 'arn:aws:states:eu-west-1:123456789:execution:test-state-machine:abc-123'])
             ->once()
             ->andReturn(new Result(['output' => $this->makeExecutionOutput()]));
 
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => 'test-analysis-output-bucket', 'Key' => 'some/key/analysis/result.json'])
             ->once()
             ->andReturn(new Result(['Body' => '{}']));

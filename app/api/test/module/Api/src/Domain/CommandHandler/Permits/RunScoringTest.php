@@ -65,9 +65,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
-        $command->expects('getDeviation')->withNoArgs()
+        $command->shouldAllowMockingMethod('getDeviation')->expects('getDeviation')->withNoArgs()
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -221,7 +221,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -270,7 +270,7 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -340,9 +340,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
-        $command->expects('getDeviation')->withNoArgs()
+        $command->shouldAllowMockingMethod('getDeviation')->expects('getDeviation')->withNoArgs()
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -514,9 +514,9 @@ final class RunScoringTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
-        $command->expects('getDeviation')->withNoArgs()
+        $command->shouldAllowMockingMethod('getDeviation')->expects('getDeviation')->withNoArgs()
             ->andReturn($deviation);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);

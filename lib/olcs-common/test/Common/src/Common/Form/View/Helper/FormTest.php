@@ -137,8 +137,8 @@ final class FormTest extends TestCase
         $mockForm->shouldReceive('getAttribute')->with('action')->once()->andReturn('foo');
 
         $mockView = m::mock(RendererInterface::class);
-        $mockView->expects('formCollection')->withNoArgs()->andReturn($mockHelper);
-        $mockView->expects('plugin')->with('readonlyformrow')->andReturn($mockHelper);
+        $mockView->shouldAllowMockingMethod('formCollection')->expects('formCollection')->withNoArgs()->andReturn($mockHelper);
+        $mockView->shouldAllowMockingMethod('plugin')->expects('plugin')->with('readonlyformrow')->andReturn($mockHelper);
 
         $sut = new FormViewHelper();
         $sut->setView($mockView);
@@ -171,9 +171,9 @@ final class FormTest extends TestCase
 
         /** @var RendererInterface|m\MockInterface $mockView */
         $mockView = m::mock(RendererInterface::class)
-            ->shouldReceive('formCollection')->withNoArgs()->once()->andReturn($mockHelper)
-            ->shouldReceive('plugin')->once()->with('formrow')->andReturn($mockHelper)
-            ->shouldReceive('addTags')->never()
+            ->shouldAllowMockingMethod('formCollection')->shouldReceive('formCollection')->withNoArgs()->once()->andReturn($mockHelper)
+            ->getMock()->shouldAllowMockingMethod('plugin')->shouldReceive('plugin')->once()->with('formrow')->andReturn($mockHelper)
+            ->getMock()->shouldAllowMockingMethod('addTags')->shouldReceive('addTags')->never()
             ->getMock();
 
         $sut = new FormViewHelper();
@@ -240,9 +240,9 @@ final class FormTest extends TestCase
 
         /** @var RendererInterface|m\MockInterface $mockView */
         $mockView = m::mock(RendererInterface::class)
-            ->shouldReceive('formCollection')->times(4)->andReturn($mockHelper)
-            ->shouldReceive('plugin')->once()->with('formrow')->andReturn($mockHelper)
-            ->shouldReceive('addTags')->times(3)->andReturnNull()
+            ->shouldAllowMockingMethod('formCollection')->shouldReceive('formCollection')->times(4)->andReturn($mockHelper)
+            ->getMock()->shouldAllowMockingMethod('plugin')->shouldReceive('plugin')->once()->with('formrow')->andReturn($mockHelper)
+            ->getMock()->shouldAllowMockingMethod('addTags')->shouldReceive('addTags')->times(3)->andReturnNull()
             ->getMock();
 
         $sut = new FormViewHelper();
@@ -293,9 +293,9 @@ final class FormTest extends TestCase
 
         /** @var RendererInterface|m\MockInterface $mockView */
         $mockView = m::mock(RendererInterface::class)
-            ->shouldReceive('formCollection')->times(2)->andReturn($mockHelper)
-            ->shouldReceive('plugin')->once()->with('formrow')->andReturn($mockHelper)
-            ->shouldReceive('addTags')->times(1)->andReturnNull()
+            ->shouldAllowMockingMethod('formCollection')->shouldReceive('formCollection')->times(2)->andReturn($mockHelper)
+            ->getMock()->shouldAllowMockingMethod('plugin')->shouldReceive('plugin')->once()->with('formrow')->andReturn($mockHelper)
+            ->getMock()->shouldAllowMockingMethod('addTags')->shouldReceive('addTags')->times(1)->andReturnNull()
             ->getMock();
 
         $sut = new FormViewHelper();

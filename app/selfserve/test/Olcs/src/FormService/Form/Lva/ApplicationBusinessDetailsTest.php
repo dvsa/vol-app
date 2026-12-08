@@ -53,7 +53,7 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-application', $mockApplicationFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();
@@ -85,7 +85,7 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-lock-business_details', $mockLockBusinessDetailsFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();
@@ -95,7 +95,7 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
+        $mockLockBusinessDetailsFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();
@@ -123,7 +123,7 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-lock-business_details', $mockLockBusinessDetailsFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();
@@ -133,7 +133,7 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
+        $mockLockBusinessDetailsFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->never()
             ->with($form);
 
@@ -160,7 +160,7 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-lock-business_details', $mockLockBusinessDetailsFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();
@@ -170,7 +170,7 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
+        $mockLockBusinessDetailsFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();

@@ -42,7 +42,7 @@ final class PrivateHireLicenceTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getLicence')->withNoArgs()->andReturn(1);
+        $dto->shouldAllowMockingMethod('getLicence')->expects('getLicence')->withNoArgs()->andReturn(1);
 
         $this->auth->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)->once()

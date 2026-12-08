@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Bus as BusRepo;
 use Dvsa\Olcs\Transfer\Query\Bus\BusReg as Qry;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Bus Test
@@ -28,7 +29,7 @@ final class BusTest extends QueryHandlerTestCase
         $this->mockRepo('Bus', BusRepo::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
+        $currentUser = m::mock(User::class)->makePartial();
         $currentUser->expects('isAnonymous')->withNoArgs()->andReturn(true);
 
         $this->mockedSmServices = [

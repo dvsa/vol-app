@@ -8,6 +8,7 @@ use Laminas\Form\Form;
 use Mockery as m;
 use Common\FormService\Form\Lva\VariationPsvVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Variation Psv Vehicles Test
@@ -50,7 +51,7 @@ final class VariationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
     #[\Override]
     public function testGetForm(): void
     {
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);

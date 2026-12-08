@@ -61,7 +61,7 @@ final class UserTest extends QueryHandlerTestCase
         $eventHistoryType = m::mock(EventHistoryTypeEntity::class);
 
         $this->repoMap['EventHistoryType']
-            ->expects('fetchOneByEventCode')
+            ->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with(EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
             ->andReturn($eventHistoryType);
 
@@ -69,7 +69,7 @@ final class UserTest extends QueryHandlerTestCase
         $eventHistory->expects('serialize')->withNoArgs()->andReturn('PASSWORD RESET EVENT');
 
         $this->repoMap['EventHistory']
-            ->expects('fetchByAccount')
+            ->shouldAllowMockingMethod('fetchByAccount')->expects('fetchByAccount')
             ->with($userId, $eventHistoryType, 'id', \SortDirection::Descending, 1)
             ->andReturn([$eventHistory]);
 
@@ -110,7 +110,7 @@ final class UserTest extends QueryHandlerTestCase
         $eventHistoryType = m::mock(EventHistoryTypeEntity::class);
 
         $this->repoMap['EventHistoryType']
-            ->expects('fetchOneByEventCode')
+            ->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with(EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
             ->andReturn($eventHistoryType);
 
@@ -118,7 +118,7 @@ final class UserTest extends QueryHandlerTestCase
         $eventHistory->expects('serialize')->withNoArgs()->andReturn('PASSWORD RESET EVENT');
 
         $this->repoMap['EventHistory']
-            ->expects('fetchByAccount')
+            ->shouldAllowMockingMethod('fetchByAccount')->expects('fetchByAccount')
             ->with($userId, $eventHistoryType, 'id', \SortDirection::Descending, 1)
             ->andReturn([$eventHistory]);
 
@@ -159,12 +159,12 @@ final class UserTest extends QueryHandlerTestCase
         $eventHistoryType = m::mock(EventHistoryTypeEntity::class);
 
         $this->repoMap['EventHistoryType']
-            ->expects('fetchOneByEventCode')
+            ->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with(EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
             ->andReturn($eventHistoryType);
 
         $this->repoMap['EventHistory']
-            ->expects('fetchByAccount')
+            ->shouldAllowMockingMethod('fetchByAccount')->expects('fetchByAccount')
             ->with($userId, $eventHistoryType, 'id', \SortDirection::Descending, 1)
             ->andReturn([]);
 

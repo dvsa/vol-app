@@ -11,8 +11,8 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Exception;
-use LmcRbacMvc\Identity\IdentityInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
 {
@@ -198,7 +198,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
      */
     private function setupMockIdentity(int $userType, ?m\MockInterface $organisation = null, int $userId = 123456): void
     {
-        $mockIdentity = m::mock(IdentityInterface::class);
+        $mockIdentity = m::mock(Identity::class);
         $user = m::mock();
         $mockIdentity->allows('getUser')->andReturn($user);
         if ($organisation === null) {

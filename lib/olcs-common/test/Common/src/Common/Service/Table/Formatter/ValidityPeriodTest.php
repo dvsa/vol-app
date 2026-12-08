@@ -59,7 +59,7 @@ final class ValidityPeriodTest extends MockeryTestCase
             ->with($validToTimestamp, IntlDateFormatter::MEDIUM, IntlDateFormatter::NONE, $locale)
             ->andReturn('31 Dec 2019');
 
-        $this->translator->expects('getLocale')->withNoArgs()
+        $this->translator->shouldAllowMockingMethod('getLocale')->expects('getLocale')->withNoArgs()
             ->andReturn($locale);
         $this->translator->expects('translate')
             ->with('permits.irhp.fee-breakdown.validity-period.cell')

@@ -46,7 +46,7 @@ final class UsersReviewServiceTest extends MockeryTestCase
         $organisationUsers->add($this->aMockOrganisationUser('Test2 Test2', 'test2@test.com'));
 
         $mockOrganisation = m::mock(Licence::class)
-            ->shouldReceive('getOrganisationUsers')->withNoArgs()
+            ->shouldAllowMockingMethod('getOrganisationUsers')->shouldReceive('getOrganisationUsers')->withNoArgs()
             ->andReturn($organisationUsers)
             ->once()
             ->getMock();
@@ -86,7 +86,7 @@ final class UsersReviewServiceTest extends MockeryTestCase
         $organisationUsers = new ArrayCollection();
 
         $mockOrganisation = m::mock(Licence::class)
-            ->shouldReceive('getOrganisationUsers')->withNoArgs()
+            ->shouldAllowMockingMethod('getOrganisationUsers')->shouldReceive('getOrganisationUsers')->withNoArgs()
             ->andReturn($organisationUsers)
             ->once()
             ->getMock();

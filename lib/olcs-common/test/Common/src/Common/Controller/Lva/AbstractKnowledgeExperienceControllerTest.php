@@ -92,8 +92,8 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
         ])->andReturnSelf();
 
         $this->sut->expects('processFiles')->andReturnFalse();
-        $this->sut->expects('handleCommand')->never();
-        $this->sut->expects('render')->with('knowledge_experience', $this->form)->andReturn('VIEW');
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->never();
+        $this->sut->shouldAllowMockingMethod('render')->expects('render')->with('knowledge_experience', $this->form)->andReturn('VIEW');
 
         $this->assertSame('VIEW', $this->sut->indexAction());
     }
@@ -115,7 +115,7 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
         $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturnTrue();
 
-        $this->sut->expects('handleCommand')
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
             ->with(m::on(
                 fn(UpdateKnowledgeExperience $command): bool => $command->getArrayCopy() === [
                     'id' => self::APPLICATION_ID,
@@ -126,7 +126,7 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
             ))
             ->andReturn($response);
 
-        $this->sut->expects('completeSection')->with('knowledge_experience')->andReturn('REDIRECT');
+        $this->sut->shouldAllowMockingMethod('completeSection')->expects('completeSection')->with('knowledge_experience')->andReturn('REDIRECT');
 
         $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
@@ -145,8 +145,8 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
         $this->sut->expects('processFiles')
             ->with($this->form, 'evidence->files', m::type(\Closure::class), m::type(\Closure::class), m::type(\Closure::class), 'evidence->uploadedFileCount')
             ->andReturnTrue();
-        $this->sut->expects('handleCommand')->never();
-        $this->sut->expects('render')->with('knowledge_experience', $this->form)->andReturn('VIEW');
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->never();
+        $this->sut->shouldAllowMockingMethod('render')->expects('render')->with('knowledge_experience', $this->form)->andReturn('VIEW');
 
         $this->assertSame('VIEW', $this->sut->indexAction());
     }
@@ -166,10 +166,10 @@ final class AbstractKnowledgeExperienceControllerTest extends MockeryTestCase
 
         $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturnFalse();
-        $this->sut->expects('handleCommand')->andReturn($response);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->andReturn($response);
 
         $this->flashMessengerHelper->expects('addCurrentErrorMessage')->with('unknown-error')->andReturnNull();
-        $this->sut->expects('render')->with('knowledge_experience', $this->form)->andReturn('VIEW');
+        $this->sut->shouldAllowMockingMethod('render')->expects('render')->with('knowledge_experience', $this->form)->andReturn('VIEW');
 
         $this->assertSame('VIEW', $this->sut->indexAction());
     }

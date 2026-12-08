@@ -42,7 +42,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
     {
         /** @var \Dvsa\Olcs\Api\Entity\User\User|m\MockInterface $mockUser */
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')->withNoArgs()
+        $mockUser->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()
             ->andReturnSelf();
 
         if (!empty($localAuthorityId)) {

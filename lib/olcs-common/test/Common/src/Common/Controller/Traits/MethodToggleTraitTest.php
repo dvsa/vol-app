@@ -28,7 +28,7 @@ final class MethodToggleTraitTest extends MockeryTestCase
 
     public function testTogglableMethodWhenToggleOn(): void
     {
-        $this->sut->expects('featuresEnabledForMethod')
+        $this->sut->shouldAllowMockingMethod('featuresEnabledForMethod')->expects('featuresEnabledForMethod')
             ->with(['default' => 'some-feature-toggle'], 'someMethod')->andReturn(true);
         $this->sut->togglableMethod($this->sut, 'someMethod');
 
@@ -37,7 +37,7 @@ final class MethodToggleTraitTest extends MockeryTestCase
 
     public function testTogglableMethodWhenToggleOff(): void
     {
-        $this->sut->expects('featuresEnabledForMethod')
+        $this->sut->shouldAllowMockingMethod('featuresEnabledForMethod')->expects('featuresEnabledForMethod')
             ->with(['default' => 'some-feature-toggle'], 'someMethod')->andReturn(false);
         $this->sut->togglableMethod($this->sut, 'someMethod');
 

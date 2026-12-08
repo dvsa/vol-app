@@ -13,8 +13,8 @@ use Dvsa\Olcs\Transfer\Command\Bus\Ebsr\RequestMap as RequestMapCmd;
 use Dvsa\Olcs\Api\Domain\Repository\Bus as BusRepo;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
-use LmcRbacMvc\Identity\IdentityInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
 {
@@ -60,7 +60,7 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         $user = m::mock(UserEntity::class);
         $user->expects('getId')->withNoArgs()->andReturn($userId);
 
-        $identity = m::mock(IdentityInterface::class);
+        $identity = m::mock(Identity::class);
         $identity->shouldReceive('getUser')->withNoArgs()->once()->andReturn($user);
 
         $this->mockedSmServices[AuthorizationService::class]

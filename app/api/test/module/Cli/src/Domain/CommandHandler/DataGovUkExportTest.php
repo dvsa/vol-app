@@ -181,7 +181,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockS3client->shouldAllowMockingMethod('putObject');
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->once()
             ->with(m::on(
                 // the SDK must be given the file path, never an open resource:
@@ -279,7 +279,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockS3client->shouldAllowMockingMethod('putObject');
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->once()
             ->andReturn([]);
 
@@ -333,7 +333,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
             ->andReturn($this->mockDbalResult);
 
         $this->mockS3client->shouldAllowMockingMethod('putObject');
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->twice()
             ->andReturn([]);
 
@@ -384,7 +384,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($this->mockDbalResult);
 
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->once()
             ->andReturn([]);
 
@@ -426,7 +426,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($this->mockDbalResult);
 
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->once()
             ->andReturn([]);
 

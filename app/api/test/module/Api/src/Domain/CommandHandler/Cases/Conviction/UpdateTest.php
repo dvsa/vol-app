@@ -101,7 +101,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($this->references[Entity\Tm\TransportManager::class][55])
             ->once()
             ->andReturnNull()
-            ->shouldReceive('setPersonFirstName')
+            ->getMock()->shouldAllowMockingMethod('setPersonFirstName')->shouldReceive('setPersonFirstName')
             ->with($data['personFirstName'])
             ->once()
             ->andReturnNull()

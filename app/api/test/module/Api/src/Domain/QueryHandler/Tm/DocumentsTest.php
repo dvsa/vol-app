@@ -19,6 +19,8 @@ use Dvsa\Olcs\Api\Domain\Repository\Document as DocumentRepo;
 use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 /**
  * Documents Test
@@ -54,7 +56,7 @@ final class DocumentsTest extends QueryHandlerTestCase
             ->andReturn([$mockDocument])
             ->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
@@ -76,7 +78,7 @@ final class DocumentsTest extends QueryHandlerTestCase
 
         $mockedRole = m::mock(Role::class);
         $mockedRole->expects('getRole')->withNoArgs()->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')
                 ->withNoArgs()->andReturn(new ArrayCollection([$mockedRole]))->getMock()
         )->getMock();

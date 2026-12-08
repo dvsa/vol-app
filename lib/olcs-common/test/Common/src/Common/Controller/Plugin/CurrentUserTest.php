@@ -9,6 +9,7 @@ use Common\Rbac\User;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationServiceInterface;
+use LmcRbacMvc\Service\AuthorizationService;
 
 /**
  * Class CurrentUserTest
@@ -24,7 +25,7 @@ final class CurrentUserTest extends MockeryTestCase
         $userObj->setUserData($data);
 
         /** @var AuthorizationServiceInterface|\Mockery\MockInterface $mockAuth */
-        $mockAuth = m::mock(AuthorizationServiceInterface::class);
+        $mockAuth = m::mock(AuthorizationService::class);
         $mockAuth->expects('getIdentity')->withNoArgs()->andReturn($userObj);
 
         $sut = new CurrentUser($mockAuth);

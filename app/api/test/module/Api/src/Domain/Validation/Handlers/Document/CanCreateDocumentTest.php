@@ -42,17 +42,17 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
 
         /** @var CommandInterface|m\MockInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
-        $dto->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn(176);
-        $dto->shouldReceive('getApplication')->withNoArgs()->twice()->andReturn(276);
-        $dto->shouldReceive('getCase')->withNoArgs()->twice()->andReturn(376);
-        $dto->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn(476);
-        $dto->shouldReceive('getOperatingCentre')->withNoArgs()->twice()->andReturn(576);
-        $dto->shouldReceive('getBusReg')->withNoArgs()->twice()->andReturn(676);
-        $dto->shouldReceive('getIrfoOrganisation')->withNoArgs()->twice()->andReturn(776);
-        $dto->shouldReceive('getSubmission')->withNoArgs()->twice()->andReturn(876);
-        $dto->shouldReceive('getContinuationDetail')->withNoArgs()->twice()->andReturn(943);
-        $dto->shouldReceive('getMessagingConversation')->withNoArgs()->times(3)->andReturn(1);
+        $dto->shouldAllowMockingMethod('getFilename')->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
+        $dto->shouldAllowMockingMethod('getLicence')->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn(176);
+        $dto->shouldAllowMockingMethod('getApplication')->shouldReceive('getApplication')->withNoArgs()->twice()->andReturn(276);
+        $dto->shouldAllowMockingMethod('getCase')->shouldReceive('getCase')->withNoArgs()->twice()->andReturn(376);
+        $dto->shouldAllowMockingMethod('getTransportManager')->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn(476);
+        $dto->shouldAllowMockingMethod('getOperatingCentre')->shouldReceive('getOperatingCentre')->withNoArgs()->twice()->andReturn(576);
+        $dto->shouldAllowMockingMethod('getBusReg')->shouldReceive('getBusReg')->withNoArgs()->twice()->andReturn(676);
+        $dto->shouldAllowMockingMethod('getIrfoOrganisation')->shouldReceive('getIrfoOrganisation')->withNoArgs()->twice()->andReturn(776);
+        $dto->shouldAllowMockingMethod('getSubmission')->shouldReceive('getSubmission')->withNoArgs()->twice()->andReturn(876);
+        $dto->shouldAllowMockingMethod('getContinuationDetail')->shouldReceive('getContinuationDetail')->withNoArgs()->twice()->andReturn(943);
+        $dto->shouldAllowMockingMethod('getMessagingConversation')->shouldReceive('getMessagingConversation')->withNoArgs()->times(3)->andReturn(1);
 
         $this->setIsValid('canAccessLicence', [176], true);
         $this->setIsValid('canAccessApplication', [276], true);
@@ -105,17 +105,17 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
 
         /** @var CommandInterface|m\MockInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
-        $dto->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn(176);
-        $dto->shouldReceive('getApplication')->withNoArgs()->twice()->andReturn(276);
-        $dto->shouldReceive('getCase')->withNoArgs()->twice()->andReturn(376);
-        $dto->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn(476);
-        $dto->shouldReceive('getOperatingCentre')->withNoArgs()->twice()->andReturn(576);
-        $dto->shouldReceive('getBusReg')->withNoArgs()->twice()->andReturn(676);
-        $dto->shouldReceive('getIrfoOrganisation')->withNoArgs()->twice()->andReturn(776);
-        $dto->shouldReceive('getSubmission')->withNoArgs()->twice()->andReturn(876);
-        $dto->shouldReceive('getContinuationDetail')->withNoArgs()->twice()->andReturn(943);
-        $dto->shouldReceive('getMessagingConversation')->withNoArgs()->times(3)->andReturn(1);
+        $dto->shouldAllowMockingMethod('getFilename')->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
+        $dto->shouldAllowMockingMethod('getLicence')->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn(176);
+        $dto->shouldAllowMockingMethod('getApplication')->shouldReceive('getApplication')->withNoArgs()->twice()->andReturn(276);
+        $dto->shouldAllowMockingMethod('getCase')->shouldReceive('getCase')->withNoArgs()->twice()->andReturn(376);
+        $dto->shouldAllowMockingMethod('getTransportManager')->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn(476);
+        $dto->shouldAllowMockingMethod('getOperatingCentre')->shouldReceive('getOperatingCentre')->withNoArgs()->twice()->andReturn(576);
+        $dto->shouldAllowMockingMethod('getBusReg')->shouldReceive('getBusReg')->withNoArgs()->twice()->andReturn(676);
+        $dto->shouldAllowMockingMethod('getIrfoOrganisation')->shouldReceive('getIrfoOrganisation')->withNoArgs()->twice()->andReturn(776);
+        $dto->shouldAllowMockingMethod('getSubmission')->shouldReceive('getSubmission')->withNoArgs()->twice()->andReturn(876);
+        $dto->shouldAllowMockingMethod('getContinuationDetail')->shouldReceive('getContinuationDetail')->withNoArgs()->twice()->andReturn(943);
+        $dto->shouldAllowMockingMethod('getMessagingConversation')->shouldReceive('getMessagingConversation')->withNoArgs()->times(3)->andReturn(1);
 
         $this->setIsValid('canAccessLicence', [176], true);
         $this->setIsValid('canAccessApplication', [276], true);
@@ -140,18 +140,18 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
 
         /** @var CommandInterface|m\MockInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
-        $dto->expects('getLicence')->withNoArgs()->andReturn(null);
-        $dto->expects('getApplication')->withNoArgs()->andReturn(null);
-        $dto->expects('getCase')->withNoArgs()->andReturn(null);
-        $dto->expects('getTransportManager')->withNoArgs()->andReturn(null);
-        $dto->expects('getOperatingCentre')->withNoArgs()->andReturn(null);
-        $dto->expects('getBusReg')->withNoArgs()->andReturn(null);
-        $dto->expects('getIrfoOrganisation')->withNoArgs()->andReturn(null);
-        $dto->expects('getSubmission')->withNoArgs()->andReturn(null);
-        $dto->expects('getContinuationDetail')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getMessagingConversation')->withNoArgs()->twice()->andReturn(null);
-        $dto->expects('getCorrelationId')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getFilename')->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
+        $dto->shouldAllowMockingMethod('getLicence')->expects('getLicence')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getApplication')->expects('getApplication')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getCase')->expects('getCase')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getTransportManager')->expects('getTransportManager')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getOperatingCentre')->expects('getOperatingCentre')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getBusReg')->expects('getBusReg')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getIrfoOrganisation')->expects('getIrfoOrganisation')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getSubmission')->expects('getSubmission')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getContinuationDetail')->expects('getContinuationDetail')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getMessagingConversation')->shouldReceive('getMessagingConversation')->withNoArgs()->twice()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getCorrelationId')->expects('getCorrelationId')->withNoArgs()->andReturn(null);
 
         $this->assertFalse($this->sut->isValid($dto));
     }
@@ -162,7 +162,7 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
             ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)->twice()
             ->andReturn(true);
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
+        $dto->shouldAllowMockingMethod('getFilename')->shouldReceive('getFilename')->with()->once()->andReturn('foo.pdf');
 
         $this->assertTrue($this->sut->isValid($dto));
     }
@@ -178,7 +178,7 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
         $this->auth->shouldReceive('isGranted')
             ->with(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null)->andReturn(true);
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.' . $extension);
+        $dto->shouldAllowMockingMethod('getFilename')->shouldReceive('getFilename')->with()->once()->andReturn('foo.' . $extension);
 
         if ($valid) {
             $this->assertTrue($this->sut->isValid($dto));
@@ -220,18 +220,18 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
 
         /** @var CommandInterface|m\MockInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getFilename')->with()->once()->andReturn('foo.' . $extension);
-        $dto->shouldReceive('getLicence')->withNoArgs()->andReturn(176);
-        $dto->shouldReceive('getApplication')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getCase')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getTransportManager')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getOperatingCentre')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getBusReg')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getIrfoOrganisation')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getSubmission')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getContinuationDetail')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getMessagingConversation')->withNoArgs()->andReturn(null);
-        $dto->shouldReceive('getCorrelationId')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getFilename')->shouldReceive('getFilename')->with()->once()->andReturn('foo.' . $extension);
+        $dto->shouldAllowMockingMethod('getLicence')->shouldReceive('getLicence')->withNoArgs()->andReturn(176);
+        $dto->shouldAllowMockingMethod('getApplication')->shouldReceive('getApplication')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getCase')->shouldReceive('getCase')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getTransportManager')->shouldReceive('getTransportManager')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getOperatingCentre')->shouldReceive('getOperatingCentre')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getBusReg')->shouldReceive('getBusReg')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getIrfoOrganisation')->shouldReceive('getIrfoOrganisation')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getSubmission')->shouldReceive('getSubmission')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getContinuationDetail')->shouldReceive('getContinuationDetail')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getMessagingConversation')->shouldReceive('getMessagingConversation')->withNoArgs()->andReturn(null);
+        $dto->shouldAllowMockingMethod('getCorrelationId')->shouldReceive('getCorrelationId')->withNoArgs()->andReturn(null);
 
         $this->setIsValid('canAccessLicence', [176], true);
 

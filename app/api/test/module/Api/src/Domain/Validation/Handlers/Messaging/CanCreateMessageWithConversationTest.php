@@ -48,7 +48,7 @@ final class CanCreateMessageWithConversationTest extends AbstractHandlerTestCase
 
             $this->setIsValid('canAccessConversation', [$conversationId], $canAccess);
 
-            $dto->shouldReceive('getConversation')->withNoArgs()->once()->andReturn($conversationId);
+            $dto->shouldAllowMockingMethod('getConversation')->shouldReceive('getConversation')->withNoArgs()->once()->andReturn($conversationId);
 
             $this->assertSame($expected, $this->sut->isValid($dto));
         }

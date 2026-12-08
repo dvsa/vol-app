@@ -7,6 +7,7 @@ namespace OlcsTest\FormService\Form\Lva;
 use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Abstract LVA Form Service Test Case
@@ -48,7 +49,7 @@ abstract class AbstractLvaFormServiceTestCase extends MockeryTestCase
             ->with('form-actions')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('save')
                     ->once()

@@ -97,7 +97,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
      */
     public function testNavigationShowsSectionWhenApiReturnsIt(): void
     {
-        $this->sut->shouldNotReceive('handleQuery');
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldNotReceive('handleQuery');
         $this->expectNavigationData(true);
 
         $sections = (new ReflectionMethod($this->sut, 'getSectionsForView'))->invoke($this->sut);
@@ -113,7 +113,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 
     public function testNavigationDoesNotQueryToggleWhenSectionIsAbsent(): void
     {
-        $this->sut->shouldNotReceive('handleQuery');
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldNotReceive('handleQuery');
         $this->expectNavigationData(false);
 
         $sections = (new ReflectionMethod($this->sut, 'getSectionsForView'))->invoke($this->sut);

@@ -14,9 +14,9 @@ use Common\Service\Helper\FormHelperService;
 use Common\Service\Helper\TranslationHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
-use Laminas\Form\ElementInterface;
 use Laminas\Form\Fieldset;
 use Laminas\Http\Request;
+use Laminas\Form\FieldsetInterface;
 
 final class FinancialHistoryTest extends MockeryTestCase
 {
@@ -70,7 +70,7 @@ final class FinancialHistoryTest extends MockeryTestCase
 
         $mockDataFieldset = m::mock(Fieldset::class);
         $mockDataFieldset->expects('get')->with('financialHistoryConfirmation')->andReturn(
-            m::mock(ElementInterface::class)->expects('get')->with('insolvencyConfirmation')->andReturn($mockConfirmationLabel)
+            m::mock(FieldsetInterface::class)->expects('get')->with('insolvencyConfirmation')->andReturn($mockConfirmationLabel)
                 ->getMock()
         );
 
@@ -121,7 +121,7 @@ final class FinancialHistoryTest extends MockeryTestCase
         $mockDataFieldset = m::mock(Fieldset::class);
 
         /** @var HtmlTranslated|m\Mock $mockHasAnyPersonElement */
-        $mockHasAnyPersonElement = m::mock(ElementInterface::class);
+        $mockHasAnyPersonElement = m::mock(HtmlTranslated::class);
 
         $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialHistory', $request)

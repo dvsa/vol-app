@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit as IrfoGvPermitEntity;
 use Dvsa\Olcs\Transfer\Command\Irfo\ApproveIrfoGvPermit as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
 
 /**
  * Approve Irfo Gv Permit Test
@@ -49,7 +50,7 @@ final class ApproveIrfoGvPermitTest extends AbstractCommandHandlerTestCase
     {
         $id = 99;
 
-        $fees = [m::mock(FeeEntity::class)];
+        $fees = [m::mock(Fee::class)];
 
         $command = Cmd::Create(
             [

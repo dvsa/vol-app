@@ -12,8 +12,8 @@ use Dvsa\Olcs\Cpms\Service\ApiService;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
-use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
+use Laminas\ServiceManager\ServiceLocatorInterface;
 
 final class ApiServiceFactoryTest extends TestCase
 {
@@ -158,7 +158,7 @@ final class ApiServiceFactoryTest extends TestCase
             ->with(FeatureToggle::CPMS_HYBRID_GATEWAY)
             ->andReturn($toggleEnabled);
 
-        $mockSl = m::mock(ContainerInterface::class);
+        $mockSl = m::mock(ServiceLocatorInterface::class);
         $mockSl->expects('get')->with('config')->andReturn($config)
             ->shouldReceive('get')->with(AuthorizationService::class)->once()->andReturn($mockAuth)
             ->shouldReceive('get')->with('Logger')->once()->andReturn(new NullLogger())
