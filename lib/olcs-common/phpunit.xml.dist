@@ -22,4 +22,9 @@
   <extensions>
     <bootstrap class="CommonTest\Support\TestIsolationExtension"/>
   </extensions>
+  <source>
+    <include>
+      <directory>Common/src</directory>
+    </include>
+  </source>
 </phpunit>
