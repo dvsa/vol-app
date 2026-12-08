@@ -18,7 +18,7 @@ use Common\Controller\Lva\AbstractController;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-class ApplicationControllerTraitStub extends AbstractController
+final class ApplicationControllerTraitStub extends AbstractController
 {
     use ApplicationControllerTrait;
 

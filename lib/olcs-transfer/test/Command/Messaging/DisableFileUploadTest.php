@@ -6,7 +6,7 @@ namespace Dvsa\OlcsTest\Transfer\Command\Messaging;
 
 use PHPUnit\Framework\TestCase;
 
-class DisableFileUploadTest extends TestCase
+final class DisableFileUploadTest extends TestCase
 {
     public function testStructure(): void
     {

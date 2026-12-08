@@ -25,7 +25,7 @@ use Olcs\Controller\Lva\Application\FinancialEvidenceAssessmentController;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 
-class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
+final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 {
     private FinancialEvidenceAssessmentController $sut;
 

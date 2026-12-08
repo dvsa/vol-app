@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
  * Runs config/development.config.php.dist, which nothing else does: each developer copies it to
  * development.config.php, which Git ignores.
  */
-class DevelopmentConfigDistTest extends TestCase
+final class DevelopmentConfigDistTest extends TestCase
 {
     private string $configDirectory;
     private string|false $developerToolsSetting;

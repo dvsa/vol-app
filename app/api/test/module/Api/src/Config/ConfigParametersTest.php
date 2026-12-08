@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
  * modules can set static state that would leak into other tests.
  */
 #[RunTestsInSeparateProcesses]
-class ConfigParametersTest extends TestCase
+final class ConfigParametersTest extends TestCase
 {
     public function testMergeListenerResolvesEveryPlaceholder(): void
     {

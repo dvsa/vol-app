@@ -11,7 +11,7 @@ use InvalidArgumentException;
 /**
  * @see JourneyProgressDescriptionViewModel
  */
-class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
+final class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
 {
     protected const AN_UNKNOWN_SECTION_ID = 'UNKNOWN SECTION ID';
     protected const AN_EMPTY_SECTIONS_ARRAY = [];

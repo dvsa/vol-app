@@ -16,7 +16,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
-class AcquiredRightsServiceTest extends MockeryTestCase
+final class AcquiredRightsServiceTest extends MockeryTestCase
 {
     protected $sut;
     protected $loggerInterfaceMock;

@@ -18,7 +18,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class AbstractControllerTest extends MockeryTestCase
+final class AbstractControllerTest extends MockeryTestCase
 {
     #[DataProvider('dispatchProvider')]
     public function testToggleGateIsOptInAndCannotBeSkipped(

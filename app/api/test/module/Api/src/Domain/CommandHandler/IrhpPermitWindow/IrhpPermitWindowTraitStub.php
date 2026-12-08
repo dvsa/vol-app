@@ -9,7 +9,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractCommandHandler;
 use Dvsa\Olcs\Api\Domain\CommandHandler\IrhpPermitWindow\IrhpPermitWindowTrait;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 
-class IrhpPermitWindowTraitStub extends AbstractCommandHandler
+final class IrhpPermitWindowTraitStub extends AbstractCommandHandler
 {
     use IrhpPermitWindowTrait;
 

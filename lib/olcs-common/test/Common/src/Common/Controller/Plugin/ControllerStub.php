@@ -11,7 +11,7 @@ use Laminas\View\Model\ViewModel;
 /**
  * Provides a controlled and consistent environment with which to test the plugin.
  */
-class ControllerStub extends LaminasAbstractActionController
+final class ControllerStub extends LaminasAbstractActionController
 {
     public function __construct(protected Placeholder $placeholder)
     {

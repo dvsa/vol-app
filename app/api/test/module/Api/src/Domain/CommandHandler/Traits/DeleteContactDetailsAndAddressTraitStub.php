@@ -9,7 +9,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractCommandHandler;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Traits\DeleteContactDetailsAndAddressTrait;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 
-class DeleteContactDetailsAndAddressTraitStub extends AbstractCommandHandler
+final class DeleteContactDetailsAndAddressTraitStub extends AbstractCommandHandler
 {
     use DeleteContactDetailsAndAddressTrait;
 

@@ -10,7 +10,7 @@ use Olcs\XmlTools\Xml\Specification\NodeValue;
  * Class NodeValueTest
  * @package OlcsTest\XmlTools\Xml\Specification
  */
-class NodeValueTest extends \PHPUnit\Framework\TestCase
+final class NodeValueTest extends \PHPUnit\Framework\TestCase
 {
     public function testApply(): void
     {

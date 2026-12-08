@@ -7,7 +7,7 @@ namespace OlcsTest\Controller\Traits\Stub;
 /**
  * Stub ListDataTrait
  */
-class StubListDataTrait
+final class StubListDataTrait
 {
     use \Olcs\Controller\Traits\ListDataTrait;
 

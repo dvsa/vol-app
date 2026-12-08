@@ -11,7 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
-class ApplicationReferenceMapperTest extends MockeryTestCase
+final class ApplicationReferenceMapperTest extends MockeryTestCase
 {
     protected ApplicationReferenceMapper $sut;
 

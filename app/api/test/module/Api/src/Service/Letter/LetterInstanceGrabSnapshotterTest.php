@@ -20,7 +20,7 @@ use Dvsa\Olcs\Api\Service\Letter\VolGrabReplacementService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
-class LetterInstanceGrabSnapshotterTest extends MockeryTestCase
+final class LetterInstanceGrabSnapshotterTest extends MockeryTestCase
 {
     private m\MockInterface $grabService;
 

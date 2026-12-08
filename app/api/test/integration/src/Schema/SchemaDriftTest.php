@@ -24,7 +24,7 @@ use Dvsa\OlcsTest\Integration\IntegrationTestCase;
  *   REGENERATE_SCHEMA_DRIFT_BASELINE=1 vendor/bin/phpunit \
  *     -c phpunit-integration.xml --filter SchemaDriftTest
  */
-class SchemaDriftTest extends IntegrationTestCase
+final class SchemaDriftTest extends IntegrationTestCase
 {
     private const BASELINE_FILE = __DIR__ . '/../../schema-drift-baseline.txt';
 

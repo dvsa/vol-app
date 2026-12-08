@@ -8,7 +8,7 @@ use ArrayObject;
  * Class QueryStub
  * @template-extends ArrayObject<array-key, mixed>
  */
-class QueryStub extends ArrayObject
+final class QueryStub extends ArrayObject
 {
     public function __construct(
         public $limit = null,

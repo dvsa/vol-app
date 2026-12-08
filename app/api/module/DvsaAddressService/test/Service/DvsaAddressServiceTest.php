@@ -4,7 +4,7 @@ namespace Dvsa\Olcs\DvsaAddressService\Service;
 
 use Dvsa\Olcs\DvsaAddressService\Client\DvsaAddressServiceClient;
 
-class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
+final class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
 {
     public function testLookupAddress(): void
     {

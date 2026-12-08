@@ -12,7 +12,7 @@ use Common\Form\FormWithCsrfTrait;
  * @template TFilteredValues $sut
  * @extends Form<TFilteredValues> $sut
  */
-class FormWithCsrfStub extends Form implements FormWithCsrfInterface
+final class FormWithCsrfStub extends Form implements FormWithCsrfInterface
 {
     use FormWithCsrfTrait;
 

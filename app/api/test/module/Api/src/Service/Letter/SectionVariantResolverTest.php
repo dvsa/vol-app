@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
  * letter generation both go through it precisely so the preview cannot drift from reality, so
  * the cases below are about the resolution rules themselves rather than either caller.
  */
-class SectionVariantResolverTest extends TestCase
+final class SectionVariantResolverTest extends TestCase
 {
     private SectionVariantResolver $sut;
 

@@ -21,7 +21,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-class VariationControllerTraitStub extends AbstractController
+final class VariationControllerTraitStub extends AbstractController
 {
     use VariationControllerTrait;
 

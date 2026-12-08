@@ -9,7 +9,7 @@ use Dvsa\OlcsTest\Integration\IntegrationTestCase;
 use Dvsa\OlcsTest\Support\EntityFieldReads;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class FilteredFieldReadTest extends IntegrationTestCase
+final class FilteredFieldReadTest extends IntegrationTestCase
 {
     private const ENTITY_NAMESPACE = 'Dvsa\\Olcs\\Api\\Entity\\';
 

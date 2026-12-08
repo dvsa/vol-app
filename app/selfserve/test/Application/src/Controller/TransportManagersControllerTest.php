@@ -27,7 +27,7 @@ use Mockery as m;
 /**
  * @see TransportManagersController
  */
-class TransportManagersControllerTest extends MockeryTestCase
+final class TransportManagersControllerTest extends MockeryTestCase
 {
     /**
      * @var TransportManagersController

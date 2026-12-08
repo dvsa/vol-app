@@ -11,7 +11,7 @@ use Dvsa\OlcsTest\Builder\BuilderInterface;
 use Dvsa\OlcsTest\Api\Entity\Licence\LicenceBuilder;
 use Doctrine\Common\Collections\ArrayCollection;
 
-class ApplicationBuilder implements BuilderInterface
+final class ApplicationBuilder implements BuilderInterface
 {
     protected const AN_ID = 1;
     protected const ANOTHER_ID = 2;

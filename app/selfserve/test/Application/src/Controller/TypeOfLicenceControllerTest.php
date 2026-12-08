@@ -10,7 +10,7 @@ use Mockery as m;
 use Laminas\Form\Form;
 use Common\View\Model\Section;
 
-class TypeOfLicenceControllerTest extends AbstractLvaControllerTestCase
+final class TypeOfLicenceControllerTest extends AbstractLvaControllerTestCase
 {
     #[\Override]
     public function setUp(): void

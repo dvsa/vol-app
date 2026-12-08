@@ -16,7 +16,7 @@ use Common\InputFilter\ChainValidatedInput;
 /**
  * @see AddVehiclesQuestionForm
  */
-class AddVehiclesQuestionFormTest extends MockeryTestCase
+final class AddVehiclesQuestionFormTest extends MockeryTestCase
 {
     protected const A_FORM_NAME = 'A FORM NAME';
     protected const A_RADIO_ELEMENT_NAME = 'A RADIO ELEMENT NAME';

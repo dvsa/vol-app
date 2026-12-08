@@ -9,7 +9,7 @@ use Olcs\FormService\Form\Lva\ApplicationOverviewSubmission;
 /**
  * Stub class for ApplicationOverviewSubmission
  */
-class ApplicationOverviewSubmissionStub extends ApplicationOverviewSubmission
+final class ApplicationOverviewSubmissionStub extends ApplicationOverviewSubmission
 {
     #[\Override]
     public function alterForm(\Laminas\Form\FormInterface $form, array $data, array $params): void

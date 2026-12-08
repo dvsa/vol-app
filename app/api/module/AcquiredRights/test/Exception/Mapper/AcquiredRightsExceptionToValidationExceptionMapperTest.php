@@ -9,7 +9,7 @@ use Dvsa\Olcs\AcquiredRights\Model\ApplicationReference;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
-class AcquiredRightsExceptionToValidationExceptionMapperTest extends MockeryTestCase
+final class AcquiredRightsExceptionToValidationExceptionMapperTest extends MockeryTestCase
 {
     protected const INPUT_NAME = 'testInputFieldName';
 

@@ -7,7 +7,7 @@ use Common\Service\Data\AbstractListDataService;
 /**
  * @author Dmitry Golubev <dmitrij.golubev@valtech.com>
  */
-class AbstractListDataServiceStub extends AbstractListDataService
+final class AbstractListDataServiceStub extends AbstractListDataService
 {
     public $mockFetchListData;
 

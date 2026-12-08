@@ -9,7 +9,7 @@ use Dvsa\OlcsTest\Support\DoctrineMetadata;
 use Dvsa\OlcsTest\Support\EntityFieldReads;
 use PHPUnit\Framework\TestCase;
 
-class GetterReadsStoredValueTest extends TestCase
+final class GetterReadsStoredValueTest extends TestCase
 {
     private const KNOWN_DIFFERENCES = [
         'Dvsa\Olcs\Api\Entity\Doc\DocumentAnalysis::$token',

@@ -25,7 +25,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\Repository\ValidateMockRepoTypeTrait;
 use Dvsa\Olcs\Api\Domain\Logger\EntityAccessLogger;
 
-class QueryHandlerTestCase extends MockeryTestCase
+abstract class QueryHandlerTestCase extends MockeryTestCase
 {
     use ValidateMockRepoTypeTrait;
 

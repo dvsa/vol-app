@@ -11,7 +11,7 @@ use Dvsa\Olcs\Api\Domain\Repository\GetDbValue;
 use Dvsa\Olcs\Api\Domain\Repository\ReadonlyRepositoryInterface;
 use Dvsa\Olcs\Api\Domain\Repository\RepositoryInterface;
 
-class RepoTypeWhitelist
+final class RepoTypeWhitelist
 {
     public const TYPES = [
         CompaniesHouseVsOlcsDiffs::class,

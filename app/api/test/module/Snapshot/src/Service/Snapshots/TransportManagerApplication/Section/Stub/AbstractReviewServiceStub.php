@@ -11,7 +11,7 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\Abs
 /**
  * Stub class for testing AbstractReviewService
  */
-class AbstractReviewServiceStub extends AbstractReviewService
+final class AbstractReviewServiceStub extends AbstractReviewService
 {
     public function getConfig(TransportManagerApplication $tma): void
     {

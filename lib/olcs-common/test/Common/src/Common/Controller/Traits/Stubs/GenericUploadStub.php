@@ -10,7 +10,7 @@ use Dvsa\Olcs\Transfer\Command\Document\DeleteDocument;
 use Dvsa\Olcs\Transfer\Command\Document\Upload;
 use Laminas\Mvc\Controller\AbstractActionController;
 
-class GenericUploadStub extends AbstractActionController
+final class GenericUploadStub extends AbstractActionController
 {
     use GenericUpload;
 

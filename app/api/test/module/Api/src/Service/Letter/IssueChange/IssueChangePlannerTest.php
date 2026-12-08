@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Works out what changing a letter's issues would do, without changing anything (VOL-7734).
  */
-class IssueChangePlannerTest extends TestCase
+final class IssueChangePlannerTest extends TestCase
 {
     private IssueChangePlanner $sut;
 

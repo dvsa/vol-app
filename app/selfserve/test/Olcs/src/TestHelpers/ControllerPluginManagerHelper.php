@@ -6,7 +6,7 @@ namespace OlcsTest\TestHelpers;
 
 use Mockery as m;
 
-class ControllerPluginManagerHelper
+final class ControllerPluginManagerHelper
 {
     /**
      * @param $class

@@ -10,7 +10,7 @@ use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 /**
  * Stub class for testing AbstractReviewService
  */
-class AbstractReviewServiceStub extends ReviewService
+final class AbstractReviewServiceStub extends ReviewService
 {
     public function getConfigFromData(ContinuationDetail $continuationDetail): void
     {

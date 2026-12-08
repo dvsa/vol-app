@@ -10,7 +10,7 @@ use Olcs\XmlTools\Xml\Specification\FixedValue;
  * Class FixedValueTest
  * @package OlcsTest\XmlTools\Xml\Specification
  */
-class FixedValueTest extends \PHPUnit\Framework\TestCase
+final class FixedValueTest extends \PHPUnit\Framework\TestCase
 {
     public function testApply(): void
     {

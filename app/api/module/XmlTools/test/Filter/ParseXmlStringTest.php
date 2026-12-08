@@ -10,7 +10,7 @@ use Olcs\XmlTools\Filter\ParseXmlString;
  * Class ParseXmlStringTest
  * @package OlcsTest\XmlTools\src\Filter
  */
-class ParseXmlStringTest extends \PHPUnit\Framework\TestCase
+final class ParseXmlStringTest extends \PHPUnit\Framework\TestCase
 {
     public function testFilter(): void
     {

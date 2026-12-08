@@ -10,7 +10,7 @@ use Dvsa\Olcs\Api\Service\Document\Bookmark\Base\DynamicBookmark;
 /**
  * AbstractBrRegVarOrCanc test
  */
-class AbstractBrRegVarOrCanc extends \PHPUnit\Framework\TestCase
+abstract class AbstractBrRegVarOrCanc extends \PHPUnit\Framework\TestCase
 {
     protected const NEW_TEXT = '';
     protected const VARY_TEXT = '';

@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
  * Runs config/development.config.php.dist, which nothing else does: each developer copies it to
  * development.config.php, which Git ignores.
  */
-class DevelopmentConfigDistTest extends TestCase
+final class DevelopmentConfigDistTest extends TestCase
 {
     public function testTheDistFileBuildsTheDevelopmentConfiguration(): void
     {

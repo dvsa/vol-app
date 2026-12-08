@@ -9,7 +9,7 @@ use Common\FormService\FormServiceManager;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Table\TableBuilder;
 
-class VehicleSearchTraitStub
+final class VehicleSearchTraitStub
 {
     use VehicleSearchTrait;
 

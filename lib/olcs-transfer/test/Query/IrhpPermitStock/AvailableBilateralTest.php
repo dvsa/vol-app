@@ -7,7 +7,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpPermitStock\AvailableBilateral;
 /**
  * Available Bilateral test
  */
-class AvailableBilateralTest extends \PHPUnit\Framework\TestCase
+final class AvailableBilateralTest extends \PHPUnit\Framework\TestCase
 {
     public function testStructure(): void
     {

@@ -11,7 +11,7 @@ use Laminas\Http\Response\Stream;
 /**
  * Stub class of AbstractDownload handler for testing
  */
-class AbstractDownloadStub extends AbstractDownload
+final class AbstractDownloadStub extends AbstractDownload
 {
     #[\Override]
     public function download(string $identifier, ?string $path = null, ?string $fileName = null): Stream

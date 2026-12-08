@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Class XsdTest
  * @package OlcsTest\XmlTools\src\Validator
  */
-class XsdTest extends TestCase
+final class XsdTest extends TestCase
 {
     protected string $xsd = <<<XSD
 <?xml version="1.0" encoding="UTF-8" ?>

@@ -22,7 +22,7 @@ use PHPUnit\Framework\TestCase;
  * Everything here is drawn from what resolution already worked out, so these tests are about
  * whether an admin is told the right thing rather than about resolution itself.
  */
-class CompositionDiagnosticsTest extends TestCase
+final class CompositionDiagnosticsTest extends TestCase
 {
     private CompositionDiagnostics $sut;
 

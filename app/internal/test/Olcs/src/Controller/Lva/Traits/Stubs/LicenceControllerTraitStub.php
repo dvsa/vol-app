@@ -18,7 +18,7 @@ use Common\Controller\Lva\AbstractController;
  *
  * @author Dan Eggleston <dan@stolenegg.com>
  */
-class LicenceControllerTraitStub extends AbstractController
+final class LicenceControllerTraitStub extends AbstractController
 {
     use LicenceControllerTrait;
 }

@@ -11,7 +11,7 @@ use org\bovigo\vfs\vfsStream;
  * Class TemplateBuilderTest
  * @package XmlTools\src\Xml
  */
-class TemplateBuilderTest extends \PHPUnit\Framework\TestCase
+final class TemplateBuilderTest extends \PHPUnit\Framework\TestCase
 {
     public function testBuildTemplate(): void
     {

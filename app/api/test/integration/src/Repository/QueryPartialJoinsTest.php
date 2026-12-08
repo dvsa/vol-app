@@ -19,7 +19,7 @@ use Dvsa\OlcsTest\Integration\IntegrationTestCase;
  * skips the join, so these run the real queries to make sure every alias they use is still
  * there. The unit tests only compare DQL strings and can't see a missing alias.
  */
-class QueryPartialJoinsTest extends IntegrationTestCase
+final class QueryPartialJoinsTest extends IntegrationTestCase
 {
     public function testLicenceWithAddresses(): void
     {

@@ -10,7 +10,7 @@ use Olcs\XmlTools\Validator\XsdFactory;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 
-class XsdFactoryTest extends TestCase
+final class XsdFactoryTest extends TestCase
 {
     public function testInvoke(): void
     {

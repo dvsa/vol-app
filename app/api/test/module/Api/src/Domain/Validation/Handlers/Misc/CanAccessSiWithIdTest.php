@@ -10,7 +10,7 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Transfer\Query\Cases\Si\Si as SiQuery;
 use Mockery as m;
 
-class CanAccessSiWithIdTest extends AbstractHandlerTestCase
+final class CanAccessSiWithIdTest extends AbstractHandlerTestCase
 {
     protected $sut;
 

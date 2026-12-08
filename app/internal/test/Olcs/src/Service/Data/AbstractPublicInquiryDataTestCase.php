@@ -13,7 +13,7 @@ use Olcs\Service\Data\AbstractPublicInquiryDataServices;
 /**
  * AbstractPublicInquiryDataTestCase
  */
-class AbstractPublicInquiryDataTestCase extends AbstractDataServiceTestCase
+abstract class AbstractPublicInquiryDataTestCase extends AbstractDataServiceTestCase
 {
     /** @var  AbstractPublicInquiryDataServices */
     protected $abstractPublicInquiryDataServices;

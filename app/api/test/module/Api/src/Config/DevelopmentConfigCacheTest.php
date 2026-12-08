@@ -25,7 +25,7 @@ use RecursiveIteratorIterator;
  * The application here is a small one in a temporary directory, with one module whose configuration
  * also loads a file from outside its config directory, as the real ones load classes.
  */
-class DevelopmentConfigCacheTest extends TestCase
+final class DevelopmentConfigCacheTest extends TestCase
 {
     private const string MODULE_CONFIG = 'module/Example/config/module.config.php';
     private const string LOADED_WHILE_MERGING = 'module/Example/src/loaded-while-merging.php';

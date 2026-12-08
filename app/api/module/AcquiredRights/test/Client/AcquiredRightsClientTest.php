@@ -15,7 +15,7 @@ use GuzzleHttp\Psr7\Response;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
-class AcquiredRightsClientTest extends MockeryTestCase
+final class AcquiredRightsClientTest extends MockeryTestCase
 {
     protected $sut;
     protected $httpClient;

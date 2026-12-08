@@ -12,7 +12,7 @@ use Olcs\XmlTools\Filter\MapXmlFile;
  * Class MapXmlFileTest
  * @package OlcsTest\XmlTools\Filter
  */
-class MapXmlFileTest extends TestCase
+final class MapXmlFileTest extends TestCase
 {
     public function testFilter(): void
     {

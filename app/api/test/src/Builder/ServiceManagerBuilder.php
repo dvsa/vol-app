@@ -9,7 +9,7 @@ use Laminas\ServiceManager\ServiceManager;
 /**
  * @deprecated Use \Olcs\TestHelpers\Service\MocksServicesTrait instead
  */
-class ServiceManagerBuilder implements BuilderInterface
+final class ServiceManagerBuilder implements BuilderInterface
 {
     /**
      * @var callable

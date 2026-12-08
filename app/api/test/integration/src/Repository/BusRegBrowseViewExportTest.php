@@ -14,7 +14,7 @@ use Dvsa\OlcsTest\Integration\IntegrationTestCase;
  * something no unit test can do. The seeded view is typically empty, so the
  * assertions cover execution and shape rather than row content.
  */
-class BusRegBrowseViewExportTest extends IntegrationTestCase
+final class BusRegBrowseViewExportTest extends IntegrationTestCase
 {
     public function testFetchForExportExecutesAgainstTheView(): void
     {

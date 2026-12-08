@@ -8,7 +8,7 @@ use Laminas\ServiceManager\Factory\FactoryInterface;
 /**
  * @author Dmitry Golubev <dmitrij.golubev@valtech.com>
  */
-class ServiceWithFactoryStub implements FactoryInterface
+final class ServiceWithFactoryStub implements FactoryInterface
 {
     /**
      * @param $requestedName

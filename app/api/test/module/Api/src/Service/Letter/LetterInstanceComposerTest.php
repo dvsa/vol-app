@@ -30,7 +30,7 @@ use Dvsa\Olcs\Api\Entity\Letter\LetterIssue;
  * Shared by real letter generation and the letter type builder's preview, so that the two cannot
  * disagree about what a letter contains.
  */
-class LetterInstanceComposerTest extends TestCase
+final class LetterInstanceComposerTest extends TestCase
 {
     private LetterInstanceComposer $sut;
 
