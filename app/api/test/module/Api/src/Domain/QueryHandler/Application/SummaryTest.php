@@ -275,7 +275,6 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
-        $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
 
         $tm1 = m::mock(Entity\Tm\TransportManagerApplication::class)->makePartial();
         $tm1->setTmApplicationStatus(
@@ -296,8 +295,6 @@ final class SummaryTest extends QueryHandlerTestCase
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
         $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
         $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
-
-        $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
 
         $this->mockAppRepo->shouldReceive('fetchUsingId')
             ->once()
@@ -708,13 +705,10 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
-        $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
 
         /** @var Entity\Licence\LicenceOperatingCentre $loc */
         $loc = m::mock(Entity\Licence\LicenceOperatingCentre::class)->makePartial();
         $loc->setNoOfVehiclesRequired(10);
-
-        $mockApplication->shouldReceive('getLicence->getLocByOc')->andReturn($loc);
 
         $tm1 = m::mock(Entity\Tm\TransportManagerApplication::class)->makePartial();
         $tm1->setTmApplicationStatus(
@@ -787,14 +781,11 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->expects('getStatus')->withNoArgs()->andReturn(
             $mockRefData
         );
-        $mockApplication->shouldReceive('getLicence->getId')->andReturn(1);
 
         /** @var Entity\Licence\LicenceOperatingCentre $loc */
         $loc = m::mock(Entity\Licence\LicenceOperatingCentre::class)->makePartial();
         $loc->setNoOfVehiclesRequired(10);
         $loc->setNoOfTrailersRequired(10);
-
-        $mockApplication->shouldReceive('getLicence->getLocByOc')->andReturn($loc);
 
         $tm1 = m::mock(Entity\Tm\TransportManagerApplication::class)->makePartial();
         $tm1->setTmApplicationStatus(

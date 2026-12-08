@@ -122,8 +122,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
-            ->withNoArgs()
+        $this->licence->shouldReceive('getTranslateToWelsh')
+            ->withNoArgs()->twice()
             ->andReturn($translateToWelsh);
 
         $expectedData = [
@@ -229,8 +229,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
-            ->withNoArgs()
+        $this->licence->shouldReceive('getTranslateToWelsh')
+            ->withNoArgs()->twice()
             ->andReturn($translateToWelsh);
         $associatedStock = m::mock(IrhpPermitStock::class);
         $this->applicationEntity->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);

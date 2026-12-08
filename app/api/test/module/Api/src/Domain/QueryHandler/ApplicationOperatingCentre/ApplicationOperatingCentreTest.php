@@ -61,8 +61,10 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('getNiFlag')->withNoArgs()->once()
-            ->andReturn('Y')
-            ->shouldReceive('getAppliedVia->getId')
+            ->andReturn('Y');
+        $appliedVia = m::mock();
+        $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
+        $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')
             ->once()
             ->getMock();
@@ -115,8 +117,10 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('getNiFlag')->withNoArgs()->once()
-            ->andReturn('Y')
-            ->shouldReceive('getAppliedVia->getId')
+            ->andReturn('Y');
+        $appliedVia = m::mock();
+        $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
+        $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')
             ->once()
             ->getMock();
@@ -187,8 +191,10 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('getNiFlag')->withNoArgs()->once()
-            ->andReturn('Y')
-            ->shouldReceive('getAppliedVia->getId')
+            ->andReturn('Y');
+        $appliedVia = m::mock();
+        $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
+        $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')
             ->once()
             ->getMock();

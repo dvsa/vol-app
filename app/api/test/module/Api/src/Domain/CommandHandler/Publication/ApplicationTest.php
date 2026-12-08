@@ -101,7 +101,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
 
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
+        $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
         $status = m::mock();
         $applicationMock->shouldReceive('getStatus')->withNoArgs()->twice()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()->twice()->andReturn($appStatus);
@@ -155,7 +155,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
 
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
+        $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
         $goodsOrPsv = m::mock();
         $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
@@ -206,7 +206,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
 
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
+        $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
         $goodsOrPsv = m::mock();
         $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
@@ -261,7 +261,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
 
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
+        $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
         $goodsOrPsv = m::mock();
         $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);

@@ -23,6 +23,8 @@ final class ByOrganisationTest extends QueryHandlerTestCase
      */
     protected $sut;
 
+    private m\MockInterface $user;
+
     public function setUp(): void
     {
         $this->sut = new ByOrganisation();
@@ -34,9 +36,11 @@ final class ByOrganisationTest extends QueryHandlerTestCase
             AuthorizationService::class => m::mock(AuthorizationService::class),
             ];
 
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser->getId')
-            ->andReturn(1);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')
+            ->withNoArgs()->andReturn($identity);
+        $this->user = m::mock();
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->user);
 
         parent::setUp();
     }
@@ -116,8 +120,10 @@ final class ByOrganisationTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $organisationUsers = m::mock();
+        $this->user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $this->user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $query = Qry::create([]);
 

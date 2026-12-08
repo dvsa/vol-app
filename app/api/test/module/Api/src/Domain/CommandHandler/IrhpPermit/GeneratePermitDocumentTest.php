@@ -73,14 +73,22 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getIrhpPermitType')->withNoArgs()->once()
             ->andReturn($irhpPermitType)
             ->shouldReceive('getCountry')->withNoArgs()
-            ->andReturn($country)
-            ->shouldReceive('getPermitCategory->getId')
+            ->andReturn($country);
+        $permitCategory = m::mock();
+        $irhpPermitStock
+            ->shouldReceive('getPermitCategory')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($permitCategory);
+        $permitCategory->shouldReceive('getId')->withNoArgs()
             ->andReturn($permitCategoryId);
 
         $licence = m::mock(LicenceEntity::class);
         $licence->expects('getId')->withNoArgs()
-            ->andReturn($licenceId)
-            ->shouldReceive('getOrganisation->getId')
+            ->andReturn($licenceId);
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getId')->withNoArgs()
             ->andReturn($orgId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);

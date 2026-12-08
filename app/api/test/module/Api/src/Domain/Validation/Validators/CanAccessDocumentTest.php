@@ -431,50 +431,52 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     private function setupMockIdentity(int $userType, ?m\MockInterface $organisation = null, int $userId = 123456, ?m\MockInterface $localAuthority = null): void
     {
         $mockIdentity = m::mock(IdentityInterface::class);
+        $user = m::mock();
+        $mockIdentity->allows('getUser')->andReturn($user);
         if ($organisation === null) {
-            $mockIdentity->allows('getUser->getOrganisationUsers')->andReturn(new ArrayCollection([]));
-            $mockIdentity->allows('getUser->getRelatedOrganisation')->andReturn(null);
+            $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([]));
+            $user->allows('getRelatedOrganisation')->andReturn(null);
         } else {
-            $mockIdentity->allows('getUser->getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
-            $mockIdentity->allows('getUser->getRelatedOrganisation')->andReturn($organisation);
+            $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
+            $user->allows('getRelatedOrganisation')->andReturn($organisation);
         }
 
-        $mockIdentity->allows('getUser->isSystemUser')->andReturn($userType === static::IS_SYSTEM_USER);
-        $mockIdentity->allows('getUser->getId')->andReturn($userId);
+        $user->allows('isSystemUser')->andReturn($userType === static::IS_SYSTEM_USER);
+        $user->allows('getId')->andReturn($userId);
 
         if ($userType === static::IS_LOCAL_AUTHORITY_USER || $userType === static::IS_LOCAL_AUTHORITY_ADMIN) {
-            $mockIdentity->allows('getUser->getLocalAuthority')->andReturn($localAuthority);
+            $user->allows('getLocalAuthority')->andReturn($localAuthority);
         } else {
-            $mockIdentity->allows('getUser->getLocalAuthority')->andReturn(null);
+            $user->allows('getLocalAuthority')->andReturn(null);
         }
 
         switch ($userType) {
             case static::IS_SYSTEM_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
                 $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_INTERNAL_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
                 $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_EXTERNAL_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
                 $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
                 break;
             case static::IS_LOCAL_AUTHORITY_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $mockIdentity->allows('getUser->hasRoles')->with([Entity\User\Role::ROLE_LOCAL_AUTHORITY_USER, Entity\User\Role::ROLE_LOCAL_AUTHORITY_ADMIN])->andReturn(true);
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->with([Entity\User\Role::ROLE_LOCAL_AUTHORITY_USER, Entity\User\Role::ROLE_LOCAL_AUTHORITY_ADMIN])->andReturn(true);
                 break;
             case static::IS_LOCAL_AUTHORITY_ADMIN:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $mockIdentity->allows('getUser->hasRoles')->with([Entity\User\Role::ROLE_LOCAL_AUTHORITY_USER, Entity\User\Role::ROLE_LOCAL_AUTHORITY_ADMIN])->andReturn(true);
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->with([Entity\User\Role::ROLE_LOCAL_AUTHORITY_USER, Entity\User\Role::ROLE_LOCAL_AUTHORITY_ADMIN])->andReturn(true);
                 break;
             case static::IS_TRANSPORT_MANAGER_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $mockIdentity->allows('getUser->hasRoles')->with([Entity\User\Role::ROLE_OPERATOR_TM])->andReturn(true);
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->with([Entity\User\Role::ROLE_OPERATOR_TM])->andReturn(true);
                 break;
             default:
                 /** @noinspection PhpUnhandledExceptionInspection */

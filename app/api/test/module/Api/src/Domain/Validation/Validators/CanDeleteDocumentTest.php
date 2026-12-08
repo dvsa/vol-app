@@ -199,30 +199,32 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     private function setupMockIdentity(int $userType, ?m\MockInterface $organisation = null, int $userId = 123456): void
     {
         $mockIdentity = m::mock(IdentityInterface::class);
+        $user = m::mock();
+        $mockIdentity->allows('getUser')->andReturn($user);
         if ($organisation === null) {
-            $mockIdentity->allows('getUser->getOrganisationUsers')->andReturn(new ArrayCollection([]));
-            $mockIdentity->allows('getUser->getRelatedOrganisation')->andReturn(null);
+            $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([]));
+            $user->allows('getRelatedOrganisation')->andReturn(null);
         } else {
-            $mockIdentity->allows('getUser->getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
-            $mockIdentity->allows('getUser->getRelatedOrganisation')->andReturn($organisation);
+            $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
+            $user->allows('getRelatedOrganisation')->andReturn($organisation);
         }
 
-        $mockIdentity->allows('getUser->isSystemUser')->andReturn($userType === static::IS_SYSTEM_USER);
-        $mockIdentity->allows('getUser->getId')->andReturn($userId);
+        $user->allows('isSystemUser')->andReturn($userType === static::IS_SYSTEM_USER);
+        $user->allows('getId')->andReturn($userId);
 
         switch ($userType) {
             case static::IS_SYSTEM_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
                 $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_INTERNAL_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
                 $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_EXTERNAL_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
+                $user->allows('hasRoles')->andReturn(false)->byDefault();
                 $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
                 $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
                 break;

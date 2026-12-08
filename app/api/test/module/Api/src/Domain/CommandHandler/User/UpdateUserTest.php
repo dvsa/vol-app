@@ -398,8 +398,14 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity->getUser')
+            ->andReturn(true);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($loggedInUser);
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
@@ -523,8 +529,14 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity->getUser')
+            ->andReturn(true);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($loggedInUser);
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
@@ -843,8 +855,13 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity->getUser')
+            ->andReturn(true);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn($loggedInUser);
 
@@ -903,8 +920,13 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity->getUser')
+            ->andReturn(true);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn($loggedInUser);
 
@@ -959,8 +981,13 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity->getUser')
+            ->andReturn(true);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn($loggedInUser);
 

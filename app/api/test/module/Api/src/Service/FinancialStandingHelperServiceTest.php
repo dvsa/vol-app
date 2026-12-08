@@ -666,7 +666,9 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
     private function createMockApplicationOrLicence(mixed $class, mixed $type, mixed $totAuthVehicles, mixed $totAuthHgvVehicles, mixed $totAuthLgvVehicles, mixed $category): mixed
     {
         $licence = m::mock($class)->makePartial();
-        $licence->shouldReceive('getLicenceType->getId')
+        $licenceTypeMock4 = m::mock();
+        $licence->shouldReceive('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock4);
+        $licenceTypeMock4->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($type);
         $licence->shouldReceive('getTotAuthVehicles')
@@ -678,7 +680,9 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $licence->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')
             ->withNoArgs()
             ->andReturn($totAuthLgvVehicles);
-        $licence->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsvMock4 = m::mock();
+        $licence->shouldReceive('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsvMock4);
+        $goodsOrPsvMock4->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($category);
 

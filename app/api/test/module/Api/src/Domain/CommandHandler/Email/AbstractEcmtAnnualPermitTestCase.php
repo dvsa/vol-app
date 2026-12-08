@@ -54,7 +54,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
 
         $this->applicationEntity->shouldReceive('isAwaitingFee')->once()->withNoArgs()->andReturn(false);
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')->andReturn($licenceTranslateToWelsh);
+        $this->licence->expects('getTranslateToWelsh')->withNoArgs()->andReturn($licenceTranslateToWelsh);
 
         $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
@@ -125,7 +125,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
 
         $this->applicationEntity->shouldReceive('isAwaitingFee')->once()->withNoArgs()->andReturn(false);
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')->andReturn($licenceTranslateToWelsh);
+        $this->licence->expects('getTranslateToWelsh')->withNoArgs()->andReturn($licenceTranslateToWelsh);
 
         $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
@@ -263,7 +263,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
         $this->applicationEntity->expects('getFees')->withNoArgs()->andReturn($fees);
         $this->applicationEntity->shouldReceive('isAwaitingFee')->once()->withNoArgs()->andReturn(true);
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
+        $this->licence->expects('getTranslateToWelsh')
             ->withNoArgs()
             ->andReturn($licenceTranslateToWelsh);
 
@@ -330,7 +330,7 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
 
         $this->organisation->shouldReceive('getName')->once()->withNoArgs()->andReturn('SOME ORG');
 
-        $this->applicationEntity->shouldReceive('getLicence->getId')->once()->withNoArgs()->andReturn(7);
+        $this->licence->shouldReceive('getId')->once()->withNoArgs()->andReturn(7);
 
         $expectedData = [
             'category' => Category::CATEGORY_PERMITS,

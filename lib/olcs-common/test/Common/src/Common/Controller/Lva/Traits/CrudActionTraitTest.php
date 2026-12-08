@@ -132,9 +132,10 @@ final class CrudActionTraitTest extends MockeryTestCase
                     : 1
                 )
             )
-            ->andReturn($baseRoute)
-            //
-            ->shouldReceive('redirect->toRoute')
+            ->andReturn($baseRoute);
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->once()
             ->with($expectRoute, $expectRoutePrms, ['query' => null], true)
             ->andReturn('RESPONSE');

@@ -205,9 +205,11 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
         $irhpPermitStock->shouldReceive('getIrhpPermitType')
             ->withNoArgs()->times(3)
-            ->andReturn($irhpPermitType)
-            ->shouldReceive('getCountry->getId')
-            ->withNoArgs()
+            ->andReturn($irhpPermitType);
+        $country = m::mock();
+        $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->times(3)->andReturn($country);
+        $country->shouldReceive('getId')
+            ->withNoArgs()->times(3)
             ->andReturn($countryId);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
@@ -369,9 +371,11 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
         $irhpPermitStock->shouldReceive('getIrhpPermitType')
             ->withNoArgs()->times(3)
-            ->andReturn($irhpPermitType)
-            ->shouldReceive('getCountry->getId')
-            ->withNoArgs()
+            ->andReturn($irhpPermitType);
+        $country = m::mock();
+        $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->times(3)->andReturn($country);
+        $country->shouldReceive('getId')
+            ->withNoArgs()->times(3)
             ->andReturn($countryId);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);

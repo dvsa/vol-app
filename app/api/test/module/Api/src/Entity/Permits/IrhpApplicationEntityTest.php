@@ -1770,8 +1770,12 @@ final class IrhpApplicationEntityTest extends EntityTester
         foreach ($feesData as $feeData) {
             $fee = m::mock(Fee::class)->makePartial();
             $fee->shouldReceive('isOutstanding')->withNoArgs()
-                ->andReturn($feeData['isOutstanding'])
-                ->shouldReceive('getFeeType->getFeeType->getId')
+                ->andReturn($feeData['isOutstanding']);
+            $feeType = m::mock();
+            $fee->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeType);
+            $feeTypeMock = m::mock();
+            $feeType->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeTypeMock);
+            $feeTypeMock->shouldReceive('getId')->withNoArgs()
                 ->andReturn($feeData['feeTypeId']);
             $fee->setInvoicedDate(
                 $feeData['invoicedDate'] === null ? null : $feeData['invoicedDate'] . 'T00:00:00+0000'
@@ -6505,8 +6509,10 @@ final class IrhpApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity
             ->expects('isBilateral')->withNoArgs()
-            ->andReturnFalse()
-            ->shouldReceive('getIrhpPermitType->getId')
+            ->andReturnFalse();
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_ECMT);
 
         $entity->getIrhpPermitApplicationsByCountryName();

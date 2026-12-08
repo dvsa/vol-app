@@ -143,8 +143,8 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
-            ->withNoArgs()
+        $this->licence->shouldReceive('getTranslateToWelsh')
+            ->withNoArgs()->twice()
             ->andReturn($translateToWelsh);
         $this->irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
@@ -205,8 +205,8 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
-            ->withNoArgs()
+        $this->licence->shouldReceive('getTranslateToWelsh')
+            ->withNoArgs()->twice()
             ->andReturn($translateToWelsh);
         $this->irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)

@@ -47,8 +47,6 @@ final class LicencePsvVehiclesTest extends AbstractLvaFormServiceTestCase
             )
             ->getMock();
 
-        $formActions->shouldReceive('get->setLabel')->with('internal.save.button');
-
         // Mocks
         $mockForm = m::mock();
 

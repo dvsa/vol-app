@@ -55,7 +55,9 @@ final class LinkBackTest extends MockeryTestCase
     public static function dpTestInvoke(): array
     {
         $mockHeader = m::mock(\Laminas\Http\Header\HeaderInterface::class);
-        $mockHeader->shouldReceive('uri->getPath')->atMost(1)->andReturn('unit_URL');
+        $uri = m::mock();
+        $mockHeader->shouldReceive('uri')->andReturn($uri);
+        $uri->shouldReceive('getPath')->atMost(1)->andReturn('unit_URL');
 
         return [
             //  parameter not set, no referer page

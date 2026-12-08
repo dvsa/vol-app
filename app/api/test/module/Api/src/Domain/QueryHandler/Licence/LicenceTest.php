@@ -79,8 +79,10 @@ final class LicenceTest extends QueryHandlerTestCase
             )
             ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn(false)
-            ->once()
-            ->shouldReceive('getStatus->getId')
+            ->once();
+        $status = m::mock();
+        $licence->shouldReceive('getStatus')->withNoArgs()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
         $licence->expects('hasQueuedRevocation')->withNoArgs()->andReturn($hasQueuedRevocation);
 
@@ -155,8 +157,10 @@ final class LicenceTest extends QueryHandlerTestCase
             )
             ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn(true)
-            ->once()
-            ->shouldReceive('getStatus->getId')
+            ->once();
+        $status = m::mock();
+        $licence->shouldReceive('getStatus')->withNoArgs()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
         $licence->expects('hasQueuedRevocation')->withNoArgs()->andReturn($hasQueuedRevocation);
 
@@ -234,8 +238,10 @@ final class LicenceTest extends QueryHandlerTestCase
                     ->getMock()
             )
             ->shouldReceive('isSpecialRestricted')->withNoArgs()->andReturn(true)->once()
-            ->shouldReceive('isExpiring')->with()->once()->andReturn($isExpiring)
-            ->shouldReceive('getStatus->getId')
+            ->shouldReceive('isExpiring')->with()->once()->andReturn($isExpiring);
+        $status = m::mock();
+        $licence->shouldReceive('getStatus')->withNoArgs()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
         $licence->expects('hasQueuedRevocation')->withNoArgs()->andReturn($hasQueuedRevocation);
 
@@ -330,8 +336,10 @@ final class LicenceTest extends QueryHandlerTestCase
                     ->andReturn(true)
                     ->getMock()
             )
-            ->shouldReceive('isSpecialRestricted')->withNoArgs()->andReturn(true)->once()
-            ->shouldReceive('getStatus->getId')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()->andReturn(true)->once();
+        $status = m::mock();
+        $licence->shouldReceive('getStatus')->withNoArgs()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
         $licence->expects('hasQueuedRevocation')->withNoArgs()->andReturn($hasQueuedRevocation);
 

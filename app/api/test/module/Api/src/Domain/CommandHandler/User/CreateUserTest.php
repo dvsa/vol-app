@@ -132,8 +132,15 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity->getUser->isAllowedToPerformActionOnRoles')
+            ->andReturn(true);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $userMock = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($userMock);
+        $userMock->expects('isAllowedToPerformActionOnRoles')->with([RoleEntity::ROLE_INTERNAL_CASE_WORKER])
             ->andReturn(true);
 
         $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')->once()
