@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\BilateralCountryAccessible;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\BilateralCountryAccessible::class)]
 final class BilateralCountryAccessibleTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 25;
         $country = 'DE';

@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\CommunityLic\CommunityLicences;
  */
 final class CommunityLicencesTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = CommunityLicences::create(
             [

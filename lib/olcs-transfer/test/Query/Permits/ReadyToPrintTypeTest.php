@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\ReadyToPrintType;
  */
 final class ReadyToPrintTypeTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = ReadyToPrintType::create([]);
         $this->assertEquals([], $sut->getArrayCopy());

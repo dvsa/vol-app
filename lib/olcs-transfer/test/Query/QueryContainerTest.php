@@ -29,7 +29,7 @@ final class QueryContainerTest extends MockeryTestCase
         $this->sut = new QueryContainer();
     }
 
-    public function testGetCacheIdentifier()
+    public function testGetCacheIdentifier(): void
     {
         $mockDto = m::mock(QueryInterface::class);
         $mockDto->shouldReceive('getArrayCopy')->with()->once()->andReturn(['foo' => 'bar']);
@@ -40,7 +40,7 @@ final class QueryContainerTest extends MockeryTestCase
         $this->assertSame($expected, $this->sut->getCacheIdentifier());
     }
 
-    public function testGetDtoClassName()
+    public function testGetDtoClassName(): void
     {
         $dto = m::mock(QueryInterface::class);
         $className = $dto::class;
@@ -50,7 +50,7 @@ final class QueryContainerTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetCacheEncryptionMode')]
-    public function testGetCacheEncryptionMode($dto, $encryptionMode)
+    public function testGetCacheEncryptionMode($dto, $encryptionMode): void
     {
         $sut = new QueryContainer();
         $sut->setDto($dto);
@@ -75,7 +75,7 @@ final class QueryContainerTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestIsX')]
-    public function testIsX($dto, $expect)
+    public function testIsX($dto, $expect): void
     {
         $this->sut = new QueryContainer();
         $this->sut->setDto($dto);

@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\SelfserveIssuedPermitsSummary;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\SelfserveIssuedPermitsSummary::class)]
 final class SelfserveIssuedPermitsSummaryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = SelfserveIssuedPermitsSummary::create(
             [

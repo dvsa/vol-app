@@ -14,7 +14,7 @@ use Laminas\Http\Client\Adapter\Socket;
 
 final class HttpExternalClientFactoryTest extends TestCase
 {
-    public function testFactoryNoConfig()
+    public function testFactoryNoConfig(): void
     {
         $sut = new HttpExternalClientFactory();
 
@@ -28,7 +28,7 @@ final class HttpExternalClientFactoryTest extends TestCase
         $this->assertInstanceOf(Socket::class, $object->getAdapter()->getAdapter());
     }
 
-    public function testFactoryConfig()
+    public function testFactoryConfig(): void
     {
         $sut = new HttpExternalClientFactory();
 

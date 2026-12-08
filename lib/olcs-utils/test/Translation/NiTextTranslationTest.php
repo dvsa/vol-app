@@ -24,7 +24,7 @@ final class NiTextTranslationTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('niFlagProvider')]
-    public function testSetLocaleForNiFlag($niFlag, $expected, $expectedFallback)
+    public function testSetLocaleForNiFlag($niFlag, $expected, $expectedFallback): void
     {
         $this->translator->expects($niFlag === 'N' ? $this->never() : $this->once())->method('setLocale')->with($expected);
         $this->translator->expects($niFlag === 'N' ? $this->never() : $this->once())->method('setFallbackLocale')->with($expectedFallback);

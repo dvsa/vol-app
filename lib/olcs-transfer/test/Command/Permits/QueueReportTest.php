@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Permits\QueueReport;
  */
 final class QueueReportTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 'cert_roadworthiness';
         $startDate = '2021-12-25';

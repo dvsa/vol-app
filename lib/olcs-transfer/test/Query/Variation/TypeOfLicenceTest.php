@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Variation\TypeOfLicence;
  */
 final class TypeOfLicenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = TypeOfLicence::create(['id' => 111, 'foo' => 'bar']);
 

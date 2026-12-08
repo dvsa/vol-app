@@ -10,7 +10,7 @@ use PHPUnit\Framework\Assert as Assert;
 trait DtoWithoutInvalidFieldTest
 {
     #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
-    public function testInvalidField()
+    public function testInvalidField(): void
     {
         // the test as defined by DtoTest is only relevant to Dto with fields validation
     }

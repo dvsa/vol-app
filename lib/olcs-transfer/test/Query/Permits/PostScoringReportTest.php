@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\PostScoringReport;
  */
 final class PostScoringReportTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = PostScoringReport::create(['id' => 67]);
 

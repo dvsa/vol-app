@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\System\CreateFinancialStandingRate as Sut;
  */
 final class CreateFinancialStandingRateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'goodsOrPsv' => 'lcat_gv',

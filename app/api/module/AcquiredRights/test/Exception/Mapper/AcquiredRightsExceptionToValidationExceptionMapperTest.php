@@ -15,7 +15,7 @@ class AcquiredRightsExceptionToValidationExceptionMapperTest extends MockeryTest
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderExceptionMap')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function mapExceptionThrowsValidationExceptionOnMappedExceptions(string $exception, string $key, string $message)
+    public function mapExceptionThrowsValidationExceptionOnMappedExceptions(string $exception, string $key, string $message): void
     {
         $this->expectException(ValidationException::class);
         $this->expectExceptionMessage(
@@ -33,7 +33,7 @@ class AcquiredRightsExceptionToValidationExceptionMapperTest extends MockeryTest
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function mapExceptionRethrowsExceptionWhenMappingDoesNotExistForExceptionAndRethrowIsTrue()
+    public function mapExceptionRethrowsExceptionWhenMappingDoesNotExistForExceptionAndRethrowIsTrue(): void
     {
         $exception = new AcquiredRightsException();
 
@@ -44,7 +44,7 @@ class AcquiredRightsExceptionToValidationExceptionMapperTest extends MockeryTest
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function mapExceptionReturnsFalseWhenMappingDoesNotExistForExceptionAndRethrowIsFalse()
+    public function mapExceptionReturnsFalseWhenMappingDoesNotExistForExceptionAndRethrowIsFalse(): void
     {
         $result = AcquiredRightsExceptionToValidationExceptionMapper::mapException(new AcquiredRightsException(), self::INPUT_NAME, false);
 

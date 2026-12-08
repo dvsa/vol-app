@@ -13,7 +13,7 @@ use Psr\Cache\CacheItemPoolInterface;
 
 final class CacheEncryptionFactoryTest extends MockeryTestCase
 {
-    public function testInvokeNoConfig()
+    public function testInvokeNoConfig(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage(CacheEncryptionFactory::MISSING_CONFIG);
@@ -24,7 +24,7 @@ final class CacheEncryptionFactoryTest extends MockeryTestCase
         $sut->__invoke($mockSl, CacheEncryption::class);
     }
 
-    public function testInvoke()
+    public function testInvoke(): void
     {
         $config = [
             'cache-encryption' => [

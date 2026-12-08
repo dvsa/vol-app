@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 final class AssetPathTest extends TestCase
 {
-    public function testCacheBustingStrategyNone()
+    public function testCacheBustingStrategyNone(): void
     {
         $helper = new AssetPath([
             'assets' => [
@@ -22,7 +22,7 @@ final class AssetPathTest extends TestCase
         $this->assertSame('/assets/style.css', $result);
     }
 
-    public function testCacheBustingStrategyRelease()
+    public function testCacheBustingStrategyRelease(): void
     {
         $helper = new AssetPath([
             'assets' => [
@@ -38,7 +38,7 @@ final class AssetPathTest extends TestCase
         $this->assertSame('/assets/style.css?v=c47f5b18b8a4', $result);
     }
 
-    public function testCacheBustingStrategyReleaseThrowsWhenNoReleaseConfigured()
+    public function testCacheBustingStrategyReleaseThrowsWhenNoReleaseConfigured(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Release version is required for cache busting strategy "release".');
@@ -50,7 +50,7 @@ final class AssetPathTest extends TestCase
         ]);
     }
 
-    public function testCacheBustingStrategyUnixTimestamp()
+    public function testCacheBustingStrategyUnixTimestamp(): void
     {
         $helper = new AssetPath([
             'assets' => [
@@ -62,7 +62,7 @@ final class AssetPathTest extends TestCase
         $this->assertMatchesRegularExpression('/\/assets\/style\.css\?v=\d+/', $result);
     }
 
-    public function testInvalidCacheBustingStrategyThrows()
+    public function testInvalidCacheBustingStrategyThrows(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         new AssetPath([
@@ -73,7 +73,7 @@ final class AssetPathTest extends TestCase
         ]);
     }
 
-    public function testAssetPathWithNoPath()
+    public function testAssetPathWithNoPath(): void
     {
         $helper = new AssetPath([
             'assets' => [
@@ -85,7 +85,7 @@ final class AssetPathTest extends TestCase
         $this->assertSame('/assets', $result);
     }
 
-    public function testAssetPathWithEmptyPath()
+    public function testAssetPathWithEmptyPath(): void
     {
         $helper = new AssetPath([
             'assets' => [
@@ -97,7 +97,7 @@ final class AssetPathTest extends TestCase
         $this->assertSame('/assets', $result);
     }
 
-    public function testAssetPathWithOnDemandCacheBustingStrategy()
+    public function testAssetPathWithOnDemandCacheBustingStrategy(): void
     {
         $helper = new AssetPath([
             'assets' => [
@@ -109,7 +109,7 @@ final class AssetPathTest extends TestCase
         $this->assertSame('/assets/script.js', $result);
     }
 
-    public function testAssetPathWithOnDemandCacheBustingStrategyWithEmptyPath()
+    public function testAssetPathWithOnDemandCacheBustingStrategyWithEmptyPath(): void
     {
         $helper = new AssetPath([
             'assets' => [
@@ -121,7 +121,7 @@ final class AssetPathTest extends TestCase
         $this->assertSame('/assets', $result);
     }
 
-    public function testAssetPathWithOnDemandCacheBustingStrategySetAsReleaseVerifiesVersionRelease()
+    public function testAssetPathWithOnDemandCacheBustingStrategySetAsReleaseVerifiesVersionRelease(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Release version is required for cache busting strategy "release".');

@@ -44,7 +44,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function verifyAcquiredRightsByReferenceValidThrowsNoExceptions()
+    public function verifyAcquiredRightsByReferenceValidThrowsNoExceptions(): void
     {
         $this->sut = new AcquiredRightsService(
             $this->loggerInterfaceMock,
@@ -58,7 +58,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function verifyAcquiredRightsByReferenceExpiryElapsedThrowsAcquiredRightsExpiredException()
+    public function verifyAcquiredRightsByReferenceExpiryElapsedThrowsAcquiredRightsExpiredException(): void
     {
         $this->expectException(AcquiredRightsExpiredException::class);
 
@@ -76,7 +76,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function verifyAcquiredRightsByReferenceDateOfBirthMismatchThrowsDateOfBirthMismatchException()
+    public function verifyAcquiredRightsByReferenceDateOfBirthMismatchThrowsDateOfBirthMismatchException(): void
     {
         $this->expectException(DateOfBirthMismatchException::class);
 
@@ -93,7 +93,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderVerifyAcquiredRightsByReferenceApplicationNotApproved')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function verifyAcquiredRightsByReferenceApplicationNotApprovedThrowsAcquiredRightsNotApprovedException(string $status, bool $shouldThrow)
+    public function verifyAcquiredRightsByReferenceApplicationNotApprovedThrowsAcquiredRightsNotApprovedException(string $status, bool $shouldThrow): void
     {
         if ($shouldThrow) {
             $this->expectException(AcquiredRightsNotApprovedException::class);
@@ -149,7 +149,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function verifyAcquiredRightsByReferenceThrowsSoftExceptionAreLoggedAsInfoAndRethrown()
+    public function verifyAcquiredRightsByReferenceThrowsSoftExceptionAreLoggedAsInfoAndRethrown(): void
     {
         $exception = new class () extends AcquiredRightsException implements SoftExceptionInterface {
         };
@@ -171,7 +171,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function verifyAcquiredRightsByReferenceThrowsOtherExceptionsAreLoggedAsErrAndRethrown()
+    public function verifyAcquiredRightsByReferenceThrowsOtherExceptionsAreLoggedAsErrAndRethrown(): void
     {
         $exception = new class () extends AcquiredRightsException {
         };
@@ -193,7 +193,7 @@ class AcquiredRightsServiceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function verifyAcquiredRightsByReferenceThrowsWhenInputFieldDefinedValidationErrorIsRethrown()
+    public function verifyAcquiredRightsByReferenceThrowsWhenInputFieldDefinedValidationErrorIsRethrown(): void
     {
         $exception = new ReferenceNotFoundException();
         $this->acquiredRightsClientMock->expects('fetchByReference')->with('ABC1234')->once()->andThrow($exception);

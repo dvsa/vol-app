@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Fee\CreateFee;
  */
 final class CreateFeeTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'foo' => 'bar',

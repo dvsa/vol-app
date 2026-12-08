@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\Documents;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\Documents::class)]
 final class DocumentsTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $irhpApplicationId = 30;
         $category = 25;

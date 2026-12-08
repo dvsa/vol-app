@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Util\Attribute\DoNotExchange;
  */
 final class DoNotExchangeTest extends \PHPUnit\Framework\TestCase
 {
-    public function testInstantiationNoValue()
+    public function testInstantiationNoValue(): void
     {
         $sut = new DoNotExchange();
 
@@ -23,7 +23,7 @@ final class DoNotExchangeTest extends \PHPUnit\Framework\TestCase
      * @param  bool $expected
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('valueProvider')]
-    public function testInstantiationValue(mixed $value, $expected)
+    public function testInstantiationValue(mixed $value, $expected): void
     {
         $sut = new DoNotExchange($value);
         $this->assertSame($expected, $sut->getDoNotExchange());

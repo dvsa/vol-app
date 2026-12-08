@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\System\InfoMessage\Create as CreateCommand;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\System\InfoMessage\Create::class)]
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function test()
+    public function test(): void
     {
         $startDate = new \DateTime()->setTime(0, 0, 0);
         $endDate = new \DateTime()->setTime(23, 59, 59);

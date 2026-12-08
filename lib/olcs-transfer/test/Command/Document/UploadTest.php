@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\Document\Upload::class)]
 final class UploadTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $filename = 'filename';
         $content = 'content';
@@ -84,7 +84,7 @@ final class UploadTest extends TestCase
         $this->assertEquals($isPostSubmissionUpload, $command->getIsPostSubmissionUpload());
     }
 
-    public function testSurrenderSetter()
+    public function testSurrenderSetter(): void
     {
         $upload = new Upload();
         $upload->setSurrender(1);

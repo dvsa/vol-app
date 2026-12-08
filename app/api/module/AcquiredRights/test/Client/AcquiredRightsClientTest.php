@@ -28,7 +28,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByReferenceValidDataReturnsApplicationReferenceModel()
+    public function fetchByReferenceValidDataReturnsApplicationReferenceModel(): void
     {
         $this->httpClient->expects('get')->andReturn($this->generateResponse(200, [
             'id' => '6fcf9551-ade4-4b48-b078-6db59559a182',
@@ -44,7 +44,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByReferenceNotFoundReturnsNotFoundException()
+    public function fetchByReferenceNotFoundReturnsNotFoundException(): void
     {
         $this->expectException(ReferenceNotFoundException::class);
 
@@ -59,7 +59,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByReferenceConnectExceptionReturnsServiceException()
+    public function fetchByReferenceConnectExceptionReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 
@@ -74,7 +74,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByReferenceRequestExceptionReturnsServiceException()
+    public function fetchByReferenceRequestExceptionReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 
@@ -88,7 +88,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByReferenceInvalidJsonReturnsServiceException()
+    public function fetchByReferenceInvalidJsonReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 
@@ -100,7 +100,7 @@ class AcquiredRightsClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByReferenceMapperParseExceptionReturnsMapperParseException()
+    public function fetchByReferenceMapperParseExceptionReturnsMapperParseException(): void
     {
         $this->expectException(MapperParseException::class);
 

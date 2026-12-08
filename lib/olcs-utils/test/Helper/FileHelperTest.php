@@ -12,7 +12,7 @@ use Dvsa\Olcs\Utils\Helper\FileHelper;
 final class FileHelperTest extends \PHPUnit\Framework\TestCase
 {
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetExtension')]
-    public function testGetExtension($path, $expect)
+    public function testGetExtension($path, $expect): void
     {
         $this->assertEquals($expect, FileHelper::getExtension($path));
     }

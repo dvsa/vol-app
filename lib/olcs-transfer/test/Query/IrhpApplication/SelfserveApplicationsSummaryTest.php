@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\SelfserveApplicationsSummary;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\SelfserveApplicationsSummary::class)]
 final class SelfserveApplicationsSummaryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = SelfserveApplicationsSummary::create(
             [

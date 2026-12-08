@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\StockAlignmentReport;
  */
 final class StockAlignmentReportTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = StockAlignmentReport::create(['id' => 67]);
 

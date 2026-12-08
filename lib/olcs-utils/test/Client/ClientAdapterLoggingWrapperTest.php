@@ -31,12 +31,12 @@ final class ClientAdapterLoggingWrapperTest extends TestCase
         Logger::setLogger(new NullLogger());
     }
 
-    public function testSetAdapter()
+    public function testSetAdapter(): void
     {
         $this->assertSame($this->adapter, $this->sut->getAdapter());
     }
 
-    public function testWrapAdapter()
+    public function testWrapAdapter(): void
     {
         $client = $this->createMock(Client::class);
         $client->expects($this->once())->method('getAdapter')->willReturn($this->adapter);
@@ -45,7 +45,7 @@ final class ClientAdapterLoggingWrapperTest extends TestCase
         $this->sut->wrapAdapter($client);
     }
 
-    public function testSetOptions()
+    public function testSetOptions(): void
     {
         $adapter = $this->createMock(Client\Adapter\Curl::class);
         $adapter->expects($this->once())->method('setOptions')->with(['foo' => 'bar']);
@@ -54,7 +54,7 @@ final class ClientAdapterLoggingWrapperTest extends TestCase
         $this->sut->setOptions(['foo' => 'bar']);
     }
 
-    public function testConnect()
+    public function testConnect(): void
     {
         $adapter = $this->createMock(Client\Adapter\Curl::class);
         $adapter->expects($this->once())->method('connect')->with('foo.com', 80, false);
@@ -63,7 +63,7 @@ final class ClientAdapterLoggingWrapperTest extends TestCase
         $this->sut->connect('foo.com', 80);
     }
 
-    public function testWrite()
+    public function testWrite(): void
     {
         $adapter = $this->createMock(Client\Adapter\Curl::class);
         $adapter->expects($this->once())->method('write')->with('GET', '/foo', '1.1', [], '');
@@ -72,7 +72,7 @@ final class ClientAdapterLoggingWrapperTest extends TestCase
         $this->sut->write('GET', new Uri('/foo'));
     }
 
-    public function testRead()
+    public function testRead(): void
     {
         $response = 'HTTP/1.1 200 OK\r\n'
             . 'Date: Mon, 19 Oct 2015 09:23:48 GMT\r\n'
@@ -96,7 +96,7 @@ final class ClientAdapterLoggingWrapperTest extends TestCase
         $this->assertEquals($response, $this->sut->read());
     }
 
-    public function testClose()
+    public function testClose(): void
     {
         $adapter = $this->createMock(Client\Adapter\Curl::class);
         $adapter->expects($this->once())->method('close');
@@ -105,7 +105,7 @@ final class ClientAdapterLoggingWrapperTest extends TestCase
         $this->sut->close();
     }
 
-    public function testSetOutputStream()
+    public function testSetOutputStream(): void
     {
         $stream = stream_context_create();
 

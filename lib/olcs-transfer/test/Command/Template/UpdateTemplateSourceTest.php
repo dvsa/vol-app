@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class UpdateTemplateSourceTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 'cy_GB';
         $source = '{{ var1 }} test {{ var2 }}';

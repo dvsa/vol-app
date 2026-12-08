@@ -11,7 +11,7 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Correspondence\Correspondences::class)]
 final class CorrespondencesTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $sut = Correspondences::create(
             [

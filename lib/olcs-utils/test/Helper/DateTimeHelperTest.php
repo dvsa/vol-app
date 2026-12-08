@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 final class DateTimeHelperTest extends TestCase
 {
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestFormat')]
-    public function testFormat($date, $format, $expect)
+    public function testFormat($date, $format, $expect): void
     {
         if ($format !== null) {
             $actual = DateTimeHelper::format($date, $format);

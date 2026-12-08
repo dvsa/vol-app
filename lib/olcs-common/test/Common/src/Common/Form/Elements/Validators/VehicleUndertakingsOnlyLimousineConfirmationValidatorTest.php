@@ -9,7 +9,7 @@ use Common\RefData;
 
 final class VehicleUndertakingsOnlyLimousineConfirmationValidatorTest extends \PHPUnit\Framework\TestCase
 {
-    public function testSmallVehiclesSkipped()
+    public function testSmallVehiclesSkipped(): void
     {
         $validator = new VehicleUndertakingsOnlyLimousineConfirmationValidator(
             [

@@ -10,7 +10,7 @@ use PHPUnit\Framework\Assert as Assert;
 trait DtoWithoutFieldTransformationsTest
 {
     #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
-    public function testFieldTransformations()
+    public function testFieldTransformations(): void
     {
         // the test as defined by DtoTest is only relevant to Dto with filtered fields
     }

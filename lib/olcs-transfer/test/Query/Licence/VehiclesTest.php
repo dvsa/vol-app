@@ -181,7 +181,7 @@ final class VehiclesTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function includeActiveIsOptional()
+    public function includeActiveIsOptional(): void
     {
         $sut = $this->createDtoContainer($this->createBlankDto());
         $inputFilter = $sut->getInputFilter();
@@ -191,7 +191,7 @@ final class VehiclesTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function includeActiveDefaultsToTrue()
+    public function includeActiveDefaultsToTrue(): void
     {
         $dto = $this->createBlankDto();
         $dto->exchangeArray([]);

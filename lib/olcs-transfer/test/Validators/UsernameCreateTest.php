@@ -21,7 +21,7 @@ final class UsernameCreateTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
-    public function testValidator($input, $isValid)
+    public function testValidator($input, $isValid): void
     {
         $outcome = $this->validator->isValid($input);
 

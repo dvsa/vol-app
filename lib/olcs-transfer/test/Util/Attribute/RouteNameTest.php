@@ -16,7 +16,7 @@ final class RouteNameTest extends \PHPUnit\Framework\TestCase
      * @param  string $expected
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('valueProvider')]
-    public function testInstantiationValue(string $value, $expected)
+    public function testInstantiationValue(string $value, $expected): void
     {
         $sut = new RouteName($value);
         $this->assertSame($expected, $sut->getRouteName());

@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class CloseTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,

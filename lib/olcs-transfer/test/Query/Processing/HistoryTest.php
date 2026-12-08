@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\Processing\History;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Processing\History::class)]
 final class HistoryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = History::create(
             [

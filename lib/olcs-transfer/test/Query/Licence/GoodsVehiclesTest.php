@@ -16,7 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class GoodsVehiclesTest extends MockeryTestCase
 {
-    public function testGetVehicleIdsReturnsAnArrayProvided()
+    public function testGetVehicleIdsReturnsAnArrayProvided(): void
     {
         // Setup
         $expectedVehicleIds = [1, 2, 3, 4];
@@ -26,7 +26,7 @@ final class GoodsVehiclesTest extends MockeryTestCase
         $this->assertEquals($expectedVehicleIds, $sut->getVehicleIds());
     }
 
-    public function testGetVehicleIdsReturnsNullProvided()
+    public function testGetVehicleIdsReturnsNullProvided(): void
     {
         // Setup
         $sut = GoodsVehicles::create(['vehicleIds' => null]);
@@ -35,7 +35,7 @@ final class GoodsVehiclesTest extends MockeryTestCase
         $this->assertNull($sut->getVehicleIds());
     }
 
-    public function testGetVehicleIdsReturnsNullWhenNoVehicleIdsProvided()
+    public function testGetVehicleIdsReturnsNullWhenNoVehicleIdsProvided(): void
     {
         // Setup
         $sut = GoodsVehicles::create([]);

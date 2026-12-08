@@ -11,7 +11,7 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\BusRegSearchView\BusRegSearchViewList::class)]
 final class BusRegSearchViewListTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $sut = BusRegSearchViewList::create(
             [

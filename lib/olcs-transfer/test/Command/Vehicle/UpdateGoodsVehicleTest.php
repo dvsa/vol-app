@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Vehicle\UpdateGoodsVehicle;
  */
 final class UpdateGoodsVehicleTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,

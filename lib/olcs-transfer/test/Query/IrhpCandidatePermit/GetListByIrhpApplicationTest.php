@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpCandidatePermit\GetListByIrhpApplication;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpCandidatePermit\GetListByIrhpApplication::class)]
 final class GetListByIrhpApplicationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = GetListByIrhpApplication::create(
             [

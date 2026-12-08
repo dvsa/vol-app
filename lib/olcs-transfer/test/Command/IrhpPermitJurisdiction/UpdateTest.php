@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpPermitJurisdiction\Update;
  */
 final class UpdateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'trafficAreas' => [['B' => 100]],

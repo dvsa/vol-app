@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Util\Attribute\Filter;
  */
 final class FilterTest extends \PHPUnit\Framework\TestCase
 {
-    public function testGetNameNoOptions()
+    public function testGetNameNoOptions(): void
     {
         $sut = new Filter('StringTrim');
 
@@ -19,7 +19,7 @@ final class FilterTest extends \PHPUnit\Framework\TestCase
         $this->assertNull($sut->getOptions());
     }
 
-    public function testGetNameWithOptions()
+    public function testGetNameWithOptions(): void
     {
         $options = ['charlist' => ' '];
 

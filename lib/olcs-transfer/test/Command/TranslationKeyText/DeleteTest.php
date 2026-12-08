@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\TranslationKeyText\Delete;
  */
 final class DeleteTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 'STRID'

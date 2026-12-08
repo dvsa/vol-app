@@ -14,7 +14,7 @@ use Dvsa\Olcs\Utils\Helper\ValueHelper;
 final class ValueHelperTest extends \PHPUnit\Framework\TestCase
 {
     #[\PHPUnit\Framework\Attributes\DataProvider('isOnProvider')]
-    public function testIsOn($value, $expected)
+    public function testIsOn($value, $expected): void
     {
         $this->assertEquals($expected, ValueHelper::isOn($value));
     }

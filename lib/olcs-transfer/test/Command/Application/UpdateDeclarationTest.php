@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Application\UpdateDeclaration;
  */
 final class UpdateDeclarationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,

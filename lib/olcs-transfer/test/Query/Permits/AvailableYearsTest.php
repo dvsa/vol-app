@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\AvailableYears;
  */
 final class AvailableYearsTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = AvailableYears::create(['type' => 1]);
 

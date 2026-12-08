@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\AvailableStocks;
  */
 final class AvailableStocksTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = AvailableStocks::create(['irhpPermitType' => 1, 'year' => 2020]);
 

@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 
 final class ValidateEachTest extends TestCase
 {
-    public function testConstructorThrowsExceptionWhenNoChildrenAreSet()
+    public function testConstructorThrowsExceptionWhenNoChildrenAreSet(): void
     {
         // Set Expectations
         $this->expectException(\Laminas\Validator\Exception\InvalidArgumentException::class);
@@ -26,7 +26,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testConstructorThrowsExceptionWhenNoChildrenAreSet')]
-    public function testConstructorThrowsExceptionWhenNoChildrenAreEmpty()
+    public function testConstructorThrowsExceptionWhenNoChildrenAreEmpty(): void
     {
         // Set Expectations
         $this->expectException(\Laminas\Validator\Exception\InvalidArgumentException::class);
@@ -36,7 +36,7 @@ final class ValidateEachTest extends TestCase
         new ValidateEach(['children' => []]);
     }
 
-    public function testIsValidator()
+    public function testIsValidator(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -46,7 +46,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidator')]
-    public function testIsValidValidatesASingleValidValueAgainstAChildValidatorAndReturnsTrue()
+    public function testIsValidValidatesASingleValidValueAgainstAChildValidatorAndReturnsTrue(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -59,7 +59,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleValidValueAgainstAChildValidatorAndReturnsTrue')]
-    public function testIsValidValidatesASingleValidValueAgainstAChildValidatorAndSetsNoMessages()
+    public function testIsValidValidatesASingleValidValueAgainstAChildValidatorAndSetsNoMessages(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -72,7 +72,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleValidValueAgainstAChildValidatorAndReturnsTrue')]
-    public function testIsValidValidatesMultipleValidValuesAgainstAChildValidatorAndReturnsTrue()
+    public function testIsValidValidatesMultipleValidValuesAgainstAChildValidatorAndReturnsTrue(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -86,7 +86,7 @@ final class ValidateEachTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesMultipleValidValuesAgainstAChildValidatorAndReturnsTrue')]
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleValidValueAgainstAChildValidatorAndSetsNoMessages')]
-    public function testIsValidValidatesMultipleValidValuesAgainstAChildValidatorAndSetsNoMessages()
+    public function testIsValidValidatesMultipleValidValuesAgainstAChildValidatorAndSetsNoMessages(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -99,7 +99,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidator')]
-    public function testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndReturnsFalse()
+    public function testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndReturnsFalse(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -113,7 +113,7 @@ final class ValidateEachTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndReturnsFalse')]
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleValidValueAgainstAChildValidatorAndSetsNoMessages')]
-    public function testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndSetsMessages()
+    public function testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndSetsMessages(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -126,7 +126,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndReturnsFalse')]
-    public function testIsValidValidatesMultipleInvalidValuesAgainstAChildValidatorAndReturnsFalse()
+    public function testIsValidValidatesMultipleInvalidValuesAgainstAChildValidatorAndReturnsFalse(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -140,7 +140,7 @@ final class ValidateEachTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesMultipleInvalidValuesAgainstAChildValidatorAndReturnsFalse')]
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndSetsMessages')]
-    public function testIsValidValidatesMultipleInvalidValuesAgainstAChildValidatorAndSetsMessages()
+    public function testIsValidValidatesMultipleInvalidValuesAgainstAChildValidatorAndSetsMessages(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -153,7 +153,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndSetsMessages')]
-    public function testIsValidSetsMessagesWithKeysEqualToTheIndexOfTheInvalidArrayItemAndTheOriginalValidatorKey()
+    public function testIsValidSetsMessagesWithKeysEqualToTheIndexOfTheInvalidArrayItemAndTheOriginalValidatorKey(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -167,7 +167,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidSetsMessagesWithKeysEqualToTheIndexOfTheInvalidArrayItemAndTheOriginalValidatorKey')]
-    public function testIsValidSetsMessagesWithKeysEqualToTheIndexOfTheInvalidArrayItemAndTheOriginalValidatorKeyWhenSomeValuesAreValidAndOthersAreNot()
+    public function testIsValidSetsMessagesWithKeysEqualToTheIndexOfTheInvalidArrayItemAndTheOriginalValidatorKeyWhenSomeValuesAreValidAndOthersAreNot(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);
@@ -181,7 +181,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleValidValueAgainstAChildValidatorAndReturnsTrue')]
-    public function testIsValidValidatesAValidValueAgainstMultipleChildValidatorsAndReturnsTrue()
+    public function testIsValidValidatesAValidValueAgainstMultipleChildValidatorsAndReturnsTrue(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class], ['name' => NotEmpty::class]]]);
@@ -194,7 +194,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleValidValueAgainstAChildValidatorAndSetsNoMessages')]
-    public function testIsValidValidatesAValidValueAgainstMultipleChildValidatorsAndDoesNotSetMessages()
+    public function testIsValidValidatesAValidValueAgainstMultipleChildValidatorsAndDoesNotSetMessages(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class], ['name' => NotEmpty::class]]]);
@@ -207,7 +207,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndReturnsFalse')]
-    public function testIsValidValidatesAnInvalidValueAgainstMultipleChildValidatorsAndReturnsFalse()
+    public function testIsValidValidatesAnInvalidValueAgainstMultipleChildValidatorsAndReturnsFalse(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class], ['name' => EmailAddress::class]]]);
@@ -220,7 +220,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesASingleInvalidValueAgainstAChildValidatorAndSetsMessages')]
-    public function testIsValidValidatesAnInvalidValueAgainstMultipleChildValidatorsAndSetsMessages()
+    public function testIsValidValidatesAnInvalidValueAgainstMultipleChildValidatorsAndSetsMessages(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class], ['name' => EmailAddress::class]]]);
@@ -234,7 +234,7 @@ final class ValidateEachTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidValidatesAnInvalidValueAgainstMultipleChildValidatorsAndSetsMessages')]
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidSetsMessagesWithKeysEqualToTheIndexOfTheInvalidArrayItemAndTheOriginalValidatorKey')]
-    public function testIsValidSetsMessagesWithKeysEqualToTheIndexOfTheInvalidArrayItemAndTheOriginalValidatorKeyWithMultipleValidators()
+    public function testIsValidSetsMessagesWithKeysEqualToTheIndexOfTheInvalidArrayItemAndTheOriginalValidatorKeyWithMultipleValidators(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class], ['name' => EmailAddress::class]]]);
@@ -251,7 +251,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidator')]
-    public function testIsValidConfiguresTheOptionsForAChildValidator()
+    public function testIsValidConfiguresTheOptionsForAChildValidator(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => GreaterThan::class, 'options' => ['min' => 0]]]]);
@@ -264,7 +264,7 @@ final class ValidateEachTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('testIsValidator')]
-    public function testGetMessagesReturnsNonUniqueMessagesWhenRepeatedForMultipleKeys()
+    public function testGetMessagesReturnsNonUniqueMessagesWhenRepeatedForMultipleKeys(): void
     {
         // Setup
         $validator = new ValidateEach(['children' => [['name' => Digits::class]]]);

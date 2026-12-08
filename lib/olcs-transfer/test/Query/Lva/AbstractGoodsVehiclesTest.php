@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\Lva\AbstractGoodsVehicles;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Lva\AbstractGoodsVehicles::class)]
 final class AbstractGoodsVehiclesTest extends \PHPUnit\Framework\TestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $class = new class extends AbstractGoodsVehicles {
         };

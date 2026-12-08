@@ -12,7 +12,7 @@ use Dvsa\Olcs\Transfer\Command\Processing\Note\Create;
  */
 final class CreateTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'foo' => 'bar',

@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpPermitWindow\Update;
  */
 final class UpdateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'startDate' => '2020-01-01',

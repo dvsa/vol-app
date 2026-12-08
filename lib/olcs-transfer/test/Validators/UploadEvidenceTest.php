@@ -24,7 +24,7 @@ final class UploadEvidenceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isNotValidProvider')]
-    public function testIsNotValid($value, $expected, $context)
+    public function testIsNotValid($value, $expected, $context): void
     {
         $this->sut->expects('getTranslator')->withNoArgs()
             ->andReturn(
@@ -96,7 +96,7 @@ final class UploadEvidenceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
-    public function testIsValid($value, $expected, $context)
+    public function testIsValid($value, $expected, $context): void
     {
         $this->assertEquals($expected, $this->sut->isValid($value, $context));
     }

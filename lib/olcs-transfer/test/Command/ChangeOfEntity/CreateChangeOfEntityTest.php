@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\ChangeOfEntity\CreateChangeOfEntity as Cmd;
  */
 final class CreateChangeOfEntityTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'oldLicenceNo' => 'oldNo',

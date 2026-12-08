@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Variation\UpdateConditionUndertaking;
  */
 final class UpdateConditionUndertakingTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 1,

@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class CreateTrailerTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $trailerNo = 'TRL012';
         $isLongerSemiTrailer = 'Y';

@@ -8,7 +8,7 @@ use Dvsa\Olcs\Transfer\Command\Application\UpdateInterim;
 
 final class UpdateInterimTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'requested' => 'Y',

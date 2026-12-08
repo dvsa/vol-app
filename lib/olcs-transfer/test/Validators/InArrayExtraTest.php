@@ -27,7 +27,7 @@ final class InArrayExtraTest extends MockeryTestCase
         $this->assertSame($extHaystack, $this->sut->getExtraHaystack());
     }
 
-    public function testGetHaystack()
+    public function testGetHaystack(): void
     {
         $this->sut->setHaystack(['opt_1', 'opt_2']);
 

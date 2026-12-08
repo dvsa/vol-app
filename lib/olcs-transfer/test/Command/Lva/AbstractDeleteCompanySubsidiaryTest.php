@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\Lva\AbstractDeleteCompanySubsidiary;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\Lva\AbstractDeleteCompanySubsidiary::class)]
 final class AbstractDeleteCompanySubsidiaryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $class = new class extends AbstractDeleteCompanySubsidiary {
         };
