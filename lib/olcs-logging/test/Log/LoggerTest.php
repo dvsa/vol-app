@@ -13,7 +13,7 @@ use Psr\Log\NullLogger;
 
 final class LoggerTest extends MockeryTestCase
 {
-    private $logger;
+    private LoggerInterface&m\MockInterface $logger;
 
     #[\Override]
     public function setUp(): void

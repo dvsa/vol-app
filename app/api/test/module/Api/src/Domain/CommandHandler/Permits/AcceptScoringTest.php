@@ -34,9 +34,9 @@ use Mockery as m;
 
 final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 {
-    private $issueFeeProductReference = 'ISSUE_FEE_PRODUCT_REFERENCE';
+    private string $issueFeeProductReference = 'ISSUE_FEE_PRODUCT_REFERENCE';
 
-    private $emailCommandLookup;
+    private array $emailCommandLookup;
 
     public function setUp(): void
     {

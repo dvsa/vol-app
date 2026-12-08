@@ -14,10 +14,7 @@ use PHPUnit\Framework\TestCase;
 
 final class TranslatorDelegatorTest extends TestCase
 {
-    /**
-     * @var TranslatorDelegator
-     */
-    private $sut;
+    private TranslatorDelegator $sut;
 
     /**
      * @var Translator&Stub

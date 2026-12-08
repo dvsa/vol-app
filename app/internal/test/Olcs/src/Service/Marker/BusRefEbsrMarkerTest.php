@@ -6,6 +6,7 @@ namespace OlcsTest\Service\Marker;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Olcs\Service\Marker\BusRegEbsrMarker;
 
 /**
  * BusRefEbsrMarkerTest
@@ -14,11 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class BusRefEbsrMarkerTest extends TestCase
 {
-    /**
-     *
-     * @var \Olcs\Service\Marker\BusRegEbsrMarker
-     */
-    private $sut;
+    private BusRegEbsrMarker $sut;
 
     #[\Override]
     public function setUp(): void

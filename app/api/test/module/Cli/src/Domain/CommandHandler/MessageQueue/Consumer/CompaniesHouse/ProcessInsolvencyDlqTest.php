@@ -17,7 +17,7 @@ use Mockery as m;
 
 final class ProcessInsolvencyDlqTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    private $config = [
+    private array $config = [
         'message_queue' => [
             'ProcessInsolvencyDlq_URL' => 'process_insolvency_dlq_url'
         ],

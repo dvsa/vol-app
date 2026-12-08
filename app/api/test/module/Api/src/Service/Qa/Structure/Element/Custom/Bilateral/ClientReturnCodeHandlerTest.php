@@ -21,13 +21,13 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
  */
 final class ClientReturnCodeHandlerTest extends MockeryTestCase
 {
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $applicationCountryRemover;
+    private ApplicationCountryRemover&m\MockInterface $applicationCountryRemover;
 
-    private $clientReturnCodeHandler;
+    private ClientReturnCodeHandler $clientReturnCodeHandler;
 
     #[\Override]
     public function setUp(): void

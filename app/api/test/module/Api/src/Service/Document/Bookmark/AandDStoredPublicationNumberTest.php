@@ -14,7 +14,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AandDStoredPublicationNumberTest extends MockeryTestCase
 {
-    private $sut;
+    private AandDStoredPublicationNumber $sut;
 
     #[\Override]
     public function setUp(): void

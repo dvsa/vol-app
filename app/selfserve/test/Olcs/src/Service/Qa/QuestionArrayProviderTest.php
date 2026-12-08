@@ -12,9 +12,9 @@ use RuntimeException;
 
 final class QuestionArrayProviderTest extends MockeryTestCase
 {
-    private $formattedTranslateableTextParametersGenerator;
+    private FormattedTranslateableTextParametersGenerator&m\MockInterface $formattedTranslateableTextParametersGenerator;
 
-    private $sut;
+    private QuestionArrayProvider $sut;
 
     #[\Override]
     public function setUp(): void

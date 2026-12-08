@@ -21,20 +21,11 @@ final class RefundInterimFeesTest extends AbstractConsumerTestCase
 {
     public const int QUEUE_ITEM_ENTITY_ID = 17;
 
-    /**
-     * @var QueueEntity
-     */
-    private $item;
+    private QueueEntity $item;
 
-    /**
-     * @var FeeEntity
-     */
-    private $fee;
+    private FeeEntity&m\MockInterface $fee;
 
-    /**
-     * @var FeeRepo
-     */
-    private $feeRepo;
+    private FeeRepo&m\MockInterface $feeRepo;
 
     public function setUp(): void
     {

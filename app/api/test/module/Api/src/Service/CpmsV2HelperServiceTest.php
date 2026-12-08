@@ -38,13 +38,11 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
     /** @var CpmsV2HelperService */
     private $sut;
 
-    /** @var \Mockery\MockInterface (ApiService) */
-    private $cpmsClient;
+    private ApiService&m\MockInterface $cpmsClient;
 
-    /** @var \Dvsa\Olcs\Api\Service\FeesHelperService | m\MockInterface */
-    private $feesHelper;
+    private FeesHelperService&m\MockInterface $feesHelper;
 
-    private $identity;
+    private CpmsIdentityProvider&m\MockInterface $identity;
 
     public function setUp(): void
     {

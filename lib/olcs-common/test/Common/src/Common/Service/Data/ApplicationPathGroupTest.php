@@ -16,8 +16,7 @@ use Common\Service\Cqrs\Response;
  */
 final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
 {
-    /** @var ApplicationPathGroup */
-    private $sut;
+    private ApplicationPathGroup $sut;
 
     #[\Override]
     protected function setUp(): void

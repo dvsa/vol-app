@@ -17,6 +17,7 @@ use Laminas\Navigation\Navigation;
 use Dvsa\OlcsTest\Controller\ControllerPluginManagerHelper;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Olcs\Controller\Bus\Processing\BusProcessingRegistrationHistoryController;
 
 /**
  * Bus Processing Controller Test
@@ -25,8 +26,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class BusProcessingRegistrationHistoryControllerTest extends MockeryTestCase
 {
-    private $sut;
-    private $pluginManagerHelper;
+    private BusProcessingRegistrationHistoryController $sut;
+    private ControllerPluginManagerHelper $pluginManagerHelper;
 
     public function setUp(): void
     {

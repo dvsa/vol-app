@@ -9,6 +9,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\People\ApplicationPeople as Sut;
 use Laminas\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Application People Test
@@ -17,9 +18,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class ApplicationPeopleTest extends MockeryTestCase
 {
-    private $sut;
+    private Sut $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

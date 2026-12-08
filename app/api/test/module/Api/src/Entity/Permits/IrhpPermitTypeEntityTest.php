@@ -25,10 +25,7 @@ final class IrhpPermitTypeEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /**
-     * @var Entity
-     */
-    private $sut;
+    private Entity&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

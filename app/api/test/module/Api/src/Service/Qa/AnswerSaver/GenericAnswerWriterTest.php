@@ -25,23 +25,23 @@ use Dvsa\Olcs\Api\Entity\Generic\Answer;
  */
 final class GenericAnswerWriterTest extends MockeryTestCase
 {
-    private $answerValue;
+    private int $answerValue;
 
-    private $answer;
+    private Answer&m\MockInterface $answer;
 
-    private $answerRepo;
+    private AnswerRepository&m\MockInterface $answerRepo;
 
-    private $answerFactory;
+    private AnswerFactory&m\MockInterface $answerFactory;
 
-    private $question;
+    private Question&m\MockInterface $question;
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerProvider;
+    private GenericAnswerProvider&m\MockInterface $genericAnswerProvider;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter $genericAnswerWriter;
 
     #[\Override]
     public function setUp(): void

@@ -17,11 +17,9 @@ use Laminas\Http\Response;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Address\Service\Address::class)]
 final class AddressTest extends MockeryTestCase
 {
-    /**  @var Client */
-    private $client;
+    private Client&m\MockInterface $client;
 
-    /**  @var Address */
-    private $sut;
+    private Address $sut;
 
     #[\Override]
     public function setUp(): void

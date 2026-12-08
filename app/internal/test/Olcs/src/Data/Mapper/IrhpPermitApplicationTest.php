@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace OlcsTest\Data\Mapper;
 
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Olcs\Data\Mapper\IrhpPermitApplication;
 
 /**
  * IrhpPermitApplicationTest
  */
 final class IrhpPermitApplicationTest extends MockeryTestCase
 {
-    private $sut;
+    private IrhpPermitApplication $sut;
 
     #[\Override]
     public function setUp(): void

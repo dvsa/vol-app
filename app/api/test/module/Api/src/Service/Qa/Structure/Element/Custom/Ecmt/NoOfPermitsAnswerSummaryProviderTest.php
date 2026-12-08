@@ -22,7 +22,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
  */
 final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $noOfPermitsAnswerSummaryProvider;
+    private NoOfPermitsAnswerSummaryProvider $noOfPermitsAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void

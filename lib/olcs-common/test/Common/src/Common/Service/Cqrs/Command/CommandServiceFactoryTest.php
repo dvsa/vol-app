@@ -20,10 +20,7 @@ final class CommandServiceFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var CommandServiceFactory
-     */
-    private $sut;
+    private CommandServiceFactory $sut;
 
     #[\Override]
     protected function setUp(): void

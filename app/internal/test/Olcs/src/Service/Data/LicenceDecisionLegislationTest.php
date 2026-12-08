@@ -25,12 +25,12 @@ use Common\Service\Cqrs\Response;
  */
 final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
 {
-    private $context = [
+    private array $context = [
         'isNi' => 'Y',
         'goodsOrPsv' => 'goods'
     ];
 
-    private $listData = [
+    private array $listData = [
         [
             'id' => 5,
             'sectionCode' => 'Section 1',
@@ -48,8 +48,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
         ]
     ];
 
-    /** @var LicenceDecisionLegislation */
-    private $sut;
+    private LicenceDecisionLegislation $sut;
 
     protected function setUp(): void
     {

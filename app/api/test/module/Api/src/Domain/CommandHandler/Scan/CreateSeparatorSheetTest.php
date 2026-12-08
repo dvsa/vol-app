@@ -21,12 +21,9 @@ final class CreateSeparatorSheetTest extends AbstractCommandHandlerTestCase
     public const int SUB_CAT_ID = 8001;
     public const int SCAN_ID = 9999;
 
-    /** @var  m\MockInterface | Category */
-    private $mockCat;
-    /** @var  m\MockInterface | SubCategory */
-    private $mockSubCat;
-    /** @var  m\MockInterface | Licence */
-    private $mockLic;
+    private Category&m\MockInterface $mockCat;
+    private SubCategory&m\MockInterface $mockSubCat;
+    private Licence&m\MockInterface $mockLic;
 
     public function setUp(): void
     {

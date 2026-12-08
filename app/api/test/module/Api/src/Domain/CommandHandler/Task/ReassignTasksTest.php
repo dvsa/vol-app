@@ -26,12 +26,9 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
 
     /** @var ReassignTasks */
     protected $sut;
-    /** @var  m\MockInterface | Team */
-    private $mockTeam;
-    /** @var  m\MockInterface | Team */
-    private $mockTeam2;
-    /** @var  m\MockInterface | User */
-    private $mockUser;
+    private Team&m\MockInterface $mockTeam;
+    private Team&m\MockInterface $mockTeam2;
+    private User&m\MockInterface $mockUser;
 
     public function setUp(): void
     {

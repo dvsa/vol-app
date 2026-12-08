@@ -15,27 +15,23 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Domain\Repository\User as UserRepo;
 use Dvsa\Olcs\Api\Rbac\IdentityProviderInterface;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
+use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\UnitOfWork;
+use Doctrine\ORM\Mapping\ClassMetadata;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Listener\OlcsEntityListener::class)]
 final class OlcsEntityListenerTest extends MockeryTestCase
 {
     /** @var  OlcsEntityListener */
     private $sut;
-    /** @var  m\MockInterface */
-    private $mockAuth;
+    private AuthorizationService&m\MockInterface $mockAuth;
 
-    /** @var  m\MockInterface */
-    private $mockEm;
-    /** @var  m\MockInterface */
-    private $mockUow;
-    /** @var  m\MockInterface */
-    private $mockMeta;
-    /** @var  UserRepo */
-    private $mockUserRepo;
-    /** @var  m\MockInterface */
-    private $mockRepoManager;
-    /** @var  IdentityProviderInterface */
-    private $mockIdentityProvider;
+    private EntityManager&m\MockInterface $mockEm;
+    private UnitOfWork&m\MockInterface $mockUow;
+    private ClassMetadata&m\MockInterface $mockMeta;
+    private UserRepo&m\MockInterface $mockUserRepo;
+    private m\MockInterface $mockRepoManager;
+    private IdentityProviderInterface&m\MockInterface $mockIdentityProvider;
 
     #[\Override]
     public function setUp(): void

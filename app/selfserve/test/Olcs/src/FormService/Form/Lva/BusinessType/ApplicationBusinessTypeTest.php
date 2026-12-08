@@ -13,21 +13,20 @@ use Laminas\Form\Element;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\FieldsetInterface;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\GuidanceHelperService;
 
 final class ApplicationBusinessTypeTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationBusinessType
-     */
-    private $sut;
+    private ApplicationBusinessType $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
-    private $guidanceHelper;
+    private GuidanceHelperService&m\MockInterface $guidanceHelper;
 
     #[\Override]
     public function setUp(): void

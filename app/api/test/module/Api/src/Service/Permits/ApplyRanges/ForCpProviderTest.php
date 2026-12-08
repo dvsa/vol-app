@@ -25,21 +25,21 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
  */
 final class ForCpProviderTest extends MockeryTestCase
 {
-    private $result;
+    private Result $result;
 
-    private $ranges;
+    private array $ranges;
 
-    private $rangeSubset;
+    private array $rangeSubset;
 
-    private $irhpCandidatePermit;
+    private IrhpCandidatePermit&m\MockInterface $irhpCandidatePermit;
 
-    private $forCpWithCountriesProvider;
+    private ForCpWithCountriesProvider&m\MockInterface $forCpWithCountriesProvider;
 
-    private $forCpWithNoCountriesProvider;
+    private ForCpWithNoCountriesProvider&m\MockInterface $forCpWithNoCountriesProvider;
 
-    private $entityIdsExtractor;
+    private EntityIdsExtractor&m\MockInterface $entityIdsExtractor;
 
-    private $forCpProvider;
+    private ForCpProvider $forCpProvider;
 
     #[\Override]
     public function setUp(): void

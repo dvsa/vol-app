@@ -18,13 +18,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ModifiedAnswerUpdaterTest extends MockeryTestCase
 {
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $applicationAnswersClearer;
+    private ApplicationAnswersClearer&m\MockInterface $applicationAnswersClearer;
 
-    private $modifiedAnswerUpdater;
+    private ModifiedAnswerUpdater $modifiedAnswerUpdater;
 
     #[\Override]
     public function setUp(): void

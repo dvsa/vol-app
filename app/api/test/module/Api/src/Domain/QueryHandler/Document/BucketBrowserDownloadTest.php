@@ -16,8 +16,7 @@ use Mockery as m;
 
 final class BucketBrowserDownloadTest extends QueryHandlerTestCase
 {
-    /** @var m\MockInterface|S3BucketBrowser */
-    private $mockBrowser;
+    private S3BucketBrowser&m\MockInterface $mockBrowser;
 
     public function setUp(): void
     {

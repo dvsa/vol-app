@@ -10,6 +10,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\LicencePsvVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Licence Psv Vehicles Test
@@ -18,11 +20,11 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class LicencePsvVehiclesTest extends MockeryTestCase
 {
-    private $sut;
+    private LicencePsvVehicles $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

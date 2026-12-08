@@ -24,8 +24,8 @@ use Symfony\Component\Console\Tester\CommandTester;
 final class DataRetentionCommandTest extends TestCase
 {
     public $mockQueryHandlerManager;
-    private $command;
-    private $commandTester;
+    private DataRetentionCommand $command;
+    private CommandTester $commandTester;
     private $mockCommandHandlerManager;
 
     protected function setUp(): void

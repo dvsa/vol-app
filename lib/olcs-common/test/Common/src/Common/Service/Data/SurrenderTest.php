@@ -12,8 +12,7 @@ use Common\Service\Cqrs\Response;
 
 final class SurrenderTest extends AbstractDataServiceTestCase
 {
-    /** @var Surrender */
-    private $sut;
+    private Surrender $sut;
 
     #[\Override]
     protected function setUp(): void

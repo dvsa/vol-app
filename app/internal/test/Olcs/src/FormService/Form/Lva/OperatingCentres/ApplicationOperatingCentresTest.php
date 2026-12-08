@@ -26,16 +26,13 @@ use Common\RefData;
  */
 final class ApplicationOperatingCentresTest extends MockeryTestCase
 {
-    private $form;
+    private Form&m\MockInterface $form;
 
-    /**
-     * @var ApplicationOperatingCentres
-     */
-    private $sut;
+    private ApplicationOperatingCentres $sut;
 
-    private $mockFormHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
-    private $tableBuilder;
+    private TableBuilder&m\MockInterface $tableBuilder;
 
     #[\Override]
     public function setUp(): void

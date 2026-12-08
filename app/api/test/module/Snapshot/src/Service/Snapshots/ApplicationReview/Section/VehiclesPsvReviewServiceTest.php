@@ -24,10 +24,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VehiclesPsvReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private VehiclesPsvReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

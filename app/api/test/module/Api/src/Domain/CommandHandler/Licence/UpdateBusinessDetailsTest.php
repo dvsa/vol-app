@@ -21,8 +21,7 @@ final class UpdateBusinessDetailsTest extends AbstractCommandHandlerTestCase
 
     /** @var  UpdateBusinessDetails */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
     public function setUp(): void
     {

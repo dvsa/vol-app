@@ -13,8 +13,7 @@ use Olcs\Service\Data\PaymentType;
  */
 final class PaymentTypeTest extends RefDataTestCase
 {
-    /** @var PaymentType */
-    private $sut;
+    private PaymentType $sut;
 
     protected function setUp(): void
     {

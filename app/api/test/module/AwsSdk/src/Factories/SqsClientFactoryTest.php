@@ -15,7 +15,7 @@ final class SqsClientFactoryTest extends TestCase
 {
     private $sm;
 
-    private $sut;
+    private SqsClientFactory $sut;
 
     #[\Override]
     public function setUp(): void

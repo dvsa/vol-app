@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 
-use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\LoginFactory;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\RefreshTokens;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\RefreshTokensFactory;
 use Dvsa\Olcs\Api\Domain\Repository\User;
@@ -27,10 +26,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
     use MocksRepositoriesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var LoginFactory
-     */
-    private $sut;
+    private RefreshTokensFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

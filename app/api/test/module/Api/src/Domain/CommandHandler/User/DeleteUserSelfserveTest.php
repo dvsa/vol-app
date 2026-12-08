@@ -27,10 +27,9 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
     /** @var  DeleteUserSelfserve */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuth;
+    private AuthorizationService&m\MockInterface $mockAuth;
 
-    private $adapter;
+    private CognitoAdapter&m\MockInterface $adapter;
 
     public function setUp(): void
     {

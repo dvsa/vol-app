@@ -12,7 +12,7 @@ use Olcs\Helper\LicenceProcessingHelper;
  */
 final class LicenceProcessingHelperTest extends \PHPUnit\Framework\TestCase
 {
-    private $sut;
+    private LicenceProcessingHelper $sut;
 
     public function setUp(): void
     {

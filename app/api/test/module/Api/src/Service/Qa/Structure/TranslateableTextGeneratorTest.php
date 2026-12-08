@@ -19,13 +19,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TranslateableTextGeneratorTest extends MockeryTestCase
 {
-    private $optionsKey;
+    private string $optionsKey;
 
-    private $translateableText;
+    private TranslateableText&m\MockInterface $translateableText;
 
-    private $translateableTextParameterGenerator;
+    private TranslateableTextParameterGenerator&m\MockInterface $translateableTextParameterGenerator;
 
-    private $translateableTextGenerator;
+    private TranslateableTextGenerator $translateableTextGenerator;
 
     #[\Override]
     public function setUp(): void

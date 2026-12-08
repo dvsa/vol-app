@@ -17,7 +17,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
  */
 final class StandardAndCabotageAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $sut;
+    private StandardAndCabotageAnswerSummaryProvider $sut;
 
     #[\Override]
     public function setUp(): void

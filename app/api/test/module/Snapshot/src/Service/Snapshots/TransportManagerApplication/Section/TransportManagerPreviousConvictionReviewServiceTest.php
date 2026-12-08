@@ -17,6 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication;
 use Dvsa\Olcs\Api\Entity;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\TransportManagerPreviousConvictionReviewService;
 
 /**
  * Transport Manager Previous Conviction Review Service Test
@@ -25,10 +26,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class TransportManagerPreviousConvictionReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private TransportManagerPreviousConvictionReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

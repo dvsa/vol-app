@@ -25,10 +25,7 @@ use Laminas\Navigation\Page\AbstractPage;
 
 final class IrhpApplicationFurnitureTest extends TestCase
 {
-    /**
-     * @var IrhpApplicationFurniture
-     */
-    private $sut;
+    private IrhpApplicationFurniture&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

@@ -21,16 +21,16 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
  */
 final class WindowAvailabilityCheckerTest extends MockeryTestCase
 {
-    public $windowAvailabilityChecker;
-    private $now;
+    public WindowAvailabilityChecker $windowAvailabilityChecker;
+    private DateTime&m\MockInterface $now;
 
-    private $irhpPermitStock1Id;
+    private int $irhpPermitStock1Id;
 
-    private $irhpPermitStock2Id;
+    private int $irhpPermitStock2Id;
 
-    private $irhpPermitStock3Id;
+    private int $irhpPermitStock3Id;
 
-    private $stockAvailabilityChecker;
+    private StockAvailabilityChecker&m\MockInterface $stockAvailabilityChecker;
 
     #[\Override]
     public function setUp(): void

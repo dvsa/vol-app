@@ -31,10 +31,7 @@ use Mockery as m;
 
 final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
-     */
-    private $mockedAdapter;
+    private ValidatableAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {

@@ -6,6 +6,7 @@ namespace OlcsTest\Service\Marker;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Olcs\Service\Marker\BusRegShortNoticeRefused;
 
 /**
  * BusRegShortNoticeRefusedTest
@@ -14,11 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class BusRegShortNoticeRefusedTest extends TestCase
 {
-    /**
-     *
-     * @var \Olcs\Service\Marker\BusRegShortNoticeRefused
-     */
-    private $sut;
+    private BusRegShortNoticeRefused $sut;
 
     #[\Override]
     public function setUp(): void

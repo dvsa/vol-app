@@ -18,14 +18,11 @@ use Dvsa\Olcs\Transfer\Command\TransportManagerLicence\Delete;
 
 final class LicenceTransportManagerAdapterTest extends MockeryTestCase
 {
-    /** @var LicenceTransportManagerAdapter */
-    private $sut;
+    private LicenceTransportManagerAdapter $sut;
 
-    /** @var TransferAnnotationBuilder $mockAnnotationBuilder */
-    private $mockAnnotationBuilder;
+    private TransferAnnotationBuilder&m\MockInterface $mockAnnotationBuilder;
 
-    /** @var CommandService $mockCommandSrv */
-    private $mockCommandSrv;
+    private CommandService&m\MockInterface $mockCommandSrv;
 
     #[\Override]
     protected function setUp(): void

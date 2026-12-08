@@ -39,14 +39,14 @@ use Dvsa\Olcs\Api\Entity\Venue;
 final class PiHearingTest extends AbstractCommandHandlerTestCase
 {
     //variables to hold traffic area entity references
-    private $ta1;
-    private $ta2;
-    private $ta3;
+    private TrafficAreaEntity&m\MockInterface $ta1;
+    private TrafficAreaEntity&m\MockInterface $ta2;
+    private TrafficAreaEntity&m\MockInterface $ta3;
 
     //traffic area id values
-    private $trafficArea = 'M';
-    private $trafficArea2 = 'N'; //NI
-    private $trafficArea3 = 'D';
+    private string $trafficArea = 'M';
+    private string $trafficArea2 = 'N'; //NI
+    private string $trafficArea3 = 'D';
 
     public function setUp(): void
     {

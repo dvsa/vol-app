@@ -18,10 +18,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 final class EmailTest extends MockeryTestCase
 {
-    /**
-     * @var Email
-     */
-    private $sut;
+    private Email $sut;
 
     #[\Override]
     public function setUp(): void

@@ -18,12 +18,9 @@ use Psr\Container\ContainerInterface;
 
 final class QueryHandlerManagerTest extends MockeryTestCase
 {
-    /**
-     * @var QueryHandlerManager
-     */
-    private $sut;
+    private QueryHandlerManager $sut;
 
-    private $vhm;
+    private ValidationHandlerManager&m\MockInterface $vhm;
 
     #[\Override]
     public function setUp(): void

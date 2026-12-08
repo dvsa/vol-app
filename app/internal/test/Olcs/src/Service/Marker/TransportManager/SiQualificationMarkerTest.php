@@ -6,6 +6,7 @@ namespace OlcsTest\Service\Marker\TransportManager;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Olcs\Service\Marker\TransportManager\SiQualificationMarker;
 
 /**
  * SiQualificationMarkerTest
@@ -14,11 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class SiQualificationMarkerTest extends TestCase
 {
-    /**
-     *
-     * @var \Olcs\Service\Marker\TransportManager\Rule50Marker
-     */
-    private $sut;
+    private SiQualificationMarker $sut;
 
     #[\Override]
     public function setUp(): void

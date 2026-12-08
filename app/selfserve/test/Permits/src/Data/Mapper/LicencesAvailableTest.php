@@ -16,7 +16,7 @@ use Laminas\Form\Fieldset;
 
 final class LicencesAvailableTest extends TestCase
 {
-    private $licencesAvailable;
+    private LicencesAvailable $licencesAvailable;
 
     #[\Override]
     public function setUp(): void

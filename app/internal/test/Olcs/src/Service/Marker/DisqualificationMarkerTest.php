@@ -6,6 +6,7 @@ namespace OlcsTest\Service\Marker;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Olcs\Service\Marker\DisqualificationMarker;
 
 /**
  * DisqualificationMarkerTest
@@ -14,11 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class DisqualificationMarkerTest extends TestCase
 {
-    /**
-     *
-     * @var \Olcs\Service\Marker\DisqualificationMarker
-     */
-    private $sut;
+    private DisqualificationMarker $sut;
 
     #[\Override]
     public function setUp(): void

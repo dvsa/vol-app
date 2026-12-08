@@ -6,16 +6,14 @@ namespace OlcsTest\Controller\Traits;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use OlcsTest\Controller\Traits\Stub\StubListDataTrait;
+use Common\Service\Cqrs\Response;
 
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Olcs\Controller\Traits\ListDataTrait::class)]
 final class ListDataTraitTest extends MockeryTestCase
 {
-    /**
-     * @var \OlcsTest\Controller\Traits\Stub\StubListDataTrait
-     */
-    private $sut;
-    /** @var  m\MockInterface */
-    private $mockResponse;
+    private StubListDataTrait $sut;
+    private Response&m\MockInterface $mockResponse;
 
     #[\Override]
     public function setUp(): void

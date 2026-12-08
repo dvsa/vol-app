@@ -20,14 +20,11 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class FinanceReviewServiceTest extends MockeryTestCase
 {
-    /** @var DeclarationReviewService */
-    private $sut;
+    private FinanceReviewService $sut;
 
-    /** @var ContinuationDetail */
-    private $continuationDetail;
+    private ContinuationDetail $continuationDetail;
 
-    /** @var DocumentRepository */
-    private $mockDocumentRepo;
+    private DocumentRepository&m\MockInterface $mockDocumentRepo;
 
     #[\Override]
     public function setUp(): void

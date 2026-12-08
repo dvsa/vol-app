@@ -15,15 +15,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class SignatureReviewServiceTest extends MockeryTestCase
 {
-    /**
-     * @var SignatureReviewService
-     */
-    private $sut;
+    private SignatureReviewService $sut;
 
-    /**
-     * @var TranslatorInterface
-     */
-    private $translator;
+    private TranslatorInterface&m\MockInterface $translator;
 
     #[\Override]
     public function setUp(): void

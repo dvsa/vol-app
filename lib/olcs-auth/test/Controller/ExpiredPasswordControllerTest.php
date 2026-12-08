@@ -45,9 +45,9 @@ final class ExpiredPasswordControllerTest extends MockeryTestCase
 
     private m\MockInterface|m\ExpectationInterface $sessionContainer;
 
-    private $layout;
+    private Layout&m\MockInterface $layout;
 
-    private $pm;
+    private PluginManager&m\MockInterface $pm;
 
     protected function setUp(): void
     {

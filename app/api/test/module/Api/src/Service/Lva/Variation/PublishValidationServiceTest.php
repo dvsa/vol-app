@@ -15,10 +15,7 @@ use Mockery as m;
  */
 final class PublishValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Api\Service\Lva\Variation\PublishValidationService
-     */
-    private $sut;
+    private PublishValidationService $sut;
 
     #[\Override]
     public function setUp(): void

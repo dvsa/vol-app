@@ -32,8 +32,8 @@ use Laminas\Form\Element\Select;
 final class ContinuationControllerTest extends AbstractLvaControllerTestCase
 {
     protected $sut;
-    private $mockFormHelper;
-    private $mockLessThanValidator;
+    private FormHelperService&m\MockInterface $mockFormHelper;
+    private LessThan&m\MockInterface $mockLessThanValidator;
 
     public function setUp(): void
     {

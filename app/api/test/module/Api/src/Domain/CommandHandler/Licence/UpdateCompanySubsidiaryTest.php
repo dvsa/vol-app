@@ -25,8 +25,7 @@ final class UpdateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
 
     /** @var  UpdateCompanySubsidiary|m\MockInterface */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
     public function setUp(): void
     {

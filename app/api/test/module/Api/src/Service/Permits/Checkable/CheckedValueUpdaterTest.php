@@ -19,11 +19,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class CheckedValueUpdaterTest extends MockeryTestCase
 {
-    private $checkableApplication;
+    private CheckableApplicationInterface&m\MockInterface $checkableApplication;
 
-    private $taskRepo;
+    private TaskRepository&m\MockInterface $taskRepo;
 
-    private $checkedValueUpdater;
+    private CheckedValueUpdater $checkedValueUpdater;
 
     #[\Override]
     public function setUp(): void

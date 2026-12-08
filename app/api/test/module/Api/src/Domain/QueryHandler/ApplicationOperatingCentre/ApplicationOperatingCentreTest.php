@@ -27,7 +27,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
  */
 final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
 {
-    private $expectedBundle = [
+    private array $expectedBundle = [
         'operatingCentre' => [
             'address' => [
                 'countryCode'

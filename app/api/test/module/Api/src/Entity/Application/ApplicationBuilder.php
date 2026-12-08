@@ -16,10 +16,7 @@ final class ApplicationBuilder implements BuilderInterface
     protected const AN_ID = 1;
     protected const ANOTHER_ID = 2;
 
-    /**
-     * @var Application
-     */
-    private $instance;
+    private Application $instance;
 
     /**
      * @param int|null $id

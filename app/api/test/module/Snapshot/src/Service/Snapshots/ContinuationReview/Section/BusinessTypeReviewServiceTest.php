@@ -18,8 +18,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
  */
 final class BusinessTypeReviewServiceTest extends MockeryTestCase
 {
-    /** @var  BusinessType review service */
-    private $sut;
+    private BusinessTypeReviewService $sut;
 
     #[\Override]
     public function setUp(): void

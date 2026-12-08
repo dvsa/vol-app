@@ -18,7 +18,7 @@ final class PermitTypeConfigTest extends MockeryTestCase
 
     public const array RESTRICTED_COUNTRY_IDS = ['ES', 'FR', 'DE'];
 
-    private $permitTypeConfig;
+    private PermitTypeConfig $permitTypeConfig;
 
     public function setUp(): void
     {

@@ -27,7 +27,7 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
  */
 final class RequestReportTest extends AbstractCommandHandlerTestCase
 {
-    public $mockCpmsService;
+    public CpmsHelper&m\MockInterface $mockCpmsService;
 
     public function setUp(): void
     {

@@ -6,7 +6,6 @@ namespace CommonTest\Common\Form;
 
 use Common\Test\MockeryTestCase;
 use Laminas\Form\Element\Csrf;
-use Common\Form\FormWithCsrfInterface;
 use Common\Form\FormWithCsrfTrait;
 use Laminas\InputFilter\InputInterface;
 use Common\Form\Form;
@@ -24,10 +23,7 @@ final class FormWithCsrfTraitTest extends MockeryTestCase
 
     protected const string EMPTY_STRING_VALUE = '';
 
-    /**
-     * @var FormWithCsrfInterface|Form
-     */
-    protected $sut;
+    protected FormWithCsrfStub $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function getCsrfElementIsCallable(): void

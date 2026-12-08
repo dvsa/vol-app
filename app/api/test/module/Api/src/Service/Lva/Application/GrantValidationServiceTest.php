@@ -25,7 +25,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
  */
 final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
 {
-    public $sectionAccessService;
+    public SectionAccessService&m\MockInterface $sectionAccessService;
     private $sut;
 
     /**

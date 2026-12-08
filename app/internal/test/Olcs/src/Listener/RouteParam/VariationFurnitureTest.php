@@ -21,14 +21,11 @@ use Laminas\View\Model\ViewModel;
 
 final class VariationFurnitureTest extends TestCase
 {
-    /**
-     * @var VariationFurniture
-     */
-    private $sut;
+    private VariationFurniture $sut;
 
-    private $mockViewHelperManager;
-    private $mockQuerySender;
-    private $mockRouter;
+    private HelperPluginManager&m\MockInterface $mockViewHelperManager;
+    private QuerySender&m\MockInterface $mockQuerySender;
+    private RouteStackInterface&m\MockInterface $mockRouter;
 
     #[\Override]
     public function setUp(): void

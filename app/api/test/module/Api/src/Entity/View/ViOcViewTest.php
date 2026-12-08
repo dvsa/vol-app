@@ -13,15 +13,9 @@ use Dvsa\Olcs\Api\Entity\View\ViOcView;
  */
 final class ViOcViewTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var ViOcView
-     */
-    private $entity;
+    private ViOcView $entity;
 
-    /**
-     * @var array
-     */
-    private $testData;
+    private array $testData;
 
     public function setUp(): void
     {

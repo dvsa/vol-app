@@ -25,10 +25,7 @@ final class ChangeExpiredPasswordFactoryTest extends MockeryTestCase
     use MocksRepositoriesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var ChangeExpiredPasswordFactory
-     */
-    private $sut;
+    private ChangeExpiredPasswordFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

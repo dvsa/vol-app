@@ -16,12 +16,13 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use Olcs\Logging\Log\Logger;
 use Psr\Log\NullLogger;
+use Psr\Log\LoggerInterface;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class EnqueueTest extends AbstractCommandHandlerTestCase
 {
     protected $sut;
-    private $logger;
+    private LoggerInterface&m\MockInterface $logger;
 
     public function setUp(): void
     {

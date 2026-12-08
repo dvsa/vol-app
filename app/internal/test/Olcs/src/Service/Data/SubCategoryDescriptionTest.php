@@ -14,8 +14,7 @@ use Common\Service\Cqrs\Response;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\SubCategoryDescription::class)]
 final class SubCategoryDescriptionTest extends AbstractListDataServiceTestCase
 {
-    /** @var SubCategoryDescription */
-    private $sut;
+    private SubCategoryDescription $sut;
 
     protected function setUp(): void
     {

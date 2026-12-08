@@ -12,7 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class UsernameCreateTest extends MockeryTestCase
 {
-    private $validator;
+    private UsernameCreate $validator;
 
     #[\Override]
     public function setUp(): void

@@ -47,10 +47,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
      */
     protected $sut;
 
-    /**
-     * @var ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
-     */
-    private $mockedAdapter;
+    private ValidatableAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {

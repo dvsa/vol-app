@@ -20,14 +20,11 @@ use Laminas\Form\FieldsetInterface;
 
 final class LicenceTypeOfLicenceTest extends MockeryTestCase
 {
-    /**
-     * @var LicenceTypeOfLicence
-     */
-    private $sut;
+    private LicenceTypeOfLicence $sut;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
     #[\Override]
     public function setUp(): void

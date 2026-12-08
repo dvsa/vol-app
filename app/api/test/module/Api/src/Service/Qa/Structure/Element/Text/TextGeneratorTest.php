@@ -21,25 +21,25 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TextGeneratorTest extends MockeryTestCase
 {
-    private $answerValue;
+    private string $answerValue;
 
-    private $hintOption;
+    private array $hintOption;
 
-    private $labelOption;
+    private array $labelOption;
 
-    private $applicationStepEntity;
+    private ApplicationStepEntity&m\MockInterface $applicationStepEntity;
 
-    private $elementGeneratorContext;
+    private ElementGeneratorContext&m\MockInterface $elementGeneratorContext;
 
-    private $labelTranslateableText;
+    private TranslateableText&m\MockInterface $labelTranslateableText;
 
-    private $hintTranslateableText;
+    private TranslateableText&m\MockInterface $hintTranslateableText;
 
-    private $text;
+    private Text&m\MockInterface $text;
 
-    private $textFactory;
+    private TextFactory&m\MockInterface $textFactory;
 
-    private $textGenerator;
+    private TextGenerator $textGenerator;
 
     #[\Override]
     public function setUp(): void

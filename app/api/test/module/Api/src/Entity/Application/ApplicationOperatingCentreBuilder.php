@@ -11,10 +11,7 @@ use Dvsa\OlcsTest\Builder\BuilderInterface;
 
 final class ApplicationOperatingCentreBuilder implements BuilderInterface
 {
-    /**
-     * @var ApplicationOperatingCentre
-     */
-    private $instance;
+    private ApplicationOperatingCentre $instance;
 
     /**
      * @param int|null $id

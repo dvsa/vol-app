@@ -17,15 +17,9 @@ use Laminas\View\Helper\Placeholder as ViewPlaceholder;
  */
 final class PlaceholderTest extends MockeryTestCase
 {
-    /**
-     * @var Placeholder
-     */
-    private $sut;
+    private Placeholder $sut;
 
-    /**
-     * @var ViewPlaceholder
-     */
-    private $viewPlaceholder;
+    private ViewPlaceholder $viewPlaceholder;
 
     #[\Override]
     public function setUp(): void

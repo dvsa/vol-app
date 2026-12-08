@@ -26,13 +26,12 @@ use Common\Service\Cqrs\Response;
  */
 final class UserTest extends AbstractDataServiceTestCase
 {
-    private $users = [
+    private array $users = [
         ['id' => 1, 'loginId' => 'Logged in user'],
         ['id' => 5, 'loginId' => 'Mr E'],
     ];
 
-    /** @var User */
-    private $sut;
+    private User $sut;
 
     protected function setUp(): void
     {

@@ -21,12 +21,9 @@ final class ApplicationLicenceHistoryTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationLicenceHistory
-     */
-    private $sut;
+    private ApplicationLicenceHistory $sut;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void

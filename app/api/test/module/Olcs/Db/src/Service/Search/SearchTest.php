@@ -13,21 +13,17 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OpenSearch\Client;
 use Dvsa\Olcs\Api\Entity\User\Team;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Db\Service\Search\Search::class)]
 final class SearchTest extends MockeryTestCase
 {
-    /** @var  SearchService */
-    private $sut;
+    private SearchService $sut;
 
-    /** @var  m\MockInterface | AuthorizationService */
-    private $mockAuthSrv;
-    /** @var  m\MockInterface | SystemParameter */
-    private $mockSPRepo;
-    /** @var  m\MockInterface | Client */
-    private $mockClient;
-    /** @var  m\MockInterface | \Dvsa\Olcs\Api\Entity\User\User */
-    private $mockUser;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
+    private SystemParameter&m\MockInterface $mockSPRepo;
+    private Client&m\MockInterface $mockClient;
+    private User&m\MockInterface $mockUser;
 
     public function setUp(): void
     {

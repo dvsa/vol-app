@@ -22,17 +22,17 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 {
-    private $translationHelperService;
+    private TranslationHelperService&m\MockInterface $translationHelperService;
 
-    private $ecmtNoOfPermits;
+    private EcmtNoOfPermits&m\MockInterface $ecmtNoOfPermits;
 
-    private $statusFormatter;
+    private StatusFormatter&m\MockInterface $statusFormatter;
 
-    private $currencyFormatter;
+    private CurrencyFormatter&m\MockInterface $currencyFormatter;
 
-    private $urlHelperService;
+    private UrlHelperService&m\MockInterface $urlHelperService;
 
-    private $irhpApplicationFeeSummary;
+    private IrhpApplicationFeeSummary $irhpApplicationFeeSummary;
 
     public function setUp(): void
     {

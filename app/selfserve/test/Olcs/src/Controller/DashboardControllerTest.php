@@ -31,9 +31,9 @@ final class DashboardControllerTest extends MockeryTestCase
 {
     use ControllerTestTrait;
 
-    private $mockDashboardProcessingService;
-    private $mockDashboardTmApplicationsDataMapper;
-    private $mockTableFactory;
+    private DashboardProcessingService&m\MockInterface $mockDashboardProcessingService;
+    private DashboardTmApplications&m\MockInterface $mockDashboardTmApplicationsDataMapper;
+    private TableFactory&m\MockInterface $mockTableFactory;
 
 
     #[\Override]

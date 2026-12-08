@@ -16,11 +16,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class FilteredTranslateableTextTest extends MockeryTestCase
 {
-    private $filter;
+    private string $filter;
 
-    private $translateableText;
+    private TranslateableText&m\MockInterface $translateableText;
 
-    private $filteredTranslateableText;
+    private FilteredTranslateableText $filteredTranslateableText;
 
     #[\Override]
     public function setUp(): void

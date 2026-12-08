@@ -12,6 +12,8 @@ use Common\FormService\Form\Lva\GenericVehiclesVehicle;
 use Laminas\Form\Element\DateTimeSelect;
 use Laminas\Form\Element\DateSelect;
 use Laminas\Form\Element\Select;
+use Common\Service\Helper\FormHelperService;
+use Common\FormService\FormServiceManager;
 
 /**
  * Application Psv Vehicles Vehicle Test
@@ -20,11 +22,11 @@ use Laminas\Form\Element\Select;
  */
 final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 {
-    private $sut;
+    private ApplicationPsvVehiclesVehicle $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    private $formService;
+    private FormServiceManager&m\MockInterface $formService;
 
     #[\Override]
     protected function setUp(): void

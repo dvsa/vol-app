@@ -26,10 +26,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NamingServiceTest extends MockeryTestCase
 {
-    /**
-     * @var NamingService
-     */
-    private $sut;
+    private NamingService $sut;
 
     #[\Override]
     public function setUp(): void

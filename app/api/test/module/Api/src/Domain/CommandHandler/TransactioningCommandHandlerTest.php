@@ -25,14 +25,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TransactioningCommandHandlerTest extends MockeryTestCase
 {
-    private $wrapped;
+    private CommandHandlerInterface&m\MockInterface $wrapped;
 
-    private $repo;
+    private TransactionManagerInterface&m\MockInterface $repo;
 
-    /**
-     * @var TransactioningCommandHandler
-     */
-    private $sut;
+    private TransactioningCommandHandler $sut;
 
     #[\Override]
     public function setUp(): void

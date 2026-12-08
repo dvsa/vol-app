@@ -18,8 +18,7 @@ final class PrintLetterTest extends QueryHandlerTestCase
 {
     public const int DOC_ID = 9999;
 
-    /** @var  m\MockInterface */
-    private $mockPrintLetterSrv;
+    private PrintLetterService&m\MockInterface $mockPrintLetterSrv;
 
     public function setUp(): void
     {

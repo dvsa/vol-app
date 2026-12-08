@@ -10,8 +10,7 @@ use Olcs\Service\Data\TaskCategory;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\TaskCategory::class)]
 final class TaskCategoryTest extends AbstractListDataServiceTestCase
 {
-    /** @var TaskCategory */
-    private $sut;
+    private TaskCategory $sut;
 
     protected function setUp(): void
     {

@@ -20,13 +20,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $irhpApplicationEntity;
+    private IrhpApplicationEntity&m\MockInterface $irhpApplicationEntity;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $element;
+    private ElementInterface&m\MockInterface $element;
 
-    private $restrictedCountriesAnswerSummaryProvider;
+    private RestrictedCountriesAnswerSummaryProvider $restrictedCountriesAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void

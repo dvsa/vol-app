@@ -10,6 +10,7 @@ use Common\FormService\Form\Lva\ConditionsUndertakings\VariationConditionsUndert
 use Laminas\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\FieldsetInterface;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Variation Conditions Undertakings Test
@@ -18,9 +19,9 @@ use Laminas\Form\FieldsetInterface;
  */
 final class VariationConditionsUndertakingsTest extends MockeryTestCase
 {
-    private $sut;
+    private Sut $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

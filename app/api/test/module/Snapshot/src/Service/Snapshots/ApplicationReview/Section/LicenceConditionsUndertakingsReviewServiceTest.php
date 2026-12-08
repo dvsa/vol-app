@@ -24,13 +24,11 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class LicenceConditionsUndertakingsReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private LicenceConditionsUndertakingsReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
-    /** @var ConditionsUndertakingsReviewService */
-    private $mockConditionsUndertakings;
+    private ConditionsUndertakingsReviewService&m\MockInterface $mockConditionsUndertakings;
 
     #[\Override]
     public function setUp(): void

@@ -13,15 +13,9 @@ use Dvsa\Olcs\Api\Entity\View\ViTnmView;
  */
 final class ViTnmViewTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var ViTnmView
-     */
-    private $entity;
+    private ViTnmView $entity;
 
-    /**
-     * @var array
-     */
-    private $testData;
+    private array $testData;
 
     public function setUp(): void
     {

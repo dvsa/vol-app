@@ -74,60 +74,27 @@ final class ListVehicleControllerTest extends MockeryTestCase
     ];
     protected const string A_URL = 'A URL';
 
-    /**
-     * @var ListVehicleController|null
-     */
-    private $sut;
+    private ListVehicleController $sut;
 
-    /**
-     * @var HandleCommand
-     */
-    private $commandHandlerMock;
+    private HandleCommand&MockInterface $commandHandlerMock;
 
-    /**
-     * @var HandleQuery
-     */
-    private $queryHandlerMock;
+    private HandleQuery&MockInterface $queryHandlerMock;
 
-    /**
-     * @var TranslationHelperService
-     */
-    private $translatorMock;
+    private TranslationHelperService&MockInterface $translatorMock;
 
-    /**
-     * @var Url
-     */
-    private $urlHelperMock;
+    private Url&MockInterface $urlHelperMock;
 
-    /**
-     * @var ResponseHelperService
-     */
-    private $responseHelperMock;
+    private ResponseHelperService&MockInterface $responseHelperMock;
 
-    /**
-     * @var TableFactory
-     */
-    private $tableFactoryMock;
+    private TableFactory&MockInterface $tableFactoryMock;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelperMock;
+    private FormHelperService&MockInterface $formHelperMock;
 
-    /**
-     * @var FlashMessengerHelperService
-     */
-    private $flashMessengerMock;
+    private FlashMessengerHelperService&MockInterface $flashMessengerMock;
 
-    /**
-     * @var Redirect
-     */
-    private $redirectHelperMock;
+    private Redirect&MockInterface $redirectHelperMock;
 
-    /**
-     * @var ServiceLocatorInterface
-     */
-    private $serviceLocatorMock;
+    private ServiceLocatorInterface&MockInterface $serviceLocatorMock;
 
     #[Test]
     public function indexActionIsCallable(): void

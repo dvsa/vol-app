@@ -10,6 +10,7 @@ use Common\FormService\Form\Lva\CommunityLicences\LicenceCommunityLicences as Su
 use Laminas\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\FieldsetInterface;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Licence Community Licences Test
@@ -18,9 +19,9 @@ use Laminas\Form\FieldsetInterface;
  */
 final class LicenceCommunityLicencesTest extends MockeryTestCase
 {
-    private $sut;
+    private Sut $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

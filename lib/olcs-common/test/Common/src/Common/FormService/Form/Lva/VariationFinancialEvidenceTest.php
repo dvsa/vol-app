@@ -17,21 +17,18 @@ use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\VariationFinancialEvidence;
+use Common\Service\Helper\FormHelperService;
 
 final class VariationFinancialEvidenceTest extends MockeryTestCase
 {
-    public $validatorPluginManager;
-    /** @var  VariationFinancialEvidence */
-    private $sut;
+    public ValidatorPluginManager&m\MockInterface $validatorPluginManager;
+    private VariationFinancialEvidence $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    /** @var  m\MockInterface */
-    private $urlHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
-    /** @var  m\MockInterface */
-    private $translator;
+    private TranslationHelperService&m\MockInterface $translator;
 
     #[\Override]
     protected function setUp(): void

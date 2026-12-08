@@ -32,10 +32,7 @@ use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
  */
 final class UpdatePeopleStatusTest extends AbstractUpdateStatusTestCase
 {
-    /**
-     * @var Organisation
-     */
-    private $organisation;
+    private Organisation&m\MockInterface $organisation;
 
     protected $section = 'People';
 

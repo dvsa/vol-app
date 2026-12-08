@@ -16,7 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NoOfPermitsMoroccoAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $sut;
+    private NoOfPermitsMoroccoAnswerSummaryProvider $sut;
 
     #[\Override]
     public function setUp(): void

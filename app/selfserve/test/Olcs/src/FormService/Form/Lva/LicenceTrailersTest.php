@@ -19,12 +19,9 @@ final class LicenceTrailersTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var LicenceTrailers
-     */
-    private $sut;
+    private LicenceTrailers $sut;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void

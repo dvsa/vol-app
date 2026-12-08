@@ -13,19 +13,18 @@ use Laminas\Form\Form;
 use Laminas\Form\Element;
 use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\FieldsetInterface;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\GuidanceHelperService;
 
 final class VariationBusinessTypeTest extends MockeryTestCase
 {
-    /**
-     * @var VariationBusinessType
-     */
-    private $sut;
+    private VariationBusinessType $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
-    private $guidanceHelper;
+    private GuidanceHelperService&m\MockInterface $guidanceHelper;
 
     #[\Override]
     public function setUp(): void

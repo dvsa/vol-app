@@ -20,13 +20,13 @@ use RuntimeException;
  */
 final class OptionListGeneratorTest extends MockeryTestCase
 {
-    private $directSource;
+    private SourceInterface&m\MockInterface $directSource;
 
-    private $optionListFactory;
+    private OptionListFactory&m\MockInterface $optionListFactory;
 
-    private $optionFactory;
+    private OptionFactory&m\MockInterface $optionFactory;
 
-    private $optionListGenerator;
+    private OptionListGenerator $optionListGenerator;
 
     #[\Override]
     public function setUp(): void

@@ -12,6 +12,8 @@ use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\Lva\Adapters\VariationPeopleAdapter;
+use Laminas\Form\Form;
+use Common\Service\Table\TableBuilder;
 
 /**
  * @author Nick Payne <nick.payne@valtech.co.uk>
@@ -21,17 +23,12 @@ final class VariationPeopleAdapterTest extends MockeryTestCase
 {
     public const int APP_ID = 999;
 
-    /** @var  VariationPeopleAdapter | m\MockInterface */
-    private $sut;
+    private VariationPeopleAdapter&m\MockInterface $sut;
 
-    /** @var  \Laminas\Form\Form | m\MockInterface */
-    private $mockForm;
-    /** @var  \Common\Service\Table\TableBuilder | m\MockInterface */
-    private $mockTbl;
-    /** @var  PeopleLvaService | m\MockInterface */
-    private $mockPplSrv;
-    /** @var  \Laminas\Http\Response | m\MockInterface */
-    private $mockResp;
+    private Form&m\MockInterface $mockForm;
+    private TableBuilder&m\MockInterface $mockTbl;
+    private PeopleLvaService&m\MockInterface $mockPplSrv;
+    private Response&m\MockInterface $mockResp;
 
     #[\Override]
     public function setUp(): void

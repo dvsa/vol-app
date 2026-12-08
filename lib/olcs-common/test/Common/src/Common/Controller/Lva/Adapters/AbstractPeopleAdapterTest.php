@@ -20,13 +20,11 @@ final class AbstractPeopleAdapterTest extends MockeryTestCase
 
     protected const int LIC_ID = 8001;
 
-    /** @var  m\MockInterface | AbstractPeopleAdapter */
-    private $sut;
+    private AbstractPeopleAdapter&m\MockInterface $sut;
 
-    /** @var  m\MockInterface | AbstractPeopleAdapter */
-    private $mockResp;
+    private Response&m\MockInterface $mockResp;
 
-    private $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     protected function setUp(): void

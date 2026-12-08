@@ -29,20 +29,11 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationSoleTrader
-     */
-    private $sut;
+    private ApplicationSoleTrader $sut;
 
-    /**
-     * @var FormHelperService|m
-     */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    /**
-     * @var PeopleLvaService|(PeopleLvaService&m\LegacyMockInterface)|(PeopleLvaService&m\MockInterface)|m\LegacyMockInterface|m\MockInterface
-     */
-    private $peopleLvaService;
+    private PeopleLvaService&m\MockInterface $peopleLvaService;
 
     #[\Override]
     public function setUp(): void

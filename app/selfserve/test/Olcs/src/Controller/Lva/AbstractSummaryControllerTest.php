@@ -9,6 +9,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\Bootstrap;
 use Laminas\Mvc\Controller\Plugin\Url;
+use Olcs\Controller\Lva\AbstractSummaryController;
 
 /**
  * AbstractSummaryControllerTest
@@ -17,10 +18,7 @@ use Laminas\Mvc\Controller\Plugin\Url;
  */
 final class AbstractSummaryControllerTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\Mock
-     */
-    private $sut;
+    private AbstractSummaryController&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

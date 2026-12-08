@@ -10,10 +10,7 @@ use Dvsa\Olcs\Api\Entity\Application\ApplicationCompletion;
 
 final class ApplicationCompletionBuilder implements BuilderInterface
 {
-    /**
-     * @var ApplicationCompletion
-     */
-    private $instance;
+    private ApplicationCompletion $instance;
 
     /**
      * @param int|null $id

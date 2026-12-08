@@ -22,45 +22,21 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class GeneratorTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\MockInterface|PhpRenderer
-     */
-    private $viewRenderer;
+    private PhpRenderer&m\MockInterface $viewRenderer;
 
-    /**
-     * @var \Mockery\MockInterface|LicenceDetailsService
-     */
-    private $licenceDetailsService;
+    private LicenceDetailsService&m\MockInterface $licenceDetailsService;
 
-    /**
-     * @var \Mockery\MockInterface|CurrentDiscsReviewService
-     */
-    private $currentDiscsReviewService;
+    private CurrentDiscsReviewService&m\MockInterface $currentDiscsReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|OperatorLicenceReviewService
-     */
-    private $operatorLicenceReviewService;
+    private OperatorLicenceReviewService&m\MockInterface $operatorLicenceReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|CommunityLicenceReviewService
-     */
-    private $communityLicenceReviewService;
+    private CommunityLicenceReviewService&m\MockInterface $communityLicenceReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|DeclarationReviewService
-     */
-    private $declarationReviewService;
+    private DeclarationReviewService&m\MockInterface $declarationReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|SignatureReviewService
-     */
-    private $signatureReviewService;
+    private SignatureReviewService&m\MockInterface $signatureReviewService;
 
-    /**
-     * @var Generator
-     */
-    private $sut;
+    private Generator $sut;
 
     #[\Override]
     protected function setUp(): void

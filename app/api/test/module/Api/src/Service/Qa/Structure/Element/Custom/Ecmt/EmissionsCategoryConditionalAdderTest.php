@@ -25,13 +25,13 @@ final class EmissionsCategoryConditionalAdderTest extends MockeryTestCase
     public const string EMISSIONS_CATEGORY_ID = RefData::EMISSIONS_CATEGORY_EURO5_REF;
     public const int STOCK_ID = 28;
 
-    private $emissionsCategoryFactory;
+    private EmissionsCategoryFactory&m\MockInterface $emissionsCategoryFactory;
 
-    private $emissionsCategoryAvailabilityCounter;
+    private EmissionsCategoryAvailabilityCounter&m\MockInterface $emissionsCategoryAvailabilityCounter;
 
-    private $emissionsCategoryConditionalAdder;
+    private EmissionsCategoryConditionalAdder $emissionsCategoryConditionalAdder;
 
-    private $noOfPermits;
+    private NoOfPermits&m\MockInterface $noOfPermits;
 
     #[\Override]
     public function setUp(): void

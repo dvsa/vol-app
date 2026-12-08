@@ -14,11 +14,9 @@ use Mockery as m;
  */
 final class LicenceOperatingCentreTest extends AbstractDataServiceTestCase
 {
-    /** @var LicenceOperatingCentre */
-    private $sut;
+    private LicenceOperatingCentre $sut;
 
-    /** @var LicenceDataService */
-    private $licenceDataService;
+    private LicenceDataService&m\MockInterface $licenceDataService;
 
     #[\Override]
     protected function setUp(): void

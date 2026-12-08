@@ -17,10 +17,9 @@ use Mockery as m;
  */
 final class SlaExceptionTest extends AbstractDataServiceTestCase
 {
-    /** @var SlaException */
-    private $sut;
+    private SlaException $sut;
 
-    private $sampleData = [
+    private array $sampleData = [
         [
             'id' => 1,
             'slaDescription' => 'Standard Processing',

@@ -14,9 +14,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TranslateableTextParameterTest extends MockeryTestCase
 {
-    private $value;
+    private string $value;
 
-    private $formatter;
+    private string $formatter;
 
     #[\Override]
     public function setUp(): void

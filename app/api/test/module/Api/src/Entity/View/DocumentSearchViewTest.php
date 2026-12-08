@@ -9,11 +9,9 @@ use Dvsa\Olcs\Api\Entity\View\DocumentSearchView;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Entity\View\DocumentSearchView::class)]
 final class DocumentSearchViewTest extends \PHPUnit\Framework\TestCase
 {
-    /** @var DocumentSearchView */
-    private $sut;
+    private DocumentSearchView $sut;
 
-    /**  @var array */
-    private $testData;
+    private array $testData;
 
     public function setUp(): void
     {

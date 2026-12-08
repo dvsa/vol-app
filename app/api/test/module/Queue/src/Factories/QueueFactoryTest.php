@@ -15,7 +15,7 @@ final class QueueFactoryTest extends TestCase
 {
     private $sm;
 
-    private $sut;
+    private QueueFactory $sut;
 
     #[\Override]
     public function setUp(): void

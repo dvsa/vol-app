@@ -19,21 +19,21 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends MockeryTestCase
 {
-    private $range1;
+    private array $range1;
 
-    private $range2;
+    private array $range2;
 
-    private $ranges;
+    private array $ranges;
 
-    private $applicationCountryIds;
+    private array $applicationCountryIds;
 
-    private $result;
+    private Result $result;
 
-    private $withFewestNonRequestedCountriesProvider;
+    private WithFewestNonRequestedCountriesProvider&m\MockInterface $withFewestNonRequestedCountriesProvider;
 
-    private $highestAvailabilityRangeSelector;
+    private HighestAvailabilityRangeSelector&m\MockInterface $highestAvailabilityRangeSelector;
 
-    private $rangesProvider;
+    private ForCpWithCountriesAndMultipleMatchingRangesProvider $rangesProvider;
 
     #[\Override]
     public function setUp(): void

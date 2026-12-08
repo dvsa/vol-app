@@ -9,17 +9,16 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\Bootstrap;
 use OlcsTest\FormService\Form\Lva\Stub\ApplicationOverviewSubmissionStub;
+use Laminas\Form\FormInterface;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\ApplicationOverviewSubmission::class)]
 final class ApplicationOverviewSubmissionTest extends MockeryTestCase
 {
-    /** @var  ApplicationOverviewSubmissionStub */
-    private $sut;
+    private ApplicationOverviewSubmissionStub $sut;
 
-    /** @var  m\MockInterface | \Laminas\Form\FormInterface */
-    private $mockForm;
-    /** @var  m\MockInterface | \Common\Service\Helper\FormHelperService */
-    private $mockFormHlp;
+    private FormInterface&m\MockInterface $mockForm;
+    private FormHelperService&m\MockInterface $mockFormHlp;
 
     #[\Override]
     public function setUp(): void

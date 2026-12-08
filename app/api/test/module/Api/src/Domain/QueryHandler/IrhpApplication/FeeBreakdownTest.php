@@ -16,9 +16,9 @@ use Mockery as m;
 
 final class FeeBreakdownTest extends QueryHandlerTestCase
 {
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $query;
+    private QueryInterface&m\MockInterface $query;
 
     public function setUp(): void
     {

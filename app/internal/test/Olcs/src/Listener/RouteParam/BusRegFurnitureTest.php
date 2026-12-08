@@ -22,10 +22,7 @@ use Laminas\View\Helper\Placeholder;
 
 final class BusRegFurnitureTest extends MockeryTestCase
 {
-    /**
-     * @var BusRegFurniture
-     */
-    private $sut;
+    private BusRegFurniture $sut;
 
     #[\Override]
     public function setUp(): void

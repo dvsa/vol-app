@@ -21,8 +21,7 @@ final class IrfoPartnerEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /** @var  Organisation */
-    private $mockOrg;
+    private Organisation&m\MockInterface $mockOrg;
 
     public function setUp(): void
     {

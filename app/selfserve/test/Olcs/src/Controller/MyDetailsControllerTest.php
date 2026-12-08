@@ -24,10 +24,10 @@ use Laminas\Mvc\Controller\Plugin\Params;
 
 final class MyDetailsControllerTest extends TestCase
 {
-    public $mockflashMessengerHelper;
-    public $mockscriptFactory;
-    public $mockformHelper;
-    private $sut;
+    public FlashMessengerHelperService&m\MockInterface $mockflashMessengerHelper;
+    public ScriptFactory&m\MockInterface $mockscriptFactory;
+    public FormHelperService&m\MockInterface $mockformHelper;
+    private Sut&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

@@ -27,9 +27,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class EnabledSectionTraitTest extends MockeryTestCase
 {
-    public $mockRestrictionHelper;
-    public $mockStringHelper;
-    private $sut;
+    public RestrictionHelperService&m\MockInterface $mockRestrictionHelper;
+    public StringHelperService&m\MockInterface $mockStringHelper;
+    private EnabledSectionTraitStub&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void

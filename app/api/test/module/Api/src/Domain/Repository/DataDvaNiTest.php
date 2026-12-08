@@ -14,14 +14,11 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Repository\DataDvaNi::class)]
 final class DataDvaNiTest extends MockeryTestCase
 {
-    public $mockResult;
-    /** @var  m\MockInterface */
-    private $mockStmt;
-    /** @var  m\MockInterface */
-    private $mockConn;
+    public Result&m\MockInterface $mockResult;
+    private Statement&m\MockInterface $mockStmt;
+    private Connection&m\MockInterface $mockConn;
 
-    /** @var DataDvaNi */
-    private $sut;
+    private DataDvaNi $sut;
 
     #[\Override]
     public function setUp(): void

@@ -39,8 +39,7 @@ use Dvsa\Olcs\Api\Entity\Cases\Cases;
  */
 final class CopyDocumentTest extends AbstractCommandHandlerTestCase
 {
-    /** @var  m\MockInterface */
-    private $mockUploader;
+    private ContentStoreFileUploader&m\MockInterface $mockUploader;
 
     public function setUp(): void
     {

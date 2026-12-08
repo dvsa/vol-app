@@ -14,8 +14,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Document\Bookmark\TotalContFee::class)]
 final class TotalContFeeTest extends MockeryTestCase
 {
-    /** @var  TotalContFee */
-    private $sut;
+    private TotalContFee $sut;
 
     #[\Override]
     public function setUp(): void

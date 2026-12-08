@@ -16,6 +16,7 @@ use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use OlcsTest\Controller\Lva\Traits\Stubs\VariationControllerTraitStub;
 
 /**
  * Variation Controller Trait Test
@@ -24,7 +25,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationControllerTraitTest extends MockeryTestCase
 {
-    private $sut;
+    private VariationControllerTraitStub $sut;
 
 
     #[\Override]

@@ -24,18 +24,12 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationFinancialEvidence
-     */
-    private $sut;
-    /** @var  FormHelperService */
-    private $fh;
-    /** @var  m\MockInterface */
-    private $urlHelper;
-    /** @var  m\MockInterface */
-    private $translator;
+    private ApplicationFinancialEvidence $sut;
+    private FormHelperService&m\MockInterface $fh;
+    private UrlHelperService&m\MockInterface $urlHelper;
+    private TranslationHelperService&m\MockInterface $translator;
 
-    private $vpm;
+    private ValidatorPluginManager&m\MockInterface $vpm;
 
     #[\Override]
     public function setUp(): void

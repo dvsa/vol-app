@@ -11,17 +11,17 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Data\DocumentSubCategory;
 use Laminas\Form\Element\Select;
 use Laminas\Http\Request;
+use OlcsTest\Controller\Traits\Stub\StubDocumentSearchTrait;
 
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Olcs\Controller\Traits\DocumentSearchTrait::class)]
 final class DocumentSearchTraitTest extends MockeryTestCase
 {
-    private $mockFormHelper;
-    private $docSubCategoryDataService;
+    private FormHelperService&m\MockInterface $mockFormHelper;
+    private DocumentSubCategory&m\MockInterface $docSubCategoryDataService;
 
     public const int CAT_ID = 8001;
 
-    /** @var Stub\StubDocumentSearchTrait */
-    private $sut;
+    private StubDocumentSearchTrait&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void

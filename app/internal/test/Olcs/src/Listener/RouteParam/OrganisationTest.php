@@ -24,21 +24,14 @@ use Common\Service\Cqrs\Response;
 
 final class OrganisationTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface */
-    private $mockAnnotationBldr;
-    /** @var  m\MockInterface */
-    private $mockQuerySrv;
-    /** @var  m\MockInterface */
-    private $mockMarkerSrv;
-    /** @var  m\MockInterface */
-    private $mockSideBar;
-    /** @var  m\MockInterface */
-    private $mocNavMenu;
-    /** @var  m\MockInterface */
-    private $mockResponse;
+    private AnnotationBuilder&m\MockInterface $mockAnnotationBldr;
+    private QueryService&m\MockInterface $mockQuerySrv;
+    private MarkerService&m\MockInterface $mockMarkerSrv;
+    private AbstractContainer&m\MockInterface $mockSideBar;
+    private AbstractContainer&m\MockInterface $mocNavMenu;
+    private Response&m\MockInterface $mockResponse;
 
-    /** @var  Organisation */
-    private $sut;
+    private Organisation $sut;
 
     public function setUp(): void
     {

@@ -10,7 +10,6 @@ use Common\Service\Cqrs\Exception;
 use Common\Service\Cqrs\Response as CqrsResponse;
 use Common\Util\FileContent;
 use Dvsa\Olcs\Transfer\Command\CommandContainer;
-use Dvsa\Olcs\Transfer\Command\CommandContainerInterface;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\LoggerOmitContentInterface;
 use Dvsa\Olcs\Transfer\Command\User\UpdateUserLastLoginAt;
@@ -23,32 +22,29 @@ use Laminas\Router\Exception\RuntimeException as RouterRuntimeException;
 use Laminas\Session\Container;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Router\RouteInterface;
+use Laminas\Http\Client;
+use Common\Service\Helper\FlashMessengerHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Cqrs\Command\CommandService::class)]
 final class CommandServiceTest extends MockeryTestCase
 {
-    public $mockContainer;
+    public Container&m\MockInterface $mockContainer;
     public const string ROUTE_NAME = 'backend/aaa/bbb';
 
     public const string METHOD = 'POST';
 
-    /** @var  CommandService */
-    private $sut;
+    private CommandService $sut;
 
-    /** @var  m\MockInterface | CommandContainerInterface */
-    private $mockCmd;
+    private CommandContainer&m\MockInterface $mockCmd;
 
-    /** @var  m\MockInterface | \Laminas\Router\RouteInterface */
-    private $mockRouter;
+    private RouteInterface&m\MockInterface $mockRouter;
 
-    /** @var  m\MockInterface | \Laminas\Http\Client */
-    private $mockClient;
+    private Client&m\MockInterface $mockClient;
 
-    /** @var  m\MockInterface | \Laminas\Http\Request */
-    private $mockRequest;
+    private Request&m\MockInterface $mockRequest;
 
-    /** @var  m\MockInterface | \Common\Service\Helper\FlashMessengerHelperService */
-    private $mockFlashMsgr;
+    private FlashMessengerHelperService&m\MockInterface $mockFlashMsgr;
 
 
     #[\Override]

@@ -17,9 +17,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class JsonDecodingFilteredTranslateableTextGeneratorTest extends MockeryTestCase
 {
-    private $filteredTranslateableTextGenerator;
+    private FilteredTranslateableTextGenerator&m\MockInterface $filteredTranslateableTextGenerator;
 
-    private $jsonDecodingFilteredTranslateableTextGenerator;
+    private JsonDecodingFilteredTranslateableTextGenerator $jsonDecodingFilteredTranslateableTextGenerator;
 
     #[\Override]
     public function setUp(): void

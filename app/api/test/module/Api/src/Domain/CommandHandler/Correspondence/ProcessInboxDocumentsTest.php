@@ -29,8 +29,7 @@ final class ProcessInboxDocumentsTest extends AbstractCommandHandlerTestCase
     public const int LIC_ID = 999;
     public const int ORG_ID = 7777;
 
-    /** @var  m\MockInterface */
-    private $mockTempRenderer;
+    private TemplateRenderer&m\MockInterface $mockTempRenderer;
 
     /** @var ProcessInboxDocuments  */
     protected $sut;

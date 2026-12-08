@@ -20,10 +20,7 @@ use Olcs\View\Model\ViewModel;
  */
 final class ViewModelTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var ViewModel
-     */
-    private $sut;
+    private ViewModel $sut;
 
     public function setUp(): void
     {

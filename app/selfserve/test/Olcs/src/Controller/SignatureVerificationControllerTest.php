@@ -26,13 +26,13 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
     private const string SUCCESS = '/licence/672250/surrender/confirmation/';
     private const string FAILURE = '/licence/672250/surrender/declaration/sign-with-external/';
 
-    private $sut;
+    private Sut&m\MockInterface $sut;
 
-    private $store;
+    private CallbackReplayStore&m\MockInterface $store;
 
-    private $flashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $flashMessengerHelper;
 
-    private $logger;
+    private LoggerInterface&m\MockInterface $logger;
 
     #[\Override]
     public function setUp(): void

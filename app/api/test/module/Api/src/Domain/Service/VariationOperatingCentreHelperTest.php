@@ -27,20 +27,11 @@ use Dvsa\Olcs\Transfer\Query\Application\OperatingCentres as Qry;
  */
 final class VariationOperatingCentreHelperTest extends MockeryTestCase
 {
-    /**
-     * @var VariationOperatingCentreHelper
-     */
-    private $sut;
+    private VariationOperatingCentreHelper $sut;
 
-    /**
-     * @var ApplicationOperatingCentre
-     */
-    private $aocRepo;
+    private ApplicationOperatingCentre&m\MockInterface $aocRepo;
 
-    /**
-     * @var LicenceOperatingCentre
-     */
-    private $locRepo;
+    private m\MockInterface $locRepo;
 
     #[\Override]
     public function setUp(): void

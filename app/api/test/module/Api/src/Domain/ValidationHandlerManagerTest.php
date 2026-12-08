@@ -24,10 +24,7 @@ use Laminas\ServiceManager\Exception\InvalidServiceException;
  */
 final class ValidationHandlerManagerTest extends MockeryTestCase
 {
-    /**
-     * @var ValidationHandlerManager
-     */
-    private $sut;
+    private ValidationHandlerManager $sut;
 
     #[\Override]
     public function setUp(): void

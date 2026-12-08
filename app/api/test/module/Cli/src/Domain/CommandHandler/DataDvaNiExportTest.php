@@ -16,12 +16,12 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Cli\Domain\CommandHandler\DataDvaNiExport::class)]
 final class DataDvaNiExportTest extends AbstractCommandHandlerTestCase
 {
-    public $mockDbalResult;
+    public Result&m\MockInterface $mockDbalResult;
     /**
      * @var DataDvaNiExport
      */
     protected $sut;
-    private $mockS3client;
+    private S3Client&m\MockInterface $mockS3client;
     private $tempDir;
 
     public function setUp(): void

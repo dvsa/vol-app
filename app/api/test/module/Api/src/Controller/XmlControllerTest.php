@@ -20,7 +20,7 @@ use Laminas\Mvc\Controller\PluginManager;
  */
 final class XmlControllerTest extends TestCase
 {
-    private $commandHandlerManager;
+    private CommandHandlerManager&m\MockInterface $commandHandlerManager;
 
     #[\Override]
     public function setUp(): void

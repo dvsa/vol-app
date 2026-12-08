@@ -21,22 +21,22 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
 {
-    private $postData = [
+    private array $postData = [
         'key1' => 'value1',
         'key2' => 'value2',
     ];
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher&m\MockInterface $namedAnswerFetcher;
 
-    private $noOfPermitsConditionalUpdater;
+    private NoOfPermitsConditionalUpdater&m\MockInterface $noOfPermitsConditionalUpdater;
 
-    private $noOfPermitsAnswerSaver;
+    private NoOfPermitsAnswerSaver $noOfPermitsAnswerSaver;
 
     #[\Override]
     public function setUp(): void

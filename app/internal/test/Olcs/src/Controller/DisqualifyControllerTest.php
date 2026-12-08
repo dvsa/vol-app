@@ -15,6 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\InputFilter\InputFilterInterface;
 use Laminas\Http\Request;
 use Laminas\InputFilter\InputInterface;
+use Olcs\Controller\DisqualifyController;
 
 /**
  * DisqualifyController
@@ -23,9 +24,9 @@ use Laminas\InputFilter\InputInterface;
  */
 final class DisqualifyControllerTest extends MockeryTestCase
 {
-    private $sut;
-    private $mockFormHelper;
-    private $mockFlashMessengerHelper;
+    private DisqualifyController&m\MockInterface $sut;
+    private FormHelperService&m\MockInterface $mockFormHelper;
+    private FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
 
     #[\Override]
     protected function setUp(): void

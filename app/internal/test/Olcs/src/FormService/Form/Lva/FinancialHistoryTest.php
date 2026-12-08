@@ -10,15 +10,14 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\FinancialHistory;
 use Laminas\Form\ElementInterface;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\FinancialHistory::class)]
 final class FinancialHistoryTest extends MockeryTestCase
 {
-    /** @var  FinancialHistory */
-    private $sut;
+    private FinancialHistory $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
 
     #[\Override]

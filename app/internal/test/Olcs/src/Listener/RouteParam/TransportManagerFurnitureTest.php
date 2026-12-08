@@ -22,13 +22,10 @@ use Common\Service\Cqrs\Response;
 
 final class TransportManagerFurnitureTest extends TestCase
 {
-    /**
-     * @var TransportManagerFurniture
-     */
-    private $sut;
+    private TransportManagerFurniture $sut;
 
-    private $mockViewHelperManager;
-    private $mockQuerySender;
+    private HelperPluginManager&m\MockInterface $mockViewHelperManager;
+    private QuerySender&m\MockInterface $mockQuerySender;
 
     #[\Override]
     public function setUp(): void

@@ -15,10 +15,7 @@ final class AuthenticationServiceFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var AuthenticationServiceFactory
-     */
-    private $sut;
+    private AuthenticationServiceFactory $sut;
 
     #[\Override]
     protected function setUp(): void

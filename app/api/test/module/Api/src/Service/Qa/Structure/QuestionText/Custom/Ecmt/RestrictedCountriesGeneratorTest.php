@@ -28,15 +28,15 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
 {
     public const int ECMT_ANNUAL_APP_PATH_GROUP_ID = 8;
 
-    private $irhpApplicationEntity;
+    private IrhpApplicationEntity&m\MockInterface $irhpApplicationEntity;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $irhpPermitStockEntity;
+    private IrhpPermitStockEntity&m\MockInterface $irhpPermitStockEntity;
 
-    private $questionTextGenerator;
+    private QuestionTextGenerator&m\MockInterface $questionTextGenerator;
 
-    private $restrictedCountriesGenerator;
+    private RestrictedCountriesGenerator $restrictedCountriesGenerator;
 
     #[\Override]
     public function setUp(): void

@@ -7,14 +7,16 @@ namespace OlcsTest\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\LicenceBusinessDetails;
+use Common\Service\Helper\FormHelperService;
+use Common\FormService\FormServiceManager;
 
 final class LicenceBusinessDetailsTest extends MockeryTestCase
 {
-    private $sut;
+    private LicenceBusinessDetails $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
     #[\Override]
     public function setUp(): void

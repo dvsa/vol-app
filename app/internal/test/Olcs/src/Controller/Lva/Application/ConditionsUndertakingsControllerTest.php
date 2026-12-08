@@ -33,7 +33,7 @@ final class ConditionsUndertakingsControllerTest extends AbstractLvaControllerTe
 {
     protected $sut;
 
-    private $mockLvaAdapter;
+    private ApplicationConditionsUndertakingsAdapter&m\MockInterface $mockLvaAdapter;
 
 
     public function setUp(): void

@@ -25,7 +25,7 @@ final class CommandDtoStub extends AbstractCommand
     #[Transfer\ArrayFilter("Dvsa\Olcs\Transfer\Filter\UniqueItems")]
     #[Transfer\ArrayValidator("Laminas\Validator\NotEmpty", options: ["type" => "array"])]
     #[Transfer\Filter("Laminas\Filter\StringTrim")]
-    protected $list = [];
+    protected array $list = [];
 
     #[Transfer\Partial("Dvsa\OlcsTest\Transfer\Util\Stub\PartialStub")]
     protected $structured;

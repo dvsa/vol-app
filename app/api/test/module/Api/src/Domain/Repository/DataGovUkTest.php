@@ -15,14 +15,11 @@ use Doctrine\DBAL\ParameterType;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Repository\DataGovUk::class)]
 final class DataGovUkTest extends MockeryTestCase
 {
-    public $mockResult;
-    /** @var  m\MockInterface */
-    private $mockStmt;
-    /** @var  m\MockInterface */
-    private $mockConn;
+    public Result&m\MockInterface $mockResult;
+    private Statement&m\MockInterface $mockStmt;
+    private Connection&m\MockInterface $mockConn;
 
-    /** @var DataGovUk */
-    private $sut;
+    private DataGovUk $sut;
 
     #[\Override]
     public function setUp(): void

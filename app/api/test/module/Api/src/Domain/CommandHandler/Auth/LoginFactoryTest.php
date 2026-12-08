@@ -23,10 +23,7 @@ final class LoginFactoryTest extends MockeryTestCase
     use MocksServicesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var LoginFactory
-     */
-    private $sut;
+    private LoginFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

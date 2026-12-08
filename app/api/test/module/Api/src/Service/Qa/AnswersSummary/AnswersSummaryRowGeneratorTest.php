@@ -33,23 +33,23 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
  */
 final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
 {
-    private $formControlStrategy;
+    private FormControlStrategyInterface&m\MockInterface $formControlStrategy;
 
-    private $supplementedApplicationStep;
+    private SupplementedApplicationStep&m\MockInterface $supplementedApplicationStep;
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
-    private $answerSummaryProvider;
+    private AnswerSummaryProviderInterface&m\MockInterface $answerSummaryProvider;
 
-    private $answersSummaryRowFactory;
+    private AnswersSummaryRowFactory&m\MockInterface $answersSummaryRowFactory;
 
-    private $viewRenderer;
+    private RendererInterface&m\MockInterface $viewRenderer;
 
-    private $qaContextFactory;
+    private QaContextFactory&m\MockInterface $qaContextFactory;
 
-    private $elementGeneratorContextGenerator;
+    private ElementGeneratorContextGenerator&m\MockInterface $elementGeneratorContextGenerator;
 
-    private $answersSummaryRowGenerator;
+    private AnswersSummaryRowGenerator $answersSummaryRowGenerator;
 
     #[\Override]
     public function setUp(): void

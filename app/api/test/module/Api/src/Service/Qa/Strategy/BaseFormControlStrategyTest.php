@@ -26,19 +26,19 @@ use RuntimeException;
  */
 final class BaseFormControlStrategyTest extends MockeryTestCase
 {
-    private $frontendType;
+    private string $frontendType;
 
-    private $elementGenerator;
+    private ElementGeneratorInterface&m\MockInterface $elementGenerator;
 
-    private $answerSaver;
+    private AnswerSaverInterface&m\MockInterface $answerSaver;
 
-    private $answerClearer;
+    private AnswerClearerInterface&m\MockInterface $answerClearer;
 
-    private $questionTextGenerator;
+    private QuestionTextGeneratorInterface&m\MockInterface $questionTextGenerator;
 
-    private $answerSummaryProvider;
+    private AnswerSummaryProviderInterface&m\MockInterface $answerSummaryProvider;
 
-    private $baseFormControlStrategy;
+    private BaseFormControlStrategy $baseFormControlStrategy;
 
     #[\Override]
     public function setUp(): void

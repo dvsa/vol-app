@@ -17,9 +17,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class HighestAvailabilityRangeSelectorTest extends MockeryTestCase
 {
-    private $highestAvailabilityRangeSelector;
+    private HighestAvailabilityRangeSelector $highestAvailabilityRangeSelector;
 
-    private $result;
+    private Result $result;
 
     #[\Override]
     public function setUp(): void

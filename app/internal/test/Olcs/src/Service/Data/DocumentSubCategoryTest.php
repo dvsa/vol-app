@@ -15,8 +15,7 @@ final class DocumentSubCategoryTest extends AbstractListDataServiceTestCase
 {
     public const int CAT_ID = 8001;
 
-    /** @var DocumentSubCategory */
-    private $sut;
+    private DocumentSubCategory $sut;
 
     protected function setUp(): void
     {

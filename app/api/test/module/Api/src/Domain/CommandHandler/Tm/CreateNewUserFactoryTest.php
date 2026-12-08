@@ -26,10 +26,7 @@ final class CreateNewUserFactoryTest extends MockeryTestCase
     use MocksServicesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var CreateNewUserFactory
-     */
-    private $sut;
+    private CreateNewUserFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

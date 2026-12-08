@@ -19,7 +19,7 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
  */
 final class ResultTest extends \PHPUnit\Framework\TestCase
 {
-    private $sut;
+    private Result $sut;
 
     public function setUp(): void
     {

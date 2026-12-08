@@ -11,10 +11,11 @@ use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use PDOStatement;
 use Doctrine\DBAL\Connection;
+use PDO;
 
 final class PrecheckTest extends AbstractCommandHandlerTestCase
 {
-    private $mockedConnection;
+    private PDO&m\MockInterface $mockedConnection;
 
     public function setUp(): void
     {

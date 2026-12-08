@@ -8,6 +8,8 @@ use Laminas\Form\Form;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\LicenceSafety;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Licence Safety Test
@@ -16,11 +18,11 @@ use Olcs\FormService\Form\Lva\LicenceSafety;
  */
 final class LicenceSafetyTest extends MockeryTestCase
 {
-    private $sut;
+    private LicenceSafety $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

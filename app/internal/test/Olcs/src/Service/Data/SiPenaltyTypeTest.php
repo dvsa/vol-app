@@ -14,8 +14,7 @@ use Common\Service\Cqrs\Response;
 
 final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var SiPenaltyType */
-    private $sut;
+    private SiPenaltyType $sut;
 
     protected function setUp(): void
     {

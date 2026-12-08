@@ -16,8 +16,7 @@ use Common\Service\Cqrs\Response;
  */
 final class FeeTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var FeeType */
-    private $sut;
+    private FeeType $sut;
 
     #[\Override]
     protected function setUp(): void

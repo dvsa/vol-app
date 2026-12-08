@@ -16,7 +16,7 @@ use Laminas\Validator\Translator\TranslatorInterface;
  */
 final class UploadEvidenceTest extends MockeryTestCase
 {
-    private $sut;
+    private UploadEvidence&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -35,16 +35,9 @@ final class UploadEvidenceTest extends MockeryTestCase
                     ->andReturn('translated')
                     ->once()
                     ->getMock()
-            )
-            ->shouldReceive('setMessage')
-            ->with('translated', UploadEvidence::UPLOAD_ADVERT)
-            ->once()
-            ->andReturnNull()
-            ->shouldReceive('error')
-            ->with(UploadEvidence::UPLOAD_ADVERT)
-            ->once()
-            ->andReturnNull()
-            ->getMock();
+            );
+        $this->sut->expects('setMessage')->with('translated', UploadEvidence::UPLOAD_ADVERT)->andReturnNull();
+        $this->sut->expects('error')->with(UploadEvidence::UPLOAD_ADVERT)->andReturnNull();
         $this->assertSame($expected, $this->sut->isValid($value, $context));
     }
 

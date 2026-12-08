@@ -13,15 +13,9 @@ use Dvsa\Olcs\Api\Entity\View\ViVhlView;
  */
 final class ViVhlViewTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var ViVhlView
-     */
-    private $entity;
+    private ViVhlView $entity;
 
-    /**
-     * @var array
-     */
-    private $testData;
+    private array $testData;
 
     public function setUp(): void
     {

@@ -13,8 +13,7 @@ use Laminas\Form\FormInterface;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Data\Mapper\Task::class)]
 final class TaskTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface | FlashMessengerHelperService */
-    private $mockFlashMsg;
+    private FlashMessengerHelperService&m\MockInterface $mockFlashMsg;
 
     #[\Override]
     public function setUp(): void

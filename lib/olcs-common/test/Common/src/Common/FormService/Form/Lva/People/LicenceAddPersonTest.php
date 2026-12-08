@@ -13,7 +13,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 
 final class LicenceAddPersonTest extends MockeryTestCase
 {
-    public $authService;
+    public AuthorizationService&m\MockInterface $authService;
     public const string TEST_ORGANISATION_TYPE = 'AOEOaedrTUIDAoeua';
 
     public function testGetForm(): void

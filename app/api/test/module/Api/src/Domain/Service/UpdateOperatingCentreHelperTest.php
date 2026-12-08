@@ -29,10 +29,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
     protected const int A_LGV = 1;
     protected const string LGVS_NOT_SUPPORTED_FOR_PSVS_ERROR_CODE = 'ERR_OC_P_1';
 
-    /**
-     * @var UpdateOperatingCentreHelper|null
-     */
-    private $sut;
+    private UpdateOperatingCentreHelper $sut;
 
     public function testAddMessages(): void
     {

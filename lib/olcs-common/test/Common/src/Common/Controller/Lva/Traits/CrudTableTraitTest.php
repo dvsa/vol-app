@@ -12,6 +12,7 @@ use Laminas\View\Model\ViewModel;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\Http\Request;
+use CommonTest\Common\Controller\Lva\Traits\Stubs\CrudTableTraitStub;
 
 /**
  * CRUD Table Trait Test
@@ -19,10 +20,9 @@ use Laminas\Http\Request;
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Common\Controller\Lva\Traits\CrudTableTrait::class)]
 final class CrudTableTraitTest extends MockeryTestCase
 {
-    public $mockFlashMessengerHelper;
-    public $mockFormHelper;
-    /** @var  Stubs\CrudTableTraitStub|m\MockInterface */
-    private $sut;
+    public FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
+    public FormHelperService&m\MockInterface $mockFormHelper;
+    private CrudTableTraitStub&m\MockInterface $sut;
 
     private Response|m\MockInterface $response;
 

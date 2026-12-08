@@ -8,12 +8,14 @@ use Dvsa\Olcs\Api\Service\Notify\NotifyMessageRecorder;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Psr\Container\ContainerInterface;
+use Doctrine\DBAL\Connection;
+use Doctrine\ORM\EntityManagerInterface;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(NotifyMessageRecorder::class)]
 final class NotifyMessageRecorderTest extends MockeryTestCase
 {
-    private $conn;
-    private $em;
+    private Connection&m\MockInterface $conn;
+    private EntityManagerInterface&m\MockInterface $em;
     private NotifyMessageRecorder $sut;
 
     protected function setUp(): void

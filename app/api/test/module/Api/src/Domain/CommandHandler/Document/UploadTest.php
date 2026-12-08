@@ -30,8 +30,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
     /** @var Upload */
     protected $sut;
 
-    /** @var  m\MockInterface */
-    private $mockUploader;
+    private ContentStoreFileUploader&m\MockInterface $mockUploader;
 
     public function setUp(): void
     {

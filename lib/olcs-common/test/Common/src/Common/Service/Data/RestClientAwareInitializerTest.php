@@ -16,7 +16,7 @@ use stdClass;
 
 final class RestClientAwareInitializerTest extends MockeryTestCase
 {
-    private $sut;
+    private RestClientAwareInitializer $sut;
 
     #[\Override]
     protected function setUp(): void

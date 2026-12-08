@@ -10,8 +10,7 @@ use org\bovigo\vfs\vfsStream;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\File\File::class)]
 final class FileTest extends \PHPUnit\Framework\TestCase
 {
-    /** @var  File */
-    private $sut;
+    private File $sut;
 
     public function setUp(): void
     {

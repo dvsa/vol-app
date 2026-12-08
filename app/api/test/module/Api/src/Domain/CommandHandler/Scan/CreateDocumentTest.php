@@ -24,7 +24,7 @@ use Mockery as m;
  */
 final class CreateDocumentTest extends AbstractCommandHandlerTestCase
 {
-    private $validPdf = '%PDF-1.2';
+    private string $validPdf = '%PDF-1.2';
 
     public function setUp(): void
     {

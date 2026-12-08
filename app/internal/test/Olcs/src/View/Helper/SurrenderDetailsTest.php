@@ -10,10 +10,7 @@ use Olcs\View\Helper\SurrenderDetails;
 
 final class SurrenderDetailsTest extends MockeryTestCase
 {
-    /**
-     * @var SurrenderDetails
-     */
-    private $sut;
+    private SurrenderDetails $sut;
 
     public function setUp(): void
     {

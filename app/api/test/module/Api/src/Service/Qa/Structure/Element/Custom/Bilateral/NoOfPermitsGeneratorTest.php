@@ -23,15 +23,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NoOfPermitsGeneratorTest extends MockeryTestCase
 {
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $elementGeneratorContext;
+    private ElementGeneratorContext&m\MockInterface $elementGeneratorContext;
 
-    private $noOfPermits;
+    private NoOfPermits&m\MockInterface $noOfPermits;
 
-    private $noOfPermitsTextFactory;
+    private NoOfPermitsTextFactory&m\MockInterface $noOfPermitsTextFactory;
 
-    private $noOfPermitsGenerator;
+    private NoOfPermitsGenerator $noOfPermitsGenerator;
 
     #[\Override]
     public function setUp(): void

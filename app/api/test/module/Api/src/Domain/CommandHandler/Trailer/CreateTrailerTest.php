@@ -27,7 +27,7 @@ use Dvsa\Olcs\Transfer\Command\Trailer\CreateTrailer as Cmd;
  */
 final class CreateTrailerTest extends AbstractCommandHandlerTestCase
 {
-    private $licence;
+    private Licence&m\MockInterface $licence;
 
     public function setUp(): void
     {

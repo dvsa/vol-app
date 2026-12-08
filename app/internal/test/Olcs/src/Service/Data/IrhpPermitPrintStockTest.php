@@ -18,8 +18,7 @@ use Mockery as m;
  */
 final class IrhpPermitPrintStockTest extends AbstractDataServiceTestCase
 {
-    /** @var IrhpPermitPrintStock */
-    private $sut;
+    private IrhpPermitPrintStock $sut;
 
     protected function setUp(): void
     {

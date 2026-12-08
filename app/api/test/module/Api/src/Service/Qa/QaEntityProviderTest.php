@@ -20,15 +20,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class QaEntityProviderTest extends MockeryTestCase
 {
-    private $irhpApplicationId = 17;
+    private int $irhpApplicationId = 17;
 
-    private $irhpPermitApplicationId = 50;
+    private int $irhpPermitApplicationId = 50;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $qaEntityProvider;
+    private QaEntityProvider $qaEntityProvider;
 
     #[\Override]
     public function setUp(): void

@@ -23,7 +23,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class PsvOperatingCentreReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private PsvOperatingCentreReviewService $sut;
 
     #[\Override]
     public function setUp(): void

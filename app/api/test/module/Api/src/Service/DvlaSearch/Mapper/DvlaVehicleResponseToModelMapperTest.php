@@ -10,10 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 final class DvlaVehicleResponseToModelMapperTest extends TestCase
 {
-    /**
-     * @var DvlaVehicleResponseToModelMapper
-     */
-    private $sut;
+    private DvlaVehicleResponseToModelMapper $sut;
 
     public function setup(): void
     {

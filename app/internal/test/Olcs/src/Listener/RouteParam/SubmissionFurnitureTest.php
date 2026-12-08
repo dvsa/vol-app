@@ -21,10 +21,7 @@ use Laminas\View\Helper\Placeholder;
 
 final class SubmissionFurnitureTest extends MockeryTestCase
 {
-    /**
-     * @var SubmissionsFurniture
-     */
-    private $sut;
+    private SubmissionsFurniture $sut;
 
     #[\Override]
     public function setUp(): void

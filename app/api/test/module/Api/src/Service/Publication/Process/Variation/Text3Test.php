@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Publication\Process\Variation\Text3;
 
 /**
  * Text3Test
@@ -18,10 +19,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class Text3Test extends MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Api\Service\Publication\Process\Variation\Text3
-     */
-    private $sut;
+    private Text3 $sut;
 
     public function setUp(): void
     {

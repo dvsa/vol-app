@@ -24,10 +24,7 @@ final class PublishValidationServiceTest extends \Mockery\Adapter\Phpunit\Mocker
      */
     private $sut;
 
-    /**
-     * @var \Mockery\MockInterface
-     */
-    private $feesHelperService;
+    private FeesHelperService&m\MockInterface $feesHelperService;
 
     #[\Override]
     public function setUp(): void

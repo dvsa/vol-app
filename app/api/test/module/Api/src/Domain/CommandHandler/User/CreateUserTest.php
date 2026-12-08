@@ -30,7 +30,6 @@ use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\User\CreateUser as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\CreateUser as Sut;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
@@ -40,10 +39,7 @@ use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
  */
 final class CreateUserTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
-     */
-    private $mockedAdapter;
+    private CognitoAdapter&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {

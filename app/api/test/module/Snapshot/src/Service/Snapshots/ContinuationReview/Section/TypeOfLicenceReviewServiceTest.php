@@ -18,8 +18,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
  */
 final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
 {
-    /** @var  TypeOfLicence review service */
-    private $sut;
+    private TypeOfLicenceReviewService $sut;
 
     #[\Override]
     public function setUp(): void

@@ -29,15 +29,15 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
         'requiredPermitsKey2' => 'requiredPermitsValue2'
     ];
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContextFactory;
+    private QaContextFactory&m\MockInterface $qaContextFactory;
 
-    private $questionHandlerDelegator;
+    private QuestionHandlerDelegator $questionHandlerDelegator;
 
-    private $handler2;
+    private QuestionHandlerInterface&m\MockInterface $handler2;
 
     #[\Override]
     public function setUp(): void

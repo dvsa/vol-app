@@ -21,13 +21,11 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
     private const string EN_TEMPLATE_ID = '11111111-2222-3333-4444-555555555555';
     private const string CY_TEMPLATE_ID = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
 
-    /** @var NotifyClient&\Mockery\MockInterface */
-    private $notifyClient;
+    private NotifyClient&m\MockInterface $notifyClient;
 
     private GovUkNotifyTransport $sut;
 
-    /** @var NotifyMessageRecorderInterface&\Mockery\MockInterface */
-    private $recorder;
+    private NotifyMessageRecorderInterface&m\MockInterface $recorder;
 
     #[\Override]
     public function setUp(): void

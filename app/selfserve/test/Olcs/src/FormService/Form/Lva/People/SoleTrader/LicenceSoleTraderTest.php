@@ -19,15 +19,16 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\People\SoleTrader\LicenceSoleTrader as Sut;
 use Laminas\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Service\Helper\FormHelperService;
 
 final class LicenceSoleTraderTest extends MockeryTestCase
 {
-    private $sut;
+    private Sut $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    private $mockLicenceService;
-    private $peopleLvaService;
+    private Form&m\MockInterface $mockLicenceService;
+    private PeopleLvaService&m\MockInterface $peopleLvaService;
 
     #[\Override]
     public function setUp(): void

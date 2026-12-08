@@ -17,7 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class GenericAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $genericAnswerSummaryProvider;
+    private GenericAnswerSummaryProvider $genericAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void

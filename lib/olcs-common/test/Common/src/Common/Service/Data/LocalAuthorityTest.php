@@ -16,8 +16,7 @@ use Common\Service\Cqrs\Response;
  */
 final class LocalAuthorityTest extends AbstractDataServiceTestCase
 {
-    /** @var LocalAuthority */
-    private $sut;
+    private LocalAuthority $sut;
 
     #[\Override]
     protected function setUp(): void

@@ -30,9 +30,9 @@ use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
  */
 final class Schedule41Test extends AbstractCommandHandlerTestCase
 {
-    private $application;
-    private $licence;
-    private $loc;
+    private ApplicationEntity&m\MockInterface $application;
+    private LicenceEntity&m\MockInterface $licence;
+    private LicenceOperatingCentreEntity&m\MockInterface $loc;
 
     public function setUp(): void
     {

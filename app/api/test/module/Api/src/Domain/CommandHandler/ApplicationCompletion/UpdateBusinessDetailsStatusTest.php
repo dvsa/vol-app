@@ -26,10 +26,7 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class UpdateBusinessDetailsStatusTest extends AbstractUpdateStatusTestCase
 {
-    /**
-     * @var Organisation
-     */
-    private $organisation;
+    private Organisation&m\MockInterface $organisation;
 
     protected $section = 'BusinessDetails';
 

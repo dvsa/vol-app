@@ -22,8 +22,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
  */
 final class UserWithNameTest extends AbstractDataServiceTestCase
 {
-    /** @var UserWithName */
-    private $sut;
+    private UserWithName $sut;
 
     protected function setUp(): void
     {

@@ -17,9 +17,9 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
  */
 final class UpdateLicenceTypeTest extends MockeryTestCase
 {
-    private $sut;
+    private UpdateLicenceType $sut;
 
-    private $auth;
+    private AuthorizationService&m\MockInterface $auth;
 
     #[\Override]
     public function setUp(): void

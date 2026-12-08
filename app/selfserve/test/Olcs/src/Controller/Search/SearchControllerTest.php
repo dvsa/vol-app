@@ -21,11 +21,9 @@ use Laminas\Mvc\Controller\Plugin\Redirect;
  */
 final class SearchControllerTest extends TestCase
 {
-    /** @var Sut */
-    private $sut;
+    private Sut&m\MockInterface $sut;
 
-    /** @var m\MockInterface */
-    private $authService;
+    private AuthorizationService&m\MockInterface $authService;
 
     #[\Override]
     public function setUp(): void

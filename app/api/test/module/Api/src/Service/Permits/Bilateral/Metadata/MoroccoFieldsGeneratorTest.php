@@ -20,9 +20,9 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
 {
     public const string PERIOD_NAME_KEY = 'period.name.key';
 
-    private $irhpPermitStock;
+    private IrhpPermitStock&m\MockInterface $irhpPermitStock;
 
-    private $moroccoFieldsGenerator;
+    private MoroccoFieldsGenerator $moroccoFieldsGenerator;
 
     #[\Override]
     public function setUp(): void

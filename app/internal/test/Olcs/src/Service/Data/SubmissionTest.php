@@ -12,11 +12,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 final class SubmissionTest extends TestCase
 {
-    /** @var Submission */
-    private $sut;
+    private Submission $sut;
 
-    /** @var  m\MockInterface */
-    private $refDataService;
+    private RefData&m\MockInterface $refDataService;
 
     #[\Override]
     protected function setUp(): void

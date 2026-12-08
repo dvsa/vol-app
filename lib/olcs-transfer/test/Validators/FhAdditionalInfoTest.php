@@ -10,8 +10,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Validators\FhAdditionalInfo::class)]
 final class FhAdditionalInfoTest extends MockeryTestCase
 {
-    /** @var FhAdditionalInfo */
-    private $sut;
+    private FhAdditionalInfo $sut;
 
     #[\Override]
     public function setUp(): void

@@ -11,6 +11,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\Bootstrap;
 use Olcs\FormService\Form\Lva\ApplicationBusinessDetails;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Application Business Details Form Test
@@ -21,11 +23,11 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    private $sut;
+    private ApplicationBusinessDetails $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void

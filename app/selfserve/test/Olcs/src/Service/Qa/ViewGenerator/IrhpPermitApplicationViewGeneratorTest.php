@@ -16,7 +16,7 @@ use Laminas\Router\Http\RouteMatch;
 
 final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
 {
-    private $irhpPermitApplicationViewGenerator;
+    private IrhpPermitApplicationViewGenerator $irhpPermitApplicationViewGenerator;
 
     #[\Override]
     public function setUp(): void

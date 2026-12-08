@@ -21,21 +21,21 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
  */
 final class CountryGeneratorTest extends MockeryTestCase
 {
-    private $countryId;
+    private int $countryId;
 
-    private $countryName;
+    private string $countryName;
 
-    private $hasCountryId;
+    private string $hasCountryId;
 
-    private $periodArray;
+    private array $periodArray;
 
-    private $country;
+    private Country&m\MockInterface $country;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $periodArrayGenerator;
+    private PeriodArrayGenerator&m\MockInterface $periodArrayGenerator;
 
-    private $countryGenerator;
+    private CountryGenerator $countryGenerator;
 
     #[\Override]
     public function setUp(): void

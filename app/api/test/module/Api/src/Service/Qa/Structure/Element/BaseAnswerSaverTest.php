@@ -20,15 +20,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class BaseAnswerSaverTest extends MockeryTestCase
 {
-    private $qaElementValue = 'qaElementValue';
+    private string $qaElementValue = 'qaElementValue';
 
-    private $postData;
+    private array $postData;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $baseAnswerSaver;
+    private BaseAnswerSaver $baseAnswerSaver;
 
     #[\Override]
     public function setUp(): void

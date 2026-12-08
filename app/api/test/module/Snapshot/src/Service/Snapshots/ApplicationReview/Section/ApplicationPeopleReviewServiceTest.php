@@ -24,10 +24,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationPeopleReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private ApplicationPeopleReviewService $sut;
 
-    /** @var PeopleReviewService */
-    private $mockPeopleReview;
+    private PeopleReviewService&m\MockInterface $mockPeopleReview;
 
     #[\Override]
     public function setUp(): void

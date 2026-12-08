@@ -17,8 +17,7 @@ use Mockery as m;
  */
 final class IrhpPermitPrintCountryTest extends AbstractDataServiceTestCase
 {
-    /** @var IrhpPermitPrintCountry */
-    private $sut;
+    private IrhpPermitPrintCountry $sut;
 
     protected function setUp(): void
     {

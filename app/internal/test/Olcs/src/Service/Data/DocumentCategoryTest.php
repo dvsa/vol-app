@@ -12,8 +12,7 @@ use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\DocumentCategory::class)]
 final class DocumentCategoryTest extends AbstractListDataServiceTestCase
 {
-    /** @var DocumentCategory */
-    private $sut;
+    private DocumentCategory $sut;
 
     protected function setUp(): void
     {

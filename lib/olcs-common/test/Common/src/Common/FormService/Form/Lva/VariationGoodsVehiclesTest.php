@@ -10,6 +10,8 @@ use Common\FormService\Form\Lva\VariationGoodsVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\FieldsetInterface;
 use Common\FormService\Form\Lva\LicenceVariationVehicles;
+use Common\Service\Helper\FormHelperService;
+use Common\FormService\FormServiceManager;
 
 /**
  * Variation Goods Vehicles Test
@@ -18,11 +20,11 @@ use Common\FormService\Form\Lva\LicenceVariationVehicles;
  */
 final class VariationGoodsVehiclesTest extends MockeryTestCase
 {
-    private $sut;
+    private VariationGoodsVehicles $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    private $formService;
+    private FormServiceManager&m\MockInterface $formService;
 
     #[\Override]
     protected function setUp(): void

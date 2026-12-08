@@ -22,26 +22,26 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class CandidatePermitsCreatorTest extends MockeryTestCase
 {
-    private $requiredEuro5 = 2;
-    private $requiredEuro6 = 3;
+    private int $requiredEuro5 = 2;
+    private int $requiredEuro6 = 3;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $euro5EmissionsCategoryRefData;
-    private $euro6EmissionsCategoryRefData;
+    private RefData&m\MockInterface $euro5EmissionsCategoryRefData;
+    private RefData&m\MockInterface $euro6EmissionsCategoryRefData;
 
-    private $euro5CandidatePermit1;
-    private $euro5CandidatePermit2;
+    private IrhpCandidatePermit&m\MockInterface $euro5CandidatePermit1;
+    private IrhpCandidatePermit&m\MockInterface $euro5CandidatePermit2;
 
-    private $euro6CandidatePermit1;
-    private $euro6CandidatePermit2;
-    private $euro6CandidatePermit3;
+    private IrhpCandidatePermit&m\MockInterface $euro6CandidatePermit1;
+    private IrhpCandidatePermit&m\MockInterface $euro6CandidatePermit2;
+    private IrhpCandidatePermit&m\MockInterface $euro6CandidatePermit3;
 
-    private $irhpCandidatePermitRepo;
+    private IrhpCandidatePermitRepository&m\MockInterface $irhpCandidatePermitRepo;
 
-    private $systemParameterRepo;
+    private SystemParameterRepository&m\MockInterface $systemParameterRepo;
 
-    private $irhpCandidatePermitFactory;
+    private IrhpCandidatePermitFactory&m\MockInterface $irhpCandidatePermitFactory;
 
     #[\Override]
     public function setUp(): void

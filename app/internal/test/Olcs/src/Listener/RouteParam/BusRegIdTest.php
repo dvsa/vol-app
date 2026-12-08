@@ -17,10 +17,7 @@ use Mockery as m;
 
 final class BusRegIdTest extends MockeryTestCase
 {
-    /**
-     * @var BusRegId
-     */
-    private $sut;
+    private BusRegId $sut;
 
     public function setUp(): void
     {

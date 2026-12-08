@@ -29,9 +29,9 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTestCase
 {
-    private $irhpApplicationId;
+    private int $irhpApplicationId;
 
-    private $command;
+    private Cmd&m\MockInterface $command;
 
     public function setUp(): void
     {

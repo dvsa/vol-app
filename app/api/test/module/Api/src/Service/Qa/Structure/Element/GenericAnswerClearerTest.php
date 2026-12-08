@@ -20,13 +20,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class GenericAnswerClearerTest extends MockeryTestCase
 {
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerProvider;
+    private GenericAnswerProvider&m\MockInterface $genericAnswerProvider;
 
-    private $answerRepo;
+    private AnswerRepository&m\MockInterface $answerRepo;
 
-    private $genericAnswerClearer;
+    private GenericAnswerClearer $genericAnswerClearer;
 
     #[\Override]
     public function setUp(): void

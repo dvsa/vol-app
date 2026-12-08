@@ -45,10 +45,7 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /**
-     * @var Entity
-     */
-    private $sut;
+    private Entity $sut;
 
     public function setUp(): void
     {

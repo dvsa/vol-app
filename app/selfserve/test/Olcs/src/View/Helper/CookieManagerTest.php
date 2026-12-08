@@ -10,10 +10,7 @@ use Olcs\View\Helper\CookieManager;
 
 final class CookieManagerTest extends MockeryTestCase
 {
-    /**
-     * @var CookieManager
-     */
-    private $sut;
+    private CookieManager $sut;
 
     #[\Override]
     public function setUp(): void

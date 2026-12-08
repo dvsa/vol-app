@@ -13,14 +13,14 @@ use Dvsa\Olcs\Cli\Service\Queue\Consumer\CpidOrganisationExport;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Domain\Repository\Organisation;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Cli\Service\Queue\Consumer\CpidOrganisationExport::class)]
 final class CpidOrganisationExportTest extends AbstractConsumerTestCase
 {
     private $queueEntity = null;
 
-    /** @var Repository\Organisation */
-    private $organisationRepo;
+    private Organisation&m\MockInterface $organisationRepo;
 
     public function setUp(): void
     {

@@ -26,17 +26,17 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
 {
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $apggCandidatePermitFactory;
+    private ApggCandidatePermitFactory&m\MockInterface $apggCandidatePermitFactory;
 
-    private $irhpCandidatePermitRepo;
+    private IrhpCandidatePermitRepository&m\MockInterface $irhpCandidatePermitRepo;
 
-    private $emissionsStandardCriteriaFactory;
+    private EmissionsStandardCriteriaFactory&m\MockInterface $emissionsStandardCriteriaFactory;
 
-    private $apggEmissionsCatCandidatePermitsCreator;
+    private ApggEmissionsCatCandidatePermitsCreator $apggEmissionsCatCandidatePermitsCreator;
 
     #[\Override]
     public function setUp(): void

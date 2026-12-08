@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Service as ApiSrv;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Document\PrintLetter::class)]
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
@@ -29,10 +30,8 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
 
     /** @var  m\MockInterface */
     private $mockDocRepo;
-    /** @var  m\MockInterface | Entity\Doc\Document */
-    private $mockDocE;
-    /** @var  m\MockInterface */
-    private $mockPrintSrv;
+    private Document&m\MockInterface $mockDocE;
+    private \Dvsa\Olcs\Api\Service\Document\PrintLetter&m\MockInterface $mockPrintSrv;
     /** @var  m\MockInterface */
     private $mockLetterInstanceRepo;
     /** @var list<class-string> the commands a send set off, other than those a test expects by name */

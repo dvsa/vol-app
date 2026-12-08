@@ -33,7 +33,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 #[\PHPUnit\Framework\Attributes\Group('ebsrEmails')]
 final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
 {
-    private $template = ['ebsr-data-error-start', 'ebsr-data-error-list', 'ebsr-data-error-end'];
+    private array $template = ['ebsr-data-error-start', 'ebsr-data-error-list', 'ebsr-data-error-end'];
 
     /**
      * @var CommandInterface

@@ -30,11 +30,11 @@ use Olcs\Logging\Log\Logger;
  */
 final class QueueProcessorTest extends MockeryTestCase
 {
-    private $sut;
+    private QueueProcessor $sut;
 
-    private $mockQueryHandlerManager;
+    private QueryHandlerManager&m\MockInterface $mockQueryHandlerManager;
 
-    private $mockMsm;
+    private MessageConsumerManager&m\MockInterface $mockMsm;
 
     #[\Override]
     public function setUp(): void

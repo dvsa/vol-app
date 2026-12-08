@@ -14,6 +14,7 @@ use OlcsTest\Bootstrap;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Service\Cqrs\Response;
+use OlcsTest\Controller\Lva\Traits\Stubs\ExternalControllerTraitStub;
 
 /**
  * External Controller Trait Test
@@ -22,7 +23,7 @@ use Common\Service\Cqrs\Response;
  */
 final class ExternalControllerTraitTest extends MockeryTestCase
 {
-    private $sut;
+    private ExternalControllerTraitStub&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void

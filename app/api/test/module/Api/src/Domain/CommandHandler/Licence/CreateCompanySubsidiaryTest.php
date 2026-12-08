@@ -23,8 +23,7 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
 
     /** @var  CreateCompanySubsidiary|m\MockInterface */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
     public function setUp(): void
     {

@@ -19,9 +19,9 @@ use Laminas\Form\Fieldset;
 
 final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
 {
-    public $translationHelperService;
+    public TranslationHelperService&m\MockInterface $translationHelperService;
 
-    public $sut;
+    public AvailableBilateralStocks $sut;
 
     #[\Override]
     public function setUp(): void

@@ -10,10 +10,11 @@ use Dvsa\Olcs\Api\Domain\QueryHandler\DataRetention\Postcheck;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Doctrine\DBAL\Connection;
+use PDO;
 
 final class PostcheckTest extends QueryHandlerTestCase
 {
-    private $mockedConnection;
+    private PDO&m\MockInterface $mockedConnection;
 
     public function setUp(): void
     {

@@ -12,7 +12,6 @@ use Gedmo\Mapping\Event\AdapterInterface;
 use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
-use Laminas\ServiceManager\ServiceLocatorInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 
@@ -26,12 +25,9 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
      *
      * @var OlcsBlameableListener
      */
-    private $sut;
+    private OlcsBlameableListener $sut;
 
-    /**
-     * @var ServiceLocatorInterface
-     */
-    private $serviceLocator;
+    private ContainerInterface&m\MockInterface $serviceLocator;
 
     /**
      * Setup the sut

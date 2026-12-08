@@ -19,10 +19,7 @@ use PHPUnit\Framework\TestCase;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class LoginControllerFactoryTest extends TestCase
 {
-    /**
-     * @var LoginControllerFactory
-     */
-    private $sut;
+    private LoginControllerFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

@@ -14,11 +14,9 @@ use Mockery as m;
  */
 final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 {
-    /** @var ApplicationOperatingCentre */
-    private $sut;
+    private ApplicationOperatingCentre $sut;
 
-    /** @var ApplicationDataService */
-    private $applicationDataService;
+    private ApplicationDataService&m\MockInterface $applicationDataService;
 
     #[\Override]
     protected function setUp(): void

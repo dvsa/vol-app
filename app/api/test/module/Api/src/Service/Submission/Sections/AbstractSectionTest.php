@@ -12,17 +12,16 @@ use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Dvsa\OlcsTest\Api\Service\Submission\Sections\Stub\AbstractSectionStub;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
+use Laminas\View\Renderer\PhpRenderer;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Submission\Sections\AbstractSection::class)]
 final class AbstractSectionTest extends MockeryTestCase
 {
-    /** @var  AbstractSectionStub */
-    private $sut;
+    private AbstractSectionStub $sut;
 
-    /** @var  \Dvsa\Olcs\Api\Domain\QueryHandlerManager | m\MockInterface */
-    private $mockQueryHandler;
-    /** @var  \Laminas\View\Renderer\PhpRenderer | m\MockInterface */
-    private $mockViewRenderer;
+    private QueryHandlerManager&m\MockInterface $mockQueryHandler;
+    private PhpRenderer&m\MockInterface $mockViewRenderer;
 
     #[\Override]
     public function setUp(): void

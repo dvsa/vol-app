@@ -19,7 +19,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationTest extends MockeryTestCase
 {
-    private $sut;
+    private Variation $sut;
 
     #[\Override]
     public function setUp(): void

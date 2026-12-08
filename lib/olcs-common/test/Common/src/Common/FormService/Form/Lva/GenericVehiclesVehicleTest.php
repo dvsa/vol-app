@@ -7,6 +7,7 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\GenericVehiclesVehicle;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Generic Vehicles Vehicle Test
@@ -15,9 +16,9 @@ use Common\FormService\Form\Lva\GenericVehiclesVehicle;
  */
 final class GenericVehiclesVehicleTest extends MockeryTestCase
 {
-    private $sut;
+    private GenericVehiclesVehicle $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

@@ -20,7 +20,7 @@ use Olcs\FormService\Form\Lva\ApplicationGoodsVehiclesFilters;
  */
 final class ApplicationGoodsVehiclesFiltersTest extends \PHPUnit\Framework\TestCase
 {
-    private $sut;
+    private ApplicationGoodsVehiclesFilters $sut;
 
     public function setUp(): void
     {

@@ -24,13 +24,11 @@ use Olcs\Service\Helper\LicenceOverviewHelperService;
  */
 final class ApplicationOverviewHelperServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private ApplicationOverviewHelperService $sut;
 
-    /** @var LicenceOverviewHelperService */
-    private $licenceOverviewHelperService;
+    private LicenceOverviewHelperService&m\MockInterface $licenceOverviewHelperService;
 
-    /** @var UrlHelperService */
-    private $urlHelperService;
+    private UrlHelperService&m\MockInterface $urlHelperService;
 
     public function setUp(): void
     {

@@ -23,11 +23,11 @@ final class NoOfPermitsConditionalUpdaterTest extends MockeryTestCase
         IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED => null,
     ];
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $noOfPermitsUpdater;
+    private NoOfPermitsUpdater&m\MockInterface $noOfPermitsUpdater;
 
-    private $noOfPermitsConditionalUpdater;
+    private NoOfPermitsConditionalUpdater $noOfPermitsConditionalUpdater;
 
     #[\Override]
     public function setUp(): void

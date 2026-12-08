@@ -24,11 +24,9 @@ final class WebDavClientTest extends MockeryTestCase
     public const string BASE_URI = 'http://testing';
     public const string WORKSPACE = 'unit_Workspace';
 
-    /** @var  Client */
-    private $sut;
+    private Client $sut;
 
-    /** @var  m\MockInterface | FilesystemOperator */
-    private $mockFileSystem;
+    private FilesystemOperator&m\MockInterface $mockFileSystem;
 
     #[\Override]
     public function setUp(): void

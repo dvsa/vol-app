@@ -20,22 +20,20 @@ use Olcs\Listener\HeaderSearch;
 use Laminas\Mvc\MvcEvent;
 use Laminas\View\Helper\Placeholder;
 use LmcRbacMvc\Identity\IdentityProviderInterface;
+use Common\Service\Data\Search\Search;
+use Laminas\Form\FormElementManager;
+use Laminas\View\HelperPluginManager;
 
 final class HeaderSearchTest extends TestCase
 {
     private HeaderSearch $sut;
 
-    /** @var  m\MockInterface */
-    private $mockFormHlp;
-    private $mockSm;
-    /** @var  \Common\Service\Data\Search\Search | m\MockInterface  */
-    private $mockSearchSrv;
-    /** @var  \Laminas\Form\FormElementManager | m\MockInterface  */
-    private $mockFormElmMngr;
-    /** @var  \Laminas\View\HelperPluginManager | m\MockInterface  */
-    private $mockViewHlprMngr;
-    /** @var  IdentityProviderInterface | m\MockInterface  */
-    private $mockAuthService;
+    private FormHelperService&m\MockInterface $mockFormHlp;
+    private ContainerInterface&m\MockInterface $mockSm;
+    private Search&m\MockInterface $mockSearchSrv;
+    private FormElementManager&m\MockInterface $mockFormElmMngr;
+    private HelperPluginManager&m\MockInterface $mockViewHlprMngr;
+    private IdentityProviderInterface&m\MockInterface $mockAuthService;
 
     #[\Override]
     public function setUp(): void

@@ -23,8 +23,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
  */
 final class PrinterTest extends AbstractDataServiceTestCase
 {
-    /** @var Printer */
-    private $sut;
+    private Printer $sut;
 
     protected function setUp(): void
     {

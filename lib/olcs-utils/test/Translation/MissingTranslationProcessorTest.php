@@ -33,7 +33,7 @@ final class MissingTranslationProcessorTest extends TestCase
      *
      * @var \Closure
      */
-    private $getPlaceholder;
+    private \Closure $getPlaceholder;
 
     public function setUp(): void
     {

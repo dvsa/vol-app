@@ -21,15 +21,11 @@ use Common\Service\Cqrs\Response;
 
 final class TransportManagerMarkerTest extends MockeryTestCase
 {
-    /** @var  TransportManagerMarker */
-    private $sut;
-    /** @var  m\MockInterface */
-    private $mockQueryService;
-    /** @var  m\MockInterface */
-    private $mockAnnotationBuilderService;
+    private TransportManagerMarker $sut;
+    private m\MockInterface $mockQueryService;
+    private AnnotationBuilder&m\MockInterface $mockAnnotationBuilderService;
 
-    /** @var m\MockInterface|MarkerService  */
-    private $mockMarkerService;
+    private MarkerService&m\MockInterface $mockMarkerService;
 
     #[\Override]
     public function setUp(): void

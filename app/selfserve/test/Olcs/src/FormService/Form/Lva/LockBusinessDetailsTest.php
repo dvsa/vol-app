@@ -7,6 +7,7 @@ namespace OlcsTest\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\LockBusinessDetails;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Lock Business Details Form Test
@@ -15,9 +16,9 @@ use Olcs\FormService\Form\Lva\LockBusinessDetails;
  */
 final class LockBusinessDetailsTest extends MockeryTestCase
 {
-    private $sut;
+    private LockBusinessDetails $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void

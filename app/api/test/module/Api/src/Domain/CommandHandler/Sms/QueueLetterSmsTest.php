@@ -34,8 +34,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     private const string NUMBER = '+447700900123';
     private const int USER_ID = 42;
 
-    /** @var m\MockInterface */
-    private $gate;
+    private SmsGate&m\MockInterface $gate;
     /** @var m\MockInterface */
     private $docRepo;
     /** @var m\MockInterface */
@@ -43,8 +42,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     /** @var m\MockInterface */
     private $messageRepo;
     private \DateTimeImmutable $now;
-    /** @var m\MockInterface */
-    private $user;
+    private User&m\MockInterface $user;
 
     public function setUp(): void
     {

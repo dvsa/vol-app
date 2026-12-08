@@ -14,8 +14,7 @@ use Common\Service\Cqrs\Response;
 
 final class IrfoGvPermitTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var IrfoGvPermitType */
-    private $sut;
+    private IrfoGvPermitType $sut;
 
     protected function setUp(): void
     {

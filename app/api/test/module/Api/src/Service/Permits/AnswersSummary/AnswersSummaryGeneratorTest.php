@@ -20,17 +20,17 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
  */
 final class AnswersSummaryGeneratorTest extends MockeryTestCase
 {
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $answersSummary;
+    private AnswersSummary&m\MockInterface $answersSummary;
 
-    private $headerAnswersSummaryRowsAdder;
+    private AnswersSummaryRowsAdderInterface&m\MockInterface $headerAnswersSummaryRowsAdder;
 
-    private $defaultAnswersSummaryRowsAdder;
+    private AnswersSummaryRowsAdderInterface&m\MockInterface $defaultAnswersSummaryRowsAdder;
 
-    private $answersSummaryGenerator;
+    private AnswersSummaryGenerator $answersSummaryGenerator;
 
-    private $customRowsAdderForType2;
+    private AnswersSummaryRowsAdderInterface&m\MockInterface $customRowsAdderForType2;
 
     #[\Override]
     public function setUp(): void

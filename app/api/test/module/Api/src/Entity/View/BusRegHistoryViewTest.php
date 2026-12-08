@@ -13,12 +13,9 @@ use Dvsa\Olcs\Api\Entity\View\BusRegHistoryView;
  */
 final class BusRegHistoryViewTest extends \PHPUnit\Framework\TestCase
 {
-    private $entity;
+    private BusRegHistoryView $entity;
 
-    /**
-     * @var array
-     */
-    private $testData;
+    private array $testData;
 
     public function setUp(): void
     {

@@ -16,8 +16,7 @@ use Common\Service\Cqrs\Response;
  */
 final class SiCategoryTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var SiCategoryType */
-    private $sut;
+    private SiCategoryType $sut;
 
     #[\Override]
     protected function setUp(): void

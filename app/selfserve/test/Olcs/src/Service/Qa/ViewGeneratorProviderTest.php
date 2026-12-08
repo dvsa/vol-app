@@ -12,11 +12,11 @@ use RuntimeException;
 
 final class ViewGeneratorProviderTest extends MockeryTestCase
 {
-    private $irhpApplicationRouteName = 'permits/application/question';
+    private string $irhpApplicationRouteName = 'permits/application/question';
 
-    private $irhpApplicationViewGenerator;
+    private ViewGeneratorInterface&m\MockInterface $irhpApplicationViewGenerator;
 
-    private $viewGeneratorProvider;
+    private ViewGeneratorProvider $viewGeneratorProvider;
 
     #[\Override]
     public function setUp(): void

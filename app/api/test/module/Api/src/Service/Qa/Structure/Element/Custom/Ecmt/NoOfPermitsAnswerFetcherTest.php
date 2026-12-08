@@ -18,15 +18,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NoOfPermitsAnswerFetcherTest extends MockeryTestCase
 {
-    private $applicationStep;
+    private ApplicationStepEntity&m\MockInterface $applicationStep;
 
-    private $postData;
+    private array $postData;
 
-    private $elementName;
+    private string $elementName;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher&m\MockInterface $namedAnswerFetcher;
 
-    private $noOfPermitsAnswerFetcher;
+    private NoOfPermitsAnswerFetcher $noOfPermitsAnswerFetcher;
 
     #[\Override]
     public function setUp(): void

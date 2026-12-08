@@ -19,11 +19,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AbstractTransportManagerAdapterTest extends MockeryTestCase
 {
-    /** @var  \CommonTest\Common\Controller\Lva\Adapters\StubAbstractTransportManagerAdapter */
-    private $sut;
+    private StubAbstractTransportManagerAdapter $sut;
 
-    /** @var  ContainerInterface|\Mockery\MockInterface */
-    private $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     protected function setUp(): void

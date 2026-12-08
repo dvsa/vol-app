@@ -15,7 +15,7 @@ use Mockery as m;
 
 final class ReportingBulkReprintTest extends AbstractCommandHandlerTestCase
 {
-    public $mockFileUploader;
+    public ContentStoreFileUploader&m\MockInterface $mockFileUploader;
     public function setUp(): void
     {
         $this->sut = new ReportingBulkReprint();

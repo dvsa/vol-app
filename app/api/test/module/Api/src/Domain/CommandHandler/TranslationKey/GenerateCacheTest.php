@@ -21,7 +21,7 @@ use Laminas\I18n\Translator\Translator;
  */
 final class GenerateCacheTest extends AbstractCommandHandlerTestCase
 {
-    private $translator;
+    private Translator&m\MockInterface $translator;
 
     public function setUp(): void
     {

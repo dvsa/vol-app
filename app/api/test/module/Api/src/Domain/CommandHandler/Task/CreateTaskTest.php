@@ -38,15 +38,13 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
     /** @var  CreateTask */
     protected $sut;
 
-    private $mockLicence;
+    private Licence&m\MockInterface $mockLicence;
 
-    private $mockApplication;
+    private Application&m\MockInterface $mockApplication;
 
-    private $rules;
-    /** @var  array */
-    private $rulesForAlphaSplit;
-    /** @var  m\MockInterface | TaskAllocationRuleEntity */
-    private $ruleForAlphaSplit;
+    private array $rules;
+    private array $rulesForAlphaSplit;
+    private TaskAllocationRuleEntity&m\MockInterface $ruleForAlphaSplit;
 
     /**
      * Set up

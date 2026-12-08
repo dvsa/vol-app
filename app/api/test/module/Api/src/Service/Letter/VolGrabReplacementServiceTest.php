@@ -25,10 +25,10 @@ use Olcs\Logging\Log\Logger;
 final class VolGrabReplacementServiceTest extends MockeryTestCase
 {
     private VolGrabReplacementService $service;
-    private $mockBookmarkFactory;
-    private $mockQueryHandler;
-    private $mockDateService;
-    private $mockTranslator;
+    private BookmarkFactory&m\MockInterface $mockBookmarkFactory;
+    private QueryHandlerManager&m\MockInterface $mockQueryHandler;
+    private DateService&m\MockInterface $mockDateService;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

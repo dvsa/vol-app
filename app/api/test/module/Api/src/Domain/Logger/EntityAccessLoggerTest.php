@@ -44,10 +44,7 @@ final class EntityAccessLoggerTest extends MockeryTestCase
     protected const bool IS_NOT_VARIATION = false;
     protected const string ENTITY_NOT_ENABLED_FOR_LOGGING_EXCEPTION_MESSAGE = 'Cannot create audit read for entity, no DTO is defined';
 
-    /**
-     * @var EntityAccessLogger
-     */
-    private $sut;
+    private EntityAccessLogger $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function logAccessToEntityIsCallable(): void

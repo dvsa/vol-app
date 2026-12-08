@@ -26,11 +26,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TransportManagerMainReviewServiceTest extends MockeryTestCase
 {
-    /** @var  TransportManagerMainReviewService */
-    private $sut;
+    private TransportManagerMainReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void

@@ -16,7 +16,7 @@ use Mockery as m;
 
 final class BulkReprintTest extends AbstractCommandHandlerTestCase
 {
-    private $mockFileUploader;
+    private ContentStoreFileUploader&m\MockInterface $mockFileUploader;
 
     public function setUp(): void
     {

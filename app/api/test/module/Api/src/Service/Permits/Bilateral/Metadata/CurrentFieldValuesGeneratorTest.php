@@ -21,11 +21,11 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
 {
     public const string PERIOD_NAME_KEY = 'period.name.key';
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpPermitStock;
+    private IrhpPermitStock&m\MockInterface $irhpPermitStock;
 
-    private $currentFieldValuesGenerator;
+    private CurrentFieldValuesGenerator $currentFieldValuesGenerator;
 
     #[\Override]
     public function setUp(): void

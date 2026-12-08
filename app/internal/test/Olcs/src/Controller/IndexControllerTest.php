@@ -31,11 +31,11 @@ use Laminas\View\Model\JsonModel;
  */
 final class IndexControllerTest extends MockeryTestCase
 {
-    private $sut;
+    private IndexController&m\MockInterface $sut;
 
-    private $mockIrhpPermitPrintCountryDataService;
-    private $mockIrhpPermitPrintStockDataService;
-    private $mockIrhpPermitPrintRangeTypeDataService;
+    private IrhpPermitPrintCountry&m\MockInterface $mockIrhpPermitPrintCountryDataService;
+    private IrhpPermitPrintStock&m\MockInterface $mockIrhpPermitPrintStockDataService;
+    private IrhpPermitPrintRangeType&m\MockInterface $mockIrhpPermitPrintRangeTypeDataService;
 
 
     #[\Override]

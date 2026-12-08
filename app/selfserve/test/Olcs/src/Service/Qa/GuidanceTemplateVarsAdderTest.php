@@ -12,17 +12,17 @@ use RuntimeException;
 
 final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
 {
-    private $translateableTextHandler;
+    private TranslateableTextHandler&m\MockInterface $translateableTextHandler;
 
-    private $sut;
+    private GuidanceTemplateVarsAdder $sut;
 
-    private $templateVars;
+    private array $templateVars;
 
-    private $guidanceTranslateableText;
+    private array $guidanceTranslateableText;
 
-    private $additionalGuidanceTranslateableText;
+    private array $additionalGuidanceTranslateableText;
 
-    private $questionText;
+    private array $questionText;
 
     #[\Override]
     public function setUp(): void

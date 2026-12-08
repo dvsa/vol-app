@@ -11,15 +11,14 @@ use Laminas\Form\FieldsetInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\Addresses;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\FormService\Form\Lva\Addresses::class)]
 final class AddressesTest extends MockeryTestCase
 {
-    /** @var  Addresses */
-    private $sut;
+    private Addresses $sut;
 
-    /** @var  m\MockInterface */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

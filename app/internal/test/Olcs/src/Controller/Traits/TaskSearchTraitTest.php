@@ -11,6 +11,7 @@ use Mockery as m;
 use Olcs\Service\Data\SubCategory as SubCategoryDS;
 use Laminas\Form\Element\Select;
 use Laminas\Mvc\Controller\Plugin\Redirect;
+use OlcsTest\Controller\Traits\Stub\StubTaskSearchTrait;
 
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Olcs\Controller\Traits\TaskSearchTrait::class)]
 final class TaskSearchTraitTest extends MockeryTestCase
@@ -18,10 +19,9 @@ final class TaskSearchTraitTest extends MockeryTestCase
     public const int ID = 99999;
     public const int TEAM_ID = 8888;
 
-    /** @var \OlcsTest\Controller\Traits\Stub\StubTaskSearchTrait */
-    private $sut;
-    private $mockFormHelper;
-    private $mockSubCategoryDataService;
+    private StubTaskSearchTrait&m\MockInterface $sut;
+    private FormHelperService&m\MockInterface $mockFormHelper;
+    private SubCategoryDS&m\MockInterface $mockSubCategoryDataService;
 
     #[\Override]
     public function setUp(): void

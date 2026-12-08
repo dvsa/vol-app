@@ -17,11 +17,9 @@ use Mockery as m;
  */
 final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var IrhpPermitPrintRangeType */
-    private $sut;
+    private IrhpPermitPrintRangeType $sut;
 
-    /** @var Response */
-    private $response;
+    private Response&m\MockInterface $response;
 
     protected function setUp(): void
     {

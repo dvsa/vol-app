@@ -89,10 +89,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         'roles' => [],
     ];
 
-    /**
-     * @var JWTIdentityProvider
-     */
-    private $sut;
+    private JWTIdentityProvider $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function validateTokenShouldReturnFalseWhenAnonymous(): void

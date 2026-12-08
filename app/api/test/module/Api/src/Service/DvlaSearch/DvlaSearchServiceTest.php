@@ -22,25 +22,13 @@ use Psr\Log\LoggerInterface;
 
 final class DvlaSearchServiceTest extends MockeryTestCase
 {
-    /**
-     * @var DvlaSearchService
-     */
-    private $sut;
+    private DvlaSearchService $sut;
 
-    /**
-     * @var MockHandler
-     */
-    private $mockHandler;
+    private MockHandler $mockHandler;
 
-    /**
-     * @var LoggerInterface
-     */
-    private $logger;
+    private LoggerInterface&m\MockInterface $logger;
 
-    /**
-     * @var GuzzleHttpClient
-     */
-    private $httpClient;
+    private GuzzleHttpClient $httpClient;
 
     public function setUp(): void
     {

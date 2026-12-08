@@ -36,18 +36,18 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
     protected $permitApplicationRepo = 'IrhpApplication';
     protected $applicationEntityClass = IrhpApplication::class;
 
-    private $previousLocale = 'aa_DJ';
-    private $periodNameKey = 'period.name.translation.key';
-    private $periodName = 'Permits for journeys in January and Feburary 2020';
+    private string $previousLocale = 'aa_DJ';
+    private string $periodNameKey = 'period.name.translation.key';
+    private string $periodName = 'Permits for journeys in January and Feburary 2020';
 
-    private $euro5PermitsGranted = 3;
-    private $euro6PermitsGranted = 8;
+    private int $euro5PermitsGranted = 3;
+    private int $euro6PermitsGranted = 8;
 
-    private $issueFeeAmount = '10.00';
-    private $issueFeeAmountFormatted = '10';
-    private $issueFeeTotal = '110.00';
-    private $issueFeeTotalFormatted = '110';
-    private $irhpPermitApplication;
+    private string $issueFeeAmount = '10.00';
+    private string $issueFeeAmountFormatted = '10';
+    private string $issueFeeTotal = '110.00';
+    private string $issueFeeTotalFormatted = '110';
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
     public function setUp(): void
     {

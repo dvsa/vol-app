@@ -21,7 +21,7 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 
 final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
 {
-    public $translationLoader;
+    public TranslationLoader&m\MockInterface $translationLoader;
     public function setUp(): void
     {
         $this->sut = new SendForgotPassword();

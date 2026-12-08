@@ -18,15 +18,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ConditionalFeeUpdaterTest extends MockeryTestCase
 {
-    private $feeUpdater;
+    private FeeUpdater&m\MockInterface $feeUpdater;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $oldTotal;
+    private int $oldTotal;
 
-    private $conditionalFeeUpdater;
+    private ConditionalFeeUpdater $conditionalFeeUpdater;
 
     #[\Override]
     public function setUp(): void

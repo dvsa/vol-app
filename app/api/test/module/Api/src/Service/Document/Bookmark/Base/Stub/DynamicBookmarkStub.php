@@ -8,7 +8,7 @@ use Dvsa\Olcs\Api\Service\Document\Bookmark\Base\DynamicBookmark;
 
 final class DynamicBookmarkStub extends DynamicBookmark
 {
-    protected $queryResult = 'foo';
+    protected string $queryResult = 'foo';
 
     protected $params = ['bar'];
 

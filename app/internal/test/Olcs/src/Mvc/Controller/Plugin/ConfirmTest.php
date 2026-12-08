@@ -21,8 +21,8 @@ use Laminas\Mvc\Controller\Plugin\Params;
 
 final class ConfirmTest extends TestCase
 {
-    private $sut;
-    private $configHelper;
+    private SubmissionController&m\MockInterface $sut;
+    private array $configHelper;
 
     #[\Override]
     public function setUp(): void

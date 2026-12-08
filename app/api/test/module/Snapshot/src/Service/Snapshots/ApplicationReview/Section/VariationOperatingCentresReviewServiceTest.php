@@ -29,19 +29,15 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private VariationOperatingCentresReviewService $sut;
 
-    /** @var PsvOperatingCentreReviewService */
-    private $psvOperatingCentreReviewService;
+    private PsvOperatingCentreReviewService&m\MockInterface $psvOperatingCentreReviewService;
 
-    /** @var VariationPsvOcTotalAuthReviewService */
-    private $variationPsvOcTotalAuthReviewService;
+    private VariationPsvOcTotalAuthReviewService&m\MockInterface $variationPsvOcTotalAuthReviewService;
 
-    /** @var GoodsOperatingCentreReviewService */
-    private $goodsOperatingCentreReviewService;
+    private GoodsOperatingCentreReviewService&m\MockInterface $goodsOperatingCentreReviewService;
 
-    /** @var VariationGoodsOcTotalAuthReviewService */
-    private $variationGoodsOcTotalAuthReviewService;
+    private VariationGoodsOcTotalAuthReviewService&m\MockInterface $variationGoodsOcTotalAuthReviewService;
 
     #[\Override]
     public function setUp(): void

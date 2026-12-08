@@ -13,15 +13,15 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Logging\Log\Logger;
 use Psr\Log\NullLogger;
+use Psr\Log\LoggerInterface;
 
 final class QueueTest extends MockeryTestCase
 {
-    private $sut;
+    private Queue $sut;
 
-    private $queue;
+    private SqsClient&m\MockInterface $queue;
 
-    /** @var  m\MockInterface|\Psr\Log\LoggerInterface */
-    private $logger;
+    private LoggerInterface&m\MockInterface $logger;
 
     public function setUp(): void
     {

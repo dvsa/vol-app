@@ -26,10 +26,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     use MocksRepositoriesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var UpdateUserSelfserveFactory
-     */
-    private $sut;
+    private UpdateUserSelfserveFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

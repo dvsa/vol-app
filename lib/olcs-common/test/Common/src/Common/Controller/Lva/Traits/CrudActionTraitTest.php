@@ -7,6 +7,7 @@ namespace CommonTest\Common\Controller\Lva\Traits;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use CommonTest\Common\Controller\Lva\Traits\Stubs\CrudActionTraitStub;
 
 /**
  * @author Rob Caiger <rob@clocal.co.uk>
@@ -14,11 +15,10 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Common\Controller\Lva\Traits\CrudActionTrait::class)]
 final class CrudActionTraitTest extends MockeryTestCase
 {
-    public $mockFlashMessengerHelper;
+    public FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
     public const int ID = 9999;
 
-    /** @var Stubs\CrudActionTraitStub | m\MockInterface */
-    private $sut;
+    private CrudActionTraitStub&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void

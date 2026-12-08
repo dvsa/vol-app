@@ -21,13 +21,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class ElementGeneratorContextTest extends MockeryTestCase
 {
-    private $validatorList;
+    private ValidatorList&m\MockInterface $validatorList;
 
-    private $applicationStepEntity;
+    private ApplicationStepEntity&m\MockInterface $applicationStepEntity;
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
     #[\Override]
     public function setUp(): void

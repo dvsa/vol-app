@@ -30,7 +30,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ProcessInsolvencyTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    private $config = [
+    private array $config = [
         'message_queue' => [
             'ProcessInsolvency_URL' => 'process_insolvency_queue_url'
         ]

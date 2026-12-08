@@ -30,9 +30,9 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     private const string TEMPLATE_ID = 'tmpl-uuid';
     private const string REFERENCE = 'dev-sms-555';
 
-    private $gate;
-    private $transport;
-    private $twig;
+    private SmsGate&m\MockInterface $gate;
+    private SmsTransportInterface&m\MockInterface $transport;
+    private TwigRenderer&m\MockInterface $twig;
     private $messageRepo;
     private \DateTimeImmutable $now;
     private SmsConfig $config;

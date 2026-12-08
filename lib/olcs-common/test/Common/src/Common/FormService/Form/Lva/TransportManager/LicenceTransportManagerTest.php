@@ -10,6 +10,7 @@ use Common\FormService\Form\Lva\TransportManager\LicenceTransportManager as Sut;
 use Laminas\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\FieldsetInterface;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Licence TransportManager Test
@@ -18,9 +19,9 @@ use Laminas\Form\FieldsetInterface;
  */
 final class LicenceTransportManagerTest extends MockeryTestCase
 {
-    private $sut;
+    private Sut $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void

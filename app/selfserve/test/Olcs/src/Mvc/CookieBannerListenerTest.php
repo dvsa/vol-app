@@ -28,13 +28,12 @@ use Laminas\View\Helper\Placeholder\Container\AbstractContainer;
 
 final class CookieBannerListenerTest extends MockeryTestCase
 {
-    private $acceptAllSetCookieGenerator;
-    private $bannerVisibilityProvider;
-    private $placeholder;
-    private $urlHelper;
+    private AcceptAllSetCookieGenerator&m\MockInterface $acceptAllSetCookieGenerator;
+    private BannerVisibilityProvider&m\MockInterface $bannerVisibilityProvider;
+    private Placeholder&m\MockInterface $placeholder;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
-    /** @var CookieBannerListener */
-    private $sut;
+    private CookieBannerListener $sut;
 
     #[\Override]
     public function setUp(): void

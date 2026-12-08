@@ -36,10 +36,7 @@ use Dvsa\Olcs\Api\Entity\User\Team;
  */
 final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
-     */
-    private $mockedAdapter;
+    private ValidatableAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {

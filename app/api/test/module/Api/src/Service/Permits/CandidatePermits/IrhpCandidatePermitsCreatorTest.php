@@ -20,13 +20,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class IrhpCandidatePermitsCreatorTest extends MockeryTestCase
 {
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $scoringCandidatePermitsCreator;
+    private ScoringCandidatePermitsCreator&m\MockInterface $scoringCandidatePermitsCreator;
 
-    private $apggCandidatePermitsCreator;
+    private ApggCandidatePermitsCreator&m\MockInterface $apggCandidatePermitsCreator;
 
-    private $irhpCandidatePermitsCreator;
+    private IrhpCandidatePermitsCreator $irhpCandidatePermitsCreator;
 
     #[\Override]
     public function setUp(): void

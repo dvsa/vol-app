@@ -38,7 +38,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 {
     public const int LICENCE_ID = 52;
 
-    private $licence;
+    private Licence&m\MockInterface $licence;
 
     public function setUp(): void
     {

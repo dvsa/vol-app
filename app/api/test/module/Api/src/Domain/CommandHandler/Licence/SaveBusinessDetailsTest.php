@@ -14,6 +14,8 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Licence\SaveBusinessDetails::class)]
 final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
@@ -24,13 +26,10 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
 
     /** @var  SaveBusinessDetails */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
-    /** @var  m\MockInterface */
-    private $mockOrgEntity;
-    /** @var  m\MockInterface */
-    private $mockLicenceEntity;
+    private Organisation&m\MockInterface $mockOrgEntity;
+    private Licence&m\MockInterface $mockLicenceEntity;
 
     public function setUp(): void
     {

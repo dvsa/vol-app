@@ -21,7 +21,7 @@ use Laminas\Http\Response;
  */
 final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
 {
-    public $mockUploader;
+    public ContentStoreFileUploader&m\MockInterface $mockUploader;
     public function setUp(): void
     {
         $this->sut = new RemoveDeletedDocuments();

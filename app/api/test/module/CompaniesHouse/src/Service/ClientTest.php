@@ -12,19 +12,17 @@ use Dvsa\Olcs\CompaniesHouse\Service\Exception\ServiceException;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\Http\Response;
+use Laminas\Http\Request;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\CompaniesHouse\Service\Client::class)]
 final class ClientTest extends MockeryTestCase
 {
     public const string COMPANY_NO = '03127414';
 
-    /** @var  Client */
-    private $sut;
+    private Client $sut;
 
-    /** @var  \Laminas\Http\Client|m\MockInterface */
-    private $mockHttpClient;
-    /** @var  m\MockInterface */
-    private $mockRequest;
+    private \Laminas\Http\Client&m\MockInterface $mockHttpClient;
+    private Request&m\MockInterface $mockRequest;
 
     #[\Override]
     public function setUp(): void

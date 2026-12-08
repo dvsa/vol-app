@@ -17,10 +17,8 @@ use Symfony\Component\Mime\Email as SymfonyEmail;
 
 final class DevNotifyTransportTest extends MockeryTestCase
 {
-    /** @var TransportInterface&\Mockery\MockInterface */
-    private $inner;
-    /** @var ConverterInterface&\Mockery\MockInterface */
-    private $converter;
+    private TransportInterface&m\MockInterface $inner;
+    private ConverterInterface&m\MockInterface $converter;
     private DevNotifyTransport $sut;
 
     #[\Override]

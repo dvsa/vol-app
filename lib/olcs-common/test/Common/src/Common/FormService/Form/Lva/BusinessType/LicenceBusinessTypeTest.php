@@ -11,17 +11,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\BusinessType\LicenceBusinessType;
 use Common\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\FormService\FormServiceManager;
 
 final class LicenceBusinessTypeTest extends MockeryTestCase
 {
-    /**
-     * @var LicenceBusinessType
-     */
-    private $sut;
+    private LicenceBusinessType $sut;
 
-    private $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     protected function setUp(): void

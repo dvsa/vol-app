@@ -28,21 +28,15 @@ use RuntimeException;
  */
 final class ChangePasswordControllerTest extends MockeryTestCase
 {
-    /**
-     * @var ChangePasswordController
-     */
-    private $sut;
+    private ChangePasswordController $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    private $flashMessenger;
+    private FlashMessengerHelperService&m\MockInterface $flashMessenger;
 
-    private $redirect;
+    private Redirect&m\MockInterface $redirect;
 
-    /**
-     * @var CommandSender|m\LegacyMockInterface|m\MockInterface
-     */
-    private $commandSender;
+    private CommandSender&m\MockInterface $commandSender;
 
     protected function setUp(): void
     {

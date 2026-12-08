@@ -57,11 +57,11 @@ use Dvsa\Olcs\Api\Entity\User\Team;
  */
 final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 {
-    private $mockCpmsService;
+    private CpmsHelper&m\MockInterface $mockCpmsService;
 
-    private $mockFeesHelperService;
+    private FeesHelper&m\MockInterface $mockFeesHelperService;
 
-    private $cardResponse;
+    private array $cardResponse;
 
     private m\MockInterface $toggleService;
 

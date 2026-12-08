@@ -26,10 +26,7 @@ final class AnchorViewModelTest extends MockeryTestCase
     protected const bool OVERWRITE_EXISTING_VARIABLES = true;
     protected const string ANCHOR_TEMPLATE = 'element/anchor';
 
-    /**
-     * @var AnchorViewModel
-     */
-    protected $sut;
+    protected AnchorViewModel $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function constructThrowsExceptionIfRouteAndUrlAreProvided(): void

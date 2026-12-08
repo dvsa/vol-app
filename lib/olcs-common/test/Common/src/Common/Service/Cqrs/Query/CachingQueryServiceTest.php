@@ -21,20 +21,15 @@ use Laminas\Http\Response;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Cqrs\Query\CachingQueryService::class)]
 final class CachingQueryServiceTest extends MockeryTestCase
 {
-    /** @var QueryContainerInterface | m\MockInterface */
-    private $mockQuery;
+    private QueryContainerInterface&m\MockInterface $mockQuery;
 
-    /** @var QueryServiceInterface | m\MockInterface */
-    private $mockQS;
+    private QueryServiceInterface&m\MockInterface $mockQS;
 
-    /** @var CacheEncryptionService | m\MockInterface */
-    private $mockCache;
+    private CacheEncryptionService&m\MockInterface $mockCache;
 
-    /** @var AnnotationBuilder | m\MockInterface */
-    private $mockAnnotationBuilder;
+    private AnnotationBuilder&m\MockInterface $mockAnnotationBuilder;
 
-    /** @var m\MockInterface */
-    private $mockResult;
+    private \Common\Service\Cqrs\Response&m\MockInterface $mockResult;
 
     #[\Override]
     protected function setUp(): void

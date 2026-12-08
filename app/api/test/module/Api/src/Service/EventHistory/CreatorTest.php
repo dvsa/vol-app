@@ -28,11 +28,11 @@ use Dvsa\Olcs\Api\Entity\Application\Application as ApplicationEntity;
  */
 final class CreatorTest extends MockeryTestCase
 {
-    public $sut;
+    public Creator $sut;
 
-    private $eventHistoryRepo;
+    private EventHistoryRepo&m\MockInterface $eventHistoryRepo;
 
-    private $eventHistoryTypeRepo;
+    private EventHistoryTypeRepo&m\MockInterface $eventHistoryTypeRepo;
 
     #[\Override]
     public function setUp(): void

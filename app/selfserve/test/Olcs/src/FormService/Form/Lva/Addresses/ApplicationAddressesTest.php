@@ -25,12 +25,9 @@ final class ApplicationAddressesTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationAddresses
-     */
-    private $sut;
+    private ApplicationAddresses $sut;
 
-    private $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     private m\MockInterface $querySender;
 

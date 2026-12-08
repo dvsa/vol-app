@@ -20,8 +20,7 @@ final class IrfoPsvAuthNumberEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /** @var  IrfoPsvAuth */
-    private $mockIrfoPsvAuth;
+    private IrfoPsvAuth&m\MockInterface $mockIrfoPsvAuth;
 
     public function setUp(): void
     {

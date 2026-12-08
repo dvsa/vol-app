@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 final class TrailerRegNumberTest extends TestCase
 {
-    private $sut;
+    private TrailerRegNumber $sut;
 
     public function setUp(): void
     {

@@ -21,17 +21,17 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
 {
-    private $postData;
+    private array $postData;
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher&m\MockInterface $namedAnswerFetcher;
 
-    private $standardAndCabotageUpdater;
+    private StandardAndCabotageUpdater&m\MockInterface $standardAndCabotageUpdater;
 
-    private $standardAndCabotageAnswerSaver;
+    private StandardAndCabotageAnswerSaver $standardAndCabotageAnswerSaver;
 
     #[\Override]
     public function setUp(): void

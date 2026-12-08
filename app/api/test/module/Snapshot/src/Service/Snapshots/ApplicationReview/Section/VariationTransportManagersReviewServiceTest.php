@@ -24,10 +24,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationTransportManagersReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private VariationTransportManagersReviewService $sut;
 
-    /** @var TransportManagersReviewService */
-    private $mockTm;
+    private TransportManagersReviewService&m\MockInterface $mockTm;
 
     #[\Override]
     public function setUp(): void

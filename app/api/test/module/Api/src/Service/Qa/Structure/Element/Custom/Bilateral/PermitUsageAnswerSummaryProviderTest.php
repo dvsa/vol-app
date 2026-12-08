@@ -18,7 +18,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
  */
 final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $sut;
+    private PermitUsageAnswerSummaryProvider $sut;
 
     #[\Override]
     public function setUp(): void

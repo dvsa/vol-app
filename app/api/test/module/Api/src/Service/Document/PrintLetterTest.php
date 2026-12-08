@@ -10,24 +10,22 @@ use Dvsa\Olcs\Api\Service\Document\PrintLetter;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Psr\Container\ContainerInterface;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Document\PrintLetter::class)]
 final class PrintLetterTest extends MockeryTestCase
 {
     public const int TEMPLATE_ID = 7777;
 
-    /** @var  PrintLetter */
-    private $sut;
-    /** @var  m\MockInterface | Entity\Doc\Document */
-    private $mockDocE;
-    /** @var  m\MockInterface */
-    private $mockLicE;
-    /** @var  m\MockInterface */
-    private $mockOrgE;
-    /** @var  m\MockInterface | ContainerInterface */
-    private $mockSm;
-    /** @var  m\MockInterface */
-    private $mockRepoSm;
+    private PrintLetter $sut;
+    private Document&m\MockInterface $mockDocE;
+    private Licence&m\MockInterface $mockLicE;
+    private Organisation&m\MockInterface $mockOrgE;
+    private ContainerInterface&m\MockInterface $mockSm;
+    private RepositoryServiceManager&m\MockInterface $mockRepoSm;
 
     #[\Override]
     public function setUp(): void

@@ -17,11 +17,9 @@ use Mockery as m;
  */
 final class ImpoundingLegislationTest extends RefDataTestCase
 {
-    /** @var ImpoundingLegislation */
-    private $sut;
+    private ImpoundingLegislation $sut;
 
-    /** @var LicenceDataService */
-    private $licenceDataService;
+    private LicenceDataService&m\MockInterface $licenceDataService;
 
     protected function setUp(): void
     {

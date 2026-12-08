@@ -15,7 +15,7 @@ use Mockery as m;
 
 final class EmailTest extends AbstractCommandHandlerTestCase
 {
-    private $mockFileUploader;
+    private ContentStoreFileUploader&m\MockInterface $mockFileUploader;
 
     public function setUp(): void
     {

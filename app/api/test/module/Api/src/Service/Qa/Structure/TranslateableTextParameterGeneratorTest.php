@@ -17,15 +17,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TranslateableTextParameterGeneratorTest extends MockeryTestCase
 {
-    private $optionsValue;
+    private string $optionsValue;
 
-    private $optionsFormatter;
+    private string $optionsFormatter;
 
-    private $translateableTextParameter;
+    private TranslateableTextParameter&m\MockInterface $translateableTextParameter;
 
-    private $translateableTextParameterFactory;
+    private TranslateableTextParameterFactory&m\MockInterface $translateableTextParameterFactory;
 
-    private $translateableTextParameterGenerator;
+    private TranslateableTextParameterGenerator $translateableTextParameterGenerator;
 
     #[\Override]
     public function setUp(): void

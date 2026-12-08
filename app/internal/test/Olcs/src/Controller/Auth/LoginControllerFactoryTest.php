@@ -25,10 +25,7 @@ use Olcs\Controller\Auth\LoginControllerFactory;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class LoginControllerFactoryTest extends MockeryTestCase
 {
-    /**
-     * @var LoginControllerFactory
-     */
-    private $sut;
+    private LoginControllerFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void

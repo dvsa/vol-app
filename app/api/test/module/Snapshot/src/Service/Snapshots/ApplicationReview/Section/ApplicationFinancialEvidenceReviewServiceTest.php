@@ -20,13 +20,11 @@ use Dvsa\Olcs\Transfer\Query\Application\FinancialEvidence;
  */
 final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private ApplicationFinancialEvidenceReviewService $sut;
 
-    /** @var TranslatorInterface */
-    private $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
-    /** @var QueryHandlerManager */
-    private $qhManager;
+    private QueryHandlerManager&m\MockInterface $qhManager;
 
     #[\Override]
     public function setUp(): void

@@ -8,13 +8,14 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Data\Mapper\OperatorBusinessDetails as Sut;
 use Laminas\Form\Form;
+use Olcs\Data\Mapper\OperatorPeople;
 
 /**
  * OperatorPeopleTest
  */
 final class OperatorPeopleTest extends MockeryTestCase
 {
-    private $sut;
+    private OperatorPeople $sut;
 
     #[\Override]
     public function setUp(): void

@@ -21,7 +21,7 @@ use Dvsa\Olcs\Api\Entity\Fee\Fee;
  */
 final class ByIdTest extends QueryHandlerTestCase
 {
-    private $bundle = [
+    private array $bundle = [
         'licence' => ['trafficArea', 'organisation'],
         'irhpPermitType' => ['name'],
         'fees' => ['feeType' => ['feeType'], 'feeStatus'],
