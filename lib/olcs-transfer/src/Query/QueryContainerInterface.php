@@ -31,6 +31,8 @@ interface QueryContainerInterface
 
     public function isStream();
 
+    public function getCacheIdentifier(): string;
+
     public function setDto(QueryInterface $dto);
 
     public function getDto();

@@ -16,11 +16,10 @@ use Dvsa\Olcs\Api\Domain\Repository\User as UserRepo;
 use Dvsa\Olcs\Api\Domain\Repository\UserPasswordReset as UserPasswordResetRepo;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\User\UserPasswordReset as UserPasswordResetEntity;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\Auth\ForgotPassword as ForgotPasswordCmd;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 class ForgotPassword extends AbstractCommandHandler implements ConfigAwareInterface
 {
@@ -33,7 +32,7 @@ class ForgotPassword extends AbstractCommandHandler implements ConfigAwareInterf
     public const MSG_USER_NOT_FOUND = 'auth.forgot-password.user-not-found';
     public const MSG_USER_NOT_ALLOWED_RESET = 'auth.forgot-password.not-eligible';
 
-    public function __construct(private ValidatableAdapterInterface $authAdapter, private PasswordService $passwordService)
+    public function __construct(private IdentityProviderAdapterInterface $authAdapter, private PasswordService $passwordService)
     {
     }
 

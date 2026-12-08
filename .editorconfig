@@ -15,3 +15,7 @@ indent_size = 4
 
 [*.{yml,yaml}]
 indent_size = 2
+
+[phpstan-mockery-baseline.neon]
+# written by phpstan --generate-baseline, which indents with tabs
+indent_style = tab

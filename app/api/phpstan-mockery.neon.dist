@@ -1,0 +1,11 @@
+# The Mockery policy check over the tests (see tools/phpstan); the main config leaves the tests out.
+includes:
+    - ../../tools/phpstan/mockery-only.neon
+    - phpstan-mockery-baseline.neon
+
+parameters:
+    paths:
+        - test
+        - module/AcquiredRights/test
+        - module/DvsaAddressService/test
+        - module/XmlTools/test

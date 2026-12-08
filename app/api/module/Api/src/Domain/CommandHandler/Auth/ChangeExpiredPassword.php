@@ -9,11 +9,10 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractCommandHandler;
 use Dvsa\Olcs\Api\Domain\Exception\RuntimeException;
 use Dvsa\Olcs\Api\Domain\Repository\User as UserRepository;
 use Dvsa\Olcs\Api\Entity\User\User;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Command\Auth\ChangeExpiredPassword as ChangeExpiredPasswordCommand;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Result\Auth\ChangeExpiredPasswordResult;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 /**
  * @see ChangeExpiredPasswordFactory
@@ -28,7 +27,7 @@ class ChangeExpiredPassword extends AbstractCommandHandler
     public const MSG_NOT_AUTHORIZED = 'auth.change-password.not-authorized';
     public const MSG_INVALID = 'auth.change-password.invalid';
 
-    public function __construct(protected ValidatableAdapterInterface $adapter, private readonly UserRepository $userRepository)
+    public function __construct(protected IdentityProviderAdapterInterface $adapter, private readonly UserRepository $userRepository)
     {
     }
 

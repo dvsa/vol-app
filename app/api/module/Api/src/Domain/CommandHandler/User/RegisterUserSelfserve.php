@@ -21,10 +21,10 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\Olcs\Api\Entity\System\Category as CategoryEntity;
 use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\User\RegisterUserSelfserve as RegisterUserSelfserveCommand;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 /**
  * Register User Selfserve
@@ -37,7 +37,7 @@ final class RegisterUserSelfserve extends AbstractUserCommandHandler implements
     protected $extraRepos = ['ContactDetails', 'Licence', 'Organisation'];
 
 
-    public function __construct(private readonly PasswordService $passwordService, private readonly ?ValidatableAdapterInterface $adapter)
+    public function __construct(private readonly PasswordService $passwordService, private readonly ?IdentityProviderAdapterInterface $adapter)
     {
     }
 

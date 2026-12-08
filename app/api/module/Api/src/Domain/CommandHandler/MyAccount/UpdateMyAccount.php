@@ -18,7 +18,7 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\Country as CountryEntity;
 use Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact as PhoneContactEntity;
 use Dvsa\Olcs\Api\Entity\Person\Person as PersonEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Psr\Container\ContainerInterface;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
@@ -40,10 +40,7 @@ final class UpdateMyAccount extends AbstractUserCommandHandler implements
 
     protected $extraRepos = ['ContactDetails', 'PhoneContact', 'Person', 'Address'];
 
-    /**
-     * @var ValidatableAdapterInterface|CognitoAdapter
-     */
-    protected ValidatableAdapterInterface $adapter;
+    protected IdentityProviderAdapterInterface $adapter;
 
     /**
      * Handle command

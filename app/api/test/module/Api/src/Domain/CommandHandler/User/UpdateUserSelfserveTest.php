@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Rbac\JWTIdentityProvider;
 use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\User\UpdateUserSelfserve as Cmd;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
@@ -26,14 +27,13 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\User\UpdateUserSelfserve as Sut;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use ReflectionClass;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * Update User Selfserve Test
  */
 final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
 {
-    private CognitoAdapter&m\MockInterface $mockAuthAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockAuthAdapter;
 
     public array $config = [
         'auth' => [
@@ -54,7 +54,7 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $mockPasswordService = m::mock(PasswordService::class);
 
-        $this->mockAuthAdapter = m::mock(CognitoAdapter::class);
+        $this->mockAuthAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),

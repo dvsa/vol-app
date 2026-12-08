@@ -24,8 +24,8 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
 use Dvsa\Olcs\Api\Entity\User\Role;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
@@ -47,14 +47,14 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
      */
     protected $sut;
 
-    private ValidatableAdapterInterface&m\MockInterface $mockedAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
         $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('GENERATED_PASSWORD');
 
-        $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockedAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new CreateNewUser($mockedPasswordService, $this->mockedAdapter);
         $this->mockRepo('User', Repository\User::class);
@@ -231,7 +231,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once()
+        $this->mockedAdapter->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once()
             ->andReturnNull();
 
         $this->repoMap['User']
@@ -487,7 +487,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->shouldAllowMockingMethod('register')->expects('register')
+        $this->mockedAdapter->expects('register')
             ->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->andThrow(ClientException::class, '', 1);
 
         $this->repoMap['User']

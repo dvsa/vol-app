@@ -1,0 +1,7 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^shouldReceive\(''getNowDateTime''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Validators/DateInFutureTest.php

@@ -22,13 +22,13 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
 use Dvsa\Olcs\Api\Entity\User\Role;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\Tm\CreateNewUser as Cmd;
 use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
 use Dvsa\Olcs\Api\Domain\QueueAwareTrait;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 /**
  * Create New User
@@ -57,7 +57,7 @@ final class CreateNewUser extends AbstractUserCommandHandler implements Transact
     /**
      * CreateUser constructor.
      */
-    public function __construct(private PasswordService $passwordService, private ?ValidatableAdapterInterface $adapter)
+    public function __construct(private PasswordService $passwordService, private ?IdentityProviderAdapterInterface $adapter)
     {
     }
 

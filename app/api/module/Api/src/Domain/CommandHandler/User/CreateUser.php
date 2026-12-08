@@ -19,10 +19,10 @@ use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\User\CreateUser as CreateUserCommand;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery\Generator\StringManipulation\Pass\Pass;
 
 /**
@@ -41,7 +41,7 @@ final class CreateUser extends AbstractUserCommandHandler implements
     /**
      * CreateUser constructor.
      */
-    public function __construct(private PasswordService $passwordService, private ?ValidatableAdapterInterface $adapter)
+    public function __construct(private PasswordService $passwordService, private ?IdentityProviderAdapterInterface $adapter)
     {
     }
 

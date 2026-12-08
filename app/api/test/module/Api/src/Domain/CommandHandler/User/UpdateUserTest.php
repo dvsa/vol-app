@@ -39,6 +39,7 @@ use Dvsa\Olcs\Api\Entity\User\Team;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Rbac\Identity;
 use Dvsa\Olcs\Api\Rbac\JWTIdentityProvider;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\User\UpdateUser as Cmd;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
@@ -81,9 +82,9 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn('GENERATED_PASSWORD')
             ->getMock();
 
-        $mockAuthAdapter = m::mock(ValidatableAdapterInterface::class)
-            ->shouldAllowMockingMethod('registerIfNotPresent')->shouldReceive('registerIfNotPresent')->with('login_id', 'GENERATED_PASSWORD', 'test1@test.me')
-            ->andReturnNull()
+        $mockAuthAdapter = m::mock(IdentityProviderAdapterInterface::class)
+            ->shouldReceive('registerIfNotPresent')->with('login_id', 'GENERATED_PASSWORD', 'test1@test.me')
+            ->andReturn(false)
             ->getMock();
 
         $this->mockedSmServices = [
@@ -167,7 +168,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn($this->getMockIdentity());
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
+            ->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
             ->once()
             ->andReturnNull();
@@ -475,7 +476,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             );
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldAllowMockingMethod('resetPassword')->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnNull();
+            ->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnTrue();
 
         $this->expectedUserCacheClear([$userId]);
         $result = $this->sut->handleCommand($command);
@@ -540,13 +541,13 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn($loggedInUser);
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
+            ->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
             ->once()
             ->andReturnNull();
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldAllowMockingMethod('resetPassword')->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnNull();
+            ->expects('resetPassword')->with('login_id', 'GENERATED_PASSWORD', false)->andReturnTrue();
 
         /** @var ContactDetailsEntity|m\Mock $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
@@ -1071,7 +1072,7 @@ final class UpdateUserTest extends AbstractCommandHandlerTestCase
             ->andReturn($this->getMockIdentity());
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]
-            ->shouldAllowMockingMethod('disableUser')->shouldReceive('disableUser')
+            ->shouldReceive('disableUser')
             ->with('login_id')
             ->once()
             ->andReturnNull();

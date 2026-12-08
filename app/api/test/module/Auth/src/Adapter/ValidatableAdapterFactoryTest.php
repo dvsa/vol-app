@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Auth\Adapter;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\LoginFactory;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Adapter\ValidatableAdapterFactory;
 use Dvsa\OlcsTest\Auth\Adapter\Stub\ValidatableAdapterStub;
 use InvalidArgumentException;
@@ -183,7 +184,23 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
 
         // Expectations
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Defined adapter is not instance of ' . \Laminas\Authentication\Adapter\ValidatableAdapterInterface::class);
+        $this->expectExceptionMessage('Defined adapter is not instance of ' . IdentityProviderAdapterInterface::class);
+
+        // Execute
+        $this->sut->__invoke($this->serviceManager(), null);
+    }
+
+    #[\PHPUnit\Framework\Attributes\Depends('invokeThrowsExceptionWhenConfigAuthAdapterNotInstanceOfValidatableAdapterInterface')]
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function invokeThrowsExceptionWhenConfigAuthAdapterIsOnlyAValidatableAdapter(): void
+    {
+        // Setup
+        $this->setUpSut();
+        $this->configureAdapter($this->createStub(ValidatableAdapterInterface::class));
+
+        // Expectations
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Defined adapter is not instance of ' . IdentityProviderAdapterInterface::class);
 
         // Execute
         $this->sut->__invoke($this->serviceManager(), null);
@@ -232,11 +249,8 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
         $this->configService($config);
     }
 
-    /**
-     * @return ValidatableAdapterInterface
-     */
-    private function getValidatableAdapterMock(): ValidatableAdapterInterface
+    private function getValidatableAdapterMock(): IdentityProviderAdapterInterface
     {
-        return $this->createStub(ValidatableAdapterInterface::class);
+        return $this->createStub(IdentityProviderAdapterInterface::class);
     }
 }

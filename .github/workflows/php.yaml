@@ -57,6 +57,7 @@ jobs:
             lib
             infra/terraform/environments
             infra/terraform/modules/service
+            tools/phpstan
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:

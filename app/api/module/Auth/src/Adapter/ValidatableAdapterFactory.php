@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Dvsa\Olcs\Auth\Adapter;
 
 use Psr\Container\ContainerInterface;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 
 class ValidatableAdapterFactory implements FactoryInterface
@@ -21,12 +20,12 @@ class ValidatableAdapterFactory implements FactoryInterface
      * @param ContainerInterface $container
      * @param $requestedName
      * @param array|null $options
-     * @return ValidatableAdapterInterface
+     * @return IdentityProviderAdapterInterface
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Psr\Container\NotFoundExceptionInterface
      */
     #[\Override]
-    public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null): ValidatableAdapterInterface
+    public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null): IdentityProviderAdapterInterface
     {
         $config = $container->get('config');
         $adapterConfig = $this->getAdapterConfig($config);
@@ -40,8 +39,8 @@ class ValidatableAdapterFactory implements FactoryInterface
             $adapter = new $adapterClass($adapterConfig);
         }
 
-        if (! $adapter instanceof ValidatableAdapterInterface) {
-            throw new \InvalidArgumentException('Defined adapter is not instance of ' . ValidatableAdapterInterface::class);
+        if (! $adapter instanceof IdentityProviderAdapterInterface) {
+            throw new \InvalidArgumentException('Defined adapter is not instance of ' . IdentityProviderAdapterInterface::class);
         }
 
         return $adapter;

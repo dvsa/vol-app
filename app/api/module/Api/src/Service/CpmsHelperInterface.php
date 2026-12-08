@@ -163,6 +163,15 @@ interface CpmsHelperInterface
     public function downloadReport($reference, $token);
 
     /**
+     * Refund a fee
+     *
+     * @param array $extraParams extra params for misc fees
+     *
+     * @return array refund receipt references keyed by payment reference
+     */
+    public function refundFee(FeeEntity $fee, $extraParams = []);
+
+    /**
      * Refund payments in a batch
      *
      * @param FeeEntity $fee

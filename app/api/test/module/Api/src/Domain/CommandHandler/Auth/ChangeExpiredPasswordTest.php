@@ -8,12 +8,12 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ChangeExpiredPassword;
 use Dvsa\Olcs\Api\Domain\Exception\RuntimeException;
 use Dvsa\Olcs\Api\Domain\Repository\User;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Command\Auth\ChangeExpiredPassword as ChangeExpiredPasswordCmd;
 use Dvsa\Olcs\Transfer\Result\Auth\ChangeExpiredPasswordResult;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Laminas\Authentication\Result;
 use Mockery as m;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * @see ChangeExpiredPassword
@@ -35,7 +35,7 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(CognitoAdapter::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->mockUserRepo();
 

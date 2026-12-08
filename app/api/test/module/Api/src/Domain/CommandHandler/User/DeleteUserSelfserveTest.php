@@ -10,7 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Exception\DeleteUserException;
 use Dvsa\Olcs\Transfer\Command\User\DeleteUserSelfserve as Cmd;
 use Dvsa\Olcs\Transfer\Result\Auth\DeleteUserResult;
@@ -29,11 +29,11 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
     protected $sut;
     private AuthorizationService&m\MockInterface $mockAuth;
 
-    private CognitoAdapter&m\MockInterface $adapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $adapter;
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(CognitoAdapter::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
         $this->sut = new DeleteUserSelfserve($this->adapter);
         $this->mockRepo('User', Repository\User::class);
         $this->mockRepo('OrganisationUser', Repository\OrganisationUser::class);

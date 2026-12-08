@@ -21,11 +21,11 @@ use Dvsa\Olcs\Api\Entity\Organisation\OrganisationUser as OrganisationUserEntity
 use Dvsa\Olcs\Api\Entity\Tm\TransportManager as TransportManagerEntity;
 use Dvsa\Olcs\Api\Entity\User\Role as RoleEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\User\CreateUserSelfserve as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\CreateUserSelfserve as Sut;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use ReflectionClass;
@@ -36,14 +36,14 @@ use Dvsa\Olcs\Api\Entity\User\Team;
  */
 final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 {
-    private ValidatableAdapterInterface&m\MockInterface $mockedAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
         $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('abcdef123456');
 
-        $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockedAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new Sut($mockedPasswordService, $this->mockedAdapter);
         $this->mockRepo('User', User::class);
@@ -80,7 +80,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             'permission' => UserEntity::PERMISSION_ADMIN,
         ];
 
-        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')
+        $this->mockedAdapter->shouldReceive('register')
             ->with('login_id', 'abcdef123456', 'test1@test.me')->once()->byDefault()->andReturnNull();
 
         $command = Cmd::create($data);
@@ -403,7 +403,7 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             'permission' => UserEntity::PERMISSION_ADMIN,
         ];
 
-        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andThrow(ClientException::class);
 

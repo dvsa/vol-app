@@ -19,7 +19,7 @@ use Laminas\Authentication\Adapter\AbstractAdapter;
 use Laminas\Authentication\Result;
 use Olcs\Logging\Log\Logger;
 
-class LdapAdapter extends AbstractAdapter
+class LdapAdapter extends AbstractAdapter implements IdentityProviderAdapterInterface
 {
     public function __construct(protected Client $client)
     {
@@ -44,6 +44,7 @@ class LdapAdapter extends AbstractAdapter
         }
     }
 
+    #[\Override]
     public function changePassword(string $identifier, string $previousPassword, string $newPassword): ChangePasswordResult
     {
         try {
@@ -72,8 +73,10 @@ class LdapAdapter extends AbstractAdapter
     /**
      * @throws ResetPasswordException
      */
-    public function resetPassword(string $identifier, string $newPassword): bool
+    #[\Override]
+    public function resetPassword(string $identifier, string $newPassword, bool $permanent = true): bool
     {
+        // LDAP has no temporary passwords, so $permanent is ignored.
         try {
             return $this->client->changePassword($identifier, $newPassword);
         } catch (ClientException $e) {
@@ -88,6 +91,7 @@ class LdapAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function register(string $identifier, string $password, string $email, array $attributes = []): void
     {
         // The `sn` attribute is required while using the object class `inetOrgPerson`.
@@ -97,6 +101,7 @@ class LdapAdapter extends AbstractAdapter
         $this->client->register($identifier, $password, $attributes);
     }
 
+    #[\Override]
     public function changeExpiredPassword(string $newPassword, string $challengeToken, string $username): ChangeExpiredPasswordResult
     {
         try {
@@ -109,6 +114,7 @@ class LdapAdapter extends AbstractAdapter
         return new ChangeExpiredPasswordResult(ChangeExpiredPasswordResult::SUCCESS, $this->buildUserObject($token));
     }
 
+    #[\Override]
     public function refreshToken(string $refreshToken, string $identifier): Result
     {
         // No refresh token functionality in LDAP.
@@ -118,11 +124,13 @@ class LdapAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function changeAttribute(string $identifier, string $key, string $value): void
     {
         $this->client->changeAttribute($identifier, $key, $value);
     }
 
+    #[\Override]
     public function deleteUser(string $identifier): DeleteUserResult
     {
         throw new \RuntimeException('Not implemented');
@@ -131,6 +139,7 @@ class LdapAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function disableUser(string $identifier): void
     {
         $this->client->disableUser($identifier);
@@ -139,6 +148,7 @@ class LdapAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function enableUser(string $identifier): void
     {
         $this->client->enableUser($identifier);
@@ -147,6 +157,7 @@ class LdapAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function getUserByIdentifier(string $identifier): ResourceOwnerInterface
     {
         return $this->client->getUserByIdentifier($identifier);
@@ -155,6 +166,7 @@ class LdapAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function registerIfNotPresent(string $identifier, string $password, string $email, array $attributes = []): bool
     {
         if (!$this->doesUserExist($identifier)) {
@@ -167,6 +179,7 @@ class LdapAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function doesUserExist(string $identifier): bool
     {
         try {

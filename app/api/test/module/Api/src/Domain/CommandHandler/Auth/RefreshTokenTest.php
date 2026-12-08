@@ -6,6 +6,7 @@ namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\RefreshTokens;
 use Dvsa\Olcs\Api\Domain\Repository\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\AuthenticationServiceInterface;
 use Dvsa\Olcs\Transfer\Command\Auth\RefreshTokens as RefreshTokenCommand;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
@@ -18,7 +19,6 @@ use Mockery\MockInterface;
 use Dvsa\OlcsTest\MocksServicesTrait;
 use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * @see RefreshTokens
@@ -101,12 +101,12 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     }
 
     /**
-     * @return ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
+     * @return IdentityProviderAdapterInterface|m\LegacyMockInterface|m\MockInterface
      */
-    private function adapter(): ValidatableAdapterInterface
+    private function adapter(): IdentityProviderAdapterInterface
     {
         if (!$this->serviceManager->has(ValidatableAdapterInterface::class)) {
-            $adapter = m::mock(CognitoAdapter::class);
+            $adapter = m::mock(IdentityProviderAdapterInterface::class);
             $this->serviceManager->setService(ValidatableAdapterInterface::class, $adapter);
         }
 

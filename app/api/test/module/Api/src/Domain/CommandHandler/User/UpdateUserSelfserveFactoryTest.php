@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\User\UpdateUserSelfserveFactory;
 use Dvsa\Olcs\Api\Domain\Repository\User;
 use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
 use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
 use Dvsa\OlcsTest\MocksRepositoriesTrait;
@@ -124,14 +125,14 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     }
 
     /**
-     * @return ValidatableAdapterInterface|m\MockInterface
+     * @return IdentityProviderAdapterInterface|m\MockInterface
      */
     private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(
                 ValidatableAdapterInterface::class,
-                $this->setUpMockService(ValidatableAdapterInterface::class)
+                $this->setUpMockService(IdentityProviderAdapterInterface::class)
             );
         }
 

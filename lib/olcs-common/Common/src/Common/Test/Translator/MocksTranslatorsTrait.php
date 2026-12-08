@@ -19,7 +19,7 @@ trait MocksTranslatorsTrait
     protected function setUpDefaultTranslator(): \Mockery\MockInterface
     {
         $instance = $this->setUpMockService(TranslatorDelegator::class);
-        $instance->shouldReceive('translate')->andReturnUsing(static fn($key) => $key)->byDefault();
+        $instance->shouldReceive('translate')->andReturnUsing(static fn(string $key) => $key)->byDefault();
         return $instance;
     }
 }

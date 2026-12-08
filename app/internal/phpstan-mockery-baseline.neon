@@ -1,0 +1,943 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^expects\(''handleCommand''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Admin/src/Controller/CacheClearControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''getRequest''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Admin/src/Controller/CacheClearControllerTest.php
+
+		-
+			message: '#^expects\(''setController''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Admin/src/Controller/DiscPrintingControllerTest.php
+
+		-
+			message: '#^allows\(\) is never checked; use expects\(\) or shouldReceive\(\) with a count\.$#'
+			identifier: mockery.allows
+			count: 2
+			path: test/Admin/src/Controller/PaymentProcessingFeesControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''send''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Admin/src/Listener/RouteParam/IrhpPermitAdminFurnitureTest.php
+
+		-
+			message: '#^shouldReceive\(''__invoke''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerPluginManagerHelper.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerPluginManagerHelper.php
+
+		-
+			message: '#^shouldReceive\(''setController''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerPluginManagerHelper.php
+
+		-
+			message: '#^shouldReceive\(''setController''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Controller/ControllerPluginManagerHelper.php
+
+		-
+			message: '#^shouldReceive\(''createForm''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerTestTrait.php
+
+		-
+			message: '#^shouldReceive\(''createFormWithRequest''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerTestTrait.php
+
+		-
+			message: '#^shouldReceive\(''getRequest''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerTestTrait.php
+
+		-
+			message: '#^shouldReceive\(''getResult''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerTestTrait.php
+
+		-
+			message: '#^shouldReceive\(''isOk''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerTestTrait.php
+
+		-
+			message: '#^shouldReceive\(''remove''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Controller/ControllerTestTrait.php
+
+		-
+			message: '#^shouldReceive\(''render''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Controller/ControllerTestTrait.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Bus/Details/BusDetailsControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Bus/Service/BusServiceControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Controller/Bus/Service/BusServiceControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Bus/Short/BusShortControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Case/Processing/DecisionsControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleCommand''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 4
+			path: test/Olcs/src/Controller/DisqualifyControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 6
+			path: test/Olcs/src/Controller/DisqualifyControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''renderView''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 3
+			path: test/Olcs/src/Controller/DisqualifyControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Document/DocumentGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''setCountry''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/IndexControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''setIrhpPermitStock''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/IndexControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''setIrhpPermitType''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 2
+			path: test/Olcs/src/Controller/IndexControllerTest.php
+
+		-
+			message: '#^expects\(''buildView''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^expects\(''csrfToken''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^expects\(''fetchPreviousLetters''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^expects\(''findOneBy''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^expects\(''fromRoute''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^expects\(''handleCommand''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 3
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^expects\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^expects\(''setPlaceholder''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''checkRequiredSections''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''checkRequiredSections''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''clearCurrentMessagesFromContainer''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''csrfToken''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''csrfToken''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''fetchLetterChoicesForLetterType''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''fetchLetterInstanceById''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''fromQuery''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''fromQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''getRequest''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''getResponse''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''getResult''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleCommand''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 6
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''isOk''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''params''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Letter/LetterGenerationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''disableElement''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Licence/ContinuationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has a loose count; give the exact count\.$#'
+			identifier: mockery.looseCount
+			count: 1
+			path: test/Olcs/src/Controller/Licence/ContinuationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Licence/ContinuationControllerTest.php
+
+		-
+			message: '#^allows\(\) is never checked; use expects\(\) or shouldReceive\(\) with a count\.$#'
+			identifier: mockery.allows
+			count: 7
+			path: test/Olcs/src/Controller/Lva/FinancialEvidenceAssessmentControllerTest.php
+
+		-
+			message: '#^expects\(''handleCommand''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 3
+			path: test/Olcs/src/Controller/Lva/FinancialEvidenceAssessmentControllerTest.php
+
+		-
+			message: '#^expects\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 16
+			path: test/Olcs/src/Controller/Lva/FinancialEvidenceAssessmentControllerTest.php
+
+		-
+			message: '#^expects\(''prepareTable''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Lva/FinancialEvidenceAssessmentControllerTest.php
+
+		-
+			message: '#^expects\(''render''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 10
+			path: test/Olcs/src/Controller/Lva/FinancialEvidenceAssessmentControllerTest.php
+
+		-
+			message: '#^expects\(''url''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Lva/FinancialEvidenceAssessmentControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''createForm''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Lva/FinancialEvidenceAssessmentControllerTest.php
+
+		-
+			message: '#^expects\(''buildTable''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Lva/Licence/CommunityLicencesControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''fromQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Lva/Licence/CommunityLicencesControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''removeAction''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Lva/Licence/CommunityLicencesControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 2
+			path: test/Olcs/src/Controller/Lva/Licence/OverviewControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''setValueOptions''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Lva/Licence/OverviewControllerTest.php
+
+		-
+			message: '#^allows\(\) is never checked; use expects\(\) or shouldReceive\(\) with a count\.$#'
+			identifier: mockery.allows
+			count: 14
+			path: test/Olcs/src/Controller/Messages/LicenceConversationMessagesControllerTest.php
+
+		-
+			message: '#^expects\(''handleCommand''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Messages/LicenceConversationMessagesControllerTest.php
+
+		-
+			message: '#^expects\(''processFiles''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 4
+			path: test/Olcs/src/Controller/Messages/LicenceConversationMessagesControllerTest.php
+
+		-
+			message: '#^allows\(\) is never checked; use expects\(\) or shouldReceive\(\) with a count\.$#'
+			identifier: mockery.allows
+			count: 4
+			path: test/Olcs/src/Controller/Messages/LicenceCreateConversationControllerTest.php
+
+		-
+			message: '#^expects\(''processFiles''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Messages/LicenceCreateConversationControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''renderView''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Controller/Operator/OperatorProcessingTasksControllerTest.php
+
+		-
+			message: '#^shouldReceive\(''handleQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 3
+			path: test/Olcs/src/Controller/Traits/DocumentSearchTraitTest.php
+
+		-
+			message: '#^shouldReceive\(''fromPost''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Controller/Traits/TaskSearchTraitTest.php
+
+		-
+			message: '#^shouldReceive\(''params''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 2
+			path: test/Olcs/src/Controller/Traits/TaskSearchTraitTest.php
+
+		-
+			message: '#^expects\(''setMessages''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Data/Mapper/UnlicensedOperatorBusinessDetailsTest.php
+
+		-
+			message: '#^shouldReceive\(''getFilters''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Form/Element/SearchDateRangeFieldsetTest.php
+
+		-
+			message: '#^shouldReceive\(''getKey''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Form/Element/SearchDateRangeFieldsetTest.php
+
+		-
+			message: '#^shouldReceive\(''getTitle''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Form/Element/SearchDateRangeFieldsetTest.php
+
+		-
+			message: '#^shouldReceive\(''getFilters''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Form/Element/SearchFilterFieldsetTest.php
+
+		-
+			message: '#^shouldReceive\(''getKey''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Form/Element/SearchFilterFieldsetTest.php
+
+		-
+			message: '#^shouldReceive\(''getTitle''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Form/Element/SearchFilterFieldsetTest.php
+
+		-
+			message: '#^expects\(''setValueOptions''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Form/Element/SubmissionSectionsTest.php
+
+		-
+			message: '#^shouldReceive\(''getValueOptions''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Form/Element/SubmissionSectionsTest.php
+
+		-
+			message: '#^shouldReceive\(''setValueOptions''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Form/Element/SubmissionSectionsTest.php
+
+		-
+			message: '#^shouldReceive\(''setValueOptions''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Form/Element/SubmissionSectionsTest.php
+
+		-
+			message: '#^expects\(''createForm''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/FormService/Form/Lva/AbstractLvaFormServiceTestCase.php
+
+		-
+			message: '#^expects\(''attach''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/FormService/Form/Lva/FinancialEvidenceTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/FormService/Form/Lva/FinancialEvidenceTest.php
+
+		-
+			message: '#^shouldReceive\(''alterElementLabel''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/FormService/Form/Lva/LicencePsvVehiclesTest.php
+
+		-
+			message: '#^expects\(''attach''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/FormService/Form/Lva/OperatingCentres/ApplicationOperatingCentresTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/FormService/Form/Lva/OperatingCentres/ApplicationOperatingCentresTest.php
+
+		-
+			message: '#^expects\(''attach''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/FormService/Form/Lva/VariationFinancialEvidenceTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/FormService/Form/Lva/VariationFinancialEvidenceTest.php
+
+		-
+			message: '#^shouldReceive\(''bind''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/HeaderSearchTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 8
+			path: test/Olcs/src/Listener/HeaderSearchTest.php
+
+		-
+			message: '#^shouldReceive\(''setValueOptions''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/HeaderSearchTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/ApplicationTest.php
+
+		-
+			message: '#^shouldReceive\(''findById''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 6
+			path: test/Olcs/src/Listener/RouteParam/ApplicationTest.php
+
+		-
+			message: '#^shouldReceive\(''findOneById''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/ApplicationTest.php
+
+		-
+			message: '#^shouldReceive\(''setVisible''\) has no andReturn\.\.\.\(\) or andThrow\.\.\.\(\)\.$#'
+			identifier: mockery.missingReturn
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/ApplicationTest.php
+
+		-
+			message: '#^shouldReceive\(''setVisible''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 6
+			path: test/Olcs/src/Listener/RouteParam/ApplicationTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/BusRegActionTest.php
+
+		-
+			message: '#^shouldReceive\(''send''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/BusRegFurnitureTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/BusRegIdTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/BusRegMarkerTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/CaseMarkerTest.php
+
+		-
+			message: '#^shouldReceive\(''send''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/CasesFurnitureTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/CasesTest.php
+
+		-
+			message: '#^expects\(''send''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/IrhpApplicationFurnitureTest.php
+
+		-
+			message: '#^shouldReceive\(''set''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/IrhpApplicationFurnitureTest.php
+
+		-
+			message: '#^shouldReceive\(''attach''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/LicenceFurnitureTest.php
+
+		-
+			message: '#^shouldReceive\(''send''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/LicenceFurnitureTest.php
+
+		-
+			message: '#^allows\(\) is never checked; use expects\(\) or shouldReceive\(\) with a count\.$#'
+			identifier: mockery.allows
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/LicenceTest.php
+
+		-
+			message: '#^shouldReceive\(''findById''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/LicenceTest.php
+
+		-
+			message: '#^shouldReceive\(''send''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/OrganisationFurnitureTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has a loose count; give the exact count\.$#'
+			identifier: mockery.looseCount
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/OrganisationTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/OrganisationTest.php
+
+		-
+			message: '#^shouldReceive\(''get''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/OrganisationTest.php
+
+		-
+			message: '#^shouldReceive\(''send''\) has a loose count; give the exact count\.$#'
+			identifier: mockery.looseCount
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/OrganisationTest.php
+
+		-
+			message: '#^shouldReceive\(''send''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Listener/RouteParam/SubmissionFurnitureTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParam/TransportManagerMarkerTest.php
+
+		-
+			message: '#^shouldReceive\(''setVisible''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 3
+			path: test/Olcs/src/Listener/RouteParam/TransportManagerTest.php
+
+		-
+			message: '#^shouldReceive\(''setIdentifiers''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Listener/RouteParamsTest.php
+
+		-
+			message: '#^shouldReceive\(''fromQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Mvc/Controller/ParameterProvider/GenericListTest.php
+
+		-
+			message: '#^shouldReceive\(''fromRoute''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Mvc/Controller/ParameterProvider/GenericListTest.php
+
+		-
+			message: '#^expects\(''setData''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Mvc/Controller/Plugin/ConfirmTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Service/Data/AssignedToListTest.php
+
+		-
+			message: '#^shouldReceive\(''translate''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Service/Data/IrhpPermitPrintRangeTypeTest.php
+
+		-
+			message: '#^shouldReceive\(''translate''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Service/Data/IrhpPermitPrintRangeTypeTest.php
+
+		-
+			message: '#^shouldReceive\(''translate''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Service/Data/IrhpPermitPrintStockTest.php
+
+		-
+			message: '#^shouldReceive\(''translate''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Service/Data/IrhpPermitPrintStockTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/Service/Data/ReportEmailTemplateTest.php
+
+		-
+			message: '#^shouldReceive\(''fromRoute''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Service/Helper/ApplicationOverviewHelperServiceTest.php
+
+		-
+			message: '#^shouldReceive\(''fromRoute''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/Service/Helper/LicenceOverviewHelperServiceTest.php
+
+		-
+			message: '#^shouldReceive\(''createCommand''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Service/WebDav/VirtualFileTest.php
+
+		-
+			message: '#^shouldReceive\(''createQuery''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 2
+			path: test/Olcs/src/Service/WebDav/VirtualFileTest.php
+
+		-
+			message: '#^shouldReceive\(''send''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 6
+			path: test/Olcs/src/Service/WebDav/VirtualFileTest.php
+
+		-
+			message: '#^shouldReceive\(''__invoke''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/MarkersTest.php
+
+		-
+			message: '#^shouldReceive\(''plugin''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/MarkersTest.php
+
+		-
+			message: '#^shouldReceive\(''__invoke''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionDetailsTest.php
+
+		-
+			message: '#^shouldReceive\(''__invoke''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionDetailsTest.php
+
+		-
+			message: '#^shouldReceive\(''plugin''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionDetailsTest.php
+
+		-
+			message: '#^shouldReceive\(''plugin''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionDetailsTest.php
+
+		-
+			message: '#^shouldReceive\(''__invoke''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionMultipleTablesTest.php
+
+		-
+			message: '#^shouldReceive\(''__invoke''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionMultipleTablesTest.php
+
+		-
+			message: '#^shouldReceive\(''plugin''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionMultipleTablesTest.php
+
+		-
+			message: '#^shouldReceive\(''render''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionMultipleTablesTest.php
+
+		-
+			message: '#^shouldReceive\(''render''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionMultipleTablesTest.php
+
+		-
+			message: '#^shouldReceive\(''translate''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionMultipleTablesTest.php
+
+		-
+			message: '#^shouldReceive\(''render''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionOverviewTest.php
+
+		-
+			message: '#^shouldReceive\(''buildTable''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionTableTest.php
+
+		-
+			message: '#^shouldReceive\(''buildTable''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionTableTest.php
+
+		-
+			message: '#^shouldReceive\(''render''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
+			identifier: mockery.missingCount
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionTableTest.php
+
+		-
+			message: '#^shouldReceive\(''render''\) has no with\(\) or withNoArgs\(\)\.$#'
+			identifier: mockery.missingWith
+			count: 1
+			path: test/Olcs/src/View/Helper/SubmissionSectionTableTest.php

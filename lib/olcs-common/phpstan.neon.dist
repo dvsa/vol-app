@@ -1,3 +1,7 @@
+includes:
+  - ../../tools/phpstan/mockery-rules.php
+  - phpstan-mockery-baseline.neon
+
 parameters:
   level: 0
   paths:

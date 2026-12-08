@@ -114,7 +114,10 @@
     "test:serial": "vendor/bin/phpunit",
     "phpcs": "vendor/bin/phpcs -d memory_limit=512M",
     "psalm": "vendor/bin/psalm",
-    "phpstan": "vendor/bin/phpstan --memory-limit=1G",
+    "phpstan": [
+      "vendor/bin/phpstan --memory-limit=1G",
+      "vendor/bin/phpstan analyse --memory-limit=1G -c phpstan-mockery.neon.dist"
+    ],
     "all": [
       "@test",
       "@phpcs",
