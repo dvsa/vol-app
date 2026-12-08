@@ -78,7 +78,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
 
         $this->irhpPermitRepo->shouldReceive('save')
             ->once()
-            ->with(m::on(function ($irhpPermit) use ($irhpPermitApplication, $irhpPermitRange1, $issueDate, $expiryDate, $pendingStatus) {
+            ->with(m::on(function (IrhpPermit $irhpPermit) use ($irhpPermitApplication, $irhpPermitRange1, $issueDate, $expiryDate, $pendingStatus) {
                 $this->assertSame($irhpPermitApplication, $irhpPermit->getIrhpPermitApplication());
                 $this->assertSame($irhpPermitRange1, $irhpPermit->getIrhpPermitRange());
                 $this->assertSame($issueDate, $irhpPermit->getIssueDate());
@@ -152,7 +152,7 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
 
         $this->irhpPermitRepo->shouldReceive('save')
             ->once()
-            ->with(m::on(function ($irhpPermit) use ($irhpPermitApplication, $irhpPermitRange2, $issueDate, $expiryDate, $pendingStatus) {
+            ->with(m::on(function (IrhpPermit $irhpPermit) use ($irhpPermitApplication, $irhpPermitRange2, $issueDate, $expiryDate, $pendingStatus) {
                 $this->assertSame($irhpPermitApplication, $irhpPermit->getIrhpPermitApplication());
                 $this->assertSame($irhpPermitRange2, $irhpPermit->getIrhpPermitRange());
                 $this->assertSame($issueDate, $irhpPermit->getIssueDate());

@@ -124,7 +124,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(m::type(IrhpApplication::class))
             ->andReturnUsing(
-                function ($irhpApplication) use ($source, $permitType, $licence, $irhpAppId) {
+                function (IrhpApplication $irhpApplication) use ($source, $permitType, $licence, $irhpAppId) {
                     $this->assertSame(
                         $this->refData[$source],
                         $irhpApplication->getSource()

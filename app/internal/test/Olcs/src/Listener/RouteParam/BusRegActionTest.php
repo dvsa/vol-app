@@ -61,7 +61,7 @@ final class BusRegActionTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'busRegId',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegAction';
                 }),

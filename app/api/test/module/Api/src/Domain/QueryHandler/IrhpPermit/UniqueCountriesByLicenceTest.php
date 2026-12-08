@@ -101,7 +101,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
 
         $this->queryHandler->expects('handleQuery')
             ->with(m::type(GetListByLicenceQuery::class), false)
-            ->andReturnUsing(function ($query) use (
+            ->andReturnUsing(function (GetListByLicenceQuery $query) use (
                 $licenceId,
                 $irhpPermitTypeId,
                 $getListByLicenceResults

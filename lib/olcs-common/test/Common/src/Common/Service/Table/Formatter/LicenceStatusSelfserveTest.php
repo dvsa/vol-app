@@ -39,7 +39,7 @@ final class LicenceStatusSelfserveTest extends MockeryTestCase
     public function testFormat($data, $expected): void
     {
         $this->translator->expects('translate')->andReturnUsing(
-            static fn($message) => 'TRANSLATED_' . $message
+            static fn(string $message) => 'TRANSLATED_' . $message
         );
 
         $this->assertSame($expected, $this->sut->format($data, []));

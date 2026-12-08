@@ -35,7 +35,7 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
     {
         $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(false);
         $row = null;
-        $this->conn->shouldReceive('insert')->once()->andReturnUsing(function ($table, $r) use (&$row) {
+        $this->conn->shouldReceive('insert')->once()->andReturnUsing(function (string $table, array $r) use (&$row) {
             $this->assertSame('notify_message', $table);
             $row = $r;
             return 1;
@@ -81,7 +81,7 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
     {
         $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(false);
         $this->conn->shouldReceive('insert')->once()->with('notify_message', m::on(
-            fn($r) => $r['status'] === 'nms_created' && $r['notify_id'] === null && $r['sent_on'] !== null
+            fn(array $r) => $r['status'] === 'nms_created' && $r['notify_id'] === null && $r['sent_on'] !== null
         ))->andReturn('');
 
         $this->sut->recordEmail('a@example.com', [], null, null, null);
@@ -91,7 +91,7 @@ final class NotifyMessageRecorderTest extends MockeryTestCase
     {
         $this->conn->expects('isTransactionActive')->withNoArgs()->andReturn(false);
         $row = null;
-        $this->conn->shouldReceive('insert')->once()->andReturnUsing(function ($t, $r) use (&$row) {
+        $this->conn->shouldReceive('insert')->once()->andReturnUsing(function (string $t, array $r) use (&$row) {
             $row = $r;
             return 1;
         });

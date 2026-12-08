@@ -75,7 +75,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
-            ->andReturnUsing(function ($query) use ($activeIrhpPermit1, $activeIrhpPermit2) {
+            ->andReturnUsing(function (GetListByLicence $query) use ($activeIrhpPermit1, $activeIrhpPermit2) {
                 $this->assertSame(self::LICENCE_ID, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
@@ -167,7 +167,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
-            ->andReturnUsing(function ($query) use ($activeIrhpPermit1, $activeIrhpPermit2) {
+            ->andReturnUsing(function (GetListByLicence $query) use ($activeIrhpPermit1, $activeIrhpPermit2) {
                 $this->assertSame(self::LICENCE_ID, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
@@ -223,7 +223,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
     {
         $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
-            ->andReturnUsing(function ($query) {
+            ->andReturnUsing(function (GetListByLicence $query) {
                 $this->assertSame(self::LICENCE_ID, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
@@ -306,7 +306,7 @@ final class EndIrhpPermitsTest extends AbstractCommandHandlerTestCase
     {
         $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with(m::type(GetListByLicence::class), Query::HYDRATE_OBJECT)
-            ->andReturnUsing(function ($query) {
+            ->andReturnUsing(function (GetListByLicence $query) {
                 $this->assertSame(self::LICENCE_ID, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 

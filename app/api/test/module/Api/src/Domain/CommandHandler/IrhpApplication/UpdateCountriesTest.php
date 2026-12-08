@@ -155,7 +155,7 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull()
             ->shouldReceive('setCountrys')
-            ->withArgs(fn($arg) => $arg instanceof ArrayCollection
+            ->withArgs(fn(ArrayCollection $arg) => $arg instanceof ArrayCollection
                 && $arg->count() == 3
                 && $arg->contains($this->references[Country::class]['DE'])
                 && $arg->contains($this->references[Country::class]['FR'])
@@ -252,7 +252,7 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull()
             ->shouldReceive('setCountrys')
-            ->withArgs(fn($arg) => $arg instanceof ArrayCollection
+            ->withArgs(fn(ArrayCollection $arg) => $arg instanceof ArrayCollection
                 && $arg->count() == 3
                 && $arg->contains($this->references[Country::class]['DE'])
                 && $arg->contains($this->references[Country::class]['FR'])

@@ -156,7 +156,7 @@ final class PhoneNumbersTest extends MockeryTestCase
 
         $seen = [];
         $parser = m::mock(\Dvsa\Olcs\Api\Service\Document\Parser\RtfParser::class);
-        $parser->shouldReceive('replace')->times(7)->andReturnUsing(function ($snippet, $tokens) use (&$seen) {
+        $parser->shouldReceive('replace')->times(7)->andReturnUsing(function (string $snippet, array $tokens) use (&$seen) {
             $seen[] = $tokens;
             return '';
         });

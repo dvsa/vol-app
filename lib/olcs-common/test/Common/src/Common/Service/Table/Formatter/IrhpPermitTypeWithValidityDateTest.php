@@ -34,7 +34,7 @@ final class IrhpPermitTypeWithValidityDateTest extends MockeryTestCase
 
         $this->translator->shouldReceive('translate')->with('imATranslationKey')
             ->andReturnUsing(
-                static fn($key) => '_TRNSLT_' . $key
+                static fn(string $key) => '_TRNSLT_' . $key
             );
 
         $this->assertSame(

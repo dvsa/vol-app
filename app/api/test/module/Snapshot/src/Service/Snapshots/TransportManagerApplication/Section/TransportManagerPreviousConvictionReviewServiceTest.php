@@ -54,7 +54,7 @@ final class TransportManagerPreviousConvictionReviewServiceTest extends MockeryT
 
         $this->mockTranslator->shouldReceive('translate')->with('tm-review-previous-conviction-none')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
         $this->assertSame($expected, $this->sut->getConfig($tma));

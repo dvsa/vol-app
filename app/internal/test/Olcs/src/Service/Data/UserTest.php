@@ -58,7 +58,7 @@ final class UserTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params, $team) {
+                function (Qry $dto) use ($params, $team) {
                     $this->assertSame($params['sort'], $dto->getSort());
                     $this->assertSame($params['order'], $dto->getOrder());
                     $this->assertSame($team, $dto->getTeam());

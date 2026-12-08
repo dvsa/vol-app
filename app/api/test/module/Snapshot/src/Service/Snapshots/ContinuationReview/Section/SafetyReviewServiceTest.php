@@ -30,7 +30,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class)
             ->shouldReceive('translate')
             ->andReturnUsing(
-                fn($arg) => $arg . '_translated'
+                fn(string $arg) => $arg . '_translated'
             )
             ->getMock();
 

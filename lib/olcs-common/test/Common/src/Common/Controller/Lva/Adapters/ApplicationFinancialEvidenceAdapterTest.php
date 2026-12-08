@@ -237,7 +237,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->with(AnnotationBuilder::class)
             ->andReturn(
                 m::mock(AnnotationBuilder::class)->shouldReceive('createQuery')
-                    ->with(m::on(static fn($dto): bool => $dto instanceof DocumentAnalysisList
+                    ->with(m::on(static fn(DocumentAnalysisList $dto): bool => $dto instanceof DocumentAnalysisList
                         && $dto->getApplication() === $applicationId
                         && $dto->getPage() === 1
                         && $dto->getLimit() === 100

@@ -125,7 +125,7 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
         $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->with(m::type(CommunityLicences::class))
             ->once()
-            ->andReturnUsing(function ($query) use (&$capturedListQuery, $communityLicencesResponse) {
+            ->andReturnUsing(function (CommunityLicences $query) use (&$capturedListQuery, $communityLicencesResponse) {
                 $capturedListQuery = $query;
                 return $communityLicencesResponse;
             });

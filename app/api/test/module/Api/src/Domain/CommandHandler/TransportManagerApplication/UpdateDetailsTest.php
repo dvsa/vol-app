@@ -441,7 +441,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TmQualification']
             ->shouldReceive('save')
-            ->withArgs(function ($tmQualification) use ($tm, $expectedQualificationType, $statusUpdateOn) {
+            ->withArgs(function (TmQualification $tmQualification) use ($tm, $expectedQualificationType, $statusUpdateOn) {
                 $this->assertSame(
                     $tm,
                     $tmQualification->getTransportManager()
@@ -545,7 +545,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TmQualification']
             ->shouldReceive('save')
-            ->withArgs(function ($tmQualification) use ($tm, $expectedQualificationType) {
+            ->withArgs(function (TmQualification $tmQualification) use ($tm, $expectedQualificationType) {
                 $this->assertSame(
                     $tm,
                     $tmQualification->getTransportManager()
@@ -639,7 +639,7 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TmQualification']
             ->shouldReceive('save')
-            ->withArgs(function ($tmQualification) use ($tm, $expectedQualificationType) {
+            ->withArgs(function (TmQualification $tmQualification) use ($tm, $expectedQualificationType) {
                 $this->assertSame(
                     $tm,
                     $tmQualification->getTransportManager()

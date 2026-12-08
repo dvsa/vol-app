@@ -57,7 +57,7 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
 
         $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->with(m::type(GetListByLicenceQuery::class))
-            ->andReturnUsing(function ($query) use (
+            ->andReturnUsing(function (GetListByLicenceQuery $query) use (
                 $licenceId
             ) {
                 $this->assertSame($licenceId, $query->getLicence());
@@ -105,7 +105,7 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
 
         $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->with(m::type(GetListByLicenceQuery::class))
-            ->andReturnUsing(function ($query) use (
+            ->andReturnUsing(function (GetListByLicenceQuery $query) use (
                 $licenceId
             ) {
                 $this->assertSame($licenceId, $query->getLicence());

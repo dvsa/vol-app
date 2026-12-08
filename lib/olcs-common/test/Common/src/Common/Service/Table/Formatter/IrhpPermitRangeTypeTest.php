@@ -30,7 +30,7 @@ final class IrhpPermitRangeTypeTest extends MockeryTestCase
 
         $this->translator->shouldReceive('translate')
             ->andReturnUsing(
-                static fn($key) => '_TRNSLT_' . $key
+                static fn(string $key) => '_TRNSLT_' . $key
             );
 
         $this->assertSame(

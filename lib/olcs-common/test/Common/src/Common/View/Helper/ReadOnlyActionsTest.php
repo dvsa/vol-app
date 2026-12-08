@@ -32,7 +32,7 @@ final class ReadOnlyActionsTest extends MockeryTestCase
         $this->mockView = m::mock(RendererInterface::class)
             ->shouldAllowMockingMethod('translate')->expects('translate')->with('Bar')
             ->andReturnUsing(
-                static fn($text) => $text . '-translated'
+                static fn(string $text) => $text . '-translated'
             )
             ->getMock();
 

@@ -56,7 +56,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
             ->with(['exists2' => 'exists2_NewVal', 'new1' => 'new Val', 'new2' => '', 'exists3' => 'exists3_Val'])
             ->once()
             ->andReturnUsing(
-                function ($arg) {
+                function (array $arg) {
                     $this->assertEquals([
                         'exists2' => 'exists2_NewVal',
                         'exists3' => 'exists3_Val',

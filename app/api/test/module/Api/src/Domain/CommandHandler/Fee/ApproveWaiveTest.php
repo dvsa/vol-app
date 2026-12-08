@@ -91,7 +91,7 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->with(
                 m::on(
                     // compare date objects
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 )
             )
             ->once()

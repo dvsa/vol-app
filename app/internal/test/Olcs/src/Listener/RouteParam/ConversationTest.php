@@ -40,7 +40,7 @@ final class ConversationTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'licence',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onConversation';
                 }),
@@ -75,7 +75,7 @@ final class ConversationTest extends TestCase
             ->shouldReceive('createQuery')
             ->twice()
             ->withArgs(
-                function ($licence) {
+                function (Licence $licence) {
                     $this->assertInstanceOf(Licence::class, $licence);
                     $this->assertSame(7, $licence->getId());
                     return true;

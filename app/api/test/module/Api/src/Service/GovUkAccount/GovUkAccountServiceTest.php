@@ -97,7 +97,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
         $this->provider->expects('getState')->withNoArgs()->twice()->andReturn('some_state');
         $this->provider->expects('getNonce')->withNoArgs()->andReturn('some_nonce');
         $this->provider->expects('getAuthorizationUrl')->once()->with(
-            m::on(function ($params) {
+            m::on(function (array $params) {
                 $this->assertArrayHasKey('scope', $params);
                 $this->assertArrayHasKey('redirect_uri', $params);
                 $this->assertSame($this->provider::DEFAULT_SCOPES, $params['scope']);
@@ -123,7 +123,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
         $this->provider->expects('getState')->withNoArgs()->twice()->andReturn('some_state');
         $this->provider->expects('getNonce')->withNoArgs()->andReturn('some_nonce');
         $this->provider->expects('getAuthorizationUrl')->once()->with(
-            m::on(function ($params) {
+            m::on(function (array $params) {
                 $this->assertArrayHasKey('scope', $params);
                 $this->assertArrayHasKey('redirect_uri', $params);
                 $this->assertArrayHasKey('vtr', $params);

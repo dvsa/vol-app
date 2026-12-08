@@ -24,7 +24,7 @@ final class RouteParamsTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 MvcEvent::EVENT_DISPATCH,
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
@@ -46,7 +46,7 @@ final class RouteParamsTest extends TestCase
 
         $sut = new RouteParams();
 
-        $matcher = function ($item) use ($params, $sut) {
+        $matcher = function (RouteParam $item) use ($params, $sut) {
             if (!($item instanceof RouteParam)) {
                 return false;
             }

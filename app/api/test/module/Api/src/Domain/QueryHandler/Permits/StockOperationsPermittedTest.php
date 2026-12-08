@@ -76,7 +76,7 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
 
         $queryHandler->expects('handleQuery')
             ->with(m::type(QueueRunScoringPermittedQry::class))
-            ->andReturnUsing(function ($query) use ($stockId) {
+            ->andReturnUsing(function (QueueRunScoringPermittedQry $query) use ($stockId) {
                 $this->assertSame($stockId, $query->getId());
 
                 return [
@@ -87,7 +87,7 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
 
         $queryHandler->expects('handleQuery')
             ->with(m::type(QueueAcceptScoringAndPostScoringReportPermittedQry::class))
-            ->andReturnUsing(function ($query) use ($stockId) {
+            ->andReturnUsing(function (QueueAcceptScoringAndPostScoringReportPermittedQry $query) use ($stockId) {
                 $this->assertSame($stockId, $query->getId());
 
                 return [
@@ -98,7 +98,7 @@ final class StockOperationsPermittedTest extends QueryHandlerTestCase
 
         $queryHandler->expects('handleQuery')
             ->with(m::type(DeviationDataQry::class))
-            ->andReturnUsing(function ($query) use ($deviationSourceValues) {
+            ->andReturnUsing(function (DeviationDataQry $query) use ($deviationSourceValues) {
                 $this->assertSame($deviationSourceValues, $query->getSourceValues());
 
                 return [

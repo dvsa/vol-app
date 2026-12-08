@@ -113,12 +113,12 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
             ->shouldReceive('replace')
             ->times(2)
             ->andReturnUsing(
-                fn($file, $token) => $file . '_' . implode('|', $token) . '@'
+                fn(string $file, array $token) => $file . '_' . implode('|', $token) . '@'
             )
             ->shouldReceive('getEntitiesAndQuote')
             ->times(6)
             ->andReturnUsing(
-                fn($text) => $text === null ? '' : $text . 'f'
+                fn(?string $text) => $text === null ? '' : $text . 'f'
             )
             ->getMock();
 

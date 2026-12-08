@@ -42,7 +42,7 @@ final class TermsAgreedListenerTest extends MockeryTestCase
         $em->expects('attach')
             ->with(
                 MvcEvent::EVENT_DISPATCH,
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),

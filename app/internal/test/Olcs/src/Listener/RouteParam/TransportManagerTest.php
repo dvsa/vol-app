@@ -40,7 +40,7 @@ final class TransportManagerTest extends MockeryTestCase
         $eventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'transportManager',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onTransportManager';
                 }),
@@ -322,7 +322,7 @@ final class TransportManagerTest extends MockeryTestCase
             ->getMock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->with(m::type(TmQry::class))->once()->andReturnUsing(
-            function ($dto) {
+            function (TmQry $dto) {
                 $this->assertInstanceOf(TmQry::class, $dto);
                 $this->assertSame(1, $dto->getId());
                 return 'TM QUERY';

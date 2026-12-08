@@ -54,7 +54,7 @@ final class TransportManagerMarkerTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'transportManager',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onTransportManagerMarker';
                 }),
@@ -64,7 +64,7 @@ final class TransportManagerMarkerTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'licence',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onLicenceTransportManagerMarker';
                 }),
@@ -74,7 +74,7 @@ final class TransportManagerMarkerTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'application',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onApplicationTransportManagerMarker';
                 }),

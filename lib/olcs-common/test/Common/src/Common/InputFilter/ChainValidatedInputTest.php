@@ -855,7 +855,7 @@ final class ChainValidatedInputTest extends MockeryTestCase
         $this->sut->setFilterChain($this->filterChainThatConvertsAllValuesTo(static::A_FILTERED_INPUT_VALUE));
 
         // Expect
-        $mockValidatorChain->expects('isValid')->withArgs(function ($value, $context) {
+        $mockValidatorChain->expects('isValid')->withArgs(function ($value, array $context) {
             $this->assertSame(static::A_FILTERED_INPUT_VALUE, $value);
             $this->assertSame(static::EMPTY_VALIDATION_CONTEXT, $context);
             return true;

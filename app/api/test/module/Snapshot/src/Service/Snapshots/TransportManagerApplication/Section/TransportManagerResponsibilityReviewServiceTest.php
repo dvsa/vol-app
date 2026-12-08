@@ -43,7 +43,7 @@ final class TransportManagerResponsibilityReviewServiceTest extends MockeryTestC
 
         $this->mockTranslator->shouldReceive('translate')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
         $this->assertSame($expected, $this->sut->getConfig($tma));

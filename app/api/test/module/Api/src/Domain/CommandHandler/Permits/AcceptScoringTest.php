@@ -281,7 +281,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('handleQuery')->once()
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
-            ->andReturnUsing(function ($query) use ($stockId) {
+            ->andReturnUsing(function (CheckAcceptScoringAndPostScoringReportPrerequisites $query) use ($stockId) {
                 $this->assertSame($stockId, $query->getId());
 
                 return [
@@ -292,7 +292,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('handleQuery')->once()
             ->with(m::type(GetScoredPermitList::class))
-            ->andReturnUsing(function ($query) use ($stockId) {
+            ->andReturnUsing(function (GetScoredPermitList $query) use ($stockId) {
                 $this->assertSame($stockId, $query->getStockId());
 
                 return [
@@ -599,7 +599,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $this->sut->expects('handleQuery')
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
-            ->andReturnUsing(function ($query) use ($stockId) {
+            ->andReturnUsing(function (CheckAcceptScoringAndPostScoringReportPrerequisites $query) use ($stockId) {
                 $this->assertSame($stockId, $query->getId());
 
                 return [

@@ -201,7 +201,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
             ->once()
             ->andReturnUsing(
-                function ($type, $now) use ($permitTypeId, $openWindows) {
+                function (int $type, DateTime $now) use ($permitTypeId, $openWindows) {
                     $this->assertSame($permitTypeId, $type);
 
                     $this->assertInstanceOf(DateTime::class, $now);

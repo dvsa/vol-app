@@ -27,7 +27,7 @@ final class InterimVehiclesTest extends MockeryTestCase
         $bookmark = m::mock(InterimVehicles::class)->makePartial();
         $bookmark->shouldReceive('translate')->with('light_goods_vehicle.undertakings.vehicle-bookmark')
             ->andReturnUsing(
-                fn($text) => $text . '_translated'
+                fn(string $text) => $text . '_translated'
             );
 
         $bookmark->setData($data);

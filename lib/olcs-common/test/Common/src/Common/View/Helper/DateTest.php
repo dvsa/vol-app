@@ -25,7 +25,7 @@ final class DateTest extends MockeryTestCase
         $mockTranslator = m::mock(Translate::class);
         $mockTranslator->shouldReceive('__invoke')
             ->andReturnUsing(
-                static fn($text) => $text . '-translated'
+                static fn(string $text) => $text . '-translated'
             );
 
         $this->sut = new Date($mockTranslator);

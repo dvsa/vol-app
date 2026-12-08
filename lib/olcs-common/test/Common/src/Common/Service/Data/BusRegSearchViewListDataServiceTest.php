@@ -60,7 +60,7 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (Qry $dto) use ($params) {
                     $this->assertSame($params['context'], $dto->getContext());
                     return $this->query;
                 }

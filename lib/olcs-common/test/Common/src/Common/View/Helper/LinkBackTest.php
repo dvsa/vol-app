@@ -27,7 +27,7 @@ final class LinkBackTest extends MockeryTestCase
             ->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->zeroOrMoreTimes()
             ->andReturnUsing(
-                static fn($arg) => '_TRLTD_' . $arg
+                static fn(string $arg) => '_TRLTD_' . $arg
             )
             ->getMock();
 

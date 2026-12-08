@@ -209,7 +209,7 @@ final class CommandServiceTest extends MockeryTestCase
         //  mock
         $this->mockRouter
             ->shouldReceive('assemble')->once()->andReturnUsing(
-                static function ($data, $path) use ($dtoData) {
+                static function (array $data, array $path) use ($dtoData) {
                     static::assertSame($dtoData, $data);
                     static::assertSame(['name' => 'api/backend/api/aaa/bbb/' . self::METHOD], $path);
                     return 'unit_uri';

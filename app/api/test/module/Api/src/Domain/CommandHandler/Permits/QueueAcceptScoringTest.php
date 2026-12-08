@@ -45,7 +45,7 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
             ->andReturn($stockId);
 
         $this->sut->expects('handleQuery')
-            ->andReturnUsing(function ($query) use ($stockId) {
+            ->andReturnUsing(function (QueueAcceptScoringAndPostScoringReportPermitted $query) use ($stockId) {
                 $this->assertInstanceOf(QueueAcceptScoringandPostScoringReportPermitted::class, $query);
                 $this->assertSame($stockId, $query->getId());
 
@@ -93,7 +93,7 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
             ->andReturn($stockId);
 
         $this->sut->expects('handleQuery')
-            ->andReturnUsing(function ($query) use ($stockId) {
+            ->andReturnUsing(function (QueueAcceptScoringAndPostScoringReportPermitted $query) use ($stockId) {
                 $this->assertInstanceOf(QueueAcceptScoringAndPostScoringReportPermitted::class, $query);
                 $this->assertSame($stockId, $query->getId());
 

@@ -40,7 +40,7 @@ final class ChecklistControllerTest extends MockeryTestCase
             ->with('continuations.step.header', [1, 3])->andReturn('translated');
         $mockTranslationHelper->shouldReceive('translate')
             ->andReturnUsing(
-                static fn($input) => $input
+                static fn(string $input) => $input
             );
     }
 

@@ -44,7 +44,7 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
         $mockEventManager->shouldReceive('attach')->once()
             ->with(
                 RouteParams::EVENT_PARAM . 'stockId',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onIrhpPermitAdminFurniture';
                 }),

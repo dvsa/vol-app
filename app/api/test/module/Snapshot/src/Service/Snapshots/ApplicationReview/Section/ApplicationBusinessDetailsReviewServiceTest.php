@@ -46,7 +46,7 @@ final class ApplicationBusinessDetailsReviewServiceTest extends MockeryTestCase
     {
         $this->mockTranslator->shouldReceive('translate')->with('review-none-added')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
         $this->assertSame($expected, $this->sut->getConfigFromData($data));

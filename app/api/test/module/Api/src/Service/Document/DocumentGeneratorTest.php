@@ -69,7 +69,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->with('/templates/GVDiscTemplateGotenberg.rtf');
 
         $isRepoTemplate = m::on(
-            static fn ($file) => $file instanceof \Dvsa\Olcs\DocumentShare\Data\Object\File
+            static fn (DsFile $file) => $file instanceof \Dvsa\Olcs\DocumentShare\Data\Object\File
                 && $file->getContent() === $expectedContent
         );
 
@@ -300,7 +300,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $this->fileUploader
             ->expects('upload')
             ->andReturnUsing(
-                function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
+                function (string $fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
                     $this->assertSame($expectBody, $file->getContent());
 
@@ -383,7 +383,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $this->fileUploader
             ->expects('upload')
             ->andReturnUsing(
-                function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
+                function (string $fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
                     $this->assertSame($expectBody, $file->getContent());
 
@@ -438,7 +438,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $this->fileUploader
             ->expects('upload')
             ->andReturnUsing(
-                function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
+                function (string $fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
                     $this->assertSame($expectBody, $file->getContent());
 

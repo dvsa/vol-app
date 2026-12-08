@@ -84,7 +84,7 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($organisationPermitsQry) use ($queryResult, $orgId, $permitTypeId, $stockId) {
+                function (OrganisationAvailableLicences $organisationPermitsQry) use ($queryResult, $orgId, $permitTypeId, $stockId) {
                     /** @var OrganisationAvailableLicences $organisationPermitsQry */
                     $this->assertInstanceOf(OrganisationAvailableLicences::class, $organisationPermitsQry);
                     $data = $organisationPermitsQry->getArrayCopy();

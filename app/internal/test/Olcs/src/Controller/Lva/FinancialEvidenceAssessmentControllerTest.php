@@ -66,7 +66,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut->expects('getIdentifier')->withNoArgs()->andReturn(42);
 
         $sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
-            ->with(m::on(static function ($query) use ($expectedKey): bool {
+            ->with(m::on(static function (DocumentAnalysisList $query) use ($expectedKey): bool {
                 if (!$query instanceof DocumentAnalysisList) {
                     return false;
                 }
@@ -308,7 +308,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             $this->assessedAnalysis(9, 'fail'),
         ]));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($command): bool => $command instanceof AcceptDocumentAnalysisReview
+            ->with(m::on(static fn(AcceptDocumentAnalysisReview $command): bool => $command instanceof AcceptDocumentAnalysisReview
                 && $command->getArrayCopy() === ['id' => 9]))
             ->andReturn($this->commandResponse(true, 'APPROVED'));
         $response = $this->expectRedirectToRefresh($sut);
@@ -490,7 +490,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             $form = m::mock(Form::class);
             $formHelper->expects('createForm')->with('HeaderSearch', false, false)->andReturn($form);
             $form->expects('bind')->with(m::on(
-                static fn($session): bool => $session instanceof Container && $session->getName() === 'search'
+                static fn(Container $session): bool => $session instanceof Container && $session->getName() === 'search'
             ))->andReturnNull();
 
             $this->assertSame($form, $controller->getSearchForm());
@@ -655,7 +655,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
+            ->with(m::on(static fn(OverrideDocumentAnalysisFlag $c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && (int)$c->getId() === 9 && $c->getRow() === 'largeDeposit' && $c->getComment() === 'Checked by hand'
                 && $c->getChangeRecommendation() === 'Y'))
             ->andReturn($this->commandResponse(true, null));
@@ -702,7 +702,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
+            ->with(m::on(static fn(OverrideDocumentAnalysisFlag $c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && $c->getComment() === 'Just a note' && $c->getChangeRecommendation() === 'N'))
             ->andReturn($this->commandResponse(true, null));
         $response = $this->expectRedirectBackToChangeReview($sut);
@@ -777,7 +777,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag && $c->getComment() === ''))
+            ->with(m::on(static fn(OverrideDocumentAnalysisFlag $c): bool => $c instanceof OverrideDocumentAnalysisFlag && $c->getComment() === ''))
             ->andReturn($this->commandResponse(true, null));
         $response = $this->expectRedirectBackToChangeReview($sut);
 
@@ -851,7 +851,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
+            ->with(m::on(static fn(OverrideDocumentAnalysisFlag $c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'Y'
                 && $c->getComment() === 'A better reason'))
             ->andReturn($this->commandResponse(true, null));
@@ -871,7 +871,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
+            ->with(m::on(static fn(OverrideDocumentAnalysisFlag $c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'N'))
             ->andReturn($this->commandResponse(true, null));
         $this->expectRedirectBackToChangeReview($sut);
@@ -893,7 +893,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverrideDocumentAnalysisFlag
+            ->with(m::on(static fn(OverrideDocumentAnalysisFlag $c): bool => $c instanceof OverrideDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'N' && $c->getComment() === ''))
             ->andReturn($this->commandResponse(true, null));
         $this->expectRedirectBackToChangeReview($sut);
@@ -933,7 +933,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
+            ->with(m::on(static fn(OverridePassedDocumentAnalysisFlag $c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && (int)$c->getId() === 9 && $c->getRow() === 'largeDeposit' && $c->getComment() === 'Checked by hand'
                 && $c->getChangeRecommendation() === 'Y'))
             ->andReturn($this->commandResponse(true, null));
@@ -980,7 +980,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
+            ->with(m::on(static fn(OverridePassedDocumentAnalysisFlag $c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && $c->getComment() === 'Just a note' && $c->getChangeRecommendation() === 'N'))
             ->andReturn($this->commandResponse(true, null));
         $response = $this->expectRedirectBackToChangeReview($sut);
@@ -1072,7 +1072,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
+            ->with(m::on(static fn(OverridePassedDocumentAnalysisFlag $c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'Y'
                 && $c->getComment() === 'A better reason'))
             ->andReturn($this->commandResponse(true, null));
@@ -1092,7 +1092,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
+            ->with(m::on(static fn(OverridePassedDocumentAnalysisFlag $c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'N'
                 && $c->getComment() === 'Changed in error'))
             ->andReturn($this->commandResponse(true, null));
@@ -1119,7 +1119,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
+            ->with(m::on(static fn(OverridePassedDocumentAnalysisFlag $c): bool => $c instanceof OverridePassedDocumentAnalysisFlag
                 && $c->getRow() === 'name' && $c->getChangeRecommendation() === 'N' && $c->getComment() === ''))
             ->andReturn($this->commandResponse(true, null));
         $this->expectRedirectBackToChangeReview($sut);
@@ -1242,7 +1242,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flash);
         $sut->expects('getRequest')->withNoArgs()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($c): bool => $c instanceof UpdateDocumentAnalysisAssessmentStatus
+            ->with(m::on(static fn(UpdateDocumentAnalysisAssessmentStatus $c): bool => $c instanceof UpdateDocumentAnalysisAssessmentStatus
                 && (int)$c->getId() === 9 && $c->getStatus() === $decision))
             ->andReturn($this->commandResponse(true, $decision));
         $response = new Response();
@@ -1505,7 +1505,7 @@ final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
         $sut = $this->createSut(ApplicationController::class, $flashMessenger);
         $sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($this->postRequest($post));
         $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
-            ->with(m::on(static fn($command): bool => $command instanceof UpdateDocumentAnalysisAssessmentStatus
+            ->with(m::on(static fn(UpdateDocumentAnalysisAssessmentStatus $command): bool => $command instanceof UpdateDocumentAnalysisAssessmentStatus
                 && (int)$command->getId() === 9 && $command->getStatus() === 'APPROVED'))
             ->andReturn($apiResponse);
         $redirectResponse = $this->expectRedirectBackToChangeReview($sut);

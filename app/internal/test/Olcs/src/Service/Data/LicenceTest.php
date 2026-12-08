@@ -52,7 +52,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (Qry $dto) use ($params) {
                     $this->assertSame($params['sort'], $dto->getSort());
                     $this->assertSame($params['order'], $dto->getOrder());
                     $this->assertSame($params['excludeStatuses'], []);

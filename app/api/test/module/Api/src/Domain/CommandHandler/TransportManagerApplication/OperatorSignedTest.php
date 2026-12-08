@@ -179,7 +179,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
         $application->shouldReceive('getId')->with()->twice()->andReturn(76);
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once()->andReturnUsing(
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) {
 
                 $this->assertSame('email.transport-manager-confirmed.subject', $message->getSubject());
                 $this->assertSame('email1', $message->getTo());

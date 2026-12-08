@@ -14,6 +14,8 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use DateTime;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandlerTestCase
 {
@@ -53,7 +55,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
             ->once()
             ->andReturnUsing(
-                function ($irhpPermitTypeIdParam, $now) use ($irhpPermitTypeId, $openWindows) {
+                function (int $irhpPermitTypeIdParam, DateTime $now) use ($irhpPermitTypeId, $openWindows) {
                     $this->assertSame($irhpPermitTypeId, $irhpPermitTypeIdParam);
                     $this->assertSame(
                         date('Y-m-d'),
@@ -70,7 +72,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->twice()
             ->andReturnUsing(
                 function (
-                    $irhpPermitApplication
+                    IrhpPermitApplication $irhpPermitApplication
                 ) use (
                     $irhpApplication,
                     &$windowsWithCreatedIrhpPermitApplications
@@ -150,7 +152,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->once()
             ->andReturnUsing(
                 function (
-                    $irhpPermitApplication
+                    IrhpPermitApplication $irhpPermitApplication
                 ) use (
                     $irhpApplication,
                     &$windowsWithCreatedIrhpPermitApplications
@@ -206,7 +208,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
             ->once()
             ->andReturnUsing(
-                function ($irhpPermitTypeIdParam, $now) use ($irhpPermitTypeId, $openWindows) {
+                function (int $irhpPermitTypeIdParam, DateTime $now) use ($irhpPermitTypeId, $openWindows) {
                     $this->assertSame($irhpPermitTypeId, $irhpPermitTypeIdParam);
                     $this->assertSame(
                         date('Y-m-d'),
@@ -223,7 +225,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->once()
             ->andReturnUsing(
                 function (
-                    $irhpPermitApplication
+                    IrhpPermitApplication $irhpPermitApplication
                 ) use (
                     $irhpApplication,
                     &$windowsWithCreatedIrhpPermitApplications

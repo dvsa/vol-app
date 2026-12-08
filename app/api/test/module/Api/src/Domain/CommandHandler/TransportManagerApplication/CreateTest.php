@@ -22,6 +22,7 @@ use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication as TransportManagerApplicationEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\Queue\Queue;
+use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 
 /**
  * CreateTest
@@ -123,7 +124,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);
         $person->shouldReceive('setBirthDate')
             ->andReturnUsing(
-                function ($date) {
+                function (DateTime $date) {
                     $this->assertEquals(new \Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime('2015-11-26'), $date);
                 }
             )

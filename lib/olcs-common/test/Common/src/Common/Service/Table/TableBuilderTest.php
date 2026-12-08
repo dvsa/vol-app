@@ -1095,7 +1095,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->times(2)
             ->with('{{[elements/actionButton]}}', m::any())
             ->andReturnUsing(
-                static fn($content, $details) => $details['name']
+                static fn(string $content, array $details) => $details['name']
             );
         $mockContentHelper
             ->shouldReceive('replaceContent')
@@ -1143,7 +1143,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->expects('replaceContent')
             ->with('{{[elements/actionButton]}}', m::any())
             ->andReturnUsing(
-                static fn($content, $details) => $details['name']
+                static fn(string $content, array $details) => $details['name']
             );
         $mockContentHelper
             ->shouldReceive('replaceContent')
@@ -1195,7 +1195,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->shouldReceive('replaceContent')
             ->with('{{[elements/actionButton]}}', m::any())->twice()
             ->andReturnUsing(
-                static fn($content, $details) => $details['name']
+                static fn(string $content, array $details) => $details['name']
             );
         $mockContentHelper
             ->shouldReceive('replaceContent')
@@ -1554,7 +1554,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->times(4)
             ->with('{{[elements/actionButton]}}', m::any())
             ->andReturnUsing(
-                static fn($content, $details) => key($details) . '-' . current($details)
+                static fn(string $content, array $details) => key($details) . '-' . current($details)
             );
         $mockContentHelper
             ->expects('replaceContent')

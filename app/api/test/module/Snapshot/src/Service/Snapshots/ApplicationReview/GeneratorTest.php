@@ -47,7 +47,7 @@ final class GeneratorTest extends MockeryTestCase
 
         $sm->shouldReceive('setService')
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
+                function (string $alias, AbstractReviewService $service) use ($sm) {
                     $sm->expects('get')->with($alias)->andReturn($service);
                     $sm->expects('has')->with($alias)->andReturn(true);
                     return $sm;

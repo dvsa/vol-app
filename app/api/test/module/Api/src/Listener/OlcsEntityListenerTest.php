@@ -57,7 +57,7 @@ final class OlcsEntityListenerTest extends MockeryTestCase
         $mockSl
             ->shouldReceive('get')
             ->andReturnUsing(
-                function ($key) {
+                function (string $key) {
                     $map = [
                         AuthorizationService::class => $this->mockAuth,
                         'RepositoryServiceManager' => $this->mockRepoManager,

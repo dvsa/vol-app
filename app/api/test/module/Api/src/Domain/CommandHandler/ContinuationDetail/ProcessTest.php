@@ -179,7 +179,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(Licence::LICENCE_TYPE_SPECIAL_RESTRICTED),
                 m::on(
                     // compare date objects
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 ),
                 $this->mapReference(TrafficArea::class, 'B')
             )
@@ -299,7 +299,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL),
                 m::on(
                     // compare date objects
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 ),
                 $this->mapReference(TrafficArea::class, 'N')
             )
@@ -360,7 +360,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL),
                 m::on(
                     // compare date objects
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 ),
                 $this->mapReference(TrafficArea::class, 'B')
             )

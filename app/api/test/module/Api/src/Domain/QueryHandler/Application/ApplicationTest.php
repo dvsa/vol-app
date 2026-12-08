@@ -61,7 +61,7 @@ final class ApplicationTest extends QueryHandlerTestCase
         ];
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
-            ->andReturnUsing(fn ($permission) => $permission === Permission::SELFSERVE_USER && $this->isExternal);
+            ->andReturnUsing(fn (string $permission) => $permission === Permission::SELFSERVE_USER && $this->isExternal);
 
         parent::setUp();
     }

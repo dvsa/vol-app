@@ -119,7 +119,7 @@ final class UpdateTemplateSourceMdValidationTest extends AbstractCommandHandlerT
         $this->mockedSmServices['TemplatePlainTextTwigRenderer']->shouldReceive('renderString')
             ->with('Hello {{ name }}', ['name' => 'Smith & Sons'])
             ->once()
-            ->andReturnUsing(function ($src, $vars) use ($real, &$rendered) {
+            ->andReturnUsing(function (string $src, array $vars) use ($real, &$rendered) {
                 return $rendered = $real->renderString($src, $vars);
             });
         $this->mockedSmServices['TemplateTwigRenderer']->shouldNotReceive('renderString');

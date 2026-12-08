@@ -83,7 +83,7 @@ final class RejectWaiveTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setCompletedDate')
             ->with(
                 m::on(
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 )
             )
             ->once()

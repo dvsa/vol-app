@@ -31,6 +31,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Letter\LetterInstance;
 
 /**
  * PreviewComposition
@@ -165,7 +166,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $captured = null;
         $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->andReturnUsing(function ($letterInstance) use (&$captured) {
+            ->andReturnUsing(function (LetterInstance $letterInstance) use (&$captured) {
                 $captured = $letterInstance;
                 return '<p>rendered</p>';
             });
@@ -195,7 +196,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $captured = null;
         $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->andReturnUsing(function ($letterInstance) use (&$captured) {
+            ->andReturnUsing(function (LetterInstance $letterInstance) use (&$captured) {
                 $captured = $letterInstance;
                 return '';
             });
@@ -222,7 +223,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $captured = null;
         $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->andReturnUsing(function ($letterInstance) use (&$captured) {
+            ->andReturnUsing(function (LetterInstance $letterInstance) use (&$captured) {
                 $captured = $letterInstance;
                 return '';
             });
@@ -352,7 +353,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $captured = null;
         $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->andReturnUsing(function ($letterInstance) use (&$captured) {
+            ->andReturnUsing(function (LetterInstance $letterInstance) use (&$captured) {
                 $captured = $letterInstance;
                 return '';
             });

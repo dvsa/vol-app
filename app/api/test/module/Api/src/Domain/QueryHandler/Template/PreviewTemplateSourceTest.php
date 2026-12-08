@@ -149,7 +149,7 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
         $real = (new \Dvsa\Olcs\Api\Service\Template\PlainTextTwigRendererFactory())($container, 'x');
         $this->mockedSmServices['TemplatePlainTextTwigRenderer']->expects('renderString')
             ->with('Hi {{ name }}', ['name' => 'Smith & Sons\' <Haulage>'])
-            ->andReturnUsing(fn ($src, $vars) => $real->renderString($src, $vars));
+            ->andReturnUsing(fn (string $src, array $vars) => $real->renderString($src, $vars));
 
         $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);
 

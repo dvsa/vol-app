@@ -35,7 +35,7 @@ final class LicenceFurnitureTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'licence',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onLicenceFurniture';
                 }),
@@ -124,7 +124,7 @@ final class LicenceFurnitureTest extends TestCase
                 m::mock()->shouldReceive('set')->once()
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
-                        function ($view) {
+                        function (ViewModel $view) {
                             $this->assertSame('sections/licence/partials/right', $view->getTemplate());
                         }
                     )

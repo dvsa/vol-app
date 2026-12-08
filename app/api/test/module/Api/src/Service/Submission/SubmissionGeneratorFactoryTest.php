@@ -20,7 +20,7 @@ final class SubmissionGeneratorFactoryTest extends MockeryTestCase
         $mockSl = m::mock(ContainerInterface::class)
             ->shouldReceive('get')->twice()
             ->andReturnUsing(
-                function ($class) {
+                function (string $class) {
                     $map = [
                         SectionGeneratorPluginManager::class => m::mock(SectionGeneratorPluginManager::class),
                         'config' => [

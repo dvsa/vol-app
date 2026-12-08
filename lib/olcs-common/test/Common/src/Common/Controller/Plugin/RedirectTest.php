@@ -87,7 +87,7 @@ final class RedirectTest extends MockeryTestCase
         $url->expects('fromRoute')
             ->with($route, $params, m::type('array'), false)
             ->andReturnUsing(
-                function ($route, $params, $options) {
+                function (string $route, array $params, array $options) {
                     $this->assertNotEmpty($options['query']['reload']);
                     return 'URI';
                 }

@@ -50,7 +50,7 @@ final class InterimConditionsUndertakingsTest extends QueryHandlerTestCase
         $entity = m::mock(Entity::class)->makePartial();
         $entity->expects('serialize')
             ->andReturnUsing(
-                function ($bundle) {
+                function (array $bundle) {
 
                     $this->assertInstanceOf(Criteria::class, $bundle['licence']['conditionUndertakings']['criteria']);
 

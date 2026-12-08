@@ -90,7 +90,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['FileUploader']
             ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
                     $this->assertSame(self::BODY, $file->getContent());
 
@@ -169,7 +169,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['FileUploader']
             ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
                     $this->assertSame(self::BODY, $file->getContent());
 
@@ -249,7 +249,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['FileUploader']
             ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
                     $this->assertSame(self::BODY, $file->getContent());
 
@@ -328,7 +328,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['FileUploader']
             ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
                     $this->assertSame(self::BODY, $file->getContent());
 
@@ -392,7 +392,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['FileUploader']
             ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
                     $this->assertSame(self::BODY, $file->getContent());
 
@@ -451,7 +451,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['FileUploader']
             ->expects('upload')
             ->andReturnUsing(
-                function ($fileName, DsFile $file) use ($expectMimeType) {
+                function (string $fileName, DsFile $file) use ($expectMimeType) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
 
                     $this->assertSame(self::BODY, gzuncompress($file->getContent()));

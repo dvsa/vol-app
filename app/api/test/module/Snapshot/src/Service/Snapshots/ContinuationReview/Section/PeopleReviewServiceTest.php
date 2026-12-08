@@ -29,7 +29,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class)
             ->shouldReceive('translate')->with('continuations.people-empty-table-message.org_t_rc')
             ->andReturnUsing(
-                fn($arg) => $arg . '_translated'
+                fn(string $arg) => $arg . '_translated'
             )
             ->getMock();
 

@@ -278,7 +278,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && null === $command->getId())->once()->andReturn($homeAddressSaveResult);
 
         // Define Expectation
-        $this->contactDetailsRepository()->shouldReceive('save')->withArgs(fn($entity) => $entity instanceof ContactDetailsEntity
+        $this->contactDetailsRepository()->shouldReceive('save')->withArgs(fn(ContactDetailsEntity $entity) => $entity instanceof ContactDetailsEntity
             && ($address = $entity->getAddress()) instanceof Address
             && $address->getId() === $newHomeAddressId)->once()->andReturnNull();
 
@@ -367,7 +367,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 $entity->setId($id);
                 return $entity;
             })->byDefault();
-            $instance->allows('getReference')->andReturnUsing(function ($class, $id) {
+            $instance->allows('getReference')->andReturnUsing(function (string $class, int $id) {
                 $entity = new $class();
                 $entity->setId($id);
                 return $entity;

@@ -88,7 +88,7 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('handleQuery')
             ->once()
-            ->andReturnUsing(function ($query) {
+            ->andReturnUsing(function (RangeByPermitNumber $query) {
                 $targetRange = m::mock(IrhpPermitRange::class)->makePartial();
                 $targetRange->setId(7);
                 return [
@@ -231,7 +231,7 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('handleQuery')
             ->once()
-            ->andReturnUsing(function ($query) {
+            ->andReturnUsing(function (RangeByPermitNumber $query) {
                 $targetRange = m::mock(IrhpPermitRange::class)->makePartial();
                 $targetRange->setId(7);
                 return [

@@ -42,7 +42,7 @@ final class UpdateUserLastLoginAtTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('save')
             ->once()
-            ->with(m::on(function ($user) {
+            ->with(m::on(function (UserEntity $user) {
                 if ($user->getId() !== self::USER_ID) {
                     return false;
                 }

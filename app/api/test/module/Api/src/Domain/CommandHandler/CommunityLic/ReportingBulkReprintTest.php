@@ -33,7 +33,7 @@ final class ReportingBulkReprintTest extends AbstractCommandHandlerTestCase
 
         $this->mockFileUploader->shouldReceive('upload')
             ->once()
-            ->andReturnUsing(function ($uploadPath, $file) {
+            ->andReturnUsing(function (string $uploadPath, ContentStoreFile $file) {
                 $expectedContent = "result line 1\r\nresult line 2\r\nresult line 3";
                 $this->assertSame('documents/Report/csvFilename.log', $uploadPath);
                 $this->assertInstanceOf(ContentStoreFile::class, $file);

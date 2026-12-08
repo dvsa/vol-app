@@ -32,7 +32,7 @@ final class SubCategoryDescriptionTest extends AbstractListDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($subCategory) {
+                function (Qry $dto) use ($subCategory) {
                     $this->assertEquals($subCategory, $dto->getSubCategory());
                     return $this->query;
                 }

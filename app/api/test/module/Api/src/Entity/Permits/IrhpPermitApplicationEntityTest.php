@@ -554,10 +554,10 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitApplication->expects('genericGetProdRefForTier')
             ->andReturnUsing(
                 function (
-                    $validityStart,
-                    $validityEnd,
-                    $now,
-                    $tieredProductReferenceArray
+                    DateTime $validityStart,
+                    DateTime $validityEnd,
+                    DateTime $now,
+                    array $tieredProductReferenceArray
                 ) use (
                     $tieredProductReference,
                     $stockValidFrom,

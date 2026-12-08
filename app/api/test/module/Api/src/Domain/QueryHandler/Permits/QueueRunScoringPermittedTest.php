@@ -42,7 +42,7 @@ final class QueueRunScoringPermittedTest extends QueryHandlerTestCase
         $queryHandler = m::mock(AbstractQueryHandler::class);
         $queryHandler->expects('handleQuery')
             ->with(m::type(CheckRunScoringPrerequisites::class))
-            ->andReturnUsing(function ($query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
+            ->andReturnUsing(function (CheckRunScoringPrerequisites $query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
                 $this->assertSame($stockId, $query->getId());
 
                 return [

@@ -104,7 +104,7 @@ final class DevNotifyTransportTest extends MockeryTestCase
 
         $recorder->shouldReceive('recordEmail')->once()->with(
             'user@example.com',
-            m::on(fn($c) => $c['licence'] === 3),
+            m::on(fn(array $c) => $c['licence'] === 3),
             null,
             null,
             null

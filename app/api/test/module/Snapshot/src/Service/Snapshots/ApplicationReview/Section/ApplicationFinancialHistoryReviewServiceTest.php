@@ -47,7 +47,7 @@ final class ApplicationFinancialHistoryReviewServiceTest extends MockeryTestCase
     {
         $this->mockTranslator->shouldReceive('translate')->with('application-review-financial-history-evidence-send')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
         $this->assertSame($expected, $this->sut->getConfigFromData($data));

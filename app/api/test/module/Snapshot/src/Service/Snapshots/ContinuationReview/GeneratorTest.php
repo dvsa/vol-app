@@ -48,10 +48,10 @@ final class GeneratorTest extends MockeryTestCase
         ];
 
         $sm->shouldReceive('get')->twice()->andReturnUsing(
-            fn($key) => $this->services[$key]
+            fn(string $key) => $this->services[$key]
         );
         $sm->shouldReceive('has')->andReturnUsing(
-            fn($key) => array_key_exists($key, $this->services)
+            fn(string $key) => array_key_exists($key, $this->services)
         );
 
         $this->viewRenderer = m::mock(PhpRenderer::class);
@@ -211,7 +211,7 @@ final class GeneratorTest extends MockeryTestCase
             ->once()
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
-                fn($view) => $view
+                fn(ViewModel $view) => $view
             );
     }
 

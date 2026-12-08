@@ -43,13 +43,13 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslationHelperService::class);
         $mockTranslator->shouldReceive('translateReplace')->once()
             ->andReturnUsing(
-                fn($string, $vars) => 'translated-' . $string . '-' . implode('-', $vars)
+                fn(string $string, array $vars) => 'translated-' . $string . '-' . implode('-', $vars)
             );
 
         $mockUrl = m::mock(UrlHelperService::class);
         $mockUrl->shouldReceive('fromRoute')->twice()
             ->andReturnUsing(
-                fn($route, $params) => $route . '-' . implode('-', $params)
+                fn(string $route, array $params) => $route . '-' . implode('-', $params)
             );
 
         $this->sut = new LvaOperatingCentre($formHelper, $mockTranslator, $mockUrl);

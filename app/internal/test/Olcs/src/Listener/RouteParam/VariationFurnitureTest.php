@@ -51,7 +51,7 @@ final class VariationFurnitureTest extends TestCase
         $events->expects('attach')
             ->with(
                 'route.param.application',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onVariationFurniture';
                 }),

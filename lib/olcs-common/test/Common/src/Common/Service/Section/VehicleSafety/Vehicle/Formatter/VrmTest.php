@@ -36,7 +36,7 @@ final class VrmTest extends \PHPUnit\Framework\TestCase
         $mockUrlHelper = m::mock(UrlHelperService::class);
         $mockUrlHelper->shouldReceive('fromRoute')
             ->once()
-            ->andReturnUsing(static fn($route, $params, $args, $routeMatch) => json_encode($params));
+            ->andReturnUsing(static fn($route, array $params, array $args, bool $routeMatch) => json_encode($params));
 
         $sut = new Vrm($mockUrlHelper);
         $output = $sut->format($data, $column);

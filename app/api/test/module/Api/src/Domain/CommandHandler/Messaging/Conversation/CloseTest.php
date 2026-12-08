@@ -16,6 +16,7 @@ use Dvsa\Olcs\Transfer\Command\Task\CloseTasks;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Messaging\MessagingConversation;
 
 final class CloseTest extends AbstractCommandHandlerTestCase
 {
@@ -62,7 +63,7 @@ final class CloseTest extends AbstractCommandHandlerTestCase
             ->expects('save')
             ->with(
                 m::on(
-                    function ($conversation) {
+                    function (MessagingConversation $conversation) {
                         $this->assertTrue($conversation->getIsClosed());
                         return true;
                     },

@@ -260,7 +260,7 @@ final class OperatingCentresTest extends MockeryTestCase
         $this->mockTranslator
             ->shouldReceive('translateReplace')->times(3)
             ->andReturnUsing(
-                static function ($key, $args) {
+                static function (string $key, array $args) {
                     static::assertSame(key($args) . '_' . self::LOCATION, $key);
                     return self::TRANSL . current($args);
                 }

@@ -90,13 +90,13 @@ final class IrhpApplicationFeeControllerTest extends MockeryTestCase
     {
         $this->handleCommand
             ->expects('__invoke')
-            ->with(m::on(static fn ($command): bool => $command instanceof PayOutstandingFees
+            ->with(m::on(static fn (PayOutstandingFees $command): bool => $command instanceof PayOutstandingFees
                 && $command->getIrhpApplication() === 21))
             ->andReturn($this->answer(['id' => ['transaction' => 77], 'messages' => []]));
 
         $this->handleQuery
             ->expects('__invoke')
-            ->with(m::on(static fn ($query): bool => $query instanceof Transaction && $query->getId() === 77))
+            ->with(m::on(static fn (Transaction $query): bool => $query instanceof Transaction && $query->getId() === 77))
             ->andReturn($this->answer(['gatewayUrl' => 'https://gateway.example/pay', 'reference' => 'OLCS-01']));
 
         $view = $this->sut->paymentAction();

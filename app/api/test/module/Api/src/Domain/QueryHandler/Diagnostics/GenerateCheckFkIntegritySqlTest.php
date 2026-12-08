@@ -34,7 +34,7 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
             ->andReturn($this->mockPdo);
 
         $this->mockPdo->shouldReceive('quote')->andReturnUsing(
-            fn($str) => var_export("[[$str]]", true)
+            fn(string $str) => var_export("[[$str]]", true)
         );
 
         parent::setUp();

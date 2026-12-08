@@ -57,7 +57,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
             ->withAnyArgs()
-            ->andReturnUsing(fn($html, $context) => $html)
+            ->andReturnUsing(fn(string $html, array $context) => $html)
             ->byDefault();
 
         $mockAppendixRenderer = m::mock(SectionRendererInterface::class);
@@ -728,7 +728,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         // Verify context is passed with licence and application IDs
         $mockSectionRenderer->shouldReceive('render')
-            ->with($mockSection, m::on(fn($context) => isset($context['licence']) && $context['licence'] === 123
+            ->with($mockSection, m::on(fn(array $context) => isset($context['licence']) && $context['licence'] === 123
                 && isset($context['application']) && $context['application'] === 456))
             ->once()
             ->andReturn('<div class="section">Content</div>');
@@ -791,7 +791,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         // Verify all context IDs are present
         $mockSectionRenderer->shouldReceive('render')
-            ->with($mockSection, m::on(fn($context) => $context['licence'] === 111
+            ->with($mockSection, m::on(fn(array $context) => $context['licence'] === 111
                 && $context['application'] === 222
                 && $context['user'] === 333
                 && $context['case'] === 444
@@ -891,7 +891,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         // Verify context is passed to issue renderer
         $mockIssueRenderer->shouldReceive('render')
-            ->with($mockIssue, m::on(fn($context) => isset($context['licence']) && $context['licence'] === 789))
+            ->with($mockIssue, m::on(fn(array $context) => isset($context['licence']) && $context['licence'] === 789))
             ->once()
             ->andReturn('<div class="issue">Issue content</div>');
 
@@ -956,7 +956,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
             ->once()
-            ->with(m::on(fn($html) => str_contains((string) $html, '[[TODAYS_DATE]]')), m::on(fn($context) => isset($context['licence']) && $context['licence'] === 123))
+            ->with(m::on(fn($html) => str_contains((string) $html, '[[TODAYS_DATE]]')), m::on(fn(array $context) => isset($context['licence']) && $context['licence'] === 123))
             ->andReturn('<html><p>Section content with 23rd January 2026</p> 23rd January 2026</html>');
 
         $result = $this->sut->renderPreview($mockLetterInstance, $mockTemplate);
@@ -1000,7 +1000,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
             ->once()
             ->with('<div class="letter-content"><div class="sections"><div class="section">Content</div></div></div>', ['isNi' => false])
-            ->andReturnUsing(fn($html, $context) => $html);
+            ->andReturnUsing(fn(string $html, array $context) => $html);
 
         $result = $this->sut->renderPreview($mockLetterInstance, null);
 
@@ -1042,7 +1042,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabsInHtml')
             ->once()
             ->with('<div class="letter-content"><div class="sections"><div class="section">Content</div></div></div>', ['licence' => 7, 'isNi' => true])
-            ->andReturnUsing(fn($html, $context) => $html);
+            ->andReturnUsing(fn(string $html, array $context) => $html);
 
         $this->sut->renderPreview($mockLetterInstance, null, isNiOverride: true);
     }
@@ -1062,7 +1062,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
 
         $this->mockVolGrabReplacementService->expects('replaceGrabs')
             ->withAnyArgs()
-            ->andReturnUsing(fn($json, $context) => $json);
+            ->andReturnUsing(fn(string $json, array $context) => $json);
 
         $mockRenderer = m::mock(SectionRendererInterface::class);
         $mockRenderer->shouldReceive('render')->withAnyArgs()->andReturn('')->byDefault();
@@ -1278,7 +1278,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     {
         $this->mockVolGrabReplacementService->shouldReceive('replaceGrabs')
             ->withAnyArgs()
-            ->andReturnUsing(fn($json, $context) => $json)
+            ->andReturnUsing(fn(string $json, array $context) => $json)
             ->byDefault();
 
         $mockRenderer = m::mock(SectionRendererInterface::class);

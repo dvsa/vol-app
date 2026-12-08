@@ -39,7 +39,7 @@ final class ByApplicationToLicenceTest extends QueryHandlerTestCase
         $this->repoMap[Repository\Application::class]->expects('fetchById')->with(1)->andReturn($mockApplication);
 
         $this->queryHandler->shouldReceive('handleQuery')
-                           ->with(m::on(function ($argument) {
+                           ->with(m::on(function (ByLicence $argument) {
                                $this->assertInstanceOf(ByLicence::class, $argument);
                                $this->assertSame(
                                    2,

@@ -43,7 +43,7 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
         $queryHandler = m::mock(AbstractQueryHandler::class);
         $queryHandler->expects('handleQuery')
             ->with(m::type(MaxStockPermitsQry::class))
-            ->andReturnUsing(function ($query) use ($licenceId, $expectedResult) {
+            ->andReturnUsing(function (MaxStockPermitsQry $query) use ($licenceId, $expectedResult) {
                 $this->assertSame($licenceId, $query->getLicence());
 
                 return $expectedResult;

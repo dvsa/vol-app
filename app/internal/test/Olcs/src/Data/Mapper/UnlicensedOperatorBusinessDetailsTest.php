@@ -237,7 +237,7 @@ final class UnlicensedOperatorBusinessDetailsTest extends TestCase
         $form
             ->expects('setMessages')
             ->andReturnUsing(
-                function ($messages) use (&$formErrors) {
+                function (array $messages) use (&$formErrors) {
                     $formErrors = $messages;
                 }
             );

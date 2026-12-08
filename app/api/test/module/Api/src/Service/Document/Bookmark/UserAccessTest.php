@@ -34,7 +34,7 @@ final class UserAccessTest extends MockeryTestCase
     {
         $mockTranslator = m::mock()
             ->shouldReceive('translate')->times(4)
-            ->andReturnUsing(fn($text) => $text . '_translated')
+            ->andReturnUsing(fn(string $text) => $text . '_translated')
             ->getMock();
 
         $bookmark = m::mock(UserAccess::class)

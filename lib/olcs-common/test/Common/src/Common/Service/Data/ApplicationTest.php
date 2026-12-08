@@ -80,7 +80,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
             ->with(m::type(OcQry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (OcQry $dto) use ($params) {
                     $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
@@ -172,7 +172,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
             ->with(m::type(ApplicationQry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
+                function (ApplicationQry $dto) use ($params) {
                     $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }

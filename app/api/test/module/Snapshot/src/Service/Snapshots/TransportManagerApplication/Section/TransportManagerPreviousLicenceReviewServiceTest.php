@@ -53,7 +53,7 @@ final class TransportManagerPreviousLicenceReviewServiceTest extends MockeryTest
 
         $this->mockTranslator->shouldReceive('translate')->with('tm-review-previous-licence-none')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
         $this->assertSame($expected, $this->sut->getConfig($tma));

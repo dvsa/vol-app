@@ -78,7 +78,7 @@ final class SlaExceptionControllerTest extends MockeryTestCase
         $response->shouldReceive('getResult')->withNoArgs()->andReturn([])->once();
 
         $controller->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
-            ->with(m::on(function ($command) use ($caseId, $slaExceptionId): bool {
+            ->with(m::on(function (CreatePiSlaException $command) use ($caseId, $slaExceptionId): bool {
                 self::assertInstanceOf(CreatePiSlaException::class, $command);
                 self::assertSame($caseId, $command->getCase());
                 self::assertSame($slaExceptionId, $command->getSlaException());

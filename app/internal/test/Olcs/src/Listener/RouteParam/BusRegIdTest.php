@@ -14,6 +14,7 @@ use Olcs\Listener\RouteParams;
 use Olcs\Listener\RouteParam\BusRegId;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Transfer\Query\Bus\BusReg;
 
 final class BusRegIdTest extends MockeryTestCase
 {
@@ -32,7 +33,7 @@ final class BusRegIdTest extends MockeryTestCase
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
-            function ($dto) use ($id) {
+            function (BusReg $dto) use ($id) {
                 $this->assertSame($id, $dto->getId());
                 return 'QUERY';
             }
@@ -54,7 +55,7 @@ final class BusRegIdTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'busRegId',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegId';
                 }),
@@ -180,7 +181,7 @@ final class BusRegIdTest extends MockeryTestCase
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
-            function ($dto) use ($id) {
+            function (BusReg $dto) use ($id) {
                 $this->assertSame($id, $dto->getId());
                 return 'QUERY';
             }

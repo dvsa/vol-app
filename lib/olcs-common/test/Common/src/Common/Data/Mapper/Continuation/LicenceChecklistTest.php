@@ -25,7 +25,7 @@ final class LicenceChecklistTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslationHelperService::class)
             ->shouldReceive('translate')
             ->andReturnUsing(
-                static fn($arg) => $arg . '_translated'
+                static fn(string $arg) => $arg . '_translated'
             )
             ->getMock();
     }

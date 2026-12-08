@@ -57,7 +57,7 @@ final class RequestReportTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($reportCode, m::type(\DateTime::class), m::type(\DateTime::class))
             ->andReturnUsing(
-                function ($code, $startDatetime, $endDatetime) use ($start, $end) {
+                function (string $code, \DateTime $startDatetime, \DateTime $endDatetime) use ($start, $end) {
                     $this->assertSame($start, $startDatetime->format('Y-m-d H:i:s'));
                     $this->assertSame($end, $endDatetime->format('Y-m-d H:i:s'));
                     return [
@@ -110,7 +110,7 @@ final class RequestReportTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($reportCode, m::type(\DateTime::class), m::type(\DateTime::class))
             ->andReturnUsing(
-                function ($code, $startDatetime, $endDatetime) use ($start, $end) {
+                function (string $code, \DateTime $startDatetime, \DateTime $endDatetime) use ($start, $end) {
                     $this->assertSame($start, $startDatetime->format('Y-m-d H:i:s'));
                     $this->assertSame($end, $endDatetime->format('Y-m-d H:i:s'));
                     return [

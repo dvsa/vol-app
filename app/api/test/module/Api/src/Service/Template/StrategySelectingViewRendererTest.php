@@ -72,7 +72,7 @@ final class StrategySelectingViewRendererTest extends MockeryTestCase
         $legacyViewRenderer = m::mock(RendererInterface::class);
         $legacyViewRenderer->expects('render')
             ->with(m::type(ViewModel::class))
-            ->andReturnUsing(function ($viewModel) use ($templatePath, $variables, $renderedLegacyTemplate) {
+            ->andReturnUsing(function (ViewModel $viewModel) use ($templatePath, $variables, $renderedLegacyTemplate) {
                 $this->assertSame($templatePath, $viewModel->getTemplate());
                 $this->assertSame($variables, $viewModel->getVariables()->getArrayCopy());
 

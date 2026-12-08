@@ -86,7 +86,7 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
             ->andReturn($filteredBilateralRequired1);
 
         $irhpPermitApplication1->shouldReceive('getBilateralFeePerPermit')->twice()
-            ->andReturnUsing(function ($feeTypes) use (
+            ->andReturnUsing(function (array $feeTypes) use (
                 $applicationFeeType1StandardApplication,
                 $applicationFeeType1StandardIssue,
                 $feePerPermit1Standard,
@@ -167,7 +167,7 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
             ->andReturn($filteredBilateralRequired2);
 
         $irhpPermitApplication2->expects('getBilateralFeePerPermit')
-            ->andReturnUsing(function ($feeTypes) use (
+            ->andReturnUsing(function (array $feeTypes) use (
                 $applicationFeeType2StandardApplication,
                 $applicationFeeType2StandardIssue,
                 $feePerPermit2Standard

@@ -643,7 +643,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull()
             ->shouldReceive('save')
-            ->withArgs(function ($aoc) use ($application) {
+            ->withArgs(function (ApplicationOperatingCentreEntity $aoc) use ($application) {
                 $this->assertSame(ApplicationOperatingCentreEntity::ACTION_DELETE, $aoc->getAction());
                 $this->assertSame($application, $aoc->getApplication());
                 return true;

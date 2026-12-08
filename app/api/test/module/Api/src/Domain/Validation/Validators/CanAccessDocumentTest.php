@@ -16,6 +16,7 @@ use Mockery as m;
 use Mockery\MockInterface;
 use Dvsa\Olcs\Api\Rbac\Identity;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Transfer\Query\Correspondence\Correspondences;
 
 final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 {
@@ -93,7 +94,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\Correspondence::class)
             ->expects('fetchList')
-            ->withArgs(function ($query) use ($org) {
+            ->withArgs(function (Correspondences $query) use ($org) {
                 $this->assertInstanceOf(Transfer\Query\QueryInterface::class, $query);
                 $this->assertInstanceOf(Transfer\Query\Correspondence\Correspondences::class, $query);
                 /** @var Transfer\Query\Correspondence\Correspondences $query */
@@ -121,7 +122,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->andReturn($document = $this->getMockDocument(false));
         $this->mockRepo(Repository\Correspondence::class)
             ->expects('fetchList')
-            ->withArgs(function ($query) use ($org) {
+            ->withArgs(function (Correspondences $query) use ($org) {
                 $this->assertInstanceOf(Transfer\Query\QueryInterface::class, $query);
                 $this->assertInstanceOf(Transfer\Query\Correspondence\Correspondences::class, $query);
                 /** @var Transfer\Query\Correspondence\Correspondences $query */
@@ -153,7 +154,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
             ->andReturn($this->getMockDocument(false));
         $this->mockRepo(Repository\Correspondence::class)
             ->expects('fetchList')
-            ->withArgs(function ($query) use ($org) {
+            ->withArgs(function (Correspondences $query) use ($org) {
                 $this->assertInstanceOf(Transfer\Query\QueryInterface::class, $query);
                 $this->assertInstanceOf(Transfer\Query\Correspondence\Correspondences::class, $query);
                 /** @var Transfer\Query\Correspondence\Correspondences $query */

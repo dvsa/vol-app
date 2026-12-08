@@ -147,7 +147,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('populateRefDataReference')
             ->once()
             ->andReturnUsing(
-                function ($data) {
+                function (array $data) {
                     $role = m::mock(RoleEntity::class);
                     $role->shouldReceive('getRole')->withNoArgs()
                         ->once()
