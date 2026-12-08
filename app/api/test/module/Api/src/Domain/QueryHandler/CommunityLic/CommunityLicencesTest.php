@@ -85,8 +85,10 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             ->with(m::type(Qry::class))
             ->andReturn(1)
             ->once()
-            ->getMock()
-            ->shouldIgnoreMissing();
+            ->shouldReceive('countActiveByLicenceId')
+            ->with($licenceId)
+            ->once()
+            ->andReturn(0);
 
         $result = $this->sut->handleQuery($query);
 

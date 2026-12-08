@@ -146,7 +146,10 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockedSmServices['UpdateOperatingCentreHelper']
-            ->shouldIgnoreMissing()
+            ->shouldReceive('validateTotalAuthLgvVehicles')
+            ->once()
+            ->with($licence, $command)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthTrailers')
             ->once()
             ->with($licence, $command, $expectedTotals)
@@ -280,7 +283,10 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockedSmServices['UpdateOperatingCentreHelper']
-            ->shouldIgnoreMissing()
+            ->shouldReceive('validateTotalAuthLgvVehicles')
+            ->once()
+            ->with($licence, $command)
+            ->andReturnNull()
             ->shouldReceive('validateTotalAuthTrailers')
             ->once()
             ->with($licence, $command, $expectedTotals)

@@ -310,7 +310,9 @@ final class CognitoAdapterTest extends MockeryTestCase
     public function changedExpiredPasswordReturnsGeneralFailureResultWhenAuthenticateThrowsClientError(): void
     {
         // Setup
-        $exception = new ClientException('', 0, m::mock(AwsException::class)->shouldIgnoreMissing());
+        $awsException = m::mock(AwsException::class);
+        $awsException->expects('getAwsErrorCode')->withNoArgs()->andReturnNull();
+        $exception = new ClientException('', 0, $awsException);
 
         $mockClient = m::mock(Client::class);
         $mockClient->expects('authenticate')->with('username', 'newPassword')->andThrow($exception);

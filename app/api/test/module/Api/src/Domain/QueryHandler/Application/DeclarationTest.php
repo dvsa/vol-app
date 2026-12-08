@@ -605,8 +605,14 @@ final class DeclarationTest extends QueryHandlerTestCase
         $completion = m::mock(ApplicationCompletion::class);
         $completion->expects('getAddressesStatus')->withNoArgs()->andReturn(ApplicationCompletion::STATUS_COMPLETE);
 
-        $application = m::mock(ApplicationEntity::class)->shouldIgnoreMissing();
+        $application = m::mock(ApplicationEntity::class);
         $application->expects('isVariation')->withNoArgs()->andReturn(false);
+        $application->expects('isLicenceUpgrade')->withNoArgs()->andReturnNull();
+        $application->expects('getDigitalSignature')->withNoArgs()->andReturnNull();
+        $application->expects('getVariationCompletion')->withNoArgs()->andReturnNull();
+        $application->expects('showPeriodOfGraceQuestion')->withNoArgs()->andReturnFalse();
+        $application->expects('getId')->withNoArgs()->andReturnNull();
+        $application->expects('isGoods')->withNoArgs()->andReturnNull();
         $application->expects('getStatus')->withNoArgs()
             ->andReturn(new RefDataEntity(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED));
         $application->expects('getApplicationCompletion')->withNoArgs()->andReturn($completion);
