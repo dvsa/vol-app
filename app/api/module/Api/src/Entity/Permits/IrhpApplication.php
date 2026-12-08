@@ -659,9 +659,9 @@ class IrhpApplication extends AbstractIrhpApplication implements
             );
         }
 
-        $iterator = $this->getIrhpPermitApplications()->getIterator();
+        $irhpPermitApplications = $this->getIrhpPermitApplications()->toArray();
 
-        $iterator->uasort(function ($a, $b) {
+        uasort($irhpPermitApplications, function ($a, $b) {
             $countryNameA = $a->getIrhpPermitWindow()
                 ->getIrhpPermitStock()
                 ->getCountry()
@@ -674,7 +674,7 @@ class IrhpApplication extends AbstractIrhpApplication implements
             return $countryNameA <=> $countryNameB;
         });
 
-        return new ArrayCollection(iterator_to_array($iterator));
+        return new ArrayCollection($irhpPermitApplications);
     }
 
     /**
