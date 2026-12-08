@@ -19,6 +19,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Service\FeesHelperService;
 
 /**
  * Reset Fees Test
@@ -29,7 +30,7 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {
-        $mockFeesHelperService = m::mock(FeesHelper::class);
+        $mockFeesHelperService = m::mock(FeesHelperService::class);
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class)->makePartial(),
         ];

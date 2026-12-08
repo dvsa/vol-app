@@ -26,7 +26,7 @@ final class AvailableTypesTest extends TestCase
             ->with('type')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
             ->once()
             ->andReturnNull();

@@ -76,7 +76,7 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
             $statusMock->expects('getId')->withNoArgs()->andReturn($surrenderStatus);
 
             $surrenderRepo = $this->mockRepo('Surrender');
-            $surrenderRepo->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrender);
+            $surrenderRepo->shouldAllowMockingMethod('fetchOneByLicenceId')->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrender);
         }
 
         $this->assertEquals($expected, $this->sut->isValid($entityId));

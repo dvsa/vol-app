@@ -13,6 +13,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Olcs\Controller\UserForgotUsernameController as Sut;
 use ReflectionClass;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Service\Cqrs\Response;
 
 final class UserForgotUsernameControllerTest extends TestCase
 {
@@ -87,7 +88,7 @@ final class UserForgotUsernameControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(true);
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRoute')
             ->with('index')
             ->once()
@@ -124,23 +125,23 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $mockParams = m::mock();
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $result = [
             'messages' => ['USERNAME_REMINDER_SENT_SINGLE']
         ];
 
-        $response = m::mock('stdClass');
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn($result);
-        $this->sut->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-forgot-username.page.check-email.title')
             ->once()
             ->andReturnNull();
-        $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
+        $this->sut->shouldAllowMockingMethod('placeholder')->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $view = $this->sut->indexAction();
 
@@ -176,23 +177,23 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $mockParams = m::mock();
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $result = [
             'messages' => ['USERNAME_REMINDER_SENT_MULTIPLE']
         ];
 
-        $response = m::mock('stdClass');
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn($result);
-        $this->sut->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-forgot-username.page.ask-admin.title')
             ->once()
             ->andReturnNull();
-        $this->sut->expects('placeholder')->withNoArgs()->andReturn($placeholder);
+        $this->sut->shouldAllowMockingMethod('placeholder')->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $view = $this->sut->indexAction();
 
@@ -231,16 +232,16 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $mockParams = m::mock();
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $result = [
             'messages' => ['ERR_USERNAME_NOT_FOUND']
         ];
 
-        $response = m::mock('stdClass');
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn($result);
-        $this->sut->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 
         $view = $this->sut->indexAction();
 
@@ -276,11 +277,11 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $mockParams = m::mock();
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $response = m::mock('stdClass');
-        $response->expects('isOk')->withNoArgs()->andReturn(false);
-        $this->sut->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
+        $response->shouldAllowMockingMethod('isOk')->expects('isOk')->withNoArgs()->andReturn(false);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(RemindUsernameDto::class))->andReturn($response);
 
         $this->mockflashMessengerHelper
             ->shouldReceive('addErrorMessage')

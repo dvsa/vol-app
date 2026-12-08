@@ -88,7 +88,7 @@ final class AvailableStocksTest extends TestCase
             ->with('stock')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
             ->once()
             ->andReturnNull();
@@ -159,7 +159,7 @@ final class AvailableStocksTest extends TestCase
             ->with('stock')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
             ->once()
             ->andReturnNull();

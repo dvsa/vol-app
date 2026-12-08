@@ -101,7 +101,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
 
         $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturnTrue();
-        $response->expects('getResult')->withNoArgs()->andReturn($cacheResult);
+        $response->shouldAllowMockingMethod('getResult')->expects('getResult')->withNoArgs()->andReturn($cacheResult);
 
         $mockQS = m::mock(QueryServiceInterface::class);
         $mockQS->expects('setRecoverHttpClientException')->with(false)->times(2)->andReturnNull();
@@ -183,7 +183,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $this->mockQuery->expects('isPersistentCacheable')->withNoArgs()->andReturnFalse();
         $this->mockQuery->expects('isShortTermCacheable')->withNoArgs()->andReturnTrue();
         $this->mockQuery->expects('getDtoClassName')->withNoArgs()->andReturn('dto_class_name');
-        $this->mockQuery->expects('getCacheIdentifier')->withNoArgs()->andReturn('cache_key');
+        $this->mockQuery->shouldAllowMockingMethod('getCacheIdentifier')->expects('getCacheIdentifier')->withNoArgs()->andReturn('cache_key');
 
         $this->mockResult->expects('isOk')->withNoArgs()->andReturnFalse();
 
@@ -197,7 +197,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $this->mockQuery->expects('isPersistentCacheable')->withNoArgs()->twice()->andReturnFalse();
         $this->mockQuery->expects('isShortTermCacheable')->withNoArgs()->twice()->andReturnTrue();
         $this->mockQuery->expects('getDtoClassName')->withNoArgs()->twice()->andReturn('dto_class_name');
-        $this->mockQuery->expects('getCacheIdentifier')->withNoArgs()->twice()->andReturn('cache_key');
+        $this->mockQuery->shouldAllowMockingMethod('getCacheIdentifier')->expects('getCacheIdentifier')->withNoArgs()->twice()->andReturn('cache_key');
 
         $this->mockResult->expects('isOk')->withNoArgs()->andReturnTrue();
 
@@ -217,7 +217,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('isMediumTermCacheable')->withNoArgs()->andReturnFalse();
         $mockQuery->expects('isLongTermCacheable')->withNoArgs()->andReturnFalse();
         $mockQuery->expects('getDtoClassName')->withNoArgs()->andReturn('dto_class_name');
-        $mockQuery->expects('getCacheIdentifier')->withNoArgs()->andReturn('cache_key');
+        $mockQuery->shouldAllowMockingMethod('getCacheIdentifier')->expects('getCacheIdentifier')->withNoArgs()->andReturn('cache_key');
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
@@ -257,7 +257,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('isLongTermCacheable')->withNoArgs()->times($isMediumTerm ? 0 : 1)->andReturnTrue();
         $mockQuery->expects('isShortTermCacheable')->never();
         $mockQuery->expects('getDtoClassName')->withNoArgs()->andReturn('dto_class_name');
-        $mockQuery->expects('getCacheIdentifier')->withNoArgs()->andReturn('cache_key');
+        $mockQuery->shouldAllowMockingMethod('getCacheIdentifier')->expects('getCacheIdentifier')->withNoArgs()->andReturn('cache_key');
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
@@ -320,7 +320,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('isPersistentCacheable')->withNoArgs()->twice()->andReturnTrue();
         $mockQuery->expects('isShortTermCacheable')->never();
         $mockQuery->expects('getDtoClassName')->withNoArgs()->twice()->andReturn('dto_class_name');
-        $mockQuery->expects('getCacheIdentifier')->withNoArgs()->twice()->andReturn('cache_key');
+        $mockQuery->shouldAllowMockingMethod('getCacheIdentifier')->expects('getCacheIdentifier')->withNoArgs()->twice()->andReturn('cache_key');
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);
@@ -365,7 +365,7 @@ final class CachingQueryServiceTest extends MockeryTestCase
         $mockQuery->expects('isPersistentCacheable')->withNoArgs()->andReturnTrue();
         $mockQuery->expects('isShortTermCacheable')->withNoArgs()->andReturnFalse();
         $mockQuery->expects('getDtoClassName')->withNoArgs()->andReturn('dto_class_name');
-        $mockQuery->expects('getCacheIdentifier')->withNoArgs()->andReturn('cache_key');
+        $mockQuery->shouldAllowMockingMethod('getCacheIdentifier')->expects('getCacheIdentifier')->withNoArgs()->andReturn('cache_key');
         $mockQuery->expects('getEncryptionMode')->withNoArgs()->andReturn('encryption_mode');
 
         $mockQS = m::mock(QueryServiceInterface::class);

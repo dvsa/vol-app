@@ -54,7 +54,7 @@ final class IrhpApplicationFeeControllerTest extends MockeryTestCase
             ->with('permits/application/payment-result', ['id' => 21], ['force_canonical' => true])->andReturn('https://ssweb/permits/application/21/payment-result');
 
         $placeholder = m::mock(AbstractPlugin::class);
-        $placeholder->expects('setPlaceholder')->with('pageTitle', 'permits.page.fee.browser.title')->andReturnNull();
+        $placeholder->shouldAllowMockingMethod('setPlaceholder')->expects('setPlaceholder')->with('pageTitle', 'permits.page.fee.browser.title')->andReturnNull();
 
         $this->handleCommand = m::mock(HandleCommand::class);
         $this->handleQuery = m::mock(HandleQuery::class);

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace CommonTest\Data\Mapper\Lva;
 
-use Laminas\Form\ElementInterface;
 use Laminas\Form\Fieldset;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Data\Mapper\Lva\UploadEvidence;
 use Common\Form\Form;
 use Mockery as m;
+use Laminas\Form\FieldsetInterface;
 
 final class UploadEvidenceTest extends MockeryTestCase
 {
@@ -127,7 +127,7 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('operatingCentres')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('getFieldsets')->withNoArgs()
                 ->andReturn($fieldsets)
                 ->once()

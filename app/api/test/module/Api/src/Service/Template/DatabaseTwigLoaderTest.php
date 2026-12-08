@@ -12,6 +12,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Twig\Error\LoaderError;
 use Twig\Source;
+use Dvsa\Olcs\Api\Entity\Template\Template;
 
 /**
  * DatabaseTwigLoaderTest

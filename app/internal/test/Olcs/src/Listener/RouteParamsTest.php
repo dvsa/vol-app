@@ -57,7 +57,7 @@ final class RouteParamsTest extends TestCase
         };
 
         $mockEventManager = m::mock(EventManagerInterface::class);
-        $mockEventManager->shouldIgnoreMissing();
+        $mockEventManager->shouldReceive('setIdentifiers')->once()->andReturnNull();
         $mockEventManager->shouldReceive('trigger')->with(RouteParams::EVENT_PARAM . 'test', m::on($matcher))->once()
             ->andReturnNull();
 

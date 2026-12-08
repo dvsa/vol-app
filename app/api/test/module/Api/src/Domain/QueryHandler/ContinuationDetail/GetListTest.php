@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Query\ContinuationDetail\GetList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\QueryHandler\ResultList;
+use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
 
 /**
  * Continuation details - get list test

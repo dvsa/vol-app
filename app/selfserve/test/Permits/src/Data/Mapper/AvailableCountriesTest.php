@@ -26,7 +26,7 @@ final class AvailableCountriesTest extends TestCase
             ->shouldReceive('get')
             ->with('countries')->twice()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
             ->once()
             ->andReturnSelf()

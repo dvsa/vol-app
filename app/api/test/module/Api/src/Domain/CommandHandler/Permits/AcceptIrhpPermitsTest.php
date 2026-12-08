@@ -63,7 +63,7 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
         $this->expectedQueueSideEffect($irhpApplicationId, Queue::TYPE_IRHP_APPLICATION_PERMITS_ALLOCATE, []);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -97,7 +97,7 @@ final class AcceptIrhpPermitsTest extends AbstractCommandHandlerTestCase
             ->never();
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->sut->handleCommand($command);

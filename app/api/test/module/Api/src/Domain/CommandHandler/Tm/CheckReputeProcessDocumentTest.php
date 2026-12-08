@@ -209,7 +209,7 @@ final class CheckReputeProcessDocumentTest extends AbstractCommandHandlerTestCas
         $this->repoMap['Document']->expects('fetchById')->with($documentId)->andReturn($documentEntity);
 
         $xmlFile = m::mock(\stdClass::class);
-        $this->cgrInputFilter->expects('getContent')->never();
+        $this->cgrInputFilter->shouldAllowMockingMethod('getContent')->expects('getContent')->never();
 
         $this->fileUploader->expects('download')->with($documentIdentifier)->andReturn($xmlFile);
 

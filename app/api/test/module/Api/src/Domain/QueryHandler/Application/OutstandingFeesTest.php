@@ -42,7 +42,7 @@ final class OutstandingFeesTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => $organisationId, 'hideExpired' => false]);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class)
-            ->expects('getId')->withNoArgs()
+            ->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($organisationId)
             ->getMock();
 

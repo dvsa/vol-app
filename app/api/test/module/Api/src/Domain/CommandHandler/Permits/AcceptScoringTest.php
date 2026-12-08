@@ -78,7 +78,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $feeTypeId = 4;
@@ -512,7 +512,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 35;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
@@ -562,7 +562,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 35;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);

@@ -82,7 +82,7 @@ final class InspectionRequestTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getLicence')->withNoArgs()->andReturn(1);
+        $query->shouldAllowMockingMethod('getLicence')->expects('getLicence')->withNoArgs()->andReturn(1);
 
         $this->sut->applyListFilters($qb, $query);
 

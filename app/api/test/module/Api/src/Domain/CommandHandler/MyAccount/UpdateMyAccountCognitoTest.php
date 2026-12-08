@@ -124,7 +124,7 @@ final class UpdateMyAccountCognitoTest extends AbstractCommandHandlerTestCase
         /** @var TeamEntity $user */
         $team = m::mock(Team::class)->makePartial();
 
-        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
+        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
             ->once()
             ->andReturnNull();

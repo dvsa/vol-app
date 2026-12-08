@@ -25,7 +25,7 @@ final class S3ProcessorTest extends m\Adapter\Phpunit\MockeryTestCase
         $file->setContent($content);
         $fileSystem->addChild($file);
 
-        $mockS3Client->expects('putObject')->with(
+        $mockS3Client->shouldAllowMockingMethod('putObject')->expects('putObject')->with(
             [
                 'Bucket' => $mockBucketName,
                 'Key' => $expectedS3Filename,

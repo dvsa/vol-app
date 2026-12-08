@@ -74,7 +74,7 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
             ->once()
             ->andReturn(
                 m::mock(\Common\Form\Form::class)
-                ->shouldReceive('alterForm')
+                ->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
                 ->andReturnNull()

@@ -9,6 +9,7 @@ use Dvsa\Olcs\Utils\Constants\FilterOptions;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Olcs\Service\Data\SubCategory as SubCategoryDS;
+use Laminas\Form\Element\Select;
 
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Olcs\Controller\Traits\TaskSearchTrait::class)]
 final class TaskSearchTraitTest extends MockeryTestCase
@@ -80,7 +81,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
         ];
 
         $mockUser = m::mock(\Laminas\Http\Request::class)
-            ->shouldReceive('getUserData')->withNoArgs()->once()->andReturn($userData)
+            ->shouldAllowMockingMethod('getUserData')->shouldReceive('getUserData')->withNoArgs()->once()->andReturn($userData)
             ->getMock();
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
@@ -89,7 +90,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $query->shouldReceive('toArray')->withNoArgs()->once()->andReturn(['query' => 'unit_Query']);
 
         $this->sut
-            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
+            ->shouldAllowMockingMethod('getRequest')->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
             ->shouldReceive('currentUser')->withNoArgs()->once()->andReturn($mockUser);
 
         $this->assertEquals($expect, $this->sut->traitMapTaskFilters($extra));
@@ -134,7 +135,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
             'assignedToUser' => ['unit_ListDataUser'],
         ];
 
-        $mockShowField = m::mock(\Laminas\Form\Element::class);
+        $mockShowField = m::mock(Select::class);
         $mockShowField->shouldReceive('setValueOptions')->once()->with(m::hasKey(FilterOptions::SHOW_ALL))
             ->andReturnNull();
 
@@ -163,9 +164,9 @@ final class TaskSearchTraitTest extends MockeryTestCase
         //  call
         /** @var \OlcsTest\Controller\Traits\Stub\StubTaskSearchTrait $sut */
         $this->sut
-            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockReq)
-            ->shouldReceive('getListDataTeam')->with('All')->once()->andReturn($listData['assignedToTeam'])
-            ->shouldReceive('getListDataUser')->once()->with($expectTeam, 'All')->andReturn($listData['assignedToUser'])
+            ->shouldAllowMockingMethod('getRequest')->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockReq)
+            ->getMock()->shouldAllowMockingMethod('getListDataTeam')->shouldReceive('getListDataTeam')->with('All')->once()->andReturn($listData['assignedToTeam'])
+            ->getMock()->shouldAllowMockingMethod('getListDataUser')->shouldReceive('getListDataUser')->once()->with($expectTeam, 'All')->andReturn($listData['assignedToUser'])
             ->getMock();
 
         $this->sut->traitGetTaskForm($filters);
@@ -187,11 +188,11 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $mockParams->shouldReceive('fromPost')->with('id')->andReturn($id);
 
         $this->sut
-            ->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest)
-            ->shouldReceive('params')->withNoArgs()->andReturn($mockParams)
-            ->shouldReceive('params')->with($paramName)->andReturn(200);
+            ->shouldAllowMockingMethod('getRequest')->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest)
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->andReturn($mockParams)
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')->with($paramName)->andReturn(200);
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRoute')
             ->with('task_action', $expected, ['query' => $query])
             ->andReturn('REDIR');

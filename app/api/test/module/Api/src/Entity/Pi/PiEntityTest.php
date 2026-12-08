@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Entity\Cases\Cases as CasesEntity;
 use Dvsa\Olcs\Api\Entity\System\Sla as SlaEntity;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\SlaTargetDate;
 
 /**
  * Pi Entity Unit Tests
@@ -759,19 +760,19 @@ final class PiEntityTest extends EntityTester
     {
         $date1 = new \DateTime('2015-03-14');
 
-        $sla1 = m::mock(SlaTargetDateEntity::class);
-        $sla1->expects('getField')->withNoArgs()->andReturn('field1');
+        $sla1 = m::mock(SlaTargetDate::class);
+        $sla1->shouldAllowMockingMethod('getField')->expects('getField')->withNoArgs()->andReturn('field1');
 
-        $slaTargetDate1 = m::mock(SlaTargetDateEntity::class);
+        $slaTargetDate1 = m::mock(SlaTargetDate::class);
         $slaTargetDate1->expects('getSla')->withNoArgs()->andReturn($sla1);
         $slaTargetDate1->expects('getTargetDate')->withNoArgs()->andReturn($date1);
 
         $date2 = new \DateTime('2015-03-14');
 
-        $sla2 = m::mock(SlaTargetDateEntity::class);
-        $sla2->expects('getField')->withNoArgs()->andReturn('field2');
+        $sla2 = m::mock(SlaTargetDate::class);
+        $sla2->shouldAllowMockingMethod('getField')->expects('getField')->withNoArgs()->andReturn('field2');
 
-        $slaTargetDate2 = m::mock(SlaTargetDateEntity::class);
+        $slaTargetDate2 = m::mock(SlaTargetDate::class);
         $slaTargetDate2->expects('getSla')->withNoArgs()->andReturn($sla2);
         $slaTargetDate2->expects('getTargetDate')->withNoArgs()->andReturn($date2);
 

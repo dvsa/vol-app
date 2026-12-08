@@ -41,7 +41,7 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $this->sut->expects('handleQuery')
@@ -89,7 +89,7 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $this->sut->expects('handleQuery')

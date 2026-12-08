@@ -62,8 +62,8 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         $params['canModify'] = true;
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->expects('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('disqualify')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(Form::class);
 
@@ -90,7 +90,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class)
-            ->expects('get')
+            ->shouldAllowMockingMethod('get')->expects('get')
             ->with('disqualify')
             ->andReturn(
                 m::mock()
@@ -127,7 +127,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class)
-            ->expects('get')
+            ->shouldAllowMockingMethod('get')->expects('get')
             ->with('disqualify')
             ->andReturn(
                 m::mock()
@@ -139,9 +139,9 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
             )
             ->getMock();
 
-        $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
-        $formActions->shouldReceive('get')
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('save')
             ->andReturn(
                 m::mock()

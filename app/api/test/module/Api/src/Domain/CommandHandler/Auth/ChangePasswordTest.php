@@ -49,7 +49,7 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
         $mockUser->expects('getLoginId')->withNoArgs()->andReturn($this->username);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->expects('getUser')->withNoArgs()->andReturn($mockUser);
+        $identity->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()->andReturn($mockUser);
 
         $authService = m::mock(AuthorizationService::class);
         $authService->expects('getIdentity')->withNoArgs()->andReturn($identity);
@@ -94,7 +94,7 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
 
     private function adapterResult(mixed $changeResult): void
     {
-        $this->adapter->expects('changePassword')
+        $this->adapter->shouldAllowMockingMethod('changePassword')->expects('changePassword')
             ->with($this->username, $this->oldPassword, $this->newPassword)
             ->andReturn($changeResult);
     }

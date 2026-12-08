@@ -25,6 +25,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\SubmitApplication as SubmitIrhpAp
 use Dvsa\Olcs\Transfer\Command\Transaction\CompleteTransaction as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * Complete Transaction Test

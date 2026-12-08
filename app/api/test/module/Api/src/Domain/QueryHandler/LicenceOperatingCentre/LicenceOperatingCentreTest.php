@@ -21,6 +21,7 @@ use Dvsa\Olcs\Transfer\Query\LicenceOperatingCentre\LicenceOperatingCentre as Qr
 use Dvsa\Olcs\Api\Entity\Licence\LicenceOperatingCentre as LicenceOperatingCentreEntity;
 use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Licence Operating Centre Test
@@ -148,7 +149,7 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
         } else {
             $role = new ArrayCollection([$role]);
         }
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(IdentityInterface::class)->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn($role)->getMock()
         )->getMock();
 

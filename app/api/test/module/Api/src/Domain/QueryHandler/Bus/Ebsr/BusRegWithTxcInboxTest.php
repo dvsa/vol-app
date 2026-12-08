@@ -14,13 +14,13 @@ use Dvsa\Olcs\Api\Domain\Repository\Bus as BusRepo;
 use Dvsa\Olcs\Api\Domain\Repository\TxcInbox as TxcInboxRepo;
 use Dvsa\Olcs\Api\Entity\Bus\BusNoticePeriod;
 use Dvsa\Olcs\Api\Entity\Bus\BusReg as BusRegEntity;
-use Dvsa\Olcs\Api\Entity\Licence as LicenceEntity;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Entity\Organisation\OrganisationUser;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Transfer\Query\Bus\Ebsr\BusRegWithTxcInbox as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * BusRegWithTxcInboxTest
@@ -55,7 +55,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
     private function getCurrentUser(mixed $localAuthorityId = null, mixed $organisationId = null): m\MockInterface
     {
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')->withNoArgs()
+        $mockUser->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()
             ->andReturnSelf();
 
         if (!empty($localAuthorityId)) {
@@ -107,7 +107,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         $busRegNoticePeriod = new BusNoticePeriod();
         $busRegNoticePeriod->setId(BusNoticePeriod::NOTICE_PERIOD_OTHER);
 
-        $licence = m::mock(LicenceEntity::class)->makePartial();
+        $licence = m::mock(Licence::class)->makePartial();
         $licence->shouldReceive('determineNpNumber')->withNoArgs()
             ->once()
             ->andReturn('4321');
@@ -154,7 +154,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         $mockResult->setBusNoticePeriod($busRegNoticePeriod);
         $mockResult->setStatus($status);
 
-        $licence = m::mock(LicenceEntity::class)->makePartial();
+        $licence = m::mock(Licence::class)->makePartial();
         $licence->shouldReceive('determineNpNumber')->withNoArgs()
             ->once()
             ->andReturn('4321');
@@ -199,7 +199,7 @@ final class BusRegWithTxcInboxTest extends QueryHandlerTestCase
         $mockResult->setBusNoticePeriod($busRegNoticePeriod);
         $mockResult->setStatus($status);
 
-        $licence = m::mock(LicenceEntity::class)->makePartial();
+        $licence = m::mock(Licence::class)->makePartial();
         $licence->shouldReceive('determineNpNumber')->withNoArgs()
             ->once()
             ->andReturn('4321');

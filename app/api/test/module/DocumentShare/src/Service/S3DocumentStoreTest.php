@@ -13,9 +13,8 @@ use Dvsa\Olcs\DocumentShare\Data\Object\File;
 use Dvsa\Olcs\DocumentShare\Service\S3DocumentStore;
 use GuzzleHttp\Psr7\Response as Psr7Response;
 use GuzzleHttp\Psr7\Utils;
-use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
-use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(S3DocumentStore::class)]
 final class S3DocumentStoreTest extends MockeryTestCase
@@ -34,7 +33,7 @@ final class S3DocumentStoreTest extends MockeryTestCase
             'retries' => 0,
             'handler' => $this->mockHandler,
         ]);
-        $logger = m::mock(LoggerInterface::class)->shouldIgnoreMissing();
+        $logger = new NullLogger();
 
         return new S3DocumentStore($s3, self::BUCKET, $keyPrefix, $logger);
     }

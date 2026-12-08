@@ -40,7 +40,7 @@ final class PsvVehiclesVehicleTest extends MockeryTestCase
         $mockVehiclesVehicle = m::mock(Form::class);
         $this->fsm->setService('lva-vehicles-vehicle', $mockVehiclesVehicle);
 
-        $mockVehiclesVehicle->shouldReceive('alterForm')
+        $mockVehiclesVehicle->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($mockForm)
             ->andReturnNull();

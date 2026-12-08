@@ -6,9 +6,9 @@ namespace Dvsa\OlcsTest\Api\Service\Qa;
 
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep;
 use Dvsa\Olcs\Api\Service\Qa\QaContext;
-use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * @see QaContext
@@ -26,7 +26,7 @@ final class QaContextTest extends MockeryTestCase
     {
         $this->applicationStep = m::mock(ApplicationStep::class);
 
-        $this->qaEntity = m::mock(QaEntityInterface::class);
+        $this->qaEntity = m::mock(IrhpApplication::class);
 
         $this->qaContext = new QaContext($this->applicationStep, $this->qaEntity);
     }

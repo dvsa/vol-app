@@ -49,17 +49,17 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
             ->with($documentIdentifier)
             ->andReturn($file);
 
-        $irhpApplication22 = m::mock(IrhpApplication::class);
+        $irhpApplication22 = m::mock(\Dvsa\Olcs\Api\Entity\Permits\IrhpApplication::class);
         $irhpApplication22->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnFalse();
 
-        $irhpApplication38Licence = m::mock(Licence::class);
+        $irhpApplication38Licence = m::mock(\Dvsa\Olcs\Api\Entity\Licence\Licence::class);
         $irhpApplication38Licence->expects('hasStatusRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnFalse();
 
-        $irhpApplication38 = m::mock(IrhpApplication::class);
+        $irhpApplication38 = m::mock(\Dvsa\Olcs\Api\Entity\Permits\IrhpApplication::class);
         $irhpApplication38->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
@@ -67,12 +67,12 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($irhpApplication38Licence);
 
-        $irhpApplication14Licence = m::mock(Licence::class);
+        $irhpApplication14Licence = m::mock(\Dvsa\Olcs\Api\Entity\Licence\Licence::class);
         $irhpApplication14Licence->expects('hasStatusRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
 
-        $irhpApplication14 = m::mock(IrhpApplication::class);
+        $irhpApplication14 = m::mock(\Dvsa\Olcs\Api\Entity\Permits\IrhpApplication::class);
         $irhpApplication14->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
@@ -80,12 +80,12 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($irhpApplication14Licence);
 
-        $irhpApplication62Licence = m::mock(Licence::class);
+        $irhpApplication62Licence = m::mock(\Dvsa\Olcs\Api\Entity\Licence\Licence::class);
         $irhpApplication62Licence->expects('hasStatusRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
 
-        $irhpApplication62 = m::mock(IrhpApplication::class);
+        $irhpApplication62 = m::mock(\Dvsa\Olcs\Api\Entity\Permits\IrhpApplication::class);
         $irhpApplication62->expects('hasStateRequiredForPostScoringEmail')
             ->withNoArgs()
             ->andReturnTrue();
@@ -124,7 +124,7 @@ final class PostScoringEmailTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getDocumentIdentifier')->withNoArgs()
+        $command->shouldAllowMockingMethod('getDocumentIdentifier')->expects('getDocumentIdentifier')->withNoArgs()
             ->andReturn($documentIdentifier);
         $result = $this->sut->handleCommand($command);
 

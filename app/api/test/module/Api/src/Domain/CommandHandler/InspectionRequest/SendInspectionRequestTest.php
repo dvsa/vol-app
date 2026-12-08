@@ -395,7 +395,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         $mockQryResult->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
         $mockQryResult->shouldReceive('getObject')->withNoArgs()->once()->andReturn($resultObj);
-        $resultObj->shouldReceive('getParamValue')->withNoArgs()->once()->andReturn('im-an-address@email.com');
+        $resultObj->shouldAllowMockingMethod('getParamValue')->shouldReceive('getParamValue')->withNoArgs()->once()->andReturn('im-an-address@email.com');
 
         $result = new Result();
         $data = [
@@ -460,7 +460,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         $mockQryResult->expects('isEmpty')->withNoArgs()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
         $mockQryResult->expects('getObject')->withNoArgs()->andReturn($resultObj);
-        $resultObj->expects('getParamValue')->withNoArgs()->andReturn('im-an-address@email.com');
+        $resultObj->shouldAllowMockingMethod('getParamValue')->expects('getParamValue')->withNoArgs()->andReturn('im-an-address@email.com');
 
         $this->expectedSideEffect(SendEmail::class, [
             'to' => 'im-an-address@email.com',
@@ -679,7 +679,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         $mockQryResult->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
         $mockQryResult->shouldReceive('getObject')->withNoArgs()->once()->andReturn($resultObj);
-        $resultObj->shouldReceive('getParamValue')->withNoArgs()->once()->andReturn('im-another-address@email.com');
+        $resultObj->shouldAllowMockingMethod('getParamValue')->shouldReceive('getParamValue')->withNoArgs()->once()->andReturn('im-another-address@email.com');
 
         $result = $this->sut->handleCommand($command);
 

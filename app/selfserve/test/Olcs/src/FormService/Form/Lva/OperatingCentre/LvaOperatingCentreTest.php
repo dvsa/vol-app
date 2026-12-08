@@ -15,6 +15,7 @@ use Laminas\InputFilter\InputInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\OperatingCentre\LvaOperatingCentre;
+use Laminas\Form\FieldsetInterface;
 
 final class LvaOperatingCentreTest extends MockeryTestCase
 {
@@ -61,7 +62,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('address')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('postcode')
                     ->andReturn(
@@ -81,7 +82,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $form->shouldReceive('get')
             ->with('data')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('guidance')
                     ->andReturn(
@@ -121,16 +122,16 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $radio = m::mock(ElementInterface::class)
-            ->shouldReceive('getValueOptions')->withNoArgs()
+            ->shouldAllowMockingMethod('getValueOptions')->shouldReceive('getValueOptions')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($this->valueOptions)
             ->once()
             ->andReturnNull()
             ->getMock();
 
-        $advertisements = m::mock(ElementInterface::class)
+        $advertisements = m::mock(FieldsetInterface::class)
             ->shouldReceive('get')
             ->with('radio')
             ->andReturn($radio)
@@ -170,7 +171,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('address')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('postcode')
                     ->andReturn(
@@ -190,7 +191,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $form->shouldReceive('get')
             ->with('data')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('guidance')
                     ->andReturn(
@@ -232,16 +233,16 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         // ... existing mocks ...
 
         $radio = m::mock(ElementInterface::class)
-            ->shouldReceive('getValueOptions')->withNoArgs()
+            ->shouldAllowMockingMethod('getValueOptions')->shouldReceive('getValueOptions')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($this->valueOptions)
             ->once()
             ->andReturnNull()
             ->getMock();
 
-        $advertisements = m::mock(ElementInterface::class)
+        $advertisements = m::mock(FieldsetInterface::class)
             ->shouldReceive('get')
             ->with('radio')
             ->andReturn($radio)

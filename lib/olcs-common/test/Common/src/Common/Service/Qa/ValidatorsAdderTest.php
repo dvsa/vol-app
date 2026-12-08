@@ -75,11 +75,11 @@ final class ValidatorsAdderTest extends MockeryTestCase
             ->andReturnNull();
 
         $qaElementInput = m::mock(ElementInterface::class);
-        $qaElementInput->shouldReceive('setContinueIfEmpty')
+        $qaElementInput->shouldAllowMockingMethod('setContinueIfEmpty')->shouldReceive('setContinueIfEmpty')
             ->with(true)
             ->once()
             ->andReturnNull();
-        $qaElementInput->expects('getValidatorChain')->withNoArgs()
+        $qaElementInput->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()
             ->andReturn($qaElementValidatorChain);
 
         $fieldsetInputFilter = m::mock(InputFilterInterface::class);

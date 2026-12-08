@@ -61,7 +61,7 @@ final class CurrentUserTest extends MockeryTestCase
         $mockAuthService->shouldReceive('getIdentity')->withNoArgs()->twice()->andReturn($identity);
 
         $mockView = m::mock(RendererInterface::class);
-        $mockView->expects('personName')
+        $mockView->shouldAllowMockingMethod('personName')->expects('personName')
             ->with($person, ['forename', 'familyName'])
             ->andReturn('Terry Barret-Edgecombe');
 
@@ -88,7 +88,7 @@ final class CurrentUserTest extends MockeryTestCase
         $mockAuthService->shouldReceive('getIdentity')->withNoArgs()->twice()->andReturn($identity);
 
         $mockView = m::mock(RendererInterface::class);
-        $mockView->expects('personName')
+        $mockView->shouldAllowMockingMethod('personName')->expects('personName')
             ->with([], ['forename', 'familyName'])
             ->andReturn('');
 

@@ -130,16 +130,16 @@ final class ApplicationTest extends MockeryTestCase
 
         $event = new Event(null, $routeParam);
 
-        $mockApplicationCaseNavigationService = m::mock('\StdClass');
+        $mockApplicationCaseNavigationService = m::mock(AbstractPage::class);
         $mockApplicationCaseNavigationService->shouldReceive('setVisible')->times($expectedCallsNo)->with(false)
             ->andReturnNull();
 
         $mockNavigationService = m::mock(Navigation::class);
         $mockNavigationService
-            ->shouldReceive('findOneById')
+            ->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_case')
             ->andReturn($mockApplicationCaseNavigationService)
-            ->shouldReceive('findOneById')
+            ->getMock()->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
                 m::mock()
@@ -237,11 +237,11 @@ final class ApplicationTest extends MockeryTestCase
 
         $event = new Event(null, $routeParam);
 
-        $mockApplicationCaseNavigationService = m::mock('\StdClass');
+        $mockApplicationCaseNavigationService = m::mock(AbstractPage::class);
         $mockApplicationCaseNavigationService->shouldReceive('setVisible')->times($expectedCallsNo)->with(false);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->shouldReceive('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
                 m::mock()
@@ -261,7 +261,7 @@ final class ApplicationTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $mockNavigationService->expects('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')
             ->with('variation_community_licences')
             ->andReturn($variationCommunityLicencesPage);
 
@@ -273,7 +273,7 @@ final class ApplicationTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $mockNavigationService->expects('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')
             ->with('application_community_licences')
             ->andReturn($applicationCommunityLicencesPage);
 
@@ -365,11 +365,11 @@ final class ApplicationTest extends MockeryTestCase
 
         $event = new Event(null, $routeParam);
 
-        $mockApplicationCaseNavigationService = m::mock('\StdClass');
+        $mockApplicationCaseNavigationService = m::mock(AbstractPage::class);
         $mockApplicationCaseNavigationService->shouldReceive('setVisible')->times($expectedCallsNo)->with(false);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->shouldReceive('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
                 m::mock()
@@ -389,7 +389,7 @@ final class ApplicationTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $mockNavigationService->expects('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')
             ->with('variation_operating_centres')
             ->andReturn($variationOperatingCentresPage);
 
@@ -401,7 +401,7 @@ final class ApplicationTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $mockNavigationService->expects('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')
             ->with('application_operating_centres')
             ->andReturn($applicationOperatingCentresPage);
 
@@ -519,7 +519,7 @@ final class ApplicationTest extends MockeryTestCase
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->expects('findOneById')->with('application_case')->andReturn(
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
             m::mock()->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
@@ -580,7 +580,7 @@ final class ApplicationTest extends MockeryTestCase
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->expects('findOneById')->with('application_case')->andReturn(
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
             m::mock()->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
@@ -640,7 +640,7 @@ final class ApplicationTest extends MockeryTestCase
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->expects('findOneById')->with('application_case')->andReturn(
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
             m::mock()->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);

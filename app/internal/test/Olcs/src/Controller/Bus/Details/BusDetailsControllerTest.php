@@ -113,12 +113,12 @@ final class BusDetailsControllerTest extends MockeryTestCase
             ->getMock();
 
         $this->sut
-            ->shouldReceive('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->andReturn($response);
 
         $this->sut
-            ->shouldReceive('params')->withNoArgs()
+            ->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 

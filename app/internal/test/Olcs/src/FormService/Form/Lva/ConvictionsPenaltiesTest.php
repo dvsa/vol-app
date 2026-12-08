@@ -11,6 +11,7 @@ use Common\Service\Helper\UrlHelperService;
 use Laminas\Form\ElementInterface;
 use Olcs\FormService\Form\Lva\ConvictionsPenalties;
 use Mockery as m;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Convictions & Penalties Form Service Test
@@ -46,7 +47,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
             ->with('form-actions')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('save')
                     ->once()
@@ -62,7 +63,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
             )
             ->getMock();
 
-        $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
+        $ConvictionsReadMoreLink = m::mock(FieldsetInterface::class);
         $ConvictionsReadMoreLink
             ->expects('get')
             ->with('readMoreLink')->andReturn(

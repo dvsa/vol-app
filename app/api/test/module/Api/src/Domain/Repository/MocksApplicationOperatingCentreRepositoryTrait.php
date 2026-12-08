@@ -35,7 +35,7 @@ trait MocksApplicationOperatingCentreRepositoryTrait
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('ApplicationOperatingCentre')) {
             $instance = $this->setUpMockService(ApplicationOperatingCentreRepository::class);
-            $instance->allows('injectEntity')->andReturnUsing(function (ApplicationOperatingCentre $entity) {
+            $instance->shouldAllowMockingMethod('injectEntity')->allows('injectEntity')->andReturnUsing(function (ApplicationOperatingCentre $entity) {
                 /* @see \Dvsa\OlcsTest\MocksRepositoriesTrait::injectEntities() */
                 assert($entity->getApplication(), 'Expected ApplicationOperatingCentre to have an application with an id');
                 $this->applicationOperatingCentreRepositoryStorage['applicationId'][$entity->getApplication()->getId()][] = $entity;

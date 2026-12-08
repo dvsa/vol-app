@@ -42,15 +42,15 @@ final class SessionTimeoutWarningTest extends MockeryTestCase
         $expectedResult = 'some-string';
 
         $headMeta = m::mock(HeadMeta::class);
-        $headMeta->expects('appendName')->with(
+        $headMeta->shouldAllowMockingMethod('appendName')->expects('appendName')->with(
             SessionTimeoutWarning::META_TAG_NAME_SESSION_WARNING_TIMEOUT,
             $warningTimeout
         )->andReturnNull();
-        $headMeta->expects('appendName')->with(
+        $headMeta->shouldAllowMockingMethod('appendName')->expects('appendName')->with(
             SessionTimeoutWarning::META_TAG_NAME_SESSION_REDIRECT_TIMEOUT,
             $this->sessionGcMaxLifeTime
         )->andReturnNull();
-        $headMeta->expects('appendName')->with(
+        $headMeta->shouldAllowMockingMethod('appendName')->expects('appendName')->with(
             SessionTimeoutWarning::META_TAG_NAME_TIMEOUT_REDIRECT_URL,
             self::TIMEOUT_REDIRECT_URL
         )->andReturnNull();

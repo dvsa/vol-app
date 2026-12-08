@@ -7,6 +7,11 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\ApplicationPsvVehiclesVehicle;
+use Laminas\Form\FieldsetInterface;
+use Common\FormService\Form\Lva\GenericVehiclesVehicle;
+use Laminas\Form\Element\DateTimeSelect;
+use Laminas\Form\Element\DateSelect;
+use Laminas\Form\Element\Select;
 
 /**
  * Application Psv Vehicles Vehicle Test
@@ -41,8 +46,8 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Laminas\Form\FormInterface::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
@@ -66,11 +71,11 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock()
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class)
             ->shouldReceive('getYearElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                 ->shouldReceive('setValue')
                 ->with('')
                 ->once()
@@ -80,7 +85,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getMonthElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -90,7 +95,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getDayElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -100,7 +105,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getHourElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -110,7 +115,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getMinuteElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -119,7 +124,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             )
             ->once()
             ->getMock();
-        $mockRemovalDate = m::mock();
+        $mockRemovalDate = m::mock(DateSelect::class);
 
         $mockForm->expects('get')
             ->with('licence-vehicle')
@@ -156,8 +161,8 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Laminas\Form\FormInterface::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
@@ -181,11 +186,11 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock()
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class)
             ->shouldReceive('getYearElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -195,7 +200,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getMonthElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -205,7 +210,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getDayElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -215,7 +220,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getHourElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -225,7 +230,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getMinuteElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -234,7 +239,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             )
             ->once()
             ->getMock();
-        $mockRemovalDate = m::mock();
+        $mockRemovalDate = m::mock(DateSelect::class);
 
         $mockForm->expects('get')
             ->with('licence-vehicle')
@@ -275,8 +280,8 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Laminas\Form\FormInterface::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
@@ -300,11 +305,11 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock()
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class)
             ->shouldReceive('getYearElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -314,7 +319,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getMonthElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -324,7 +329,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getDayElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -334,7 +339,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getHourElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -344,7 +349,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getMinuteElement')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Select::class)
                     ->shouldReceive('setValue')
                     ->with('')
                     ->once()
@@ -353,8 +358,8 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             )
             ->once()
             ->getMock();
-        $mockRemovalDate = m::mock();
-        $mockFormActions = m::mock(\Laminas\Form\ElementInterface::class);
+        $mockRemovalDate = m::mock(DateSelect::class);
+        $mockFormActions = m::mock(FieldsetInterface::class);
 
         $mockForm->shouldReceive('get')
             ->with('licence-vehicle')->twice()
@@ -382,7 +387,7 @@ final class ApplicationPsvVehiclesVehicleTest extends MockeryTestCase
             ->andReturnNull();
         // <<-- END SUT::alterForm
 
-        $mockData = m::mock(\Laminas\Form\ElementInterface::class);
+        $mockData = m::mock(FieldsetInterface::class);
 
         $mockForm->expects('get')
             ->with('data')

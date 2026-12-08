@@ -57,7 +57,7 @@ final class CanAccessLicenceTest extends AbstractValidatorsTestCase
         $entity = m::mock(Licence::class);
 
         $repo = $this->mockRepo('Licence');
-        $repo->expects('fetchByLicNo')->with('XY12345')->andReturn($entity);
+        $repo->shouldAllowMockingMethod('fetchByLicNo')->expects('fetchByLicNo')->with('XY12345')->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 

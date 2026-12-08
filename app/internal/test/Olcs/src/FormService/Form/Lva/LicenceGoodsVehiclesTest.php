@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace OlcsTest\FormService\Form\Lva;
 
 use Common\Form\Form;
-use Laminas\Form\ElementInterface;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\LicenceGoodsVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 final class LicenceGoodsVehiclesTest extends MockeryTestCase
 {
@@ -52,7 +52,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
             ->shouldReceive('populateFormTable')
             ->with($mockTableElement, $mockTable)->once()->andReturnNull();
 
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
@@ -68,11 +68,11 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
         $mockLicenceVariationVehicles = m::mock(Form::class);
         $this->formService->setService('lva-licence-variation-vehicles', $mockLicenceVariationVehicles);
 
-        $mockLicence->expects('alterForm')
+        $mockLicence->shouldAllowMockingMethod('alterForm')->expects('alterForm')
             ->with($mockForm)
             ->andReturnNull();
 
-        $mockLicenceVariationVehicles->expects('alterForm')
+        $mockLicenceVariationVehicles->shouldAllowMockingMethod('alterForm')->expects('alterForm')
             ->with($mockForm)
             ->andReturnNull();
         // <<--- END SUT::alterForm

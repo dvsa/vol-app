@@ -51,7 +51,7 @@ final class TransportManagerApplicationStatusTest extends MockeryTestCase
     public function testInvoke($expectedClass, $status): void
     {
         $this->mockView
-            ->shouldReceive('translate')
+            ->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->once()
             ->andReturnUsing(
                 static fn($desciption) => '_TRANSL_' . $desciption

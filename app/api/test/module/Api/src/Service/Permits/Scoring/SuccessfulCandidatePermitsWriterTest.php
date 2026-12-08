@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Permits\Scoring\SuccessfulCandidatePermitsWriter;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpCandidatePermit;
 
 /**
  * SuccessfulCandidatePermitsWriterTest
@@ -80,7 +81,7 @@ final class SuccessfulCandidatePermitsWriterTest extends MockeryTestCase
         $irhpCandidatePermitRepo->expects('fetchById')
             ->with($candidatePermit3Id)
             ->andReturn($candidatePermit3Entity);
-        $irhpCandidatePermitRepo->expects('getRefDataReference')
+        $irhpCandidatePermitRepo->shouldAllowMockingMethod('getRefDataReference')->expects('getRefDataReference')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5RefData);
         $irhpCandidatePermitRepo->shouldReceive('getRefDataReference')

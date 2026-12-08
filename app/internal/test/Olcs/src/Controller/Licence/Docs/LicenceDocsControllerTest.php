@@ -18,6 +18,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\Licence\Docs\LicenceDocsController;
 use Olcs\Service\Data\DocumentSubCategory;
+use Laminas\Navigation\Navigation;
 
 final class LicenceDocsControllerTest extends MockeryTestCase
 {
@@ -33,7 +34,7 @@ final class LicenceDocsControllerTest extends MockeryTestCase
         $complaintsHelper = m::mock(ComplaintsHelperService::class);
         $translationHelper = m::mock(TranslationHelperService::class);
         $docSubCategoryDataService = m::mock(DocumentSubCategory::class);
-        $navigation = m::mock('navigation');
+        $navigation = m::mock(Navigation::class);
         $flashMessengerHelper = m::mock(FlashMessengerHelperService::class);
 
         $this->sut = m::mock(LicenceDocsController::class, [

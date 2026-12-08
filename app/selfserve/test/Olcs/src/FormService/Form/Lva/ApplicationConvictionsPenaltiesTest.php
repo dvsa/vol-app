@@ -6,7 +6,6 @@ namespace OlcsTest\FormService\Form\Lva;
 
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Helper\UrlHelperService;
-use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\ApplicationConvictionsPenalties;
@@ -15,6 +14,7 @@ use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Common\Form\Model\Form\Lva\Fieldset\ConvictionsPenaltiesData;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Form\Elements\InputFilters\ActionLink;
+use Laminas\Form\FieldsetInterface;
 
 final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
 {
@@ -63,7 +63,7 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
 
         $dataTable = m::mock(ConvictionsPenaltiesData::class);
 
-        $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
+        $ConvictionsReadMoreLink = m::mock(FieldsetInterface::class);
         $ConvictionsReadMoreLink
             ->expects('get')
             ->with('readMoreLink')->andReturn(

@@ -32,7 +32,7 @@ final class FeesActionTraitTest extends MockeryTestCase
 
         $this->sut = m::mock(FeesActionTraitStub::class, [$this->mockFormHlpr])->makePartial();
         $this->sut
-            ->expects('getRequest')->withNoArgs()->andReturn($this->mockReq);
+            ->shouldAllowMockingMethod('getRequest')->expects('getRequest')->withNoArgs()->andReturn($this->mockReq);
     }
 
     public function testGetFeeFilterForm(): void

@@ -9,6 +9,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\Variation;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 final class VariationTest extends MockeryTestCase
 {
@@ -32,7 +33,7 @@ final class VariationTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('form-actions')->twice()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->expects('has')
                     ->with('saveAndContinue')
                     ->andReturn(true)

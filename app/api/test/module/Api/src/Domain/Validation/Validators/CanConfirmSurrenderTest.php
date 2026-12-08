@@ -43,7 +43,7 @@ final class CanConfirmSurrenderTest extends AbstractValidatorsTestCase
         }
 
         $surrenderEntity->expects('getStatus')->withNoArgs()->andReturn($statusEntity);
-        $repo->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrenderEntity);
+        $repo->shouldAllowMockingMethod('fetchOneByLicenceId')->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrenderEntity);
 
         $this->assertSame($expected, $this->sut->isValid($entityId));
     }

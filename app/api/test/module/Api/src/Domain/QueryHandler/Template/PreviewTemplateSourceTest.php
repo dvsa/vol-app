@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\Template\PreviewTemplateSource as PreviewTemplateSo
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Template\Template;
 
 final class PreviewTemplateSourceTest extends QueryHandlerTestCase
 {

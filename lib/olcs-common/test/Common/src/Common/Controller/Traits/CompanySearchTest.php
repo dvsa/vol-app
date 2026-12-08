@@ -39,7 +39,7 @@ final class CompanySearchTest extends MockeryTestCase
         ];
         $mockHelperService->expects('processCompanyNumberLookupForm')->andReturn($data);
         $this->mockResp->expects('isOk')->withNoArgs()->andReturn(true);
-        $this->mockResp->expects('getResult')->withNoArgs()->andReturn($data);
+        $this->mockResp->shouldAllowMockingMethod('getResult')->expects('getResult')->withNoArgs()->andReturn($data);
 
         $actual = $this->sut->populateCompanyDetails(
             $mockHelperService,

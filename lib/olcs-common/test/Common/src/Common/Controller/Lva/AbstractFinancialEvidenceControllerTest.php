@@ -87,7 +87,7 @@ final class AbstractFinancialEvidenceControllerTest extends MockeryTestCase
                 'evidence->uploadedFileCount'
             )
             ->andReturnFalse();
-        $sut->expects('render')
+        $sut->shouldAllowMockingMethod('render')->expects('render')
             ->once()
             ->with('financial_evidence', $form, m::subset(['location' => $location, 'requiredFinance' => 7000]))
             ->andReturn('VIEW');

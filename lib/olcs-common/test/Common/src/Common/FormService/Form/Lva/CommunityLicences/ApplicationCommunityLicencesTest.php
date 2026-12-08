@@ -8,6 +8,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\CommunityLicences\ApplicationCommunityLicences as Sut;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Application Community Licences Test
@@ -31,7 +32,7 @@ final class ApplicationCommunityLicencesTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
         $formActions->expects('has')->with('cancel')->andReturn(true);

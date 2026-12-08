@@ -37,7 +37,7 @@ final class BusRegSearchViewContextListTest extends QueryHandlerTestCase
     private function getCurrentUser(mixed $localAuthorityId = null, mixed $organisationId = null): m\MockInterface
     {
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')->withNoArgs()
+        $mockUser->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()
             ->andReturnSelf();
 
         if (!empty($localAuthorityId)) {

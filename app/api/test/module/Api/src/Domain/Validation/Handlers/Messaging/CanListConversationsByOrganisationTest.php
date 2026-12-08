@@ -36,7 +36,7 @@ final class CanListConversationsByOrganisationTest extends AbstractHandlerTestCa
             $this->setIsGranted($permission, $hasPermission);
         }
 
-        $dto->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($orgId);
+        $dto->shouldAllowMockingMethod('getOrganisation')->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($orgId);
 
         $this->setIsValid('canAccessOrganisation', [$orgId], $canAccess);
 

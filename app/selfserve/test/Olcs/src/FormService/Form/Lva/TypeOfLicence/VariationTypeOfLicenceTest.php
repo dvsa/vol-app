@@ -16,6 +16,7 @@ use Laminas\Form\Fieldset;
 use Common\RefData;
 use Common\Form\Elements\InputFilters\Lva\BackToVariationActionLink;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 final class VariationTypeOfLicenceTest extends MockeryTestCase
 {
@@ -54,7 +55,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
             ->once()
             ->andReturn(
                 m::mock(ElementInterface::class)
-                ->shouldReceive('alterForm')
+                ->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
                 ->andReturnNull()
@@ -145,7 +146,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $mockTolFieldset = m::mock(ElementInterface::class)
+        $mockTolFieldset = m::mock(FieldsetInterface::class)
             ->shouldReceive('get')
             ->with('operator-location')
             ->andReturn($mockOperatorLocation)
@@ -229,7 +230,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
                 ->shouldReceive('get')
                 ->with('form-actions')
                 ->andReturn(
-                    m::mock(ElementInterface::class)
+                    m::mock(FieldsetInterface::class)
                     ->shouldReceive('has')
                     ->with('save')
                     ->once()
@@ -262,7 +263,7 @@ final class VariationTypeOfLicenceTest extends MockeryTestCase
             $mockForm->shouldReceive('get')
                 ->with('form-actions')
                 ->andReturn(
-                    m::mock(ElementInterface::class)
+                    m::mock(FieldsetInterface::class)
                     ->shouldReceive('add')
                     ->with(m::type(BackToVariationActionLink::class))
                     ->once()

@@ -173,7 +173,7 @@ final class LicenceChecklistTest extends MockeryTestCase
     {
         $this->captureOn(true);
         $form = m::mock(LicenceChecklistForm::class)
-            ->shouldReceive('get')
+            ->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('data')
             ->andReturn(
                 m::mock()
@@ -202,7 +202,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('licenceChecklistConfirmation')
             ->andReturn(
                 m::mock()
@@ -245,12 +245,12 @@ final class LicenceChecklistTest extends MockeryTestCase
                     ->getMock()
             )
             ->twice()
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('smsNumber')->once()
             ->andReturn(m::mock()->expects('get')->with('smsNumber')->andReturn(
                 m::mock()->shouldReceive('setLabel')->with('contact-number-sms')->once()->andReturnNull()->getMock()
             )->getMock())
-            ->shouldReceive('getInputFilter')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('getInputFilter')->shouldReceive('getInputFilter')->withNoArgs()->once()
             ->andReturn($this->smsInputFilter())
             ->getMock();
 

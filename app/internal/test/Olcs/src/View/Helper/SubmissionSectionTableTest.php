@@ -32,11 +32,11 @@ final class SubmissionSectionTableTest extends TestCase
         $mockTableBuilder->shouldReceive('buildTable')
             ->withAnyArgs()
             ->andReturnSelf();
-        $mockTableBuilder->shouldReceive('setDisabled')
+        $mockTableBuilder->shouldAllowMockingMethod('setDisabled')->shouldReceive('setDisabled')
             ->times($disabled ? 1 : 0)
             ->with(true)
             ->andReturnNull();
-        $mockTableBuilder->shouldReceive('render')
+        $mockTableBuilder->shouldAllowMockingMethod('render')->shouldReceive('render')
             ->withAnyArgs()
             ->andReturn('<table></table>');
 

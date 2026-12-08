@@ -50,7 +50,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->sut->handleCommand($command);
@@ -179,9 +179,9 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')->withNoArgs()->twice()
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->expects('getPermitsRequired')->withNoArgs()
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $result = $this->sut->handleCommand($command);
@@ -307,9 +307,9 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')->withNoArgs()->twice()
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->expects('getPermitsRequired')->withNoArgs()
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $result = $this->sut->handleCommand($command);
@@ -398,9 +398,9 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')->withNoArgs()->twice()
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->expects('getPermitsRequired')->withNoArgs()
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $this->sut->handleCommand($command);
@@ -501,9 +501,9 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')->withNoArgs()->twice()
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->expects('getPermitsRequired')->withNoArgs()
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $this->sut->handleCommand($command);
@@ -606,9 +606,9 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')->withNoArgs()->twice()
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->expects('getPermitsRequired')->withNoArgs()
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $this->sut->handleCommand($command);

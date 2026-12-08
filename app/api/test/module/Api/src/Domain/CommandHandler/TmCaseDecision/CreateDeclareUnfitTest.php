@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Entity\User as UserEntity;
 use Dvsa\Olcs\Transfer\Command\TmCaseDecision\CreateDeclareUnfit as Cmd;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Create DeclareUnfit Test
@@ -40,7 +41,7 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         ];
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
+        $mockUser = m::mock(User::class)
             ->expects('getId')->withNoArgs()
             ->andReturn(2121)
             ->shouldReceive('getTeam')->withNoArgs()->once()

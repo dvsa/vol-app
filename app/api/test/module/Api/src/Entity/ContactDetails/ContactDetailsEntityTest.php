@@ -49,7 +49,7 @@ final class ContactDetailsEntityTest extends EntityTester
     {
         $contactType = m::mock(RefData::class);
         $entity = new ContactDetails($contactType);
-        $person = m::mock(PersonEntity::class);
+        $person = m::mock(Person::class);
 
         $entity->updateContactDetailsWithPersonAndEmailAddress($person, 'email@address.com');
         $this->assertSame($person, $entity->getPerson());

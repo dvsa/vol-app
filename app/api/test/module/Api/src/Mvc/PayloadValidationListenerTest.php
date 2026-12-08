@@ -123,7 +123,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(QueryInterface::class);
-        $mockQuery->shouldReceive('isValid')->withNoArgs()
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(true);
 
@@ -167,10 +167,10 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(QueryInterface::class);
-        $mockQuery->shouldReceive('isValid')->withNoArgs()
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getMessages')->withNoArgs()
+            ->getMock()->shouldAllowMockingMethod('getMessages')->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['ERROR']);
 
@@ -229,10 +229,10 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(CommandInterface::class);
-        $mockQuery->shouldReceive('isValid')->withNoArgs()
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getMessages')->withNoArgs()
+            ->getMock()->shouldAllowMockingMethod('getMessages')->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['ERROR']);
 
@@ -291,7 +291,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(CommandInterface::class);
-        $mockQuery->shouldReceive('isValid')->withNoArgs()
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false);
 
@@ -354,10 +354,10 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(CommandInterface::class);
-        $mockQuery->shouldReceive('isValid')->withNoArgs()
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getMessages')->withNoArgs()
+            ->getMock()->shouldAllowMockingMethod('getMessages')->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['ERROR']);
 

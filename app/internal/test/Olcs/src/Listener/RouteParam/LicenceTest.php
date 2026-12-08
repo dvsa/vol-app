@@ -115,7 +115,7 @@ final class LicenceTest extends TestCase
             $mockViewHelperManager->shouldReceive('get')->with('placeholder')->times(3)->andReturn($get);
             $get->expects('getContainer')->with('licence')->andReturn(
                 m::mock(Placeholder::class)
-                    ->shouldReceive('set')
+                    ->shouldAllowMockingMethod('set')->shouldReceive('set')
                     ->with($licenceData)
                     ->once()
                     ->andReturnNull()
@@ -123,7 +123,7 @@ final class LicenceTest extends TestCase
             );
             $get->expects('getContainer')->with('note')->andReturn(
                 m::mock(Placeholder::class)
-                    ->shouldReceive('set')
+                    ->shouldAllowMockingMethod('set')->shouldReceive('set')
                     ->with('latest note')
                     ->once()
                     ->andReturnNull()
@@ -131,7 +131,7 @@ final class LicenceTest extends TestCase
             );
             $get->expects('getContainer')->with('isPriorityNote')->andReturn(
                 m::mock(Placeholder::class)
-                    ->shouldReceive('set')
+                    ->shouldAllowMockingMethod('set')->shouldReceive('set')
                     ->with(true)
                     ->once()
                     ->andReturnNull()
@@ -202,7 +202,7 @@ final class LicenceTest extends TestCase
 
         $mainNav = m::mock(Navigation::class);
         $mainNav
-            ->shouldReceive('findOneById')
+            ->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('licence_bus')
             ->andReturn(
                 m::mock()
@@ -224,7 +224,7 @@ final class LicenceTest extends TestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('findOneById')
+            ->getMock()->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('licence_surrender')
             ->andReturn(
                 m::mock()
@@ -795,19 +795,19 @@ final class LicenceTest extends TestCase
 
         if (!$surrender) {
             if ($type === RefData::LICENCE_CATEGORY_GOODS_VEHICLE) {
-                $mainNav->expects('findOneById')->with('licence_bus')->andReturn(
+                $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('licence_bus')->andReturn(
                     m::mock()->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock()
                 )->getMock();
             }
 
-            $mainNav->expects('findOneById')->with('licence_surrender')->andReturn(
+            $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('licence_surrender')->andReturn(
                 m::mock()->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock()
             )->getMock();
         } else {
             if ($type === RefData::LICENCE_CATEGORY_GOODS_VEHICLE) {
                 $mockLicenceBusMenu = m::mock(AbstractPage::class);
                 $mockLicenceBusMenu->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock();
-                $mainNav->expects('findOneById')->with('licence_bus')->andReturn(
+                $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('licence_bus')->andReturn(
                     $mockLicenceBusMenu
                 );
             }
@@ -822,14 +822,14 @@ final class LicenceTest extends TestCase
                 ->once()
                 ->andReturnNull();
 
-            $mainNav->expects('findOneById')
+            $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')
                 ->with('licence_community_licences')
                 ->andReturn($communityLicencesPage);
 
             $mockIrhpPermitMenu = m::mock(AbstractPage::class);
             $mockIrhpPermitMenu->expects('setVisible')->with(false)->andReturnNull();
 
-            $mainNav->expects('findOneById')->with('licence_irhp_permits')->andReturn(
+            $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('licence_irhp_permits')->andReturn(
                 $mockIrhpPermitMenu
             );
         }

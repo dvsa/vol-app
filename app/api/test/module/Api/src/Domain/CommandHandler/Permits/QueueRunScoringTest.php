@@ -42,9 +42,9 @@ final class QueueRunScoringTest extends AbstractCommandHandlerTestCase
         $deviation = 1.5;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
-        $command->expects('getDeviation')->withNoArgs()
+        $command->shouldAllowMockingMethod('getDeviation')->expects('getDeviation')->withNoArgs()
             ->andReturn($deviation);
 
         $this->sut->expects('handleQuery')
@@ -87,7 +87,7 @@ final class QueueRunScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getId')->withNoArgs()
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $this->sut->expects('handleQuery')

@@ -39,9 +39,9 @@ final class LicencePsvVehiclesTest extends MockeryTestCase
         $this->fsm->setService('lva-licence-vehicles_psv', $mockLicenceVehicles);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->expects('has')->with('saveAndContinue')->andReturnNull();
-        $formActions->expects('has')->with('cancel')->andReturnNull();
-        $formActions->shouldReceive('get')
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('cancel')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('save')
             ->andReturn(
                 m::mock()

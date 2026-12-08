@@ -23,6 +23,8 @@ use Laminas\View\Model\ViewModel;
 use Laminas\Navigation\Page\Mvc as NavigationPage;
 use CommonTest\Common\Controller\Plugin\ControllerStub;
 use Psr\Container\ContainerInterface;
+use Common\Service\Data\Search\SearchType;
+use Laminas\Navigation\Navigation;
 
 final class ElasticSearchTest extends MockeryTestCase
 {
@@ -159,10 +161,10 @@ final class ElasticSearchTest extends MockeryTestCase
         $mockForm->expects('isValid')->withNoArgs()->andReturn(true);
         $mockForm->expects('getData')->withNoArgs()->andReturn(['index' => 'SEARCHINDEX']);
 
-        $indexes = ['searchindex1', 'searchindex2'];
+        $indexes = new Navigation();
         $results = ['search-results'];
 
-        $mockSearchTypeService = m::mock('Olcs\Service\Data\Search\SearchType');
+        $mockSearchTypeService = m::mock(SearchType::class);
         $mockSearchTypeService->expects('getNavigation')->with(
             m::type('string'),
             m::type('array')
@@ -203,8 +205,8 @@ final class ElasticSearchTest extends MockeryTestCase
         $plugin->navigationId = 'home';
 
         $mockNavigationService = m::mock(Search::class);
-        $mockNavigationService->expects('findOneBy')->with('id', 'home')->andReturnSelf();
-        $mockNavigationService->expects('setActive')->withNoArgs()->andReturnNull();
+        $mockNavigationService->shouldAllowMockingMethod('findOneBy')->expects('findOneBy')->with('id', 'home')->andReturnSelf();
+        $mockNavigationService->shouldAllowMockingMethod('setActive')->expects('setActive')->withNoArgs()->andReturnNull();
         $plugin->setNavigationService($mockNavigationService);
 
         $this->assertTrue($plugin->setNavigationCurrentLocation());
@@ -222,12 +224,12 @@ final class ElasticSearchTest extends MockeryTestCase
 
     public function testConfigureNavigation(): void
     {
-        $mockSearchTypeService = m::mock('Olcs\Service\Data\Search\SearchType');
+        $mockSearchTypeService = m::mock(SearchType::class);
         $mockSearchService = m::mock(Search::class);
 
         $mi = m::mock(\Laminas\Navigation\Navigation::class);
         $mi->expects('findOneBy')->with('id', 'search-da')->andReturnSelf();
-        $mi->expects('setActive')->with(true)->andReturnNull();
+        $mi->shouldAllowMockingMethod('setActive')->expects('setActive')->with(true)->andReturnNull();
 
         $mockSearchTypeService->expects('getNavigation')->with(
             'internal-search',
@@ -273,7 +275,7 @@ final class ElasticSearchTest extends MockeryTestCase
 
         $this->mockPlaceholder->expects('getContainer')->with('headerSearch')->andReturn($mockContainer);
 
-        $mockSearchTypeService = m::mock('Olcs\Service\Data\Search\SearchType');
+        $mockSearchTypeService = m::mock(SearchType::class);
         $mockSearchService = m::mock(Search::class);
 
         $mockQuery = m::mock();

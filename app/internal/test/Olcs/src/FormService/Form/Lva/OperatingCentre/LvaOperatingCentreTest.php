@@ -14,6 +14,8 @@ use Laminas\Validator\Identical as ValidatorIdentical;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\OperatingCentre\LvaOperatingCentre;
+use Laminas\Form\FieldsetInterface;
+use Laminas\Form\Element\MultiCheckbox;
 
 /**
  * Lva Operating Centre Test
@@ -42,7 +44,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('address')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('postcode')
                     ->andReturn(
@@ -60,11 +62,11 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('advertisements')->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('radio')
                     ->andReturn(
-                        m::mock(ElementInterface::class)
+                        m::mock(MultiCheckbox::class)
                         ->shouldReceive('getValueOptions')->withNoArgs()
                         ->andReturn(['foo' => 'bar', OperatingCentreMapper::VALUE_OPTION_AD_UPLOAD_LATER => 'cake'])
                         ->twice()
@@ -92,7 +94,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('data')->twice()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('guidance')
                     ->andReturn(
@@ -141,7 +143,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                 ->with('postcode')
                 ->andReturn(
                     m::mock(InputFilterInterface::class)
-                        ->shouldReceive('setRequired')
+                        ->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')
                         ->with(false)
                         ->once()
                         ->andReturnNull()

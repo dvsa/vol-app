@@ -32,7 +32,7 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
         $this->mockRepo('IrhpApplication', IrhpApplicationRepo::class);
 
         $this->mockedSmServices = [
-            'PermitsFeesEcmtApplicationFeeCommandCreator' => m::mock(ApplicationFeeCommandCreator::class),
+            'PermitsFeesEcmtApplicationFeeCommandCreator' => m::mock(EcmtApplicationFeeCommandCreator::class),
         ];
 
         parent::setUp();

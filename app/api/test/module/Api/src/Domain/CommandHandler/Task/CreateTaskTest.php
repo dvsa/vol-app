@@ -597,7 +597,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $organisationPersons = new ArrayCollection();
         $organisationPersons->add(
             m::mock(Person::class)
-            ->shouldReceive('getPerson')->withNoArgs()
+            ->shouldAllowMockingMethod('getPerson')->shouldReceive('getPerson')->withNoArgs()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('getFamilyName')->withNoArgs()

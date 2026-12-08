@@ -21,6 +21,8 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Olcs\Logging\Log\Logger;
+use Dvsa\Olcs\Api\Service\CpmsHelperInterface;
+use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 
 /**
 * Resolve Outstanding Payments Test
@@ -31,7 +33,7 @@ final class ResolveOutstandingPaymentsTest extends AbstractCommandHandlerTestCas
 {
     public function setUp(): void
     {
-        $mockCpmsService = m::mock(CpmsHelper::class);
+        $mockCpmsService = m::mock(CpmsHelperInterface::class);
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class)->makePartial(),
         ];
@@ -57,7 +59,7 @@ final class ResolveOutstandingPaymentsTest extends AbstractCommandHandlerTestCas
     {
         // expectations
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchValue')
+            ->shouldAllowMockingMethod('fetchValue')->shouldReceive('fetchValue')
             ->once()
             ->with('RESOLVE_CARD_PAYMENTS_MIN_AGE')
             ->andReturn('30');
@@ -70,7 +72,7 @@ final class ResolveOutstandingPaymentsTest extends AbstractCommandHandlerTestCas
         );
 
         $this->repoMap['Transaction']
-            ->shouldReceive('fetchOutstandingCardPayments')
+            ->shouldAllowMockingMethod('fetchOutstandingCardPayments')->shouldReceive('fetchOutstandingCardPayments')
             ->once()
             ->with('30')
             ->andReturn($transactions);
@@ -108,7 +110,7 @@ final class ResolveOutstandingPaymentsTest extends AbstractCommandHandlerTestCas
 
         // expectations
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchValue')
+            ->shouldAllowMockingMethod('fetchValue')->shouldReceive('fetchValue')
             ->once()
             ->with('RESOLVE_CARD_PAYMENTS_MIN_AGE')
             ->andReturn('30');
@@ -121,7 +123,7 @@ final class ResolveOutstandingPaymentsTest extends AbstractCommandHandlerTestCas
         );
 
         $this->repoMap['Transaction']
-            ->shouldReceive('fetchOutstandingCardPayments')
+            ->shouldAllowMockingMethod('fetchOutstandingCardPayments')->shouldReceive('fetchOutstandingCardPayments')
             ->once()
             ->with('30')
             ->andReturn($transactions);

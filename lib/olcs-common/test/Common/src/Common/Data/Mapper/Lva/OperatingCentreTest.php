@@ -13,6 +13,7 @@ use Common\Service\Helper\TranslationHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\RefData;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Operating Centre Test
@@ -323,7 +324,7 @@ final class OperatingCentreTest extends MockeryTestCase
                 ->andReturnNull();
             $mockTranslatorService->shouldReceive('translate')->with('ERR_OC_PC_TA_GB-internalwarning')->once()
                 ->andReturnNull();
-            $mockFormActions = m::mock(\Laminas\Form\ElementInterface::class);
+            $mockFormActions = m::mock(FieldsetInterface::class);
             $mockFormActions->shouldReceive('setOption')->once()->with('shouldEscapeMessages', false)->andReturnNull();
             $mockFormActions->shouldReceive('add')->once()->andReturnNull();
             $form->shouldReceive('get')->with('form-actions')->twice()->andReturn($mockFormActions);

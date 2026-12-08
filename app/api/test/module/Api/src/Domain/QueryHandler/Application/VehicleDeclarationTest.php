@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Domain\QueryHandler\Application;
 
 use Dvsa\Olcs\Api\Domain\QueryHandler\Application\VehicleDeclaration as QueryHandler;
-use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepository;
 use Dvsa\Olcs\Transfer\Query\Application\VehicleDeclaration as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 final class VehicleDeclarationTest extends QueryHandlerTestCase
 {
@@ -30,7 +30,7 @@ final class VehicleDeclarationTest extends QueryHandlerTestCase
             'isOperatingSmallPsvAsPartOfLarge' => $isOperatingSmallPsvAsPartOfLarge,
         ];
 
-        $mock = \Mockery::mock(BundleSerializableInterface::class);
+        $mock = \Mockery::mock(Application::class);
         $mock->expects('serialize')->with(
             [
                 'licence' => [

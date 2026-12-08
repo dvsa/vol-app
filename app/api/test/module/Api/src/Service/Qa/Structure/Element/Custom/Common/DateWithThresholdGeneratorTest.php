@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Date\DateGenerator;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementGeneratorContext;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Common\DateWithThreshold;
 
 /**
  * DateWithThresholdGeneratorTest

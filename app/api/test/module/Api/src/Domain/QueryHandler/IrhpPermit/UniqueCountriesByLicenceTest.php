@@ -31,7 +31,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
         $licenceId = 797;
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL;
 
-        $this->query->expects('getIrhpPermitType')
+        $this->query->shouldAllowMockingMethod('getIrhpPermitType')->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
@@ -127,7 +127,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQueryNonBilateral')]
     public function testHandleQueryNonBilateral(mixed $irhpPermitTypeId): void
     {
-        $this->query->expects('getIrhpPermitType')
+        $this->query->shouldAllowMockingMethod('getIrhpPermitType')->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 

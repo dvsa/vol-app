@@ -63,7 +63,7 @@ final class SearchControllerTest extends TestCase
             ->once()
             ->andReturn(null);
 
-        $this->sut->expects('params')->withNoArgs()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
 
         $view = $this->sut->indexAction();
 
@@ -79,7 +79,7 @@ final class SearchControllerTest extends TestCase
             ->once()
             ->andReturn('vehicle-external');
 
-        $this->sut->expects('params')->withNoArgs()->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
 
         $this->authService->shouldReceive('isGranted')
             ->with('selfserve-search-vehicle-external')
@@ -92,7 +92,7 @@ final class SearchControllerTest extends TestCase
             ->once()
             ->andReturn('redirectResponse');
 
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirectMock);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirectMock);
 
         $result = $this->sut->indexAction();
 

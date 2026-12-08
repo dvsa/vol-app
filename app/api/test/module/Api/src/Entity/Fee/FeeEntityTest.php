@@ -736,7 +736,7 @@ final class FeeEntityTest extends EntityTester
         $sut = m::mock(Entity::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods()
-            ->shouldReceive('getTransaction')->never()
+            ->shouldAllowMockingMethod('getTransaction')->shouldReceive('getTransaction')->never()
             ->getMock();
 
         $feeTr1 = self::getStubFeeTransaction(5, '2017-06-05', '2015-09-02', null, null, '', 9001);

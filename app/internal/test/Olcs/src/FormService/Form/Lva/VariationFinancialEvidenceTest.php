@@ -83,16 +83,16 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();
-        $inputFilter->shouldReceive('setRequired')->with(false)->twice()->andReturnNull();
-        $inputFilter->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
+        $inputFilter->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')->with(false)->twice()->andReturnNull();
+        $inputFilter->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
         $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
         $get = m::mock();
-        $formActions->expects('get')->with('save')->andReturn($get);
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('save')->andReturn($get);
         $get->shouldReceive('setLabel')->with('internal.save.button')->once()->andReturnNull();
 
         $mockForm->expects('has')->with('form-actions')->andReturn(true);
@@ -101,7 +101,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
             ->with('evidence')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                    ->shouldReceive('get')
+                    ->shouldAllowMockingMethod('get')->shouldReceive('get')
                     ->with('uploadNowRadio')
                     ->andReturn(
                         m::mock()
@@ -112,7 +112,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('get')
+                    ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
                     ->with('uploadLaterRadio')
                     ->andReturn(
                         m::mock(ElementInterface::class)

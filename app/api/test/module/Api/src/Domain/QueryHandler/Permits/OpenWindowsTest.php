@@ -64,7 +64,7 @@ final class OpenWindowsTest extends QueryHandlerTestCase
 
         $query = m::mock(QueryInterface::class);
 
-        $query->expects('getPermitType')->withNoArgs()
+        $query->shouldAllowMockingMethod('getPermitType')->expects('getPermitType')->withNoArgs()
             ->andReturn(10);
 
         $this->repoMap['IrhpPermitType']
@@ -108,7 +108,7 @@ final class OpenWindowsTest extends QueryHandlerTestCase
 
         $query = m::mock(QueryInterface::class);
 
-        $query->expects('getPermitType')->withNoArgs()
+        $query->shouldAllowMockingMethod('getPermitType')->expects('getPermitType')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $this->repoMap['IrhpPermitType']

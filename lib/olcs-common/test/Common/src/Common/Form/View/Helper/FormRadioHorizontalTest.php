@@ -8,7 +8,7 @@ use Common\Form\View\Helper\FormRadioHorizontal;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Laminas\Form\ElementInterface;
-use Laminas\View\Renderer\RendererInterface;
+use Laminas\View\Renderer\PhpRenderer;
 
 final class FormRadioHorizontalTest extends TestCase
 {
@@ -27,7 +27,7 @@ final class FormRadioHorizontalTest extends TestCase
     {
         $returnValue = 'string';
         $mockElement = m::mock(ElementInterface::class);
-        $mockView = m::mock(RendererInterface::class);
+        $mockView = m::mock(PhpRenderer::class);
         $vars = m::mock();
         $mockView->expects('vars')->withNoArgs()->andReturn($vars);
         $vars->expects('getArrayCopy')->with()->andReturn(['VAR' => 'FOO']);

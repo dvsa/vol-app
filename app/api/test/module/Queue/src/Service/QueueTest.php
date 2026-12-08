@@ -49,7 +49,7 @@ final class QueueTest extends MockeryTestCase
             'QueueUrl' => 'some_url'
         ];
 
-        $this->queue->expects('sendMessage')->with(['MessageBody' => 'some_message_body', 'QueueUrl' => 'some_url'])
+        $this->queue->shouldAllowMockingMethod('sendMessage')->expects('sendMessage')->with(['MessageBody' => 'some_message_body', 'QueueUrl' => 'some_url'])
             ->andReturnNull();
 
         $this->sut->sendMessage($message);
@@ -84,7 +84,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->expects('sendMessage')
+        $this->queue->shouldAllowMockingMethod('sendMessage')->expects('sendMessage')
             ->andThrow(new AwsException('failed to send message', $exceptionCommand, $context));
 
         $this->expectException(AwsException::class);
@@ -94,7 +94,7 @@ final class QueueTest extends MockeryTestCase
 
     public function testFetchMessagesEmpty(): void
     {
-        $this->queue->expects('receiveMessage')
+        $this->queue->shouldAllowMockingMethod('receiveMessage')->expects('receiveMessage')
             ->with([
                 'MaxNumberOfMessages' => 3,
                 'MessageAttributeNames' => ['All'],
@@ -109,7 +109,7 @@ final class QueueTest extends MockeryTestCase
 
     public function testFetchMessagesNotEmpty(): void
     {
-        $this->queue->expects('receiveMessage')
+        $this->queue->shouldAllowMockingMethod('receiveMessage')->expects('receiveMessage')
             ->with([
                 'MaxNumberOfMessages' => 1,
                 'MessageAttributeNames' => ['All'],
@@ -151,7 +151,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->expects('receiveMessage')
+        $this->queue->shouldAllowMockingMethod('receiveMessage')->expects('receiveMessage')
             ->andThrow(new AwsException('', $exceptionCommand, $context));
 
         $this->expectException(AwsException::class);
@@ -183,7 +183,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->expects('deleteMessage')->with([
+        $this->queue->shouldAllowMockingMethod('deleteMessage')->expects('deleteMessage')->with([
             'QueueUrl' => 'queue_url',
             'ReceiptHandle' => 'receipt_handle'
         ])
@@ -195,7 +195,7 @@ final class QueueTest extends MockeryTestCase
 
     public function testDelete(): void
     {
-        $this->queue->shouldReceive('deleteMessage')->with([
+        $this->queue->shouldAllowMockingMethod('deleteMessage')->shouldReceive('deleteMessage')->with([
             'QueueUrl' => 'queue_url',
             'ReceiptHandle' => 'receipt_handle'
         ])->once()->andReturn(new Result([]));

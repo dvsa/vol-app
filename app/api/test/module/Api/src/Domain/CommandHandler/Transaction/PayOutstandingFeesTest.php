@@ -46,6 +46,8 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Domain\Command\Task\CreateTask;
 use Dvsa\Olcs\Api\Entity\Task\Task;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuth as PsvAuthEntity;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit as GvPermitEntity;
 
 /**
  * Pay Outstanding Fees Test
@@ -1296,7 +1298,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $feeIds = [99];
         $fee1 = $this->getStubFee(99, 99.99);
         $fee1->setLicence(
-            m::mock(Licence::class)->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(22)->getMock()
+            m::mock(LicenceEntity::class)->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(22)->getMock()
         );
         $fee1->setApplication(
             m::mock(ApplicationEntity::class)->shouldReceive('getId')->withNoArgs()->twice()->andReturn(33)->getMock()

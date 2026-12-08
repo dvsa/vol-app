@@ -12,10 +12,10 @@ use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Helper\UrlHelperService;
 use Laminas\Form\Element;
 use Laminas\Form\Element\Radio;
-use Laminas\Form\ElementInterface;
 use Laminas\Form\Fieldset;
 use Laminas\Form\Form;
 use Mockery as m;
+use Laminas\Form\FieldsetInterface;
 
 final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
 {
@@ -59,7 +59,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
 
         $dataTable = m::mock(ConvictionsPenaltiesData::class);
 
-        $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
+        $ConvictionsReadMoreLink = m::mock(FieldsetInterface::class);
         $ConvictionsReadMoreLink
             ->shouldReceive('get')
             ->with('readMoreLink')->andReturn(

@@ -5636,7 +5636,7 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn($categoryId);
         $subcategory = m::mock();
-        $task->shouldReceive('getSubcategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($subcategory);
+        $task->shouldReceive('getSubCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($subcategory);
         $subcategory->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($subcategoryId);

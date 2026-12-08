@@ -58,7 +58,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
         // Expectations
         $this->sut->expects('getRequest')->withNoArgs()
             ->andReturn($mockRequest)
-            ->shouldReceive('render')
+            ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')
             ->with(
                 'create-variation-confirmation',
                 $mockForm,
@@ -92,10 +92,10 @@ final class AbstractVariationControllerTest extends MockeryTestCase
         // Expectations
         $this->sut->expects('getRequest')->withNoArgs()
             ->andReturn($mockRequest)
-            ->shouldReceive('params')
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')
             ->with('licence')->once()
             ->andReturn(123)
-            ->shouldReceive('params')
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')
             ->with('redirectRoute')->once()
             ->andReturnNull();
 
@@ -116,7 +116,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
             ->andReturn(true);
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRouteAjax')
             ->with('lva-variation', ['application' => 321])
             ->andReturn('REDIRECT');

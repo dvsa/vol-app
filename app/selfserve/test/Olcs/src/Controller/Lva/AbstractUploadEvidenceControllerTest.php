@@ -35,7 +35,7 @@ final class AbstractUploadEvidenceControllerTest extends AbstractLvaControllerTe
     {
         $before = time();
         $this->setUpController($controllerClass);
-        $this->sut->shouldNotReceive('handleCommand');
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldNotReceive('handleCommand');
 
         $view = $this->sut->indexAction();
 
@@ -92,7 +92,7 @@ final class AbstractUploadEvidenceControllerTest extends AbstractLvaControllerTe
             'correlationId' => $renderedCutoff,
             'supportingEvidence' => ['files' => ['upload' => 'Upload']],
         ]));
-        $this->sut->shouldNotReceive('handleCommand');
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldNotReceive('handleCommand');
         $this->sut->indexAction();
 
         $this->assertSame(

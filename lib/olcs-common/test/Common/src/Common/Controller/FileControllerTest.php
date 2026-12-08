@@ -26,7 +26,7 @@ final class FileControllerTest extends TestCase
         $this->mockParams = m::mock(Plugin\Params::class . '[fromRoute, fromQuery]');
 
         $this->sut = m::mock(FileController::class . '[handleQuery, params, notFoundAction]');
-        $this->sut->shouldReceive('params')->withNoArgs()->times(3)->andReturn($this->mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->times(3)->andReturn($this->mockParams);
     }
 
     public function testDownloadOk(): void
@@ -50,7 +50,7 @@ final class FileControllerTest extends TestCase
         $mockResp->expects('getHttpResponse')->withNoArgs()->andReturn($origResponse);
 
         $this->sut
-            ->expects('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\Download::class))
             ->andReturnUsing(
                 static function ($arg) use ($id, $mockResp) {
@@ -93,7 +93,7 @@ final class FileControllerTest extends TestCase
         $mockResp->expects('getHttpResponse')->withNoArgs()->andReturn($origResponse);
 
         $this->sut
-            ->expects('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\DownloadGuide::class))
             ->andReturnUsing(
                 static function ($arg) use ($identifier, $mockResp) {
@@ -137,7 +137,7 @@ final class FileControllerTest extends TestCase
         $mockResp->expects('isOk')->withNoArgs()->andReturn(true);
         $mockResp->expects('getHttpResponse')->withNoArgs()->andReturn($origResponse);
 
-        $this->sut->expects('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\Download::class))
             ->andReturn($mockResp);
 
@@ -158,7 +158,7 @@ final class FileControllerTest extends TestCase
         $mockResp = m::mock(Response::class);
         $mockResp->expects('isOk')->withNoArgs()->andReturn(false);
 
-        $this->sut->expects('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\Download::class))
             ->andReturn($mockResp);
 

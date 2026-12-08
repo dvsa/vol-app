@@ -57,12 +57,12 @@ final class DecisionsControllerTest extends MockeryTestCase
             ->getMock();
 
         $this->sut
-            ->expects('params')->withNoArgs()
+            ->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()
             ->andReturn($params)
-            ->shouldReceive('handleQuery')
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->andReturn($response)
-            ->shouldReceive('redirect')->withNoArgs()
+            ->getMock()->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->withNoArgs()
             ->once()
             ->andReturn($redirect);
 

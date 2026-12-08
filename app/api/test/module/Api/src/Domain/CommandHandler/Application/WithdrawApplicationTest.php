@@ -27,9 +27,9 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Api\Domain\Repository\LicenceVehicle as LicenceVehicleRepo;
 use Dvsa\Olcs\Api\Domain\Command\Application\EndInterim as EndInterimCmd;
-use Dvsa\Olcs\Api\Domain\Command\Publication\PublicationLink as PublicationLinkEntity;
 use Dvsa\Olcs\Api\Entity\Publication\PublicationSection as PublicationSectionEntity;
 use Doctrine\Common\Collections\ArrayCollection;
+use Dvsa\Olcs\Api\Entity\Publication\PublicationLink;
 
 /**
  * Withdraw Application Test
@@ -339,8 +339,8 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
             ->setIsVariation(true)
             ->setLicenceType(new \Dvsa\Olcs\Api\Entity\System\RefData(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL));
 
-        $publicationLink = m::mock(PublicationLinkEntity::class)
-            ->expects('getpublicationSection')->withNoArgs()
+        $publicationLink = m::mock(PublicationLink::class)
+            ->expects('getPublicationSection')->withNoArgs()
             ->andReturn(PublicationSectionEntity::APP_NEW_SECTION)
             ->getMock();
 

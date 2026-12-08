@@ -21,7 +21,7 @@ final class ApplicationStepTest extends QueryHandlerTestCase
 
         $this->mockedSmServices = [
             'QaContextGenerator' => m::mock(QaContextGenerator::class),
-            'QaSelfservePageGenerator' => m::mock(SelfservePageGenerator::class),
+            'QaSelfservePageGenerator' => m::mock(\Dvsa\Olcs\Api\Service\Qa\Structure\SelfservePageGenerator::class),
         ];
 
         parent::setUp();
@@ -47,7 +47,7 @@ final class ApplicationStepTest extends QueryHandlerTestCase
             ->with($irhpApplicationId, $irhpPermitApplicationId, $slug)
             ->andReturn($qaContext);
 
-        $selfservePage = m::mock(SelfservePage::class);
+        $selfservePage = m::mock(\Dvsa\Olcs\Api\Service\Qa\Structure\SelfservePage::class);
 
         $this->mockedSmServices['QaSelfservePageGenerator']->shouldReceive('generate')
             ->with($qaContext)

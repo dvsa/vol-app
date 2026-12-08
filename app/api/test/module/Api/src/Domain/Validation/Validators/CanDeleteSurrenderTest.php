@@ -35,7 +35,7 @@ final class CanDeleteSurrenderTest extends AbstractValidatorsTestCase
         $LicenceEntity = m::mock(Licence::class);
 
         $SurrenderRepo = $this->mockRepo('Surrender');
-        $SurrenderRepo->expects('fetchOneByLicenceId')->with(1)->andReturn($surrenderEntity);
+        $SurrenderRepo->shouldAllowMockingMethod('fetchOneByLicenceId')->expects('fetchOneByLicenceId')->with(1)->andReturn($surrenderEntity);
 
         $statusEntity->expects('getId')->withNoArgs()->andReturn($surrender['status']);
 

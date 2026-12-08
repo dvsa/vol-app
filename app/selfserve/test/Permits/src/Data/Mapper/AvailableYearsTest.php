@@ -159,7 +159,7 @@ final class AvailableYearsTest extends TestCase
             ->with('year')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
             ->once()
             ->andReturnNull();
@@ -258,7 +258,7 @@ final class AvailableYearsTest extends TestCase
             ->with('year')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
             ->once()
             ->andReturnNull();

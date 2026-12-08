@@ -89,14 +89,14 @@ final class TransportManagerTest extends MockeryTestCase
         $mockDetailsReview->expects('setVisible')->with(true)->andReturnNull();
 
         $sidebarNav = m::mock(Navigation::class);
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->with('transport_manager_details_review')
             ->andReturn($mockDetailsReview);
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->times($isInternalEdit ? 1 : 0)
             ->with('transport-manager-quick-actions-check-repute')
             ->andReturn($mockCheckRepute);
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->with('transport-manager-quick-actions-remove')
             ->andReturn(
                 m::mock(PageMvc::class)
@@ -105,7 +105,7 @@ final class TransportManagerTest extends MockeryTestCase
                     ->andReturnNull()
                     ->getMock()
             );
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->with('transport-manager-quick-actions-merge')
             ->andReturn(
                 m::mock(PageMvc::class)
@@ -114,7 +114,7 @@ final class TransportManagerTest extends MockeryTestCase
                     ->andReturnNull()
                     ->getMock()
             );
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->with('transport-manager-quick-actions-unmerge')
             ->andReturn(
                 m::mock(PageMvc::class)
@@ -123,7 +123,7 @@ final class TransportManagerTest extends MockeryTestCase
                     ->andReturnNull()
                     ->getMock()
             );
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->with('transport-manager-quick-actions-undo-disqualification')
             ->andReturn(
                 m::mock(PageMvc::class)
@@ -201,12 +201,12 @@ final class TransportManagerTest extends MockeryTestCase
         $sut->setViewHelperManager($mockViewHelperManager);
         $sut->setSidebarNavigation($sidebarNav);
 
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->times($isInternalEdit ? 1 : 0)
             ->with('transport-manager-quick-actions-check-repute')
             ->andReturn($mockCheckRepute);
 
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->with('transport-manager-quick-actions-unmerge')
             ->andReturn(
                 m::mock(PageMvc::class)
@@ -215,7 +215,7 @@ final class TransportManagerTest extends MockeryTestCase
                     ->andReturnNull()
                     ->getMock()
             );
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->with('transport-manager-quick-actions-undo-disqualification')
             ->andReturn(
                 m::mock(PageMvc::class)
@@ -265,7 +265,7 @@ final class TransportManagerTest extends MockeryTestCase
         $mockUrl = m::mock('stdClass');
 
         $sidebarNav = m::mock(Navigation::class);
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->with('transport-manager-quick-actions-merge')
             ->andReturn(
                 m::mock(PageMvc::class)
@@ -275,7 +275,7 @@ final class TransportManagerTest extends MockeryTestCase
                     ->getMock()
             );
 
-        $sidebarNav->expects('findById')
+        $sidebarNav->shouldAllowMockingMethod('findById')->expects('findById')
             ->times($isInternalEdit ? 1 : 0)
             ->with('transport-manager-quick-actions-check-repute')
             ->andReturn($mockCheckRepute);

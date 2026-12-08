@@ -78,7 +78,7 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
 
         $identity = m::mock(IdentityInterface::class);
         $user = m::mock();
-        $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $identity->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
         $organisationUsers = m::mock();
         $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
         $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
@@ -136,7 +136,7 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
 
         $identity = m::mock(IdentityInterface::class);
         $user = m::mock();
-        $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $identity->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
         $organisationUsers = m::mock();
         $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
         $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
@@ -168,7 +168,7 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
 
         $identity = m::mock(IdentityInterface::class);
         $user = m::mock();
-        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $identity->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()->andReturn($user);
         $organisationUsers = m::mock();
         $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
         $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);

@@ -95,7 +95,7 @@ final class ConfirmTest extends TestCase
             ->expects('getForm')
             ->with('Confirm')
             ->andReturn($mockFormCustomLabels)
-            ->shouldReceive('params')->withNoArgs()->twice()
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()
             ->andReturn(
                 m::mock()
                     ->expects('fromPost')->withNoArgs()
@@ -132,9 +132,9 @@ final class ConfirmTest extends TestCase
 
         $mockParams = m::mock('\StdClass[fromPost]');
         $mockParams
-            ->expects('fromPost')->withNoArgs()
+            ->shouldAllowMockingMethod('fromPost')->expects('fromPost')->withNoArgs()
             ->andReturn(['form-actions' => ['confirm' => 'confirm']])
-            ->shouldReceive('fromQuery')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('fromQuery')->shouldReceive('fromQuery')->withNoArgs()->once()
             ->andReturn([])
             ->getMock();
 
@@ -143,7 +143,7 @@ final class ConfirmTest extends TestCase
 
         $this->sut->expects('getForm')->with('Confirm')->andReturn($mockForm);
         $this->sut->expects('getRequest')->withNoArgs()->andReturn($mockRequest);
-        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($mockParams);
 
         $plugin->setController($this->sut);
         $result = $plugin->__invoke('some message', true, 'custom');
@@ -182,9 +182,9 @@ final class ConfirmTest extends TestCase
 
         $mockParams = m::mock('\StdClass[fromPost]');
         $mockParams
-            ->expects('fromPost')->withNoArgs()
+            ->shouldAllowMockingMethod('fromPost')->expects('fromPost')->withNoArgs()
             ->andReturn(['form-actions' => ['confirm' => 'confirm']])
-            ->shouldReceive('fromQuery')->withNoArgs()->once()
+            ->getMock()->shouldAllowMockingMethod('fromQuery')->shouldReceive('fromQuery')->withNoArgs()->once()
             ->andReturn([])
             ->getMock();
 
@@ -193,7 +193,7 @@ final class ConfirmTest extends TestCase
 
         $this->sut->expects('getForm')->with('Confirm')->andReturn($mockForm);
         $this->sut->expects('getRequest')->withNoArgs()->andReturn($mockRequest);
-        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($mockParams);
 
         $plugin->setController($this->sut);
         $result = $plugin->__invoke('some message');

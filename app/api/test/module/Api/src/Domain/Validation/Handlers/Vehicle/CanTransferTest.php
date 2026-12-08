@@ -39,9 +39,9 @@ final class CanTransferTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->withNoArgs()->andReturn(111);
-        $dto->shouldReceive('getTarget')->withNoArgs()->andReturn(222);
-        $dto->shouldReceive('getLicenceVehicles')->withNoArgs()->andReturn([11, 22]);
+        $dto->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(111);
+        $dto->shouldAllowMockingMethod('getTarget')->shouldReceive('getTarget')->withNoArgs()->andReturn(222);
+        $dto->shouldAllowMockingMethod('getLicenceVehicles')->shouldReceive('getLicenceVehicles')->withNoArgs()->andReturn([11, 22]);
 
         $this->setIsValid('canAccessLicence', [111], $canAccessSource);
         $this->setIsValid('canAccessLicence', [222], $canAccessTarget);

@@ -14,6 +14,7 @@ use Laminas\Form\ElementInterface;
 use Laminas\Form\Form;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Form\FieldsetInterface;
 
 final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
 {
@@ -36,7 +37,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('finance')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('requiredFinance')
                     ->andReturn(

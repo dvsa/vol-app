@@ -35,7 +35,7 @@ final class CanUpdateTxcInboxRecordsTest extends AbstractHandlerTestCase
         /** @var CommandInterface $dto */
         $id = 111;
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getIds')->withNoArgs()->andReturn([$id]);
+        $dto->shouldAllowMockingMethod('getIds')->expects('getIds')->withNoArgs()->andReturn([$id]);
 
         $this->setIsValid('canUpdateTxcInbox', [[$id]], $canAccess);
 

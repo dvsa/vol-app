@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Permits\ApplyRanges\UnrestrictedWithLowestStartNumberP
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitRange;
 
 /**
  * ForCpWithCountriesAndNoMatchingRangesProviderTest

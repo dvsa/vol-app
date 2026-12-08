@@ -23,10 +23,10 @@ use Dvsa\Olcs\Transfer\Command\User\UpdateUserSelfserve as Cmd;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\UpdateUserSelfserve as Sut;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use ReflectionClass;
+use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * Update User Selfserve Test
@@ -57,7 +57,7 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $mockPasswordService = m::mock(PasswordService::class);
 
-        $this->mockAuthAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockAuthAdapter = m::mock(CognitoAdapter::class);
 
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),

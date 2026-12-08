@@ -50,7 +50,7 @@ final class S3ProcessorFactoryTest extends m\Adapter\Phpunit\MockeryTestCase
             'SessionToken' => 'session_token',
         ];
 
-        m::mock('overload:\Aws\Sts\StsClient')->expects('AssumeRole')
+        m::mock('overload:\Aws\Sts\StsClient')->shouldAllowMockingMethod('AssumeRole')->expects('AssumeRole')
             ->with(['RoleArn' => 'test-arn-role-123456789', 'RoleSessionName' => 'TransXChangeS3Session'])->andReturn($stsAssumeRoleResult);
 
         $this->sut->__invoke($mockSl, S3Processor::class);

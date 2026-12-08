@@ -197,7 +197,7 @@ final class PiHearingTest extends MockeryTestCase
         $get = m::mock(ElementInterface::class);
         $mockForm->expects('get')->with('fields')->andReturn($get);
         $getMock = m::mock();
-        $get->expects('get')->with('hearingDate')->andReturn($getMock);
+        $get->shouldAllowMockingMethod('get')->expects('get')->with('hearingDate')->andReturn($getMock);
         $getMock->shouldReceive('setMessages')
             ->with(['Hearing date must be after or the same as the PI agreed date 26/05/2017'])
             ->once()

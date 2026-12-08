@@ -22,6 +22,7 @@ use Laminas\Mvc\MvcEvent;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Psr\Container\ContainerInterface;
+use Laminas\Navigation\Navigation;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class ApplicationProcessingOverviewControllerTest extends MockeryTestCase
@@ -50,7 +51,7 @@ final class ApplicationProcessingOverviewControllerTest extends MockeryTestCase
         $mockComplaintsHelper = m::mock(ComplaintsHelperService::class);
         $mockFlashMessengerHelper = m::mock(FlashMessengerHelperService::class);
         $mockRouter = m::mock(TreeRouteStack::class);
-        $mockNavigation = m::mock('navigation');
+        $mockNavigation = m::mock(Navigation::class);
 
         $controller = new ApplicationProcessingOverviewController(
             $mockScriptFactory,

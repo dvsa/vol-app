@@ -82,17 +82,17 @@ final class LetterTest extends AbstractCommandHandlerTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getDocumentIdentifier')
+        $command->shouldAllowMockingMethod('getDocumentIdentifier')->shouldReceive('getDocumentIdentifier')
             ->once()
             ->withNoArgs()
             ->andReturn($documentIdentifier);
 
-        $command->shouldReceive('getTemplateSlug')
+        $command->shouldAllowMockingMethod('getTemplateSlug')->shouldReceive('getTemplateSlug')
             ->once()
             ->withNoArgs()
             ->andReturn('template-slug');
 
-        $command->shouldReceive('getUser')
+        $command->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')
             ->times(4)
             ->withNoArgs()
             ->andReturn(291);

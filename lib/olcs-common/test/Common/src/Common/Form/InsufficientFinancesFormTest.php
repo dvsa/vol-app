@@ -10,6 +10,7 @@ use Laminas\InputFilter\InputFilter;
 use Common\Form\InsufficientFinancesForm;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Laminas\Form\FieldsetInterface;
 
 final class InsufficientFinancesFormTest extends TestCase
 {
@@ -35,18 +36,18 @@ final class InsufficientFinancesFormTest extends TestCase
     ): void {
         $yesNoInput = m::mock(ElementInterface::class);
         if ($expectYesNoSetMessage) {
-            $yesNoInput->shouldReceive('setErrorMessage')->with('continuations.insufficient-finances.no')->once()
+            $yesNoInput->shouldAllowMockingMethod('setErrorMessage')->shouldReceive('setErrorMessage')->with('continuations.insufficient-finances.no')->once()
                 ->andReturnNull();
         }
 
         $fileCountInput = m::mock(ElementInterface::class);
-        $fileCountInput->shouldReceive('setRequired')->with($expectFileCountRequired)->once()->andReturnNull();
-        $fileCountInput->shouldReceive('setErrorMessage')->with('continuations.insufficient-finances.upload-files')
+        $fileCountInput->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')->with($expectFileCountRequired)->once()->andReturnNull();
+        $fileCountInput->shouldAllowMockingMethod('setErrorMessage')->shouldReceive('setErrorMessage')->with('continuations.insufficient-finances.upload-files')
             ->once()
             ->andReturnNull();
 
         $radioInput = m::mock(ElementInterface::class);
-        $radioInput->shouldReceive('setRequired')->with($expectRadioRequired)->once()->andReturnNull();
+        $radioInput->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')->with($expectRadioRequired)->once()->andReturnNull();
 
         $this->initForm($radioValue, $yesNoValue, $yesNoInput, $fileCountInput, $radioInput);
         $this->sut->isValid();
@@ -77,7 +78,7 @@ final class InsufficientFinancesFormTest extends TestCase
         $insufficientFinancesFieldset = m::mock(Fieldset::class)->makePartial();
         $insufficientFinancesFieldset->setName('insufficientFinances');
         $insufficientFinancesFieldset->shouldReceive('get')->with('yesContent')->once()->andReturn(
-            m::mock(ElementInterface::class)->shouldReceive('get')->with('radio')->once()->andReturn(
+            m::mock(FieldsetInterface::class)->shouldReceive('get')->with('radio')->once()->andReturn(
                 m::mock(ElementInterface::class)->shouldReceive('getValue')->with()->once()->andReturn($radioValue)->getMock()
             )->getMock()
         );
@@ -89,14 +90,14 @@ final class InsufficientFinancesFormTest extends TestCase
         $this->sut->setUseInputFilterDefaults(false);
         $this->sut->add($insufficientFinancesFieldset);
 
-        $uploadContentInput = m::mock(ElementInterface::class);
+        $uploadContentInput = m::mock(FieldsetInterface::class);
         $uploadContentInput->shouldReceive('get')->with('fileCount')->twice()->andReturn($fileCountInput);
 
-        $yesContentInput = m::mock(ElementInterface::class);
+        $yesContentInput = m::mock(FieldsetInterface::class);
         $yesContentInput->expects('get')->with('radio')->andReturn($radioInput);
         $yesContentInput->shouldReceive('get')->with('uploadContent')->twice()->andReturn($uploadContentInput);
 
-        $insufficientFinancesInput = m::mock(ElementInterface::class);
+        $insufficientFinancesInput = m::mock(FieldsetInterface::class);
         $insufficientFinancesInput->expects('get')->with('yesContent')->andReturn($yesContentInput);
         $insufficientFinancesInput->shouldReceive('get')->with('yesNo')->andReturn($yesNoInput);
 

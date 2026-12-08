@@ -11,11 +11,11 @@ use Laminas\EventManager\EventManagerInterface;
 use Laminas\Http\Headers;
 use Laminas\Http\Request;
 use Laminas\Mvc\MvcEvent;
-use Laminas\Stdlib\ResponseInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Mvc\TermsAgreedListener;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Laminas\Http\Response;
 
 final class TermsAgreedListenerTest extends MockeryTestCase
 {
@@ -128,7 +128,7 @@ final class TermsAgreedListenerTest extends MockeryTestCase
         $responseHeaders = m::mock(Headers::class);
         $responseHeaders->expects('addHeaderLine')->with('Location', $redirectUrl)->andReturnNull();
 
-        $response = m::mock(ResponseInterface::class);
+        $response = m::mock(Response::class);
         $response->expects('getHeaders')->withNoArgs()->andReturn($responseHeaders);
         $response->expects('setStatusCode')->with(303)->andReturnNull();
 

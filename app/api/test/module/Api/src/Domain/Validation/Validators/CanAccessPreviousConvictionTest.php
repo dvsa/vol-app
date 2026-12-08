@@ -32,7 +32,7 @@ final class CanAccessPreviousConvictionTest extends AbstractValidatorsTestCase
         $mockTm = m::mock();
 
         $entity = m::mock(Application::class);
-        $entity->shouldReceive('getTransportManager')->with()->twice()->andReturn($mockTm);
+        $entity->shouldAllowMockingMethod('getTransportManager')->shouldReceive('getTransportManager')->with()->twice()->andReturn($mockTm);
 
         $user = $this->mockUser();
         $user->shouldReceive('getTransportManager')->with()->once()->andReturn($mockTm);
@@ -47,7 +47,7 @@ final class CanAccessPreviousConvictionTest extends AbstractValidatorsTestCase
     public function testIsValid(mixed $isOwner, mixed $expected): void
     {
         $entity = m::mock(Application::class);
-        $entity->shouldReceive('getTransportManager')->with()->once()->andReturn(null);
+        $entity->shouldAllowMockingMethod('getTransportManager')->shouldReceive('getTransportManager')->with()->once()->andReturn(null);
 
         $this->setIsGranted(\Dvsa\Olcs\Api\Entity\User\Permission::INTERNAL_USER, null);
         $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);

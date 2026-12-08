@@ -26,6 +26,7 @@ use Dvsa\Olcs\Transfer\Command\Fee\RefundFee as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Refund Fee Test
@@ -49,7 +50,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Fee', Repository\Fee::class);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
+        $mockUser = m::mock(User::class)
             ->shouldReceive('getLoginId')->withNoArgs()
             ->andReturn('bob')
             ->getMock();
@@ -145,7 +146,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee);
 
         $this->mockCpmsService
-            ->shouldReceive('refundFee')
+            ->shouldAllowMockingMethod('refundFee')->shouldReceive('refundFee')
             ->once()
             ->with(
                 $fee,
@@ -231,7 +232,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee);
 
         $this->mockCpmsService
-            ->shouldReceive('refundFee')
+            ->shouldAllowMockingMethod('refundFee')->shouldReceive('refundFee')
             ->once()
             ->with($fee, [])
             ->andThrow(new \Dvsa\Olcs\Api\Service\CpmsResponseException('ohnoes'));
@@ -259,7 +260,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee);
 
         $this->mockCpmsService
-            ->shouldReceive('refundFee')
+            ->shouldAllowMockingMethod('refundFee')->shouldReceive('refundFee')
             ->once()
             ->with($fee, [])
             ->andThrow(new \Dvsa\Olcs\Api\Service\CpmsV2HelperServiceException('error'));

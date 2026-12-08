@@ -25,7 +25,8 @@ class AcquiredRightsServiceTest extends MockeryTestCase
     #[\Override]
     public function setUp(): void
     {
-        $this->loggerInterfaceMock = m::mock(LoggerInterface::class)->shouldIgnoreMissing()->byDefault();
+        $this->loggerInterfaceMock = m::mock(LoggerInterface::class);
+        $this->loggerInterfaceMock->shouldReceive('info')->zeroOrMoreTimes()->andReturnNull()->byDefault();
 
         $this->acquiredRightsClientMock = m::mock(AcquiredRightsClient::class);
         $this->acquiredRightsClientMock

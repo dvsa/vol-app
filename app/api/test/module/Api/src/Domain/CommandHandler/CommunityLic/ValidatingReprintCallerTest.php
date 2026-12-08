@@ -75,11 +75,11 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence87);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getLicence')->withNoArgs()
+        $command->shouldAllowMockingMethod('getLicence')->expects('getLicence')->withNoArgs()
             ->andReturn($licenceId);
-        $command->expects('getCommunityLicences')->withNoArgs()
+        $command->shouldAllowMockingMethod('getCommunityLicences')->expects('getCommunityLicences')->withNoArgs()
             ->andReturn($communityLicences);
-        $command->expects('getUser')->withNoArgs()
+        $command->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()
             ->andReturn($userId);
 
         $this->expectedSideEffect(
@@ -239,11 +239,11 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence131);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getLicence')->withNoArgs()
+        $command->shouldAllowMockingMethod('getLicence')->expects('getLicence')->withNoArgs()
             ->andReturn($licenceId);
-        $command->expects('getCommunityLicences')->withNoArgs()
+        $command->shouldAllowMockingMethod('getCommunityLicences')->expects('getCommunityLicences')->withNoArgs()
             ->andReturn($communityLicences);
-        $command->expects('getUser')->withNoArgs()
+        $command->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()
             ->andReturn($userId);
 
         $this->expectedSideEffectThrowsException(
@@ -313,11 +313,11 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn($communityLicence11);
 
         $command = m::mock(CommandInterface::class);
-        $command->expects('getLicence')->withNoArgs()
+        $command->shouldAllowMockingMethod('getLicence')->expects('getLicence')->withNoArgs()
             ->andReturn($licenceId);
-        $command->expects('getCommunityLicences')->withNoArgs()
+        $command->shouldAllowMockingMethod('getCommunityLicences')->expects('getCommunityLicences')->withNoArgs()
             ->andReturn($communityLicences);
-        $command->expects('getUser')->withNoArgs()
+        $command->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()
             ->andReturn($userId);
 
         $this->expectedSideEffect(

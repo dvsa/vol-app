@@ -15,8 +15,9 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Transfer\Query\ApplicationOperatingCentre\ApplicationOperatingCentre as Qry;
 use Dvsa\Olcs\Api\Entity\Application\ApplicationOperatingCentre as ApplicationOperatingCentreEntity;
 use Dvsa\Olcs\Api\Domain\Repository;
-use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Application Operating Centre Test
@@ -242,7 +243,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         } else {
             $role = new ArrayCollection([$role]);
         }
-        $mockedId = m::mock(IdentityInterface::class)->expects('getUser')->withNoArgs()->andReturn(
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
             m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn($role)->getMock()
         )->getMock();
 

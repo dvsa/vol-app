@@ -40,7 +40,7 @@ trait MocksApplicationRepositoryTrait
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('Application')) {
             $instance = $this->setUpMockService(ApplicationRepository::class);
-            $instance->allows('injectEntity')->andReturnUsing(function (Application $entity) {
+            $instance->shouldAllowMockingMethod('injectEntity')->allows('injectEntity')->andReturnUsing(function (Application $entity) {
                 /* @see \Dvsa\OlcsTest\MocksRepositoriesTrait::injectEntities() */
                 $this->applicationRepositoryStorage['id'][$entity->getId()] = $entity;
             });

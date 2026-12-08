@@ -201,7 +201,7 @@ final class CommandServiceTest extends MockeryTestCase
             'xfile' => new FileContent('unit_fileName', 'unit_mime'),
         ];
         $mockDto = m::mock(LoggerOmitContentInterface::class);
-        $mockDto->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn($dtoData);
+        $mockDto->shouldAllowMockingMethod('getArrayCopy')->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn($dtoData);
 
         $mockCmd = m::mock(CommandContainer::class)
             ->shouldReceive('getRouteName')->withNoArgs()->once()->andReturn(self::ROUTE_NAME)
@@ -230,9 +230,9 @@ final class CommandServiceTest extends MockeryTestCase
             ->shouldReceive('setMethod')->once()->with(self::METHOD)->andReturnNull();
 
         $mockAdapter = m::mock(LoggerOmitContentInterface::class)
-            ->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('shouldLog')
-            ->shouldReceive('setShouldLogData')->once()->with(false)->andReturnNull()
-            ->shouldReceive('setShouldLogData')->once()->with('shouldLog')->andReturnNull()
+            ->shouldAllowMockingMethod('getShouldLogData')->shouldReceive('getShouldLogData')->withNoArgs()->once()->andReturn('shouldLog')
+            ->getMock()->shouldAllowMockingMethod('setShouldLogData')->shouldReceive('setShouldLogData')->once()->with(false)->andReturnNull()
+            ->getMock()->shouldAllowMockingMethod('setShouldLogData')->shouldReceive('setShouldLogData')->once()->with('shouldLog')->andReturnNull()
             ->getMock();
 
         $mockResp = m::mock(HttpResponse::class)->makePartial()

@@ -30,7 +30,7 @@ final class ReadOnlyActionsTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->mockView = m::mock(RendererInterface::class)
-            ->expects('translate')->with('Bar')
+            ->shouldAllowMockingMethod('translate')->expects('translate')->with('Bar')
             ->andReturnUsing(
                 static fn($text) => $text . '-translated'
             )
@@ -79,7 +79,7 @@ final class ReadOnlyActionsTest extends MockeryTestCase
         ];
         $expected = sprintf(self::BUTTON_LAYOUT, strtolower($label), $class, $label);
         $this->mockView
-            ->shouldReceive('formInput')
+            ->shouldAllowMockingMethod('formInput')->shouldReceive('formInput')
             ->andReturn($expected)
             ->once()
             ->getMock();

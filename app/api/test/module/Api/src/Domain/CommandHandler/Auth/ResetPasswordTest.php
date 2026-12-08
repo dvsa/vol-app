@@ -15,6 +15,7 @@ use Dvsa\Olcs\Transfer\Command\Auth\ResetPassword as ResetPasswordCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery as m;
+use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
 
 /**
  * @see ResetPassword
@@ -32,7 +33,7 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(ValidatableAdapterInterface::class);
+        $this->adapter = m::mock(CognitoAdapter::class);
         $this->eventHistoryCreator = m::mock(EventHistoryCreator::class);
 
         $this->mockRepo('UserPasswordReset', UserPasswordResetRepo::class);
@@ -51,7 +52,7 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandResetNotFound(): void
     {
         $this->repoMap['UserPasswordReset']
-            ->expects('fetchOneByConfirmation')
+            ->shouldAllowMockingMethod('fetchOneByConfirmation')->expects('fetchOneByConfirmation')
             ->with([$this->confirmationId])
             ->andThrow(new NotFoundException());
 
@@ -153,7 +154,7 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
     private function fetchReset(m\MockInterface $userPasswordReset): void
     {
         $this->repoMap['UserPasswordReset']
-            ->expects('fetchOneByConfirmation')
+            ->shouldAllowMockingMethod('fetchOneByConfirmation')->expects('fetchOneByConfirmation')
             ->with([$this->confirmationId])
             ->andReturn($userPasswordReset);
     }

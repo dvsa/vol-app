@@ -14,6 +14,7 @@ use Laminas\ServiceManager\ServiceManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\OlcsTest\MocksServicesTrait;
+use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
 
 /**
  * Class JWTIdentityProviderFactoryTest
@@ -53,7 +54,7 @@ final class JWTIdentityProviderFactoryTest extends MockeryTestCase
 
         // Expectations
         $repositoryServiceManager = $this->repositoryServiceManager();
-        $repositoryServiceManager->expects('get')->with('User')->andReturn(m::mock(User::class));
+        $repositoryServiceManager->shouldAllowMockingMethod('get')->expects('get')->with('User')->andReturn(m::mock(User::class));
 
         // Execute
         $result = $this->sut->__invoke($this->serviceManager(), null);

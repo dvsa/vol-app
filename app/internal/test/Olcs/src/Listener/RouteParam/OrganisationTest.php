@@ -155,13 +155,13 @@ final class OrganisationTest extends MockeryTestCase
             ->getMock();
 
         $this->mocNavMenu
-            ->shouldReceive('findById')
+            ->shouldAllowMockingMethod('findById')->shouldReceive('findById')
             ->with(m::pattern('/^operator_/'))
             ->times(5)
             ->andReturn($mockMenuItem);
 
         $this->mockSideBar
-            ->shouldReceive('findById')
+            ->shouldAllowMockingMethod('findById')->shouldReceive('findById')
             ->with('operator-decisions-disqualify')
             ->once()
             ->andReturn($mockMenuItem);
@@ -192,17 +192,17 @@ final class OrganisationTest extends MockeryTestCase
             ->getMock();
 
         $this->mocNavMenu
-            ->shouldReceive('findById')
+            ->shouldAllowMockingMethod('findById')->shouldReceive('findById')
             ->times(3)
             ->with(m::pattern('/^unlicensed_operator_/'))
             ->andReturn($mockMenuItem)
             //
-            ->shouldReceive('findById')
+            ->getMock()->shouldAllowMockingMethod('findById')->shouldReceive('findById')
             ->times(2)
             ->with(m::pattern('/^operator_/'))
             ->andReturn($mockMenuItem);
 
-        $this->mockSideBar->shouldReceive('findById')->never();
+        $this->mockSideBar->shouldAllowMockingMethod('findById')->shouldReceive('findById')->never();
 
         //  call
         $routeParam = new RouteParam();

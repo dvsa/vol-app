@@ -37,7 +37,7 @@ final class CanAccessLicenceWithLicNoTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getLicenceNumber')->withNoArgs()->andReturn('AB1234');
+        $dto->shouldAllowMockingMethod('getLicenceNumber')->expects('getLicenceNumber')->withNoArgs()->andReturn('AB1234');
 
         $this->setIsValid('canAccessLicence', ['AB1234'], $canAccess);
 

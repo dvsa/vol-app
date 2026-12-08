@@ -20,6 +20,7 @@ use Olcs\Mvc\Controller\Plugin\ScriptFactory;
 use Mockery as m;
 use OlcsTest\Controller\Lva\AbstractLvaControllerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Navigation\Navigation;
 
 /**
  * Class ConditionsUndertakingsControllerTest
@@ -48,7 +49,7 @@ final class ConditionsUndertakingsControllerTest extends AbstractLvaControllerTe
         $mockStringHelper = m::mock(StringHelperService::class);
         $this->mockLvaAdapter = m::mock(ApplicationConditionsUndertakingsAdapter::class);
         $mockRestrictionHelper = m::mock(RestrictionHelperService::class);
-        $mockNavigation = m::mock('navigation');
+        $mockNavigation = m::mock(Navigation::class);
 
         $this->mockController(
             ConditionsUndertakingsController::class,

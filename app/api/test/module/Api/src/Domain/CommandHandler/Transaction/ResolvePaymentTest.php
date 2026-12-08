@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Domain\Command\Task\CreateTask;
 use Dvsa\Olcs\Api\Entity\Task\Task;
 use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Entity\Fee\Transaction;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Resolve Payment Test
@@ -87,7 +88,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->setFee($this->references[FeeEntity::class][22]);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
+        $mockUser = m::mock(User::class)
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->shouldReceive('getTeam')->withNoArgs()

@@ -8,7 +8,6 @@ use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Types\Type;
 use Dvsa\Olcs\Api\Entity\Types\EncryptedStringType;
 use Dvsa\Olcs\Api\Module;
-use Laminas\EventManager\Event;
 use Laminas\Mvc\Application;
 use Laminas\Mvc\ResponseSender\SendResponseEvent;
 use Laminas\ServiceManager\ServiceManager;
@@ -21,6 +20,7 @@ use Olcs\Logging\Test\RecordingLogger;
 use phpseclib3\Crypt\AES;
 use Psr\Log\LogLevel;
 use Psr\Log\NullLogger;
+use Laminas\Mvc\MvcEvent;
 
 /**
  * Tests the Api Module php
@@ -86,7 +86,7 @@ final class ModuleTest extends MockeryTestCase
         $mockApp->shouldReceive('getServiceManager')->withNoArgs()->twice()->andReturn($mockSm);
         $mockApp->expects('getEventManager')->withNoArgs()->andReturn($mockEm);
 
-        $mockEvent = m::mock(Event::class);
+        $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldReceive('getApplication')->withNoArgs()->times(3)->andReturn($mockApp);
 
         $this->sut->onBootstrap($mockEvent);

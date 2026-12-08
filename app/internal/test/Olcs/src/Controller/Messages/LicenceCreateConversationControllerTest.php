@@ -48,7 +48,7 @@ final class LicenceCreateConversationControllerTest extends MockeryTestCase
         $params = m::mock(Params::class);
         $params->allows('fromPost')->withNoArgs()->andReturn($post ?? []);
         $params->allows('fromPost')->with('correlationId')->andReturn($post['correlationId'] ?? null);
-        $sut->allows('params')->andReturn($params);
+        $sut->shouldAllowMockingMethod('params')->allows('params')->andReturn($params);
 
         return $sut;
     }
@@ -192,7 +192,7 @@ final class LicenceCreateConversationControllerTest extends MockeryTestCase
         $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn([['id' => 9]]);
-        $sut->expects('handleQuery')
+        $sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::on(fn (Documents $query): bool => $query->getCorrelationId() === self::CORRELATION_ID))
             ->andReturn($response);
 

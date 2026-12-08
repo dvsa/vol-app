@@ -100,7 +100,7 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
             ->andReturnNull();
 
         $chInput = m::mock(Input::class);
-        $chInput->expects('get')
+        $chInput->shouldAllowMockingMethod('get')->expects('get')
             ->with('periods')
             ->andReturn($chPeriodsInputFilter);
 

@@ -233,7 +233,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once()
+        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once()
             ->andReturnNull();
 
         $this->repoMap['User']
@@ -335,7 +335,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $role = m::mock(Role::class)->makePartial();
         $role->setRole(Role::ROLE_OPERATOR_TM);
 
-        $this->repoMap['Role']->expects('fetchOneByRole')
+        $this->repoMap['Role']->shouldAllowMockingMethod('fetchOneByRole')->expects('fetchOneByRole')
             ->with(Role::ROLE_OPERATOR_TM)
             ->andReturn($role);
 
@@ -489,7 +489,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->expects('register')
+        $this->mockedAdapter->shouldAllowMockingMethod('register')->expects('register')
             ->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->andThrow(ClientException::class, '', 1);
 
         $this->repoMap['User']
@@ -594,7 +594,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $role = m::mock(Role::class)->makePartial();
         $role->setRole(Role::ROLE_OPERATOR_TM);
 
-        $this->repoMap['Role']->expects('fetchOneByRole')
+        $this->repoMap['Role']->shouldAllowMockingMethod('fetchOneByRole')->expects('fetchOneByRole')
             ->with(Role::ROLE_OPERATOR_TM)
             ->andReturn($role);
 

@@ -30,7 +30,7 @@ final class CanDeleteDocumentWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->withNoArgs()->twice()->andReturn(76);
+        $dto->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()->andReturn(76);
 
         $this->setIsValid('canAccessDocument', [76], true);
         $this->setIsValid('canDeleteDocument', [76], true);
@@ -45,7 +45,7 @@ final class CanDeleteDocumentWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->withNoArgs()->andReturn(76);
+        $dto->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(76);
 
         $this->setIsValid('canAccessDocument', [76], false);
         $this->setIsValid('canDeleteDocument', [76], true);
@@ -60,7 +60,7 @@ final class CanDeleteDocumentWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->withNoArgs()->twice()->andReturn(76);
+        $dto->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()->andReturn(76);
 
         $this->setIsValid('canAccessDocument', [76], true);
         $this->setIsValid('canDeleteDocument', [76], false);
@@ -75,7 +75,7 @@ final class CanDeleteDocumentWithIdTest extends AbstractHandlerTestCase
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getId')->withNoArgs()->andReturn(76);
+        $dto->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(76);
 
         $this->setIsValid('canAccessDocument', [76], false);
         $this->setIsValid('canDeleteDocument', [76], false);

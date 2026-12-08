@@ -22,6 +22,7 @@ use Common\Service\Helper\FormHelperService;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Common\RefData;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 final class ApplicationOperatingCentresTest extends MockeryTestCase
 {
@@ -45,7 +46,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->form = m::mock(Form::class);
 
         $lvaApplication = m::mock(Form::class);
-        $lvaApplication->shouldReceive('alterForm')
+        $lvaApplication->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($this->form)
             ->andReturnNull();
@@ -89,13 +90,13 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $totCommunityLicences = m::mock(ElementInterface::class);
 
-        $data = m::mock(ElementInterface::class);
+        $data = m::mock(FieldsetInterface::class);
         $data->expects('has')
             ->with('totCommunityLicencesFieldset')
             ->andReturn(true)
             ->shouldReceive('get')
             ->with('totCommunityLicencesFieldset')->once()
-            ->andReturn(m::mock(ElementInterface::class)->expects('get')->with('totCommunityLicences')->andReturn($totCommunityLicences)->getMock());
+            ->andReturn(m::mock(FieldsetInterface::class)->expects('get')->with('totCommunityLicences')->andReturn($totCommunityLicences)->getMock());
 
         $this->form->shouldReceive('get')
             ->with('data')->twice()
@@ -113,7 +114,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->form->expects('get')
             ->with('dataTrafficArea')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->expects('remove')
                 ->with('enforcementArea')
                 ->andReturnNull()

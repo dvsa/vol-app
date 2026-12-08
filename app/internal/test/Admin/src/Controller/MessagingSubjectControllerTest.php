@@ -63,7 +63,7 @@ final class MessagingSubjectControllerTest extends MockeryTestCase
     {
         $form = m::mock(Form::class);
 
-        $this->sut->shouldReceive('params')->once()->withNoArgs()->andReturn($this->params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->once()->withNoArgs()->andReturn($this->params);
         $this->params->shouldReceive('fromPost')->once()->withNoArgs()->andReturn(['details' => ['category' => '12']]);
         $this->subCategory->shouldReceive('setCategory')->once()->with('12')->andReturnSelf();
 
@@ -74,7 +74,7 @@ final class MessagingSubjectControllerTest extends MockeryTestCase
     {
         $form = m::mock(Form::class);
 
-        $this->sut->shouldReceive('params')->once()->withNoArgs()->andReturn($this->params);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->once()->withNoArgs()->andReturn($this->params);
         $this->params->shouldReceive('fromPost')->once()->withNoArgs()->andReturn([]);
         $this->subCategory->shouldReceive('setCategory')->never();
 

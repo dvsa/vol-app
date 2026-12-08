@@ -38,7 +38,7 @@ final class OtherLicenceTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getTransportManager')->with()->twice()->andReturn(33);
+        $query->shouldAllowMockingMethod('getTransportManager')->shouldReceive('getTransportManager')->with()->twice()->andReturn(33);
 
         $this->sut->applyListFilters($qb, $query);
 

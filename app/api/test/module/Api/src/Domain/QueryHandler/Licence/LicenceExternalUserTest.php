@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Transfer\Query\Licence\Licence as Qry;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Test Dvsa\Olcs\Api\Domain\QueryHandler\Licence\Licence mocking an External User
@@ -31,7 +32,7 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
         $this->mockRepo('Application', Repository\Application::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
+        $currentUser = m::mock(User::class)->makePartial();
 
         $this->mockedSmServices = [
             'SectionAccessService' => m::mock(),

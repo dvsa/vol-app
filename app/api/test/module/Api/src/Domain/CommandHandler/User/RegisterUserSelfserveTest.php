@@ -155,7 +155,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
+        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andReturnNull();
 
@@ -231,7 +231,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull();
 
-        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
+        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andReturnNull();
 
@@ -402,7 +402,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedAdapter->expects('register')
+        $this->mockedAdapter->shouldAllowMockingMethod('register')->expects('register')
             ->with($data['loginId'], 'abcdef123456', $data['contactDetails']['emailAddress'])
             ->andReturnNull();
 
@@ -578,7 +578,7 @@ final class RegisterUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('delete')->once()->andReturnNull();
 
-        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
+        $this->mockedAdapter->shouldAllowMockingMethod('register')->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andThrow(ClientException::class);
 

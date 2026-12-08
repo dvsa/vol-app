@@ -76,7 +76,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         /** @var \Laminas\Http\Request $request */
         $request = m::mock(\Laminas\Http\Request::class);
 
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 

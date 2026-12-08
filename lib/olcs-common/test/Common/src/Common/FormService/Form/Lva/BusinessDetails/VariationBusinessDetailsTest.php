@@ -8,6 +8,7 @@ use Common\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\BusinessDetails\VariationBusinessDetails;
+use Common\FormService\Form\Lva\Variation;
 
 /**
  * Variation Business Details Test
@@ -40,7 +41,7 @@ final class VariationBusinessDetailsTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockLva = m::mock('\Common\FormService\FormServiceInterface');
+        $mockLva = m::mock(Variation::class);
 
         $this->fsl->setService('lva-variation', $mockLva);
 

@@ -39,7 +39,7 @@ final class CanAccessOrganisationWithOrganisationTest extends AbstractHandlerTes
     {
         /** @var CommandInterface $dto */
         $dto = m::mock(CommandInterface::class);
-        $dto->expects('getOrganisation')->withNoArgs()->andReturn(111);
+        $dto->shouldAllowMockingMethod('getOrganisation')->expects('getOrganisation')->withNoArgs()->andReturn(111);
 
         $this->setIsValid('canAccessOrganisation', [111], $canAccess);
 

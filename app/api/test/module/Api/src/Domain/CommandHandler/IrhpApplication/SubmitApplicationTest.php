@@ -58,7 +58,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($this->irhpApplication);
 
         $this->command = m::mock(CommandInterface::class);
-        $this->command->expects('getId')->withNoArgs()
+        $this->command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn(self::IRHP_APPLICATION_ID);
 
         $this->expectedTaskParams = [

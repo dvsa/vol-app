@@ -33,7 +33,7 @@ final class CanCloseConversationWithIdTest extends AbstractHandlerTestCase
         $dto = m::mock(CommandInterface::class);
 
         if ($hasPermission) {
-            $dto->shouldReceive('getId')->withNoArgs()->once()->andReturn($conversationId);
+            $dto->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->once()->andReturn($conversationId);
         }
 
         $this->setIsGranted($permission, $hasPermission);

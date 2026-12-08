@@ -45,19 +45,19 @@ final class VariationSoleTraderTest extends MockeryTestCase
         $params['canModify'] = true;
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
-        $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
-        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('save')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('save')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
-        $formActions->expects('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('disqualify')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(Form::class);
 
-        $this->mockVariationService->shouldReceive('alterForm')
+        $this->mockVariationService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();
@@ -83,15 +83,15 @@ final class VariationSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
-        $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
-        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('save')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('save')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $get = m::mock();
-        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('disqualify')->andReturn($get);
         $get->shouldReceive('setValue')
             ->once()
             ->with('foo')
@@ -99,7 +99,7 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
 
-        $this->mockVariationService->shouldReceive('alterForm')
+        $this->mockVariationService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();
@@ -126,15 +126,15 @@ final class VariationSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
-        $formActions->expects('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
-        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('save')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('save')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $get = m::mock();
-        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('disqualify')->andReturn($get);
         $get->shouldReceive('setValue')
             ->once()
             ->with('foo')
@@ -142,7 +142,7 @@ final class VariationSoleTraderTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
 
-        $this->mockVariationService->shouldReceive('alterForm')
+        $this->mockVariationService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
             ->with($form)
             ->andReturnNull();

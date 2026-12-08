@@ -38,7 +38,7 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
         $this->application = m::mock($this->entityClass);
 
         $this->command = m::mock(CommandInterface::class);
-        $this->command->expects('getId')
+        $this->command->shouldAllowMockingMethod('getId')->expects('getId')
             ->withNoArgs()
             ->andReturn($this->applicationId);
 

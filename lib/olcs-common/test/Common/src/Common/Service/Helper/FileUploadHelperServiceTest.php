@@ -15,6 +15,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Service\Helper\FileUploadHelperService;
 use Mockery as m;
 use Olcs\Logging\Log\Logger;
+use Laminas\Form\FieldsetInterface;
+use Common\Form\Elements\Types\FileUploadList;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Helper\FileUploadHelperService::class)]
 final class FileUploadHelperServiceTest extends MockeryTestCase
@@ -126,11 +128,11 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             static fn() => ['array-of-files']
         );
 
-        $fieldset = m::mock(ElementInterface::class) // multiple file upload fieldset
+        $fieldset = m::mock(FieldsetInterface::class) // multiple file upload fieldset
         ->expects('get')
             ->with('list')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FileUploadList::class)
                     ->expects('setFiles')
                     ->with(['array-of-files'], $this->mockUrlHelper)
                     ->andReturnNull()
@@ -557,7 +559,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         $fieldset->expects('getName')->withNoArgs()
             ->andReturn('file1');
 
-        $listElement = m::mock(ElementInterface::class);
+        $listElement = m::mock(FieldsetInterface::class);
         $listElement->expects('getFieldsets')->withNoArgs()
             ->andReturn([$fieldset])
             ->getMock()
@@ -565,7 +567,7 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
             ->with('file1')
             ->andReturnNull();
 
-        $element = m::mock(ElementInterface::class);
+        $element = m::mock(FieldsetInterface::class);
         $element->expects('get')
             ->with('list')
             ->andReturn($listElement);
@@ -616,11 +618,11 @@ final class FileUploadHelperServiceTest extends MockeryTestCase
         $this->mockRequest->expects('getPost')->withNoArgs()
             ->andReturn($postData);
 
-        $listElement = m::mock('\stdClass');
+        $listElement = m::mock(FieldsetInterface::class);
         $listElement->expects('getFieldsets')->withNoArgs()
             ->andReturn([]);
 
-        $element = m::mock(ElementInterface::class);
+        $element = m::mock(FieldsetInterface::class);
         $element->expects('get')
             ->with('list')
             ->andReturn($listElement);

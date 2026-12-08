@@ -60,7 +60,7 @@ final class FormFileUploadListTest extends MockeryTestCase
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);
         $mockView
             ->shouldReceive('plugin')->with('readonlyformitem')->times(4)->andReturn($mockFormItem)
-            ->shouldReceive('translate')->with('common.file-upload.table.col.FileName')->once()->andReturnUsing(
+            ->getMock()->shouldAllowMockingMethod('translate')->shouldReceive('translate')->with('common.file-upload.table.col.FileName')->once()->andReturnUsing(
                 static fn($arg) => '_TRANSL_' . $arg
             );
 

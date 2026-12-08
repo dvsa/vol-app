@@ -53,11 +53,11 @@ final class CloseTest extends AbstractCommandHandlerTestCase
             ->with($cmdData['id'])
             ->andReturn($window);
 
-        $irhpApp1 = m::mock(IrhpApplication::class);
+        $irhpApp1 = m::mock(IrhpApplicationEntity::class);
         $irhpApp1->expects('getId')->withNoArgs()
             ->andReturn($irhpApp1Id);
 
-        $irhpApp2 = m::mock(IrhpApplication::class);
+        $irhpApp2 = m::mock(IrhpApplicationEntity::class);
         $irhpApp2->expects('getId')->withNoArgs()
             ->andReturn($irhpApp2Id);
 

@@ -35,7 +35,7 @@ final class OrganisationTest extends RepositoryTestCase
     public function testFetchBusinessDetailsById(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->expects('getId')->withNoArgs()->andReturn(111);
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(111);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([['foo' => 'bar']]);
@@ -55,7 +55,7 @@ final class OrganisationTest extends RepositoryTestCase
     public function testFetchBusinessDetailsByIdNotFound(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->expects('getId')->withNoArgs()->andReturn(111);
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(111);
 
         $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn(null);
 

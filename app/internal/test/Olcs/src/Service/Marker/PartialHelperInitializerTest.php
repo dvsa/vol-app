@@ -10,7 +10,7 @@ use Laminas\View\HelperPluginManager;
 use Laminas\View\Helper\Partial;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
-use stdClass;
+use Olcs\Service\Marker\AbstractMarker;
 
 final class PartialHelperInitializerTest extends MockeryTestCase
 {
@@ -37,7 +37,7 @@ final class PartialHelperInitializerTest extends MockeryTestCase
 
         $this->serviceLocator = $parentServiceLocator;
 
-        $this->instance = m::mock(stdClass::class);
+        $this->instance = m::mock(AbstractMarker::class);
         $this->instance->shouldReceive('setPartialHelper')
             ->with($partial)
             ->once()

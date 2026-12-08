@@ -37,7 +37,7 @@ final class PaymentTest extends MockeryTestCase
     public function testGetForm(): void
     {
         $form = m::mock(PaymentForm::class)
-            ->shouldReceive('get')
+            ->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock()

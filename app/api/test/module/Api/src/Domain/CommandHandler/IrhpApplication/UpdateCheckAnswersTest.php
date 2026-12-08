@@ -37,7 +37,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
 
         $command = UpdateCheckAnswersCmd::create($cmdData);
 
-        $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
+        $irhpApplicationEntity = m::mock(IrhpApplication::class);
         $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnFalse()
@@ -86,7 +86,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
 
         $command = UpdateCheckAnswersCmd::create($cmdData);
 
-        $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
+        $irhpApplicationEntity = m::mock(IrhpApplication::class);
         $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnTrue()
@@ -99,7 +99,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->never();
 
-        $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
+        $irhpPermitApplicationEntity = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplicationEntity->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($irhpApplicationEntity)
@@ -148,7 +148,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
 
         $command = UpdateCheckAnswersCmd::create($cmdData);
 
-        $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
+        $irhpApplicationEntity = m::mock(IrhpApplication::class);
         $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnTrue()
@@ -161,7 +161,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->never();
 
-        $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
+        $irhpPermitApplicationEntity = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplicationEntity->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturnNull()

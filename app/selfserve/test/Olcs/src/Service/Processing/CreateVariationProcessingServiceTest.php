@@ -112,7 +112,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
             ->with('form-actions')
             ->andReturn(
                 m::mock(Element::class)
-                ->expects('get')
+                ->shouldAllowMockingMethod('get')->expects('get')
                 ->with('submit')
                 ->andReturn(
                     m::mock()
@@ -152,7 +152,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
             ->with('form-actions')->once()
             ->andReturn(
                 m::mock(Element::class)
-                ->expects('get')
+                ->shouldAllowMockingMethod('get')->expects('get')
                 ->with('submit')
                 ->andReturn(
                     m::mock()

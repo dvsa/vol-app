@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Service\FeesHelperService;
 
 /**
  * Create Overpayment Fee Test
@@ -35,7 +36,7 @@ final class CreateOverpaymentFeeTest extends AbstractCommandHandlerTestCase
 
     public function setUp(): void
     {
-        $this->mockFeesHelperService = m::mock(FeesHelper::class);
+        $this->mockFeesHelperService = m::mock(FeesHelperService::class);
         $this->mockedSmServices = [
             'FeesHelperService' => $this->mockFeesHelperService,
             AuthorizationService::class => m::mock(AuthorizationService::class)->makePartial(),

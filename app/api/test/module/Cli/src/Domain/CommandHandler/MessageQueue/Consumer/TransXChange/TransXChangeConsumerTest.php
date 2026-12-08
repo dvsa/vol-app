@@ -443,10 +443,10 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             'SessionToken' => 'session_token',
         ];
 
-        m::mock('overload:\Aws\Sts\StsClient')->expects('AssumeRole')->andReturn($stsAssumeRoleResult);
+        m::mock('overload:\Aws\Sts\StsClient')->shouldAllowMockingMethod('AssumeRole')->expects('AssumeRole')->andReturn($stsAssumeRoleResult);
         m::mock('overload:\Aws\Sqs\SqsClient');
         $this->s3Client = m::mock('overload:\Aws\S3\S3Client');
-        $this->s3Client->shouldReceive('getObject')
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
             ->with(['Bucket' => 'txc-local-output', 'Key' => 'ExampleTimetable.xml'])->andReturn(new \Aws\Result(['Body' => '']));
 
         $this->sut->__invoke($sm, TransXChangeConsumer::class);

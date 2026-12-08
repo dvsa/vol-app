@@ -17,13 +17,15 @@ use Common\Service\Helper\FormHelperService;
 use Dvsa\Olcs\Transfer\Command\Licence\Overview as OverviewCommand;
 use Dvsa\Olcs\Transfer\Query\Licence\Overview as OverviewQuery;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
-use Laminas\Form\ElementInterface;
 use Laminas\Form\Form;
 use Mockery as m;
 use Olcs\Controller\Lva\Licence\OverviewController;
 use Olcs\Service\Helper\LicenceOverviewHelperService;
 use OlcsTest\Controller\Lva\AbstractLvaControllerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
+use Laminas\Navigation\Navigation;
+use Laminas\Form\Element\Select;
 
 /**
  * Internal Licencing Overview Controller Test
@@ -44,7 +46,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $mockAuthService = m::mock(AuthorizationService::class);
         $this->mockLicenceOverviewHelper = m::mock(LicenceOverviewHelperService::class);
         $this->mockFormHelper = m::mock(FormHelperService::class);
-        $mockNavigation = m::mock('navigation');
+        $mockNavigation = m::mock(Navigation::class);
         $mockFlashMessenger = m::mock(FlashMessengerHelperService::class);
         $this->mockController(OverviewController::class, [
            $mockNiTextTranslationUtil,
@@ -66,7 +68,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
     {
         $licenceId = 123;
 
-        $this->sut->expects('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -201,7 +203,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $licenceId = 123;
         $organisationId = 234;
 
-        $this->sut->expects('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -316,7 +318,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $licenceId = 123;
         $organisationId = 234;
 
-        $this->sut->expects('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -435,7 +437,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
     {
         $licenceId = 123;
 
-        $this->sut->expects('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -510,11 +512,11 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         ];
 
         $form->shouldReceive('get')->with('details')->andReturn(
-            m::mock(ElementInterface::class)
+            m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                     ->with('leadTcArea')
                     ->andReturn(
-                        m::mock()
+                        m::mock(Select::class)
                             ->shouldReceive('setValueOptions')
                             ->with($tcAreaOptions)
                             ->andReturnNull()
@@ -540,7 +542,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ],
         ];
 
-        $this->sut->expects('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -551,7 +553,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->expectQuery(OverviewQuery::class, ['id' => $licenceId], $overviewData);
 
         $redirect = m::mock();
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRoute')
             ->with('operator-unlicensed', ['organisation' => 1])
             ->andReturn('REDIRECT');

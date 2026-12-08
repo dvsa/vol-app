@@ -19,7 +19,7 @@ final class ValidateControllerTest extends MockeryTestCase
     {
         $returnedArray = ['response' => 'content'];
         $identityProvider = m::mock(IdentityProviderInterface::class);
-        $identityProvider->expects('validateToken')->withNoArgs()->andReturn($returnedArray);
+        $identityProvider->shouldAllowMockingMethod('validateToken')->expects('validateToken')->withNoArgs()->andReturn($returnedArray);
 
         $sut = new ValidateController($identityProvider);
 

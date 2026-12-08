@@ -34,7 +34,7 @@ trait MocksLicenceRepositoryTrait
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('Licence')) {
             $instance = $this->setUpMockService(LicenceRepository::class);
-            $instance->allows('injectEntity')->andReturnUsing(function (Licence $entity) {
+            $instance->shouldAllowMockingMethod('injectEntity')->allows('injectEntity')->andReturnUsing(function (Licence $entity) {
                 /* @see \Dvsa\OlcsTest\MocksRepositoriesTrait::injectEntities() */
                 $this->licenceRepositoryStorage['id'][$entity->getId()] = $entity;
             });

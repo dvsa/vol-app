@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace CommonTest\Form\Elements\Validators\Messages;
 
 use Common\Form\Elements\Validators\Messages\ValidatorDefaultMessageProvider;
-use Laminas\Validator\ValidatorInterface;
 use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Validator\AbstractValidator;
 
 /**
  * @see ValidatorDefaultMessageProvider
@@ -23,7 +23,7 @@ final class ValidatorDefaultMessageProviderTest extends MockeryTestCase
 
         $messageTemplates = [$messageKey => $messageValue];
 
-        $validator = m::mock(ValidatorInterface::class);
+        $validator = m::mock(AbstractValidator::class);
         $validator->expects('getMessageTemplates')->withNoArgs()->andReturn($messageTemplates);
 
         $pluginManager = m::mock(ValidatorPluginManager::class);
@@ -37,7 +37,7 @@ final class ValidatorDefaultMessageProviderTest extends MockeryTestCase
     {
         $validatorName = 'validatorName';
 
-        $validator = m::mock(ValidatorInterface::class);
+        $validator = m::mock(AbstractValidator::class);
         $validator->expects('getMessageTemplates')->withNoArgs()->andReturn([]);
 
         $pluginManager = m::mock(ValidatorPluginManager::class);

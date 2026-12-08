@@ -98,8 +98,8 @@ final class ChecklistControllerTest extends MockeryTestCase
 
     private function prepareIndex(array $post, $commandResponse, $form)
     {
-        $this->sut->shouldReceive('params')->with('continuationDetailId')->andReturn(99);
-        $this->sut->shouldReceive('handleQuery')->andReturn(
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->with('continuationDetailId')->andReturn(99);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->andReturn(
             m::mock()->shouldReceive('isOk')->withNoArgs()->andReturn(true)->getMock()
                 ->shouldReceive('getResult')->withNoArgs()->andReturn($this->indexData())->getMock()
         );
@@ -107,11 +107,11 @@ final class ChecklistControllerTest extends MockeryTestCase
         $this->request->setPost(new \Laminas\Stdlib\Parameters($post));
         $this->sut->expects('getForm')->andReturn($form);
         if ($commandResponse !== null) {
-            $this->sut->shouldReceive('handleCommand')->once()
+            $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->once()
                 ->with(IsEqual::equalTo(UpdateSmsNumber::create(['id' => 77, 'smsNumber' => '+447700900123'])))
                 ->andReturn($commandResponse);
         } else {
-            $this->sut->shouldReceive('handleCommand')->never();
+            $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->never();
         }
     }
 
@@ -124,7 +124,7 @@ final class ChecklistControllerTest extends MockeryTestCase
         $get = m::mock(ElementInterface::class);
         $form->shouldReceive('get')->with('smsNumber')->zeroOrMoreTimes()->andReturn($get);
         $getMock = m::mock();
-        $get->shouldReceive('get')->with('smsNumber')->zeroOrMoreTimes()->andReturn($getMock);
+        $get->shouldAllowMockingMethod('get')->shouldReceive('get')->with('smsNumber')->zeroOrMoreTimes()->andReturn($getMock);
         $getMock->shouldReceive('getValue')->withNoArgs()->andReturn('+447700900123');
         return $form;
     }
@@ -136,7 +136,7 @@ final class ChecklistControllerTest extends MockeryTestCase
         $redirect = m::mock();
         $redirect->shouldReceive('toRoute')->once()
             ->with(ChecklistController::FINANCES_ROUTE, [], [], true)->andReturn('redirected');
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('redirected', $this->sut->indexAction());
     }
@@ -151,7 +151,7 @@ final class ChecklistControllerTest extends MockeryTestCase
         $redirect = m::mock();
         $redirect->shouldReceive('toRoute')->once()
             ->with(ChecklistController::FINANCES_ROUTE, [], [], true)->andReturn('redirected');
-        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('redirected', $this->sut->indexAction());
     }
@@ -163,7 +163,7 @@ final class ChecklistControllerTest extends MockeryTestCase
             m::mock()->expects('isOk')->withNoArgs()->andReturn(false)->getMock(),
             $this->aForm(true)
         );
-        $this->sut->shouldReceive('redirect')->never();
+        $this->sut->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->never();
         $this->sut->shouldReceive('addErrorMessage')->once()->with('unknown-error')->andReturnNull();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $this->sut->indexAction());
@@ -171,15 +171,15 @@ final class ChecklistControllerTest extends MockeryTestCase
 
     public function testGetDoesNotSave(): void
     {
-        $this->sut->shouldReceive('params')->with('continuationDetailId')->twice()->andReturn(99);
-        $this->sut->shouldReceive('handleQuery')->twice()->andReturn(
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->with('continuationDetailId')->twice()->andReturn(99);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->twice()->andReturn(
             m::mock()->shouldReceive('isOk')->withNoArgs()->twice()->andReturn(true)->getMock()
                 ->shouldReceive('getResult')->withNoArgs()->twice()->andReturn($this->indexData())->getMock()
         );
         $this->request->setMethod('GET');
         $this->sut->expects('getForm')->andReturn(m::mock(\Common\Form\Form::class));
-        $this->sut->shouldReceive('handleCommand')->never();
-        $this->sut->shouldReceive('redirect')->never();
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->never();
+        $this->sut->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->never();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $this->sut->indexAction());
     }
@@ -187,7 +187,7 @@ final class ChecklistControllerTest extends MockeryTestCase
     public function testInvalidPostDoesNotSave(): void
     {
         $this->prepareIndex(['smsNumber' => ['smsNumber' => '']], null, $this->aForm(false));
-        $this->sut->shouldReceive('redirect')->never();
+        $this->sut->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->never();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $this->sut->indexAction());
     }
@@ -196,9 +196,9 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $continuationId = 99;
 
-        $this->sut->shouldReceive('params')->with('continuationDetailId')->once()->andReturn($continuationId);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->with('continuationDetailId')->once()->andReturn($continuationId);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->with(IsEqual::equalTo(LicenceChecklist::create(['id' => $continuationId])))
             ->andReturn($this->aMockResultWithUserData());

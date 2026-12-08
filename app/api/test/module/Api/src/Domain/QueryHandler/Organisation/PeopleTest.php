@@ -11,6 +11,8 @@ use Dvsa\Olcs\Transfer\Query\Organisation\People as Qry;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * PeopleTest
@@ -25,7 +27,7 @@ final class PeopleTest extends QueryHandlerTestCase
         $this->mockRepo('Organisation', \Dvsa\Olcs\Api\Domain\Repository\Organisation::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
+        $currentUser = m::mock(User::class)->makePartial();
 
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class),
@@ -38,7 +40,7 @@ final class PeopleTest extends QueryHandlerTestCase
     {
         $query = Qry::create(['id' => 724]);
 
-        $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
+        $mockOrganisation = m::mock(Organisation::class);
         $mockOrganisation->shouldReceive('isSoleTrader')->with()->once()->andReturn('IS_SOLE_TRADER');
         $mockOrganisation->shouldReceive('getDisqualifications')->with()->once()->andReturn(
             new \Doctrine\Common\Collections\ArrayCollection(['ONE'])
@@ -81,7 +83,7 @@ final class PeopleTest extends QueryHandlerTestCase
         $licence->expects('serialize')->with([])
             ->andReturn(['licence' => 'foo']);
 
-        $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
+        $mockOrganisation = m::mock(Organisation::class);
         $mockOrganisation->shouldReceive('isSoleTrader')->with()->once()->andReturn('IS_SOLE_TRADER');
         $mockOrganisation->shouldReceive('getDisqualifications')->with()->once()->andReturn(
             new \Doctrine\Common\Collections\ArrayCollection(['ONE'])

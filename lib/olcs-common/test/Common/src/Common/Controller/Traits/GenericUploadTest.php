@@ -111,7 +111,7 @@ final class GenericUploadTest extends MockeryTestCase
 
         $this->mockResp
             ->expects('isClientError')->withNoArgs()->andReturn(true)
-            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
+            ->getMock()->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
                 [
                     'messages' => [
                         'ERR_MIME' => 'NOT_EXPECT_ERROR_MESSAGE',
@@ -134,7 +134,7 @@ final class GenericUploadTest extends MockeryTestCase
 
         $this->mockResp
             ->expects('isClientError')->withNoArgs()->andReturn(true)
-            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
+            ->getMock()->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
                 [
                     'messages' => [
                         'ERR_EBSR_MIME' => 'EXPECT_ERROR_MESSAGE',

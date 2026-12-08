@@ -158,7 +158,7 @@ final class ConversationsControllerTest extends TestCase
                 ->with('conversations')
                 ->andReturnNull();
 
-        $this->sut->shouldReceive('params')->withNoArgs()
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()
                   ->andReturn($this->mockParams);
         $this->sut->shouldReceive('plugin')
                   ->with('handleQuery')
@@ -421,7 +421,7 @@ final class ConversationsControllerTest extends TestCase
         // Asserts the mapped command, not merely that something was dispatched — which
         // incidentally covers the private mapFormDataToCommand(). 'L710' is a licence
         // prefix, so it must map to licence 710 and leave application unset.
-        $this->sut->shouldReceive('handleCommand')
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
                   ->once()
                   ->with(m::on(static function ($command): bool {
                       return $command instanceof CreateConversationCommand

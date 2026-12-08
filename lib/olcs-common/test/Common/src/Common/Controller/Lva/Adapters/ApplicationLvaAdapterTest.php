@@ -39,7 +39,7 @@ final class ApplicationLvaAdapterTest extends MockeryTestCase
 
         $id = null;
 
-        $this->controller->expects('params')
+        $this->controller->shouldAllowMockingMethod('params')->expects('params')
             ->with('application')
             ->andReturn($id);
 
@@ -48,7 +48,7 @@ final class ApplicationLvaAdapterTest extends MockeryTestCase
 
     public function testGetIdentifier(): void
     {
-        $this->controller->expects('params')
+        $this->controller->shouldAllowMockingMethod('params')->expects('params')
             ->with('application')
             ->andReturn(6);
 

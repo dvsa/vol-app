@@ -23,7 +23,7 @@ final class BusShortNoticeTest extends RepositoryTestCase
         $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturn(['result']);
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getId')->withNoArgs()->andReturn(15);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(15);
 
         $this->assertSame(['result'], $this->sut->fetchByBusReg($query));
 

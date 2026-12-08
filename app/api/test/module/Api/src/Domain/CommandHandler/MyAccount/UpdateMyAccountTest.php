@@ -141,7 +141,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
-        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
+        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
             ->once()
             ->with('login_id', 'email', 'test1@test.me')
             ->andReturnTrue();
@@ -335,7 +335,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
+        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
             ->once()
             ->with('login_id', 'email', 'test1@test.me')
             ->andReturnTrue();
@@ -508,7 +508,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
+        $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldAllowMockingMethod('changeAttribute')->shouldReceive('changeAttribute')
             ->once()
             ->with('login_id', 'email', 'test1@test.me')
             ->andReturnTrue();

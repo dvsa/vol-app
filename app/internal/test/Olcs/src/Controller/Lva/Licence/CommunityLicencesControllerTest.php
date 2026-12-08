@@ -25,6 +25,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Olcs\Controller\Lva\Licence\CommunityLicencesController;
 use OlcsTest\Controller\Lva\AbstractLvaControllerTestCase;
+use Laminas\Navigation\Navigation;
 
 /**
  * Internal Licence Community Licences Controller Test
@@ -47,7 +48,7 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
         $this->mockScriptFactory = m::mock(ScriptFactory::class);
         $mockTransferAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockCommandService = m::mock(CommandService::class);
-        $mockNavigation = m::mock('navigation');
+        $mockNavigation = m::mock(Navigation::class);
 
         $this->mockController(CommunityLicencesController::class, [
             $mockNiTextTranslationUtil,
@@ -78,10 +79,10 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
             ->with('licence')
             ->andReturn($licenceId);
 
-        $this->sut->shouldReceive('params')
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')
             ->withNoArgs()->times(3)
             ->andReturn($paramsPlugin);
-        $this->sut->shouldReceive('params')
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')
             ->with('licence')->times(3)
             ->andReturn($licenceId);
         $this->sut->expects('plugin')
@@ -121,7 +122,7 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
             ->getMock();
 
         $capturedListQuery = null;
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->with(m::type(CommunityLicences::class))
             ->once()
             ->andReturnUsing(function ($query) use (&$capturedListQuery, $communityLicencesResponse) {
@@ -142,12 +143,12 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
 
         $tablePlugin = m::mock();
         $tablePlugin->expects('buildTable')->andReturn($tableBuilder);
-        $this->sut->expects('table')->withNoArgs()->andReturn($tablePlugin);
+        $this->sut->shouldAllowMockingMethod('table')->expects('table')->withNoArgs()->andReturn($tablePlugin);
 
         $urlPlugin = m::mock();
         $urlPlugin->expects('fromRoute')
             ->with('lva-licence/community_licences', ['licence' => 123])->andReturn('/lva-licence/community_licences');
-        $this->sut->expects('url')->withNoArgs()->andReturn($urlPlugin);
+        $this->sut->shouldAllowMockingMethod('url')->expects('url')->withNoArgs()->andReturn($urlPlugin);
 
         $filterForm = m::mock(Form::class);
         $filterForm->shouldReceive('setAttribute')

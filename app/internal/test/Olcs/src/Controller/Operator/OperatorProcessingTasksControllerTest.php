@@ -46,7 +46,7 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
             ->with('organisation')
             ->andReturn($organisationId)
             ->getMock();
-        $this->sut->expects('params')->withNoArgs()->andReturn($mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($mockParams);
 
         $this->sut->shouldReceive('mapTaskFilters')->once()
             ->with(

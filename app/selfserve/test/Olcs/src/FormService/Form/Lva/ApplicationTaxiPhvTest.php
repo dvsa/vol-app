@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace OlcsTest\FormService\Form\Lva;
 
-use Laminas\Form\ElementInterface;
 use Laminas\Form\Form;
 use Olcs\FormService\Form\Lva\ApplicationTaxiPhv;
 use Common\Service\Helper\FormHelperService;
@@ -12,6 +11,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Application Taxi Phv Test
@@ -41,7 +41,7 @@ final class ApplicationTaxiPhvTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->expects('has')->with('cancel')->andReturn(true);
 
         $formActions->expects('remove')->with('cancel')->andReturnNull();
