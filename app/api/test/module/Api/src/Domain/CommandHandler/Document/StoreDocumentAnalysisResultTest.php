@@ -404,7 +404,7 @@ final class StoreDocumentAnalysisResultTest extends TestCase
 
         $this->analysisRepo->shouldReceive('recordSuccess')
             ->once()
-            ->with(5, [], m::any())
+            ->with(5, [], null)
             ->andReturn(1);
 
         $result = $this->sut->handleCommand(Cmd::create([

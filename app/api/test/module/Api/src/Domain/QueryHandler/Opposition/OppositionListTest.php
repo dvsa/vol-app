@@ -9,6 +9,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Opposition as OppositionRepo;
 use Dvsa\Olcs\Transfer\Query\Opposition\OppositionList as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * @author Shaun Lizzio <shaun@lizzio.co.uk>
@@ -36,7 +37,7 @@ final class OppositionListTest extends QueryHandlerTestCase
             ->with(['case' => ['application'], 0 => 'grounds', 'opposer' => ['contactDetails' => ['person']]])->times(2)->andReturn('foo');
 
         $this->repoMap['Opposition']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult, clone $mockResult]);
 
         $result = $this->sut->handleQuery($query);

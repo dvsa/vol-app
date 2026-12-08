@@ -26,7 +26,7 @@ final class SubmissionSectionMultipleTablesTest extends TestCase
         $sut = new SubmissionSectionMultipleTables();
 
         $translatorMock = m::mock(\Laminas\I18n\Translator\Translator::class);
-        $translatorMock->shouldReceive('translate')->with(m::type('string'))->andReturn('foo');
+        $translatorMock->shouldReceive('translate')->with('conditions-and-undertakings-conditions')->andReturn('foo');
 
         $sut->setTranslator($translatorMock);
 

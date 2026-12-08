@@ -156,7 +156,7 @@ final class UpdateSmsNumberTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')->never();
 
         $logger = m::mock(\Psr\Log\LoggerInterface::class);
-        $logger->shouldReceive('warning')->once()->with(m::type('string'), ['licence' => 7])->andReturnNull();
+        $logger->shouldReceive('warning')->once()->with('SMS number not saved, licence has no correspondence address', ['licence' => 7])->andReturnNull();
         \Olcs\Logging\Log\Logger::setLogger($logger);
 
         try {

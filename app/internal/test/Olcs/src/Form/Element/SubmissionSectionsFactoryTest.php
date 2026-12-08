@@ -55,7 +55,7 @@ final class SubmissionSectionsFactoryTest extends MockeryTestCase
         $mockDynamicSelectElement = m::mock(\Common\Form\Element\DynamicSelect::class);
         $mockDynamicSelectElement->expects('setOptions')->with(m::type('array'));
         $mockSubmitElement = m::mock(\Laminas\Form\Element\Submit::class);
-        $mockSubmitElement->expects('setOptions')->with(m::type('array'))->andReturnNull();
+        $mockSubmitElement->expects('setOptions')->with(['label' => 'Select type', 'label_attributes' => ['type' => 'submit'], 'column-size' => 'sm-10'])->andReturnNull();
         $mockDynamicMultiCheckboxElement = m::mock(\Common\Form\Element\DynamicMultiCheckbox::class);
         $mockDynamicMultiCheckboxElement->expects('setOptions')->with(m::type('array'));
 

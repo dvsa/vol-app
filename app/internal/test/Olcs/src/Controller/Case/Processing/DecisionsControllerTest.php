@@ -43,7 +43,7 @@ final class DecisionsControllerTest extends MockeryTestCase
             ->shouldReceive('toRouteAjax')->with(
                 $expectedRedirRouteName,
                 m::type('array'),
-                m::type('array'),
+                ['code' => '303'],
                 true
             )
             ->once()

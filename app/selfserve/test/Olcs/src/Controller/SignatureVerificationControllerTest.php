@@ -96,7 +96,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
             ->andReturn(CallbackClaim::replayComplete(self::SUCCESS));
         $this->sut->shouldAllowMockingMethod('handleCommand')->shouldNotReceive('handleCommand');
         $this->logger->shouldReceive('warning')->once()
-            ->with('GOV.UK One Login callback replayed; reusing the first outcome', m::type('array'))
+            ->with('GOV.UK One Login callback replayed; reusing the first outcome', ['userId' => '1234', 'status' => 'ReplayComplete'])
             ->andReturnNull();
         $this->logger->shouldNotReceive('error');
         $this->expectRedirectTo(self::SUCCESS);
@@ -110,7 +110,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
         $this->store->shouldReceive('claim')
             ->with(self::CODE, '1234')->once()->andReturn(CallbackClaim::foreignReplay());
         $this->logger->shouldReceive('error')->once()
-            ->with('GOV.UK One Login authorisation code replayed by a different user', m::type('array'))
+            ->with('GOV.UK One Login authorisation code replayed by a different user', ['userId' => '1234'])
             ->andReturnNull();
 
         $this->apiReturns([

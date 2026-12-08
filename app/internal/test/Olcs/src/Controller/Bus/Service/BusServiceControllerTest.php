@@ -83,8 +83,8 @@ final class BusServiceControllerTest extends MockeryTestCase
         $mockTable = m::mock(TableBuilder::class);
 
         $this->tableFactory->expects('prepareTable')->with(
-            m::type('string'),
-            m::type('array')
+            'Bus/conditions',
+            ['results' => [], 'count' => 0]
         )->andReturn($mockTable);
 
         $response = m::mock(Response::class)

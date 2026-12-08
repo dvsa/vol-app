@@ -95,7 +95,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     public function testApiExceptionIs500(\Throwable $exception): void
     {
         $this->expectSend()->andThrow($exception);
-        $this->logger->shouldReceive('warning')->once()->with(m::type('string'), m::type('array'))->andReturnNull();
+        $this->logger->shouldReceive('warning')->once()->with(m::type('string'), [])->andReturnNull();
 
         $this->assertSame(500, $this->dispatch('Bearer ' . self::TOKEN)->getStatusCode());
     }
@@ -112,7 +112,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     public function testApiRejectingTheTokenIs401(): void
     {
         $this->expectSend()->andThrow(new AccessDeniedException('403'));
-        $this->logger->shouldReceive('warning')->once()->with(m::type('string'), m::type('array'))->andReturnNull();
+        $this->logger->shouldReceive('warning')->once()->with('Notify callback rejected by the API, missing or wrong token', [])->andReturnNull();
 
         $this->assertSame(401, $this->dispatch('Bearer ' . self::TOKEN)->getStatusCode());
     }
@@ -128,7 +128,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     public function testMissingBearerHeaderIs401(?string $authorization): void
     {
         $this->commandSender->shouldReceive('send')->never();
-        $this->logger->shouldReceive('warning')->once()->with(m::type('string'), m::type('array'))->andReturnNull();
+        $this->logger->shouldReceive('warning')->once()->with('Notify callback rejected, no bearer token', [])->andReturnNull();
 
         $this->assertSame(401, $this->dispatch($authorization)->getStatusCode());
     }

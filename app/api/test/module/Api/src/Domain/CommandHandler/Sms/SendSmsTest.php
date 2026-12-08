@@ -178,8 +178,8 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $this->message(true);
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
-        $this->twig->shouldReceive('render')->once()->with('cy_GB/sms/letter-issued-sms', m::type('array'))->andReturn('Helo');
-        $this->transport->shouldReceive('send')->once()->with(m::any(), m::any(), 'Helo', m::any())->andReturn(null);
+        $this->twig->shouldReceive('render')->once()->with('cy_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('Helo');
+        $this->transport->shouldReceive('send')->once()->with('+447700900123', 'tmpl-uuid', 'Helo', 'dev-sms-555')->andReturn(null);
         $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();
@@ -189,10 +189,10 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
     {
         $this->message(true);
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
-        $this->twig->shouldReceive('render')->once()->with('cy_GB/sms/letter-issued-sms', m::type('array'))
+        $this->twig->shouldReceive('render')->once()->with('cy_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])
             ->andThrow(new LoaderError('missing'));
-        $this->twig->shouldReceive('render')->once()->with('en_GB/sms/letter-issued-sms', m::type('array'))->andReturn('Hello');
-        $this->transport->shouldReceive('send')->once()->with(m::any(), m::any(), 'Hello', m::any())->andReturn(null);
+        $this->twig->shouldReceive('render')->once()->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('Hello');
+        $this->transport->shouldReceive('send')->once()->with('+447700900123', 'tmpl-uuid', 'Hello', 'dev-sms-555')->andReturn(null);
         $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();
@@ -204,7 +204,7 @@ final class SendSmsTest extends AbstractCommandHandlerTestCase
         $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->twig->expects('render')
             ->with('en_GB/sms/letter-issued-sms', ['name' => 'Acme Haulage', 'dayOfWeek' => 'Thursday'])->andReturn('x');
-        $this->transport->shouldReceive('send')->once()->with(self::NUMBER, m::any(), 'x', m::any())->andReturn('n');
+        $this->transport->shouldReceive('send')->once()->with(self::NUMBER, 'tmpl-uuid', 'x', 'dev-sms-555')->andReturn('n');
         $this->messageRepo->shouldReceive('save')->twice()->andReturnNull();
 
         $this->handle();

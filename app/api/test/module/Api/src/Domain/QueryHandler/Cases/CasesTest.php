@@ -159,7 +159,7 @@ final class CasesTest extends QueryHandlerTestCase
 
         $this->repoMap['Cases']->expects('fetchUsingId')->with($query)->andReturn($mockCase);
         $this->repoMap['Note']->expects('fetchForOverview')
-            ->with(null, null, null, m::type('string'))->andReturn($latestNote);
+            ->with(null, null, null, 'note_t_case')->andReturn($latestNote);
 
         $result = $this->sut->handleQuery($query);
 
@@ -180,7 +180,7 @@ final class CasesTest extends QueryHandlerTestCase
         $caseType = 'some-other';
 
         $this->repoMap['Note']->expects('fetchForOverview')
-            ->with(null, null, null, m::type('string'))->andReturn($latestNote);
+            ->with(null, null, null, 'note_t_case')->andReturn($latestNote);
 
         $mockApplication = m::mock(ApplicationEntity::class)->makePartial();
         $mockApplication->initCollections();

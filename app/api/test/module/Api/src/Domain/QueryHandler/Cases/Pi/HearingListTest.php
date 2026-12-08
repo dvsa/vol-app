@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Repository\PiHearing as PiHearingRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\Impounding\ImpoundingList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * HearingList Test
@@ -40,7 +41,7 @@ final class HearingListTest extends QueryHandlerTestCase
         $mockResult->shouldReceive('serialize')->with(['pi', 'venue'])->once()->andReturn('foo');
 
         $this->repoMap['PiHearing']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['PiHearing']->expects('fetchCount')

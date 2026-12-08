@@ -15,6 +15,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Venue as VenueRepo;
 use Dvsa\Olcs\Transfer\Query\Venue\VenueList as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * Venue List Test
@@ -40,7 +41,7 @@ final class VenueListTest extends QueryHandlerTestCase
         $mockResult->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
         $this->repoMap['Venue']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['Venue']->expects('fetchCount')

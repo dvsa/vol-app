@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Domain\Repository\IrfoPsvAuth as IrfoPsvAuthRepo;
 use Dvsa\Olcs\Transfer\Query\Irfo\IrfoPsvAuthContinuationList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * IRFO PSV Auth Continuation List Test
@@ -36,7 +37,7 @@ final class IrfoPsvAuthContinuationListTest extends QueryHandlerTestCase
         $mockResult->shouldReceive('serialize')->with(['organisation', 'irfoPsvAuthType'])->once()->andReturn('foo');
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchList')
-            ->with($query, m::type('integer'))
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchCount')

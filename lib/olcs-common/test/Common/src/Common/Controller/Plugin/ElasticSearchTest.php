@@ -134,7 +134,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
         $mockForm->expects('setAttribute')->with(
             'action',
-            m::type('string')
+            '/testindex/'
         )->andReturnNull();
         $mockForm->expects('setData')->with(['index' => 'SEARCHINDEX', 'search' => 'foo'])->andReturnNull();
 
@@ -156,7 +156,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $mockForm->shouldReceive('getObject')->withNoArgs()->twice()->andReturn($this->getMockSearchObjectArray());
         $mockForm->expects('setAttribute')->with(
             'action',
-            m::type('string')
+            '/testindex/'
         )->andReturnNull();
         $mockForm->shouldReceive('setData')->times(4)->andReturnNull();
         $mockForm->expects('isValid')->withNoArgs()->andReturn(true);
@@ -167,8 +167,8 @@ final class ElasticSearchTest extends MockeryTestCase
 
         $mockSearchTypeService = m::mock(SearchType::class);
         $mockSearchTypeService->expects('getNavigation')->with(
-            m::type('string'),
-            m::type('array')
+            'internal-search',
+            ['search' => 'foo']
         )->andReturn($indexes);
 
         $mockQuery = m::mock();

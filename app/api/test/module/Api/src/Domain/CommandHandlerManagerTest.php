@@ -110,7 +110,7 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $this->expectException(ForbiddenException::class);
 
         $logger = m::mock(\Psr\Log\LoggerInterface::class);
-        $logger->shouldReceive('debug')->once()->with(m::pattern('/^Command Received/'), m::type('array'))
+        $logger->shouldReceive('debug')->once()->with(m::pattern('/^Command Received/'), ['data' => ['commandData' => ['*** OMITTED ***']]])
             ->andReturnNull();
         $logger->shouldReceive('debug')->once()->with(
             'DTO Failed validation',

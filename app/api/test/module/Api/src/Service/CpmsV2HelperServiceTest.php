@@ -153,7 +153,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $sut = m::mock(CpmsV2HelperService::class . '[send]')
             ->shouldAllowMockingProtectedMethods()
             ->shouldReceive('send')
-            ->with('get', '/api/payment/' . $ref, ApiService::SCOPE_QUERY_TXN, m::type('array'), 'fee')
+            ->with('get', '/api/payment/' . $ref, ApiService::SCOPE_QUERY_TXN, ['required_fields' => ['payment' => ['payment_status']]], 'fee')
             ->once()
             ->andReturn($response)
             ->getMock();
@@ -189,7 +189,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $sut = m::mock(CpmsV2HelperService::class . '[send]')
             ->shouldAllowMockingProtectedMethods()
             ->shouldReceive('send')
-            ->with('get', '/api/payment/' . $ref, ApiService::SCOPE_QUERY_TXN, m::type('array'), 'fee')
+            ->with('get', '/api/payment/' . $ref, ApiService::SCOPE_QUERY_TXN, ['required_fields' => ['payment' => ['payment_status']]], 'fee')
             ->once()
             ->andReturn($response)
             ->getMock();
@@ -451,7 +451,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $this->cpmsClient
             ->expects('post')
-            ->with('/api/payment/card', 'CARD', m::any())
+            ->with('/api/payment/card', 'CARD', [])
             ->andReturn([]);
 
         $this->sut->initiateCardRequest('http://olcs-selfserve/foo', []);

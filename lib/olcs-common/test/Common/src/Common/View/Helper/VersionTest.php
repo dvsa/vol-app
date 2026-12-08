@@ -191,7 +191,12 @@ final class VersionTest extends MockeryTestCase
         ];
         $mockView = m::mock(RendererInterface::class);
         $mockView->shouldReceive('render')
-            ->with(Version::TEMPLATE_PATH, m::any())
+            ->with(Version::TEMPLATE_PATH, [
+                'environment' => 'Test Environment',
+                'phpVersion' => phpversion(),
+                'description' => 'Test Description',
+                'release' => '2.0',
+            ])
             ->twice()
             ->andReturn('test output');
         $sut = new Version($config);

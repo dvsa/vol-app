@@ -63,7 +63,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
             null,
             null
         )->andReturnNull();
-        $this->recorder->shouldReceive('recordEmail')->once()->with('second@example.com', m::type('array'), 'id-2', null, null)
+        $this->recorder->shouldReceive('recordEmail')->once()->with('second@example.com', ['licence' => 7, 'templateName' => 'tpl', 'notifyTemplateId' => '11111111-2222-3333-4444-555555555555'], 'id-2', null, null)
             ->andReturnNull();
 
         $this->sut->send($email);
@@ -91,7 +91,7 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         $email->addCc('cc@example.com');
         $this->notifyClient->shouldReceive('sendEmail')->twice()->andReturn(['id' => 'id-1'], ['id' => 'id-2']);
 
-        $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', m::type('array'), 'id-1', null, null)
+        $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', ['notifyTemplateId' => '11111111-2222-3333-4444-555555555555'], 'id-1', null, null)
             ->andReturnNull();
         $this->recorder->shouldReceive('recordEmail')->once()->with(
             'cc@example.com',
@@ -118,9 +118,9 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
             }
         );
 
-        $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', m::type('array'), null, '400', 'bad address')
+        $this->recorder->shouldReceive('recordEmail')->once()->with('user@example.com', ['notifyTemplateId' => '11111111-2222-3333-4444-555555555555'], null, '400', 'bad address')
             ->andReturnNull();
-        $this->recorder->shouldReceive('recordEmail')->once()->with('second@example.com', m::type('array'), 'id-2', null, null)
+        $this->recorder->shouldReceive('recordEmail')->once()->with('second@example.com', ['notifyTemplateId' => '11111111-2222-3333-4444-555555555555'], 'id-2', null, null)
             ->andReturnNull();
 
         $this->sut->send($email);
@@ -296,10 +296,10 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         $email = $this->buildMultiRecipientEmail(['bad@example.com'], [], ['good@example.com']);
 
         $this->notifyClient->shouldReceive('sendEmail')
-            ->with('bad@example.com', m::any(), m::any(), m::any(), m::any())
+            ->with('bad@example.com', '11111111-2222-3333-4444-555555555555', ['subject' => 'Subj', 'body' => 'x'], '', null)
             ->once()->andThrow(new NotifyException('bad request', 400));
         $this->notifyClient->shouldReceive('sendEmail')
-            ->with('good@example.com', m::any(), m::any(), m::any(), m::any())
+            ->with('good@example.com', '11111111-2222-3333-4444-555555555555', ['subject' => 'Subj', 'body' => 'x'], '', null)
             ->once()->andReturn(['id' => 'ok']);
 
         $this->sut->send($email);
@@ -312,10 +312,10 @@ final class GovUkNotifyTransportTest extends MockeryTestCase
         $email = $this->buildMultiRecipientEmail(['a@example.com'], [], ['b@example.com']);
 
         $this->notifyClient->expects('sendEmail')
-            ->with('a@example.com', m::any(), m::any(), m::any(), m::any())
+            ->with('a@example.com', '11111111-2222-3333-4444-555555555555', ['subject' => 'Subj', 'body' => 'x'], '', null)
             ->andThrow(new NotifyException('rate limited', 429));
         $this->notifyClient->expects('sendEmail')
-            ->with('b@example.com', m::any(), m::any(), m::any(), m::any())
+            ->with('b@example.com', '11111111-2222-3333-4444-555555555555', ['subject' => 'Subj', 'body' => 'x'], '', null)
             ->andReturn(['id' => 'ok']);
 
         $this->expectException(EmailNotSentException::class);
