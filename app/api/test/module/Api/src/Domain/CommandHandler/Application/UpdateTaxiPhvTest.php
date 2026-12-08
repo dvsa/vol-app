@@ -118,7 +118,9 @@ final class UpdateTaxiPhvTest extends AbstractCommandHandlerTestCase
         $mockApplication = m::mock(EntityApplication::class)->makePartial();
         $mockApplication->setId(323);
         $mockApplication->setIsVariation(false);
-        $mockApplication->shouldReceive('getTrafficArea->getId')->with()->once()->andReturn('TA2');
+        $trafficArea = m::mock();
+        $mockApplication->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getId')->with()->once()->andReturn('TA2');
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()
             ->andReturn($mockApplication);

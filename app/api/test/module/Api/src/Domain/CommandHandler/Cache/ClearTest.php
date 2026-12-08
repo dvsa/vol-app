@@ -32,7 +32,9 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->currentUser = m::mock(User::class);
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->shouldReceive('getIdentity->getUser')->andReturn($this->currentUser);
+        $identity = m::mock();
+        $authService->shouldReceive('getIdentity')->withNoArgs()->zeroOrMoreTimes()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->currentUser);
         $this->mockedSmServices[AuthorizationService::class] = $authService;
 
         $this->mockedSmServices['config'] = [

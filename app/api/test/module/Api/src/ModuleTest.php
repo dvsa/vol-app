@@ -67,7 +67,11 @@ final class ModuleTest extends MockeryTestCase
         $mockPvl->shouldReceive('attach')->with($mockEm, 1)->once()->andReturnNull();
 
         $mockAuth = m::mock(AuthorizationService::class);
-        $mockAuth->shouldReceive('getIdentity->getUser->getLoginId')->once()->andReturn($loginId);
+        $identity = m::mock();
+        $mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->shouldReceive('getLoginId')->withNoArgs()->once()->andReturn($loginId);
 
         $mockUserIdProcessor = m::mock(UserId::class);
         $mockUserIdProcessor->shouldReceive('setUserId')->with($loginId)->once()->andReturnNull();

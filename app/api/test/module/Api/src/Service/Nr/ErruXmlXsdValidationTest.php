@@ -66,19 +66,27 @@ final class ErruXmlXsdValidationTest extends MockeryTestCase
     private function buildMsiMocks(): CasesEntity
     {
         $penalty1 = m::mock(SiPenaltyEntity::class)->makePartial();
-        $penalty1->expects('getSiPenaltyType->getId')->andReturn(101);
+        $siPenaltyType = m::mock();
+        $penalty1->expects('getSiPenaltyType')->withNoArgs()->andReturn($siPenaltyType);
+        $siPenaltyType->expects('getId')->withNoArgs()->andReturn(101);
         $penalty1->expects('getStartDate')->withNoArgs()->andReturnNull();
         $penalty1->expects('getEndDate')->withNoArgs()->andReturnNull();
         $penalty1->expects('getImposed')->withNoArgs()->andReturn('N');
         $penalty1->expects('getReasonNotImposed')->withNoArgs()->andReturn('Further sanction not required');
-        $penalty1->expects('getSiPenaltyErruRequested->getPenaltyRequestedIdentifier')->andReturn(1);
+        $siPenaltyErruRequested = m::mock();
+        $penalty1->expects('getSiPenaltyErruRequested')->withNoArgs()->andReturn($siPenaltyErruRequested);
+        $siPenaltyErruRequested->expects('getPenaltyRequestedIdentifier')->withNoArgs()->andReturn(1);
 
         $penalty2 = m::mock(SiPenaltyEntity::class);
-        $penalty2->expects('getSiPenaltyType->getId')->andReturn(301);
+        $siPenaltyTypeMock = m::mock();
+        $penalty2->expects('getSiPenaltyType')->withNoArgs()->andReturn($siPenaltyTypeMock);
+        $siPenaltyTypeMock->expects('getId')->withNoArgs()->andReturn(301);
         $penalty2->expects('getStartDate')->withNoArgs()->andReturn('2024-02-01');
         $penalty2->expects('getEndDate')->withNoArgs()->andReturn('2024-08-01');
         $penalty2->expects('getImposed')->withNoArgs()->andReturn('Y');
-        $penalty2->expects('getSiPenaltyErruRequested->getPenaltyRequestedIdentifier')->andReturn(2);
+        $siPenaltyErruRequestedMock = m::mock();
+        $penalty2->expects('getSiPenaltyErruRequested')->withNoArgs()->andReturn($siPenaltyErruRequestedMock);
+        $siPenaltyErruRequestedMock->expects('getPenaltyRequestedIdentifier')->withNoArgs()->andReturn(2);
 
         $appliedPenalties = new PersistentCollection(
             m::mock(EntityManagerInterface::class),
@@ -90,7 +98,9 @@ final class ErruXmlXsdValidationTest extends MockeryTestCase
         $si->expects('getAppliedPenalties')->withNoArgs()->andReturn($appliedPenalties);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->expects('getAddress->toArray')->andReturn([
+        $address = m::mock();
+        $contactDetails->expects('getAddress')->withNoArgs()->andReturn($address);
+        $address->expects('toArray')->withNoArgs()->andReturn([
             'addressLine1' => '123 Test Street',
             'postcode' => 'LS1 1AA',
             'town' => 'Leeds',
@@ -106,7 +116,9 @@ final class ErruXmlXsdValidationTest extends MockeryTestCase
         $erruRequest->expects('getTransportUndertakingName')->withNoArgs()->andReturn('Test Transport Ltd');
         $erruRequest->expects('getCommunityLicenceNumber')->withNoArgs()->andReturn('UKGB/OB1234567/00001');
         $erruRequest->expects('getTotAuthVehicles')->withNoArgs()->andReturn(10);
-        $erruRequest->expects('getCommunityLicenceStatus->getDescription')->andReturn('Active');
+        $communityLicenceStatus = m::mock();
+        $erruRequest->expects('getCommunityLicenceStatus')->withNoArgs()->andReturn($communityLicenceStatus);
+        $communityLicenceStatus->expects('getDescription')->withNoArgs()->andReturn('Active');
 
         $cases = m::mock(CasesEntity::class);
         $cases->expects('canSendMsiResponse')->withNoArgs()->andReturnTrue();
@@ -126,7 +138,9 @@ final class ErruXmlXsdValidationTest extends MockeryTestCase
         $person->expects('getBirthPlace')->withNoArgs()->andReturn('London');
 
         $qualification = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TmQualification::class);
-        $qualification->expects('getCountryCode->getId')->andReturn('GB');
+        $countryCode = m::mock();
+        $qualification->expects('getCountryCode')->withNoArgs()->andReturn($countryCode);
+        $countryCode->expects('getId')->withNoArgs()->andReturn('GB');
         $qualification->expects('getSerialNo')->withNoArgs()->andReturn('CPC001');
         $qualification->expects('getIssuedDate')->withNoArgs()->andReturn('2015-06-01');
 

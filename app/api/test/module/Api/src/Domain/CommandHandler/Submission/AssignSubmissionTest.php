@@ -133,7 +133,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -244,7 +250,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -383,7 +395,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -522,7 +540,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -638,7 +662,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         /** @var SubmissionEntity $savedSubmission */
@@ -745,7 +775,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);

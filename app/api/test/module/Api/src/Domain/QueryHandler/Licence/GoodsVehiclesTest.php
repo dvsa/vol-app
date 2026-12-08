@@ -76,7 +76,9 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
             ->shouldReceive('getRemainingSpaces')->withNoArgs()->once()
             ->andReturn(3);
 
-        $licence->shouldReceive('getOtherActiveLicences->count')
+        $otherActiveLicences = m::mock();
+        $licence->expects('getOtherActiveLicences')->withNoArgs()->andReturn($otherActiveLicences);
+        $otherActiveLicences->expects('count')->withNoArgs()
             ->andReturn(5);
 
         $this->repoMap['Licence']->expects('fetchUsingId')

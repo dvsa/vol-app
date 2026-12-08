@@ -115,7 +115,9 @@ final class TransferVehiclesTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $sourceLicence */
         $sourceLicence = m::mock(Licence::class)->makePartial();
-        $sourceLicence->shouldReceive('getLicenceVehicles->matching')
+        $licenceVehiclesMock = m::mock();
+        $sourceLicence->expects('getLicenceVehicles')->withNoArgs()->andReturn($licenceVehiclesMock);
+        $licenceVehiclesMock->expects('matching')
             ->andReturn($licenceVehicles);
 
         /** @var Licence $targetLicence */
@@ -172,7 +174,9 @@ final class TransferVehiclesTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $sourceLicence */
         $sourceLicence = m::mock(Licence::class)->makePartial();
-        $sourceLicence->shouldReceive('getLicenceVehicles->matching')
+        $licenceVehiclesMock = m::mock();
+        $sourceLicence->expects('getLicenceVehicles')->withNoArgs()->andReturn($licenceVehiclesMock);
+        $licenceVehiclesMock->expects('matching')
             ->andReturn($licenceVehicles);
 
         /** @var Licence $targetLicence */

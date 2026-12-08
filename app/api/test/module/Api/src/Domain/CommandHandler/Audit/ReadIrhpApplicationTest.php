@@ -38,7 +38,9 @@ final class ReadIrhpApplicationTest extends AbstractCommandHandlerTestCase
         $this->mockUser->setId(self::USER_ID);
 
         $mockAuthSrv = m::mock(AuthorizationService::class);
-        $mockAuthSrv->shouldReceive('getIdentity->getUser')->andReturn($this->mockUser);
+        $identity = m::mock();
+        $mockAuthSrv->shouldReceive('getIdentity')->withNoArgs()->atLeast()->once()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->mockUser);
         $this->mockedSmServices[AuthorizationService::class] = $mockAuthSrv;
 
         //  command

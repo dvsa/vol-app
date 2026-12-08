@@ -172,13 +172,21 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
     private function createMockIrhpPermitApplication(mixed $countryName): mixed
     {
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('getCountry->getCountryDesc')
-            ->withNoArgs()
+        $country = m::mock();
+        $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->twice()->andReturn($country);
+        $country->shouldReceive('getCountryDesc')
+            ->withNoArgs()->twice()
             ->andReturn($countryName);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication
+            ->shouldReceive('getIrhpPermitWindow')
             ->withNoArgs()
+            ->twice()
+            ->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->shouldReceive('getIrhpPermitStock')
+            ->withNoArgs()->twice()
             ->andReturn($irhpPermitStock);
 
         return $irhpPermitApplication;

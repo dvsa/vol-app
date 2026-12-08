@@ -92,7 +92,9 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->andReturn($periodNameKey);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
         $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
@@ -236,7 +238,9 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->andReturn($periodNameKey);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
         $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)

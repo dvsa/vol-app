@@ -110,7 +110,9 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $busMock = m::mock(BusRegEntity::class);
         $busMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $busMock->shouldReceive('getRevertStatus->getId')->andReturn($revertStatus);
+        $revertStatusMock = m::mock();
+        $busMock->expects('getRevertStatus')->withNoArgs()->andReturn($revertStatusMock);
+        $revertStatusMock->expects('getId')->withNoArgs()->andReturn($revertStatus);
         $busMock->expects('getTrafficAreas')->withNoArgs()->andReturn($trafficAreas);
         $busMock->expects('getIsShortNotice')->withNoArgs()->andReturn($shortNotice);
 
@@ -142,7 +144,9 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLinkMock->expects('getId')->withNoArgs()->andReturn($publicationLinkId);
-        $publicationLinkMock->shouldReceive('getPoliceDatas->clear')->once()->andReturnSelf();
+        $policeDatas = m::mock();
+        $publicationLinkMock->expects('getPoliceDatas')->withNoArgs()->andReturn($policeDatas);
+        $policeDatas->shouldReceive('clear')->withNoArgs()->once()->andReturnSelf();
 
         $publicationMock = $this->getPublicationMock($publicationId);
 
@@ -155,7 +159,9 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $busMock = m::mock(BusRegEntity::class);
         $busMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $busMock->shouldReceive('getRevertStatus->getId')->andReturn($revertStatus);
+        $revertStatusMock = m::mock();
+        $busMock->expects('getRevertStatus')->withNoArgs()->andReturn($revertStatusMock);
+        $revertStatusMock->expects('getId')->withNoArgs()->andReturn($revertStatus);
         $busMock->expects('getTrafficAreas')->withNoArgs()->andReturn($licenceTrafficAreas);
         $busMock->expects('getId')->withNoArgs()->andReturn($id);
         $busMock->expects('getIsShortNotice')->withNoArgs()->andReturn($shortNotice);
@@ -219,7 +225,9 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $busMock = m::mock(BusRegEntity::class);
         $busMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $busMock->shouldReceive('getRevertStatus->getId')->andReturn($revertStatus);
+        $revertStatusMock = m::mock();
+        $busMock->expects('getRevertStatus')->withNoArgs()->andReturn($revertStatusMock);
+        $revertStatusMock->expects('getId')->withNoArgs()->andReturn($revertStatus);
         $busMock->expects('getTrafficAreas')->withNoArgs()->andReturn($licenceTrafficAreas);
         $busMock->expects('getRegNo')->withNoArgs()->andReturn($regNo);
         $busMock->shouldReceive('getId')->withNoArgs()->twice()->andReturn($id);

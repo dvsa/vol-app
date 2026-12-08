@@ -51,7 +51,9 @@ final class PublishTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['ApplicationPublishValidationService']->expects('validate')->with($application)
             ->andReturn([]);
-        $application->shouldReceive('getTrafficArea->getId')->with()->once()->andReturn('TA');
+        $trafficArea = m::mock();
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getId')->with()->once()->andReturn('TA');
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Publication\Application::class,

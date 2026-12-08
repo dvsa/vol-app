@@ -47,7 +47,9 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
     {
         /** @var AuthorizationService $mockAuth */
         $mockAuth = m::mock(AuthorizationService::class);
-        $mockAuth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
         $mockUserRepo = m::mock(UserRepository::class);
 

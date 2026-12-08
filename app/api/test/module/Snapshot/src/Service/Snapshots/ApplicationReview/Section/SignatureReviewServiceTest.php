@@ -56,7 +56,9 @@ final class SignatureReviewServiceTest extends MockeryTestCase
             ->andReturn(RefData::SIG_PHYSICAL_SIGNATURE);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getType->getId')->andReturn($data['org_type']);
+        $type = m::mock();
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()->andReturn($data['org_type']);
 
         $markup = $this->sut->getConfigFromData([
             'signatureType' => $signatureType,

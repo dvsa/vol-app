@@ -84,7 +84,11 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
             new RefData(RefData::JOURNEY_SINGLE)->setDescription('Single'),
         ];
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitUsageList')
+        $irhpPermitWindow = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->shouldReceive('getPermitUsageList')
             ->withNoArgs()
             ->once()
             ->andReturn($returnedOptions);
@@ -128,7 +132,11 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
 
         $returnedOptions = [];
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitUsageList')
+        $irhpPermitWindow = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->shouldReceive('getPermitUsageList')
             ->withNoArgs()
             ->once()
             ->andReturn($returnedOptions);

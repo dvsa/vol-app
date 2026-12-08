@@ -169,7 +169,9 @@ final class CrudTableTraitTest extends MockeryTestCase
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
-        $mockRequest->shouldReceive('getQuery->toArray')->andReturn($queryParams);
+        $query = m::mock();
+        $mockRequest->expects('getQuery')->withNoArgs()->andReturn($query);
+        $query->expects('toArray')->withNoArgs()->andReturn($queryParams);
 
         $this->sut
             ->shouldReceive('getBaseRoute')->withNoArgs()->once()->andReturn($route)

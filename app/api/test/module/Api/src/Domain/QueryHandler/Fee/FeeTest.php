@@ -245,11 +245,13 @@ final class FeeTest extends QueryHandlerTestCase
                 ->andReturn($completed)
                 ->shouldReceive('getStatus')->withNoArgs()->once()
                 ->andReturn($status);
-            $transaction
-                ->shouldReceive('getType->getDescription')
+            $typeMock = m::mock();
+            $transaction->expects('getType')->withNoArgs()->andReturn($typeMock);
+            $typeMock->expects('getDescription')->withNoArgs()
                 ->andReturn($type);
-            $transaction
-                ->shouldReceive('getPaymentMethod->getDescription')
+            $paymentMethod = m::mock();
+            $transaction->shouldReceive('getPaymentMethod')->withNoArgs()->twice()->andReturn($paymentMethod);
+            $paymentMethod->expects('getDescription')->withNoArgs()
                 ->andReturn($method);
             $transaction
                 ->expects('getProcessedByFullName')->withNoArgs()

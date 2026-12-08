@@ -54,7 +54,16 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $irhpApplication->expects('hasCountryId')
             ->with('RU')
             ->andReturn(false);
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow->getIrhpPermitStock->getId')
+        $firstIrhpPermitApplication = m::mock();
+        $irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $irhpPermitWindow = m::mock();
+        $firstIrhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId);
 
         $applicationStep = m::mock(ApplicationStepEntity::class);

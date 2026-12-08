@@ -34,11 +34,17 @@ final class CanAccessCorrelatedDocumentsTest extends AbstractValidatorsTestCase
     public function testIsValidTrue(): void
     {
         $doc = m::mock(Entity\Doc\Document::class);
-        $doc->shouldReceive('getCreatedBy->getId')
+        $createdBy = m::mock();
+        $doc->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
+        $createdBy->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(1);
 
-        $this->auth->shouldReceive('getIdentity->getUser->getId')
+        $identity = m::mock();
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->shouldReceive('getId')->withNoArgs()
                    ->once()
                    ->andReturn(1);
 
@@ -60,11 +66,17 @@ final class CanAccessCorrelatedDocumentsTest extends AbstractValidatorsTestCase
     public function testIsValidFalse(): void
     {
         $doc = m::mock(Entity\Doc\Document::class);
-        $doc->shouldReceive('getCreatedBy->getId')
+        $createdBy = m::mock();
+        $doc->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
+        $createdBy->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(1);
 
-        $this->auth->shouldReceive('getIdentity->getUser->getId')
+        $identity = m::mock();
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->shouldReceive('getId')->withNoArgs()
                    ->once()
                    ->andReturn(2);
 

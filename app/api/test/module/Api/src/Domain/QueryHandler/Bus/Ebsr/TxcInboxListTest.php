@@ -77,8 +77,12 @@ final class TxcInboxListTest extends QueryHandlerTestCase
     {
         $query = Qry::create([]);
 
+        $identity = m::mock();
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($this->getCurrentUser(5));
 
         $mockResult = m::mock(TxcInboxEntity::class)->makePartial();

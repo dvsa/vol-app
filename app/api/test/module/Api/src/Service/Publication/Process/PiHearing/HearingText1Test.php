@@ -70,7 +70,9 @@ Test the hearing text1 filter')]
         $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
         $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
         $organisationMock->expects('getOrganisationPersons')->withNoArgs()->andReturn($organisationPersons);
-        $organisationMock->shouldReceive('getType->getId')->andReturn($organisationType);
+        $type = m::mock();
+        $organisationMock->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()->andReturn($organisationType);
 
         $licenceMock = m::mock(LicenceEntity::class);
         $licenceMock->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisationMock);
@@ -80,7 +82,9 @@ Test the hearing text1 filter')]
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
         $publicationLink->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licenceMock);
         $publicationLink->shouldReceive('getLicence->getOrganisation')->andReturn($organisationMock);
-        $publicationLink->shouldReceive('getPi->getId')->andReturn($pi);
+        $piMock = m::mock();
+        $publicationLink->expects('getPi')->withNoArgs()->andReturn($piMock);
+        $piMock->expects('getId')->withNoArgs()->andReturn($pi);
 
         $input = [
             'previousPublication' => $previousPublication,

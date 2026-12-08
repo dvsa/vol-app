@@ -168,7 +168,6 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
         }
 
         $mockDoc = m::mock(Entity\Doc\Document::class);
-        $mockDoc->allows('getCreatedBy->getId')->andReturn($createdById);
         $mockDoc->allows('getApplication')->andReturn($relatedApplication);
         $mockDoc->allows('getIsPostSubmissionUpload')->andReturn($isPostSubmissionUpload);
 
@@ -185,7 +184,9 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     private function getMockApplication(bool $isSubmitted = false): m\MockInterface
     {
         $mockApplication = m::mock(Entity\Application\Application::class);
-        $mockApplication->allows('getStatus->getId')->andReturn($isSubmitted ? Entity\Application\Application::APPLICATION_STATUS_VALID : Entity\Application\Application::APPLICATION_STATUS_NOT_SUBMITTED);
+        $status = m::mock();
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->allows('getId')->andReturn($isSubmitted ? Entity\Application\Application::APPLICATION_STATUS_VALID : Entity\Application\Application::APPLICATION_STATUS_NOT_SUBMITTED);
 
         return $mockApplication;
     }

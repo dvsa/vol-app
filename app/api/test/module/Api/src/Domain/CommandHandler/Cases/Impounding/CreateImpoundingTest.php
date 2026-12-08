@@ -154,7 +154,9 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
         $this->references[LicenceEntity::class][7]->expects('getTrafficArea')->withNoArgs()
             ->andReturn($this->references[TrafficAreaEntity::class]['B']);
 
-        $this->references[LicenceEntity::class][7]->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsv = m::mock();
+        $this->references[LicenceEntity::class][7]->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()
             ->andReturn($licType);
 
         /** @var ImpoundingEntity $imp */
@@ -219,7 +221,9 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
         $this->references[LicenceEntity::class][7]->expects('getTrafficArea')->withNoArgs()
             ->andReturn($this->references[TrafficAreaEntity::class]['B']);
 
-        $this->references[ApplicationEntity::class][1]->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsv = m::mock();
+        $this->references[ApplicationEntity::class][1]->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()
             ->andReturn($licType);
 
         /** @var ImpoundingEntity $imp */

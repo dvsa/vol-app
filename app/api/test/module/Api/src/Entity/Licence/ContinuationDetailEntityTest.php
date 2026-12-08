@@ -42,7 +42,9 @@ final class ContinuationDetailEntityTest extends EntityTester
     {
         /** @var Entity $continuationDetail */
         $continuationDetail = m::mock(Entity::class)->makePartial();
-        $continuationDetail->shouldReceive('getLicence->getOrganisation')->andReturn('ORG');
+        $licence = m::mock();
+        $continuationDetail->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn('ORG');
 
         $this->assertEquals('ORG', $continuationDetail->getRelatedOrganisation());
     }

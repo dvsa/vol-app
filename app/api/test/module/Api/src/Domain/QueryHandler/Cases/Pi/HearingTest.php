@@ -42,7 +42,9 @@ final class HearingTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $mockPi = m::mock(PiEntity::class);
-        $mockPi->shouldReceive('getCase->isTm')->andReturn($isTm);
+        $case = m::mock();
+        $mockPi->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->expects('isTm')->withNoArgs()->andReturn($isTm);
         $mockPi->shouldReceive('flattenSlaTargetDates')
             ->withNoArgs()->once()->andReturn(['slaTarget' => $slaTargetDate]);
 

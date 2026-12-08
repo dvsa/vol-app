@@ -144,7 +144,9 @@ final class TermsAgreedListenerTest extends MockeryTestCase
 
         $event = m::mock(MvcEvent::class);
         $event->expects('getRequest')->withNoArgs()->andReturn($request);
-        $event->expects('getRouteMatch->getMatchedRouteName')->withNoArgs()->andReturn($route);
+        $routeMatch = m::mock();
+        $event->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getMatchedRouteName')->withNoArgs()->andReturn($route);
 
         return $event;
     }

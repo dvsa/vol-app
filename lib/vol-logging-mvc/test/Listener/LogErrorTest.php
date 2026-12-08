@@ -57,7 +57,9 @@ final class LogErrorTest extends TestCase
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldReceive('getParam')->with('exception')->twice()->andReturn($exception);
         $mockEvent->expects('getParam')->with('exceptionNoLog')->andReturn(null);
-        $mockEvent->shouldReceive('getRouteMatch->getParams')->once()->andReturn($params);
+        $routeMatch = m::mock();
+        $mockEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->shouldReceive('getParams')->withNoArgs()->once()->andReturn($params);
 
         $mockHelper = m::mock(LogException::class);
         $mockHelper->expects('logException')->with($exception, ['data' => $params])->andReturnNull();

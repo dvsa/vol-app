@@ -64,7 +64,9 @@ final class AnswersSummaryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
     public function testGenerateWithDefaultRowsAdder(mixed $isSnapshot): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(4);
 
@@ -91,7 +93,9 @@ final class AnswersSummaryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
     public function testGenerateWithCustomRowsAdder(mixed $isSnapshot): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(2);
 

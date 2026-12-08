@@ -95,7 +95,9 @@ final class OrganisationTest extends RepositoryTestCase
     public function testGetByCompanyOrLlpNo(): void
     {
         $licence = m::mock();
-        $licence->shouldReceive('getStatus->getId')->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
+        $status = m::mock();
+        $licence->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')->withNoArgs()->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
 
         $organisation = m::mock(Entity::class);
         $organisation->expects('getLicences')->withNoArgs()->andReturn([$licence]);
@@ -115,7 +117,9 @@ final class OrganisationTest extends RepositoryTestCase
     public function testGetByCompanyOrLlpNoNotFoundWhenNoLicenceHasAnActiveStatus(): void
     {
         $licence = m::mock();
-        $licence->shouldReceive('getStatus->getId')->andReturn(LicenceEntity::LICENCE_STATUS_REVOKED);
+        $status = m::mock();
+        $licence->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')->withNoArgs()->andReturn(LicenceEntity::LICENCE_STATUS_REVOKED);
 
         $organisation = m::mock(Entity::class);
         $organisation->expects('getLicences')->withNoArgs()->andReturn([$licence]);

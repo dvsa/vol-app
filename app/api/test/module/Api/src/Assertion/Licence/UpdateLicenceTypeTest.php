@@ -32,10 +32,14 @@ final class UpdateLicenceTypeTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class);
 
-        $licence->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsv = m::mock();
+        $licence->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->withNoArgs()
             ->andReturn($licCat);
 
-        $licence->shouldReceive('getLicenceType->getId')
+        $licenceType = m::mock();
+        $licence->shouldReceive('getLicenceType')->withNoArgs()->zeroOrMoreTimes()->andReturn($licenceType);
+        $licenceType->shouldReceive('getId')->withNoArgs()
             ->andReturn($licTyp);
 
         $this->auth->shouldReceive('isGranted')

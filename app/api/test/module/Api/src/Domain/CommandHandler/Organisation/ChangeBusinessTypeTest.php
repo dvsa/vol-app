@@ -60,7 +60,9 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getType->getId')
+        $type = m::mock();
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);
 
         $this->repoMap['Organisation']->expects('fetchUsingId')
@@ -81,7 +83,9 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getType->getId')
+        $type = m::mock();
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);
 
         $organisation->shouldReceive('setCompanyOrLlpNo')->once()->with(null)->andReturnNull();

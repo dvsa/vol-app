@@ -26,7 +26,11 @@ final class DocumentsTest extends QueryHandlerTestCase
         $this->mockRepo(Repository\Document::class, Repository\Document::class);
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->allows('getIdentity->getUser->getId')->andReturn(self::USER_ID);
+        $identity = m::mock();
+        $authService->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->allows('getId')->andReturn(self::USER_ID);
 
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),

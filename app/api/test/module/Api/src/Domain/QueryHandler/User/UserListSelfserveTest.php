@@ -75,7 +75,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_PARTNER);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -97,7 +103,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -119,7 +131,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $currentUser->setId(222);
         $currentUser->getOrganisationUsers()->add($organisationUser);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -145,7 +163,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $currentUser->setTransportManager($transportManager);
         $currentUser->getOrganisationUsers()->add($organisationUser);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -167,7 +191,12 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, 'wrong_user_type');
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -191,7 +220,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_PARTNER);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();

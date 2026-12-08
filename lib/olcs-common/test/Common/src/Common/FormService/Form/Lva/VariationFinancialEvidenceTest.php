@@ -97,7 +97,9 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $this->validatorPluginManager->expects('get')->with(ValidateIf::class)->andReturn($validateIfValidator);
 
         $fileCountInput = m::mock(InputInterface::class);
-        $fileCountInput->expects('getValidatorChain->attach')->with($validateIfValidator);
+        $validatorChain = m::mock();
+        $fileCountInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
+        $validatorChain->expects('attach')->with($validateIfValidator)->andReturnNull();
 
         $uploadNowInput = m::mock(InputInterface::class);
         $uploadNowInput->expects('setRequired')->with(false)->andReturnNull();

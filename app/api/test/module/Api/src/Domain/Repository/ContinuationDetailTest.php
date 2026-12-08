@@ -252,11 +252,19 @@ final class ContinuationDetailTest extends RepositoryTestCase
     private function continuationDetailWithFee(string $feeType, string $feeStatus): Entity|m\MockInterface
     {
         $fee = m::mock(FeeEntity::class);
-        $fee->shouldReceive('getFeeType->getFeeType->getId')->andReturn($feeType);
-        $fee->shouldReceive('getFeeStatus->getId')->andReturn($feeStatus);
+        $feeTypeMock = m::mock();
+        $fee->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock2 = m::mock();
+        $feeTypeMock->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock2->expects('getId')->withNoArgs()->andReturn($feeType);
+        $feeStatusMock = m::mock();
+        $fee->shouldReceive('getFeeStatus')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeStatusMock);
+        $feeStatusMock->shouldReceive('getId')->withNoArgs()->andReturn($feeStatus);
 
         $detail = m::mock(Entity::class);
-        $detail->shouldReceive('getLicence->getFees')->andReturn(new ArrayCollection([$fee]));
+        $licence = m::mock();
+        $detail->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getFees')->withNoArgs()->andReturn(new ArrayCollection([$fee]));
 
         return $detail;
     }

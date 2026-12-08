@@ -60,7 +60,12 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
         );
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getTotalEmissionsCategoryPermitsRequired')
+        $firstIrhpPermitApplication = m::mock();
+        $irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getTotalEmissionsCategoryPermitsRequired')
             ->withNoArgs()
             ->andReturn($permitsRequired);
         $irhpApplication->shouldReceive('resetToNotYetSubmittedFromCancelled')

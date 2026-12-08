@@ -86,9 +86,6 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->shouldReceive('getStatus->getId')
-            ->andReturn(IrhpPermit::STATUS_PRINTED);
-
         $this->sut->shouldReceive('handleQuery')
             ->once()
             ->andReturnUsing(function ($query) {
@@ -231,9 +228,6 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
             ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
-
-        $oldPermit->shouldReceive('getStatus->getId')
-            ->andReturn(IrhpPermit::STATUS_PRINTED);
 
         $this->sut->shouldReceive('handleQuery')
             ->once()

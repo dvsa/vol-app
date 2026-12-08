@@ -1131,7 +1131,9 @@ final class ApplicationEntityTest extends EntityTester
         $applicationCentres = $this->setupOperatingCentres();
         $sut->expects('getOperatingCentres')->with()->andReturn($applicationCentres);
         $licenceCentres = $this->setupOperatingCentres();
-        $sut->shouldReceive('getLicence->getOperatingCentres')->with()->andReturn($licenceCentres);
+        $licence = m::mock();
+        $sut->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOperatingCentres')->with()->andReturn($licenceCentres);
 
         $this->assertFalse($sut->hasIncreaseInOperatingCentre());
     }
@@ -1144,7 +1146,9 @@ final class ApplicationEntityTest extends EntityTester
         $applicationCentres[1]->setNoOfVehiclesRequired(123);
         $sut->expects('getOperatingCentres')->with()->andReturn($applicationCentres);
         $licenceCentres = $this->setupOperatingCentres();
-        $sut->shouldReceive('getLicence->getOperatingCentres')->with()->andReturn($licenceCentres);
+        $licence = m::mock();
+        $sut->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOperatingCentres')->with()->andReturn($licenceCentres);
 
         $this->assertTrue($sut->hasIncreaseInOperatingCentre());
     }
@@ -1157,7 +1161,9 @@ final class ApplicationEntityTest extends EntityTester
         $applicationCentres[1]->setNoOfTrailersRequired(123);
         $sut->expects('getOperatingCentres')->with()->andReturn($applicationCentres);
         $licenceCentres = $this->setupOperatingCentres();
-        $sut->shouldReceive('getLicence->getOperatingCentres')->with()->andReturn($licenceCentres);
+        $licence = m::mock();
+        $sut->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOperatingCentres')->with()->andReturn($licenceCentres);
 
         $this->assertTrue($sut->hasIncreaseInOperatingCentre());
     }
@@ -1171,7 +1177,9 @@ final class ApplicationEntityTest extends EntityTester
         $applicationCentres[1]->setNoOfTrailersRequired(12121);
         $sut->expects('getOperatingCentres')->with()->andReturn($applicationCentres);
         $licenceCentres = $this->setupOperatingCentres();
-        $sut->shouldReceive('getLicence->getOperatingCentres')->with()->andReturn($licenceCentres);
+        $licence = m::mock();
+        $sut->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOperatingCentres')->with()->andReturn($licenceCentres);
 
         $this->assertFalse($sut->hasIncreaseInOperatingCentre());
     }
@@ -1183,7 +1191,9 @@ final class ApplicationEntityTest extends EntityTester
         $applicationCentres = [];
         $sut->expects('getOperatingCentres')->with()->andReturn($applicationCentres);
         $licenceCentres = $this->setupOperatingCentres();
-        $sut->shouldReceive('getLicence->getOperatingCentres')->with()->andReturn($licenceCentres);
+        $licence = m::mock();
+        $sut->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOperatingCentres')->with()->andReturn($licenceCentres);
 
         $this->assertFalse($sut->hasIncreaseInOperatingCentre());
     }
@@ -1192,7 +1202,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_PSV);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_PSV);
 
         $this->assertFalse($sut->canHaveInterimLicence());
     }
@@ -1201,7 +1213,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(false);
 
         $this->assertTrue($sut->canHaveInterimLicence());
@@ -1211,7 +1225,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(true);
 
         $sut->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()->once()->andReturn(true);
@@ -1223,7 +1239,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(true);
 
         $sut->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()->once()->andReturn(false);
@@ -1236,7 +1254,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(true);
 
         $sut->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()->once()->andReturn(false);
@@ -1250,7 +1270,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(true);
 
         $sut->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()->once()->andReturn(false);
@@ -1265,7 +1287,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(true);
 
         $sut->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()->once()->andReturn(false);
@@ -1281,7 +1305,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(true);
 
         $sut->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()->once()->andReturn(false);
@@ -1298,7 +1324,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $goodsOrPsv = m::mock();
+        $sut->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->with()->once()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(true);
 
         $sut->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()->once()->andReturn(false);
@@ -1341,8 +1369,14 @@ final class ApplicationEntityTest extends EntityTester
 
         $sut->shouldReceive('getIsVariation')->with()->once()->andReturn(true);
 
-        $sut->shouldReceive('getLicence->getLicenceType->getId')->with()->once()->andReturn($licenceType);
-        $sut->shouldReceive('getLicenceType->getId')->with()->once()->andReturn($applicationLicenceType);
+        $licence = m::mock();
+        $sut->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licenceTypeMock = m::mock();
+        $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
+        $licenceTypeMock->shouldReceive('getId')->with()->once()->andReturn($licenceType);
+        $licenceTypeMock2 = m::mock();
+        $sut->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock2);
+        $licenceTypeMock2->shouldReceive('getId')->with()->once()->andReturn($applicationLicenceType);
 
         $this->assertSame($expected, $sut->isLicenceUpgrade());
     }
@@ -1381,8 +1415,12 @@ final class ApplicationEntityTest extends EntityTester
         $sut = m::mock(Entity::class)->makePartial();
 
         $sut->expects('getIsVariation')->withNoArgs()->andReturn($isVariation);
-        $sut->shouldReceive('getGoodsOrPsv->getId')->andReturn($goodsOrPsv);
-        $sut->shouldReceive('getLicenceType->getId')->andReturn($licenceType);
+        $goodsOrPsvMock = m::mock();
+        $sut->shouldReceive('getGoodsOrPsv')->withNoArgs()->twice()->andReturn($goodsOrPsvMock);
+        $goodsOrPsvMock->expects('getId')->withNoArgs()->andReturn($goodsOrPsv);
+        $licenceTypeMock = m::mock();
+        $sut->shouldReceive('getLicenceType')->withNoArgs()->zeroOrMoreTimes()->andReturn($licenceTypeMock);
+        $licenceTypeMock->shouldReceive('getId')->withNoArgs()->andReturn($licenceType);
         $sut->shouldReceive('isRealUpgrade')->withNoArgs()->andReturn($isUpgrade);
 
         $this->assertEquals($expected, $sut->getCode());
@@ -1482,7 +1520,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
 
-        $sut->shouldReceive('getStatus->getId')->once()->andReturn($status);
+        $statusMock = m::mock();
+        $sut->expects('getStatus')->withNoArgs()->andReturn($statusMock);
+        $statusMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($status);
         $this->assertEquals($expected, $sut->canSubmit());
     }
 
@@ -1502,8 +1542,12 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
 
-        $sut->shouldReceive('getStatus->getId')->once()->andReturn($status);
-        $sut->shouldReceive('getLicence->getLicNo')->andReturn($licNo);
+        $statusMock = m::mock();
+        $sut->expects('getStatus')->withNoArgs()->andReturn($statusMock);
+        $statusMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($status);
+        $licence = m::mock();
+        $sut->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->andReturn($licNo);
         $this->assertEquals($expected, $sut->canCreateCase());
     }
 
@@ -1531,7 +1575,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
 
-        $sut->shouldReceive('getGoodsOrPsv->getId')->andReturn($goodsOrPsv);
+        $goodsOrPsvMock = m::mock();
+        $sut->shouldReceive('getGoodsOrPsv')->withNoArgs()->times(4)->andReturn($goodsOrPsvMock);
+        $goodsOrPsvMock->shouldReceive('getId')->withNoArgs()->twice()->andReturn($goodsOrPsv);
 
         $this->assertEquals($isGoods, $sut->isGoods());
         $this->assertEquals($isPsv, $sut->isPsv());
@@ -1626,7 +1672,9 @@ final class ApplicationEntityTest extends EntityTester
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicenceType->getId')
+        $licenceTypeMock = m::mock();
+        $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
+        $licenceTypeMock->expects('getId')->withNoArgs()
             ->andReturn(Licence::LICENCE_TYPE_RESTRICTED);
 
         /** @var Entity $application */
@@ -1646,7 +1694,9 @@ final class ApplicationEntityTest extends EntityTester
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicenceType->getId')
+        $licenceTypeMock = m::mock();
+        $licence->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceTypeMock);
+        $licenceTypeMock->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
 
         /** @var Entity $application */
@@ -1666,7 +1716,9 @@ final class ApplicationEntityTest extends EntityTester
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicenceType->getId')
+        $licenceTypeMock = m::mock();
+        $licence->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceTypeMock);
+        $licenceTypeMock->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL);
 
         /** @var Entity $application */
@@ -1812,7 +1864,9 @@ final class ApplicationEntityTest extends EntityTester
         /** @var Entity $application */
         $application = m::mock(Entity::class)->makePartial();
 
-        $application->shouldReceive('getLicenceVehicles->matching')
+        $licenceVehicles = m::mock();
+        $application->expects('getLicenceVehicles')->withNoArgs()->andReturn($licenceVehicles);
+        $licenceVehicles->expects('matching')
             ->andReturn('foo');
 
         $this->assertEquals('foo', $application->getActiveVehicles());
@@ -2981,7 +3035,9 @@ final class ApplicationEntityTest extends EntityTester
             ->shouldReceive('hasLgvAuthorisationIncreased')->withNoArgs()->once()->andReturn(false)
             ->shouldReceive('hasAuthTrailersIncrease')->withNoArgs()->once()->andReturn(false)
             ->getMock();
-        $sut->shouldReceive('getOperatingCentresAdded->count')->andReturn(0);
+        $operatingCentresAdded = m::mock();
+        $sut->expects('getOperatingCentresAdded')->withNoArgs()->andReturn($operatingCentresAdded);
+        $operatingCentresAdded->expects('count')->withNoArgs()->andReturn(0);
 
         $this->assertEquals(Entity::NOT_APPLICABLE, $sut->getOutOfOppositionDate());
     }
@@ -3391,7 +3447,9 @@ final class ApplicationEntityTest extends EntityTester
         $application->shouldReceive('getTotAuthHgvVehiclesZeroCoalesced')
             ->withNoArgs()
             ->andReturn($variationAuthorisation);
-        $application->shouldReceive('getLicence->getTotAuthHgvVehiclesZeroCoalesced')
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('getTotAuthHgvVehiclesZeroCoalesced')
             ->withNoArgs()
             ->andReturn($licenceAuthorisation);
 
@@ -3415,7 +3473,9 @@ final class ApplicationEntityTest extends EntityTester
         $application->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')
             ->withNoArgs()
             ->andReturn($variationAuthorisation);
-        $application->shouldReceive('getLicence->getTotAuthLgvVehiclesZeroCoalesced')
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')
             ->withNoArgs()
             ->andReturn($licenceAuthorisation);
 
@@ -3537,7 +3597,9 @@ final class ApplicationEntityTest extends EntityTester
         /** @var Entity $application */
         $application = m::mock(Entity::class)->makePartial();
 
-        $application->shouldReceive('getActiveLicenceVehicles->count')
+        $activeLicenceVehicles = m::mock();
+        $application->expects('getActiveLicenceVehicles')->withNoArgs()->andReturn($activeLicenceVehicles);
+        $activeLicenceVehicles->expects('count')->withNoArgs()
             ->andReturn(10);
 
         $this->assertEquals(10, $application->getActiveLicenceVehiclesCount());
@@ -3663,8 +3725,9 @@ final class ApplicationEntityTest extends EntityTester
             ->once()
             ->andReturn([$licence1, $licence2])
             ->getMock();
-        $licence1
-            ->shouldReceive('getOrganisation->getActiveLicences')
+        $organisation = m::mock();
+        $licence1->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisation);
+        $organisation->shouldReceive('getActiveLicences')->withNoArgs()
             ->once()
             ->andReturn($organisationLicences);
 
@@ -3679,7 +3742,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         /** @var Entities\Licence\Licence $licence */
         $licence = m::mock(Entities\Licence\Licence::class);
-        $licence->shouldReceive('getOrganisation->getActiveLicences')->once()->andReturn([]);
+        $organisation = m::mock();
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisation);
+        $organisation->shouldReceive('getActiveLicences')->withNoArgs()->once()->andReturn([]);
 
         /** @var Entity $application */
         $application = $this->instantiate(Entity::class);
@@ -3702,7 +3767,11 @@ final class ApplicationEntityTest extends EntityTester
         $activeLicences = m::mock(ArrayCollection::class);
 
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getLicence->getOrganisation->getActiveLicences')
+        $licence = m::mock();
+        $sut->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getActiveLicences')
             ->withNoArgs()
             ->andReturn($activeLicences);
 
@@ -3915,7 +3984,9 @@ final class ApplicationEntityTest extends EntityTester
         $application = m::mock(Entity::class)->makePartial();
         $application->expects('isGoods')->withNoArgs()->andReturn(false);
         $application->expects('isRestricted')->withNoArgs()->andReturn(true);
-        $application->shouldReceive('getLicence->isRestricted')->andReturn(false);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('isRestricted')->withNoArgs()->andReturn(false);
 
         $this->assertTrue($application->isPsvDowngrade());
     }
@@ -4010,7 +4081,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
 
-        $sut->shouldReceive('getStatus->getId')->once()->andReturn($status);
+        $statusMock = m::mock();
+        $sut->shouldReceive('getStatus')->withNoArgs()->twice()->andReturn($statusMock);
+        $statusMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($status);
         $this->assertEquals($expected, $sut->isUnderConsideration());
     }
 
@@ -4088,19 +4161,29 @@ final class ApplicationEntityTest extends EntityTester
         /** @var Entities\Task\Task $mockTaskNoCat */
         $mockTaskNoCat = m::mock(Entities\Task\Task::class)->makePartial();
         $mockTaskNoCat->setIsClosed('N');
-        $mockTaskNoCat->shouldReceive('getCategory->getId')->once()->andReturn('INVALID_CAT');
+        $category = m::mock();
+        $mockTaskNoCat->expects('getCategory')->withNoArgs()->andReturn($category);
+        $category->shouldReceive('getId')->withNoArgs()->once()->andReturn('INVALID_CAT');
 
         /** @var Entities\Task\Task $mockTaskNoSubCat */
         $mockTaskNoSubCat = m::mock(Entities\Task\Task::class)->makePartial();
         $mockTaskNoSubCat->setIsClosed('N');
-        $mockTaskNoSubCat->shouldReceive('getCategory->getId')->once()->andReturn($catId);
-        $mockTaskNoSubCat->shouldReceive('getSubCategory->getId')->once()->andReturn('INVALID_SUB_CAT');
+        $categoryMock = m::mock();
+        $mockTaskNoSubCat->expects('getCategory')->withNoArgs()->andReturn($categoryMock);
+        $categoryMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($catId);
+        $subCategory = m::mock();
+        $mockTaskNoSubCat->expects('getSubCategory')->withNoArgs()->andReturn($subCategory);
+        $subCategory->shouldReceive('getId')->withNoArgs()->once()->andReturn('INVALID_SUB_CAT');
 
         /** @var Entities\Task\Task $mockTask */
         $mockTask = m::mock(Entities\Task\Task::class)->makePartial();
         $mockTask->setIsClosed('N');
-        $mockTask->shouldReceive('getCategory->getId')->once()->andReturn($catId);
-        $mockTask->shouldReceive('getSubCategory->getId')->once()->andReturn($subCatId);
+        $categoryMock2 = m::mock();
+        $mockTask->expects('getCategory')->withNoArgs()->andReturn($categoryMock2);
+        $categoryMock2->shouldReceive('getId')->withNoArgs()->once()->andReturn($catId);
+        $subCategoryMock = m::mock();
+        $mockTask->expects('getSubCategory')->withNoArgs()->andReturn($subCategoryMock);
+        $subCategoryMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($subCatId);
 
         $mockTasks = new ArrayCollection([$mockTaskNoCat, $mockTaskNoSubCat, $mockTask]);
 
@@ -4119,13 +4202,15 @@ final class ApplicationEntityTest extends EntityTester
 
         $closedTask = m::mock(Entities\Task\Task::class)->makePartial();
         $closedTask->setIsClosed('Y');
-        $closedTask->shouldReceive('getCategory->getId')->andReturn($catId);
-        $closedTask->shouldReceive('getSubCategory->getId')->andReturn($subCatId);
 
         $openTask = m::mock(Entities\Task\Task::class)->makePartial();
         $openTask->setIsClosed('N');
-        $openTask->shouldReceive('getCategory->getId')->once()->andReturn($catId);
-        $openTask->shouldReceive('getSubCategory->getId')->once()->andReturn($subCatId);
+        $category = m::mock();
+        $openTask->expects('getCategory')->withNoArgs()->andReturn($category);
+        $category->shouldReceive('getId')->withNoArgs()->once()->andReturn($catId);
+        $subCategory = m::mock();
+        $openTask->expects('getSubCategory')->withNoArgs()->andReturn($subCategory);
+        $subCategory->shouldReceive('getId')->withNoArgs()->once()->andReturn($subCatId);
 
         $sut = m::mock(Entity::class)->makePartial()
             ->shouldReceive('getTasks')->withNoArgs()->once()->andReturn(new ArrayCollection([$closedTask, $openTask]))
@@ -4468,7 +4553,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         /** @var Entity $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getFees->matching')->once()->andReturn([]);
+        $fees = m::mock();
+        $sut->expects('getFees')->withNoArgs()->andReturn($fees);
+        $fees->shouldReceive('matching')->once()->andReturn([]);
 
         $this->assertNotInstanceOf(\Dvsa\Olcs\Api\Entity\Fee\Fee::class, $sut->getLatestOutstandingInterimFee());
     }
@@ -4880,7 +4967,9 @@ final class ApplicationEntityTest extends EntityTester
     {
         /** @var Entity $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getLicence->getOrganisation')->once()->andReturn('EXPECTED');
+        $licence = m::mock();
+        $sut->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn('EXPECTED');
 
         $this->assertEquals('EXPECTED', $sut->getRelatedOrganisation());
     }

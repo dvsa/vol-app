@@ -32,9 +32,13 @@ Test the previous hearing date filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getPi->getId')->once()->andReturn($pi);
-        $publication->shouldReceive('getPublication->getPubType')->once()->andReturn($pubType);
-        $publication->shouldReceive('getPublication->getPublicationNo')->once()->andReturn($currentPublicationNo);
+        $piMock = m::mock();
+        $publication->expects('getPi')->withNoArgs()->andReturn($piMock);
+        $piMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($pi);
+        $publicationMock = m::mock();
+        $publication->shouldReceive('getPublication')->withNoArgs()->twice()->andReturn($publicationMock);
+        $publicationMock->shouldReceive('getPubType')->withNoArgs()->once()->andReturn($pubType);
+        $publicationMock->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($currentPublicationNo);
         $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
 
         $previousPublicationResult = m::mock()

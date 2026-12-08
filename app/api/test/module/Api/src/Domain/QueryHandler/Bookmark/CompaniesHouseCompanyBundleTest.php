@@ -29,7 +29,9 @@ final class CompaniesHouseCompanyBundleTest extends QueryHandlerTestCase
         $licenceEntity = m::mock(LicenceEntity::class);
         $companiesHouseCompanyEntity = m::mock(CompaniesHouseCompanyEntity::class);
 
-        $licenceEntity->shouldReceive('getOrganisation->getCompanyOrLlpNo')->andReturn(12345678);
+        $organisation = m::mock();
+        $licenceEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getCompanyOrLlpNo')->withNoArgs()->andReturn(12345678);
 
         $this->repoMap['CompaniesHouseCompany']->shouldReceive('getLatestByCompanyNumber')->with(12345678)->once()
             ->andReturn($companiesHouseCompanyEntity);

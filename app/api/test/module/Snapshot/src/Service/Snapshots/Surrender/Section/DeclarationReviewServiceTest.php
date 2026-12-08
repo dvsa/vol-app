@@ -38,7 +38,9 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     {
         $mockEntity = m::mock(Surrender::class);
 
-        $mockEntity->shouldReceive('getLicence->getLicNo')->andReturn(7)->once();
+        $licence = m::mock();
+        $mockEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->andReturn(7)->once();
 
         $this->mockTranslator->expects('translate')->with('markup-licence-surrender-declaration')
             ->andReturnUsing(

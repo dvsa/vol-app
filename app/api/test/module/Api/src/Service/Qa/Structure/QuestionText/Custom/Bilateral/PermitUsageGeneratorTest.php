@@ -54,13 +54,22 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
             1 => m::mock(RefData::class),
         ];
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitUsageList')
+        $irhpPermitWindow = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()
             ->andReturn($journeys);
 
-        $this->questionText->shouldReceive('getQuestion->getTranslateableText->setKey')
+        $question = m::mock();
+        $this->questionText->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $translateableText = m::mock();
+        $question->expects('getTranslateableText')->withNoArgs()->andReturn($translateableText);
+        $translateableText->shouldReceive('setKey')
             ->with('qanda.bilaterals.permit-usage.question.single-option')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->questionText,
@@ -75,7 +84,11 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
             2 => m::mock(RefData::class),
         ];
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitUsageList')
+        $irhpPermitWindow = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()
             ->andReturn($journeys);
 

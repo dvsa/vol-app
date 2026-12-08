@@ -28,9 +28,17 @@ final class TransportManagersTest extends MockeryTestCase
     public function testTransportManagers(): void
     {
         $tm1 = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-        $tm1->shouldReceive('getHomeCd->getPerson->getFullName')->with()->once()->andReturn('Dave Jones');
+        $homeCd = m::mock();
+        $tm1->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $person = m::mock();
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->shouldReceive('getFullName')->with()->once()->andReturn('Dave Jones');
         $tm2 = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-        $tm2->shouldReceive('getHomeCd->getPerson->getFullName')->with()->once()->andReturn('Shirley Basey');
+        $homeCdMock = m::mock();
+        $tm2->expects('getHomeCd')->withNoArgs()->andReturn($homeCdMock);
+        $personMock = m::mock();
+        $homeCdMock->expects('getPerson')->withNoArgs()->andReturn($personMock);
+        $personMock->shouldReceive('getFullName')->with()->once()->andReturn('Shirley Basey');
 
         $this->assertSame('Transport Manager(s): Dave Jones, Shirley Basey', Formatter::format([$tm1, $tm2]));
     }

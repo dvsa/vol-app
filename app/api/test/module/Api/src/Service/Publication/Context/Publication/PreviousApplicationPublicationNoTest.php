@@ -33,15 +33,22 @@ final class PreviousApplicationPublicationNoTest extends MockeryTestCase
         $expectedOutput = new \ArrayObject($output);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getPublication->getPubType')->once()->andReturn($pubType);
-        $publication->shouldReceive('getPublication->getPublicationNo')->once()->andReturn($currentPublicationNo);
+        $publicationMock = m::mock();
+        $publication->shouldReceive('getPublication')->withNoArgs()->twice()->andReturn($publicationMock);
+        $publicationMock->shouldReceive('getPubType')->withNoArgs()->once()->andReturn($pubType);
+        $publicationMock->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($currentPublicationNo);
         $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
-        $publication->shouldReceive('getApplication->getStatus->getId')->andReturn($appStatus);
-        $publication->shouldReceive('getApplication->getId')->once()->andReturn($appId);
+        $application = m::mock();
+        $publication->shouldReceive('getApplication')->withNoArgs()->twice()->andReturn($application);
+        $status = m::mock();
+        $application->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')->withNoArgs()->andReturn($appStatus);
+        $application->shouldReceive('getId')->withNoArgs()->once()->andReturn($appId);
 
         $previousPublicationResult = m::mock(PublicationLink::class);
-        $previousPublicationResult
-            ->shouldReceive('getPublication->getPublicationNo')
+        $publicationMock2 = m::mock();
+        $previousPublicationResult->expects('getPublication')->withNoArgs()->andReturn($publicationMock2);
+        $publicationMock2->shouldReceive('getPublicationNo')->withNoArgs()
             ->once()
             ->andReturn($previousPublicationNo);
 
@@ -70,15 +77,24 @@ final class PreviousApplicationPublicationNoTest extends MockeryTestCase
         $expectedOutput = new \ArrayObject($output);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getPublication->getPubType')->once()->andReturn($pubType);
-        $publication->shouldReceive('getPublication->getPublicationNo')->once()->andReturn($currentPublicationNo);
+        $publicationMock = m::mock();
+        $publication->shouldReceive('getPublication')->withNoArgs()->twice()->andReturn($publicationMock);
+        $publicationMock->shouldReceive('getPubType')->withNoArgs()->once()->andReturn($pubType);
+        $publicationMock->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($currentPublicationNo);
         $publication->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($trafficArea);
-        $publication->shouldReceive('getApplication->getStatus->getId')->andReturn($appStatus);
-        $publication->shouldReceive('getLicence->getId')->once()->andReturn($licId);
+        $application = m::mock();
+        $publication->expects('getApplication')->withNoArgs()->andReturn($application);
+        $status = m::mock();
+        $application->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')->withNoArgs()->andReturn($appStatus);
+        $licence = m::mock();
+        $publication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn($licId);
 
         $previousPublicationResult = m::mock(PublicationLink::class);
-        $previousPublicationResult
-            ->shouldReceive('getPublication->getPublicationNo')
+        $publicationMock2 = m::mock();
+        $previousPublicationResult->expects('getPublication')->withNoArgs()->andReturn($publicationMock2);
+        $publicationMock2->shouldReceive('getPublicationNo')->withNoArgs()
             ->once()
             ->andReturn($previousPublicationNo);
 

@@ -1600,8 +1600,6 @@ final class IrhpPermitStockEntityTest extends EntityTester
         $irhpPermitRange->setSsReserve($ssReserve);
         $irhpPermitRange->setLostReplacement($lostReplacement);
         $irhpPermitRange->setFromNo($fromNo);
-        $irhpPermitRange->shouldReceive('getEmissionsCategory->getId')
-            ->andReturn($emissionsCategoryId);
         $irhpPermitRange->setJourney($journey);
 
         return $irhpPermitRange;

@@ -39,7 +39,9 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
         $moroccoPermitsRequired = 17;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($this->irhpPermitStock);
 
@@ -80,7 +82,9 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
     public function testGenerateNonMatchingIrhpPermitApplication(): void
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn(m::mock(IrhpPermitStock::class));
 

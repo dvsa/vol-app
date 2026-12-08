@@ -64,7 +64,9 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
         $this->user->setId(self::USER_ID);
         $this->user->shouldReceive('isAnonymous')->andReturn(false)->byDefault();
         $auth = m::mock(AuthorizationService::class);
-        $auth->shouldReceive('getIdentity->getUser')->andReturn($this->user);
+        $identity = m::mock();
+        $auth->shouldReceive('getIdentity')->withNoArgs()->zeroOrMoreTimes()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->user);
         $this->mockedSmServices[AuthorizationService::class] = $auth;
 
         $this->refData = [NotifyMessage::CHANNEL_SMS, NotifyMessage::STATUS_QUEUED];

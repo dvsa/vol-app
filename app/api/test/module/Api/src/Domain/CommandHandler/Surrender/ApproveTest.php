@@ -83,9 +83,12 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Licence']->expects('fetchById')->with(45)->andReturn($licenceEntity);
 
-        $licenceEntity->shouldReceive('getCreatedBy->getId')->andReturn(5);
-        $licenceEntity->shouldReceive('getGoodsOrPsv->getId')->andReturn($data['goodsOrPsv']);
-        $licenceEntity->shouldReceive('getLicenceType->getId')->andReturn($data['licType']);
+        $goodsOrPsv = m::mock();
+        $licenceEntity->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($data['goodsOrPsv']);
+        $licenceType = m::mock();
+        $licenceEntity->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->expects('getId')->withNoArgs()->andReturn($data['licType']);
         $licenceEntity->expects('isNi')->withNoArgs()->andReturn($data['isNi']);
 
         $surrenderEntity = m::mock(Surrender::class);
@@ -259,9 +262,12 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
         $surrenderEntity->expects('getEcmsChecked')->withNoArgs()->andReturn(true);
         $surrenderEntity->expects('getSignatureChecked')->withNoArgs()->andReturn(true);
 
-        $licenceEntity->shouldReceive('getCreatedBy->getId')->andReturn(5);
-        $licenceEntity->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_PSV);
-        $licenceEntity->shouldReceive('getLicenceType->getId')->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
+        $goodsOrPsv = m::mock();
+        $licenceEntity->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_CATEGORY_PSV);
+        $licenceType = m::mock();
+        $licenceEntity->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
         $licenceEntity->expects('isNi')->withNoArgs()->andReturn(true);
 
         $this->expectException(ForbiddenException::class);
@@ -332,9 +338,12 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
         $surrenderEntity->expects('getEcmsChecked')->withNoArgs()->andReturn($data['ecmsChecked']);
         $surrenderEntity->shouldReceive('getSignatureChecked')->withNoArgs()->andReturn($data['signatureChecked']);
 
-        $licenceEntity->shouldReceive('getCreatedBy->getId')->andReturn(5);
-        $licenceEntity->shouldReceive('getGoodsOrPsv->getId')->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
-        $licenceEntity->shouldReceive('getLicenceType->getId')->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
+        $goodsOrPsv = m::mock();
+        $licenceEntity->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->withNoArgs()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
+        $licenceType = m::mock();
+        $licenceEntity->shouldReceive('getLicenceType')->withNoArgs()->zeroOrMoreTimes()->andReturn($licenceType);
+        $licenceType->shouldReceive('getId')->withNoArgs()->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
         $licenceEntity->shouldReceive('isNi')->withNoArgs()->andReturn(true);
 
         if ($expected['throwException'] === true) {

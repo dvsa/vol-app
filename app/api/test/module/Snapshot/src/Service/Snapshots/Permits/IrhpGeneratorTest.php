@@ -84,7 +84,9 @@ final class IrhpGeneratorTest extends MockeryTestCase
         $html = '<html>';
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->shouldReceive('getName->getDescription')->once()->andReturn($permitTypeDescription);
+        $name = m::mock();
+        $irhpPermitType->expects('getName')->withNoArgs()->andReturn($name);
+        $name->shouldReceive('getDescription')->withNoArgs()->once()->andReturn($permitTypeDescription);
         $irhpPermitType->shouldReceive('getId')->once()->withNoArgs()->andReturn($permitTypeId);
         $irhpPermitType->shouldReceive('isCertificateOfRoadworthiness')
             ->once()
@@ -95,8 +97,11 @@ final class IrhpGeneratorTest extends MockeryTestCase
 
         $irhpApplication->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($irhpPermitType);
 
-        $irhpApplication
-            ->shouldReceive('getLicence->getOrganisation->getName')
+        $licence = m::mock();
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('getName')
             ->once()
             ->withNoArgs()
             ->andReturn($operatorName);

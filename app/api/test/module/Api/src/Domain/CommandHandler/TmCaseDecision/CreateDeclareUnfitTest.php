@@ -49,8 +49,12 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
             )
             ->getMock();
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();

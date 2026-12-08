@@ -64,7 +64,9 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $application->expects('getNiFlag')
             ->withNoArgs()
             ->andReturn($niFlag);
-        $application->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsv = m::mock();
+        $application->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')
             ->withNoArgs()
             ->andReturn($goodsOrPsvId);
 

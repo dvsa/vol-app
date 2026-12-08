@@ -84,8 +84,14 @@ final class GenerateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth->setIrfoPsvAuthNumbers([]);
         $irfoPsvAuth->shouldReceive('update')->once()->andReturnNull();
         $irfoPsvAuth->shouldReceive('generate')->once()->with(['FEE'])->shouldReceive('getId')->andReturn($id);
-        $irfoPsvAuth->shouldReceive('getIrfoPsvAuthType->getIrfoFeeType->getId')->andReturn($irfoFeeTypeId);
-        $irfoPsvAuth->shouldReceive('getOrganisation->getId')->andReturn($orgId);
+        $irfoPsvAuthType = m::mock();
+        $irfoPsvAuth->shouldReceive('getIrfoPsvAuthType')->withNoArgs()->atLeast()->once()->andReturn($irfoPsvAuthType);
+        $irfoFeeType = m::mock();
+        $irfoPsvAuthType->shouldReceive('getIrfoFeeType')->withNoArgs()->atLeast()->once()->andReturn($irfoFeeType);
+        $irfoFeeType->shouldReceive('getId')->withNoArgs()->andReturn($irfoFeeTypeId);
+        $organisation = m::mock();
+        $irfoPsvAuth->shouldReceive('getOrganisation')->withNoArgs()->zeroOrMoreTimes()->andReturn($organisation);
+        $organisation->shouldReceive('getId')->withNoArgs()->andReturn($orgId);
 
         $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 2)

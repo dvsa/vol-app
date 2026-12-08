@@ -66,9 +66,12 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('get->setValue')
+        $get = m::mock();
+        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $get->shouldReceive('setValue')
             ->once()
-            ->with('foo');
+            ->with('foo')
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 
@@ -93,9 +96,12 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('get->setValue')
+        $get = m::mock();
+        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $get->shouldReceive('setValue')
             ->once()
-            ->with('foo');
+            ->with('foo')
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 

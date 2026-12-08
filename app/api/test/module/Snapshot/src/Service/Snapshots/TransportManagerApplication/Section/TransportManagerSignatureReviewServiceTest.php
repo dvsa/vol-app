@@ -71,7 +71,15 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         $tma->shouldReceive('getOpDigitalSignature')->withNoArgs()->twice()->andReturn($opDigitalSignature);
         $tma->shouldReceive('getIsOwner')->withNoArgs()->once()->andReturn('N');
 
-        $tma->shouldReceive('getApplication->getLicence->getOrganisation->getType->getId')->with()->once()
+        $application = m::mock();
+        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $type = m::mock();
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->shouldReceive('getId')->with()->once()
             ->andReturn($data['organisationType']);
 
         $expectedMarkup = $expected['label'] . 'translated_ADDRESS';
@@ -201,7 +209,15 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         $tma->shouldReceive('getOpDigitalSignature')->withNoArgs()->twice()->andReturn($opSignature);
         $tma->shouldReceive('getIsOwner')->withNoArgs()->once()->andReturn($isOwner);
         $tma->shouldReceive('getTmDigitalSignature')->withNoArgs()->twice()->andReturn($tmSignature);
-        $tma->shouldReceive('getApplication->getLicence->getOrganisation->getType->getId')->with()->once()
+        $application = m::mock();
+        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $type = m::mock();
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->shouldReceive('getId')->with()->once()
             ->andReturn(Organisation::ORG_TYPE_SOLE_TRADER);
 
         $this->assertEquals(['markup' => $expectedMarkup], $this->sut->getConfig($tma));

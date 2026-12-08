@@ -25,7 +25,11 @@ final class EmissionsCategoriesGrantabilityCheckerTest extends MockeryTestCase
         $irhpPermitStockId = 57;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getId')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId);
         $irhpPermitApplication->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($requiredEuro5);

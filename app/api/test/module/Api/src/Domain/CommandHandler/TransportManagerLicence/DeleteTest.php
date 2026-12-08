@@ -50,21 +50,29 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         ]);
 
         $licenceEntity1 = m::mock(LicenceEntity::class);
-        $licenceEntity1->shouldReceive('getTmLicences->count')->once()->withNoArgs()->andReturn(2);
+        $tmLicences = m::mock();
+        $licenceEntity1->expects('getTmLicences')->withNoArgs()->andReturn($tmLicences);
+        $tmLicences->shouldReceive('count')->once()->withNoArgs()->andReturn(2);
         $licenceEntity1->shouldReceive('getId')->once()->withNoArgs()->andReturn($licenceId1);
 
         $licenceEntity2 = m::mock(LicenceEntity::class);
-        $licenceEntity2->shouldReceive('getTmLicences->count')->once()->withNoArgs()->andReturn(1);
+        $tmLicencesMock = m::mock();
+        $licenceEntity2->expects('getTmLicences')->withNoArgs()->andReturn($tmLicencesMock);
+        $tmLicencesMock->shouldReceive('count')->once()->withNoArgs()->andReturn(1);
 
         $licenceEntity2->shouldReceive('setOptOutTmLetter')->once()->with($optOutTmLetterValue)->andReturnNull();
 
         $tmlEntity1 = m::mock(TmlEntity::class);
         $tmlEntity1->shouldReceive('getLicence')->once()->withNoArgs()->andReturn($licenceEntity1);
-        $tmlEntity1->shouldReceive('getTransportManager->getId')->once()->withNoArgs()->andReturn($tmId1);
+        $transportManager = m::mock();
+        $tmlEntity1->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $transportManager->shouldReceive('getId')->once()->withNoArgs()->andReturn($tmId1);
 
         $tmlEntity2 = m::mock(TmlEntity::class);
         $tmlEntity2->shouldReceive('getLicence')->once()->withNoArgs()->andReturn($licenceEntity2);
-        $tmlEntity2->shouldReceive('getTransportManager->getId')->once()->withNoArgs()->andReturn($tmId2);
+        $transportManagerMock = m::mock();
+        $tmlEntity2->expects('getTransportManager')->withNoArgs()->andReturn($transportManagerMock);
+        $transportManagerMock->shouldReceive('getId')->once()->withNoArgs()->andReturn($tmId2);
 
         $this->repoMap['TransportManagerLicence']
             ->shouldReceive('fetchById')

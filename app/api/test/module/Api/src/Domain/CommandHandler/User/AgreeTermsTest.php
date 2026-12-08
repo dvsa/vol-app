@@ -37,7 +37,12 @@ final class AgreeTermsTest extends AbstractCommandHandlerTestCase
         $loggedInUser = m::mock(UserEntity::class);
         $loggedInUser->expects('getId')->withNoArgs()->andReturn($userId);
 
-        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($loggedInUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('removeCustomItems')

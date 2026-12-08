@@ -36,7 +36,11 @@ final class MultilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
         $irhpPermitApplication1ValidityYear = 2019;
         $irhpPermitApplication1PermitsRequired = 8;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getValidityYear')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getValidityYear')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication1ValidityYear);
         $irhpPermitApplication1->expects('countPermitsRequired')
@@ -46,7 +50,11 @@ final class MultilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
         $irhpPermitApplication2ValidityYear = 2020;
         $irhpPermitApplication2PermitsRequired = 4;
         $irhpPermitApplication2 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getValidityYear')
+        $irhpPermitWindowMock = m::mock();
+        $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $irhpPermitStockMock->expects('getValidityYear')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication2ValidityYear);
         $irhpPermitApplication2->expects('countPermitsRequired')

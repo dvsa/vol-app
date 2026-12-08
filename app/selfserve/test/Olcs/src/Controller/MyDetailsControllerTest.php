@@ -257,7 +257,9 @@ final class MyDetailsControllerTest extends TestCase
             ->with('generic.updated.success')
             ->andReturnNull();
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('your-account', ['action' => 'edit'], [], false)
             ->once()
             ->andReturn('REDIRECT');
@@ -416,7 +418,9 @@ final class MyDetailsControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(true);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('your-account', ['action' => 'edit'], [], false)
             ->once()
             ->andReturn('REDIRECT');

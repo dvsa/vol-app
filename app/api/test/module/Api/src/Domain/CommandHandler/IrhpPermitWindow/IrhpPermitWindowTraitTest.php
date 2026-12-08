@@ -26,7 +26,9 @@ final class IrhpPermitWindowTraitTest extends AbstractCommandHandlerTestCase
     public function testValidateStockRangesNonBilateral(): void
     {
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getIrhpPermitType->isBilateral')
+        $irhpPermitType = m::mock();
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isBilateral')
             ->withNoArgs()
             ->andReturnFalse();
 
@@ -54,7 +56,9 @@ final class IrhpPermitWindowTraitTest extends AbstractCommandHandlerTestCase
             ->andReturn($isBilateralStandardAndCabotage);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getIrhpPermitType->isBilateral')
+        $irhpPermitType = m::mock();
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isBilateral')
             ->withNoArgs()
             ->andReturnTrue();
         $irhpPermitStock->expects('getApplicationPathGroup')

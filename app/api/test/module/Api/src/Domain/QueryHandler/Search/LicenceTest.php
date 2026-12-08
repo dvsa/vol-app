@@ -223,7 +223,6 @@ final class LicenceTest extends QueryHandlerTestCase
         $this->mockRepo('Licence', LicenceRepo::class);
 
         $authorizationService = m::mock(AuthorizationService::class);
-        $authorizationService->shouldReceive('getIdentity->getUser->isAnonymous')->withNoArgs()->andReturn(true);
 
         $this->mockedSmServices = [
             AuthorizationService::class => $authorizationService,

@@ -173,7 +173,12 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $this->irhpApplication->expects('canSelectCandidatePermits')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getSuccessfulIrhpCandidatePermits')
+        $firstIrhpPermitApplication = m::mock();
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getSuccessfulIrhpCandidatePermits')
             ->withNoArgs()
             ->andReturn($candidatePermits);
         $this->irhpApplication->expects('getOutstandingFees')
@@ -182,7 +187,9 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $this->irhpApplication->expects('getIssueFeeProductReference')
             ->withNoArgs()
             ->andReturn($issueFeeProductReference);
-        $this->irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $this->irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 
@@ -242,7 +249,12 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $this->irhpApplication->expects('canSelectCandidatePermits')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getSuccessfulIrhpCandidatePermits')
+        $firstIrhpPermitApplication = m::mock();
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getSuccessfulIrhpCandidatePermits')
             ->withNoArgs()
             ->andReturn($candidatePermits);
 

@@ -209,7 +209,9 @@ final class GoodsDiscTest extends RepositoryTestCase
     {
         $application = m::mock(Application::class);
         $application->shouldReceive('getId')->withNoArgs()->twice()->andReturn(1102);
-        $application->shouldReceive('getLicence->getId')->andReturn(321);
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->twice()->andReturn(321);
 
         $this->expectQueryWithData('Discs\CeaseGoodsDiscsForApplication', ['application' => 1102, 'licence' => 321]);
         $this->expectQueryWithData(

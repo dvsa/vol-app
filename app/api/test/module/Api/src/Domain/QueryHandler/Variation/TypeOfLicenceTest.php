@@ -45,10 +45,14 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(true);
 
-        $licence->shouldReceive('getLicenceType->getId')
+        $licenceType = m::mock();
+        $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->expects('getId')
             ->withNoArgs()
             ->andReturn('curLicType');
-        $licence->shouldReceive('getVehicleType->getId')
+        $vehicleType = m::mock();
+        $licence->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
+        $vehicleType->expects('getId')
             ->withNoArgs()
             ->andReturn('curVehType');
 

@@ -188,13 +188,17 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('getOperatingCentres->count')->andReturn(1);
+        $operatingCentres = m::mock();
+        $application->expects('getOperatingCentres')->withNoArgs()->andReturn($operatingCentres);
+        $operatingCentres->expects('count')->withNoArgs()->andReturn(1);
         $application->setLicence($licence);
         $application->setNiFlag('N');
 
         /** @var OperatingCentre $operatingCentre */
         $operatingCentre = m::mock(OperatingCentre::class)->makePartial();
-        $operatingCentre->shouldReceive('getAddress->getPostcode')
+        $address = m::mock();
+        $operatingCentre->expects('getAddress')->withNoArgs()->andReturn($address);
+        $address->expects('getPostcode')->withNoArgs()
             ->andReturn('AB1 1BA');
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -321,11 +325,15 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
         $application->setNiFlag('N');
-        $application->shouldReceive('getOperatingCentres->count')->andReturn(1)->once();
+        $operatingCentres = m::mock();
+        $application->expects('getOperatingCentres')->withNoArgs()->andReturn($operatingCentres);
+        $operatingCentres->shouldReceive('count')->withNoArgs()->andReturn(1)->once();
 
         /** @var OperatingCentre $operatingCentre */
         $operatingCentre = m::mock(OperatingCentre::class)->makePartial();
-        $operatingCentre->shouldReceive('getAddress->getPostcode')
+        $address = m::mock();
+        $operatingCentre->expects('getAddress')->withNoArgs()->andReturn($address);
+        $address->expects('getPostcode')->withNoArgs()
             ->andReturn('SW1A 1AA');
 
         $this->repoMap['OperatingCentre']->expects('fetchById')
@@ -364,11 +372,15 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
         $application->setNiFlag('N');
-        $application->shouldReceive('getOperatingCentres->count')->andReturn(1)->once();
+        $operatingCentres = m::mock();
+        $application->expects('getOperatingCentres')->withNoArgs()->andReturn($operatingCentres);
+        $operatingCentres->shouldReceive('count')->withNoArgs()->andReturn(1)->once();
 
         /** @var OperatingCentre $operatingCentre */
         $operatingCentre = m::mock(OperatingCentre::class)->makePartial();
-        $operatingCentre->shouldReceive('getAddress->getPostcode')
+        $address = m::mock();
+        $operatingCentre->expects('getAddress')->withNoArgs()->andReturn($address);
+        $address->expects('getPostcode')->withNoArgs()
             ->andReturn('SW1A 1AA');
 
         $this->repoMap['OperatingCentre']->expects('fetchById')

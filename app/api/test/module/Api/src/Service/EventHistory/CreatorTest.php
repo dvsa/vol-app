@@ -38,7 +38,9 @@ final class CreatorTest extends MockeryTestCase
         $user = m::mock(UserEntity::class);
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $authService->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')
             ->withNoArgs()
             ->andReturn($user);
 

@@ -48,7 +48,12 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->withNoArgs()->andReturn($userId);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('hasCustomItem')
@@ -90,7 +95,12 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser->expects('getTeam')->never();
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->withNoArgs()->andReturn($canDeleteAdmin);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('hasCustomItem')
@@ -181,7 +191,12 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam);
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->never();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('hasCustomItem')
@@ -251,7 +266,12 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser->expects('getTeam')->never();
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->never();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('hasCustomItem')
@@ -287,7 +307,12 @@ final class MyAccountTest extends QueryHandlerTestCase
     {
         $this->expectException(NotFoundException::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn(null);
 
         $query = Qry::create([]);

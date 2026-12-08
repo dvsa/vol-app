@@ -105,8 +105,12 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->expectedSideEffect(
@@ -180,8 +184,12 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->expectedSideEffect(
@@ -256,8 +264,12 @@ final class UploadTest extends AbstractCommandHandlerTestCase
         $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->expectedSideEffect(

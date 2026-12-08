@@ -43,7 +43,9 @@ final class DeleteTaxiPhvTest extends AbstractCommandHandlerTestCase
 
         $mockLicence = m::mock(\Dvsa\Olcs\Api\Entity\Licence\Licence::class)->makePartial();
         $mockLicence->setTrafficArea('FOO');
-        $mockLicence->shouldReceive('getPrivateHireLicences->isEmpty')->andReturn(true);
+        $privateHireLicences = m::mock();
+        $mockLicence->expects('getPrivateHireLicences')->withNoArgs()->andReturn($privateHireLicences);
+        $privateHireLicences->expects('isEmpty')->withNoArgs()->andReturn(true);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class)->makePartial();
         $mockApplication->setId(323);

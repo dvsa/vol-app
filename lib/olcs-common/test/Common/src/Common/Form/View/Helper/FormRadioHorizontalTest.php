@@ -28,7 +28,9 @@ final class FormRadioHorizontalTest extends TestCase
         $returnValue = 'string';
         $mockElement = m::mock(ElementInterface::class);
         $mockView = m::mock(RendererInterface::class);
-        $mockView->shouldReceive('vars->getArrayCopy')->with()->andReturn(['VAR' => 'FOO']);
+        $vars = m::mock();
+        $mockView->expects('vars')->withNoArgs()->andReturn($vars);
+        $vars->expects('getArrayCopy')->with()->andReturn(['VAR' => 'FOO']);
         $mockView->expects('render')
             ->with('partials/form/radio-horizontal', ['VAR' => 'FOO', 'element' => $mockElement])
             ->andReturn($returnValue);

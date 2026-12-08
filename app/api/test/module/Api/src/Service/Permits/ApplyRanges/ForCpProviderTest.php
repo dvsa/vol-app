@@ -100,8 +100,16 @@ final class ForCpProviderTest extends MockeryTestCase
             'permitsRemaining' => 20
         ];
 
+        $irhpPermitApplication = m::mock();
         $this->irhpCandidatePermit
-            ->shouldReceive('getIrhpPermitApplication->getIrhpApplication->getCountrys->getValues')
+            ->expects('getIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($irhpPermitApplication);
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $countrys = m::mock();
+        $irhpApplication->expects('getCountrys')->withNoArgs()->andReturn($countrys);
+        $countrys->expects('getValues')->withNoArgs()
             ->andReturn([]);
 
         $this->forCpWithNoCountriesProvider->expects('selectRange')
@@ -141,8 +149,16 @@ final class ForCpProviderTest extends MockeryTestCase
             'permitsRemaining' => 20
         ];
 
+        $irhpPermitApplication = m::mock();
         $this->irhpCandidatePermit
-            ->shouldReceive('getIrhpPermitApplication->getIrhpApplication->getCountrys->getValues')
+            ->expects('getIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($irhpPermitApplication);
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $countrys = m::mock();
+        $irhpApplication->expects('getCountrys')->withNoArgs()->andReturn($countrys);
+        $countrys->expects('getValues')->withNoArgs()
             ->andReturn($applicationCountries);
 
         $this->forCpWithCountriesProvider->expects('selectRange')

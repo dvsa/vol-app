@@ -36,7 +36,6 @@ final class LetterTest extends AbstractCommandHandlerTestCase
         $mockUser->setId(291);
 
         $mockAuthSrv = m::mock(AuthorizationService::class);
-        $mockAuthSrv->shouldReceive('getIdentity->getUser')->andReturn($mockUser);
         $this->mockedSmServices[AuthorizationService::class] = $mockAuthSrv;
 
         parent::setUp();
@@ -70,7 +69,9 @@ final class LetterTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($template);
 
-        $template->shouldReceive('getDocument->getIdentifier')
+        $document = m::mock();
+        $template->shouldReceive('getDocument')->withNoArgs()->times(4)->andReturn($document);
+        $document->shouldReceive('getIdentifier')->withNoArgs()
             ->times(4)
             ->andReturn('SOME-DOC');
 

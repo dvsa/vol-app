@@ -2220,13 +2220,17 @@ final class BusRegEntityTest extends EntityTester
         $publication3 = m::mock(PublicationEntity::class)->makePartial();
         $publication3->shouldReceive('isNew')->withNoArgs()->once()->andReturn(true);
         $publication3->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($pub3No);
-        $publication3->shouldReceive('getTrafficArea->getName')->once()->andReturn($pub3TrafficArea);
+        $trafficArea = m::mock();
+        $publication3->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getName')->withNoArgs()->once()->andReturn($pub3TrafficArea);
 
         /** @var m\Mock|PublicationEntity $publication4 */
         $publication4 = m::mock(PublicationEntity::class)->makePartial();
         $publication4->shouldReceive('isNew')->withNoArgs()->once()->andReturn(true);
         $publication4->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($pub4No);
-        $publication4->shouldReceive('getTrafficArea->getName')->once()->andReturn($pub4TrafficArea);
+        $trafficAreaMock = m::mock();
+        $publication4->expects('getTrafficArea')->withNoArgs()->andReturn($trafficAreaMock);
+        $trafficAreaMock->shouldReceive('getName')->withNoArgs()->once()->andReturn($pub4TrafficArea);
 
         //won't match due to section
         $pubLink1 = new PublicationLink();

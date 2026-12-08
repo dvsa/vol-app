@@ -28,8 +28,15 @@ final class BucketBrowserOverwriteTest extends AbstractCommandHandlerTestCase
             S3BucketBrowser::class => $this->mockBrowser,
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser->getId')->andReturn(1);
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $user = m::mock();
+        $identity->shouldReceive('getUser')->withNoArgs()->zeroOrMoreTimes()->andReturn($user);
+        $user->shouldReceive('getId')->withNoArgs()->andReturn(1);
 
         parent::setUp();
     }

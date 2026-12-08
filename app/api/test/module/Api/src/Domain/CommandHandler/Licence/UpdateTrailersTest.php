@@ -42,9 +42,12 @@ final class UpdateTrailersTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getOrganisation->setConfirmShareTrailerInfo')
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('setConfirmShareTrailerInfo')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)

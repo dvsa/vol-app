@@ -98,7 +98,11 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull();
 
-        $permit->shouldReceive('getIrhpPermitApplication->getIrhpApplication->canBeExpired')
+        $irhpPermitApplication = m::mock();
+        $permit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('canBeExpired')->withNoArgs()
             ->andReturn(false);
 
         $command = Terminate::create(['id' => $permitId]);
@@ -145,7 +149,9 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
         $application->expects('canBeExpired')->withNoArgs()
             ->andReturn(true);
 
-        $permit->shouldReceive('getIrhpPermitApplication->getIrhpApplication')
+        $irhpPermitApplication = m::mock();
+        $permit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()
             ->andReturn($application);
 
         $this->expectedSideEffect(

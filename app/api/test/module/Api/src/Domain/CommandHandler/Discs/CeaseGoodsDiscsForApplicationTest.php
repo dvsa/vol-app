@@ -32,7 +32,9 @@ final class CeaseGoodsDiscsForApplicationTest extends AbstractCommandHandlerTest
 
         $application = m::mock();
         $application->shouldReceive('isNew')->with()->once()->andReturn(true);
-        $application->shouldReceive('getLicence->getId')->with()->once()->andReturn(87);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->with()->once()->andReturn(87);
 
         $this->repoMap['Application']->shouldReceive('fetchById')->with(123)->once()->andReturn($application);
         $this->repoMap['GoodsDisc']

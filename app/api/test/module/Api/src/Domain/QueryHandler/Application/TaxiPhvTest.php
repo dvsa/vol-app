@@ -37,7 +37,9 @@ final class TaxiPhvTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 121]);
 
         $application = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
-        $application->shouldReceive('getLicence->getId')->with()->once()->andReturn(44);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->with()->once()->andReturn(44);
         $application->shouldReceive('serialize')->with(
             [
                 'licence' => [

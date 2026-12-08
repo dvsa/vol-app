@@ -60,15 +60,17 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->expects('getId')->withNoArgs()
             ->andReturn($id);
 
-        $licenceVehicle
-            ->shouldReceive('getVehicle->setVrm')
+        $vehicle = m::mock();
+        $licenceVehicle->shouldReceive('getVehicle')->withNoArgs()->twice()->andReturn($vehicle);
+        $vehicle->shouldReceive('setVrm')
             ->with('ABC1234')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $licenceVehicle
-            ->shouldReceive('getVehicle->setPlatedWeight')
+        $vehicle->shouldReceive('setPlatedWeight')
             ->with(895)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('save')
@@ -113,15 +115,17 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->expects('getId')->withNoArgs()
             ->andReturn($id);
 
-        $licenceVehicle
-            ->shouldReceive('getVehicle->setVrm')
+        $vehicle = m::mock();
+        $licenceVehicle->shouldReceive('getVehicle')->withNoArgs()->twice()->andReturn($vehicle);
+        $vehicle->shouldReceive('setVrm')
             ->with('ABC1234')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $licenceVehicle
-            ->shouldReceive('getVehicle->setPlatedWeight')
+        $vehicle->shouldReceive('setPlatedWeight')
             ->with(null)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('save')

@@ -182,9 +182,6 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
                     ->andReturn($value[2]);
 
                 // can't chain demeter expectations :-/
-                $mockLicence
-                    ->shouldReceive('getGoodsOrPsv->getId')
-                    ->andReturn($value[1]);
 
                 return $mockLicence;
             },

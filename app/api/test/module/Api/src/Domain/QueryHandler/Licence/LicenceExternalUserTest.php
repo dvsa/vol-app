@@ -42,9 +42,6 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
                 ->getMock(),
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
-
         parent::setUp();
     }
 
@@ -77,7 +74,9 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(false);
 
-        $licence->shouldReceive('getStatus->getId')
+        $status = m::mock();
+        $licence->shouldReceive('getStatus')->withNoArgs()->atLeast()->once()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
 
         $licence->shouldReceive('hasQueuedRevocation')->withNoArgs()
@@ -147,8 +146,9 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
 
-        $licence
-            ->shouldReceive('getStatus->getId')
+        $status = m::mock();
+        $licence->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(LicenceEntity::LICENCE_STATUS_REVOKED);
 

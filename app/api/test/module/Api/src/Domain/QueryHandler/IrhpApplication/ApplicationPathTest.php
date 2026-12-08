@@ -52,7 +52,9 @@ final class ApplicationPathTest extends QueryHandlerTestCase
         ];
 
         $applicationPathEntity = m::mock(ApplicationPathEntity::class);
-        $applicationPathEntity->shouldReceive('getApplicationSteps->getValues')
+        $applicationSteps = m::mock();
+        $applicationPathEntity->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
+        $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepEntities);
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);

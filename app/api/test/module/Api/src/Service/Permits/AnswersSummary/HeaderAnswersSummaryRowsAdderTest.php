@@ -40,7 +40,9 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
         $licence->expects('getLicNo')
             ->withNoArgs()
             ->andReturn(self::LIC_NO);
-        $licence->shouldReceive('getTrafficArea->getName')
+        $trafficArea = m::mock();
+        $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getName')
             ->withNoArgs()
             ->andReturn(self::TRAFFIC_AREA_NAME);
 
@@ -104,7 +106,11 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
             'trafficAreaName' => self::TRAFFIC_AREA_NAME
         ];
 
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->getName->getDescription')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $name = m::mock();
+        $irhpPermitType->expects('getName')->withNoArgs()->andReturn($name);
+        $name->expects('getDescription')
             ->withNoArgs()
             ->andReturn($permitTypeDescription);
 

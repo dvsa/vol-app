@@ -53,7 +53,9 @@ final class ModuleTest extends MockeryTestCase
         $logger->expects('pushProcessor')->with($hideCredentials)->andReturnSelf();
 
         $event = m::mock(MvcEvent::class);
-        $event->shouldReceive('getApplication->getServiceManager')->withNoArgs()->andReturn($container);
+        $application = m::mock();
+        $event->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('getServiceManager')->withNoArgs()->andReturn($container);
 
         new Module()->onBootstrap($event);
 

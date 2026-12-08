@@ -10,6 +10,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use PDOStatement;
+use Doctrine\DBAL\Connection;
 
 final class PrecheckTest extends AbstractCommandHandlerTestCase
 {
@@ -20,8 +21,12 @@ final class PrecheckTest extends AbstractCommandHandlerTestCase
         $this->sut = new Precheck();
         $this->mockedConnection = m::mock(\PDO::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = m::mock(EntityManager::class);
+        $connection = m::mock(Connection::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default']
-            ->shouldReceive('getConnection->getNativeConnection')
+            ->expects('getConnection')
+            ->withNoArgs()
+            ->andReturn($connection);
+        $connection->expects('getNativeConnection')->withNoArgs()
             ->andReturn($this->mockedConnection);
         parent::setUp();
     }

@@ -86,9 +86,6 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $this->mockPopulateFormTable([]);
 
-        $this->mockFormHelper->shouldReceive('getValidator->setMessage')
-            ->with('OperatingCentreNoOfOperatingCentres.required', 'required');
-
         $mockTaElement = m::mock(ElementInterface::class);
         $this->form->shouldReceive('get')->with('dataTrafficArea')->once()->andReturn($mockTaElement);
 
@@ -102,10 +99,12 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
-        $mockTaElement->shouldReceive('get->setValueOptions')->with('POSSIBLE_TRAFFIC_AREAS')->once();
+        $get = m::mock();
+        $mockTaElement->shouldReceive('get')->withAnyArgs()->twice()->andReturn($get);
+        $get->shouldReceive('setValueOptions')->with('POSSIBLE_TRAFFIC_AREAS')->once()->andReturnNull();
         $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once()->andReturnNull();
 
-        $mockTaElement->shouldReceive('get->setValueOptions')->with('POSSIBLE_ENFORCEMENT_AREAS')->once();
+        $get->shouldReceive('setValueOptions')->with('POSSIBLE_ENFORCEMENT_AREAS')->once()->andReturnNull();
 
         $form = $this->sut->getForm($params);
         $this->assertSame($this->form, $form);

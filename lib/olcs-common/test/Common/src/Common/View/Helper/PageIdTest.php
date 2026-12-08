@@ -37,8 +37,6 @@ final class PageIdTest extends MockeryTestCase
         $routeMatch = m::mock(RouteMatch::class);
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get->getMvcEvent->getRouteMatch')
-            ->andReturn($routeMatch);
 
         $this->assertEquals('pg:foo/bar:someaction', $this->sut->__invoke());
     }

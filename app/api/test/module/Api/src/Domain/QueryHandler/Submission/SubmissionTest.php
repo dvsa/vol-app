@@ -29,7 +29,9 @@ final class SubmissionTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $submission = m::mock(SubmissionEntity::class);
-        $submission->shouldReceive('getSubmissionType->getId')->once()->andReturn('submission_type_o_bus_reg');
+        $submissionType = m::mock();
+        $submission->expects('getSubmissionType')->withNoArgs()->andReturn($submissionType);
+        $submissionType->shouldReceive('getId')->withNoArgs()->once()->andReturn('submission_type_o_bus_reg');
         $submission->shouldReceive('canClose')->withNoArgs()->once()->andReturn(true);
         $submission->shouldReceive('isClosed')->withNoArgs()->once()->andReturn(false);
         $submission->shouldReceive('canReopen')->withNoArgs()->once()->andReturn(false);

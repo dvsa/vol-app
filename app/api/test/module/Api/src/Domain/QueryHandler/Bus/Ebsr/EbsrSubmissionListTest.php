@@ -87,8 +87,12 @@ final class EbsrSubmissionListTest extends QueryHandlerTestCase
         $resultCount = 2;
         $organisationId = 5;
 
+        $identity = m::mock();
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($this->getCurrentUser(null, $organisationId));
 
         $mockEbsrSubmission = m::mock(EbsrSubmissionEntity::class);

@@ -37,7 +37,9 @@ final class EcmtApplicationFeeCommandCreatorTest extends MockeryTestCase
         $irhpApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
         $irhpApplication->expects('getApplicationFeeProductReference')

@@ -112,13 +112,17 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(true);
-        $application->shouldReceive('getTrafficArea->getId')
+        $trafficArea = m::mock();
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
         $application->shouldReceive('setRequestInspection')
             ->with(false)
             ->once()
             ->andReturnNull();
-        $application->expects('getLicence->getId')->andReturn(222);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
             ->with($command)
@@ -176,9 +180,13 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(false);
-        $application->shouldReceive('getTrafficArea->getId')
+        $trafficArea = m::mock();
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
-        $application->expects('getLicence->getId')->andReturn(222);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
@@ -234,9 +242,13 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(false);
-        $application->shouldReceive('getTrafficArea->getId')
+        $trafficArea = m::mock();
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
-        $application->expects('getLicence->getId')->andReturn(222);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
@@ -303,7 +315,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(true);
-        $application->shouldReceive('getTrafficArea->getId')
+        $trafficArea = m::mock();
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
         $application->shouldReceive('setRequestInspection')
             ->with(true)
@@ -318,7 +332,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull()
             ->getMock();
-        $application->expects('getLicence->getId')->andReturn(222);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
             ->with($command)

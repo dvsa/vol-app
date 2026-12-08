@@ -50,7 +50,9 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationNotYetSubmitted->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationNotYetSubmittedId);
-        $irhpApplicationNotYetSubmitted->shouldReceive('getStatus->getId')
+        $status = m::mock();
+        $irhpApplicationNotYetSubmitted->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')
             ->withNoArgs()
             ->andReturn(IrhpInterface::STATUS_NOT_YET_SUBMITTED);
 
@@ -59,7 +61,9 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationUnderConsideration->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationUnderConsiderationId);
-        $irhpApplicationUnderConsideration->shouldReceive('getStatus->getId')
+        $statusMock = m::mock();
+        $irhpApplicationUnderConsideration->expects('getStatus')->withNoArgs()->andReturn($statusMock);
+        $statusMock->expects('getId')
             ->withNoArgs()
             ->andReturn(IrhpInterface::STATUS_UNDER_CONSIDERATION);
 
@@ -68,7 +72,9 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationAwaitingFee->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationAwaitingFeeId);
-        $irhpApplicationAwaitingFee->shouldReceive('getStatus->getId')
+        $statusMock2 = m::mock();
+        $irhpApplicationAwaitingFee->expects('getStatus')->withNoArgs()->andReturn($statusMock2);
+        $statusMock2->expects('getId')
             ->withNoArgs()
             ->andReturn(IrhpInterface::STATUS_AWAITING_FEE);
 

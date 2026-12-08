@@ -49,8 +49,12 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
         $user->expects('getLocalAuthority')->withNoArgs()
             ->andReturn($mockLocalAuthority);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $command = Cmd::Create(
@@ -91,8 +95,12 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
         $user->expects('getLocalAuthority')->withNoArgs()
             ->andReturnNull();
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $command = Cmd::Create(

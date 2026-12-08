@@ -13,6 +13,7 @@ namespace Dvsa\OlcsTest\Api\Domain\QueryPartial\Filter;
 use Dvsa\Olcs\Api\Domain\QueryPartial\Filter\ByApplication;
 use Dvsa\OlcsTest\Api\Domain\QueryPartial\QueryPartialTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query\Expr;
 
 /**
  * Filter By Application Test
@@ -45,7 +46,9 @@ final class ByApplicationTest extends QueryPartialTestCase
             ->with('applicationId', 69)
             ->andReturnSelf();
 
-        $this->qb->shouldReceive('expr->eq')
+        $exprMock = m::mock(Expr::class);
+        $this->qb->expects('expr')->withNoArgs()->andReturn($exprMock);
+        $exprMock->expects('eq')
             ->with('a.application', ':applicationId')
             ->andReturn($expr);
 

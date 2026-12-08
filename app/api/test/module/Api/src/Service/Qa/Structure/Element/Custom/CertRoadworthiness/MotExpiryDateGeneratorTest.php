@@ -25,7 +25,9 @@ final class MotExpiryDateGeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $isSelfservePageContainer, mixed $isNi, mixed $expectedEnableFileUploads): void
     {
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getLicence->isNi')
+        $licence = m::mock();
+        $irhpApplication->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('isNi')
             ->withNoArgs()
             ->andReturn($isNi);
 

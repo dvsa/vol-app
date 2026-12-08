@@ -8,6 +8,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Data\Mapper\PiHearing as Sut;
 use Laminas\Form\FormInterface;
+use Laminas\Form\ElementInterface;
 
 /**
  * Pi Hearing Mapper Test
@@ -193,9 +194,14 @@ final class PiHearingTest extends MockeryTestCase
     public function testMapFromErrorsHearDateBeforePi(): void
     {
         $mockForm = m::mock(FormInterface::class);
-        $mockForm->shouldReceive('get->get->setMessages')
+        $get = m::mock(ElementInterface::class);
+        $mockForm->expects('get')->with('fields')->andReturn($get);
+        $getMock = m::mock();
+        $get->expects('get')->with('hearingDate')->andReturn($getMock);
+        $getMock->shouldReceive('setMessages')
             ->with(['Hearing date must be after or the same as the PI agreed date 26/05/2017'])
-            ->once();
+            ->once()
+            ->andReturnNull();
         $errors = ['messages' => ['HEARING_DATE_BEFORE_PI' => '2017-05-26']];
 
         $this->assertEquals(['messages' => []], Sut::mapFromErrors($mockForm, $errors));

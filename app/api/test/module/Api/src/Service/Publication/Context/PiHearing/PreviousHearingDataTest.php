@@ -36,7 +36,9 @@ Test the previous hearing date filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getPi->getId')->once()->andReturn($pi);
+        $piMock = m::mock();
+        $publication->expects('getPi')->withNoArgs()->andReturn($piMock);
+        $piMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($pi);
 
         $piHearingResult = m::mock();
         $piHearingResult->shouldReceive('serialize')->withNoArgs()

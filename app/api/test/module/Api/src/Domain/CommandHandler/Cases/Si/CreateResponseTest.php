@@ -89,7 +89,9 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $case = m::mock(CasesEntity::class);
         $case->expects('getId')->withNoArgs()->andReturn($caseId);
         $case->expects('getErruRequest')->withNoArgs()->andReturn($erruRequest);
-        $case->shouldReceive('getLicence->getId')->once()->andReturn($licenceId);
+        $licence = m::mock();
+        $case->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn($licenceId);
         $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $this->repoMap['Cases']->expects('fetchById')->with($caseId)->andReturn($case);

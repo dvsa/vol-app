@@ -84,7 +84,9 @@ final class TaskSearchTraitTest extends MockeryTestCase
             ->getMock();
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
-        $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn(['query' => 'unit_Query']);
+        $query = m::mock();
+        $mockRequest->expects('getQuery')->withNoArgs()->andReturn($query);
+        $query->shouldReceive('toArray')->withNoArgs()->once()->andReturn(['query' => 'unit_Query']);
 
         $this->sut
             ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
@@ -176,7 +178,9 @@ final class TaskSearchTraitTest extends MockeryTestCase
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
         $mockRequest->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true);
-        $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn($query);
+        $queryMock = m::mock();
+        $mockRequest->expects('getQuery')->withNoArgs()->andReturn($queryMock);
+        $queryMock->shouldReceive('toArray')->withNoArgs()->once()->andReturn($query);
 
         $mockParams = m::mock();
         $mockParams->expects('fromPost')->with('action')->andReturn($action);

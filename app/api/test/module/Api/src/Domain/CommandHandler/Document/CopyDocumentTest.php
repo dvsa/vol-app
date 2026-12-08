@@ -463,7 +463,9 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockEntity = m::mock(IrhpApplicationEntity::class);
-        $mockEntity->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $mockEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')
             ->withNoArgs()
             ->once()
             ->andReturn(3);

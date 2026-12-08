@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Permits\Availability\CandidatePermitsAvailableCountCal
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\RangesByIrhpApplication as QryClass;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * RangesByIrhpApplication Test
@@ -63,8 +64,9 @@ final class RangesByIrhpApplicationTest extends QueryHandlerTestCase
             ->with($query->getIrhpApplication())
             ->andReturn($irhpApplication);
 
-        $irhpApplication
-            ->shouldReceive('getAssociatedStock->getNonReservedNonReplacementRangesOrderedByFromNo')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $irhpApplication->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->shouldReceive('getNonReservedNonReplacementRangesOrderedByFromNo')
             ->once()
             ->withNoArgs()
             ->andReturn($ranges);
@@ -116,8 +118,9 @@ final class RangesByIrhpApplicationTest extends QueryHandlerTestCase
             ->with($query->getIrhpApplication())
             ->andReturn($irhpApplication);
 
-        $irhpApplication
-            ->shouldReceive('getAssociatedStock->getNonReservedNonReplacementRangesOrderedByFromNo')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $irhpApplication->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->shouldReceive('getNonReservedNonReplacementRangesOrderedByFromNo')
             ->once()
             ->withNoArgs()
             ->andReturn([]);

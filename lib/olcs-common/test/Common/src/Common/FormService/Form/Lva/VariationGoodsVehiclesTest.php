@@ -60,9 +60,6 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
             ->with('table')
             ->andReturn($mockTableElement);
 
-        $mockForm->shouldReceive('getInputFilter->get->get->getValidatorChain->attach')
-            ->with($mockValidator);
-
         $formActions = m::mock(\Laminas\Form\ElementInterface::class);
         $formActions->expects('has')->with('save')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
@@ -83,9 +80,6 @@ final class VariationGoodsVehiclesTest extends MockeryTestCase
             ->with($mockForm)
             ->andReturnNull();
         // <<--- END SUT::alterForm
-
-        $mockTableElement->shouldReceive('get->getValue')
-            ->andReturn(10);
 
         $form = $this->sut->getForm($mockTable, $isCrudPressed);
 

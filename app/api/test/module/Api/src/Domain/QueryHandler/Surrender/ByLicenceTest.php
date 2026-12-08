@@ -33,8 +33,16 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $query = ByLicence::create(['id' => 1]);
 
         $surrender = m::mock(Surrender::class);
-        $surrender->shouldReceive('getLicence->getCorrespondenceCd->getAddress->getLastModifiedOn')->andReturn(new DateTime());
-        $surrender->shouldReceive('getLicence->getLicenceType->getId')->andReturn('ltyp_si');
+        $licence = m::mock();
+        $surrender->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
+        $correspondenceCd = m::mock();
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($correspondenceCd);
+        $address = m::mock();
+        $correspondenceCd->expects('getAddress')->withNoArgs()->andReturn($address);
+        $address->expects('getLastModifiedOn')->withNoArgs()->andReturn(new DateTime());
+        $licenceType = m::mock();
+        $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->expects('getId')->withNoArgs()->andReturn('ltyp_si');
         $this->repoMap['Surrender']->expects(
             'fetchOneByLicence'
         )->with(1, 1)->andReturn($surrender);

@@ -60,7 +60,11 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
             ->andReturn($irhpPermitTypeId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->expects('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()
             ->andReturn($irhpPermitType);
         $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
 
@@ -169,7 +173,11 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
             ->andReturn($irhpPermitTypeId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()
             ->andReturn($irhpPermitType);
 
         $irhpPermit = m::mock(IrhpPermitEntity::class);

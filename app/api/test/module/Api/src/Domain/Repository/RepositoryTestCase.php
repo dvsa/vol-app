@@ -74,7 +74,9 @@ class RepositoryTestCase extends MockeryTestCase
 
     protected function mockCreateQueryBuilder(mixed $mock): void
     {
-        $this->em->shouldReceive('getRepository->createQueryBuilder')
+        $repository = m::mock(EntityRepository::class);
+        $this->em->shouldReceive('getRepository')->withAnyArgs()->zeroOrMoreTimes()->andReturn($repository);
+        $repository->shouldReceive('createQueryBuilder')
             ->andReturn($mock);
     }
 

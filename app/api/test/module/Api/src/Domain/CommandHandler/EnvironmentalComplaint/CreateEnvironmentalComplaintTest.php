@@ -81,7 +81,12 @@ final class CreateEnvironmentalComplaintTest extends AbstractCommandHandlerTestC
         $mockUser->setId($userId);
         $mockUser->setTeam($mockTeam);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $data = [

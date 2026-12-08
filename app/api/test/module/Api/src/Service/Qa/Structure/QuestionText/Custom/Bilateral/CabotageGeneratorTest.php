@@ -25,7 +25,13 @@ final class CabotageGeneratorTest extends MockeryTestCase
         $countryCode = 'DE';
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn($countryCode);
 
@@ -39,7 +45,9 @@ final class CabotageGeneratorTest extends MockeryTestCase
             ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
-        $questionText->shouldReceive('getAdditionalGuidance->getTranslateableText')
+        $additionalGuidance = m::mock();
+        $questionText->expects('getAdditionalGuidance')->withNoArgs()->andReturn($additionalGuidance);
+        $additionalGuidance->expects('getTranslateableText')
             ->withNoArgs()
             ->andReturn($additionalGuidanceTranslateableText);
 

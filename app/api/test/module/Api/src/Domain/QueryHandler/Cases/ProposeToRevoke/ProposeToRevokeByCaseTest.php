@@ -123,7 +123,9 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
     protected function createSlaTargetDate(mixed $name, mixed $targetDate): mixed
     {
         $mock = m::mock(SlaTargetDate::class);
-        $mock->shouldReceive('getSla->getField')->andReturn($name);
+        $sla = m::mock();
+        $mock->expects('getSla')->withNoArgs()->andReturn($sla);
+        $sla->expects('getField')->withNoArgs()->andReturn($name);
         $mock->expects('getTargetDate')->withNoArgs()->andReturn($targetDate);
         return $mock;
     }

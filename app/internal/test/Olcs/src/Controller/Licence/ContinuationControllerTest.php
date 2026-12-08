@@ -21,6 +21,7 @@ use Laminas\View\HelperPluginManager;
 use Olcs\Controller\Licence\ContinuationController;
 use OlcsTest\Controller\Lva\AbstractLvaControllerTestCase;
 use Mockery as m;
+use Laminas\Form\ElementInterface;
 
 /**
  * Continuation Controller Test
@@ -156,7 +157,9 @@ final class ContinuationControllerTest extends AbstractLvaControllerTestCase
 
         $mockForm = \Mockery::mock(Form::class);
 
-        $mockForm->shouldReceive('get->get')->andReturn($mockElement);
+        $get = m::mock(ElementInterface::class);
+        $mockForm->shouldReceive('get')->with('fields')->atLeast()->once()->andReturn($get);
+        $get->shouldReceive('get')->with('checklistStatus')->andReturn($mockElement);
         $mockElement->shouldReceive('getValueOptions')->withNoArgs()->once()->andReturn($valueOptions);
 
         if ($enabled) {

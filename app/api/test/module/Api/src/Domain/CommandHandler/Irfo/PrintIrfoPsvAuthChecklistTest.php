@@ -57,8 +57,11 @@ final class PrintIrfoPsvAuthChecklistTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth1 = m::mock(IrfoPsvAuthEntity::class)->makePartial();
         $irfoPsvAuth1->setId(1001);
         $irfoPsvAuth1->setOrganisation($org);
-        $irfoPsvAuth1
-            ->shouldReceive('getIrfoPsvAuthType->getIrfoFeeType->getId')
+        $irfoPsvAuthType = m::mock();
+        $irfoPsvAuth1->expects('getIrfoPsvAuthType')->withNoArgs()->andReturn($irfoPsvAuthType);
+        $irfoFeeType = m::mock();
+        $irfoPsvAuthType->expects('getIrfoFeeType')->withNoArgs()->andReturn($irfoFeeType);
+        $irfoFeeType->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($irfoFeeTypeId);
 

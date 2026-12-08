@@ -101,7 +101,9 @@ final class WorkshopTest extends RepositoryTestCase
         $query->expects('getId')->withNoArgs()->andReturn(134);
 
         $application = m::mock();
-        $application->expects('getLicence->getId')->withNoArgs()->andReturn(24);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(24);
         $this->em->expects('getReference')->with(Application::class, 134)->andReturn($application);
 
         $this->sut->applyListFilters($qb, $query);

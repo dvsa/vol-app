@@ -63,7 +63,9 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
             ->andReturn($validityYear);
 
         $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplicationEntity->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplicationEntity->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStockEntity);
         $irhpPermitApplicationEntity->expects('getRequiredEuro5')

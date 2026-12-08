@@ -35,7 +35,9 @@ Test the transport manager name filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $mockTm = m::mock(TmEntity::class);
-        $mockTm->shouldReceive('getHomeCd->getPerson')->once()->andReturn($mockPerson);
+        $homeCd = m::mock();
+        $mockTm->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $homeCd->shouldReceive('getPerson')->withNoArgs()->once()->andReturn($mockPerson);
 
         $publication = m::mock(PublicationLink::class);
         $publication->shouldReceive('getTransportManager')->withNoArgs()->once()->andReturn($mockTm);

@@ -38,7 +38,9 @@ final class OrganisationEntityTest extends EntityTester
     {
         /** @var Entity $organisation */
         $organisation = m::mock(Entity::class)->makePartial();
-        $organisation->shouldReceive('getLicences->matching')
+        $licences = m::mock();
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturnUsing(
                 function (Criteria $criteria) {
@@ -122,7 +124,9 @@ final class OrganisationEntityTest extends EntityTester
 
         /** @var Entity | m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getOrganisationUsers->matching')
+        $organisationUsers = m::mock();
+        $sut->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturn($collection);
 
@@ -164,7 +168,9 @@ final class OrganisationEntityTest extends EntityTester
 
         /** @var Entity | m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getOrganisationUsers->matching')
+        $organisationUsers = m::mock();
+        $sut->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturn($collection);
 
@@ -182,7 +188,11 @@ final class OrganisationEntityTest extends EntityTester
             /** @var OrganisationUser | m\MockInterface $mockOrgUser */
             $mockOrgUser = m::mock(OrganisationUser::class)->makePartial();
             $mockOrgUser->setIsAdministrator(true);
-            $mockOrgUser->shouldReceive('getUser->getContactDetails->getEmailAddress')->andReturn($email);
+            $user = m::mock();
+            $mockOrgUser->expects('getUser')->withNoArgs()->andReturn($user);
+            $contactDetails = m::mock();
+            $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+            $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn($email);
 
             $orgUsers[] = $mockOrgUser;
         }
@@ -270,7 +280,9 @@ final class OrganisationEntityTest extends EntityTester
 
         /** @var Entity | m\MockInterface $organisation */
         $organisation = m::mock(Entity::class)->makePartial();
-        $organisation->shouldReceive('getLicences->matching')
+        $licences = m::mock();
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturnUsing(
                 function (Criteria $criteria) {
@@ -427,9 +439,13 @@ final class OrganisationEntityTest extends EntityTester
         $licence1->shouldReceive('getId')->once()->withNoArgs()->andReturn($id1);
         $licence1->expects('getActiveIrhpApplication')->with($stock)->andReturn($activePermitApp);
         $licence1->shouldReceive('getLicNo')->once()->withNoArgs()->andReturn($licNo1);
-        $licence1->shouldReceive('getTrafficArea->getName')->once()->withNoArgs()->andReturn($trafficArea1);
+        $trafficArea = m::mock();
+        $licence1->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getName')->once()->withNoArgs()->andReturn($trafficArea1);
         $licence1->shouldReceive('isRestricted')->once()->withNoArgs()->andReturn($isRestricted1);
-        $licence1->shouldReceive('getLicenceType->getDescription')->once()->withNoArgs()->andReturn($typeDesc1);
+        $licenceType = m::mock();
+        $licence1->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->shouldReceive('getDescription')->once()->withNoArgs()->andReturn($typeDesc1);
 
         $id2 = 222;
         $licNo2 = 'OB7654321';
@@ -441,9 +457,13 @@ final class OrganisationEntityTest extends EntityTester
         $licence2->shouldReceive('getId')->once()->withNoArgs()->andReturn($id2);
         $licence2->expects('getActiveIrhpApplication')->with($stock)->andReturnNull();
         $licence2->shouldReceive('getLicNo')->once()->withNoArgs()->andReturn($licNo2);
-        $licence2->shouldReceive('getTrafficArea->getName')->once()->withNoArgs()->andReturn($trafficArea2);
+        $trafficAreaMock = m::mock();
+        $licence2->expects('getTrafficArea')->withNoArgs()->andReturn($trafficAreaMock);
+        $trafficAreaMock->shouldReceive('getName')->once()->withNoArgs()->andReturn($trafficArea2);
         $licence2->shouldReceive('isRestricted')->once()->withNoArgs()->andReturn($isRestricted2);
-        $licence2->shouldReceive('getLicenceType->getDescription')->once()->withNoArgs()->andReturn($typeDesc2);
+        $licenceTypeMock = m::mock();
+        $licence2->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
+        $licenceTypeMock->shouldReceive('getDescription')->once()->withNoArgs()->andReturn($typeDesc2);
 
         $licenceCollection = new ArrayCollection([$licence1, $licence2]);
 
@@ -1143,7 +1163,9 @@ final class OrganisationEntityTest extends EntityTester
     {
         $user = m::mock(UserEntity::class);
         $user->expects('getAccountDisabled')->withNoArgs()->andReturn('N');
-        $user->expects('getContactDetails->getEmailAddress')->withNoArgs()->andReturn($email);
+        $contactDetails = m::mock();
+        $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn($email);
 
         $operatorAdminOrgUser = m::mock(OrganisationUser::class)->makePartial();
         $operatorAdminOrgUser->setIsAdministrator('Y');

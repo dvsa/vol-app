@@ -29,7 +29,9 @@ final class FormInputSearchTest extends TestCase
 
         $mockElement = m::mock(ElementInterface::class);
         $mockView = m::mock(RendererInterface::class);
-        $mockView->shouldReceive('vars->getArrayCopy')->withNoArgs()->andReturn(['VAR' => 'FOO']);
+        $vars = m::mock();
+        $mockView->expects('vars')->withNoArgs()->andReturn($vars);
+        $vars->expects('getArrayCopy')->withNoArgs()->andReturn(['VAR' => 'FOO']);
         $mockView->expects('render')
             ->with('partials/form/input-search', ['VAR' => 'FOO', 'fieldsetElement' => $mockElement])
             ->andReturn($returnedValue);

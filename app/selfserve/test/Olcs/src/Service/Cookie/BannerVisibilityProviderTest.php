@@ -33,7 +33,9 @@ final class BannerVisibilityProviderTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFalseOnExemptRoute')]
     public function testFalseOnExemptRoute(string $routeName): void
     {
-        $this->mvcEvent->shouldReceive('getRouteMatch->getMatchedRouteName')
+        $routeMatch = m::mock();
+        $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getMatchedRouteName')
             ->withNoArgs()
             ->andReturn($routeName);
 
@@ -57,11 +59,15 @@ final class BannerVisibilityProviderTest extends MockeryTestCase
     {
         $cookie = m::mock(Cookie::class);
 
-        $this->mvcEvent->shouldReceive('getRouteMatch->getMatchedRouteName')
+        $routeMatch = m::mock();
+        $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getMatchedRouteName')
             ->withNoArgs()
             ->andReturn('route66');
 
-        $this->mvcEvent->shouldReceive('getRequest->getCookie')
+        $request = m::mock();
+        $this->mvcEvent->expects('getRequest')->withNoArgs()->andReturn($request);
+        $request->expects('getCookie')
             ->withNoArgs()
             ->andReturn($cookie);
 

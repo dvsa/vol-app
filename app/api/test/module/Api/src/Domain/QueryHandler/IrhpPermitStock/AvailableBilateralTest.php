@@ -66,13 +66,33 @@ final class AvailableBilateralTest extends QueryHandlerTestCase
             ->andReturn($stocks);
 
         $stock1ApplicationPathGroup = m::mock(ApplicationPathGroup::class);
+        $activeApplicationPath = m::mock();
         $stock1ApplicationPathGroup
-            ->shouldReceive('getActiveApplicationPath->getApplicationSteps->first->getQuestion->getSlug')
+            ->expects('getActiveApplicationPath')
+            ->withNoArgs()
+            ->andReturn($activeApplicationPath);
+        $applicationSteps = m::mock();
+        $activeApplicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
+        $first = m::mock();
+        $applicationSteps->expects('first')->withNoArgs()->andReturn($first);
+        $question = m::mock();
+        $first->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getSlug')->withNoArgs()
             ->andReturn($stock1FirstStepSlug);
 
         $stock2ApplicationPathGroup = m::mock(ApplicationPathGroup::class);
+        $activeApplicationPathMock = m::mock();
         $stock2ApplicationPathGroup
-            ->shouldReceive('getActiveApplicationPath->getApplicationSteps->first->getQuestion->getSlug')
+            ->expects('getActiveApplicationPath')
+            ->withNoArgs()
+            ->andReturn($activeApplicationPathMock);
+        $applicationStepsMock = m::mock();
+        $activeApplicationPathMock->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationStepsMock);
+        $firstMock = m::mock();
+        $applicationStepsMock->expects('first')->withNoArgs()->andReturn($firstMock);
+        $questionMock = m::mock();
+        $firstMock->expects('getQuestion')->withNoArgs()->andReturn($questionMock);
+        $questionMock->expects('getSlug')->withNoArgs()
             ->andReturn($stock2FirstStepSlug);
 
         $this->repoMap['ApplicationPathGroup']->expects('fetchById')

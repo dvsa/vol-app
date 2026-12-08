@@ -91,9 +91,6 @@ final class VariationOperatingCentresTest extends MockeryTestCase
 
         $tableElement = $this->mockPopulateFormTable([]);
 
-        $this->mockFormHelper->shouldReceive('getValidator->setMessage')
-            ->with('OperatingCentreNoOfOperatingCentres.required', 'required');
-
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
             ->with($this->form, 'dataTrafficArea')
@@ -211,8 +208,10 @@ final class VariationOperatingCentresTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
 
-        $tableElement->shouldReceive('get->getTable')
-            ->withNoArgs()
+        $get = m::mock(ElementInterface::class);
+        $tableElement->shouldReceive('get')->with('table')->twice()->andReturn($get);
+        $get->shouldReceive('getTable')
+            ->withNoArgs()->twice()
             ->andReturn($tableBuilder);
 
         $this->mockFormHelper->expects('lockElement')

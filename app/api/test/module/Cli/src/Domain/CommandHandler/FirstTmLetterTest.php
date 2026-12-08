@@ -360,9 +360,11 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()->andReturn($dataProvider['licence']['translateToWelsh']);
 
         // organisation chain used in both generateDocuments + email
-        $licence->shouldReceive('getOrganisation->getAllowEmail')
+        $organisation = m::mock();
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->atLeast()->once()->andReturn($organisation);
+        $organisation->expects('getAllowEmail')->withNoArgs()
             ->andReturn($dataProvider['licence']['organisation']['allowEmail']);
-        $licence->shouldReceive('getOrganisation->getName')
+        $organisation->shouldReceive('getName')->withNoArgs()
             ->andReturn($dataProvider['licence']['organisation']['name']);
     }
 

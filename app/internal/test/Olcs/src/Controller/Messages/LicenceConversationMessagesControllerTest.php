@@ -198,7 +198,9 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
 
         $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully')->andReturnNull();
         $redirect = new HttpResponse();
-        $sut->expects('redirect->toRoute')
+        $redirectMock = m::mock();
+        $sut->expects('redirect')->withNoArgs()->andReturn($redirectMock);
+        $redirectMock->expects('toRoute')
             ->with('licence/conversation/view', ['licence' => '7', 'conversation' => '55'])
             ->andReturn($redirect);
 
@@ -244,7 +246,10 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
 
         $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully')->andReturnNull();
         $redirect = new HttpResponse();
-        $sut->expects('redirect->toRoute')->andReturn($redirect);
+        $redirectMock = m::mock();
+        $sut->expects('redirect')->withNoArgs()->andReturn($redirectMock);
+        $redirectMock->expects('toRoute')
+            ->with('licence/conversation/view', ['licence' => '7', 'conversation' => '55'])->andReturn($redirect);
 
         $this->assertSame($redirect, $this->parseReply($sut, $form));
         $this->assertMatchesRegularExpression('/^[0-9a-f]{40}$/', $this->correlationIdOnForm->getValue());
@@ -276,7 +281,9 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut = $this->sut(['action' => 'End and Archive Conversation']);
 
         $redirect = new HttpResponse();
-        $sut->expects('redirect->toRoute')
+        $redirectMock = m::mock();
+        $sut->expects('redirect')->withNoArgs()->andReturn($redirectMock);
+        $redirectMock->expects('toRoute')
             ->with('licence/conversation/close', [], [], true)
             ->andReturn($redirect);
         $sut->expects('processFiles')->never();

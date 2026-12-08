@@ -182,9 +182,11 @@ final class ConversationsControllerTest extends TestCase
                                )
                                ->andReturn($table);
 
-        $this->mockNavigation
-            ->shouldReceive('findBy->setActive')
-            ->once();
+        $by = m::mock();
+        $this->mockNavigation->expects('findBy')->with('id', 'dashboard-messaging')->andReturn($by);
+        $by->shouldReceive('setActive')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $mockFormElement = m::mock(Hidden::class);
         $mockFormElement->shouldReceive('setValue')

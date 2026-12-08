@@ -63,9 +63,11 @@ final class BusFeeTypeBundleTest extends QueryHandlerTestCase
 
         /** @var m\mockInterface $busReg */
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('getLicence->getLicenceType')->once()->andReturn($licenceType);
-        $busReg->shouldReceive('getLicence->getGoodsOrPsv')->once()->andReturn($goodsOrPsv);
-        $busReg->shouldReceive('getLicence->getTrafficArea')->once()->andReturn($ta);
+        $licence = m::mock();
+        $busReg->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
+        $licence->shouldReceive('getLicenceType')->withNoArgs()->once()->andReturn($licenceType);
+        $licence->shouldReceive('getGoodsOrPsv')->withNoArgs()->once()->andReturn($goodsOrPsv);
+        $licence->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($ta);
         $busReg->shouldReceive('getReceivedDate')->withNoArgs()->once()->andReturn($receivedDate);
         $busReg->shouldReceive('processDate')->with($receivedDate)->once()->andReturn($receivedDateTime);
         $busReg->shouldReceive('getVariationNo')->withNoArgs()->once()->andReturn($variationNumber);

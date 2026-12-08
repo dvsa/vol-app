@@ -230,7 +230,13 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         $mockUser->setLoginId('terry');
         $mockUser->setContactDetails($mockContactDetails);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
     }
 

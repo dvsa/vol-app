@@ -57,7 +57,9 @@ final class PaginatedRegistrationHistoryListTest extends QueryHandlerTestCase
             ->with($regListQuery)
             ->andReturn($mockBusReg);
 
-        $this->sut->shouldReceive('getQueryHandler->handleQuery')
+        $queryHandler = m::mock();
+        $this->sut->expects('getQueryHandler')->withNoArgs()->andReturn($queryHandler);
+        $queryHandler->expects('handleQuery')
             ->with(m::type(LicenceRouteNoQuery::class), false)
             ->andReturn(['foo']);
 

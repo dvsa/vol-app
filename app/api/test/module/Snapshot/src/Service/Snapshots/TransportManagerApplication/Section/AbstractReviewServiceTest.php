@@ -40,7 +40,9 @@ final class AbstractReviewServiceTest extends MockeryTestCase
     public function testFormatPersonFullName(): void
     {
         $person = m::mock(Person::class);
-        $person->shouldReceive('getTitle->getDescription')
+        $title = m::mock();
+        $person->shouldReceive('getTitle')->withNoArgs()->twice()->andReturn($title);
+        $title->expects('getDescription')
             ->withNoArgs()
             ->andReturn('Mr');
         $person->expects('getForename')

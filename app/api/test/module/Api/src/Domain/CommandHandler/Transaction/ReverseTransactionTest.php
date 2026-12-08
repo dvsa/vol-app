@@ -55,8 +55,13 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
             ->andReturn('bob')
             ->getMock();
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();
@@ -114,8 +119,11 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $transaction = $this->mapReference(TransactionEntity::class, $transactionId);
         $fee = $this->mapReference(FeeEntity::class, 69);
 
-        $transaction
-            ->shouldReceive('getFeeTransactions->first->getFee')
+        $feeTransactions = m::mock();
+        $transaction->expects('getFeeTransactions')->withNoArgs()->andReturn($feeTransactions);
+        $first = m::mock();
+        $feeTransactions->expects('first')->withNoArgs()->andReturn($first);
+        $first->expects('getFee')->withNoArgs()
             ->andReturn($fee);
 
         $transaction
@@ -254,8 +262,11 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $transaction
             ->expects('getPaymentMethod')->withNoArgs()
             ->andReturn($this->mapRefData(FeeEntity::METHOD_CHEQUE));
-        $transaction
-            ->shouldReceive('getFeeTransactions->first->getFee')
+        $feeTransactions = m::mock();
+        $transaction->expects('getFeeTransactions')->withNoArgs()->andReturn($feeTransactions);
+        $first = m::mock();
+        $feeTransactions->expects('first')->withNoArgs()->andReturn($first);
+        $first->expects('getFee')->withNoArgs()
             ->andReturn($fee);
         $transaction
             ->expects('getReference')->withNoArgs()

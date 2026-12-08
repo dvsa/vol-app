@@ -56,7 +56,9 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $tm = m::mock(TransportManagerEntity::class);
-        $tm->expects('getTmStatus->getId')
+        $tmStatus = m::mock();
+        $tm->expects('getTmStatus')->withNoArgs()->andReturn($tmStatus);
+        $tmStatus->expects('getId')
             ->withNoArgs()
             ->andReturn(TransportManagerEntity::TRANSPORT_MANAGER_STATUS_DISQUALIFIED);
         $tm->expects('setDisqualificationTmCaseId')->with(null)->andReturnNull();

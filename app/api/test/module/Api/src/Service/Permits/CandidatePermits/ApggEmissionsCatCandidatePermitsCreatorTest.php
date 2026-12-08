@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Service\Permits\CandidatePermits\ApggCandidatePermitFactory;
 use Dvsa\Olcs\Api\Service\Permits\CandidatePermits\ApggEmissionsCatCandidatePermitsCreator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * ApggEmissionsCatCandidatePermitsCreatorTest
@@ -76,7 +77,9 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
             ->with($emissionsCategoryId)
             ->andReturn($emissionsStandardCriteria);
 
-        $this->irhpApplication->shouldReceive('getAssociatedStock->getFirstAvailableRangePreferWithNoCountries')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $this->irhpApplication->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->expects('getFirstAvailableRangePreferWithNoCountries')
             ->with($emissionsStandardCriteria)
             ->andReturn($irhpPermitRange);
 

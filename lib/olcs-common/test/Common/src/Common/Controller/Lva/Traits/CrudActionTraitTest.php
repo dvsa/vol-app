@@ -240,7 +240,9 @@ final class CrudActionTraitTest extends MockeryTestCase
             ->with('please-select-row')
             ->andReturnNull();
 
-        $this->sut->shouldReceive('redirect->refresh')
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('refresh')->withNoArgs()
             ->once()
             ->andReturn('RESPONSE');
 

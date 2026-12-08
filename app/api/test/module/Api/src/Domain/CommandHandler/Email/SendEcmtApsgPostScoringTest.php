@@ -14,6 +14,7 @@ use Dvsa\Olcs\Email\Data\Message;
 use Dvsa\Olcs\Email\Domain\Command\SendEmail;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Test the short term permit app part successful email
@@ -79,7 +80,9 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
         $this->applicationEntity->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
-        $this->applicationEntity->shouldReceive('getAssociatedStock->getPeriodNameKey')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $this->applicationEntity->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($periodNameKey);
 
@@ -229,7 +232,9 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
         $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
             ->withNoArgs()
             ->andReturn($translateToWelsh);
-        $this->applicationEntity->shouldReceive('getAssociatedStock->getPeriodNameKey')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $this->applicationEntity->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($periodNameKey);
 

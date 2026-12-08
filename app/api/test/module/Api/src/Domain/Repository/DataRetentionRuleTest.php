@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\DataRetentionRule as Entity;
 use Dvsa\Olcs\Transfer\Query\DataRetention\RuleAdmin;
 use Dvsa\Olcs\Transfer\Query\DataRetention\RuleList;
 use Mockery as m;
+use Doctrine\DBAL\Connection;
 
 final class DataRetentionRuleTest extends RepositoryTestCase
 {
@@ -83,7 +84,11 @@ final class DataRetentionRuleTest extends RepositoryTestCase
             ->shouldReceive('execute')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('closeCursor')->withNoArgs()->once()->andReturn(true);
 
-        $this->em->expects('getConnection->getNativeConnection->prepare')
+        $connection = m::mock(Connection::class);
+        $this->em->expects('getConnection')->withNoArgs()->andReturn($connection);
+        $nativeConnection = m::mock();
+        $connection->expects('getNativeConnection')->withNoArgs()->andReturn($nativeConnection);
+        $nativeConnection->expects('prepare')
             ->with('CALL proc(99)')
             ->andReturn($statement);
 

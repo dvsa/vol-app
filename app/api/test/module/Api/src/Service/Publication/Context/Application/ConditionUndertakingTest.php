@@ -39,7 +39,9 @@ final class ConditionUndertakingTest extends MockeryTestCase
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class);
         $conditionUndertaking->expects('getNotes')->withNoArgs()->andReturn($notes);
         $conditionUndertaking->expects('getOperatingCentre')->withNoArgs()->andReturn($operatingCentre);
-        $conditionUndertaking->shouldReceive('getConditionType->getDescription')->andReturn($conditionTypeDescription);
+        $conditionType = m::mock();
+        $conditionUndertaking->expects('getConditionType')->withNoArgs()->andReturn($conditionType);
+        $conditionType->expects('getDescription')->withNoArgs()->andReturn($conditionTypeDescription);
         $conditionUndertaking->expects('getAction')->withNoArgs()->andReturn($action);
 
         $conditionUndertakings = new ArrayCollection([$conditionUndertaking]);
@@ -48,7 +50,9 @@ final class ConditionUndertakingTest extends MockeryTestCase
         $mockAddressFormatter->expects('format')->andReturn($ocAddress);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getApplication->getConditionUndertakings')->andReturn($conditionUndertakings);
+        $application = m::mock();
+        $publication->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('getConditionUndertakings')->withNoArgs()->andReturn($conditionUndertakings);
 
         $sut = new ConditionUndertakingContext(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
         $sut->setAddressFormatter($mockAddressFormatter);
@@ -80,13 +84,17 @@ Test the application condition undertakings filter')]
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class);
         $conditionUndertaking->shouldReceive('getNotes')->withNoArgs()->twice()->andReturn($notes);
         $conditionUndertaking->expects('getOperatingCentre')->withNoArgs()->andReturn($operatingCentre);
-        $conditionUndertaking->shouldReceive('getConditionType->getDescription')->andReturn($conditionTypeDescription);
+        $conditionType = m::mock();
+        $conditionUndertaking->expects('getConditionType')->withNoArgs()->andReturn($conditionType);
+        $conditionType->expects('getDescription')->withNoArgs()->andReturn($conditionTypeDescription);
         $conditionUndertaking->expects('getAction')->withNoArgs()->andReturn($action);
 
         $conditionUndertakings = new ArrayCollection([$conditionUndertaking]);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getApplication->getConditionUndertakings')->andReturn($conditionUndertakings);
+        $application = m::mock();
+        $publication->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('getConditionUndertakings')->withNoArgs()->andReturn($conditionUndertakings);
 
         $output = [
             'conditionUndertaking' => [

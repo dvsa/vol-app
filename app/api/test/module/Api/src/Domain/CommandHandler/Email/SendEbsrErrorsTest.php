@@ -84,7 +84,9 @@ final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
         $ebsrSubmissionEntity->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubmissionId);
         $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->withNoArgs()->once()->andReturn($orgEmail);
         $ebsrSubmissionEntity->shouldReceive('getBusReg')->withNoArgs()->once()->andReturn($busRegEntity);
-        $ebsrSubmissionEntity->shouldReceive('getOrganisation->getAdminEmailAddresses')->andReturn($orgAdminEmails);
+        $organisation = m::mock();
+        $ebsrSubmissionEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getAdminEmailAddresses')->withNoArgs()->andReturn($orgAdminEmails);
         $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);
 
         $this->repoMap['EbsrSubmission']

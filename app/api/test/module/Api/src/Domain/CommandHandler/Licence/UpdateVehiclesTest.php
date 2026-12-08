@@ -42,9 +42,12 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getOrganisation->setConfirmShareVehicleInfo')
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('setConfirmShareVehicleInfo')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
         $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)

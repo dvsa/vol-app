@@ -243,7 +243,9 @@ final class CommunityLicEntityTest extends EntityTester
     public function testIsActiveTrue(): void
     {
         $sut = m::mock(CommunityLicEntity::class)->makePartial();
-        $sut->shouldReceive('getStatus->getId')
+        $status = m::mock();
+        $sut->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')->withNoArgs()
             ->andReturn(CommunityLicEntity::STATUS_ACTIVE);
 
         $this->assertTrue($sut->isActive());
@@ -253,7 +255,9 @@ final class CommunityLicEntityTest extends EntityTester
     public function testIsActiveFalse(mixed $status): void
     {
         $sut = m::mock(CommunityLicEntity::class)->makePartial();
-        $sut->shouldReceive('getStatus->getId')
+        $statusMock = m::mock();
+        $sut->expects('getStatus')->withNoArgs()->andReturn($statusMock);
+        $statusMock->expects('getId')->withNoArgs()
             ->andReturn($status);
 
         $this->assertFalse($sut->isActive());

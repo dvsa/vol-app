@@ -53,12 +53,18 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($command->getIrhpPermitRange())
             ->andReturn($range);
 
-        $range->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStock = m::mock();
+        $range->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(44);
 
-        $entity->shouldReceive('getIrhpPermitRange->getIrhpPermitStock->getId')
+        $irhpPermitRange = m::mock();
+        $entity->expects('getIrhpPermitRange')->withNoArgs()->andReturn($irhpPermitRange);
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $irhpPermitStockMock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(44);
@@ -116,12 +122,18 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($command->getIrhpPermitRange())
             ->andReturn($range);
 
-        $range->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStock = m::mock();
+        $range->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(44);
 
-        $entity->shouldReceive('getIrhpPermitRange->getIrhpPermitStock->getId')
+        $irhpPermitRange = m::mock();
+        $entity->expects('getIrhpPermitRange')->withNoArgs()->andReturn($irhpPermitRange);
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $irhpPermitStockMock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(48);

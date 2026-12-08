@@ -109,8 +109,12 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
         $loggedInUserId = 1000;
         $loggedInUser->setId($loggedInUserId);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn($loggedInUser);
 

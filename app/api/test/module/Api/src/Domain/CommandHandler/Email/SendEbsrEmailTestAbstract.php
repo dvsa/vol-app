@@ -135,7 +135,9 @@ abstract class SendEbsrEmailTestAbstract extends AbstractCommandHandlerTestCase
         $ebsrSubmissionEntity->expects('getSubmittedDate')->withNoArgs()->andReturn($submittedDate);
         $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->once()->withNoArgs()->andReturn($orgEmail);
         $ebsrSubmissionEntity->shouldReceive('getBusReg')->once()->withNoArgs()->andReturn($busRegEntity);
-        $ebsrSubmissionEntity->shouldReceive('getOrganisation->getAdminEmailAddresses')
+        $organisation = m::mock();
+        $ebsrSubmissionEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getAdminEmailAddresses')
             ->withNoArgs()
             ->andReturn($orgAdminEmails);
         $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);

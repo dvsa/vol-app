@@ -30,7 +30,9 @@ final class DateNotInPastValidatorTest extends MockeryTestCase
         $options = [];
 
         $dateTimeFactory = m::mock(DateTimeFactory::class);
-        $dateTimeFactory->shouldReceive('create->format')
+        $create = m::mock();
+        $dateTimeFactory->expects('create')->withNoArgs()->andReturn($create);
+        $create->expects('format')
             ->with('Y-m-d')
             ->andReturn('2019-11-27');
 

@@ -133,7 +133,12 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($user, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
@@ -198,7 +203,12 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId($userId);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -465,7 +475,12 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($user, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->repoMap['User']->shouldReceive('fetchById')

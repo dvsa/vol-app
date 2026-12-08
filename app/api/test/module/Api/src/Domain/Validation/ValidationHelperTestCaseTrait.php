@@ -73,7 +73,9 @@ trait ValidationHelperTestCaseTrait
     public function mockUser(): mixed
     {
         $user = m::mock(User::class);
-        $this->auth->shouldReceive('getIdentity->getUser')->andReturn($user);
+        $identity = m::mock();
+        $this->auth->shouldReceive('getIdentity')->withNoArgs()->zeroOrMoreTimes()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($user);
 
         return $user;
     }

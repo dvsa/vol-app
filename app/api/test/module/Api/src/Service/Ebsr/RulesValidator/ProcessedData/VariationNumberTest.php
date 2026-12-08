@@ -110,7 +110,9 @@ final class VariationNumberTest extends MockeryTestCase
         $regNo = 'OB1234567/8';
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('getRegNo')->once()->withNoArgs()->andReturn($regNo);
-        $busReg->shouldReceive('getLicence->getLatestBusVariation')
+        $licence = m::mock();
+        $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLatestBusVariation')
             ->once()
             ->with($regNo, [])
             ->andReturn($variationBusReg);
@@ -156,7 +158,9 @@ final class VariationNumberTest extends MockeryTestCase
         $regNo = 'OB1234567/8';
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('getRegNo')->once()->withNoArgs()->andReturn($regNo);
-        $busReg->shouldReceive('getLicence->getLatestBusVariation')
+        $licence = m::mock();
+        $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLatestBusVariation')
             ->once()
             ->with($regNo, [])
             ->andReturn($variationBusReg);

@@ -54,7 +54,9 @@ final class InrClientTest extends MockeryTestCase
     public function testClose(): void
     {
         $mockRestClient = m::mock(RestClient::class);
-        $mockRestClient->shouldReceive('getAdapter->close')->once()->withNoArgs();
+        $adapter = m::mock();
+        $mockRestClient->expects('getAdapter')->withNoArgs()->andReturn($adapter);
+        $adapter->shouldReceive('close')->once()->withNoArgs()->andReturnNull();
 
         $sut = new InrClient($mockRestClient);
         $sut->close();

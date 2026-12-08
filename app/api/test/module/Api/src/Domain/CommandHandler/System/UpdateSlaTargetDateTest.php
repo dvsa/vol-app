@@ -66,10 +66,6 @@ final class UpdateSlaTargetDateTest extends AbstractCommandHandlerTestCase
 
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
 
-        $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
-
         /** @var Entity $slaTargetDateEntity */
         $slaTargetDateEntity = $this->getSlaTargetDateEntity();
 

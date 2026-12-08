@@ -37,7 +37,9 @@ final class SearchTest extends MockeryTestCase
 
         $this->sut = new SearchService($this->mockClient, $this->mockAuthSrv, $this->mockSPRepo);
 
-        $this->mockAuthSrv->shouldReceive('getIdentity->getUser')->andReturn($this->mockUser);
+        $identity = m::mock();
+        $this->mockAuthSrv->shouldReceive('getIdentity')->withNoArgs()->zeroOrMoreTimes()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->mockUser);
 
         $mockedSmServices = [
             AuthorizationService::class => $this->mockAuthSrv,
@@ -208,8 +210,12 @@ final class SearchTest extends MockeryTestCase
             ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(false);
 
         $this->mockSPRepo->shouldReceive('fetchValue')->with(\Dvsa\Olcs\Api\Entity\System\SystemParameter::DATA_SEPARATION_TEAMS_EXEMPT)->once()->andReturn($excludedTeamIds);
-        $this->mockUser->shouldReceive('getTeam->getId')->once()->andReturn($teamId);
-        $this->mockUser->shouldReceive('getTeam->getTrafficArea->getId')->times($taCheckTimes)->andReturn($trafficAreaId);
+        $team = m::mock();
+        $this->mockUser->shouldReceive('getTeam')->withNoArgs()->atLeast()->once()->andReturn($team);
+        $team->shouldReceive('getId')->withNoArgs()->once()->andReturn($teamId);
+        $trafficArea = m::mock();
+        $team->shouldReceive('getTrafficArea')->withNoArgs()->zeroOrMoreTimes()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getId')->withNoArgs()->times($taCheckTimes)->andReturn($trafficAreaId);
 
         $this->mockClient->expects('search')->andReturnUsing(
             function (array $params) use ($taCheckTimes, $trafficAreaId) {
@@ -251,8 +257,12 @@ final class SearchTest extends MockeryTestCase
             ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(false);
 
         $this->mockSPRepo->shouldReceive('fetchValue')->with(\Dvsa\Olcs\Api\Entity\System\SystemParameter::DATA_SEPARATION_TEAMS_EXEMPT)->once()->andReturn('1');
-        $this->mockUser->shouldReceive('getTeam->getId')->once()->andReturn(17);
-        $this->mockUser->shouldReceive('getTeam->getTrafficArea->getId')->once()->andReturn('N');
+        $team = m::mock();
+        $this->mockUser->shouldReceive('getTeam')->withNoArgs()->twice()->andReturn($team);
+        $team->shouldReceive('getId')->withNoArgs()->once()->andReturn(17);
+        $trafficArea = m::mock();
+        $team->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getId')->withNoArgs()->once()->andReturn('N');
 
         $this->mockClient->expects('search')->andReturnUsing(
             function (array $params) {

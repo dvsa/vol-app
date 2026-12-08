@@ -29,7 +29,9 @@ final class ResponseTest extends MockeryTestCase
         $this->response = new HttpResponse();
 
         $this->sut = m::mock(Plugin\Response::class)->makePartial();
-        $this->sut->shouldReceive('getController->getResponse')->andReturn($this->response);
+        $controller = m::mock();
+        $this->sut->shouldReceive('getController')->withNoArgs()->zeroOrMoreTimes()->andReturn($controller);
+        $controller->shouldReceive('getResponse')->withNoArgs()->andReturn($this->response);
 
         Logger::setLogger(new \Psr\Log\NullLogger());
 

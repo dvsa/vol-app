@@ -29,7 +29,9 @@ final class StockBasedPermitTypeConfigProviderTest extends MockeryTestCase
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_ECMT_SHORT_TERM;
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
         $irhpPermitStock->shouldReceive('getExcludedRestrictedCountryIds')

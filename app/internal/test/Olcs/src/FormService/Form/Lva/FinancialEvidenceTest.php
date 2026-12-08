@@ -89,7 +89,9 @@ final class FinancialEvidenceTest extends MockeryTestCase
         $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('get->setLabel')->once();
+        $get = m::mock();
+        $formActions->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')->with('internal.save.button')->once()->andReturnNull();
 
         $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
         $mockForm->shouldReceive('get')

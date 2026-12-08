@@ -8,6 +8,7 @@ use Common\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Service\Helper\FormHelperService;
+use Laminas\Form\ElementInterface;
 
 /**
  * Abstract Business Details Test
@@ -113,7 +114,9 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         $mockName = m::mock();
 
         // Expectations
-        $mockForm->shouldReceive('get->get')
+        $get = m::mock(ElementInterface::class);
+        $mockForm->expects('get')->with('data')->andReturn($get);
+        $get->expects('get')
             ->with('name')
             ->andReturn($mockName);
 
@@ -149,7 +152,9 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         $mockName = m::mock();
 
         // Expectations
-        $mockForm->shouldReceive('get->get')
+        $get = m::mock(ElementInterface::class);
+        $mockForm->expects('get')->with('data')->andReturn($get);
+        $get->expects('get')
             ->with('name')
             ->andReturn($mockName);
 

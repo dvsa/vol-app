@@ -53,7 +53,9 @@ final class AbstractTransportManagerAdapterTest extends MockeryTestCase
     public function testGetTable(): void
     {
         $mockTable = m::mock(\stdClass::class);
-        $this->container->shouldReceive('get->prepareTable')->once()->with('template')->andReturn($mockTable);
+        $get = m::mock();
+        $this->container->expects('get')->with('Common\\Service\\Table\\TableFactory')->andReturn($get);
+        $get->shouldReceive('prepareTable')->once()->with('template')->andReturn($mockTable);
 
         $this->assertEquals($mockTable, $this->sut->getTable('template'));
     }

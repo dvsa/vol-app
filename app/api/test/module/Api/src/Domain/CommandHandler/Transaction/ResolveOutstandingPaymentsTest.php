@@ -43,10 +43,6 @@ final class ResolveOutstandingPaymentsTest extends AbstractCommandHandlerTestCas
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class);
 
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
-
         $this->references = [
             PaymentEntity::class => [
                 99 => m::mock(PaymentEntity::class)->makePartial(),

@@ -127,7 +127,12 @@ final class GetDetailsTest extends QueryHandlerTestCase
             ->once()
             ->andReturn('disable gds verify signatures value');
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $expected = [

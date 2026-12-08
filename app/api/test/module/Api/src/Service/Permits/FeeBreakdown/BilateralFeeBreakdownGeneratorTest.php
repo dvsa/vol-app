@@ -71,8 +71,14 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $irhpPermitStock1->expects('getCountry')
             ->withNoArgs()
             ->andReturn($country1);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication1
+            ->shouldReceive('getIrhpPermitWindow')
             ->withNoArgs()
+            ->times(3)
+            ->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->shouldReceive('getIrhpPermitStock')
+            ->withNoArgs()->times(3)
             ->andReturn($irhpPermitStock1);
         $irhpPermitApplication1->expects('getFilteredBilateralRequired')
             ->withNoArgs()
@@ -146,8 +152,14 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $irhpPermitStock2->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($moroccoPeriodNameKey);
-        $irhpPermitApplication2->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindowMock = m::mock();
+        $irhpPermitApplication2
+            ->shouldReceive('getIrhpPermitWindow')
             ->withNoArgs()
+            ->times(3)
+            ->andReturn($irhpPermitWindowMock);
+        $irhpPermitWindowMock->shouldReceive('getIrhpPermitStock')
+            ->withNoArgs()->times(3)
             ->andReturn($irhpPermitStock2);
         $irhpPermitApplication2->expects('getFilteredBilateralRequired')
             ->withNoArgs()

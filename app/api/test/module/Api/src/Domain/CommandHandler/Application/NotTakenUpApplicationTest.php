@@ -79,7 +79,9 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $application->setId(1);
         $application->setLicence($licence);
 
-        $application->shouldReceive('getTransportManagers->toArray')
+        $transportManagers = m::mock();
+        $application->expects('getTransportManagers')->withNoArgs()->andReturn($transportManagers);
+        $transportManagers->shouldReceive('toArray')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -104,7 +106,9 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
 
-        $licence->shouldReceive('getCommunityLics->toArray')
+        $communityLics = m::mock();
+        $licence->expects('getCommunityLics')->withNoArgs()->andReturn($communityLics);
+        $communityLics->shouldReceive('toArray')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -202,7 +206,9 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $application->setId(1);
         $application->setLicence($licence);
 
-        $application->shouldReceive('getTransportManagers->toArray')
+        $transportManagers = m::mock();
+        $application->expects('getTransportManagers')->withNoArgs()->andReturn($transportManagers);
+        $transportManagers->shouldReceive('toArray')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -227,7 +233,9 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
 
-        $licence->shouldReceive('getCommunityLics->toArray')
+        $communityLics = m::mock();
+        $licence->expects('getCommunityLics')->withNoArgs()->andReturn($communityLics);
+        $communityLics->shouldReceive('toArray')->withNoArgs()
             ->once()
             ->andReturn(
                 [

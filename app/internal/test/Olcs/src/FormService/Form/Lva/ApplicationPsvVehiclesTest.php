@@ -29,9 +29,12 @@ final class ApplicationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
     public function testGetForm(): void
     {
         $formActions = m::mock();
-        $formActions->shouldReceive('get->setLabel')
+        $get = m::mock();
+        $formActions->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')
             ->once()
-            ->with('internal.save.button');
+            ->with('internal.save.button')
+            ->andReturnNull();
 
         // Mocks
         $mockForm = m::mock();

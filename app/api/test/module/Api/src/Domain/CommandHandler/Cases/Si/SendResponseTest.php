@@ -66,7 +66,9 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
         $erruRequest->shouldReceive('getId')->withNoArgs()->once()->andReturn($erruId);
-        $erruRequest->shouldReceive('getResponseDocument->getIdentifier')->once()->andReturn($xmlIdentifier);
+        $responseDocument = m::mock();
+        $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
+        $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()
@@ -129,7 +131,9 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
-        $erruRequest->shouldReceive('getResponseDocument->getIdentifier')->once()->andReturn($xmlIdentifier);
+        $responseDocument = m::mock();
+        $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
+        $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()
@@ -180,7 +184,9 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
-        $erruRequest->shouldReceive('getResponseDocument->getIdentifier')->once()->andReturn($xmlIdentifier);
+        $responseDocument = m::mock();
+        $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
+        $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()

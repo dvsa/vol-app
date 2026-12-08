@@ -62,12 +62,14 @@ final class DeleteApplicationLinksTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $aoc1
-            ->shouldReceive('getApplication->isUnderConsideration')
+        $application = m::mock();
+        $aoc1->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(true);
 
-        $aoc2
-            ->shouldReceive('getApplication->isUnderConsideration')
+        $applicationMock = m::mock();
+        $aoc2->expects('getApplication')->withNoArgs()->andReturn($applicationMock);
+        $applicationMock->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(false);
 
         $oc->shouldReceive('getApplications')->withNoArgs()->twice()

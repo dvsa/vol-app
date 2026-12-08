@@ -36,7 +36,11 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $penaltyEntity = m::mock(SiPenaltyEntity::class)->makePartial();
         $penaltyEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($penaltyId);
-        $penaltyEntity->shouldReceive('getSeriousInfringement->getCase->isOpenErruCase')->once()->andReturn(true);
+        $seriousInfringement = m::mock();
+        $penaltyEntity->expects('getSeriousInfringement')->withNoArgs()->andReturn($seriousInfringement);
+        $case = m::mock();
+        $seriousInfringement->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->shouldReceive('isOpenErruCase')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['SiPenalty']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($penaltyEntity);
         $this->repoMap['SiPenalty']->shouldReceive('delete')
@@ -72,7 +76,11 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         );
 
         $penaltyEntity = m::mock(SiPenaltyEntity::class)->makePartial();
-        $penaltyEntity->shouldReceive('getSeriousInfringement->getCase->isOpenErruCase')->once()->andReturn(false);
+        $seriousInfringement = m::mock();
+        $penaltyEntity->expects('getSeriousInfringement')->withNoArgs()->andReturn($seriousInfringement);
+        $case = m::mock();
+        $seriousInfringement->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->shouldReceive('isOpenErruCase')->withNoArgs()->once()->andReturn(false);
 
         $this->repoMap['SiPenalty']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($penaltyEntity);
 

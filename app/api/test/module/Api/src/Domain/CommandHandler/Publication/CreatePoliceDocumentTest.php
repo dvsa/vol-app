@@ -53,10 +53,18 @@ final class CreatePoliceDocumentTest extends AbstractCommandHandlerTestCase
         $command = CreatePoliceDocumentCmd::create(['id' => $id]);
 
         $publicationEntity = m::mock(PublicationEntity::class);
-        $publicationEntity->shouldReceive('getDocTemplate->getDescription')->once()->andReturn($docDescription);
-        $publicationEntity->shouldReceive('getDocTemplate->getCategory->getId')->once()->andReturn($docCategory);
-        $publicationEntity->shouldReceive('getDocTemplate->getSubCategory->getId')->once()->andReturn($docSubCategory);
-        $publicationEntity->shouldReceive('getDocument->getId')->once()->andReturn($previousDocId);
+        $docTemplate = m::mock();
+        $publicationEntity->shouldReceive('getDocTemplate')->withNoArgs()->times(3)->andReturn($docTemplate);
+        $docTemplate->shouldReceive('getDescription')->withNoArgs()->once()->andReturn($docDescription);
+        $category = m::mock();
+        $docTemplate->expects('getCategory')->withNoArgs()->andReturn($category);
+        $category->shouldReceive('getId')->withNoArgs()->once()->andReturn($docCategory);
+        $subCategory = m::mock();
+        $docTemplate->expects('getSubCategory')->withNoArgs()->andReturn($subCategory);
+        $subCategory->shouldReceive('getId')->withNoArgs()->once()->andReturn($docSubCategory);
+        $document = m::mock();
+        $publicationEntity->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->shouldReceive('getId')->withNoArgs()->once()->andReturn($previousDocId);
         $publicationEntity->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($publicationNo);
         $publicationEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($id);
 

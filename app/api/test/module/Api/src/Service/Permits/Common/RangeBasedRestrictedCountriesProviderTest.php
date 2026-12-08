@@ -45,7 +45,11 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
 
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_ECMT_SHORT_TERM;
 
-        $irhpPermitRange->shouldReceive('getIrhpPermitStock->getIrhpPermitType->getId')
+        $irhpPermitStock = m::mock();
+        $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitType = m::mock();
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('getId')
             ->withNoArgs()
             ->once()
             ->andReturn($irhpPermitTypeId);

@@ -103,9 +103,6 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
 
         $this->mockPopulateFormTable([]);
 
-        $this->mockFormHelper->shouldReceive('getValidator->setMessage')
-            ->with('OperatingCentreNoOfOperatingCentres.required', 'required');
-
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
             ->with($this->form, 'dataTrafficArea')

@@ -45,8 +45,12 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
         $organisation->expects('getId')->withNoArgs()->andReturn($organisationId);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $user = m::mock();
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('getIdentity')->withNoArgs()
@@ -94,7 +98,11 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(true);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('getIdentity')->withNoArgs()

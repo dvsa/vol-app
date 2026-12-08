@@ -37,7 +37,11 @@ final class TotAuthVehiclesGeneratorTest extends MockeryTestCase
             ->andReturn($validator);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity->getLicence->getTotAuthVehicles')
+        $qaEntity = m::mock();
+        $elementGeneratorContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $licence = m::mock();
+        $qaEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getTotAuthVehicles')->withNoArgs()
             ->andReturn($totAuthVehicles);
         $elementGeneratorContext->expects('getValidatorList')->withNoArgs()
             ->andReturn($validatorList);

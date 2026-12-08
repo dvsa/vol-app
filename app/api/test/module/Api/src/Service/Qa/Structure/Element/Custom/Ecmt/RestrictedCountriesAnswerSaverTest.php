@@ -136,7 +136,16 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ->ordered()
             ->andReturnNull();
 
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow->getIrhpPermitStock->getId')
+        $firstIrhpPermitApplication = m::mock();
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $irhpPermitWindow = m::mock();
+        $firstIrhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $this->irhpApplication->shouldReceive('updateCountries')

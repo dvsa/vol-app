@@ -73,7 +73,9 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
 
         $si = m::mock(SiEntity::class)->makePartial();
         $si->setId($id);
-        $si->shouldReceive('getCase->isErru')->once()->andReturn(false);
+        $case = m::mock();
+        $si->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(false);
 
         $savedSi = null;
 
@@ -133,7 +135,9 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
         $version = 1;
 
         $si = m::mock(SiEntity::class);
-        $si->shouldReceive('getCase->isErru')->once()->andReturn(true);
+        $case = m::mock();
+        $si->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['SeriousInfringement']
             ->expects('fetchUsingId')

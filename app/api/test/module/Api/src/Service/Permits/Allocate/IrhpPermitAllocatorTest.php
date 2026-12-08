@@ -66,9 +66,11 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitApplication->expects('generateIssueDate')
             ->withNoArgs()
             ->andReturn($issueDate);
-        $irhpPermitApplication->shouldReceive(
-            'getIrhpPermitWindow->getIrhpPermitStock->getNonReservedNonReplacementRangesOrderedByFromNo'
-        )
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getNonReservedNonReplacementRangesOrderedByFromNo')
         ->with($criteria)
         ->andReturn($irhpPermitRanges);
 
@@ -138,9 +140,11 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitApplication->expects('generateIssueDate')
             ->withNoArgs()
             ->andReturn($issueDate);
-        $irhpPermitApplication->shouldReceive(
-            'getIrhpPermitWindow->getIrhpPermitStock->getNonReservedNonReplacementRangesOrderedByFromNo'
-        )
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getNonReservedNonReplacementRangesOrderedByFromNo')
         ->with($criteria)
         ->andReturn($irhpPermitRanges);
 
@@ -203,9 +207,11 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplicationId);
-        $irhpPermitApplication->shouldReceive(
-            'getIrhpPermitWindow->getIrhpPermitStock->getNonReservedNonReplacementRangesOrderedByFromNo'
-        )
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getNonReservedNonReplacementRangesOrderedByFromNo')
         ->with($criteria)
         ->andReturn($irhpPermitRanges);
 
@@ -237,10 +243,6 @@ final class IrhpPermitAllocatorTest extends MockeryTestCase
             ->andReturn($toNo);
         $irhpPermitRange->expects('getSize')->withNoArgs()
             ->andReturn($size);
-
-        $irhpPermitRange->shouldReceive('getIrhpPermitStock->getValidTo')
-            ->with(true)
-            ->andReturn($stockValidTo);
 
         return $irhpPermitRange;
     }

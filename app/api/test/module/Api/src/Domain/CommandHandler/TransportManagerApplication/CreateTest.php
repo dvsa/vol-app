@@ -44,8 +44,13 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->loggedInUser = m::mock(UserEntity::class)->makePartial();
+        $identity = m::mock();
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')->andReturn($this->loggedInUser);
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->loggedInUser);
 
         parent::setUp();
     }
@@ -112,7 +117,11 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['application' => 863, 'user' => 234, 'action' => 'D', 'dob' => '2015-11-26']);
 
         $user = $this->loggedInUser;
-        $this->loggedInUser->shouldReceive('getContactDetails->getPerson->setBirthDate')
+        $contactDetails = m::mock();
+        $this->loggedInUser->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $person = m::mock();
+        $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->shouldReceive('setBirthDate')
             ->andReturnUsing(
                 function ($date) {
                     $this->assertEquals(new \Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime('2015-11-26'), $date);

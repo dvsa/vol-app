@@ -36,7 +36,9 @@ final class CreateTaskCommandGeneratorTest extends MockeryTestCase
         $application->expects('getId')
             ->withNoArgs()
             ->andReturn($applicationId);
-        $application->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 

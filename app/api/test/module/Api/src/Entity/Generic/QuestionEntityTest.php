@@ -137,7 +137,9 @@ final class QuestionEntityTest extends EntityTester
         $answerValue = 'foo';
 
         $answer1 = m::mock(Answer::class);
-        $answer1->shouldReceive('getQuestionText->getId')
+        $questionText = m::mock();
+        $answer1->expects('getQuestionText')->withNoArgs()->andReturn($questionText);
+        $questionText->expects('getId')
             ->withNoArgs()
             ->andReturn(70);
 
@@ -145,14 +147,13 @@ final class QuestionEntityTest extends EntityTester
         $answer2->expects('getValue')
             ->withNoArgs()
             ->andReturn($answerValue);
-        $answer2->shouldReceive('getQuestionText->getId')
+        $questionTextMock = m::mock();
+        $answer2->expects('getQuestionText')->withNoArgs()->andReturn($questionTextMock);
+        $questionTextMock->expects('getId')
             ->withNoArgs()
             ->andReturn($activeQuestionTextId);
 
         $answer3 = m::mock(Answer::class);
-        $answer3->shouldReceive('getQuestionText->getId')
-            ->withNoArgs()
-            ->andReturn(80);
 
         $answersArrayCollection = new ArrayCollection([$answer1, $answer2, $answer3]);
 

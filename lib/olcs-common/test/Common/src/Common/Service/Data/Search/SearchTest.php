@@ -144,7 +144,11 @@ final class SearchTest extends MockeryTestCase
 
         $this->searchTypeManager->shouldReceive('get')->with($index)->times(9)->andReturn($mockIndex);
 
-        $this->viewHelperManager->shouldReceive('get->getContainer->getValue')->andReturn(m::mock(\Common\Form\Form::class));
+        $get = m::mock();
+        $this->viewHelperManager->expects('get')->with('placeholder')->andReturn($get);
+        $container = m::mock();
+        $get->expects('getContainer')->with('searchFilter')->andReturn($container);
+        $container->expects('getValue')->withNoArgs()->andReturn(m::mock(\Common\Form\Form::class));
 
         $mockRequest = m::mock(HttpRequest::class);
         $mockRequest->shouldReceive('getPost')->withNoArgs()->twice()->andReturn([]);
@@ -179,7 +183,11 @@ final class SearchTest extends MockeryTestCase
 
         $this->searchTypeManager->shouldReceive('get')->with($index)->times(9)->andReturn($mockIndex);
 
-        $this->viewHelperManager->shouldReceive('get->getContainer->getValue')->andReturn(m::mock(\Common\Form\Form::class));
+        $get = m::mock();
+        $this->viewHelperManager->expects('get')->with('placeholder')->andReturn($get);
+        $container = m::mock();
+        $get->expects('getContainer')->with('searchFilter')->andReturn($container);
+        $container->expects('getValue')->withNoArgs()->andReturn(m::mock(\Common\Form\Form::class));
 
         $mockRequest = m::mock(HttpRequest::class);
         $mockRequest->shouldReceive('getPost')->with()->twice()->andReturn([]);

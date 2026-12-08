@@ -43,13 +43,17 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
             ],
         ];
 
-        $this->sut->shouldReceive('getLicenceService->getId')->once()->andReturn(self::LIC_ID);
-        $this->sut->shouldReceive('getLicenceService->fetchLicenceData')
+        $licenceService = m::mock();
+        $this->sut->shouldReceive('getLicenceService')->withNoArgs()->twice()->andReturn($licenceService);
+        $licenceService->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID);
+        $licenceService->shouldReceive('fetchLicenceData')
             ->once()
             ->with(self::LIC_ID)
             ->andReturn($licData);
-        $this->sut->shouldReceive('getApplicationService->getId')->once()->andReturnNull();
-        $this->sut->shouldReceive('getApplicationService->setId')->once()->with(self::APP_ID);
+        $applicationService = m::mock();
+        $this->sut->shouldReceive('getApplicationService')->withNoArgs()->twice()->andReturn($applicationService);
+        $applicationService->shouldReceive('getId')->withNoArgs()->once()->andReturnNull();
+        $applicationService->shouldReceive('setId')->once()->with(self::APP_ID)->andReturnNull();
         $this->sut->shouldReceive('getApplicationContext')->withNoArgs()
             ->once()
             ->andReturn(
@@ -87,7 +91,9 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
                     'unit_LicCtxKey' => 'unit_LicCtxVal',
                 ]
             );
-        $this->sut->shouldReceive('getLicenceService->getId')->once()->andReturn(null);
+        $licenceService = m::mock();
+        $this->sut->expects('getLicenceService')->withNoArgs()->andReturn($licenceService);
+        $licenceService->shouldReceive('getId')->withNoArgs()->once()->andReturn(null);
         $this->sut->shouldReceive('fetchPublicInquiryData')
             ->once()
             ->with(
@@ -117,7 +123,9 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
                     'unit_LicCtxKey' => 'unit_LicCtxVal',
                 ]
             );
-        $this->sut->shouldReceive('getLicenceService->getId')->once()->andReturn(null);
+        $licenceService = m::mock();
+        $this->sut->expects('getLicenceService')->withNoArgs()->andReturn($licenceService);
+        $licenceService->shouldReceive('getId')->withNoArgs()->once()->andReturn(null);
         $this->sut->shouldReceive('fetchPublicInquiryData')
             ->once()
             ->with(

@@ -142,7 +142,9 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->expects('isPsv')->withNoArgs()->andReturn(true);
         $application->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
-        $application->shouldReceive('getTrafficArea->getId')->andReturn('TA');
+        $trafficArea = m::mock();
+        $application->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()->andReturn('TA');
         $application->setOperatingCentres($aocs);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
