@@ -52,7 +52,9 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
             ->andReturn($queryHandler);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);
 
         $this->repoMap['IrhpApplication']->expects('fetchById')

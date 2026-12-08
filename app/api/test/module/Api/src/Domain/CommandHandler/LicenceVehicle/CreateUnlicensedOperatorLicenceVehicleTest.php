@@ -54,8 +54,9 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->with($organisationId)
             ->andReturn($organisation);
 
-        $organisation
-            ->shouldReceive('getLicences->first')
+        $licences = m::mock();
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('first')->withNoArgs()
             ->andReturn($licence);
 
         $savedLicenceVehicle = null;
@@ -123,8 +124,9 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->with($organisationId)
             ->andReturn($organisation);
 
-        $organisation
-            ->shouldReceive('getLicences->first')
+        $licences = m::mock();
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('first')->withNoArgs()
             ->andReturn($licence);
 
         $savedLicenceVehicle = null;

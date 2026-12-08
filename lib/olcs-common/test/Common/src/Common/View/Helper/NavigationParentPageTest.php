@@ -26,7 +26,9 @@ final class NavigationParentPageTest extends MockeryTestCase
         $this->mockBreadcrumbs = m::mock();
 
         $this->mockView = m::mock(\Laminas\View\Renderer\RendererInterface::class);
-        $this->mockView->shouldReceive('navigation->breadcrumbs')->once()->andReturn($this->mockBreadcrumbs);
+        $navigation = m::mock();
+        $this->mockView->expects('navigation')->with('navigation')->andReturn($navigation);
+        $navigation->shouldReceive('breadcrumbs')->withNoArgs()->once()->andReturn($this->mockBreadcrumbs);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestInvoke')]

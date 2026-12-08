@@ -12,6 +12,7 @@ use Mockery as m;
 use PDO;
 use PDOStatement;
 use RuntimeException;
+use Doctrine\DBAL\Connection;
 
 final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
 {
@@ -24,13 +25,13 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
         $mockDoctrineEntityManager = m::mock(EntityManager::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = $mockDoctrineEntityManager;
 
-        $mockDoctrineEntityManager
-            ->shouldReceive('getConnection->getParams')
+        $connection = m::mock(Connection::class);
+        $mockDoctrineEntityManager->shouldReceive('getConnection')->withNoArgs()->twice()->andReturn($connection);
+        $connection->expects('getParams')->withNoArgs()
             ->andReturn(['dbname' => 'DUMMY-DB-NAME']);
 
         $this->mockPdo = m::mock(PDO::class);
-        $mockDoctrineEntityManager
-            ->shouldReceive('getConnection->getNativeConnection')
+        $connection->expects('getNativeConnection')->withNoArgs()
             ->andReturn($this->mockPdo);
 
         $this->mockPdo->shouldReceive('quote')->andReturnUsing(

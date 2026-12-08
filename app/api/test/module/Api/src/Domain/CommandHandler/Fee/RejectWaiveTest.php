@@ -66,8 +66,12 @@ final class RejectWaiveTest extends AbstractCommandHandlerTestCase
         $fee->setId($feeId);
 
         $user = m::mock();
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
         $now = new DateTime();
 

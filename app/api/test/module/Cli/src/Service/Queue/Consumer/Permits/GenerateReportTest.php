@@ -23,7 +23,9 @@ final class GenerateReportTest extends AbstractConsumerTestCase
 
         $item = m::mock(QueueEntity::class);
         $item->expects('getOptions')->withNoArgs()->andReturn($options);
-        $item->expects('getCreatedBy->getId')->withNoArgs()->andReturn($user);
+        $createdBy = m::mock();
+        $item->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
+        $createdBy->expects('getId')->withNoArgs()->andReturn($user);
 
         $expectedData = [
             'id' => 'cert_roadworthiness',

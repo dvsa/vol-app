@@ -92,7 +92,9 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
         $irhpApplication->expects('getOutstandingApplicationFees')->withNoArgs()
             ->andReturn($existingFees);
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);
         $irhpApplication->expects('getApplicationFeeProductRefsAndQuantities')->withNoArgs()
             ->andReturn($productRefsAndQuantities);

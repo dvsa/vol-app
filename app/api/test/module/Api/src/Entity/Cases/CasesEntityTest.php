@@ -562,7 +562,9 @@ final class CasesEntityTest extends EntityTester
 
         $sut = m::mock(Entity::class)->makePartial();
 
-        $sut->shouldReceive('getStays->matching')
+        $stays = m::mock();
+        $sut->expects('getStays')->withNoArgs()->andReturn($stays);
+        $stays->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturnUsing(
                 function (Criteria $criteria) use ($stayType) {

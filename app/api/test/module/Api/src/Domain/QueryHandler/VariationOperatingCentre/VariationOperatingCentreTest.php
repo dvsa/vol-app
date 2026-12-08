@@ -36,9 +36,6 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
-
         parent::setUp();
     }
 

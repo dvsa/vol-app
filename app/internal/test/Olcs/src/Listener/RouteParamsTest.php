@@ -39,7 +39,9 @@ final class RouteParamsTest extends TestCase
         $params = ['test' => 'value'];
 
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->shouldReceive('getRouteMatch->getParams')->andReturn($params);
+        $routeMatch = m::mock();
+        $mockEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getParams')->withNoArgs()->andReturn($params);
 
         $sut = new RouteParams();
 

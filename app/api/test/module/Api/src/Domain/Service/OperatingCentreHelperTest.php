@@ -128,8 +128,6 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $docCollection = new ArrayCollection();
 
-        $xoc->shouldReceive('getOperatingCentre->getAdDocuments')->andReturn($docCollection);
-
         if (!empty($expected)) {
             $this->expectException(ValidationException::class);
             $this->expectExceptionMessage(var_export($expected, true));

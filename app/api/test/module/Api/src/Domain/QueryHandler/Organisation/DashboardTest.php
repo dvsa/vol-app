@@ -67,9 +67,6 @@ final class DashboardTest extends QueryHandlerTestCase
             ->setId($variationId)
             ->setIsVariation(true);
         $mockVariation
-            ->shouldReceive('getStatus->getId')
-            ->andReturn(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED);
-        $mockVariation
             ->expects('serialize')->with(['licenceType', 'status', 'licence'])->andReturn(['id' => $variationId]);
 
         $licences = new ArrayCollection();

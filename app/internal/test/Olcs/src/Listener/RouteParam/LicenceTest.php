@@ -111,7 +111,9 @@ final class LicenceTest extends TestCase
 
             $mockLicenceService->expects('setId')->with($licenceId)->andReturnNull();
 
-            $mockViewHelperManager->shouldReceive('get->getContainer')->with('licence')->andReturn(
+            $get = m::mock();
+            $mockViewHelperManager->shouldReceive('get')->with('placeholder')->times(3)->andReturn($get);
+            $get->expects('getContainer')->with('licence')->andReturn(
                 m::mock(Placeholder::class)
                     ->shouldReceive('set')
                     ->with($licenceData)
@@ -119,7 +121,7 @@ final class LicenceTest extends TestCase
                     ->andReturnNull()
                     ->getMock()
             );
-            $mockViewHelperManager->shouldReceive('get->getContainer')->with('note')->andReturn(
+            $get->expects('getContainer')->with('note')->andReturn(
                 m::mock(Placeholder::class)
                     ->shouldReceive('set')
                     ->with('latest note')
@@ -127,7 +129,7 @@ final class LicenceTest extends TestCase
                     ->andReturnNull()
                     ->getMock()
             );
-            $mockViewHelperManager->shouldReceive('get->getContainer')->with('isPriorityNote')->andReturn(
+            $get->expects('getContainer')->with('isPriorityNote')->andReturn(
                 m::mock(Placeholder::class)
                     ->shouldReceive('set')
                     ->with(true)

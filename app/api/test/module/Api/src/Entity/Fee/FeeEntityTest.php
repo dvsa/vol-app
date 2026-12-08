@@ -246,8 +246,18 @@ final class FeeEntityTest extends EntityTester
         // getMock() on a demeter-chain expectation returns the last mock in the chain, so return the root explicitly
         $irhpApplication = static function () use ($irhpPermitStartDate) {
             $irhpApplication = m::mock(IrhpApplication::class);
+            $irhpPermitApplicationsMock = m::mock();
             $irhpApplication
-                ->shouldReceive('getIrhpPermitApplications->first->getIrhpPermitWindow->getIrhpPermitStock->getValidFrom')
+                ->expects('getIrhpPermitApplications')
+                ->withNoArgs()
+                ->andReturn($irhpPermitApplicationsMock);
+            $first = m::mock();
+            $irhpPermitApplicationsMock->expects('first')->withNoArgs()->andReturn($first);
+            $irhpPermitWindow = m::mock();
+            $first->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+            $irhpPermitStock = m::mock();
+            $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+            $irhpPermitStock->expects('getValidFrom')
                 ->with(true)
                 ->andReturn($irhpPermitStartDate);
 
@@ -256,8 +266,9 @@ final class FeeEntityTest extends EntityTester
 
         $irhpApplicationWithoutIrhpPermitApp = static function () {
             $irhpApplication = m::mock(IrhpApplication::class);
-            $irhpApplication
-                ->shouldReceive('getIrhpPermitApplications->first')
+            $irhpPermitApplications = m::mock();
+            $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()->andReturn($irhpPermitApplications);
+            $irhpPermitApplications->expects('first')->withNoArgs()
                 ->andReturn(null);
 
             return $irhpApplication;
@@ -554,13 +565,17 @@ final class FeeEntityTest extends EntityTester
                     $transaction1 = m::mock(Transaction::class);
                     $transaction1->expects('isOutstanding')->withNoArgs()
                         ->andReturn(false);
-                    $transaction1->shouldReceive('getType->getId')
+                    $type = m::mock();
+                    $transaction1->expects('getType')->withNoArgs()->andReturn($type);
+                    $type->expects('getId')->withNoArgs()
                         ->andReturn(Transaction::TYPE_WAIVE);
 
                     $transaction2 = m::mock(Transaction::class);
                     $transaction2->expects('isOutstanding')->withNoArgs()
                         ->andReturn(true);
-                    $transaction2->shouldReceive('getType->getId')
+                    $typeMock = m::mock();
+                    $transaction2->expects('getType')->withNoArgs()->andReturn($typeMock);
+                    $typeMock->expects('getId')->withNoArgs()
                         ->andReturn(Transaction::TYPE_WAIVE);
 
                     $feeTransaction1 = m::mock(FeeTransaction::class)
@@ -1076,7 +1091,9 @@ final class FeeEntityTest extends EntityTester
     {
         $createFeeTransaction = static function (bool $isComplete) {
             $feeTransaction = m::mock(FeeTransaction::class);
-            $feeTransaction->shouldReceive('getTransaction->isComplete')
+            $transaction = m::mock();
+            $feeTransaction->shouldReceive('getTransaction')->withNoArgs()->zeroOrMoreTimes()->andReturn($transaction);
+            $transaction->shouldReceive('isComplete')->withNoArgs()
                 ->andReturn($isComplete);
             $feeTransaction->shouldReceive('getAmount')->withNoArgs()
                 ->andReturn('10.00');
@@ -1269,7 +1286,9 @@ final class FeeEntityTest extends EntityTester
         $licence = m::mock(Licence::class);
         $feeType = m::mock(FeeType::class);
 
-        $licence->shouldReceive('getTrafficArea->getSalesPersonReference')
+        $trafficArea = m::mock();
+        $licence->shouldReceive('getTrafficArea')->withNoArgs()->zeroOrMoreTimes()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getSalesPersonReference')->withNoArgs()
             ->andReturn($trafficAreaRef);
 
         $feeType->shouldReceive('getCostCentreRef')->withNoArgs()

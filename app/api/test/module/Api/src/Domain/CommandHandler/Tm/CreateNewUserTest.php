@@ -229,7 +229,9 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->andReturn('ORG1');
+        $licence = m::mock();
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
         $this->mockedAdapter->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once()
             ->andReturnNull();
@@ -483,7 +485,9 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->andReturn('ORG1');
+        $licence = m::mock();
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
         $this->mockedAdapter->expects('register')
             ->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->andThrow(ClientException::class, '', 1);

@@ -19,6 +19,7 @@ use Dvsa\Olcs\Transfer\Command\Licence\CreatePsvDiscs as Cmd;
 use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\PsvDisc as PsvDiscEntity;
+use Doctrine\Common\Collections\Criteria;
 
 /**
  * Create Psv Discs Test
@@ -64,7 +65,11 @@ final class CreatePsvDiscsTest extends AbstractCommandHandlerTestCase
         $licence = $this->references[LicenceEntity::class][111];
         $licence->updateTotAuthHgvVehicles(10);
 
-        $licence->shouldReceive('getPsvDiscs->matching->count')
+        $psvDiscs = m::mock();
+        $licence->expects('getPsvDiscs')->withNoArgs()->andReturn($psvDiscs);
+        $matching = m::mock();
+        $psvDiscs->expects('matching')->with(m::type(Criteria::class))->andReturn($matching);
+        $matching->expects('count')->withNoArgs()
             ->andReturn(5);
 
         $this->expectException(ValidationException::class);
@@ -85,7 +90,11 @@ final class CreatePsvDiscsTest extends AbstractCommandHandlerTestCase
         $licence = $this->references[LicenceEntity::class][111];
         $licence->updateTotAuthHgvVehicles(10);
 
-        $licence->shouldReceive('getPsvDiscs->matching->count')
+        $psvDiscs = m::mock();
+        $licence->expects('getPsvDiscs')->withNoArgs()->andReturn($psvDiscs);
+        $matching = m::mock();
+        $psvDiscs->expects('matching')->with(m::type(Criteria::class))->andReturn($matching);
+        $matching->expects('count')->withNoArgs()
             ->andReturn(5);
 
         $this->repoMap['PsvDisc']->expects('createPsvDiscs')->with(111, 2, false)->andReturnNull();

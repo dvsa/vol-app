@@ -273,7 +273,9 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         /** @var Entity\Doc\DocTemplate $template */
         $template = m::mock(Entity\Doc\DocTemplate::class)->makePartial();
         $template->setDescription('Foo-:Bar_Cake Cheese');
-        $template->shouldReceive('getDocument->getIdentifier')
+        $document = m::mock();
+        $template->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->expects('getIdentifier')->withNoArgs()
             ->andReturn('Foo-Bar_Cake Cheese.rtf');
 
         $this->repoMap['DocTemplate']->expects('fetchById')
@@ -322,7 +324,9 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         /** @var Entity\Doc\DocTemplate $template */
         $template = m::mock(Entity\Doc\DocTemplate::class)->makePartial();
         $template->setDescription('Foo-:Bar_Cake Cheese');
-        $template->shouldReceive('getDocument->getIdentifier')
+        $document = m::mock();
+        $template->shouldReceive('getDocument')->withNoArgs()->atLeast()->once()->andReturn($document);
+        $document->shouldReceive('getIdentifier')->withNoArgs()
             ->andReturn($templateIdentifier);
 
         $this->repoMap['DocTemplate']->expects('fetchById')

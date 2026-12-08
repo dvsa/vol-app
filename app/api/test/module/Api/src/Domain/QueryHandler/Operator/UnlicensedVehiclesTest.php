@@ -54,8 +54,9 @@ final class UnlicensedVehiclesTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($organisation);
 
-        $organisation
-            ->shouldReceive('getLicences->first')
+        $licences = m::mock();
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->shouldReceive('first')->withNoArgs()
             ->once()
             ->andReturn($licence);
 

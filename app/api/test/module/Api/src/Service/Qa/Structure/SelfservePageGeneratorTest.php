@@ -56,7 +56,9 @@ final class SelfservePageGeneratorTest extends MockeryTestCase
         $questionEntity->expects('getActiveQuestionText')
             ->withNoArgs()
             ->andReturn($questionTextEntity);
-        $questionEntity->shouldReceive('getSubmitOptions->getId')
+        $submitOptions = m::mock();
+        $questionEntity->expects('getSubmitOptions')->withNoArgs()->andReturn($submitOptions);
+        $submitOptions->expects('getId')
             ->withNoArgs()
             ->andReturn($submitOptionsName);
 

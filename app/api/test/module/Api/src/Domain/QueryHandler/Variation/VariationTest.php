@@ -43,9 +43,6 @@ final class VariationTest extends QueryHandlerTestCase
             ),
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
-
         parent::setUp();
     }
 

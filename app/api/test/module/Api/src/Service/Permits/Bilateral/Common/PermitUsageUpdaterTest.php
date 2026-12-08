@@ -23,7 +23,9 @@ final class PermitUsageUpdaterTest extends MockeryTestCase
         $newPermitUsage = 'new_permit_usage_selection';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity->getBilateralPermitUsageSelection')
+        $qaEntity = m::mock();
+        $qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $qaEntity->expects('getBilateralPermitUsageSelection')
             ->withNoArgs()
             ->andReturn($oldPermitUsage);
 

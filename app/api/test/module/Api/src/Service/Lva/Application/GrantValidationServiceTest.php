@@ -55,14 +55,22 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         /** @var Fee $fee1 */
         $fee1 = m::mock(Fee::class)->makePartial();
-        $fee1->shouldReceive('getFeeType->getFeeType->getId')
+        $feeType = m::mock();
+        $fee1->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->expects('getId')->withNoArgs()
             ->andReturn(RefData::FEE_TYPE_VAR);
         $fee1->expects('getFeeStatus')->withNoArgs()
             ->andReturn(new RefData(Fee::STATUS_OUTSTANDING));
 
         /** @var Fee $fee2 */
         $fee2 = m::mock(Fee::class)->makePartial();
-        $fee2->shouldReceive('getFeeType->getFeeType->getId')
+        $feeTypeMock2 = m::mock();
+        $fee2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock3 = m::mock();
+        $feeTypeMock2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock3);
+        $feeTypeMock3->expects('getId')->withNoArgs()
             ->andReturn(RefData::FEE_TYPE_GRANT);
         $fee2->expects('getFeeStatus')->withNoArgs()
             ->andReturn(new RefData(Fee::STATUS_OUTSTANDING));
@@ -74,20 +82,30 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setIsVariation(false);
-        $application->shouldReceive('getApplicationTracking->isValid')
+        $applicationTracking = m::mock();
+        $application->expects('getApplicationTracking')->withNoArgs()->andReturn($applicationTracking);
+        $applicationTracking->expects('isValid')
             ->with($sections)
             ->andReturn(false);
 
-        $application->shouldReceive('getApplicationCompletion->isComplete')
+        $applicationCompletion = m::mock();
+        $application
+            ->shouldReceive('getApplicationCompletion')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($applicationCompletion);
+        $applicationCompletion->expects('isComplete')
             ->andReturn(false);
 
-        $application->shouldReceive('getApplicationCompletion->getIncompleteSections')
+        $applicationCompletion->expects('getIncompleteSections')
             ->andReturn(['foo' => 'bar']);
 
         $application->expects('getFees')->withNoArgs()
             ->andReturn($fees);
 
-        $application->shouldReceive('getLicence->getEnforcementArea')
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getEnforcementArea')->withNoArgs()
             ->andReturn(null);
 
         $application->expects('isGoods')->withNoArgs()
@@ -122,14 +140,22 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         /** @var Fee $fee1 */
         $fee1 = m::mock(Fee::class)->makePartial();
-        $fee1->shouldReceive('getFeeType->getFeeType->getId')
+        $feeType = m::mock();
+        $fee1->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->expects('getId')->withNoArgs()
             ->andReturn(RefData::FEE_TYPE_VAR);
         $fee1->expects('getFeeStatus')->withNoArgs()
             ->andReturn(new RefData(Fee::STATUS_OUTSTANDING));
 
         /** @var Fee $fee2 */
         $fee2 = m::mock(Fee::class)->makePartial();
-        $fee2->shouldReceive('getFeeType->getFeeType->getId')
+        $feeTypeMock2 = m::mock();
+        $fee2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock3 = m::mock();
+        $feeTypeMock2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock3);
+        $feeTypeMock3->expects('getId')->withNoArgs()
             ->andReturn(RefData::FEE_TYPE_GRANT);
         $fee2->expects('getFeeStatus')->withNoArgs()
             ->andReturn(new RefData(Fee::STATUS_OUTSTANDING));
@@ -141,20 +167,32 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setIsVariation(false);
-        $application->shouldReceive('getApplicationTracking->isValid')
+        $applicationTracking = m::mock();
+        $application->expects('getApplicationTracking')->withNoArgs()->andReturn($applicationTracking);
+        $applicationTracking->expects('isValid')
             ->with($sections)
             ->andReturn(false);
 
-        $application->shouldReceive('getApplicationCompletion->isComplete')
+        $applicationCompletion = m::mock();
+        $application
+            ->shouldReceive('getApplicationCompletion')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($applicationCompletion);
+        $applicationCompletion->expects('isComplete')
+            ->with(['type_of_licence', 'business_type', 'business_details', 'addresses', 'people', 'taxi_phv'])
             ->andReturn(false);
 
-        $application->shouldReceive('getApplicationCompletion->getIncompleteSections')
+        $applicationCompletion->expects('getIncompleteSections')
+            ->with(['type_of_licence', 'business_type', 'business_details', 'addresses', 'people', 'taxi_phv'])
             ->andReturn(['foo' => 'bar']);
 
         $application->expects('getFees')->withNoArgs()
             ->andReturn($fees);
 
-        $application->shouldReceive('getLicence->getEnforcementArea')
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getEnforcementArea')->withNoArgs()
             ->andReturn(null);
 
         $application->expects('isGoods')->withNoArgs()
@@ -184,18 +222,20 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setIsVariation(false);
-        $application->shouldReceive('getApplicationTracking->isValid')
+        $applicationTracking = m::mock();
+        $application->expects('getApplicationTracking')->withNoArgs()->andReturn($applicationTracking);
+        $applicationTracking->expects('isValid')
             ->with($sections)
             ->andReturn(true);
 
-        $application->shouldReceive('getApplicationCompletion->isComplete')
+        $applicationCompletion = m::mock();
+        $application->expects('getApplicationCompletion')->withNoArgs()->andReturn($applicationCompletion);
+        $applicationCompletion->expects('isComplete')
+            ->with(['type_of_licence', 'business_type', 'business_details', 'addresses', 'people', 'taxi_phv'])
             ->andReturn(true);
 
         $application->expects('getFees')->withNoArgs()
             ->andReturn($fees);
-
-        $application->shouldReceive('getLicence->getEnforcementArea')
-            ->andReturn(['foo']);
 
         $application->expects('isGoods')->withNoArgs()
             ->andReturn(false)
@@ -227,14 +267,22 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         /** @var Fee $fee1 */
         $fee1 = m::mock(Fee::class)->makePartial();
-        $fee1->shouldReceive('getFeeType->getFeeType->getId')
+        $feeType = m::mock();
+        $fee1->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->expects('getId')->withNoArgs()
             ->andReturn(RefData::FEE_TYPE_VAR);
         $fee1->expects('getFeeStatus')->withNoArgs()
             ->andReturn(new RefData(Fee::STATUS_OUTSTANDING));
 
         /** @var Fee $fee2 */
         $fee2 = m::mock(Fee::class)->makePartial();
-        $fee2->shouldReceive('getFeeType->getFeeType->getId')
+        $feeTypeMock2 = m::mock();
+        $fee2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock3 = m::mock();
+        $feeTypeMock2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock3);
+        $feeTypeMock3->expects('getId')->withNoArgs()
             ->andReturn(RefData::FEE_TYPE_GRANT);
         $fee2->expects('getFeeStatus')->withNoArgs()
             ->andReturn(new RefData(Fee::STATUS_OUTSTANDING));
@@ -246,7 +294,9 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setIsVariation(true);
-        $application->shouldReceive('getApplicationTracking->isValid')
+        $applicationTracking = m::mock();
+        $application->expects('getApplicationTracking')->withNoArgs()->andReturn($applicationTracking);
+        $applicationTracking->expects('isValid')
             ->with($sections)
             ->andReturn(false);
 
@@ -282,14 +332,22 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
 
         /** @var Fee $fee1 */
         $fee1 = m::mock(Fee::class)->makePartial();
-        $fee1->shouldReceive('getFeeType->getFeeType->getId')
+        $feeType = m::mock();
+        $fee1->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->expects('getId')->withNoArgs()
             ->andReturn(RefData::FEE_TYPE_VAR);
         $fee1->expects('getFeeStatus')->withNoArgs()
             ->andReturn(new RefData(Fee::STATUS_OUTSTANDING));
 
         /** @var Fee $fee2 */
         $fee2 = m::mock(Fee::class)->makePartial();
-        $fee2->shouldReceive('getFeeType->getFeeType->getId')
+        $feeTypeMock2 = m::mock();
+        $fee2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock3 = m::mock();
+        $feeTypeMock2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock3);
+        $feeTypeMock3->expects('getId')->withNoArgs()
             ->andReturn(RefData::FEE_TYPE_GRANT);
         $fee2->expects('getFeeStatus')->withNoArgs()
             ->andReturn(new RefData(Fee::STATUS_OUTSTANDING));
@@ -301,7 +359,9 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setIsVariation(true);
-        $application->shouldReceive('getApplicationTracking->isValid')
+        $applicationTracking = m::mock();
+        $application->expects('getApplicationTracking')->withNoArgs()->andReturn($applicationTracking);
+        $applicationTracking->expects('isValid')
             ->with($sections)
             ->andReturn(false);
 
@@ -336,11 +396,21 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         $application->setS4s(new \Doctrine\Common\Collections\ArrayCollection());
         $application->addS4s($s4);
         $application->expects('getOverrideOoo')->withNoArgs()->andReturn('Y');
-        $application->shouldReceive('getApplicationTracking->isValid')->andReturn(true);
-        $application->shouldReceive('getApplicationCompletion->isComplete')->andReturn(false);
-        $application->shouldReceive('getApplicationCompletion->getIncompleteSections')->andReturn(['foo' => 'bar']);
+        $applicationTracking = m::mock();
+        $application->expects('getApplicationTracking')->withNoArgs()->andReturn($applicationTracking);
+        $applicationTracking->expects('isValid')->with([])->andReturn(true);
+        $applicationCompletion = m::mock();
+        $application
+            ->shouldReceive('getApplicationCompletion')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($applicationCompletion);
+        $applicationCompletion->expects('isComplete')->andReturn(false);
+        $applicationCompletion->expects('getIncompleteSections')->andReturn(['foo' => 'bar']);
         $application->expects('getFees')->withNoArgs()->andReturn(new ArrayCollection());
-        $application->shouldReceive('getLicence->getEnforcementArea')->andReturn(null);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getEnforcementArea')->withNoArgs()->andReturn(null);
 
         $this->sectionAccessService->expects('getAccessibleSections')->andReturn([]);
 
@@ -360,11 +430,21 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         $application->expects('getOutOfOppositionDate')->withNoArgs()->andReturn(ApplicationEntity::UNKNOWN);
         $application->expects('getOutOfRepresentationDate')->withNoArgs()->andReturn(ApplicationEntity::UNKNOWN);
 
-        $application->shouldReceive('getApplicationTracking->isValid')->andReturn(true);
-        $application->shouldReceive('getApplicationCompletion->isComplete')->andReturn(false);
-        $application->shouldReceive('getApplicationCompletion->getIncompleteSections')->andReturn(['foo' => 'bar']);
+        $applicationTracking = m::mock();
+        $application->expects('getApplicationTracking')->withNoArgs()->andReturn($applicationTracking);
+        $applicationTracking->expects('isValid')->with([])->andReturn(true);
+        $applicationCompletion = m::mock();
+        $application
+            ->shouldReceive('getApplicationCompletion')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($applicationCompletion);
+        $applicationCompletion->expects('isComplete')->andReturn(false);
+        $applicationCompletion->expects('getIncompleteSections')->andReturn(['foo' => 'bar']);
         $application->expects('getFees')->withNoArgs()->andReturn(new ArrayCollection());
-        $application->shouldReceive('getLicence->getEnforcementArea')->andReturn(null);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getEnforcementArea')->withNoArgs()->andReturn(null);
 
         $this->sectionAccessService->expects('getAccessibleSections')->andReturn([]);
 
@@ -384,11 +464,21 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         $application->expects('getOutOfOppositionDate')->withNoArgs()->andReturn(new \DateTime('2093-12-02'));
         $application->expects('getOutOfRepresentationDate')->withNoArgs()->andReturn(new \DateTime('2056-03-23'));
 
-        $application->shouldReceive('getApplicationTracking->isValid')->andReturn(true);
-        $application->shouldReceive('getApplicationCompletion->isComplete')->andReturn(false);
-        $application->shouldReceive('getApplicationCompletion->getIncompleteSections')->andReturn(['foo' => 'bar']);
+        $applicationTracking = m::mock();
+        $application->expects('getApplicationTracking')->withNoArgs()->andReturn($applicationTracking);
+        $applicationTracking->expects('isValid')->with([])->andReturn(true);
+        $applicationCompletion = m::mock();
+        $application
+            ->shouldReceive('getApplicationCompletion')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($applicationCompletion);
+        $applicationCompletion->expects('isComplete')->andReturn(false);
+        $applicationCompletion->expects('getIncompleteSections')->andReturn(['foo' => 'bar']);
         $application->expects('getFees')->withNoArgs()->andReturn(new ArrayCollection());
-        $application->shouldReceive('getLicence->getEnforcementArea')->andReturn(null);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getEnforcementArea')->withNoArgs()->andReturn(null);
 
         $this->sectionAccessService->expects('getAccessibleSections')->andReturn([]);
 
@@ -425,9 +515,17 @@ final class GrantValidationServiceTest extends \Mockery\Adapter\Phpunit\MockeryT
         $application->expects('getS4s')->withNoArgs()->andReturn(new ArrayCollection());
         $application->expects('getOverrideOoo')->withNoArgs()->andReturn('Y');
         $application->expects('getFees')->withNoArgs()->andReturn(new ArrayCollection());
-        $application->shouldReceive('getApplicationCompletion->isComplete')->andReturn(true);
+        $applicationCompletion = m::mock();
+        $application
+            ->shouldReceive('getApplicationCompletion')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($applicationCompletion);
+        $applicationCompletion->shouldReceive('isComplete')->andReturn(true);
         $application->shouldReceive('isGoods')->withNoArgs()->andReturn(true);
-        $application->shouldReceive('getLicence->getEnforcementArea')->andReturn(['foo']);
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('getEnforcementArea')->withNoArgs()->andReturn(['foo']);
         $application->shouldReceive('hasVariationChanges')->withNoArgs()->andReturn(true);
         $application->shouldReceive('getSectionsRequiringAttention')->withNoArgs()->andReturn([]);
 

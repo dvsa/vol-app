@@ -86,7 +86,12 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(User::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         /** @var ConditionUndertaking $cu1 */
@@ -150,7 +155,12 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(User::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         /** @var ConditionUndertaking $lcu1 */
@@ -213,7 +223,12 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(User::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         /** @var ConditionUndertaking $lcu1 */

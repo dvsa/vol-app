@@ -47,9 +47,14 @@ final class GenericAnswerClearerTest extends MockeryTestCase
     {
         $answer = m::mock(Answer::class);
 
-        $this->qaContext->shouldReceive('getQaEntity->getAnswers->remove')
+        $qaEntity = m::mock();
+        $this->qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $answers = m::mock();
+        $qaEntity->expects('getAnswers')->withNoArgs()->andReturn($answers);
+        $answers->shouldReceive('remove')
             ->with($answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)

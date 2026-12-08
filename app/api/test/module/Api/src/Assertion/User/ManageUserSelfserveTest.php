@@ -43,13 +43,27 @@ final class ManageUserSelfserveTest extends MockeryTestCase
     ): void {
         $currentUser = m::mock(User::class);
         $currentUser->shouldReceive('getUserType')->withNoArgs()->andReturn($currentUserType);
-        $currentUser->shouldReceive('getPartnerContactDetails->getId')->andReturn($currentUserEntityId);
+        $partnerContactDetails = m::mock();
+        $currentUser
+            ->shouldReceive('getPartnerContactDetails')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($partnerContactDetails);
+        $partnerContactDetails->shouldReceive('getId')->withNoArgs()->andReturn($currentUserEntityId);
 
         $user = m::mock(User::class);
         $user->shouldReceive('getUserType')->withNoArgs()->andReturn($userType);
-        $user->shouldReceive('getPartnerContactDetails->getId')->andReturn($userEntityId);
+        $partnerContactDetailsMock = m::mock();
+        $user
+            ->shouldReceive('getPartnerContactDetails')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($partnerContactDetailsMock);
+        $partnerContactDetailsMock->shouldReceive('getId')->withNoArgs()->andReturn($userEntityId);
 
-        $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
         $this->auth->shouldReceive('isGranted')
             ->once()
@@ -78,13 +92,19 @@ final class ManageUserSelfserveTest extends MockeryTestCase
     ): void {
         $currentUser = m::mock(User::class);
         $currentUser->shouldReceive('getUserType')->withNoArgs()->andReturn($currentUserType);
-        $currentUser->shouldReceive('getLocalAuthority->getId')->andReturn($currentUserEntityId);
+        $localAuthority = m::mock();
+        $currentUser->shouldReceive('getLocalAuthority')->withNoArgs()->zeroOrMoreTimes()->andReturn($localAuthority);
+        $localAuthority->shouldReceive('getId')->withNoArgs()->andReturn($currentUserEntityId);
 
         $user = m::mock(User::class);
         $user->shouldReceive('getUserType')->withNoArgs()->andReturn($userType);
-        $user->shouldReceive('getLocalAuthority->getId')->andReturn($userEntityId);
+        $localAuthorityMock = m::mock();
+        $user->shouldReceive('getLocalAuthority')->withNoArgs()->zeroOrMoreTimes()->andReturn($localAuthorityMock);
+        $localAuthorityMock->shouldReceive('getId')->withNoArgs()->andReturn($userEntityId);
 
-        $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
         $this->auth->shouldReceive('isGranted')
             ->once()

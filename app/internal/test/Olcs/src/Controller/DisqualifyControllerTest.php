@@ -12,6 +12,7 @@ use Laminas\Form\Form;
 use Laminas\View\HelperPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\InputFilter\InputFilterInterface;
 
 /**
  * DisqualifyController
@@ -311,8 +312,10 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
     public function testIndexActionNoParam(): void
     {
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(false);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
 
         $this->expectException(\RuntimeException::class);
 
@@ -326,8 +329,10 @@ final class DisqualifyControllerTest extends MockeryTestCase
             'id' => null,
         ];
 
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(false);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
 
         $this->sut->shouldReceive('getPerson')->with(12)->once()->andReturn($data);
 
@@ -361,8 +366,10 @@ final class DisqualifyControllerTest extends MockeryTestCase
             'isDisqualified' => 'N',
         ];
 
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(false);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
 
         $this->sut->shouldReceive('getPerson')->with(12)->once()->andReturn($data);
 
@@ -374,7 +381,11 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('setData')->with($postData)->once()->andReturnNull();
-        $mockForm->shouldReceive('getInputFilter->get->setRequired')->with(false)->once();
+        $inputFilter = m::mock(InputFilterInterface::class);
+        $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
+        $get = m::mock();
+        $inputFilter->expects('get')->with('startDate')->andReturn($get);
+        $get->shouldReceive('setRequired')->with(false)->once()->andReturnNull();
         $mockForm->shouldReceive('isValid')->with()->once()->andReturn(true);
         $mockForm->shouldReceive('getData')->with()->once()->andReturn(['FORM_DATA']);
 
@@ -406,8 +417,10 @@ final class DisqualifyControllerTest extends MockeryTestCase
             'isDisqualified' => 'N',
         ];
 
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(false);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
 
         $this->sut->shouldReceive('getPerson')->with(12)->once()->andReturn($data);
 
@@ -419,7 +432,11 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('setData')->with($postData)->once()->andReturnNull();
-        $mockForm->shouldReceive('getInputFilter->get->setRequired')->with(false)->once();
+        $inputFilter = m::mock(InputFilterInterface::class);
+        $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
+        $get = m::mock();
+        $inputFilter->expects('get')->with('startDate')->andReturn($get);
+        $get->shouldReceive('setRequired')->with(false)->once()->andReturnNull();
         $mockForm->shouldReceive('isValid')->with()->once()->andReturn(false);
 
         $this->mockFormHelper->shouldReceive('createForm')->with('Disqualify')->once()->andReturn($mockForm);
@@ -437,8 +454,10 @@ final class DisqualifyControllerTest extends MockeryTestCase
             'id' => null,
         ];
 
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(191);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(191);
 
         $this->sut->shouldReceive('getOrganisation')->with(191)->once()->andReturn($data);
 
@@ -785,9 +804,13 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
     public function testCloseAjaxOperator(): void
     {
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(null);
+        $params = m::mock();
+        $this->sut->expects('params')->withNoArgs()->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(null);
 
-        $this->sut->shouldReceive('redirect->toRouteAjax')->with('operator', [], [], true)->once()
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRouteAjax')->with('operator', [], [], true)->once()
             ->andReturn('RESPONSE');
 
         $this->assertSame('RESPONSE', $this->sut->closeAjax());
@@ -795,10 +818,14 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
     public function testCloseAjaxPersonOperator(): void
     {
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(912);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(912);
 
-        $this->sut->shouldReceive('redirect->toRouteAjax')->with('operator/people', [], [], true)->once()
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRouteAjax')->with('operator/people', [], [], true)->once()
             ->andReturn('RESPONSE');
 
         $this->assertSame('RESPONSE', $this->sut->closeAjax());
@@ -806,11 +833,15 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
     public function testCloseAjaxPersonLicence(): void
     {
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('licence')->once()->andReturn(912);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->times(3)->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('licence')->once()->andReturn(912);
 
-        $this->sut->shouldReceive('redirect->toRouteAjax')->with('lva-licence/people', [], [], true)->once()
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRouteAjax')->with('lva-licence/people', [], [], true)->once()
             ->andReturn('RESPONSE');
 
         $this->assertSame('RESPONSE', $this->sut->closeAjax());
@@ -818,12 +849,16 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
     public function testCloseAjaxPersonApplication(): void
     {
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('licence')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('application')->once()->andReturn(912);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->times(4)->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('licence')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('application')->once()->andReturn(912);
 
-        $this->sut->shouldReceive('redirect->toRouteAjax')->with('lva-application/people', [], [], true)->once()
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRouteAjax')->with('lva-application/people', [], [], true)->once()
             ->andReturn('RESPONSE');
 
         $this->assertSame('RESPONSE', $this->sut->closeAjax());
@@ -831,13 +866,17 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
     public function testCloseAjaxPersonVariation(): void
     {
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('licence')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('application')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('variation')->twice()->andReturn(912);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->times(6)->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('licence')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('application')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('variation')->twice()->andReturn(912);
 
-        $this->sut->shouldReceive('redirect->toRouteAjax')->with('lva-variation/people', ['application' => 912])->once()
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRouteAjax')->with('lva-variation/people', ['application' => 912])->once()
             ->andReturn('RESPONSE');
 
         $this->assertSame('RESPONSE', $this->sut->closeAjax());
@@ -845,11 +884,13 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
     public function testCloseAjaxError(): void
     {
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->once()->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('licence')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('application')->once()->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('variation')->once()->andReturn(false);
+        $params = m::mock();
+        $this->sut->shouldReceive('params')->withNoArgs()->times(5)->andReturn($params);
+        $params->shouldReceive('fromRoute')->with('person')->once()->andReturn(12);
+        $params->shouldReceive('fromRoute')->with('organisation')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('licence')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('application')->once()->andReturn(false);
+        $params->shouldReceive('fromRoute')->with('variation')->once()->andReturn(false);
 
         $this->expectException(\RuntimeException::class);
 

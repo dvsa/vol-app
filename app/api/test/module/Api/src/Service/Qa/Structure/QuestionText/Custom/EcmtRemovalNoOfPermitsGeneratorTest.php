@@ -33,12 +33,18 @@ final class EcmtRemovalNoOfPermitsGeneratorTest extends MockeryTestCase
             ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
-        $questionText->shouldReceive('getGuidance->getTranslateableText->getParameter')
+        $guidance = m::mock();
+        $questionText->expects('getGuidance')->withNoArgs()->andReturn($guidance);
+        $translateableText = m::mock();
+        $guidance->expects('getTranslateableText')->withNoArgs()->andReturn($translateableText);
+        $translateableText->expects('getParameter')
             ->with(0)
             ->andReturn($translateableTextParameter);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity->getFeePerPermit')
+        $qaEntity = m::mock();
+        $qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $qaEntity->expects('getFeePerPermit')
             ->with(null, $feeTypeEntity)
             ->andReturn($feePerPermit);
 

@@ -188,8 +188,9 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
-        $irhpPermitApplication
-            ->shouldReceive('getIrhpApplication->isUnderConsideration')
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('isUnderConsideration')->withNoArgs()
             ->andReturn($isUc);
 
         $emissionsCategory = m::mock(RefData::class);
@@ -211,8 +212,9 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
-        $irhpPermitApplication
-            ->shouldReceive('getIrhpApplication->isUnderConsideration')
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(true);
 
         $emissionsCategory = m::mock(RefData::class);
@@ -240,8 +242,9 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
-        $irhpPermitApplication
-            ->shouldReceive('getIrhpApplication->isUnderConsideration')
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(false);
 
         $emissionsCategory = m::mock(RefData::class);
@@ -260,8 +263,9 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
-        $irhpPermitApplication
-            ->shouldReceive('getIrhpApplication->isUnderConsideration')
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->shouldReceive('getIrhpApplication')->withNoArgs()->twice()->andReturn($irhpApplication);
+        $irhpApplication->shouldReceive('isUnderConsideration')->withNoArgs()->twice()
             ->andReturn($uc);
 
         $emissionsCategory = m::mock(RefData::class);

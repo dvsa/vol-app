@@ -53,7 +53,9 @@ final class CreateTaxiPhvTest extends AbstractCommandHandlerTestCase
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class)->makePartial();
         $mockApplication->setId(323);
-        $mockApplication->shouldReceive('getLicence->getId')->with()->once()->andReturn(534);
+        $licence = m::mock();
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->with()->once()->andReturn(534);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()
             ->andReturn($mockApplication);

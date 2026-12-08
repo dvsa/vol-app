@@ -49,7 +49,9 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $adminUserEntity = new UserEntity(9999, UserEntity::USER_TYPE_OPERATOR)
             ->setId(self::ADMIN_USER_ID);
-        $this->mockAuth->shouldReceive('getIdentity->getUser')->once()->andReturn($adminUserEntity);
+        $identity = m::mock();
+        $this->mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->once()->andReturn($adminUserEntity);
 
         parent::setUp();
     }

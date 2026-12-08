@@ -70,7 +70,12 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
         $user = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
         $team = new \Dvsa\Olcs\Api\Entity\User\Team();
         $user->setTeam($team);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')->andReturn($user);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
 
         $this->expectException(
             \Dvsa\Olcs\Api\Domain\Exception\BadRequestException::class
@@ -85,7 +90,12 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
         $user = new \Dvsa\Olcs\Api\Entity\User\User('PID', 'TYPE');
         $user->setId(10);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')->andReturn($user);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Queue\Create::class,

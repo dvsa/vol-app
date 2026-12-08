@@ -38,7 +38,6 @@ final class PageTitleTest extends MockeryTestCase
         $this->placeholder->expects('getContainer')->with('pageTitle')->andReturn($pageTitlePlaceholder);
 
         $app = m::mock();
-        $app->shouldReceive('getMvcEvent->getRouteMatch')->andReturn($this->routeMatch);
 
         /** @var ContainerInterface | m\MockInterface $sm */
         $sm = m::mock(ContainerInterface::class);

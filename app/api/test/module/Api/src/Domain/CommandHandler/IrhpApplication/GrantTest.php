@@ -77,7 +77,12 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication->countPermitsAwarded')
+        $firstIrhpPermitApplication = m::mock();
+        $irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->shouldReceive('countPermitsAwarded')
             ->once()
             ->withNoArgs()
             ->andReturn(10);
@@ -87,7 +92,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($issueFeeProductReference);
 
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(7);
@@ -97,7 +104,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn(55);
 
-        $irhpApplication->shouldReceive('getIrhpPermitType->isEcmtShortTerm')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('isEcmtShortTerm')
             ->once()
             ->withNoArgs()
             ->andReturn($isEcmtShortTerm);

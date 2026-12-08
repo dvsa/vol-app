@@ -13,6 +13,7 @@ use Hamcrest\Core\IsInstanceOf;
 use Mockery as m;
 use PDO;
 use PDOStatement;
+use Doctrine\DBAL\Connection;
 
 final class CheckFkIntegrityTest extends QueryHandlerTestCase
 {
@@ -25,8 +26,9 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = $mockDoctrineEntityManager;
 
         $this->mockPdo = m::mock(PDO::class);
-        $mockDoctrineEntityManager
-            ->shouldReceive('getConnection->getNativeConnection')
+        $connection = m::mock(Connection::class);
+        $mockDoctrineEntityManager->expects('getConnection')->withNoArgs()->andReturn($connection);
+        $connection->expects('getNativeConnection')->withNoArgs()
             ->andReturn($this->mockPdo);
 
         $this->sut = new CheckFkIntegrity();

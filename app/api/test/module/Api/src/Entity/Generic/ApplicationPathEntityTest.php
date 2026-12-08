@@ -70,7 +70,9 @@ final class ApplicationPathEntityTest extends EntityTester
         $applicationSteps = [];
         foreach ([38, 40, 42] as $stepQuestionId) {
             $applicationStep = m::mock(ApplicationStep::class);
-            $applicationStep->shouldReceive('getQuestion->getId')
+            $question = m::mock();
+            $applicationStep->shouldReceive('getQuestion')->withNoArgs()->zeroOrMoreTimes()->andReturn($question);
+            $question->shouldReceive('getId')
                 ->withNoArgs()
                 ->andReturn($stepQuestionId);
             $applicationSteps[] = $applicationStep;

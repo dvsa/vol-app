@@ -42,9 +42,6 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
-
         parent::setUp();
     }
 
@@ -66,7 +63,11 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
         $mockOrganisation = m::mock(OrganisationEntity::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $mockOrganisation->shouldReceive('getLicences->first->getId')->andReturn($licenceId);
+        $licences = m::mock();
+        $mockOrganisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $first = m::mock();
+        $licences->expects('first')->withNoArgs()->andReturn($first);
+        $first->expects('getId')->withNoArgs()->andReturn($licenceId);
         $mockOrganisation->expects('serialize')->with([])->andReturn(['id' => $organisationId]);
 
         $this->repoMap['Organisation']->expects('fetchUsingId')

@@ -42,7 +42,9 @@ final class RedirectTest extends MockeryTestCase
         $options = ['option_1' => 'val 1'];
 
         $mockController = m::mock();
-        $mockController->shouldReceive('getRequest->isXmlHttpRequest')
+        $request = m::mock();
+        $mockController->expects('getRequest')->withNoArgs()->andReturn($request);
+        $request->expects('isXmlHttpRequest')->withNoArgs()
             ->andReturn(false);
 
         $this->sut->expects('getController')->withNoArgs()
@@ -62,18 +64,25 @@ final class RedirectTest extends MockeryTestCase
         $options = ['fragment' => 'frag'];
 
         $mockResponse = m::mock(\Laminas\Http\Response::class);
-        $mockResponse->shouldReceive('getHeaders->addHeaders')
-            ->with(['Content-Type' => 'application/json']);
+        $headers = m::mock();
+        $mockResponse->expects('getHeaders')->withNoArgs()->andReturn($headers);
+        $headers->expects('addHeaders')
+            ->with(['Content-Type' => 'application/json'])
+            ->andReturnNull();
 
         $mockResponse->expects('setContent')
             ->with('{"status":302,"location":"URI"}')
             ->andReturnNull();
 
         $mockController = m::mock(\Laminas\Mvc\Controller\AbstractActionController::class);
-        $mockController->shouldReceive('getRequest->isXmlHttpRequest')
+        $request = m::mock();
+        $mockController->expects('getRequest')->withNoArgs()->andReturn($request);
+        $request->expects('isXmlHttpRequest')->withNoArgs()
             ->andReturn(true);
 
-        $mockController->shouldReceive('url->fromRoute')
+        $url = m::mock();
+        $mockController->expects('url')->withNoArgs()->andReturn($url);
+        $url->expects('fromRoute')
             ->with($route, $params, m::type('array'), false)
             ->andReturnUsing(
                 function ($route, $params, $options) {

@@ -51,7 +51,9 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
         $irhpPermitType->expects('isEcmtShortTerm')->withNoArgs()->andReturn($isShortTerm);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->expects('getIrhpApplication->getIrhpPermitType')
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
         $irhpPermitApplication->expects('generateExpiryDate')

@@ -39,20 +39,26 @@ final class ReadUserSelfserveTest extends MockeryTestCase
         mixed $expected
     ): void {
         $currentUserOrgUser = m::mock(OrganisationUser::class);
-        $currentUserOrgUser->shouldReceive('getOrganisation->getId')->andReturn($currentUserEntityId);
+        $organisation = m::mock();
+        $currentUserOrgUser->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getId')->withNoArgs()->andReturn($currentUserEntityId);
 
         $currentUser = m::mock(User::class)->makePartial();
         $currentUser->shouldReceive('getOrganisationUsers')
             ->withNoArgs()->twice()->andReturn(new ArrayCollection([$currentUserOrgUser]));
 
         $userOrgUser = m::mock(OrganisationUser::class);
-        $userOrgUser->shouldReceive('getOrganisation->getId')->andReturn($userEntityId);
+        $organisationMock = m::mock();
+        $userOrgUser->expects('getOrganisation')->withNoArgs()->andReturn($organisationMock);
+        $organisationMock->expects('getId')->withNoArgs()->andReturn($userEntityId);
 
         $user = m::mock(User::class)->makePartial();
         $user->shouldReceive('getOrganisationUsers')
             ->withNoArgs()->twice()->andReturn(new ArrayCollection([$userOrgUser]));
 
-        $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
         $this->assertEquals($expected, $this->sut->assert($this->auth, $user));
     }

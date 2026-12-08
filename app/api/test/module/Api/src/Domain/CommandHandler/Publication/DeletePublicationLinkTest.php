@@ -44,7 +44,9 @@ final class DeletePublicationLinkTest extends AbstractCommandHandlerTestCase
         $publicationLink = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLink->setPublication($publication);
         $publicationLink->setId($id);
-        $publicationLink->shouldReceive('getPoliceDatas->clear')->once()->andReturnSelf();
+        $policeDatas = m::mock();
+        $publicationLink->expects('getPoliceDatas')->withNoArgs()->andReturn($policeDatas);
+        $policeDatas->shouldReceive('clear')->withNoArgs()->once()->andReturnSelf();
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchUsingId')

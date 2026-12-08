@@ -30,7 +30,9 @@ final class BilateralCriteriaTest extends MockeryTestCase
         $irhpPermitRange->expects('getCabotage')
             ->withNoArgs()
             ->andReturn($rangeCabotage);
-        $irhpPermitRange->shouldReceive('getJourney->getId')
+        $journey = m::mock();
+        $irhpPermitRange->shouldReceive('getJourney')->withNoArgs()->zeroOrMoreTimes()->andReturn($journey);
+        $journey->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($rangeJourneyId);
 

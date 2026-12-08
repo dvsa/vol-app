@@ -37,9 +37,10 @@ Test the hearing text1 filter')]
         $legislationTypes = new ArrayCollection([$legislation1, $legislation2]);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->shouldReceive('getImpounding->getId')->andReturn($impoundingId);
-        $publicationLink->shouldReceive('getImpounding->getVrm')->andReturn($vrm);
-        $publicationLink->shouldReceive('getImpounding->getImpoundingLegislationTypes')->andReturn($legislationTypes);
+        $impounding = m::mock();
+        $publicationLink->shouldReceive('getImpounding')->withNoArgs()->twice()->andReturn($impounding);
+        $impounding->expects('getVrm')->withNoArgs()->andReturn($vrm);
+        $impounding->expects('getImpoundingLegislationTypes')->withNoArgs()->andReturn($legislationTypes);
 
         $input = [];
 

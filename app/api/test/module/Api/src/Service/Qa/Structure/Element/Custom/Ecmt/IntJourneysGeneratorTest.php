@@ -25,7 +25,9 @@ final class IntJourneysGeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $isNi): void
     {
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getLicence->isNi')
+        $licence = m::mock();
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('isNi')->withNoArgs()
             ->andReturn($isNi);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);

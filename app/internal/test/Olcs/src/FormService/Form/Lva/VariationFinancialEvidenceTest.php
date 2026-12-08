@@ -91,7 +91,9 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $formActions = m::mock(ElementInterface::class);
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
-        $formActions->shouldReceive('get->setLabel')->once();
+        $get = m::mock();
+        $formActions->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')->with('internal.save.button')->once()->andReturnNull();
 
         $mockForm->expects('has')->with('form-actions')->andReturn(true);
         $mockForm->shouldReceive('get')->with('form-actions')->twice()->andReturn($formActions);

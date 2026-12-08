@@ -60,7 +60,9 @@ abstract class BaseAbstractDbQueryTestCase extends MockeryTestCase
         $user->setId(1);
 
         $auth = m::mock(AuthorizationService::class);
-        $auth->shouldReceive('getIdentity->getUser')->andReturn($user);
+        $identity = m::mock();
+        $auth->shouldReceive('getIdentity')->withNoArgs()->zeroOrMoreTimes()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($user);
 
         $this->mockUserRepo = m::mock(\Dvsa\Olcs\Api\Domain\Repository\User::class);
 

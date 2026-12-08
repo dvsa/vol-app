@@ -550,7 +550,9 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
 
         $this->expectQuery(OverviewQuery::class, ['id' => $licenceId], $overviewData);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->expects('toRoute')
             ->with('operator-unlicensed', ['organisation' => 1])
             ->andReturn('REDIRECT');
 

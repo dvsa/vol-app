@@ -440,7 +440,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $licence->expects('copyInformationFromApplication')
             ->with($application)
             ->andReturnNull();
-        $licence->shouldReceive('getPsvDiscsNotCeased->count')->with()->once()->andReturn(123);
+        $psvDiscsNotCeased = m::mock();
+        $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
+        $psvDiscsNotCeased->shouldReceive('count')->with()->once()->andReturn(123);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
@@ -522,7 +524,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $licence->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
         $licence->updateTotAuthHgvVehicles(10);
 
-        $licence->shouldReceive('getPsvDiscsNotCeased->count')->with()->once()->andReturn(0);
+        $psvDiscsNotCeased = m::mock();
+        $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
+        $psvDiscsNotCeased->shouldReceive('count')->with()->once()->andReturn(0);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
@@ -644,7 +648,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class);
         $licence->expects('getLicenceType')
             ->withNoArgs()->andReturn($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
-        $licence->shouldReceive('getPsvDiscsNotCeased->count')->andReturn(0);
+        $psvDiscsNotCeased = m::mock();
+        $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
+        $psvDiscsNotCeased->expects('count')->withNoArgs()->andReturn(0);
         $licence->expects('getTotAuthVehicles')->withNoArgs()->andReturn(1);
         $licence->expects('copyInformationFromApplication')->with($application)->andReturnNull();
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);

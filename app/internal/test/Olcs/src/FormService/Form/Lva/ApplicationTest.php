@@ -10,6 +10,7 @@ use Olcs\FormService\Form\Lva\Application;
 use Laminas\Form\Fieldset;
 use Laminas\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\ElementInterface;
 
 /**
  * Application Test
@@ -36,7 +37,9 @@ final class ApplicationTest extends MockeryTestCase
         $form->shouldReceive('get')->with('form-actions')->twice()->andReturn($formActions);
 
         $formActions->expects('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('get->setLabel')->once()->with('internal.save.button');
+        $get = m::mock(ElementInterface::class);
+        $formActions->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')->once()->with('internal.save.button')->andReturnNull();
 
         $this->sut->alterForm($form);
     }

@@ -116,7 +116,12 @@ final class PrintPermitsTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId($userId);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $data = [

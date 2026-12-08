@@ -45,9 +45,6 @@ final class OperatingCentresTest extends QueryHandlerTestCase
                 ->expects('isGranted')->with('selfserve-user', null)->andReturn(false)->getMock(),
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
-
         parent::setUp();
     }
 

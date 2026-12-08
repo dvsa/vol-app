@@ -84,9 +84,15 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $document->allows('getIsExternal')->andReturn(false);
         $document->allows('getMessagingMessage')
             ->andReturn($attachedToMessage ? m::mock(Entity\Messaging\MessagingMessage::class) : null);
-        $document->allows('getCreatedBy->getId')->andReturn($createdBy);
-        $document->allows('getCategory->getId')->andReturn(100);
-        $document->allows('getSubCategory->getId')->andReturn(1000);
+        $createdByMock = m::mock();
+        $document->shouldReceive('getCreatedBy')->withNoArgs()->zeroOrMoreTimes()->andReturn($createdByMock);
+        $createdByMock->allows('getId')->andReturn($createdBy);
+        $category = m::mock();
+        $document->shouldReceive('getCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($category);
+        $category->allows('getId')->andReturn(100);
+        $subCategory = m::mock();
+        $document->shouldReceive('getSubCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($subCategory);
+        $subCategory->allows('getId')->andReturn(1000);
         $document->allows('getDescription')->andReturn('Description');
 
         $this->mockRepo(Repository\Document::class)->shouldReceive('fetchById')->with('123')->andReturn($document);

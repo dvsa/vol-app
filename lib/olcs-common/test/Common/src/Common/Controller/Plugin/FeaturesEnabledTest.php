@@ -27,7 +27,9 @@ final class FeaturesEnabledTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->mvcEvent = m::mock(MvcEvent::class);
-        $this->mvcEvent->shouldReceive('getRouteMatch->getParam')->with('action')->andReturn($this->action);
+        $routeMatch = m::mock();
+        $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getParam')->with('action')->andReturn($this->action);
         $this->querySender = m::mock(QuerySender::class);
     }
 

@@ -53,8 +53,9 @@ final class OverviewTest extends QueryHandlerTestCase
             ->setId($applicationId)
             ->expects('serialize')
             ->andReturn(['id' => $applicationId]);
-        $mockApplication
-            ->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);
         $mockApplication->shouldReceive('getOutOfOppositionDate')->with()->once()->andReturn('OOOD');
         $mockApplication->shouldReceive('getOutOfRepresentationDate')->with()->once()
@@ -91,7 +92,9 @@ final class OverviewTest extends QueryHandlerTestCase
             ->expects('serialize')->withNoArgs()
             ->andReturn(['id' => $licenceId])
             ->getMock();
-        $this->sut->shouldReceive('getQueryHandler->handleQuery')
+        $queryHandler = m::mock();
+        $this->sut->expects('getQueryHandler')->withNoArgs()->andReturn($queryHandler);
+        $queryHandler->expects('handleQuery')
             ->with(m::type(LicenceOverviewQry::class), false)
             ->andReturn($licenceResult);
 

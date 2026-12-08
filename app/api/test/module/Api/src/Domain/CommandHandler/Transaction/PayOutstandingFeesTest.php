@@ -108,7 +108,13 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             )
             ->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();
@@ -1519,7 +1525,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         // add an outstanding waive transaction
         $waive = m::mock(PaymentEntity::class);
-        $waive->shouldReceive('getType->getId')->andReturn(PaymentEntity::TYPE_WAIVE);
+        $type = m::mock();
+        $waive->shouldReceive('getType')->withNoArgs()->twice()->andReturn($type);
+        $type->shouldReceive('getId')->withNoArgs()->twice()->andReturn(PaymentEntity::TYPE_WAIVE);
         $waive->shouldReceive('isOutstanding')->withNoArgs()->times(4)->andReturn(true);
         $waive->expects('getId')->withNoArgs()->andReturn(123);
         $waive->expects('getPaymentMethod')->withNoArgs()->andReturn($this->mapRefData(FeeEntity::METHOD_WAIVE));

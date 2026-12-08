@@ -39,10 +39,14 @@ final class CreateLightGoodsVehicleConditionTest extends AbstractCommandHandlerT
         $licenceId = 62;
 
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('getVehicleType->getId')
+        $vehicleType = m::mock();
+        $application->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
+        $vehicleType->expects('getId')
             ->withNoArgs()
             ->andReturn(RefData::APP_VEHICLE_TYPE_LGV);
-        $application->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 
@@ -76,11 +80,15 @@ final class CreateLightGoodsVehicleConditionTest extends AbstractCommandHandlerT
         $licenceId = 31;
 
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('getVehicleType->getId')
+        $vehicleType = m::mock();
+        $application->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
+        $vehicleType->expects('getId')
             ->withNoArgs()
             ->andReturn($vehicleTypeId);
 
-        $application->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 

@@ -90,9 +90,12 @@ final class VariationSoleTraderTest extends MockeryTestCase
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
-        $formActions->shouldReceive('get->setValue')
+        $get = m::mock();
+        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $get->shouldReceive('setValue')
             ->once()
-            ->with('foo');
+            ->with('foo')
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 
@@ -130,9 +133,12 @@ final class VariationSoleTraderTest extends MockeryTestCase
         $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
         $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
-        $formActions->shouldReceive('get->setValue')
+        $get = m::mock();
+        $formActions->expects('get')->with('disqualify')->andReturn($get);
+        $get->shouldReceive('setValue')
             ->once()
-            ->with('foo');
+            ->with('foo')
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 

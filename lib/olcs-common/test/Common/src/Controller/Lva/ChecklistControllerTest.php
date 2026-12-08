@@ -14,6 +14,7 @@ use Hamcrest\Core\IsEqual;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\ElementInterface;
 
 final class ChecklistControllerTest extends MockeryTestCase
 {
@@ -120,7 +121,11 @@ final class ChecklistControllerTest extends MockeryTestCase
         $form->shouldReceive('setData')->once()->andReturnNull();
         $form->expects('isValid')->withNoArgs()->andReturn($valid);
         $form->shouldReceive('has')->with('smsNumber')->andReturn($hasSms);
-        $form->shouldReceive('get->get->getValue')->andReturn('+447700900123');
+        $get = m::mock(ElementInterface::class);
+        $form->shouldReceive('get')->with('smsNumber')->zeroOrMoreTimes()->andReturn($get);
+        $getMock = m::mock();
+        $get->shouldReceive('get')->with('smsNumber')->zeroOrMoreTimes()->andReturn($getMock);
+        $getMock->shouldReceive('getValue')->withNoArgs()->andReturn('+447700900123');
         return $form;
     }
 

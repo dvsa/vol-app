@@ -15,6 +15,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use LmcRbacMvc\Identity\IdentityInterface;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 final class AvailableLicencesTest extends QueryHandlerTestCase
 {
@@ -44,11 +45,15 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $application = m::mock(IrhpApplication::class);
         $application->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($permitType);
-        $application->shouldReceive('getAssociatedStock->getId')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $application->shouldReceive('getAssociatedStock')->withNoArgs()->zeroOrMoreTimes()->andReturn($associatedStock);
+        $associatedStock->shouldReceive('getId')
             ->times($isMultiStock ? 0 : 1)
             ->withNoArgs()
             ->andReturn($stockId);
-        $application->shouldReceive('getLicence->getId')->once()->withNoArgs()->andReturn($licenceId);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->once()->withNoArgs()->andReturn($licenceId);
         $application->shouldReceive('isNotYetSubmitted')->once()->withNoArgs()->andReturn($isNotYetSubmitted);
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
@@ -61,8 +66,12 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
         $organisation->expects('getId')->withNoArgs()->andReturn($orgId);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $user = m::mock();
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('getIdentity')->withNoArgs()

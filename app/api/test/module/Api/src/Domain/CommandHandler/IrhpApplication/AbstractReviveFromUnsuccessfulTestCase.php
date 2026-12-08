@@ -96,7 +96,12 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
         $this->application->expects('canBeRevivedFromUnsuccessful')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->application->shouldReceive('getFirstIrhpPermitApplication->getIrhpCandidatePermits')
+        $firstIrhpPermitApplication = m::mock();
+        $this->application
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getIrhpCandidatePermits')
             ->withNoArgs()
             ->andReturn($irhpCandidatePermits);
         $this->application->shouldReceive('reviveFromUnsuccessful')

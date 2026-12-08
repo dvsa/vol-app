@@ -35,7 +35,11 @@ final class GenericAnswerProviderTest extends MockeryTestCase
         $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
-        $qaContext->shouldReceive('getApplicationStepEntity->getQuestion->getId')
+        $applicationStepEntity = m::mock();
+        $qaContext->expects('getApplicationStepEntity')->withNoArgs()->andReturn($applicationStepEntity);
+        $question = m::mock();
+        $applicationStepEntity->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getId')
             ->withNoArgs()
             ->andReturn($questionId);
 

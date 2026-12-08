@@ -163,11 +163,17 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
 
     private function assertEmailSent(mixed $tma): void
     {
-        $tma->shouldReceive('getApplication->getLicence->getTranslateToWelsh')->with()->once()->andReturn('Y');
-        $tma->shouldReceive('getApplication->getLicence->getOrganisation->getName')->with()->once()
+        $application = m::mock();
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(5)->andReturn($application);
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
+        $licence->shouldReceive('getTranslateToWelsh')->with()->once()->andReturn('Y');
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('getName')->with()->once()
             ->andReturn('ORG_NAME');
-        $tma->shouldReceive('getApplication->getLicence->getLicNo')->with()->once()->andReturn('LIC01');
-        $tma->shouldReceive('getApplication->getId')->with()->twice()->andReturn(76);
+        $licence->shouldReceive('getLicNo')->with()->once()->andReturn('LIC01');
+        $application->shouldReceive('getId')->with()->twice()->andReturn(76);
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once()->andReturnUsing(
             function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) {

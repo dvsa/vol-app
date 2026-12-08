@@ -76,7 +76,9 @@ final class DocumentControllerTest extends MockeryTestCase
     public function testInvalidImage(): void
     {
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
-        $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn('FOO');
+        $files = m::mock();
+        $this->request->expects('getFiles')->withNoArgs()->andReturn($files);
+        $files->shouldReceive('get')->with('image')->once()->andReturn('FOO');
         /** @var \Laminas\View\Model\JsonModel $jsonModel */
         $jsonModel = $this->sut->create([]);
 
@@ -88,7 +90,9 @@ final class DocumentControllerTest extends MockeryTestCase
     {
         // No need to test all validation outcomes as were not testing the validator itself
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
-        $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn(
+        $files = m::mock();
+        $this->request->expects('getFiles')->withNoArgs()->andReturn($files);
+        $files->shouldReceive('get')->with('image')->once()->andReturn(
             ['name' => 'foo', 'tmp_name' => 'bar', 'error' => 6]
         );
         /** @var \Laminas\View\Model\JsonModel $jsonModel */
@@ -102,7 +106,9 @@ final class DocumentControllerTest extends MockeryTestCase
     {
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __FILE__];
-        $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
+        $files = m::mock();
+        $this->request->expects('getFiles')->withNoArgs()->andReturn($files);
+        $files->shouldReceive('get')->with('image')->once()->andReturn($imageUpload);
         $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
 
         $e = new \Dvsa\Olcs\Api\Domain\Exception\ValidationException(['SCAN_INVALID_MIME' => 'foo']);
@@ -119,7 +125,9 @@ final class DocumentControllerTest extends MockeryTestCase
     {
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __FILE__];
-        $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
+        $files = m::mock();
+        $this->request->expects('getFiles')->withNoArgs()->andReturn($files);
+        $files->shouldReceive('get')->with('image')->once()->andReturn($imageUpload);
         $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
 
         $e = new \Dvsa\Olcs\Api\Domain\Exception\ValidationException(['SCAN_NOT_FOUND' => 'foo']);
@@ -136,7 +144,9 @@ final class DocumentControllerTest extends MockeryTestCase
     {
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __FILE__];
-        $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
+        $files = m::mock();
+        $this->request->expects('getFiles')->withNoArgs()->andReturn($files);
+        $files->shouldReceive('get')->with('image')->once()->andReturn($imageUpload);
         $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
         $this->sut->shouldReceive('logError')->with('Error processing scan document', ['FOO' => 'foo'])->once()
             ->andReturnNull();
@@ -155,7 +165,9 @@ final class DocumentControllerTest extends MockeryTestCase
     {
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __FILE__];
-        $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
+        $files = m::mock();
+        $this->request->expects('getFiles')->withNoArgs()->andReturn($files);
+        $files->shouldReceive('get')->with('image')->once()->andReturn($imageUpload);
         $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
         $this->sut->shouldReceive('logError')->with('Error processing scan document', ['message' => 'FOO'])->once()
             ->andReturnNull();
@@ -174,7 +186,9 @@ final class DocumentControllerTest extends MockeryTestCase
     {
         $this->request->shouldReceive('getPost')->with('description')->once()->andReturn('12');
         $imageUpload = ['name' => 'foo', 'tmp_name' => __DIR__  . DIRECTORY_SEPARATOR . 'test.file'];
-        $this->request->shouldReceive('getFiles->get')->with('image')->once()->andReturn($imageUpload);
+        $files = m::mock();
+        $this->request->expects('getFiles')->withNoArgs()->andReturn($files);
+        $files->shouldReceive('get')->with('image')->once()->andReturn($imageUpload);
         $this->sut->shouldReceive('validateRequest')->with(12, $imageUpload)->once()->andReturnNull();
         $this->sut->shouldNotReceive('logError');
 

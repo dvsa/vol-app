@@ -80,7 +80,11 @@ final class QuestionTextGeneratorTest extends MockeryTestCase
             ->andReturn($transformedAdditionalGuidanceKey);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity->getQuestion->getActiveQuestionText')
+        $applicationStepEntity = m::mock();
+        $qaContext->expects('getApplicationStepEntity')->withNoArgs()->andReturn($applicationStepEntity);
+        $question = m::mock();
+        $applicationStepEntity->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getActiveQuestionText')->withNoArgs()
             ->andReturn($questionTextEntity);
 
         $questionTextGenerator = new QuestionTextGenerator(

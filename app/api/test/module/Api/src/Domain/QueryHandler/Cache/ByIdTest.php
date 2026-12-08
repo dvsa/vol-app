@@ -29,7 +29,9 @@ final class ByIdTest extends QueryHandlerTestCase
         $mockUser->expects('isAnonymous')->withNoArgs()->andReturnTrue();
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->expects('getIdentity->getUser')->andReturn($mockUser);
+        $identity = m::mock();
+        $authService->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($mockUser);
 
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),

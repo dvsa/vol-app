@@ -78,9 +78,11 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
 
     public function testOnDispatchWithNoReferalAnonymousUser(): void
     {
-        $this->mockAuthService->shouldReceive('getIdentity->isAnonymous')->once()->withNoArgs()->andReturn(true);
+        $identity = m::mock();
+        $this->mockAuthService->shouldReceive('getIdentity')->withNoArgs()->twice()->andReturn($identity);
+        $identity->shouldReceive('isAnonymous')->once()->withNoArgs()->andReturn(true);
 
-        $this->mockAuthService->expects('getIdentity->getUserData')
+        $identity->expects('getUserData')->withNoArgs()
             ->once()
             ->andReturn([
                 'hasOrganisationSubmittedLicenceApplication' => false,
@@ -132,9 +134,11 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpDispatchNoReferer')]
     public function testOnDispatchWithNoReferal(bool $eligibleForPermits): void
     {
-        $this->mockAuthService->shouldReceive('getIdentity->isAnonymous')->once()->withNoArgs()->andReturn(false);
+        $identity = m::mock();
+        $this->mockAuthService->shouldReceive('getIdentity')->withNoArgs()->times(3)->andReturn($identity);
+        $identity->shouldReceive('isAnonymous')->once()->withNoArgs()->andReturn(false);
 
-        $this->mockAuthService->expects('getIdentity->getUserData')
+        $identity->expects('getUserData')->withNoArgs()
             ->times(2)
             ->andReturn([
                 'eligibleForPermits' => $eligibleForPermits,
@@ -191,7 +195,9 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
         $request = m::mock(HttpRequest::class);
         $request->shouldReceive('getHeader')->once()->with('referer')->andReturn($referer);
 
-        $this->mockAuthService->expects('getIdentity->getUserData')
+        $identity = m::mock();
+        $this->mockAuthService->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUserData')->withNoArgs()
             ->once()
             ->andReturn([
                 'hasOrganisationSubmittedLicenceApplication' => false,
@@ -224,10 +230,12 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpDispatchWithoutMatchedReferer')]
     public function testOnDispatchWithNoGovUkReferal(bool $eligibleForPermits): void
     {
-        $this->mockAuthService->shouldReceive('getIdentity->isAnonymous')
+        $identity = m::mock();
+        $this->mockAuthService->shouldReceive('getIdentity')->withNoArgs()->times(3)->andReturn($identity);
+        $identity->expects('isAnonymous')->withNoArgs()
             ->andReturn(false);
 
-        $this->mockAuthService->expects('getIdentity->getUserData')
+        $identity->expects('getUserData')->withNoArgs()
             ->times(2)
             ->andReturn([
                 'eligibleForPermits' => $eligibleForPermits,

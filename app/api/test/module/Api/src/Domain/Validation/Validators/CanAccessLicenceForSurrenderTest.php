@@ -60,7 +60,9 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
         if ($permission === Permission::SELFSERVE_USER) {
             $entity->expects('hasQueuedRevocation')->withNoArgs()->andReturn($hasQueuedRevocation);
             if (!$hasQueuedRevocation) {
-                $entity->expects('getStatus->getId')->withNoArgs()->andReturn($licenceState);
+                $status = m::mock();
+                $entity->expects('getStatus')->withNoArgs()->andReturn($status);
+                $status->expects('getId')->withNoArgs()->andReturn($licenceState);
             }
         }
 
@@ -69,7 +71,9 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
 
         if ($shouldFetchSurrender) {
             $surrender = m::mock(Surrender::class);
-            $surrender->expects('getStatus->getId')->withNoArgs()->andReturn($surrenderStatus);
+            $statusMock = m::mock();
+            $surrender->expects('getStatus')->withNoArgs()->andReturn($statusMock);
+            $statusMock->expects('getId')->withNoArgs()->andReturn($surrenderStatus);
 
             $surrenderRepo = $this->mockRepo('Surrender');
             $surrenderRepo->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrender);

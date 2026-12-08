@@ -43,7 +43,9 @@ final class ValidatorListGeneratorTest extends MockeryTestCase
             ->andReturn($validator2);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getQuestion->getApplicationValidations')
+        $question = m::mock();
+        $applicationStepEntity->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getApplicationValidations')->withNoArgs()
             ->andReturn($applicationValidations);
 
         $validatorList = m::mock(ValidatorList::class);

@@ -205,7 +205,13 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
     }
 }

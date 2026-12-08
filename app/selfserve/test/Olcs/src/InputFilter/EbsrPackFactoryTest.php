@@ -21,7 +21,9 @@ final class EbsrPackFactoryTest extends MockeryTestCase
         $mockValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
         $mockValidator->expects('setOptions')->with(['mimeType' => 'application/zip'])->andReturnNull();
         $mockSL = m::mock(ContainerInterface::class);
-        $mockSL->shouldReceive('get->get')->andReturn($mockValidator);
+        $get = m::mock();
+        $mockSL->expects('get')->with('ValidatorManager')->andReturn($get);
+        $get->expects('get')->with('FileMimeType')->andReturn($mockValidator);
 
         $sut = new EbsrPackFactory();
 

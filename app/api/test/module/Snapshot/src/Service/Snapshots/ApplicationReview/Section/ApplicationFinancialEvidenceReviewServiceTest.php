@@ -11,6 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractReviewServiceServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\ApplicationFinancialEvidenceReviewService;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Transfer\Query\Application\FinancialEvidence;
 
 /**
  * Application Financial Evidence Review Service Test
@@ -73,7 +74,9 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
             ]
         ];
 
-        $this->qhManager->shouldReceive('handleQuery->serialize')
+        $handleQuery = m::mock();
+        $this->qhManager->expects('handleQuery')->with(m::type(FinancialEvidence::class))->andReturn($handleQuery);
+        $handleQuery->expects('serialize')->withNoArgs()
             ->andReturn(
                 [
                     'financialEvidence' => [
@@ -139,7 +142,9 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
             'description' => 'bar.txt'
         ];
 
-        $this->qhManager->shouldReceive('handleQuery->serialize')
+        $handleQuery = m::mock();
+        $this->qhManager->expects('handleQuery')->with(m::type(FinancialEvidence::class))->andReturn($handleQuery);
+        $handleQuery->expects('serialize')->withNoArgs()
             ->andReturn(
                 [
                     'financialEvidence' => [

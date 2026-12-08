@@ -51,7 +51,9 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
         );
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->isConstrainedCountriesType')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isConstrainedCountriesType')
             ->withNoArgs()
             ->andReturnTrue();
 
@@ -197,7 +199,9 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
         );
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->isConstrainedCountriesType')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isConstrainedCountriesType')
             ->withNoArgs()
             ->andReturn($isConstrainedCountriesType);
 
@@ -268,7 +272,9 @@ final class GetListByIrhpIdTest extends QueryHandlerTestCase
         );
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->isConstrainedCountriesType')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isConstrainedCountriesType')
             ->withNoArgs()
             ->andReturnFalse();
 

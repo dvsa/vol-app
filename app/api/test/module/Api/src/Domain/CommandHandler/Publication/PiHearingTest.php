@@ -128,13 +128,21 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $licenceMock = m::mock(LicenceEntity::class);
         $licenceMock->expects('getTrafficArea')->withNoArgs()->andReturn($mockTa);
-        $licenceMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
+        $goodsOrPsv = m::mock();
+        $licenceMock->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->withNoArgs()->andReturn($licType);
 
         $casesMock = m::mock(CasesEntity::class);
         $casesMock->expects('isTm')->withNoArgs()->andReturn($isTm);
         $casesMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $casesMock->shouldReceive('getApplication->getGoodsOrPsv->getId')->andReturn($licType);
-        $casesMock->shouldReceive('getCaseType->getId')->andReturn($caseType);
+        $application = m::mock();
+        $casesMock->shouldReceive('getApplication')->withNoArgs()->zeroOrMoreTimes()->andReturn($application);
+        $goodsOrPsvMock = m::mock();
+        $application->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsvMock);
+        $goodsOrPsvMock->shouldReceive('getId')->withNoArgs()->andReturn($licType);
+        $caseTypeMock = m::mock();
+        $casesMock->expects('getCaseType')->withNoArgs()->andReturn($caseTypeMock);
+        $caseTypeMock->expects('getId')->withNoArgs()->andReturn($caseType);
 
         $piMock = m::mock(PiEntity::class);
         $piMock->expects('getCase')->withNoArgs()->andReturn($casesMock);
@@ -142,7 +150,9 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $piHearingMock = m::mock(PiHearingEntity::class);
         $piHearingMock->expects('getPi')->withNoArgs()->andReturn($piMock);
-        $piHearingMock->shouldReceive('getVenue->getId')->andReturn($venueId);
+        $venue = m::mock();
+        $piHearingMock->expects('getVenue')->withNoArgs()->andReturn($venue);
+        $venue->expects('getId')->withNoArgs()->andReturn($venueId);
         $piHearingMock->expects('getVenueOther')->withNoArgs()->andReturn($venueOther);
         $piHearingMock->expects('getHearingDate')->withNoArgs()->andReturn($hearingDate);
         $piHearingMock->expects('getId')->withNoArgs()->andReturn($id);
@@ -214,7 +224,9 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $piHearingMock = m::mock(PiHearingEntity::class);
         $piHearingMock->expects('getPi')->withNoArgs()->andReturn($piMock);
-        $piHearingMock->shouldReceive('getVenue->getId')->andReturn($venueId);
+        $venue = m::mock();
+        $piHearingMock->shouldReceive('getVenue')->withNoArgs()->times(3)->andReturn($venue);
+        $venue->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($venueId);
         $piHearingMock->shouldReceive('getVenueOther')->withNoArgs()->times(3)->andReturn($venueOther);
         $piHearingMock->shouldReceive('getHearingDate')->withNoArgs()->times(3)->andReturn($hearingDate);
         $piHearingMock->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($id);
@@ -288,7 +300,9 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLinkMock->expects('getId')->withNoArgs()->andReturn(1);
-        $publicationLinkMock->shouldReceive('getPoliceDatas->clear')->once()->andReturnSelf();
+        $policeDatas = m::mock();
+        $publicationLinkMock->expects('getPoliceDatas')->withNoArgs()->andReturn($policeDatas);
+        $policeDatas->shouldReceive('clear')->withNoArgs()->once()->andReturnSelf();
 
         $publicationMock = $this->getPublicationMock($publicationId);
 
@@ -304,7 +318,6 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $piHearingMock = m::mock(PiHearingEntity::class);
         $piHearingMock->expects('getPi')->withNoArgs()->andReturn($piMock);
-        $piHearingMock->shouldReceive('getVenue->getId')->andReturn($venueId);
 
         $this->repoMap['TrafficArea']->expects('fetchAll')->withNoArgs()->andReturn($allTrafficAreas);
 

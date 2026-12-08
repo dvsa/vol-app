@@ -48,8 +48,13 @@ final class UpdateDocumentAnalysisAssessmentStatusTest extends AbstractCommandHa
         ];
 
         $this->user = m::mock(User::class);
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->allows('getIdentity->getUser')
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->allows('getUser')
             ->andReturn($this->user);
 
         parent::setUp();

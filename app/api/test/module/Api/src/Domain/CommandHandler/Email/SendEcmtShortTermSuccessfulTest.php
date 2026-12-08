@@ -90,7 +90,9 @@ final class SendEcmtShortTermSuccessfulTest extends AbstractPermitTestCase
             ->andReturn($this->periodNameKey);
 
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
 
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')

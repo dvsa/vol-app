@@ -70,7 +70,9 @@ final class ModuleTest extends MockeryTestCase
         $this->mockReq
             ->expects('isPost')->withNoArgs()->andReturn(true)
             ->shouldReceive('getPost')->never();
-        $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_whitelisted_path');
+        $uri = m::mock();
+        $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
+        $uri->expects('getPath')->withNoArgs()->andReturn('unit_whitelisted_path');
 
         $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
 
@@ -80,7 +82,7 @@ final class ModuleTest extends MockeryTestCase
     public function testValidateCsrfTokenEmptyPost(): void
     {
         $this->mockReq->expects('isPost')->withNoArgs()->andReturn(false);
-        $this->mockReq->shouldReceive('getPost->count')->never();
+        $this->mockReq->shouldNotReceive('getPost');
 
         $this->mockEvent->shouldReceive('getApplication')->never();
 
@@ -96,7 +98,9 @@ final class ModuleTest extends MockeryTestCase
             ->expects('count')->withNoArgs()->andReturn(1)
             ->getMock();
 
-        $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_NOT_whitelisted_path');
+        $uri = m::mock();
+        $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
+        $uri->expects('getPath')->withNoArgs()->andReturn('unit_NOT_whitelisted_path');
         $this->mockReq
             ->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('getPost')->once()->withNoArgs()->andReturn($mockParams)
@@ -117,7 +121,9 @@ final class ModuleTest extends MockeryTestCase
             ->expects('count')->withNoArgs()->andReturn(1)
             ->getMock();
 
-        $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_NOT_whitelisted_host');
+        $uri = m::mock();
+        $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
+        $uri->expects('getPath')->withNoArgs()->andReturn('unit_NOT_whitelisted_host');
         $this->mockReq
             ->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('getPost')->once()->withNoArgs()->andReturn($mockParams)
@@ -125,10 +131,14 @@ final class ModuleTest extends MockeryTestCase
             ->shouldReceive('setMethod')->once()->with(\Laminas\Http\Request::METHOD_GET)->andReturnNull();
 
         $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
-        $this->mockEvent
-            ->shouldReceive('getResponse->getHeaders->addHeaderLine')
+        $response = m::mock();
+        $this->mockEvent->expects('getResponse')->withNoArgs()->andReturn($response);
+        $headers = m::mock();
+        $response->expects('getHeaders')->withNoArgs()->andReturn($headers);
+        $headers->shouldReceive('addHeaderLine')
             ->once()
-            ->with('X-CSRF-error', '1');
+            ->with('X-CSRF-error', '1')
+            ->andReturnNull();
 
         $this->assertNull($this->sut->validateCsrfToken($this->mockEvent));
     }

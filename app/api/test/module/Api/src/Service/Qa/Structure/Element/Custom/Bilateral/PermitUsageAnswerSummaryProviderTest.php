@@ -36,7 +36,11 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
     public function testShouldIncludeSlug(mixed $permitUsageList, mixed $expected): void
     {
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitUsageList')
+        $irhpPermitWindow = m::mock();
+        $qaEntity->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()
             ->andReturn($permitUsageList);
 

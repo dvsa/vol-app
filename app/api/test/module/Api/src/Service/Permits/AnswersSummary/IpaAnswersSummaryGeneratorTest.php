@@ -57,7 +57,11 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
     public function testGenerateWithDefaultRowsAdder(mixed $isSnapshot): void
     {
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication->getIrhpPermitType->getId')
+        $irhpApplication = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(4);
 
@@ -75,7 +79,11 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
     public function testGenerateWithCustomRowsAdder(mixed $isSnapshot): void
     {
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication->getIrhpPermitType->getId')
+        $irhpApplication = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(2);
 

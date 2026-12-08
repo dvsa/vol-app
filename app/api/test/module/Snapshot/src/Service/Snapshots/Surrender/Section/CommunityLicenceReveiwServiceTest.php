@@ -40,8 +40,16 @@ final class CommunityLicenceReveiwServiceTest extends MockeryTestCase
         mixed $expected
     ): void {
         $mockEntity = m::mock(Surrender::class);
-        $mockEntity->shouldReceive('getCommunityLicenceDocumentStatus->getDescription')->once()->andReturn($args['commLicDescription']);
-        $mockEntity->shouldReceive('getCommunityLicenceDocumentStatus->getId')->once()->andReturn($args['commLicStatus']);
+        $communityLicenceDocumentStatus = m::mock();
+        $mockEntity
+            ->shouldReceive('getCommunityLicenceDocumentStatus')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($communityLicenceDocumentStatus);
+        $communityLicenceDocumentStatus->shouldReceive('getDescription')
+            ->withNoArgs()->once()->andReturn($args['commLicDescription']);
+        $communityLicenceDocumentStatus->shouldReceive('getId')
+            ->withNoArgs()->once()->andReturn($args['commLicStatus']);
         if ($this->dataName() !== 'community_licence_destroyed') {
             $mockEntity->shouldReceive('getCommunityLicenceDocumentInfo')
                 ->withNoArgs()->once()->andReturn($args['commLicInfo']);

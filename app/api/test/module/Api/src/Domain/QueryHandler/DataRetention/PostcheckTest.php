@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Domain\Query\DataRetention\Postcheck as Query;
 use Dvsa\Olcs\Api\Domain\QueryHandler\DataRetention\Postcheck;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\DBAL\Connection;
 
 final class PostcheckTest extends QueryHandlerTestCase
 {
@@ -20,8 +21,12 @@ final class PostcheckTest extends QueryHandlerTestCase
         $this->mockedConnection = m::mock(\PDO::class);
 
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = m::mock(EntityManager::class);
+        $connection = m::mock(Connection::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default']
-            ->expects('getConnection->getNativeConnection')
+            ->expects('getConnection')
+            ->withNoArgs()
+            ->andReturn($connection);
+        $connection->expects('getNativeConnection')
             ->withNoArgs()
             ->andReturn($this->mockedConnection);
         parent::setUp();

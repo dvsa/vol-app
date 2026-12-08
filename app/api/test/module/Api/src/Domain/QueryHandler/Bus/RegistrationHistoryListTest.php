@@ -46,13 +46,17 @@ final class RegistrationHistoryListTest extends QueryHandlerTestCase
 
         $mockBusReg = m::mock(BusEntity::class);
         $mockBusReg->expects('getRouteNo')->withNoArgs()->andReturn($routeNo);
-        $mockBusReg->shouldReceive('getLicence->getId')->andReturn(9999);
+        $licence = m::mock();
+        $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(9999);
 
         $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($regListQuery)
             ->andReturn($mockBusReg);
 
-        $this->sut->shouldReceive('getQueryHandler->handleQuery')
+        $queryHandler = m::mock();
+        $this->sut->expects('getQueryHandler')->withNoArgs()->andReturn($queryHandler);
+        $queryHandler->expects('handleQuery')
             ->with(m::type(LicenceRouteNoQuery::class), false)
             ->andReturn(['foo']);
 

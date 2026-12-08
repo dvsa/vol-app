@@ -46,8 +46,13 @@ final class AcceptDocumentAnalysisReviewTest extends AbstractCommandHandlerTestC
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->allows('getIdentity->getUser')
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->allows('getUser')
             ->andReturn($this->user);
 
         parent::setUp();

@@ -69,7 +69,9 @@ Test the hearing text1 filter')]
         $organisationMock = m::mock(OrganisationEntity::class);
         $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
         $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
-        $organisationMock->shouldReceive('getType->getId')->andReturn($organisationType);
+        $type = m::mock();
+        $organisationMock->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()->andReturn($organisationType);
         $organisationMock->expects('isSoleTrader')->withNoArgs()->andReturn(false);
 
         $licenceMock = m::mock(LicenceEntity::class)->makePartial();
@@ -78,7 +80,9 @@ Test the hearing text1 filter')]
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
         $publicationLink->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licenceMock);
         $publicationLink->shouldReceive('getLicence->getOrganisation')->andReturn($organisationMock);
-        $publicationLink->shouldReceive('getImpounding->getId')->andReturn($impoundingId);
+        $impounding = m::mock();
+        $publicationLink->expects('getImpounding')->withNoArgs()->andReturn($impounding);
+        $impounding->expects('getId')->withNoArgs()->andReturn($impoundingId);
 
         $input = [
             'licenceAddress' => $licenceAddress,

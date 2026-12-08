@@ -133,7 +133,9 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $mockPermit->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(69);
-        $mockPermit->shouldReceive('getIrfoGvPermitType->getDescription')
+        $irfoGvPermitType = m::mock();
+        $mockPermit->expects('getIrfoGvPermitType')->withNoArgs()->andReturn($irfoGvPermitType);
+        $irfoGvPermitType->shouldReceive('getDescription')->withNoArgs()
             ->once()
             ->andReturn('permit description');
 
@@ -148,7 +150,9 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $mockAuth->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(69);
-        $mockAuth->shouldReceive('getIrfoPsvAuthType->getDescription')
+        $irfoPsvAuthType = m::mock();
+        $mockAuth->expects('getIrfoPsvAuthType')->withNoArgs()->andReturn($irfoPsvAuthType);
+        $irfoPsvAuthType->shouldReceive('getDescription')->withNoArgs()
             ->once()
             ->andReturn('auth description');
 

@@ -31,9 +31,6 @@ final class PeopleTest extends QueryHandlerTestCase
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
-
         parent::setUp();
     }
 
@@ -101,7 +98,9 @@ final class PeopleTest extends QueryHandlerTestCase
             ]
         )->once()->andReturn(['SERIALIZED']);
         $mockOrganisation->expects('isUnlicensed')->withNoArgs()->andReturn(true);
-        $mockOrganisation->shouldReceive('getLicences->first')
+        $licences = m::mock();
+        $mockOrganisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('first')->withNoArgs()
             ->andReturn($licence);
         $mockOrganisation->expects('isMlh')->withNoArgs()->andReturn(true);
 

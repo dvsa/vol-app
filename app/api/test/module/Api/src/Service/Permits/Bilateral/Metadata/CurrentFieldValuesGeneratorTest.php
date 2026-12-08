@@ -39,7 +39,9 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGenerate')]
     public function testGenerate(mixed $bilateralRequired, mixed $permitUsageSelection, mixed $expected): void
     {
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($this->irhpPermitStock);
         $this->irhpPermitApplication->expects('getBilateralRequired')
@@ -114,7 +116,9 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
 
     public function testGenerateNonMatchingIrhpPermitApplication(): void
     {
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn(m::mock(IrhpPermitStock::class));
 

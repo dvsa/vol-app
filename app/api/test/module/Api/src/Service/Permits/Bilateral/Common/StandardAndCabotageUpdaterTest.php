@@ -23,7 +23,9 @@ final class StandardAndCabotageUpdaterTest extends MockeryTestCase
         $newCabotage = 'new_cabotage_selection';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity->getBilateralCabotageSelection')
+        $qaEntity = m::mock();
+        $qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $qaEntity->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn($oldCabotage);
 

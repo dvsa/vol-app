@@ -68,8 +68,12 @@ final class RecommendWaiveTest extends AbstractCommandHandlerTestCase
         $fee->setFeeTransactions(new ArrayCollection());
 
         $user = m::mock();
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
         $now = new DateTime();
 

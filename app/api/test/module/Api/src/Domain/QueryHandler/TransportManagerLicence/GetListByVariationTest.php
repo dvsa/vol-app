@@ -49,7 +49,9 @@ final class GetListByVariationTest extends QueryHandlerTestCase
             )
             ->once()
             ->getMock();
-        $mockApplication->shouldReceive('getLicenceType->getId')->with()->once()->andReturn($licenceType);
+        $licenceTypeMock = m::mock();
+        $mockApplication->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
+        $licenceTypeMock->shouldReceive('getId')->with()->once()->andReturn($licenceType);
 
         $this->repoMap['Application']
             ->shouldReceive('fetchById')

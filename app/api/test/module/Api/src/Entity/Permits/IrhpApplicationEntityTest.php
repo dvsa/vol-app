@@ -859,7 +859,9 @@ final class IrhpApplicationEntityTest extends EntityTester
         $irhpPermitType->shouldReceive('isMultiStock')->once()->withNoArgs()->andReturn(false);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->shouldReceive('getIrhpPermitStock')
             ->once()
             ->withNoArgs()
             ->andReturn($irhpPermitStock);
@@ -1365,27 +1367,31 @@ final class IrhpApplicationEntityTest extends EntityTester
     {
         $fee1 = m::mock(Fee::class)->makePartial();
         $fee1->shouldReceive('isOutstanding')->never();
-        $fee1->shouldReceive('getFeeType->isIrhpApplicationIssue')->never();
+        $fee1->shouldNotReceive('getFeeType');
         $fee1->setInvoicedDate($dateAfterThreshold);
 
         $fee2 = m::mock(Fee::class)->makePartial();
         $fee2->shouldReceive('isOutstanding')->never();
-        $fee2->shouldReceive('getFeeType->isIrhpApplicationIssue')->never();
+        $fee2->shouldNotReceive('getFeeType');
         $fee2->setInvoicedDate($dateBeforeThreshold);
 
         $fee3 = m::mock(Fee::class)->makePartial();
         $fee3->shouldReceive('isOutstanding')->once()->withNoArgs()->andReturn(true);
-        $fee3->shouldReceive('getFeeType->isIrhpApplicationIssue')->once()->withNoArgs()->andReturn(false);
+        $feeType = m::mock();
+        $fee3->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeType->shouldReceive('isIrhpApplicationIssue')->once()->withNoArgs()->andReturn(false);
         $fee3->setInvoicedDate($dateOfThreshold);
 
         $fee4 = m::mock(Fee::class)->makePartial();
         $fee4->shouldReceive('isOutstanding')->once()->withNoArgs()->andReturn(false);
-        $fee4->shouldReceive('getFeeType->isIrhpApplicationIssue')->never();
+        $fee4->shouldNotReceive('getFeeType');
         $fee4->setInvoicedDate($dateOfThreshold);
 
         $fee5 = m::mock(Fee::class)->makePartial();
         $fee5->shouldReceive('isOutstanding')->once()->withNoArgs()->andReturn(true);
-        $fee5->shouldReceive('getFeeType->isIrhpApplicationIssue')->once()->withNoArgs()->andReturn(true);
+        $feeTypeMock = m::mock();
+        $fee5->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->shouldReceive('isIrhpApplicationIssue')->once()->withNoArgs()->andReturn(true);
         $fee5->setInvoicedDate($dateOfThreshold);
 
         $feesCollection = new ArrayCollection([$fee1, $fee2, $fee3, $fee4, $fee5]);
@@ -1432,13 +1438,25 @@ final class IrhpApplicationEntityTest extends EntityTester
     {
         $dated = m::mock(Fee::class)->makePartial();
         $dated->setInvoicedDate('2019-01-04T00:00:00+0000');
-        $dated->shouldReceive('getFeeType->getFeeType->getId')->andReturn(FeeType::FEE_TYPE_IRHP_ISSUE);
+        $feeType = m::mock();
+        $dated->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->expects('getId')->withNoArgs()->andReturn(FeeType::FEE_TYPE_IRHP_ISSUE);
         $newer = m::mock(Fee::class)->makePartial();
         $newer->setInvoicedDate('2019-01-08T00:00:00+0000');
-        $newer->shouldReceive('getFeeType->getFeeType->getId')->andReturn(FeeType::FEE_TYPE_IRHP_ISSUE);
+        $feeTypeMock2 = m::mock();
+        $newer->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock3 = m::mock();
+        $feeTypeMock2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock3);
+        $feeTypeMock3->expects('getId')->withNoArgs()->andReturn(FeeType::FEE_TYPE_IRHP_ISSUE);
         $undated = m::mock(Fee::class)->makePartial();
         $undated->setInvoicedDate(null);
-        $undated->shouldReceive('getFeeType->getFeeType->getId')->andReturn(FeeType::FEE_TYPE_IRHP_ISSUE);
+        $feeTypeMock4 = m::mock();
+        $undated->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock4);
+        $feeTypeMock5 = m::mock();
+        $feeTypeMock4->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock5);
+        $feeTypeMock5->expects('getId')->withNoArgs()->andReturn(FeeType::FEE_TYPE_IRHP_ISSUE);
 
         $this->sut->setFees(new ArrayCollection([$undated, $dated, $newer]));
         $this->assertSame($newer, $this->sut->getLatestIssueFee());
@@ -1457,7 +1475,9 @@ final class IrhpApplicationEntityTest extends EntityTester
 
         $fee = m::mock(Fee::class)->makePartial();
         $fee->shouldReceive('isOutstanding')->withNoArgs()->times($expected)->andReturn(true);
-        $fee->shouldReceive('getFeeType->isIrhpApplicationIssue')->times($expected)->andReturn(true);
+        $feeType = m::mock();
+        $fee->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeType);
+        $feeType->shouldReceive('isIrhpApplicationIssue')->withNoArgs()->times($expected)->andReturn(true);
         $fee->setInvoicedDate($invoiceDate);
 
         $feesCollection = new ArrayCollection([$fee]);
@@ -1767,33 +1787,45 @@ final class IrhpApplicationEntityTest extends EntityTester
     {
         $outstandingIrhpAppFee = m::mock(Fee::class);
         $outstandingIrhpAppFee->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(true);
-        $outstandingIrhpAppFee->shouldReceive('getFeeType->getFeeType->getId')
+        $feeType = m::mock();
+        $outstandingIrhpAppFee->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(FeeType::FEE_TYPE_IRHP_APP);
 
         $outstandingIrhpIssueFee = m::mock(Fee::class);
         $outstandingIrhpIssueFee->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(true);
-        $outstandingIrhpIssueFee->shouldReceive('getFeeType->getFeeType->getId')
+        $feeTypeMock2 = m::mock();
+        $outstandingIrhpIssueFee->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock3 = m::mock();
+        $feeTypeMock2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock3);
+        $feeTypeMock3->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(FeeType::FEE_TYPE_IRHP_ISSUE);
 
         $outstandingIrfoGvPermitFee = m::mock(Fee::class);
         $outstandingIrfoGvPermitFee->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(true);
-        $outstandingIrfoGvPermitFee->shouldReceive('getFeeType->getFeeType->getId')
+        $feeTypeMock4 = m::mock();
+        $outstandingIrfoGvPermitFee->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock4);
+        $feeTypeMock5 = m::mock();
+        $feeTypeMock4->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock5);
+        $feeTypeMock5->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(FeeType::FEE_TYPE_IRFOGVPERMIT);
 
         $notOutstandingIrhpAppFee = m::mock(Fee::class);
         $notOutstandingIrhpAppFee->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(false);
-        $notOutstandingIrhpAppFee->shouldReceive('getFeeType->getFeeType->getId')->never();
+        $notOutstandingIrhpAppFee->shouldNotReceive('getFeeType');
 
         $notOutstandingIrhpIssueFee = m::mock(Fee::class);
         $notOutstandingIrhpIssueFee->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(false);
-        $notOutstandingIrhpIssueFee->shouldReceive('getFeeType->getFeeType->getId')->never();
+        $notOutstandingIrhpIssueFee->shouldNotReceive('getFeeType');
 
         $notOutstandingIrfoGvPermitFee = m::mock(Fee::class);
         $notOutstandingIrfoGvPermitFee->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(false);
-        $notOutstandingIrfoGvPermitFee->shouldReceive('getFeeType->getFeeType->getId')->never();
+        $notOutstandingIrfoGvPermitFee->shouldNotReceive('getFeeType');
 
         $allFees = [
             $outstandingIrhpAppFee,
@@ -1822,14 +1854,22 @@ final class IrhpApplicationEntityTest extends EntityTester
         $outstandingIrhpAppFee = m::mock(Fee::class);
         $outstandingIrhpAppFee->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(true);
         $outstandingIrhpAppFee->shouldReceive('getGrossAmount')->withNoArgs()->once()->andReturn(25.56);
-        $outstandingIrhpAppFee->shouldReceive('getFeeType->getFeeType->getId')
+        $feeType = m::mock();
+        $outstandingIrhpAppFee->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(FeeType::FEE_TYPE_IRHP_APP);
 
         $outstandingIrhpIssueFee = m::mock(Fee::class);
         $outstandingIrhpIssueFee->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn(true);
         $outstandingIrhpIssueFee->shouldReceive('getGrossAmount')->withNoArgs()->once()->andReturn(50);
-        $outstandingIrhpIssueFee->shouldReceive('getFeeType->getFeeType->getId')
+        $feeTypeMock2 = m::mock();
+        $outstandingIrhpIssueFee->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock3 = m::mock();
+        $feeTypeMock2->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock3);
+        $feeTypeMock3->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(FeeType::FEE_TYPE_IRHP_ISSUE);
 
@@ -2785,7 +2825,9 @@ final class IrhpApplicationEntityTest extends EntityTester
         mixed $expected
     ): void {
         $irhpApplication = m::mock(Entity::class)->makePartial();
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitTypeMock = m::mock();
+        $irhpApplication->shouldReceive('getIrhpPermitType')->withNoArgs()->twice()->andReturn($irhpPermitTypeMock);
+        $irhpPermitTypeMock->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpPermitType);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
@@ -2858,7 +2900,9 @@ final class IrhpApplicationEntityTest extends EntityTester
     public function testGetApplicationFeeProductReference(mixed $irhpPermitTypeId, mixed $productReference): void
     {
         $irhpApplication = m::mock(Entity::class)->makePartial();
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $this->assertEquals(
@@ -2891,7 +2935,9 @@ final class IrhpApplicationEntityTest extends EntityTester
         );
 
         $irhpApplication = m::mock(Entity::class)->makePartial();
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(7);
 
@@ -3071,7 +3117,9 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->once()
             ->andReturnNull();
 
-        $entity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('getId')
             ->withNoArgs()
             ->once()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
@@ -3092,7 +3140,9 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->once()
             ->andReturnNull();
 
-        $entity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('getId')
             ->withNoArgs()
             ->once()
             ->andReturn($irhpPermitTypeId);
@@ -3119,7 +3169,9 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->once()
             ->andReturnNull();
 
-        $entity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('getId')
             ->withNoArgs()
             ->once()
             ->andReturn($irhpPermitTypeId);
@@ -3156,7 +3208,9 @@ final class IrhpApplicationEntityTest extends EntityTester
         $entity->expects('canBeSubmitted')
             ->withNoArgs()
             ->andReturn(true);
-        $entity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn('unknown_type');
 
@@ -3317,7 +3371,13 @@ final class IrhpApplicationEntityTest extends EntityTester
         );
 
         $irhpPermitApplicationIT = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplicationIT->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplicationIT->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn('IT');
         $irhpPermitApplicationIT->expects('getCheckedAnswers')
@@ -3328,7 +3388,13 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->andReturnNull();
 
         $irhpPermitApplicationDE = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplicationDE->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindowMock = m::mock();
+        $irhpPermitApplicationDE->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $countryMock = m::mock();
+        $irhpPermitStockMock->expects('getCountry')->withNoArgs()->andReturn($countryMock);
+        $countryMock->expects('getId')
             ->withNoArgs()
             ->andReturn('DE');
         $irhpPermitApplicationDE->expects('getCheckedAnswers')
@@ -3492,7 +3558,11 @@ final class IrhpApplicationEntityTest extends EntityTester
         $questionText->shouldReceive('getId')->withNoArgs()->andReturn($questionTextId);
         $questionText->expects('getQuestionShortKey')->withNoArgs()->andReturn($prefix . '-short-key');
         $questionText->expects('getTranslationKeyFromQuestionKey')->withNoArgs()->andReturn($prefix . '-key');
-        $questionText->shouldReceive('getQuestion->getQuestionType->getId')->withNoArgs()->andReturn($prefix . '-type');
+        $questionMock = m::mock();
+        $questionText->expects('getQuestion')->withNoArgs()->andReturn($questionMock);
+        $questionType = m::mock();
+        $questionMock->expects('getQuestionType')->withNoArgs()->andReturn($questionType);
+        $questionType->expects('getId')->withNoArgs()->andReturn($prefix . '-type');
 
         $question = m::mock(Question::class)->makePartial();
         $question->shouldReceive('getActiveQuestionText')->with($createdOn)->andReturn($questionText);
@@ -4116,7 +4186,11 @@ final class IrhpApplicationEntityTest extends EntityTester
     private function createMockFee(mixed $feeTypeId, mixed $isOutstanding): mixed
     {
         $fee = m::mock(Fee::class);
-        $fee->shouldReceive('getFeeType->getFeeType->getId')
+        $feeType = m::mock();
+        $fee->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeType);
+        $feeTypeMock = m::mock();
+        $feeType->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeTypeMock);
+        $feeTypeMock->shouldReceive('getId')->withNoArgs()
             ->andReturn($feeTypeId);
         $fee->expects('isOutstanding')->withNoArgs()
             ->andReturn($isOutstanding);
@@ -4162,7 +4236,9 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->andReturn(12.15);
 
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $this->assertEqualsWithDelta(55.35, $entity->getFeePerPermit($applicationFeeType, $issueFeeType), PHP_FLOAT_EPSILON);
@@ -4183,7 +4259,9 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->andReturn($issueFee);
 
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_ECMT_REMOVAL);
 
         $this->assertEquals(
@@ -4203,7 +4281,9 @@ final class IrhpApplicationEntityTest extends EntityTester
         $issueFeeType = m::mock(FeeType::class);
 
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_ECMT);
 
         $entity->getFeePerPermit($applicationFeeType, $issueFeeType);
@@ -4480,9 +4560,11 @@ final class IrhpApplicationEntityTest extends EntityTester
         $businessProcess = m::mock(RefData::class);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive(
-            'getIrhpPermitWindow->getIrhpPermitStock->getBusinessProcess'
-        )->once()->withNoArgs()->andReturn($businessProcess);
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->shouldReceive('getBusinessProcess')->once()->withNoArgs()->andReturn($businessProcess);
 
         $entity = $this->createNewEntity();
         $entity->addIrhpPermitApplications($irhpPermitApplication);
@@ -5056,7 +5138,9 @@ final class IrhpApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(true);
-        $entity->shouldReceive('getFirstIrhpPermitApplication->countPermitsAwarded')
+        $firstIrhpPermitApplication = m::mock();
+        $entity->expects('getFirstIrhpPermitApplication')->withNoArgs()->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('countPermitsAwarded')->withNoArgs()
             ->andReturn($permitsAwarded);
 
         $this->assertSame(
@@ -5155,7 +5239,9 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->andReturn($isEcmtAnnual);
 
         $application = m::mock(Entity::class)->makePartial();
-        $application->shouldReceive('getBusinessProcess->getId')
+        $businessProcess = m::mock();
+        $application->expects('getBusinessProcess')->withNoArgs()->andReturn($businessProcess);
+        $businessProcess->expects('getId')
             ->withNoArgs()
             ->andReturn($businessProcessId);
 
@@ -5452,7 +5538,9 @@ final class IrhpApplicationEntityTest extends EntityTester
             ->withNoArgs()
             ->andReturn(false);
 
-        $this->sut->shouldReceive('getAssociatedStock->getCandidatePermitCreationMode')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $this->sut->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->expects('getCandidatePermitCreationMode')
             ->withNoArgs()
             ->andReturn($creationMode);
 
@@ -5538,10 +5626,14 @@ final class IrhpApplicationEntityTest extends EntityTester
         $task = m::mock(Task::class)->makePartial();
         $task->setDescription($description);
         $task->setIsClosed($isClosed);
-        $task->shouldReceive('getCategory->getId')
+        $category = m::mock();
+        $task->shouldReceive('getCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($category);
+        $category->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($categoryId);
-        $task->shouldReceive('getSubcategory->getId')
+        $subcategory = m::mock();
+        $task->shouldReceive('getSubcategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($subcategory);
+        $subcategory->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($subcategoryId);
 
@@ -6116,7 +6208,9 @@ final class IrhpApplicationEntityTest extends EntityTester
         $this->sut->addIrhpPermitApplications(new ArrayCollection([$irhpPermitApplication]));
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
 
         $irhpPermitStock->expects('getValidFrom')->with(true)->andReturn($validFrom);
@@ -6327,7 +6421,13 @@ final class IrhpApplicationEntityTest extends EntityTester
         );
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn('NO');
 
@@ -6348,7 +6448,21 @@ final class IrhpApplicationEntityTest extends EntityTester
         $irhpPermitApplicationsByCountryDesc = [];
         foreach (array_unique($countryDescs) as $countryDesc) {
             $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-            $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getCountryDesc')
+            $irhpPermitWindow = m::mock();
+            $irhpPermitApplication
+                ->shouldReceive('getIrhpPermitWindow')
+                ->withNoArgs()
+                ->atLeast()->once()
+                ->andReturn($irhpPermitWindow);
+            $irhpPermitStock = m::mock();
+            $irhpPermitWindow
+                ->shouldReceive('getIrhpPermitStock')
+                ->withNoArgs()
+                ->atLeast()->once()
+                ->andReturn($irhpPermitStock);
+            $country = m::mock();
+            $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->atLeast()->once()->andReturn($country);
+            $country->shouldReceive('getCountryDesc')
                 ->withNoArgs()
                 ->andReturn($countryDesc);
             $irhpPermitApplicationsByCountryDesc[$countryDesc] = $irhpPermitApplication;
@@ -6401,12 +6515,24 @@ final class IrhpApplicationEntityTest extends EntityTester
     public function testGetIrhpPermitApplicationByCountryId(): void
     {
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn(Country::ID_FRANCE);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindowMock = m::mock();
+        $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $countryMock = m::mock();
+        $irhpPermitStockMock->expects('getCountry')->withNoArgs()->andReturn($countryMock);
+        $countryMock->expects('getId')
             ->withNoArgs()
             ->andReturn(Country::ID_GERMANY);
 
@@ -6424,12 +6550,24 @@ final class IrhpApplicationEntityTest extends EntityTester
     public function testGetIrhpPermitApplicationByCountryIdNull(): void
     {
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn(Country::ID_FRANCE);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindowMock = m::mock();
+        $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $countryMock = m::mock();
+        $irhpPermitStockMock->expects('getCountry')->withNoArgs()->andReturn($countryMock);
+        $countryMock->expects('getId')
             ->withNoArgs()
             ->andReturn(Country::ID_GERMANY);
 
@@ -6453,7 +6591,21 @@ final class IrhpApplicationEntityTest extends EntityTester
         $irhpPermitApplicationsByCountryId = [];
         foreach (['FR', 'DE', 'CH'] as $stockCountryId) {
             $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-            $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+            $irhpPermitWindow = m::mock();
+            $irhpPermitApplication
+                ->shouldReceive('getIrhpPermitWindow')
+                ->withNoArgs()
+                ->zeroOrMoreTimes()
+                ->andReturn($irhpPermitWindow);
+            $irhpPermitStock = m::mock();
+            $irhpPermitWindow
+                ->shouldReceive('getIrhpPermitStock')
+                ->withNoArgs()
+                ->zeroOrMoreTimes()
+                ->andReturn($irhpPermitStock);
+            $country = m::mock();
+            $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->zeroOrMoreTimes()->andReturn($country);
+            $country->shouldReceive('getId')
                 ->withNoArgs()
                 ->andReturn($stockCountryId);
             $irhpPermitApplicationsByCountryId[$stockCountryId] = $irhpPermitApplication;
@@ -6556,7 +6708,9 @@ final class IrhpApplicationEntityTest extends EntityTester
         $document5 = $this->createMockDocument(6, 8);
 
         $documentWithoutSubCategory = m::mock(Document::class);
-        $documentWithoutSubCategory->shouldReceive('getCategory->getId')
+        $category = m::mock();
+        $documentWithoutSubCategory->expects('getCategory')->withNoArgs()->andReturn($category);
+        $category->expects('getId')
             ->withNoArgs()
             ->andReturn(6);
         $documentWithoutSubCategory->expects('getSubCategory')
@@ -6585,10 +6739,14 @@ final class IrhpApplicationEntityTest extends EntityTester
     private function createMockDocument(mixed $categoryId, mixed $subCategoryId): mixed
     {
         $document = m::mock(Document::class);
-        $document->shouldReceive('getCategory->getId')
+        $category = m::mock();
+        $document->expects('getCategory')->withNoArgs()->andReturn($category);
+        $category->expects('getId')
             ->withNoArgs()
             ->andReturn($categoryId);
-        $document->shouldReceive('getSubCategory->getId')
+        $subCategory = m::mock();
+        $document->shouldReceive('getSubCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($subCategory);
+        $subCategory->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($subCategoryId);
 

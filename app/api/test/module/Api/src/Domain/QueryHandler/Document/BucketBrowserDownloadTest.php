@@ -28,8 +28,14 @@ final class BucketBrowserDownloadTest extends QueryHandlerTestCase
             S3BucketBrowser::class => $this->mockBrowser,
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser->getId')->andReturn(1);
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->expects('getId')->withNoArgs()->andReturn(1);
 
         parent::setUp();
     }

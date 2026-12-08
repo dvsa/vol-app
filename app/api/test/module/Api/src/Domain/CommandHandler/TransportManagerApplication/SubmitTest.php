@@ -74,9 +74,11 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setIsOwner('N');
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
         $application->expects('getId')->withNoArgs()->andReturn(234);
-        $application->shouldReceive('getLicence->getOrganisation')->with()->once()
+        $licence->shouldReceive('getOrganisation')->with()->once()
             ->andReturn($organisation);
         $application->expects('getStatus')
             ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
@@ -110,11 +112,13 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setIsOwner('N');
         $tma->setId(863);
 
-        $tma->shouldReceive('getTransportManager->getTmType')
+        $transportManager = m::mock();
+        $tma->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn($transportManager);
+        $transportManager->shouldReceive('getTmType')
             ->with()
             ->once()
             ->andReturn($this->refData[TransportManagerApplication::TYPE_EXTERNAL]);
-        $tma->shouldReceive('getTransportManager->getId')
+        $transportManager->shouldReceive('getId')
             ->with()
             ->once()
             ->andReturn(111);
@@ -138,7 +142,9 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
             );
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
         $application->expects('getId')->withNoArgs()->andReturn(234);
         $application->expects('getStatus')
             ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
@@ -179,7 +185,9 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(Snapshot::class, $data, $result);
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
         $application->expects('getId')->withNoArgs()->andReturn(234);
         $application->expects('getStatus')
             ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
@@ -224,13 +232,17 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $creator = m::mock(User::class)->makePartial();
         $creator->setId(1);
         $creator->setTranslateToWelsh('N');
-        $creator->shouldReceive('getContactDetails->getEmailAddress')->with()->once()
+        $contactDetails = m::mock();
+        $creator->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $contactDetails->shouldReceive('getEmailAddress')->with()->once()
             ->andReturn('email1');
 
         $user = m::mock(User::class)->makePartial();
         $user->setId(2);
         $user->setTranslateToWelsh('Y');
-        $user->shouldReceive('getContactDetails->getEmailAddress')->with()->once()
+        $contactDetailsMock = m::mock();
+        $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetailsMock);
+        $contactDetailsMock->shouldReceive('getEmailAddress')->with()->once()
             ->andReturn('foo@bar.com');
 
         $orgUser = new OrganisationUser();
@@ -249,16 +261,24 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setId(12);
         $tma->shouldReceive('getCreatedBy')->with()->times(3)->andReturn($creator);
 
-        $tma->shouldReceive('getTransportManager->getHomeCd->getPerson->getFullName')->with()->once()
+        $transportManager = m::mock();
+        $tma->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $homeCd = m::mock();
+        $transportManager->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $person = m::mock();
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->shouldReceive('getFullName')->with()->once()
             ->andReturn('Bob Smith');
 
         $this->applicationId = 76;
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getLicNo')->andReturn('LIC01');
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('LIC01');
         $application->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(76);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
         $application->shouldReceive('getIsVariation')->with()->once()->andReturn($isVariation);
-        $application->shouldReceive('getLicence->getOrganisation')->with()->once()
+        $licence->shouldReceive('getOrganisation')->with()->once()
         ->andReturn($organisation);
         $application->expects('getStatus')
             ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
@@ -335,13 +355,17 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $creator = m::mock(User::class)->makePartial();
         $creator->setId(1);
         $creator->setTranslateToWelsh('N');
-        $creator->shouldReceive('getContactDetails->getEmailAddress')->with()->once()
+        $contactDetails = m::mock();
+        $creator->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $contactDetails->shouldReceive('getEmailAddress')->with()->once()
             ->andReturn('email1');
 
         $user = m::mock(User::class)->makePartial();
         $user->setId(2);
         $user->setTranslateToWelsh('Y');
-        $user->shouldReceive('getContactDetails->getEmailAddress')->with()->once()
+        $contactDetailsMock = m::mock();
+        $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetailsMock);
+        $contactDetailsMock->shouldReceive('getEmailAddress')->with()->once()
             ->andReturn('foo@bar.com');
 
         $orgUser = new OrganisationUser();
@@ -357,11 +381,13 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->applicationId = 76;
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getLicNo')->andReturn('LIC01');
+        $licence = m::mock();
+        $application->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('LIC01');
         $application->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(76);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
         $application->shouldReceive('getIsVariation')->with()->once()->andReturn($isVariation);
-        $application->shouldReceive('getLicence->getOrganisation')->with()->once()
+        $licence->shouldReceive('getOrganisation')->with()->once()
             ->andReturn($organisation);
         $application->expects('getStatus')
             ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
@@ -370,7 +396,13 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->shouldReceive('getApplication')->withNoArgs()->times(7)
             ->andReturn($application);
 
-        $tma->shouldReceive('getTransportManager->getHomeCd->getPerson->getFullName')->with()->once()
+        $transportManager = m::mock();
+        $tma->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $homeCd = m::mock();
+        $transportManager->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $person = m::mock();
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->shouldReceive('getFullName')->with()->once()
             ->andReturn('Bob Smith');
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
@@ -443,8 +475,9 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setIsOwner('N');
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getLicence->getOrganisation')->with()->once()
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getOrganisation')->with()->once()
             ->andReturn($organisation);
         $application->expects('getStatus')
             ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));

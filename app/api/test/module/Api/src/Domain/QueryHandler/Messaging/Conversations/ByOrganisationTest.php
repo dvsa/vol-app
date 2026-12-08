@@ -27,8 +27,14 @@ final class ByOrganisationTest extends QueryHandlerTestCase
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser->isInternal')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->shouldReceive('isInternal')->withNoArgs()
             ->once()
             ->andReturn(false);
 

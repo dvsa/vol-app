@@ -63,8 +63,12 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $cmd = TransferCmd\Bus\PrintLetter::create([]);
 
         $mockBusReg = m::mock(Entity\Bus\BusReg::class);
-        $mockBusReg->shouldReceive('getLicence->getId')->once()->andReturn(self::LIC_ID);
-        $mockBusReg->shouldReceive('getStatus->getId')->once()->andReturn('unit_StatusNotFound');
+        $licence = m::mock();
+        $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID);
+        $status = m::mock();
+        $mockBusReg->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()->once()->andReturn('unit_StatusNotFound');
         $mockBusReg->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::BUS_REG_ID);
         $mockBusReg->shouldReceive('isShortNoticeRefused')->withNoArgs()->once()->andReturn(false);
 
@@ -84,8 +88,12 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $cmd = TransferCmd\Bus\PrintLetter::create([]);
 
         $mockBusReg = m::mock(Entity\Bus\BusReg::class);
-        $mockBusReg->shouldReceive('getLicence->getId')->once()->andReturn(self::LIC_ID);
-        $mockBusReg->shouldReceive('getStatus->getId')->times(2)->andReturn($status);
+        $licence = m::mock();
+        $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID);
+        $statusMock = m::mock();
+        $mockBusReg->shouldReceive('getStatus')->withNoArgs()->twice()->andReturn($statusMock);
+        $statusMock->shouldReceive('getId')->withNoArgs()->times(2)->andReturn($status);
         $mockBusReg->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::BUS_REG_ID);
         $mockBusReg->shouldReceive('isShortNoticeRefused')->withNoArgs()->times(2)->andReturn($isShortNoticeRefused);
         $mockBusReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn($isFromEbsr);

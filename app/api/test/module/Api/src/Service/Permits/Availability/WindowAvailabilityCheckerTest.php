@@ -40,15 +40,25 @@ final class WindowAvailabilityCheckerTest extends MockeryTestCase
         $this->irhpPermitStock3Id = 60;
 
         $irhpPermitWindow1 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow1->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow1->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($this->irhpPermitStock1Id);
 
         $irhpPermitWindow2 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow2->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitWindow2->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $irhpPermitStockMock->expects('getId')->withNoArgs()
             ->andReturn($this->irhpPermitStock2Id);
 
         $irhpPermitWindow3 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow3->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStockMock2 = m::mock();
+        $irhpPermitWindow3
+            ->shouldReceive('getIrhpPermitStock')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($irhpPermitStockMock2);
+        $irhpPermitStockMock2->shouldReceive('getId')->withNoArgs()
             ->andReturn($this->irhpPermitStock3Id);
 
         $this->stockAvailabilityChecker = m::mock(StockAvailabilityChecker::class);

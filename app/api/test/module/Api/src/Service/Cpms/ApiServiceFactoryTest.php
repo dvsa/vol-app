@@ -147,7 +147,11 @@ final class ApiServiceFactoryTest extends TestCase
     private function mockContainer(array $config, bool $toggleEnabled): m\MockInterface
     {
         $mockAuth = m::mock(AuthorizationService::class);
-        $mockAuth->shouldReceive('getIdentity->getUser->getId')->andReturn('2');
+        $identity = m::mock();
+        $mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->expects('getId')->withNoArgs()->andReturn('2');
 
         $mockToggle = m::mock(ToggleService::class);
         $mockToggle->expects('isEnabled')

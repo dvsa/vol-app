@@ -86,7 +86,9 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $submission->expects('getDocument->getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
+        $document = m::mock();
+        $submission->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
         $submission->expects('getId')->withNoArgs()->andReturn($submissionId);
 
         $busReg = m::mock(BusRegEntity::class);
@@ -135,7 +137,9 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $submission->expects('getDocument->getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
+        $document = m::mock();
+        $submission->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
         $submission->expects('getId')->withNoArgs()->andReturn($submissionId);
 
         $busReg = m::mock(BusRegEntity::class);
@@ -180,7 +184,9 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $submission->expects('getDocument->getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
+        $document = m::mock();
+        $submission->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
 
         $busReg = m::mock(BusRegEntity::class);
         $busReg->expects('getEbsrSubmissions')->withNoArgs()->andReturn(new ArrayCollection([$submission]));

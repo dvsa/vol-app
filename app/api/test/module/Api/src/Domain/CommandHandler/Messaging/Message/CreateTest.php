@@ -335,7 +335,13 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $sender = m::mock(User::class);
         $sender->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($senderId);
-        $this->mockedSmServices[AuthorizationService::class]->allows('getIdentity->getUser')->andReturn($sender);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->times(3)
+            ->andReturn($identity);
+        $identity->allows('getUser')->andReturn($sender);
 
         $licence = m::mock(Licence::class);
         $licence->expects('getId')->withNoArgs()->andReturn(7);
@@ -399,7 +405,9 @@ class CreateTest extends AbstractCommandHandlerTestCase
     private function uploadedBy(int $userId, ?MessagingMessage $attachedTo): m\MockInterface
     {
         $document = m::mock(Document::class);
-        $document->allows('getCreatedBy->getId')->andReturn($userId);
+        $createdBy = m::mock();
+        $document->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
+        $createdBy->allows('getId')->andReturn($userId);
         $document->allows('getMessagingMessage')->andReturn($attachedTo);
 
         return $document;

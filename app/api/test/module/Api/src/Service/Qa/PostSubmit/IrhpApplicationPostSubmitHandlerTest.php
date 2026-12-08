@@ -68,10 +68,17 @@ final class IrhpApplicationPostSubmitHandlerTest extends MockeryTestCase
 
         $irhpPermits = [$irhpPermit1, $irhpPermit2];
 
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->isEcmtRemoval')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtRemoval')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermits')
+        $firstIrhpPermitApplication = m::mock();
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getIrhpPermits')
             ->withNoArgs()
             ->andReturn($irhpPermits);
 
@@ -80,7 +87,9 @@ final class IrhpApplicationPostSubmitHandlerTest extends MockeryTestCase
 
     public function testHandleWhenNotEcmtRemoval(): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->isEcmtRemoval')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtRemoval')
             ->withNoArgs()
             ->andReturnFalse();
         $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication')

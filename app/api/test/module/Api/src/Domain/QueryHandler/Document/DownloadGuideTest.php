@@ -82,7 +82,9 @@ final class DownloadGuideTest extends QueryHandlerTestCase
             ->with($templateSlug)
             ->andReturn($docTemplate);
 
-        $docTemplate->shouldReceive('getDocument->getIdentifier')
+        $document = m::mock();
+        $docTemplate->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->shouldReceive('getIdentifier')->withNoArgs()
             ->once()
             ->andReturn($fileName);
 

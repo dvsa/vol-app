@@ -61,9 +61,6 @@ final class ApplicationTest extends QueryHandlerTestCase
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturnUsing(fn ($permission) => $permission === Permission::SELFSERVE_USER && $this->isExternal);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
-
         parent::setUp();
     }
 

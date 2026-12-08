@@ -40,7 +40,11 @@ final class StoreSnapshotTest extends AbstractCreateSnapshotHandlerTestCase
     protected function extraEntityAssertions(m\MockInterface $entity): mixed
     {
         $entity->shouldReceive('getApplicationRef')->once()->withNoArgs()->andReturn('OG9654321/3');
-        $entity->shouldReceive('getIrhpPermitType->getName->getDescription')
+        $irhpPermitType = m::mock();
+        $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $name = m::mock();
+        $irhpPermitType->expects('getName')->withNoArgs()->andReturn($name);
+        $name->shouldReceive('getDescription')
             ->once()
             ->withNoArgs()
             ->andReturn('Annual Irhp (EU and EEA)');

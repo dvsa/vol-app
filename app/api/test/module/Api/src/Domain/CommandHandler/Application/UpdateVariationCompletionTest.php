@@ -1462,7 +1462,9 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $aop->add('foo');
         $application->setApplicationOrganisationPersons($aop);
 
-        $application->shouldReceive('getActiveVehicles->count')->andReturn($activeVehiclesCount);
+        $activeVehicles = m::mock();
+        $application->shouldReceive('getActiveVehicles')->withNoArgs()->zeroOrMoreTimes()->andReturn($activeVehicles);
+        $activeVehicles->shouldReceive('count')->withNoArgs()->andReturn($activeVehiclesCount);
         $application->updateTotAuthHgvVehicles(10);
 
         return $application;
@@ -1570,9 +1572,19 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $licence->updateTotAuthHgvVehicles(5);
 
         $licence->shouldReceive('getPsvDiscsNotCeasedCount')->withNoArgs()->andReturn(6);
-        $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
+        $activeCommunityLicences = m::mock();
+        $licence
+            ->shouldReceive('getActiveCommunityLicences')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($activeCommunityLicences);
+        $activeCommunityLicences->shouldReceive('count')->withNoArgs()->andReturn(6);
 
-        $licence->shouldReceive('getOrganisation->getType->getId')->andReturn('bar');
+        $organisation = m::mock();
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->zeroOrMoreTimes()->andReturn($organisation);
+        $type = m::mock();
+        $organisation->shouldReceive('getType')->withNoArgs()->zeroOrMoreTimes()->andReturn($type);
+        $type->shouldReceive('getId')->withNoArgs()->andReturn('bar');
 
         return $licence;
     }
@@ -1601,8 +1613,6 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $vehicleCollection = new ArrayCollection();
         $licence->setLicenceVehicles($vehicleCollection);
 
-        $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
-
         $licence->updateTotAuthHgvVehicles(10);
 
         return $licence;
@@ -1623,7 +1633,13 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $psvDiscsCollection->add(['foo' => 'bar', 'ceasedDate' => null]);
         $licence->setPsvDiscs($psvDiscsCollection);
 
-        $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
+        $activeCommunityLicences = m::mock();
+        $licence
+            ->shouldReceive('getActiveCommunityLicences')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($activeCommunityLicences);
+        $activeCommunityLicences->shouldReceive('count')->withNoArgs()->andReturn(6);
 
         return $licence;
     }
@@ -1643,7 +1659,9 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
         $licence->updateTotAuthHgvVehicles(3);
 
-        $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
+        $activeCommunityLicences = m::mock();
+        $licence->expects('getActiveCommunityLicences')->withNoArgs()->andReturn($activeCommunityLicences);
+        $activeCommunityLicences->expects('count')->withNoArgs()->andReturn(6);
 
         return $licence;
     }

@@ -197,8 +197,12 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $createdByUser = m::mock(User::class);
         $createdByUser->expects('getId')->withNoArgs()->andReturn($userId);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $document = m::mock(Entity::class)->makePartial();
@@ -262,8 +266,12 @@ final class DeleteDocumentTest extends AbstractCommandHandlerTestCase
         $createdByUser = m::mock(User::class);
         $createdByUser->expects('getId')->withNoArgs()->andReturn($createdByUserId);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $document = m::mock(Entity::class)->makePartial();

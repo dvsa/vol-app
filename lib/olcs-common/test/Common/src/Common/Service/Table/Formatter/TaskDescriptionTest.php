@@ -69,7 +69,9 @@ final class TaskDescriptionTest extends MockeryTestCase
             )
             ->andReturn('URL');
 
-        $this->request->shouldReceive('getQuery->toArray')
+        $queryMock = m::mock();
+        $this->request->expects('getQuery')->withNoArgs()->andReturn($queryMock);
+        $queryMock->expects('toArray')
             ->withNoArgs()
             ->andReturn($query);
 

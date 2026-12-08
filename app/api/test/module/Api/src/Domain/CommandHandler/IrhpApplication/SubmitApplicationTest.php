@@ -47,12 +47,11 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(self::IRHP_PERMIT_TYPE_ID);
-        $this->irhpApplication->shouldReceive('getLicence->getId')
-            ->withNoArgs()
-            ->andReturn(self::LICENCE_ID);
 
         $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(self::IRHP_APPLICATION_ID)

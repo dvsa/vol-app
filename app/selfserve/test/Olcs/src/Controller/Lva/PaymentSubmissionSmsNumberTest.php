@@ -71,7 +71,9 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
     {
         $this->sut->shouldReceive('addErrorMessage')->once()->with('Give an SMS number')->andReturnNull();
         $this->flashMessengerHelper->shouldReceive('addUnknownError')->never();
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->once()
             ->with('lva-application/addresses', ['application' => 7])
             ->andReturn('ADDRESSES');
@@ -79,7 +81,10 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
 
     public function testPayPathRefusalShowsSmsMessage(): void
     {
-        $this->sut->shouldReceive('url->fromRoute')->andReturn('https://redirect');
+        $url = m::mock();
+        $this->sut->expects('url')->withNoArgs()->andReturn($url);
+        $url->expects('fromRoute')
+            ->with('lva-application/result', ['action' => 'payment-result'], ['force_canonical' => true], true)->andReturn('https://redirect');
         $this->sut->shouldReceive('handleCommand')
             ->once()
             ->with(m::type(PayOutstandingFees::class))
@@ -122,7 +127,9 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
         $this->sut->shouldReceive('handleCommand')->once()->andReturn($response);
 
         $this->flashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once()->andReturnNull();
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->once()
             ->with('lva-application', ['application' => 7])
             ->andReturn('OVERVIEW');

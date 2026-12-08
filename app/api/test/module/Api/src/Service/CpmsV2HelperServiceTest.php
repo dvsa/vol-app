@@ -451,10 +451,6 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->with('/api/payment/card', 'CARD', m::any())
             ->andReturn([]);
 
-        $this->cpmsClient
-            ->shouldReceive('getClient->getHttpClient->getResponse->getStatusCode')
-            ->andReturn(400);
-
         $this->sut->initiateCardRequest('http://olcs-selfserve/foo', []);
     }
 
@@ -1054,7 +1050,9 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         if (!is_null($licenceStartDate)) {
             $licence->setInForceDate($licenceStartDate);
         }
-        $licence->shouldReceive('getTrafficArea->getSalesPersonReference')->andReturn('Traffic Area Ref');
+        $trafficArea = m::mock();
+        $licence->shouldReceive('getTrafficArea')->withNoArgs()->zeroOrMoreTimes()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getSalesPersonReference')->withNoArgs()->andReturn('Traffic Area Ref');
 
         $fee = new FeeEntity($feeType, $amount, $status);
         $fee
@@ -1258,14 +1256,18 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->shouldReceive('getCustomerReference')->withNoArgs()
             ->andReturn($customerReference);
 
-        $fee->shouldReceive('getFeeType->getDescription')->andReturn('TEST_FEE_TYPE');
-        $fee->shouldReceive('getFeeType->getVatCode')->andReturn('VAT_CODE');
-        $fee->shouldReceive('getFeeType->getVatRate')->andReturn('VAT_RATE');
-        $fee->shouldReceive('getFeeType->getCountryCode')->andReturn('NI');
-        $fee->shouldReceive('getFeeType->isMiscellaneous')->andReturn($isMiscellaneous);
-        $fee->shouldReceive('getFeeType->getIrfoFeeType')->andReturnNull();
-        $fee->shouldReceive('getFeeType->getFeeType->getId')->andReturn('APP');
-        $fee->shouldReceive('getFeeType->getIsNi')->andReturn('N');
+        $feeType = m::mock();
+        $fee->shouldReceive('getFeeType')->withNoArgs()->atLeast()->once()->andReturn($feeType);
+        $feeType->shouldReceive('getDescription')->withNoArgs()->twice()->andReturn('TEST_FEE_TYPE');
+        $feeType->expects('getVatCode')->withNoArgs()->andReturn('VAT_CODE');
+        $feeType->expects('getVatRate')->withNoArgs()->andReturn('VAT_RATE');
+        $feeType->shouldReceive('getCountryCode')->withNoArgs()->times(3)->andReturn('NI');
+        $feeType->shouldReceive('isMiscellaneous')->withNoArgs()->andReturn($isMiscellaneous);
+        $feeType->shouldReceive('getIrfoFeeType')->withNoArgs()->andReturnNull();
+        $feeTypeMock = m::mock();
+        $feeType->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeTypeMock);
+        $feeTypeMock->shouldReceive('getId')->withNoArgs()->andReturn('APP');
+        $feeType->expects('getIsNi')->withNoArgs()->andReturn('N');
 
         $ft->shouldReceive('getFee')->withNoArgs()->twice()->andReturn($fee);
 
@@ -1448,10 +1450,6 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             )
             ->once()
             ->getMock();
-
-        $this->cpmsClient
-            ->shouldReceive('getClient->getHttpClient->getResponse->getStatusCode')
-            ->andReturn(401);
 
         $this->sut->refundFee($fee);
     }
@@ -1709,10 +1707,6 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->expects('post')
             ->with('/api/refund', 'REFUND', m::any())
             ->andReturn([]);
-
-        $this->cpmsClient
-            ->shouldReceive('getClient->getHttpClient->getResponse->getStatusCode')
-            ->andReturn(401);
 
         $this->sut->batchRefund($fee);
     }

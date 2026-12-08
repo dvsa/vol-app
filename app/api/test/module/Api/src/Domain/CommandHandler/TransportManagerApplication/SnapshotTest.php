@@ -45,16 +45,24 @@ final class SnapshotTest extends AbstractCommandHandlerTestCase
 
         $tma = m::mock(TransportManagerApplication::class);
 
-        $tma->shouldReceive('getTransportManager->getId')
+        $transportManager = m::mock();
+        $tma->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn($transportManager);
+        $transportManager->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(222);
 
-        $tma->shouldReceive('getApplication->getId')
+        $application = m::mock();
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(3)->andReturn($application);
+        $application->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(333);
 
-        $tma->shouldReceive('getApplication->getLicence->getId')
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn(444);
 
-        $tma->shouldReceive('getTmApplicationStatus->getId')
+        $tmApplicationStatus = m::mock();
+        $tma->expects('getTmApplicationStatus')->withNoArgs()->andReturn($tmApplicationStatus);
+        $tmApplicationStatus->expects('getId')->withNoArgs()
             ->andReturn($tmaStatus);
 
         $this->repoMap['TransportManagerApplication']->expects('fetchUsingId')

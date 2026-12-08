@@ -63,7 +63,9 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
     {
         $qaContext = m::mock(QaContext::class);
 
-        $this->applicationStep->shouldReceive('getQuestion->getId')
+        $question = m::mock();
+        $this->applicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getId')
             ->withNoArgs()
             ->andReturn(self::HANDLER_2_QUESTION_ID);
 
@@ -88,7 +90,9 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('No question handler specified for question id 99');
 
-        $this->applicationStep->shouldReceive('getQuestion->getId')
+        $question = m::mock();
+        $this->applicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getId')
             ->withNoArgs()
             ->andReturn(99);
 

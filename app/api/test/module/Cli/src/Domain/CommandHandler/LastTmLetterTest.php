@@ -555,7 +555,9 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
         $licence->shouldReceive('getLicNo')->withNoArgs()->andReturn($dataProvider['licence']['licNo']);
         $licence->shouldReceive('isNi')->withNoArgs()->andReturn($dataProvider['licence']['isNi']);
         $licence->shouldReceive('isPsv')->withNoArgs()->andReturn($dataProvider['licence']['isPsv']);
-        $licence->shouldReceive('getOrganisation->getAllowEmail')
+        $organisation = m::mock();
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->zeroOrMoreTimes()->andReturn($organisation);
+        $organisation->shouldReceive('getAllowEmail')->withNoArgs()
             ->andReturn($dataProvider['licence']['organisation']['allowEmail']);
 
         return $licence;

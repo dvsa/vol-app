@@ -59,7 +59,9 @@ final class MsiResponseTest extends MockeryTestCase
         ];
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->expects('getAddress->toArray')->withNoArgs()->andReturn($addressDetails);
+        $addressMock = m::mock();
+        $contactDetails->expects('getAddress')->withNoArgs()->andReturn($addressMock);
+        $addressMock->expects('toArray')->withNoArgs()->andReturn($addressDetails);
 
         $licence = m::mock(Licence::class);
         $licence->expects('getContactAddress')->withNoArgs()->andReturn($contactDetails);
@@ -76,7 +78,9 @@ final class MsiResponseTest extends MockeryTestCase
     public function testCreateWithLicenceAndEmptyContactDetails(): void
     {
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->expects('getAddress->toArray')->withNoArgs()->andReturn([]);
+        $address = m::mock();
+        $contactDetails->expects('getAddress')->withNoArgs()->andReturn($address);
+        $address->expects('toArray')->withNoArgs()->andReturn([]);
 
         $licence = m::mock(Licence::class);
         $licence->expects('getContactAddress')->withNoArgs()->andReturn($contactDetails);
@@ -125,22 +129,30 @@ final class MsiResponseTest extends MockeryTestCase
         $schemaVersion = '3.5';
 
         $penalty1 = m::mock(SiPenaltyEntity::class)->makePartial();
-        $penalty1->expects('getSiPenaltyType->getId')->withNoArgs()->andReturn($siPenaltyTypeId1);
+        $siPenaltyType = m::mock();
+        $penalty1->expects('getSiPenaltyType')->withNoArgs()->andReturn($siPenaltyType);
+        $siPenaltyType->expects('getId')->withNoArgs()->andReturn($siPenaltyTypeId1);
         $penalty1->expects('getStartDate')->withNoArgs()->andReturnNull();
         $penalty1->expects('getEndDate')->withNoArgs()->andReturnNull();
         $penalty1->expects('getImposed')->withNoArgs()->andReturn('N');
         $penalty1->expects('getReasonNotImposed')->withNoArgs()->andReturn($reasonNotImposed);
-        $penalty1->expects('getSiPenaltyErruRequested->getPenaltyRequestedIdentifier')
+        $siPenaltyErruRequested = m::mock();
+        $penalty1->expects('getSiPenaltyErruRequested')->withNoArgs()->andReturn($siPenaltyErruRequested);
+        $siPenaltyErruRequested->expects('getPenaltyRequestedIdentifier')
             ->withNoArgs()
             ->andReturn($penaltyRequestedIdentifier1);
 
         $penalty2 = m::mock(SiPenaltyEntity::class);
-        $penalty2->expects('getSiPenaltyType->getId')->withNoArgs()->andReturn($siPenaltyTypeId2);
+        $siPenaltyTypeMock = m::mock();
+        $penalty2->expects('getSiPenaltyType')->withNoArgs()->andReturn($siPenaltyTypeMock);
+        $siPenaltyTypeMock->expects('getId')->withNoArgs()->andReturn($siPenaltyTypeId2);
         $penalty2->expects('getStartDate')->withNoArgs()->andReturn($startDate);
         $penalty2->expects('getEndDate')->withNoArgs()->andReturn($endDate);
         $penalty2->expects('getImposed')->withNoArgs()->andReturn('Y');
         $penalty2->shouldReceive('getReasonNotImposed')->never();
-        $penalty2->expects('getSiPenaltyErruRequested->getPenaltyRequestedIdentifier')
+        $siPenaltyErruRequestedMock = m::mock();
+        $penalty2->expects('getSiPenaltyErruRequested')->withNoArgs()->andReturn($siPenaltyErruRequestedMock);
+        $siPenaltyErruRequestedMock->expects('getPenaltyRequestedIdentifier')
             ->withNoArgs()
             ->andReturn($penaltyRequestedIdentifier2);
 
@@ -162,7 +174,9 @@ final class MsiResponseTest extends MockeryTestCase
         $erruRequest->expects('getOriginatingAuthority')->withNoArgs()->andReturn($erruOriginatingAuthority);
         $erruRequest->expects('getCommunityLicenceNumber')->withNoArgs()->andReturn($communityLicenceNumber);
         $erruRequest->expects('getTotAuthVehicles')->withNoArgs()->andReturn($totAuthVehicles);
-        $erruRequest->expects('getCommunityLicenceStatus->getDescription')->withNoArgs()->andReturn($communityLicenceStatus);
+        $communityLicenceStatusMock = m::mock();
+        $erruRequest->expects('getCommunityLicenceStatus')->withNoArgs()->andReturn($communityLicenceStatusMock);
+        $communityLicenceStatusMock->expects('getDescription')->withNoArgs()->andReturn($communityLicenceStatus);
 
         $cases = m::mock(CasesEntity::class);
         $cases->expects('canSendMsiResponse')->withNoArgs()->andReturnTrue();

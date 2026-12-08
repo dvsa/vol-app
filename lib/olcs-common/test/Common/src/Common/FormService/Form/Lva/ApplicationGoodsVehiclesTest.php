@@ -52,9 +52,6 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
             ->with('table')
             ->andReturn($mockTableElement);
 
-        $mockForm->shouldReceive('getInputFilter->get->get->getValidatorChain->attach')
-            ->with($mockValidator);
-
         // <<--- START SUT::alterForm
         $mockApplication = m::mock('\Common\FormService\FormServiceInterface');
         $this->formService->setService('lva-application', $mockApplication);
@@ -63,9 +60,6 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
             ->with($mockForm)
             ->andReturnNull();
         // <<--- END SUT::alterForm
-
-        $mockTableElement->shouldReceive('get->getValue')
-            ->andReturn(10);
 
         $form = $this->sut->getForm($mockTable, $isCrudPressed);
 

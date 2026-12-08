@@ -159,7 +159,11 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
             ->andReturn($shouldIncludeSlug);
 
         $questionText = m::mock(QuestionText::class);
-        $questionText->shouldReceive('getQuestionSummary->getTranslateableText->getKey')
+        $questionSummary = m::mock();
+        $questionText->expects('getQuestionSummary')->withNoArgs()->andReturn($questionSummary);
+        $translateableText = m::mock();
+        $questionSummary->expects('getTranslateableText')->withNoArgs()->andReturn($translateableText);
+        $translateableText->expects('getKey')
             ->withNoArgs()
             ->andReturn($questionTranslationKey);
 

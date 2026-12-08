@@ -58,7 +58,9 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
         $organisationUser->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
 
         $user = m::mock(UserEntity::class)->makePartial();
-        $user->shouldReceive('getOrganisationUsers->first')->andReturn($organisationUser);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->expects('first')->withNoArgs()->andReturn($organisationUser);
 
         $this->repoMap['User']->expects('fetchById')->with(100)->andReturn($user);
 

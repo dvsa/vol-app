@@ -114,10 +114,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $user = m::mock(Entity\User\User::class)->makePartial();
         $user->setId(self::USER_ID);
 
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($user);
-
         $this->sut->shouldReceive('getCurrentUser')->withNoArgs()->twice()
             ->andReturn(self::USER_ID);
 

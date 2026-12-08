@@ -59,8 +59,12 @@ final class TransactionTest extends QueryHandlerTestCase
             ->getMock();
 
         $reversal = m::mock(FeeTransaction::class);
-        $reversal->shouldReceive('getTransaction->getId')->andReturn(999);
-        $reversal->shouldReceive('getTransaction->getType->getId')->andReturn('trt_reversal');
+        $transaction = m::mock();
+        $reversal->shouldReceive('getTransaction')->withNoArgs()->twice()->andReturn($transaction);
+        $transaction->expects('getId')->withNoArgs()->andReturn(999);
+        $type = m::mock();
+        $transaction->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()->andReturn('trt_reversal');
         $ft1
             ->shouldReceive('getReversingFeeTransactions')->withNoArgs()->twice()
             ->andReturn(new ArrayCollection([$reversal]));

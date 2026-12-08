@@ -77,7 +77,9 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
         $organisation->setId(876);
         $mockUser = $this->mockUser();
         $mockUser->shouldReceive('isSystemUser')->withNoArgs()->twice()->andReturn(false);
-        $mockUser->shouldReceive('getOrganisationUsers->isEmpty')->with()->once()->andReturn(false);
+        $organisationUsers = m::mock();
+        $mockUser->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->with()->once()->andReturn(false);
         $mockUser->shouldReceive('getRelatedOrganisation')->with()->once()->andReturn($organisation);
 
         /** @var CommandInterface|m\MockInterface $dto */

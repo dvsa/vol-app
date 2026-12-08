@@ -191,7 +191,9 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn(42);
         $licence42IncorrectStatus->expects('hasStatusRequiredForCommunityLicenceReprint')->withNoArgs()
             ->andReturn(false);
-        $licence42IncorrectStatus->shouldReceive('getStatus->getId')
+        $status = m::mock();
+        $licence42IncorrectStatus->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')->withNoArgs()
             ->andReturn(Licence::LICENCE_STATUS_NOT_TAKEN_UP);
 
         $communityLicence101 = m::mock(CommunityLic::class);

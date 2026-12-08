@@ -187,8 +187,10 @@ final class OverviewTest extends QueryHandlerTestCase
         $licence->expects('getTradingName')->withNoArgs()->andReturn('Foo plc');
         $licence->expects('getOpenComplaintsCount')->withNoArgs()->andReturn(0);
         $licence->expects('getActiveVehicles')->withNoArgs()->andReturn(new ArrayCollection());
-        $licence->shouldReceive('getOrganisation->getActiveLicences')->andReturn(new ArrayCollection());
-        $licence->shouldReceive('getOrganisation->getId')->andReturn(1);
+        $organisation = m::mock();
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisation);
+        $organisation->expects('getActiveLicences')->withNoArgs()->andReturn(new ArrayCollection());
+        $organisation->expects('getId')->withNoArgs()->andReturn(1);
         $licence->expects('getFirstApplicationId')->withNoArgs()->andReturn(1);
         $licence->expects('getApplicableAuthProperties')->withNoArgs()->andReturn([]);
 

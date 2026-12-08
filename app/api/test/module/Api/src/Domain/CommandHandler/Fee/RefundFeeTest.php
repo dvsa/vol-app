@@ -54,8 +54,13 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn('bob')
             ->getMock();
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();
@@ -99,31 +104,36 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $ft1 = $this->mapReference(FeeTransactionEntity::class, 101);
-        $ft1
-            ->shouldReceive('getTransaction->getReference')
+        $transactionMock = m::mock();
+        $ft1->expects('getTransaction')->withNoArgs()->andReturn($transactionMock);
+        $transactionMock->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_1');
         $ft1
             ->expects('getAmount')->withNoArgs()
             ->andReturn('10.00');
 
         $ft2 = $this->mapReference(FeeTransactionEntity::class, 102);
-        $ft2
-            ->shouldReceive('getTransaction->getReference')
+        $transactionMock2 = m::mock();
+        $ft2->expects('getTransaction')->withNoArgs()->andReturn($transactionMock2);
+        $transactionMock2->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_2');
         $ft2
             ->expects('getAmount')->withNoArgs()
             ->andReturn('5.00');
 
         $ft3 = $this->mapReference(FeeTransactionEntity::class, 103);
-        $ft3
-            ->shouldReceive('getTransaction->getReference')
+        $transactionMock3 = m::mock();
+        $ft3->expects('getTransaction')->withNoArgs()->andReturn($transactionMock3);
+        $transactionMock3->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_3');
 
         $fee = $this->mapReference(FeeEntity::class, $feeId);
         $fee->setFeeTransactions(new ArrayCollection([$ft1, $ft2, $ft3]));
         $fee->expects('getFeeTransactionsForRefund')->withNoArgs()
             ->andReturn(new ArrayCollection([$ft1, $ft2, $ft3]));
-        $fee->shouldReceive('getFeeType->getFeeType')->andReturn(new RefData(FeeType::FEE_TYPE_GRANT));
+        $feeType = m::mock();
+        $fee->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn(new RefData(FeeType::FEE_TYPE_GRANT));
 
         $command = Cmd::create($data);
 

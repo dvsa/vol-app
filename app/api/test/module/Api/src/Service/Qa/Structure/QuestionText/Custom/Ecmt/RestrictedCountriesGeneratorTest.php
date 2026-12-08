@@ -65,11 +65,18 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         mixed $expectedQuestionSummaryKey,
         mixed $expectedGuidanceKey
     ): void {
-        $this->irhpApplicationEntity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $this->irhpApplicationEntity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
-        $this->irhpPermitStockEntity->shouldReceive('getApplicationPathGroup->getId')
+        $applicationPathGroup = m::mock();
+        $this->irhpPermitStockEntity
+            ->expects('getApplicationPathGroup')
+            ->withNoArgs()
+            ->andReturn($applicationPathGroup);
+        $applicationPathGroup->expects('getId')
             ->withNoArgs()
             ->andReturn($applicationPathGroupId);
         $this->irhpPermitStockEntity->expects('getExcludedRestrictedCountryIds')
@@ -95,13 +102,19 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
             ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
-        $questionText->shouldReceive('getQuestion->getTranslateableText')
+        $question = m::mock();
+        $questionText->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getTranslateableText')
             ->withNoArgs()
             ->andReturn($questionTranslateableText);
-        $questionText->shouldReceive('getQuestionSummary->getTranslateableText')
+        $questionSummary = m::mock();
+        $questionText->expects('getQuestionSummary')->withNoArgs()->andReturn($questionSummary);
+        $questionSummary->expects('getTranslateableText')
             ->withNoArgs()
             ->andReturn($questionSummaryTranslateableText);
-        $questionText->shouldReceive('getGuidance->getTranslateableText')
+        $guidance = m::mock();
+        $questionText->expects('getGuidance')->withNoArgs()->andReturn($guidance);
+        $guidance->expects('getTranslateableText')
             ->withNoArgs()
             ->andReturn($guidanceTranslateableText);
 
@@ -173,7 +186,9 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('This question does not support permit type ' . $irhpPermitTypeId);
 
-        $this->irhpApplicationEntity->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock();
+        $this->irhpApplicationEntity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 

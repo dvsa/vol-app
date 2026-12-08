@@ -48,13 +48,22 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $irhpPermitWindow->expects('isActive')
             ->withNoArgs()
             ->andReturn(true);
-        $irhpPermitWindow->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId);
 
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->isEcmtShortTerm')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturn(true);
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow')
+        $firstIrhpPermitApplication = m::mock();
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()
             ->andReturn($irhpPermitWindow);
 
         $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->expects('hasAvailability')
@@ -75,13 +84,22 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $irhpPermitWindow->expects('isActive')
             ->withNoArgs()
             ->andReturn(true);
-        $irhpPermitWindow->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId);
 
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->isEcmtShortTerm')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturn(true);
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow')
+        $firstIrhpPermitApplication = m::mock();
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()
             ->andReturn($irhpPermitWindow);
 
         $this->mockedSmServices['PermitsAvailabilityStockAvailabilityChecker']->expects('hasAvailability')
@@ -101,10 +119,17 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturn(false);
 
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->isEcmtShortTerm')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturn(true);
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow')
+        $firstIrhpPermitApplication = m::mock();
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()
             ->andReturn($irhpPermitWindow);
 
         $this->assertEquals(
@@ -115,7 +140,9 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
 
     public function testReturnTrueWhenNotShortTerm(): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->isEcmtShortTerm')
+        $irhpPermitType = m::mock();
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturn(false);
 

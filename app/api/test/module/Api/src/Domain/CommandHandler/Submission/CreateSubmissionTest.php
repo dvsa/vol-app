@@ -56,8 +56,12 @@ final class CreateSubmissionTest extends AbstractCommandHandlerTestCase
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();

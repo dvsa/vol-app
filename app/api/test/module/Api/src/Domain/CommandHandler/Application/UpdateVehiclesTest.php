@@ -60,7 +60,9 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->shouldReceive('getActiveVehicles->count')
+        $activeVehicles = m::mock();
+        $application->expects('getActiveVehicles')->withNoArgs()->andReturn($activeVehicles);
+        $activeVehicles->expects('count')->withNoArgs()
             ->andReturn(0);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -83,7 +85,9 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->shouldReceive('getActiveVehicles->count')
+        $activeVehicles = m::mock();
+        $application->expects('getActiveVehicles')->withNoArgs()->andReturn($activeVehicles);
+        $activeVehicles->expects('count')->withNoArgs()
             ->andReturn(1);
 
         $this->repoMap['Application']->expects('fetchUsingId')
@@ -131,9 +135,6 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-
-        $application->shouldReceive('getActiveVehicles->count')
-            ->andReturn(0);
 
         $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)

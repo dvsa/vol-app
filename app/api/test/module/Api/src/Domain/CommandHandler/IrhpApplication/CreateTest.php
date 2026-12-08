@@ -211,7 +211,9 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $permitType = m::mock(IrhpPermitType::class);
-        $permitType->shouldReceive('getName->getDescription')->once()->withNoArgs()->andReturn($permitDescription);
+        $name = m::mock();
+        $permitType->expects('getName')->withNoArgs()->andReturn($name);
+        $name->shouldReceive('getDescription')->once()->withNoArgs()->andReturn($permitDescription);
 
         $this->repoMap['IrhpPermitType']->shouldReceive('fetchById')
             ->once()

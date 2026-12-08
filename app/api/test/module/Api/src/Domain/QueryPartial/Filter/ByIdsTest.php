@@ -13,6 +13,7 @@ namespace Dvsa\OlcsTest\Api\Domain\QueryPartial\Filter;
 use Dvsa\Olcs\Api\Domain\QueryPartial\Filter\ByIds;
 use Dvsa\OlcsTest\Api\Domain\QueryPartial\QueryPartialTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query\Expr;
 
 /**
  * Filter By Ids Test
@@ -45,7 +46,9 @@ final class ByIdsTest extends QueryPartialTestCase
             ->with('byIds', [111, 222])
             ->andReturnSelf();
 
-        $this->qb->shouldReceive('expr->in')
+        $exprMock = m::mock(Expr::class);
+        $this->qb->expects('expr')->withNoArgs()->andReturn($exprMock);
+        $exprMock->expects('in')
             ->with('a.id', ':byIds')
             ->andReturn($expr);
 

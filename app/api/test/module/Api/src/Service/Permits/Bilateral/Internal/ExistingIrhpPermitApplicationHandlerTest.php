@@ -56,10 +56,19 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
         $applicationSteps = [$this->applicationStep1, $this->applicationStep2];
 
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getId')
+        $irhpPermitWindow = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')
             ->withNoArgs()
             ->andReturn(self::EXISTING_STOCK_ID);
-        $this->irhpPermitApplication->shouldReceive('getActiveApplicationPath->getApplicationSteps')
+        $activeApplicationPath = m::mock();
+        $this->irhpPermitApplication
+            ->expects('getActiveApplicationPath')
+            ->withNoArgs()
+            ->andReturn($activeApplicationPath);
+        $activeApplicationPath->expects('getApplicationSteps')
             ->withNoArgs()
             ->andReturn($applicationSteps);
 

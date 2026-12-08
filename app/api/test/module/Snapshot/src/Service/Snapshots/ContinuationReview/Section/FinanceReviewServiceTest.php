@@ -33,7 +33,9 @@ final class FinanceReviewServiceTest extends MockeryTestCase
     public function setUp(): void
     {
         $mockLicence = m::mock();
-        $mockLicence->shouldReceive('getOrganisation->getId')->once()->with()->andReturn(123);
+        $organisation = m::mock();
+        $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('getId')->once()->with()->andReturn(123);
 
         $this->continuationDetail = new ContinuationDetail();
         $this->continuationDetail->setId(99);

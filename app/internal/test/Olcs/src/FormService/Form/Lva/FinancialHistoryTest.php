@@ -9,6 +9,7 @@ use Common\Service\Helper\TranslationHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\FinancialHistory;
+use Laminas\Form\ElementInterface;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\FinancialHistory::class)]
 final class FinancialHistoryTest extends MockeryTestCase
@@ -37,7 +38,9 @@ final class FinancialHistoryTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         $formActions = m::mock(Form::class);
-        $formActions->shouldReceive('get->setLabel')->once();
+        $get = m::mock(ElementInterface::class);
+        $formActions->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')->with('internal.save.button')->once()->andReturnNull();
 
         $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 

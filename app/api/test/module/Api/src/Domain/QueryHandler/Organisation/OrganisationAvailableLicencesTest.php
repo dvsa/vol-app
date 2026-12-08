@@ -53,7 +53,9 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
         $query->shouldReceive('getIrhpPermitStock')->once()->withNoArgs()->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getIrhpPermitType->getId')->once()->andReturn(999);
+        $irhpPermitType = m::mock();
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('getId')->withNoArgs()->once()->andReturn(999);
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
             ->once()
@@ -76,7 +78,9 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
         $query->shouldReceive('getIrhpPermitStock')->once()->withNoArgs()->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getIrhpPermitType->getId')->once()->withNoArgs()->andReturn($permitTypeId);
+        $irhpPermitTypeMock = m::mock();
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitTypeMock);
+        $irhpPermitTypeMock->shouldReceive('getId')->once()->withNoArgs()->andReturn($permitTypeId);
         $irhpPermitStock->shouldReceive('hasOpenWindow')->once()->withNoArgs()->andReturn($hasOpenWindow);
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')

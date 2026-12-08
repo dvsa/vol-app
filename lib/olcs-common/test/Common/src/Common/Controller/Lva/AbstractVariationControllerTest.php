@@ -115,7 +115,9 @@ final class AbstractVariationControllerTest extends MockeryTestCase
         $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(true);
 
-        $this->sut->shouldReceive('redirect->toRouteAjax')
+        $redirect = m::mock();
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->expects('toRouteAjax')
             ->with('lva-variation', ['application' => 321])
             ->andReturn('REDIRECT');
 

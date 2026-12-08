@@ -36,7 +36,9 @@ final class StandardAndCabotageAnswerSummaryProviderTest extends MockeryTestCase
     public function testGetTemplateVariables(mixed $cabotageSelection, mixed $isSnapshot, mixed $expectedTemplateVariables): void
     {
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity->getBilateralCabotageSelection')
+        $qaEntity = m::mock();
+        $qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $qaEntity->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn($cabotageSelection);
 

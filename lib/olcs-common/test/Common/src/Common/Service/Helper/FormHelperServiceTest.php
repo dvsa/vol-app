@@ -1185,10 +1185,12 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         $request = m::mock(Request::class);
 
-        $request->shouldReceive('getUri->getPath')
+        $uri = m::mock();
+        $request->shouldReceive('getUri')->withNoArgs()->twice()->andReturn($uri);
+        $uri->expects('getPath')->withNoArgs()
             ->andReturn('URI');
 
-        $request->shouldReceive('getUri->getQuery')
+        $uri->expects('getQuery')->withNoArgs()
             ->andReturn('QUERY');
 
         $this->sut->setFormActionFromRequest($form, $request);
@@ -1209,10 +1211,12 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         $request = m::mock(Request::class);
 
-        $request->shouldReceive('getUri->getPath')
+        $uri = m::mock();
+        $request->shouldReceive('getUri')->withNoArgs()->twice()->andReturn($uri);
+        $uri->expects('getPath')->withNoArgs()
             ->andReturn('URI/');
 
-        $request->shouldReceive('getUri->getQuery')
+        $uri->expects('getQuery')->withNoArgs()
             ->andReturn('');
 
         $this->sut->setFormActionFromRequest($form, $request);

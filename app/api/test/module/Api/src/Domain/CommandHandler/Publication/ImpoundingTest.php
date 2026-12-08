@@ -323,7 +323,9 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLinkMock->shouldReceive('getId')->withNoArgs()->times(5)->andReturn(1);
-        $publicationLinkMock->shouldReceive('getPoliceDatas->clear')->times(4)->andReturnSelf();
+        $policeDatas = m::mock();
+        $publicationLinkMock->shouldReceive('getPoliceDatas')->withNoArgs()->times(4)->andReturn($policeDatas);
+        $policeDatas->shouldReceive('clear')->withNoArgs()->times(4)->andReturnSelf();
 
         $this->repoMap['Impounding']->expects('fetchUsingId')->andReturn($impoundingMock);
         $this->repoMap['TrafficArea']->expects('fetchAll')->withNoArgs()->andReturn($allTrafficAreas);

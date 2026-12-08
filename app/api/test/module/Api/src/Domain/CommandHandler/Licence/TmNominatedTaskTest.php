@@ -99,7 +99,13 @@ final class TmNominatedTaskTest extends AbstractCommandHandlerTestCase
         $user->setId(11);
         $user->setTeam($team);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($user);
 
         $result1 = new Result();

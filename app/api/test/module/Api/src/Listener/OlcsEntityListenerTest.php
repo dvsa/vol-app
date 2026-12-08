@@ -84,7 +84,9 @@ final class OlcsEntityListenerTest extends MockeryTestCase
     {
         $mockEntity = m::mock();
 
-        $this->mockAuth->shouldReceive('getIdentity->getUser')->andReturn(m::mock());
+        $identity = m::mock();
+        $this->mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn(m::mock());
 
         $this->mockMeta
             ->shouldReceive('getReflectionProperty')->never();
@@ -111,7 +113,9 @@ final class OlcsEntityListenerTest extends MockeryTestCase
     {
         $mockEntity = m::mock(Entity\Note\Note::class);
 
-        $this->mockAuth->shouldReceive('getIdentity->getUser')->andReturn(m::mock());
+        $identity = m::mock();
+        $this->mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn(m::mock());
 
         $mockProperty = m::mock(\ReflectionProperty::class)
             ->shouldReceive('getValue')->once()->with($mockEntity)->andReturn('unit_OldVal')
@@ -146,7 +150,9 @@ final class OlcsEntityListenerTest extends MockeryTestCase
     {
         $mockEntity = new EntityStub();
 
-        $this->mockAuth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $this->mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
         $field = 'lastModifiedBy';
         $oldValue = 'unit_OldVal';

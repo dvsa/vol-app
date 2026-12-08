@@ -165,7 +165,15 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
 
         $command = \Dvsa\Olcs\Api\Domain\Command\Document\GenerateAndStore::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser->getId')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $user = m::mock();
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $user->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(123);
 

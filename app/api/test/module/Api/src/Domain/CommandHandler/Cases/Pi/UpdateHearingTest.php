@@ -120,15 +120,26 @@ final class UpdateHearingTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class);
         $user->shouldReceive('getId')->withNoArgs()->once()->andReturn($userId);
-        $user->shouldReceive('getTeam->getId')->once()->andReturn($teamId);
+        $team = m::mock();
+        $user->expects('getTeam')->withNoArgs()->andReturn($team);
+        $team->shouldReceive('getId')->withNoArgs()->once()->andReturn($teamId);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $cases = m::mock(CasesEntity::class);
         $cases->expects('getId')->withNoArgs()->andReturn($case);
-        $cases->shouldReceive('getTransportManager->getId')->andReturn($extraTaskId);
-        $cases->shouldReceive('getLicence->getId')->andReturn($extraTaskId);
+        $transportManager = m::mock();
+        $cases->shouldReceive('getTransportManager')->withNoArgs()->zeroOrMoreTimes()->andReturn($transportManager);
+        $transportManager->shouldReceive('getId')->withNoArgs()->andReturn($extraTaskId);
+        $licence = m::mock();
+        $cases->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->andReturn($extraTaskId);
         $cases->expects('isTm')->withNoArgs()->andReturn($isTm);
 
         $pi = m::mock(PiEntity::class);

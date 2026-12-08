@@ -30,10 +30,6 @@ final class UpdateFeeStatusTest extends AbstractCommandHandlerTestCase
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class);
 
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
-
         parent::setUp();
     }
 

@@ -42,7 +42,11 @@ Test the TmHearingText1 filter')]
         ];
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->shouldReceive('getPi->getCase->getId')->andReturn($caseId);
+        $piMock = m::mock();
+        $publicationLink->expects('getPi')->withNoArgs()->andReturn($piMock);
+        $case = m::mock();
+        $piMock->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->expects('getId')->withNoArgs()->andReturn($caseId);
 
         $expectedString = sprintf(
             'TM Public Inquiry (Case ID: %s, Public Inquiry ID: %s) for %s to be held at %s,

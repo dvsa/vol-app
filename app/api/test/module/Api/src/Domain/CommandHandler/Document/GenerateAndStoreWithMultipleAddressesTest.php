@@ -148,7 +148,9 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
                 'insolvencyPractitionerAddresses' => true
             ]);
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('getOrganisation->getCompanyOrLlpNo')->andReturn('1234567');
+        $organisation = m::mock();
+        $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getCompanyOrLlpNo')->withNoArgs()->andReturn('1234567');
         $this->setUpMockLicence($mockLicence, true);
 
         $mockPractitioners = [];

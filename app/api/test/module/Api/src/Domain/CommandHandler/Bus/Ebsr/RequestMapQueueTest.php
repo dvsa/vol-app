@@ -50,8 +50,12 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
 
         $busRegEntity = m::mock(BusRegEntity::class);
         $busRegEntity->shouldReceive('getRegNo')->withNoArgs()->once()->andReturn($regNo);
-        $busRegEntity->shouldReceive('getLicence->getId')->once()->andReturn($licenceId);
-        $busRegEntity->shouldReceive('getEbsrSubmissions->isEmpty')->once()->andReturn(false);
+        $licence = m::mock();
+        $busRegEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn($licenceId);
+        $ebsrSubmissions = m::mock();
+        $busRegEntity->expects('getEbsrSubmissions')->withNoArgs()->andReturn($ebsrSubmissions);
+        $ebsrSubmissions->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
 
         $user = m::mock(UserEntity::class);
         $user->expects('getId')->withNoArgs()->andReturn($userId);
@@ -104,7 +108,9 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         );
 
         $busRegEntity = m::mock(BusRegEntity::class);
-        $busRegEntity->shouldReceive('getEbsrSubmissions->isEmpty')->once()->andReturn(true);
+        $ebsrSubmissions = m::mock();
+        $busRegEntity->expects('getEbsrSubmissions')->withNoArgs()->andReturn($ebsrSubmissions);
+        $ebsrSubmissions->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['Bus']
             ->shouldReceive('fetchUsingId')

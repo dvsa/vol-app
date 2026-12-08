@@ -139,7 +139,12 @@ final class UpdateMyAccountCognitoTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($user, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_INTERNAL);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->repoMap['User']->shouldReceive('fetchById')

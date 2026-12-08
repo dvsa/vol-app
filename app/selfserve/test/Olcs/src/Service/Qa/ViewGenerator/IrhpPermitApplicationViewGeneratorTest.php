@@ -131,7 +131,11 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
         $response = m::mock(Response::class);
 
         $redirect = m::mock(Redirect::class);
-        $redirect->shouldReceive('getController->params->fromRoute')
+        $controller = m::mock();
+        $redirect->expects('getController')->withNoArgs()->andReturn($controller);
+        $params = m::mock();
+        $controller->expects('params')->withNoArgs()->andReturn($params);
+        $params->expects('fromRoute')
             ->withNoArgs()
             ->andReturn($routeParams);
         $redirect->expects('toRoute')
@@ -171,7 +175,11 @@ final class IrhpPermitApplicationViewGeneratorTest extends MockeryTestCase
         $response = m::mock(Response::class);
 
         $redirect = m::mock(Redirect::class);
-        $redirect->shouldReceive('getController->params->fromRoute')
+        $controller = m::mock();
+        $redirect->expects('getController')->withNoArgs()->andReturn($controller);
+        $params = m::mock();
+        $controller->expects('params')->withNoArgs()->andReturn($params);
+        $params->expects('fromRoute')
             ->withNoArgs()
             ->andReturn($routeParams);
         $redirect->expects('toRoute')

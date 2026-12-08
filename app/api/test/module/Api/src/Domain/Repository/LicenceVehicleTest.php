@@ -427,11 +427,15 @@ final class LicenceVehicleTest extends RepositoryTestCase
     public function testMarkDuplicateVehiclesForApplication(): void
     {
         $vehicle = m::mock();
-        $vehicle->shouldReceive('getVehicle->getVrm')->andReturn('ABC123');
+        $vehicleMock = m::mock();
+        $vehicle->expects('getVehicle')->withNoArgs()->andReturn($vehicleMock);
+        $vehicleMock->expects('getVrm')->withNoArgs()->andReturn('ABC123');
 
         $application = m::mock(ApplicationEntity::class);
         $application->expects('getLicenceVehicles')->withNoArgs()->andReturn([$vehicle]);
-        $application->shouldReceive('getLicence->getId')->andReturn(7);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(7);
 
         $statement = m::mock();
         $statement->expects('rowCount')->withNoArgs()->andReturn(2);
@@ -449,7 +453,9 @@ final class LicenceVehicleTest extends RepositoryTestCase
     {
         $application = m::mock(ApplicationEntity::class);
         $application->expects('getId')->withNoArgs()->andReturn(1);
-        $application->shouldReceive('getLicence->getId')->andReturn(7);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(7);
 
         $this->expectQueryWithData(
             'LicenceVehicle\ClearSpecifiedDateAndInterimAppForLicence',

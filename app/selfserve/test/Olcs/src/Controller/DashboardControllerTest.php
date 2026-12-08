@@ -163,7 +163,9 @@ final class DashboardControllerTest extends MockeryTestCase
 
         $mockResult = m::mock();
 
-        $this->sut->shouldReceive('currentUser->getUserData')->with()->once()->andReturn(['id' => 77]);
+        $currentUser = m::mock();
+        $this->sut->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getUserData')->with()->once()->andReturn(['id' => 77]);
         $this->sut->shouldReceive('handleQuery')->once()->andReturn($mockResult);
 
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn(['results' => ['service data']]);

@@ -44,7 +44,9 @@ final class PreviousConvictionEntityTest extends EntityTester
         $sut = new Entity();
 
         $mockApplication = m::mock();
-        $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->once()->andReturn('ORG1');
+        $licence = m::mock();
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getOrganisation')->with()->once()->andReturn('ORG1');
         $sut->setApplication($mockApplication);
 
         $this->assertSame('ORG1', $sut->getRelatedOrganisation());

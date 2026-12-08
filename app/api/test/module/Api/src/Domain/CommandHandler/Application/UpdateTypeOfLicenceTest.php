@@ -297,9 +297,6 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
 
         $appFee = m::mock(FeeEntity::class);
         $appFee
-            ->shouldReceive('getFeeType->getFeeType->getId')
-            ->andReturn(FeeTypeEntity::FEE_TYPE_APP);
-        $appFee
             ->expects('isNewApplicationFee')->withNoArgs()
             ->andReturn(true)
             ->shouldReceive('isPaid')->withNoArgs()->once()

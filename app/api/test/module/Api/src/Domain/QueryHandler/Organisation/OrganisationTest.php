@@ -28,7 +28,9 @@ final class OrganisationTest extends QueryHandlerTestCase
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class)->makePartial();
         $mockOrganisation->expects('serialize')->with(['disqualifications'])->andReturn(['foo' => 'bar']);
-        $mockOrganisation->shouldReceive('getDisqualifications->count')->andReturn(2);
+        $disqualifications = m::mock();
+        $mockOrganisation->expects('getDisqualifications')->withNoArgs()->andReturn($disqualifications);
+        $disqualifications->expects('count')->withNoArgs()->andReturn(2);
         $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB')->once();
         $mockOrganisation->expects('hasOperatorAdmin')->withNoArgs()->andReturnTrue();
 
@@ -68,7 +70,9 @@ final class OrganisationTest extends QueryHandlerTestCase
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class)->makePartial();
         $mockOrganisation->expects('serialize')->with(['disqualifications'])->andReturn(['foo' => 'bar']);
-        $mockOrganisation->shouldReceive('getDisqualifications->count')->andReturn(0);
+        $disqualifications = m::mock();
+        $mockOrganisation->expects('getDisqualifications')->withNoArgs()->andReturn($disqualifications);
+        $disqualifications->expects('count')->withNoArgs()->andReturn(0);
         $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB')->once();
         $mockOrganisation->expects('hasOperatorAdmin')->withNoArgs()->andReturnFalse();
 

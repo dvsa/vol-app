@@ -60,7 +60,9 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
         $appliedVia = ApplicationEntity::APPLIED_VIA_POST;
 
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
         $application->expects('getReceivedDate')

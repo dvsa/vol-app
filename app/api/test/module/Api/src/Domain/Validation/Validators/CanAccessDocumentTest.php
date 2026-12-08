@@ -413,7 +413,9 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         }
 
         $mockDoc->allows('getIsExternal')->andReturn($isExternal);
-        $mockDoc->allows('getCreatedBy->getId')->andReturn($createdById);
+        $createdBy = m::mock();
+        $mockDoc->shouldReceive('getCreatedBy')->withNoArgs()->zeroOrMoreTimes()->andReturn($createdBy);
+        $createdBy->allows('getId')->andReturn($createdById);
         $mockDoc->allows('getCategory')->andReturn($mockCategory);
         $mockDoc->allows('getSubCategory')->andReturn($mockSubCategory);
         $mockDoc->allows('getDescription')->andReturn($description);

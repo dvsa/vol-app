@@ -256,7 +256,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
 
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow->shouldReceive('getIrhpPermitStock->getAllocationMode')
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getAllocationMode')
             ->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_EMISSIONS_CATEGORIES);
         $entity->setIrhpPermitWindow($irhpPermitWindow);
@@ -297,7 +299,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
 
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow->shouldReceive('getIrhpPermitStock->getAllocationMode')
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getAllocationMode')
             ->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_CANDIDATE_PERMITS);
         $entity->setIrhpPermitWindow($irhpPermitWindow);
@@ -508,7 +512,11 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
     public function testGetIssueFeeProductReferenceBilateral(): void
     {
         $irhpPermitApplication = m::mock(Entity::class)->makePartial();
-        $irhpPermitApplication->shouldReceive('getIrhpApplication->getIrhpPermitType->getId')
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL);
 
         $this->assertEquals(
@@ -534,9 +542,15 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->andReturn($stockValidTo);
 
         $irhpPermitApplication = m::mock(Entity::class)->makePartial();
-        $irhpPermitApplication->shouldReceive('getIrhpApplication->getIrhpPermitType->getId')
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock();
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
         $irhpPermitApplication->expects('genericGetProdRefForTier')
             ->andReturnUsing(
@@ -745,7 +759,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $issueDateAsString = '2020-05-15';
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->isEcmtRemoval')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtRemoval')
             ->withNoArgs()
             ->andReturnTrue();
         $irhpApplication->expects('getAnswerValueByQuestionId')
@@ -766,10 +782,12 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $issueDateAsString = '2020-05-15';
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->isEcmtRemoval')
+        $irhpPermitType = m::mock();
+        $irhpApplication->shouldReceive('getIrhpPermitType')->withNoArgs()->twice()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtRemoval')
             ->withNoArgs()
             ->andReturnFalse();
-        $irhpApplication->shouldReceive('getIrhpPermitType->isEcmtShortTerm')
+        $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturnTrue();
         $irhpApplication->expects('getAnswerValueByQuestionId')
@@ -790,11 +808,13 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $currentDateAsString = new DateTime()->format('Y-m-d');
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->isEcmtRemoval')
+        $irhpPermitType = m::mock();
+        $irhpApplication->shouldReceive('getIrhpPermitType')->withNoArgs()->twice()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isEcmtRemoval')
             ->withNoArgs()
             ->andReturnFalse();
 
-        $irhpApplication->shouldReceive('getIrhpPermitType->isEcmtShortTerm')
+        $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturnFalse();
 
@@ -813,7 +833,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $expiryDate = m::mock(DateTime::class);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->generateExpiryDate')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('generateExpiryDate')
             ->with($issueDate)
             ->once()
             ->andReturn($expiryDate);
@@ -905,7 +927,13 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $entity->expects('getApplicationPathLockedOn')
             ->withNoArgs()
             ->andReturn($applicationPathLockedOn);
-        $entity->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getApplicationPathGroup->getActiveApplicationPath')
+        $irhpPermitWindow = m::mock();
+        $entity->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $applicationPathGroup = m::mock();
+        $irhpPermitStock->expects('getApplicationPathGroup')->withNoArgs()->andReturn($applicationPathGroup);
+        $applicationPathGroup->expects('getActiveApplicationPath')
             ->with($applicationPathLockedOn)
             ->andReturn($applicationPath);
 
@@ -1050,7 +1078,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
             ->andReturn($countryCode);
 
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow->shouldReceive('getIrhpPermitStock->getCountry')
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getCountry')
             ->withNoArgs()
             ->andReturn($country);
 
@@ -1071,7 +1101,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
     public function testIsApplicationPathEnabled(mixed $isIrhpPermitApplicationPathEnabled): void
     {
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->isIrhpPermitApplicationPathEnabled')
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('isIrhpPermitApplicationPathEnabled')
             ->withNoArgs()
             ->andReturn($isIrhpPermitApplicationPathEnabled);
 
@@ -1569,7 +1601,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitStock->expects('isMorocco')
             ->withNoArgs()
             ->andReturnFalse();
-        $irhpPermitStock->shouldReceive('getCountry->getId')
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn($countryId);
 
@@ -1726,7 +1760,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitStock->expects('isMorocco')
             ->withNoArgs()
             ->andReturnFalse();
-        $irhpPermitStock->shouldReceive('getCountry->getId')
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn($countryId);
 
@@ -1874,7 +1910,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitStock->expects('isMorocco')
             ->withNoArgs()
             ->andReturnTrue();
-        $irhpPermitStock->shouldReceive('getPermitCategory->getId')
+        $permitCategory = m::mock();
+        $irhpPermitStock->expects('getPermitCategory')->withNoArgs()->andReturn($permitCategory);
+        $permitCategory->expects('getId')
             ->withNoArgs()
             ->andReturn($permitCategoryId);
 
@@ -1922,7 +1960,9 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
         $irhpPermitStock->expects('isMorocco')
             ->withNoArgs()
             ->andReturnTrue();
-        $irhpPermitStock->shouldReceive('getPermitCategory->getId')
+        $permitCategory = m::mock();
+        $irhpPermitStock->expects('getPermitCategory')->withNoArgs()->andReturn($permitCategory);
+        $permitCategory->expects('getId')
             ->withNoArgs()
             ->andReturn('permit_category_other');
 
@@ -2029,7 +2069,13 @@ final class IrhpPermitApplicationEntityTest extends EntityTester
     public function testIsAssociatedWithBilateralCabotageOnlyApplicationPathGroup(mixed $isBilateralCabotageOnly, mixed $expected): void
     {
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getApplicationPathGroup->isBilateralCabotageOnly')
+        $irhpPermitWindow = m::mock();
+        $entity->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $applicationPathGroup = m::mock();
+        $irhpPermitStock->expects('getApplicationPathGroup')->withNoArgs()->andReturn($applicationPathGroup);
+        $applicationPathGroup->expects('isBilateralCabotageOnly')
             ->withNoArgs()
             ->andReturn($isBilateralCabotageOnly);
 

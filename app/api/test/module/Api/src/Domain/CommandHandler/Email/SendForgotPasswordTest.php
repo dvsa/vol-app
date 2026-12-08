@@ -72,7 +72,9 @@ final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class);
         $user->expects('getId')->withNoArgs()->andReturn($userId);
-        $user->expects('getContactDetails->getEmailAddress')->andReturn($emailAddress);
+        $contactDetails = m::mock();
+        $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn($emailAddress);
         $user->expects('getLoginId')->withNoArgs()->andReturn($loginId);
         $user->expects('getTranslateToWelsh')->withNoArgs()->andReturn($translateToWelsh);
 

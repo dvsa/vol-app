@@ -456,7 +456,6 @@ final class GeneratorTest extends MockeryTestCase
         $signatureType = m::mock(RefData::class);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getType->getId')->andReturn(Organisation::ORG_TYPE_LLP);
 
         $licence = m::mock(Licence::class);
         $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);

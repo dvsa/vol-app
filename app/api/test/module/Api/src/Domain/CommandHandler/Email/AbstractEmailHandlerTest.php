@@ -82,7 +82,9 @@ class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
     public function testLicNoAddedForIrhpApplication(): void
     {
         $record = m::mock(IrhpApplication::class);
-        $record->shouldReceive('getLicence->getLicNo')->withNoArgs()->once()->andReturn('OB1234567');
+        $licence = m::mock();
+        $record->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->once()->andReturn('OB1234567');
 
         $this->runHandler($record, ['foo' => 'bar'], ['foo' => 'bar', 'licNo' => 'OB1234567']);
     }
@@ -90,7 +92,9 @@ class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
     public function testLicNoAddedForBusReg(): void
     {
         $record = m::mock(BusReg::class);
-        $record->shouldReceive('getLicence->getLicNo')->withNoArgs()->once()->andReturn('OB1234567');
+        $licence = m::mock();
+        $record->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->once()->andReturn('OB1234567');
 
         $this->runHandler($record, [], ['licNo' => 'OB1234567']);
     }

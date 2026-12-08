@@ -335,8 +335,5 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId(1);
         $mockUser->setTeam($mockTeam);
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
     }
 }

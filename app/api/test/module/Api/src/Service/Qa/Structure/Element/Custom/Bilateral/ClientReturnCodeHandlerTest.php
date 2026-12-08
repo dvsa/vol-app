@@ -49,7 +49,9 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
 
         $countries = new ArrayCollection([$country1]);
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication->getCountrys')
+        $irhpApplication = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('getCountrys')
             ->withNoArgs()
             ->andReturn($countries);
 
@@ -67,7 +69,9 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
 
         $countries = new ArrayCollection([$country1, $country2, $country3]);
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication->getCountrys')
+        $irhpApplication = m::mock();
+        $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('getCountrys')
             ->withNoArgs()
             ->andReturn($countries);
 

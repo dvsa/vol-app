@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Entity\DataRetention\DataRetention as Entity;
 use Dvsa\Olcs\Transfer\Query\DataRetention\Records as RecordsQry;
 use Gedmo\SoftDeleteable\Filter\SoftDeleteableFilter;
 use Mockery as m;
+use Doctrine\DBAL\Connection;
 
 final class DataRetentionTest extends RepositoryTestCase
 {
@@ -115,7 +116,11 @@ final class DataRetentionTest extends RepositoryTestCase
             ->shouldReceive('nextRowset')->withNoArgs()->once()->andReturn(false)
             ->shouldReceive('closeCursor')->withNoArgs()->once()->andReturn(true);
 
-        $this->em->expects('getConnection->getNativeConnection->prepare')
+        $connection = m::mock(Connection::class);
+        $this->em->expects('getConnection')->withNoArgs()->andReturn($connection);
+        $nativeConnection = m::mock();
+        $connection->expects('getNativeConnection')->withNoArgs()->andReturn($nativeConnection);
+        $nativeConnection->expects('prepare')
             ->with('CALL sp_dr_cleanup(2, 10, 0)')
             ->andReturn($statement);
 

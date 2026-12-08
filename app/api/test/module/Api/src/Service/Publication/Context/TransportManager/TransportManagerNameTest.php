@@ -40,7 +40,11 @@ Test the transport manager name filter')]
         $mockPerson->shouldReceive('getFamilyName')->withNoArgs()->once()->andReturn($familyName);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getTransportManager->getHomeCd->getPerson')->andReturn($mockPerson);
+        $transportManager = m::mock();
+        $publication->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $homeCd = m::mock();
+        $transportManager->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($mockPerson);
 
         $sut = new TransportManagerName(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
         $this->assertEquals($expectedOutput, $sut->provide($publication, new \ArrayObject()));
@@ -65,7 +69,11 @@ Test the transport manager name filter')]
         $mockPerson->shouldReceive('getFamilyName')->withNoArgs()->once()->andReturn($familyName);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getTransportManager->getHomeCd->getPerson')->andReturn($mockPerson);
+        $transportManager = m::mock();
+        $publication->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $homeCd = m::mock();
+        $transportManager->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($mockPerson);
 
         $sut = new TransportManagerName(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
         $this->assertEquals($expectedOutput, $sut->provide($publication, new \ArrayObject()));

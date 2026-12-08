@@ -94,7 +94,9 @@ final class GeneratorTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class);
         $licence->expects('getLicNo')->withNoArgs()->andReturn('AB1234567');
-        $licence->shouldReceive('getLicenceType->getId')->andReturn($licenceType);
+        $licenceTypeMock = m::mock();
+        $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
+        $licenceTypeMock->expects('getId')->withNoArgs()->andReturn($licenceType);
 
         $surrender = m::mock(Surrender::class);
         $surrender->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);

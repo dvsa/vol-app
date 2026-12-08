@@ -56,7 +56,13 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         /** @var User $currentUser */
         $currentUser = m::mock(User::class)->makePartial();
         $currentUser->setId(222);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
         $this->mockedConnection->shouldReceive('commit')->withNoArgs()->twice()->andReturnNull();
         $result = $this->sut->handleCommand($command);
@@ -93,7 +99,13 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         /** @var User $currentUser */
         $currentUser = m::mock(User::class)->makePartial();
         $currentUser->setId(222);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
         $this->mockedConnection->shouldReceive('commit')->withNoArgs()->twice()->andReturnNull();
         $result = $this->sut->handleCommand($command);
@@ -131,7 +143,13 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         /** @var User $currentUser */
         $currentUser = m::mock(User::class)->makePartial();
         $currentUser->setId(222);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
         $this->mockedConnection->shouldReceive('commit')->withNoArgs()->once()->andReturnNull();
         $this->mockedConnection->shouldReceive('rollBack')->withNoArgs()->once()->andReturnNull();

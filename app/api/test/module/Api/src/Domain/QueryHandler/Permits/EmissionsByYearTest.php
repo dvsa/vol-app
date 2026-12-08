@@ -46,16 +46,20 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             )
             ->andReturn([$ipw1]);
 
-        $ipw1->shouldReceive('getIrhpPermitStock->getValidTo->format')
+        $irhpPermitStock = m::mock();
+        $ipw1->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $validTo = m::mock();
+        $irhpPermitStock->expects('getValidTo')->with(true)->andReturn($validTo);
+        $validTo->shouldReceive('format')
             ->with('Y')
             ->once()
             ->andReturn(3000);
 
-        $ipw1->shouldReceive('getIrhpPermitStock->hasEuro5Range')
+        $irhpPermitStock->shouldReceive('hasEuro5Range')->withNoArgs()
             ->once()
             ->andReturn(true);
 
-        $ipw1->shouldReceive('getIrhpPermitStock->hasEuro6Range')
+        $irhpPermitStock->shouldReceive('hasEuro6Range')->withNoArgs()
             ->once()
             ->andReturn(true);
 

@@ -67,12 +67,16 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($organisation);
 
-        $licenceEntity->shouldReceive('getLicenceType->getDescription')
+        $licenceType = m::mock();
+        $licenceEntity->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->shouldReceive('getDescription')
             ->once()
             ->withNoArgs()
             ->andReturn('Restricted');
 
-        $licenceEntity->shouldReceive('getGoodsOrPsv->getDescription')
+        $goodsOrPsv = m::mock();
+        $licenceEntity->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getDescription')
             ->once()
             ->withNoArgs()
             ->andReturn('Goods');
