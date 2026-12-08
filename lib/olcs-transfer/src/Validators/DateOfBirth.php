@@ -9,6 +9,7 @@ use Laminas\Validator\Date;
 final class DateOfBirth extends Date
 {
     public const IN_FUTURE = 'inFuture';
+    public const MESSAGE_IN_FUTURE = 'validation.date-of-birth.must-be-in-the-past';
 
     private readonly \Closure $clock;
 
@@ -16,7 +17,7 @@ final class DateOfBirth extends Date
         self::INVALID => 'Invalid type given. String, integer, array or DateTime expected',
         self::INVALID_DATE => 'The input does not appear to be a valid date',
         self::FALSEFORMAT => "The input does not fit the date format '%format%'",
-        self::IN_FUTURE => 'Date of birth must be in the past',
+        self::IN_FUTURE => self::MESSAGE_IN_FUTURE,
     ];
 
     public function __construct($options = [], ?\Closure $clock = null)

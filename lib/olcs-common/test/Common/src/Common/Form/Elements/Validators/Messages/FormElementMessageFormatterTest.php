@@ -98,6 +98,32 @@ final class FormElementMessageFormatterTest extends MockeryTestCase
         self::assertSame('DOB: Other error', $formatter->formatElementMessage($element, 'Other error'));
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('pastDateMessages')]
+    public function testPastDateMessagesAreTranslatedWithoutShortLabel(string $key, string $translation): void
+    {
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('translate')->willReturnCallback(
+            static fn(string $message): string => $message === $key ? $translation : $message
+        );
+        $formatter = new FormElementMessageFormatter($translator);
+        $element = new \Laminas\Form\Element('date', ['short-label' => 'Some date']);
+
+        self::assertSame($translation, $formatter->formatElementMessage($element, $key, 'inFuture'));
+        self::assertSame($translation, $formatter->formatElementMessage($element, $translation, 'inFuture'));
+        self::assertSame(
+            'Some date: This date should be in the future',
+            $formatter->formatElementMessage($element, 'This date should be in the future', 'inFuture')
+        );
+    }
+
+    public static function pastDateMessages(): array
+    {
+        return [
+            'generic' => ['validation.date.must-be-in-the-past', 'Date must be in the past'],
+            'date of birth' => ['validation.date-of-birth.must-be-in-the-past', 'Date of birth must be in the past'],
+        ];
+    }
+
     public function testDateMessageUsesLabelWithMissingTranslationProcessor(): void
     {
         $translator = new \Laminas\I18n\Translator\Translator();

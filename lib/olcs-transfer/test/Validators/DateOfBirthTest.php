@@ -19,7 +19,7 @@ final class DateOfBirthTest extends TestCase
         if ($error !== null) {
             self::assertArrayHasKey($error, $validator->getMessages());
             if ($error === DateOfBirth::IN_FUTURE) {
-                self::assertSame('Date of birth must be in the past', $validator->getMessages()[$error]);
+                self::assertSame('validation.date-of-birth.must-be-in-the-past', $validator->getMessages()[$error]);
             }
         }
     }

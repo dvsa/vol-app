@@ -39,6 +39,10 @@ final class DateNotInFutureTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
         $sut = new Sut();
 
         $this->assertFalse($sut->isValid('3015-05-20'));
+        $this->assertSame(
+            ['inFuture' => 'validation.date.must-be-in-the-past'],
+            $sut->getMessages()
+        );
         $this->assertTrue($sut->isValid('2000-05-20'));
     }
 }

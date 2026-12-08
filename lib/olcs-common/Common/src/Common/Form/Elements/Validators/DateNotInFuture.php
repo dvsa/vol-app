@@ -2,6 +2,7 @@
 
 namespace Common\Form\Elements\Validators;
 
+use Dvsa\Olcs\Transfer\Validators\DateNotInFuture as TransferDateNotInFuture;
 use Laminas\Validator\AbstractValidator;
 
 /**
@@ -20,7 +21,7 @@ class DateNotInFuture extends AbstractValidator
      * @var array
      */
     protected $messageTemplates = [
-        self::IN_FUTURE => "Date must be in the past",
+        self::IN_FUTURE => TransferDateNotInFuture::MESSAGE_IN_FUTURE,
     ];
 
     /**

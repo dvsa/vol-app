@@ -9,6 +9,8 @@ use Laminas\Form\Element\Checkbox;
 use Laminas\I18n\Translator\TranslatorInterface;
 use Laminas\Validator\NotEmpty;
 use Common\Helper\Str;
+use Dvsa\Olcs\Transfer\Validators\DateNotInFuture;
+use Dvsa\Olcs\Transfer\Validators\DateOfBirth;
 
 /**
  * @see FormElementMessageFormatterFactory
@@ -71,7 +73,9 @@ class FormElementMessageFormatter
         }
 
         $label = $this->getElementShortLabel($element);
-        if ($label === '' || $label === '0' || str_contains($message, self::FIELD_LABEL_PLACEHOLDER)) {
+        if ($this->isPastDateMessage($messageKey, $message)) {
+            $message = $this->translator->translate($message);
+        } elseif ($label === '' || $label === '0' || str_contains($message, self::FIELD_LABEL_PLACEHOLDER)) {
             $message = $this->replaceDefaultValidationMessages($element, $messageKey, $message);
             $message = $this->translator->translate($message);
             $message = $this->replaceMessageVariables($element, $message);
@@ -90,6 +94,21 @@ class FormElementMessageFormatter
         }
 
         return ucfirst($message);
+    }
+
+    private function isPastDateMessage(mixed $messageKey, string $message): bool
+    {
+        if ($messageKey !== DateNotInFuture::IN_FUTURE) {
+            return false;
+        }
+
+        foreach ([DateNotInFuture::MESSAGE_IN_FUTURE, DateOfBirth::MESSAGE_IN_FUTURE] as $key) {
+            if ($message === $key || $message === $this->translator->translate($key)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

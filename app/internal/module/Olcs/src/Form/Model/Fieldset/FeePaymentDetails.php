@@ -89,7 +89,7 @@ class FeePaymentDetails
     #[Form\Input('Olcs\InputFilter\FeePaymentDate')]
     #[Form\Filter('DateSelect', options: ['null_on_empty' => true])]
     #[Form\Validator('Laminas\Validator\NotEmpty', options: ['array'])]
-    #[Form\Validator('ValidateIf', options: ['context_field' => 'paymentType', 'context_values' => ['fpm_cheque'], 'context_truth' => true, 'allow_empty' => false, 'validators' => [['name' => 'NotEmpty'], ['name' => '\Common\Validator\Date'], ['name' => 'Date', 'options' => ['format' => 'Y-m-d']], ['name' => '\Common\Form\Elements\Validators\ChequeDate'], ['name' => '\Common\Form\Elements\Validators\DateNotInFuture', 'options' => ['messageTemplates' => ['inFuture' => 'Cheque date cannot be in the future']]]]])]
+    #[Form\Validator('ValidateIf', options: ['context_field' => 'paymentType', 'context_values' => ['fpm_cheque'], 'context_truth' => true, 'allow_empty' => false, 'validators' => [['name' => 'NotEmpty'], ['name' => '\Common\Validator\Date'], ['name' => 'Date', 'options' => ['format' => 'Y-m-d']], ['name' => '\Common\Form\Elements\Validators\ChequeDate'], ['name' => '\Common\Form\Elements\Validators\DateNotInFuture']]])]
     public $chequeDate = null;
 
     /**

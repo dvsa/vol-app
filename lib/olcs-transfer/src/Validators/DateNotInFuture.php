@@ -24,13 +24,14 @@ class DateNotInFuture extends AbstractValidator
      * @const string
      */
     public const IN_FUTURE = 'inFuture';
+    public const MESSAGE_IN_FUTURE = 'validation.date.must-be-in-the-past';
 
     /**
      * Error messages
      * @var array
      */
     protected $messageTemplates = [
-        self::IN_FUTURE => "Date must be in the past",
+        self::IN_FUTURE => self::MESSAGE_IN_FUTURE,
     ];
 
     /**

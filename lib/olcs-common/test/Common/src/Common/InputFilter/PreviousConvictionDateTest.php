@@ -39,7 +39,7 @@ final class PreviousConvictionDateTest extends TestCase
             'blank' => [['day' => '', 'month' => '', 'year' => ''], 'dateMissing', 'Enter {{fieldLabel}}'],
             'partial' => [['day' => '12', 'month' => '', 'year' => '2020'], 'dateIncomplete', '{{fieldLabel}} must include a month'],
             'invalid' => [['day' => '31', 'month' => '02', 'year' => '2020'], 'dateInvalid', '{{fieldLabel}} must be a real date'],
-            'future' => [['day' => '01', 'month' => '01', 'year' => '9999'], 'inFuture', 'Date must be in the past'],
+            'future' => [['day' => '01', 'month' => '01', 'year' => '9999'], 'inFuture', 'validation.date.must-be-in-the-past'],
         ];
     }
 
