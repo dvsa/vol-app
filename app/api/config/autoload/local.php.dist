@@ -41,7 +41,7 @@ return [
         'params' => $doctrine_connection_params +
           [
             'driverOptions' => [
-              PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => false,
+              Pdo\Mysql::ATTR_USE_BUFFERED_QUERY => false,
               PDO::CURSOR_FWDONLY => true,
             ],
           ],
