@@ -11,9 +11,8 @@ use PHPUnit\Framework\TestCase;
  * The presigned S3 fetch on the retrieve journey must be routed through the shared egress proxy in
  * deployed environments (the frontends have no direct outbound egress), yet fall back to a direct
  * connection locally where the proxy token is unresolved. These cases pin that resolution.
- *
- * @covers \Olcs\Controller\RetrieveController::presignedFetchProxyOptions
  */
+#[\PHPUnit\Framework\Attributes\CoversMethod(RetrieveController::class, 'presignedFetchProxyOptions')]
 final class RetrieveControllerTest extends TestCase
 {
     public function testProxyOptionsUsesConfiguredProxy(): void

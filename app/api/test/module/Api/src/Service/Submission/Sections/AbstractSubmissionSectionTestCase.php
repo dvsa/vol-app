@@ -66,18 +66,16 @@ abstract class AbstractSubmissionSectionTestCase extends MockeryTestCase
             $input = $input();
         }
 
-        if (!empty($input)) {
-            $mockQueryHandler = m::mock(QueryHandlerManager::class);
-            $mockViewRenderer = m::mock(PhpRenderer::class);
-            $sut = new $this->submissionSection($mockQueryHandler, $mockViewRenderer);
+        $this->assertNotEmpty($input, 'A section test case needs an input');
 
-            $this->mockSetRepos($sut);
+        $mockQueryHandler = m::mock(QueryHandlerManager::class);
+        $mockViewRenderer = m::mock(PhpRenderer::class);
+        $sut = new $this->submissionSection($mockQueryHandler, $mockViewRenderer);
 
-            $section = $sut->generateSection($input);
-            $this->assertEquals($expectedResult, $section);
-        } else {
-            $this->markTestSkipped('Skipping, no input');
-        }
+        $this->mockSetRepos($sut);
+
+        $section = $sut->generateSection($input);
+        $this->assertEquals($expectedResult, $section);
     }
 
     abstract public static function sectionTestProvider(): iterable;

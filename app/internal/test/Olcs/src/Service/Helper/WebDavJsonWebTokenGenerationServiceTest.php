@@ -50,14 +50,10 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderWithInvalidPrivateKeyInvalidVariants')]
+    #[\PHPUnit\Framework\Attributes\RequiresPhpExtension('openssl')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function constructWithInvalidPrivateKeyThrowsException(string $privateKey): void
     {
-        if (!extension_loaded('openssl')) {
-            $this->markAsRisky();
-            $this->markTestSkipped('OpenSSL extension is not loaded. Test was skipped!');
-        }
-
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionCode(0x22);
         $this->expectExceptionMessage('private_key: the path/key is not a valid PEM encoded private key');
