@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Entity\Bus\BusReg as BusRegEntity;
 use Dvsa\Olcs\Api\Service\Ebsr\RulesValidator\ProcessedData\VariationNumber;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Class VariationNumberTest
@@ -110,7 +111,7 @@ final class VariationNumberTest extends MockeryTestCase
         $regNo = 'OB1234567/8';
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('getRegNo')->once()->withNoArgs()->andReturn($regNo);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getLatestBusVariation')
             ->once()
@@ -158,7 +159,7 @@ final class VariationNumberTest extends MockeryTestCase
         $regNo = 'OB1234567/8';
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('getRegNo')->once()->withNoArgs()->andReturn($regNo);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getLatestBusVariation')
             ->once()

@@ -23,6 +23,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\CancelApplication;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\Withdraw;
 use Dvsa\Olcs\Api\Domain\Command\Licence\EndIrhpApplications as Command;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * EndIrhpApplicationsTest
@@ -50,7 +51,7 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationNotYetSubmitted->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationNotYetSubmittedId);
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $irhpApplicationNotYetSubmitted->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->expects('getId')
             ->withNoArgs()
@@ -61,7 +62,7 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationUnderConsideration->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationUnderConsiderationId);
-        $statusMock = m::mock();
+        $statusMock = m::mock(RefData::class);
         $irhpApplicationUnderConsideration->expects('getStatus')->withNoArgs()->andReturn($statusMock);
         $statusMock->expects('getId')
             ->withNoArgs()
@@ -72,7 +73,7 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationAwaitingFee->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationAwaitingFeeId);
-        $statusMock2 = m::mock();
+        $statusMock2 = m::mock(RefData::class);
         $irhpApplicationAwaitingFee->expects('getStatus')->withNoArgs()->andReturn($statusMock2);
         $statusMock2->expects('getId')
             ->withNoArgs()

@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail as Entity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * ContinuationDetail Entity Unit Tests
@@ -42,7 +43,7 @@ final class ContinuationDetailEntityTest extends EntityTester
     {
         /** @var Entity $continuationDetail */
         $continuationDetail = m::mock(Entity::class)->makePartial();
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $continuationDetail->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->withNoArgs()->andReturn('ORG');
 

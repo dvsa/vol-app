@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Entity\System\SubCategory;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\Permits\IrhpGenerator;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCreateSnapshotHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 
 /**
  * StoreSnapshotTest
@@ -40,7 +41,7 @@ final class StoreSnapshotTest extends AbstractCreateSnapshotHandlerTestCase
     protected function extraEntityAssertions(m\MockInterface $entity): mixed
     {
         $entity->shouldReceive('getApplicationRef')->once()->withNoArgs()->andReturn('OG9654321/3');
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $entity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $name = m::mock();
         $irhpPermitType->expects('getName')->withNoArgs()->andReturn($name);

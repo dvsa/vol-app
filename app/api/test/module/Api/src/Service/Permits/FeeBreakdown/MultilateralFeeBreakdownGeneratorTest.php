@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 use Dvsa\Olcs\Api\Service\Permits\FeeBreakdown\MultilateralFeeBreakdownGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * MultilateralFeeBreakdownGeneratorTest
@@ -89,7 +90,7 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $irhpApplication = m::mock(IrhpApplication::class);
         $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $latestOutstandingApplicationFee = m::mock();
+        $latestOutstandingApplicationFee = m::mock(Fee::class);
         $irhpApplication
             ->expects('getLatestOutstandingApplicationFee')
             ->withNoArgs()
@@ -145,7 +146,7 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication->shouldReceive('countPermitsRequired')->withNoArgs()
             ->andReturn($permitsRequired);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication
             ->shouldReceive('getIrhpPermitWindow')
             ->withNoArgs()

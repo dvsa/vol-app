@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Entity\CommunityLic\CommunityLic as CommunityLicEntity;
 use Dvsa\Olcs\Transfer\Command\CommunityLic\Annul as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\CommunityLic\Annul::class)]
 final class AnnulTest extends AbstractCommandHandlerTestCase
@@ -64,7 +65,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -137,7 +138,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -215,7 +216,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)

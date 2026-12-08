@@ -48,7 +48,7 @@ final class EndInterimTest extends AbstractCommandHandlerTestCase
     {
         $command = Cmd::create(['id' => 111]);
 
-        $application = m::mock()
+        $application = m::mock(ApplicationEntity::class)
             ->shouldReceive('setInterimStatus')
             ->with($this->refData[ApplicationEntity::INTERIM_STATUS_ENDED])
             ->once()

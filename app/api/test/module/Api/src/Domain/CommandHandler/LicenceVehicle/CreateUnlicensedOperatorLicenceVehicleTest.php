@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation as OrganisationEntity;
 use Dvsa\Olcs\Transfer\Command\LicenceVehicle\CreateUnlicensedOperatorLicenceVehicle as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Create Unlicensed Operator Licence Vehicle Test
@@ -54,7 +55,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->with($organisationId)
             ->andReturn($organisation);
 
-        $licences = m::mock();
+        $licences = m::mock(ArrayCollection::class);
         $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
         $licences->expects('first')->withNoArgs()
             ->andReturn($licence);
@@ -124,7 +125,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->with($organisationId)
             ->andReturn($organisation);
 
-        $licences = m::mock();
+        $licences = m::mock(ArrayCollection::class);
         $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
         $licences->expects('first')->withNoArgs()
             ->andReturn($licence);

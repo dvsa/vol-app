@@ -14,6 +14,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Processing\CreateVariationProcessingService;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Http\Request;
 
 /**
  * Abstract Variation Controller Test
@@ -52,7 +53,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
         $this->mockTranslationHelper->expects('translate')->with('markup-licence-changes-confirmation-text')
             ->andReturn('sometext');
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         // Expectations
@@ -86,7 +87,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
             'foo' => 'bar'
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         // Expectations

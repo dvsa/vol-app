@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Ecmt\NoOfPermitsAnswerSumm
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * NoOfPermitsAnswerSummaryProviderTest
@@ -63,7 +64,7 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
             ->andReturn($validityYear);
 
         $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplicationEntity->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()

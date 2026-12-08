@@ -18,6 +18,7 @@ use Dvsa\Olcs\Transfer\Command\Application\CreateSnapshot;
 use Dvsa\Olcs\Transfer\Command\Application\SubmitApplication as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 /**
  * PublishTest
@@ -51,7 +52,7 @@ final class PublishTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['ApplicationPublishValidationService']->expects('validate')->with($application)
             ->andReturn([]);
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
         $trafficArea->shouldReceive('getId')->with()->once()->andReturn('TA');
 

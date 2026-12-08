@@ -15,6 +15,7 @@ use Dvsa\Olcs\Transfer\Query\Licence\Licence as Qry;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Test Dvsa\Olcs\Api\Domain\QueryHandler\Licence\Licence mocking an External User
@@ -75,7 +76,7 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(false);
 
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $licence->shouldReceive('getStatus')->withNoArgs()->atLeast()->once()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
@@ -147,7 +148,7 @@ final class LicenceExternalUserTest extends QueryHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
 
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $licence->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()
             ->once()

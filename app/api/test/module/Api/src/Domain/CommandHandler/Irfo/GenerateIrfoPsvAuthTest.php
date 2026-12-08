@@ -22,6 +22,7 @@ use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
 use Dvsa\Olcs\Transfer\Command\Irfo\GenerateIrfoPsvAuth as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Generate Irfo Psv Auth Test
@@ -84,12 +85,12 @@ final class GenerateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth->setIrfoPsvAuthNumbers([]);
         $irfoPsvAuth->shouldReceive('update')->once()->andReturnNull();
         $irfoPsvAuth->shouldReceive('generate')->once()->with(['FEE'])->shouldReceive('getId')->andReturn($id);
-        $irfoPsvAuthType = m::mock();
+        $irfoPsvAuthType = m::mock(IrfoPsvAuthTypeEntity::class);
         $irfoPsvAuth->shouldReceive('getIrfoPsvAuthType')->withNoArgs()->atLeast()->once()->andReturn($irfoPsvAuthType);
         $irfoFeeType = m::mock();
         $irfoPsvAuthType->shouldReceive('getIrfoFeeType')->withNoArgs()->atLeast()->once()->andReturn($irfoFeeType);
         $irfoFeeType->shouldReceive('getId')->withNoArgs()->andReturn($irfoFeeTypeId);
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $irfoPsvAuth->shouldReceive('getOrganisation')->withNoArgs()->zeroOrMoreTimes()->andReturn($organisation);
         $organisation->shouldReceive('getId')->withNoArgs()->andReturn($orgId);
 

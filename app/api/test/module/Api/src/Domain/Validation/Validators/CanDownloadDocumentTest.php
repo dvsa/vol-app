@@ -11,6 +11,9 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use LmcRbacMvc\Identity\IdentityInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\System\Category;
+use Dvsa\Olcs\Api\Entity\System\SubCategory;
 
 final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
 {
@@ -84,13 +87,13 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $document->allows('getIsExternal')->andReturn(false);
         $document->allows('getMessagingMessage')
             ->andReturn($attachedToMessage ? m::mock(Entity\Messaging\MessagingMessage::class) : null);
-        $createdByMock = m::mock();
+        $createdByMock = m::mock(User::class);
         $document->shouldReceive('getCreatedBy')->withNoArgs()->zeroOrMoreTimes()->andReturn($createdByMock);
         $createdByMock->allows('getId')->andReturn($createdBy);
-        $category = m::mock();
+        $category = m::mock(Category::class);
         $document->shouldReceive('getCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($category);
         $category->allows('getId')->andReturn(100);
-        $subCategory = m::mock();
+        $subCategory = m::mock(SubCategory::class);
         $document->shouldReceive('getSubCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($subCategory);
         $subCategory->allows('getId')->andReturn(1000);
         $document->allows('getDescription')->andReturn('Description');
@@ -106,7 +109,7 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $organisation->allows('getId')->andReturn(567890);
 
         $identity = m::mock(IdentityInterface::class);
-        $user = m::mock();
+        $user = m::mock(User::class);
         $identity->shouldAllowMockingMethod('getUser')->allows('getUser')->andReturn($user);
         $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
         $user->allows('getRelatedOrganisation')->andReturn($organisation);

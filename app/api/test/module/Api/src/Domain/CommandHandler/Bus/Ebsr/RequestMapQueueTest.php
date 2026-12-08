@@ -15,6 +15,8 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
 {
@@ -50,10 +52,10 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
 
         $busRegEntity = m::mock(BusRegEntity::class);
         $busRegEntity->shouldReceive('getRegNo')->withNoArgs()->once()->andReturn($regNo);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $busRegEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn($licenceId);
-        $ebsrSubmissions = m::mock();
+        $ebsrSubmissions = m::mock(ArrayCollection::class);
         $busRegEntity->expects('getEbsrSubmissions')->withNoArgs()->andReturn($ebsrSubmissions);
         $ebsrSubmissions->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
 
@@ -108,7 +110,7 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         );
 
         $busRegEntity = m::mock(BusRegEntity::class);
-        $ebsrSubmissions = m::mock();
+        $ebsrSubmissions = m::mock(ArrayCollection::class);
         $busRegEntity->expects('getEbsrSubmissions')->withNoArgs()->andReturn($ebsrSubmissions);
         $ebsrSubmissions->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);
 

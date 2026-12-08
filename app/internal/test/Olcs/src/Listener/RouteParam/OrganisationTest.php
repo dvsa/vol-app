@@ -20,6 +20,7 @@ use Olcs\Service\Marker\MarkerService;
 use Laminas\EventManager\EventManagerInterface;
 use Laminas\Navigation\AbstractContainer;
 use Laminas\Navigation\Navigation;
+use Common\Service\Cqrs\Response;
 
 final class OrganisationTest extends MockeryTestCase
 {
@@ -44,7 +45,7 @@ final class OrganisationTest extends MockeryTestCase
         $this->mockMarkerSrv = m::mock(MarkerService::class);
 
         //  mock api response
-        $this->mockResponse = m::mock();
+        $this->mockResponse = m::mock(Response::class);
         $query = m::mock(QueryContainerInterface::class);
 
         $this->mockAnnotationBldr = m::mock(AnnotationBuilder::class);

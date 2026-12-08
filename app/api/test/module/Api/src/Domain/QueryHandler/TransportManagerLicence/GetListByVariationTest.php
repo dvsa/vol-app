@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Transfer\Query\TransportManagerLicence\GetListByVariation as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * GetListByVariation test
@@ -38,7 +39,7 @@ final class GetListByVariationTest extends QueryHandlerTestCase
         $query = Query::create(['variation' => 1]);
 
         $mockTml = m::mock();
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(Application::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()

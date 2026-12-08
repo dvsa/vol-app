@@ -20,6 +20,7 @@ use Dvsa\Olcs\Transfer\Command\Team\DeleteTeam as Cmd;
 use Dvsa\Olcs\Api\Entity\User\Team as TeamEntity;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
+use Dvsa\Olcs\Api\Entity\Task\Task;
 
 /**
  * Delete Team Test
@@ -54,7 +55,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
     {
         $command = Cmd::create(['id' => 1]);
 
-        $mockTeam = m::mock()
+        $mockTeam = m::mock(TeamEntity::class)
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
@@ -93,7 +94,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
     {
         $command = Cmd::create(['id' => 1, 'validate' => true]);
 
-        $mockTeam = m::mock()
+        $mockTeam = m::mock(TeamEntity::class)
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
@@ -138,7 +139,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->getMock();
 
-        $mockTask = m::mock()
+        $mockTask = m::mock(Task::class)
             ->shouldReceive('setAssignedToTeam')
             ->with($mockNewTeam)
             ->once()
@@ -148,7 +149,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $tasks = new \Doctrine\Common\Collections\ArrayCollection();
         $tasks->add($mockTask);
 
-        $mockTeam = m::mock()
+        $mockTeam = m::mock(TeamEntity::class)
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->twice()
@@ -205,7 +206,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create(['id' => 1]);
 
-        $mockTeam = m::mock()
+        $mockTeam = m::mock(TeamEntity::class)
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()

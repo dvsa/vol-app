@@ -22,6 +22,9 @@ use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
 use Dvsa\Olcs\Api\Service\Permits\GrantabilityChecker;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 
 final class GrantTest extends AbstractCommandHandlerTestCase
 {
@@ -77,7 +80,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
@@ -92,7 +95,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($issueFeeProductReference);
 
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')
             ->once()
@@ -104,7 +107,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn(55);
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->shouldReceive('isEcmtShortTerm')
             ->once()

@@ -10,6 +10,8 @@ use Dvsa\Olcs\Api\Entity\Si\SiPenalty as SiPenaltyEntity;
 use Dvsa\Olcs\Transfer\Command\Cases\Si\Applied\Delete as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Si\SeriousInfringement;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * Delete Test
@@ -36,9 +38,9 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $penaltyEntity = m::mock(SiPenaltyEntity::class)->makePartial();
         $penaltyEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($penaltyId);
-        $seriousInfringement = m::mock();
+        $seriousInfringement = m::mock(SeriousInfringement::class);
         $penaltyEntity->expects('getSeriousInfringement')->withNoArgs()->andReturn($seriousInfringement);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $seriousInfringement->expects('getCase')->withNoArgs()->andReturn($case);
         $case->shouldReceive('isOpenErruCase')->withNoArgs()->once()->andReturn(true);
 
@@ -76,9 +78,9 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         );
 
         $penaltyEntity = m::mock(SiPenaltyEntity::class)->makePartial();
-        $seriousInfringement = m::mock();
+        $seriousInfringement = m::mock(SeriousInfringement::class);
         $penaltyEntity->expects('getSeriousInfringement')->withNoArgs()->andReturn($seriousInfringement);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $seriousInfringement->expects('getCase')->withNoArgs()->andReturn($case);
         $case->shouldReceive('isOpenErruCase')->withNoArgs()->once()->andReturn(false);
 

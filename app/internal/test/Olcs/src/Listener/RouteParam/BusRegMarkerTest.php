@@ -13,6 +13,8 @@ use Olcs\Listener\RouteParam\BusRegMarker;
 use Mockery as m;
 use Olcs\Listener\RouteParams;
 use Olcs\Service\Marker\MarkerService;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Common\Service\Cqrs\Response;
 
 final class BusRegMarkerTest extends TestCase
 {
@@ -44,7 +46,7 @@ final class BusRegMarkerTest extends TestCase
 
     protected function setupBusRegMarker(mixed $id, mixed $busRegData): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
@@ -54,7 +56,7 @@ final class BusRegMarkerTest extends TestCase
             }
         );
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         if ($busRegData === false) {
             $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
         } else {

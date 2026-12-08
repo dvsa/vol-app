@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\Metadata\CountryGenerator;
 use Dvsa\Olcs\Api\Service\Permits\Bilateral\Metadata\PeriodArrayGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * CountryGeneratorTest
@@ -74,7 +75,7 @@ final class CountryGeneratorTest extends MockeryTestCase
         $selectedPeriodId = 42;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);

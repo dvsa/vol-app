@@ -9,6 +9,7 @@ use Dvsa\Olcs\Transfer\Query\Application\Schedule41Approve as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\Application\Application as ApplicationEntity;
+use Dvsa\Olcs\Api\Service\FeesHelperService;
 
 /**
  * Schedule41ApproveTest
@@ -23,7 +24,7 @@ final class Schedule41ApproveTest extends QueryHandlerTestCase
         $this->mockRepo('Application', \Dvsa\Olcs\Api\Domain\Repository\Application::class);
 
         $this->mockedSmServices = [
-            'FeesHelperService' => m::mock(),
+            'FeesHelperService' => m::mock(FeesHelperService::class),
         ];
 
         parent::setUp();

@@ -15,6 +15,7 @@ use Laminas\Http\Request;
 use Common\Service\Helper\FormHelperService;
 use Laminas\InputFilter\InputFilterInterface;
 use Laminas\Form\FieldsetInterface;
+use Laminas\InputFilter\InputInterface;
 
 final class CommonOperatingCentreTest extends MockeryTestCase
 {
@@ -93,7 +94,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
         $get = m::mock();
         $inputFilter->expects('get')->with('address')->andReturn($get);
-        $getMock = m::mock();
+        $getMock = m::mock(InputInterface::class);
         $get->expects('get')->with('postcode')->andReturn($getMock);
         $getMock->expects('setRequired')
             ->with(false)
@@ -167,7 +168,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
         $get = m::mock();
         $inputFilter->expects('get')->with('address')->andReturn($get);
-        $getMock = m::mock();
+        $getMock = m::mock(InputInterface::class);
         $get->expects('get')->with('postcode')->andReturn($getMock);
         $getMock->expects('setRequired')
             ->with(false)
@@ -229,7 +230,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
         $get = m::mock();
         $inputFilter->expects('get')->with('address')->andReturn($get);
-        $getMock = m::mock();
+        $getMock = m::mock(InputInterface::class);
         $get->expects('get')->with('postcode')->andReturn($getMock);
         $getMock->expects('setRequired')
             ->with(false)
@@ -322,7 +323,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
             ->with($elem, 'operating-centre-address-requires-variation')
             ->andReturnNull();
 
-        $get = m::mock();
+        $get = m::mock(InputInterface::class);
         $addressFilter->expects('get')->with('postcode')->andReturn($get);
         $get->expects('setRequired')
             ->with(false)
@@ -362,7 +363,7 @@ final class CommonOperatingCentreTest extends MockeryTestCase
         $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
         $get = m::mock();
         $inputFilter->expects('get')->with('address')->andReturn($get);
-        $getMock = m::mock();
+        $getMock = m::mock(InputInterface::class);
         $get->expects('get')->with('postcode')->andReturn($getMock);
         $getMock->expects('setRequired')
             ->with(false)

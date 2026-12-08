@@ -12,6 +12,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Api\Entity\CompaniesHouse\CompaniesHouseCompany as CompaniesHouseCompanyEntity;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 final class CompaniesHouseCompanyBundleTest extends QueryHandlerTestCase
 {
@@ -29,7 +30,7 @@ final class CompaniesHouseCompanyBundleTest extends QueryHandlerTestCase
         $licenceEntity = m::mock(LicenceEntity::class);
         $companiesHouseCompanyEntity = m::mock(CompaniesHouseCompanyEntity::class);
 
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $licenceEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
         $organisation->expects('getCompanyOrLlpNo')->withNoArgs()->andReturn(12345678);
 

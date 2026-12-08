@@ -95,7 +95,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockDiscSequence = m::mock()
+        $mockDiscSequence = m::mock(DiscSequence::class)
             ->shouldReceive('getDiscNumber')
             ->with($licenceType)
             ->andReturn(2)
@@ -137,7 +137,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockDiscSequence = m::mock()
+        $mockDiscSequence = m::mock(DiscSequence::class)
             ->shouldReceive('getDiscNumber')
             ->with($licenceType)
             ->andReturn(1)

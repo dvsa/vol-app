@@ -18,6 +18,8 @@ use Dvsa\Olcs\Email\Data\Message;
 use Dvsa\Olcs\Email\Domain\Command\SendEmail;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Abstract ECMT annual permit email tester
@@ -231,9 +233,9 @@ abstract class AbstractEcmtAnnualPermitTestCase extends AbstractPermitTestCase
         $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsAwarded);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getValidityYear')
             ->withNoArgs()

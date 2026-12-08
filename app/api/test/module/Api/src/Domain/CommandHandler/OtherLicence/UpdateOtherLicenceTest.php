@@ -19,6 +19,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\OtherLicence\UpdateOtherLicence as Cmd;
 use Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence as OtherLicenceEntity;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion as UpdateApplicationCompletionCmd;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Update Other Licence Test
@@ -46,7 +47,7 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Application::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()

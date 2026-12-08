@@ -18,6 +18,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 final class LetterTest extends AbstractCommandHandlerTestCase
 {
@@ -69,7 +70,7 @@ final class LetterTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($template);
 
-        $document = m::mock();
+        $document = m::mock(Document::class);
         $template->shouldReceive('getDocument')->withNoArgs()->times(4)->andReturn($document);
         $document->shouldReceive('getIdentifier')->withNoArgs()
             ->times(4)

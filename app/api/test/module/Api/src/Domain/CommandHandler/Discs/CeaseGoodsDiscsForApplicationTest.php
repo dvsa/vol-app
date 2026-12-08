@@ -10,6 +10,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\GoodsDisc as DiscRepo;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Discs\CeaseGoodsDiscsForApplication;
 use Dvsa\Olcs\Api\Domain\Command\Discs\CeaseGoodsDiscsForApplication as Cmd;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Discs\CeaseGoodsDiscsForApplication::class)]
 final class CeaseGoodsDiscsForApplicationTest extends AbstractCommandHandlerTestCase
@@ -30,7 +31,7 @@ final class CeaseGoodsDiscsForApplicationTest extends AbstractCommandHandlerTest
 
         $command = Cmd::create($data);
 
-        $application = m::mock();
+        $application = m::mock(Application::class);
         $application->shouldReceive('isNew')->with()->once()->andReturn(true);
         $licence = m::mock();
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);

@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 
 /**
  * Text3Test
@@ -212,13 +213,13 @@ D12345 has been surrendered as part of this application.";
         $publicationLink->getApplication()->addS4s($s4);
 
         $tm1 = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-        $homeCd = m::mock();
+        $homeCd = m::mock(ContactDetails::class);
         $tm1->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
         $person = m::mock();
         $homeCd->expects('getPerson')->withNoArgs()->andReturn($person);
         $person->shouldReceive('getFullName')->with()->once()->andReturn('Dave Jones');
         $tm2 = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-        $homeCdMock = m::mock();
+        $homeCdMock = m::mock(ContactDetails::class);
         $tm2->expects('getHomeCd')->withNoArgs()->andReturn($homeCdMock);
         $personMock = m::mock();
         $homeCdMock->expects('getPerson')->withNoArgs()->andReturn($personMock);

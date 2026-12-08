@@ -19,6 +19,9 @@ use Olcs\Listener\RouteParams;
 use Common\RefData;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Helper\Url;
+use Common\Service\Cqrs\Response;
+use Laminas\View\Helper\Placeholder;
+use Laminas\Navigation\Page\AbstractPage;
 
 final class IrhpApplicationFurnitureTest extends TestCase
 {
@@ -57,7 +60,7 @@ final class IrhpApplicationFurnitureTest extends TestCase
         $mockQuerySender = m::mock(QuerySender::class);
         $this->sut->setQuerySender($mockQuerySender);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
         $this->sut->setViewHelperManager($mockViewHelperManager);
@@ -103,7 +106,7 @@ final class IrhpApplicationFurnitureTest extends TestCase
 
         $this->onIrhpPermitSetup($irhpApplication);
 
-        $mockPlaceholder = m::mock()
+        $mockPlaceholder = m::mock(Placeholder::class)
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
@@ -170,46 +173,46 @@ final class IrhpApplicationFurnitureTest extends TestCase
         $mockSidebarNavigation = m::mock(\Laminas\Navigation\Navigation::class);
         $mockSidebarNavigation
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-quick-actions-cancel')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($expected['isCancelVisible'])
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($expected['isCancelVisible'])
                     ->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-quick-actions-terminate')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($expected['isTerminateVisible'])
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($expected['isTerminateVisible'])
                     ->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-quick-actions-reset-to-not-yet-submitted-from-cancelled')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($data['canBeResetToNotYetSubmittedFromCancelled'])
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($data['canBeResetToNotYetSubmittedFromCancelled'])
                     ->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-decisions-submit')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($expected['isSubmitVisible'])
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($expected['isSubmitVisible'])
                     ->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-decisions-grant')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($data['isGrantable'])->andReturnNull()->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($data['isGrantable'])->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-decisions-withdraw')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($expected['isWithdrawVisible'])
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($expected['isWithdrawVisible'])
                     ->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-decisions-revive-from-withdrawn')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($data['canBeRevivedFromWithdrawn'])
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($data['canBeRevivedFromWithdrawn'])
                     ->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-decisions-revive-from-unsuccessful')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($data['canBeRevivedFromUnsuccessful'])
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($data['canBeRevivedFromUnsuccessful'])
                     ->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneBy')->once()->with('id', 'irhp-application-decisions-reset-to-not-yet-submitted-from-valid')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with($data['canBeResetToNotYetSubmittedFromValid'])
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with($data['canBeResetToNotYetSubmittedFromValid'])
                     ->andReturnNull()->getMock()
             );
 
         $mockNavigation->shouldReceive('findOneBy')->once()->with('id', 'licence_irhp_applications-pregrant')->andReturn(
-            m::mock()->shouldReceive('setVisible')->once()->with(true)->andReturnNull()->getMock()
+            m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(true)->andReturnNull()->getMock()
         );
         $mockNavigation->shouldReceive('findOneBy')->once()->with('id', 'irhp_permits-permits')->andReturn(
-            m::mock()->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
+            m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
         );
 
         $this->sut->setNavigationService($mockNavigation);

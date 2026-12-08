@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Publication\PublicationGenerator;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Publication\Context\ContextInterface;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Publication\PublicationGenerator::class)]
 final class PublicationGeneratorTest extends MockeryTestCase
@@ -45,7 +46,7 @@ final class PublicationGeneratorTest extends MockeryTestCase
         $expectCtx = ['unit_expectCtx'];
 
         //  mock context manager
-        $mockCtxClass = m::mock()
+        $mockCtxClass = m::mock(ContextInterface::class)
             ->shouldReceive('provide')->times(1)->with($expectPub, m::type(ArrayObject::class))->andReturnNull()
             ->getMock();
 
@@ -90,7 +91,7 @@ final class PublicationGeneratorTest extends MockeryTestCase
         $expectCtx = ['unit_expectCtx'];
 
         //  mock context manager
-        $mockCtxClass = m::mock();
+        $mockCtxClass = m::mock(ContextInterface::class);
         $mockCtxClass->expects('provide')->andReturnNull();
 
         $this->mockCtxMngr->expects('get')->with('unit_CtxCls1')->andReturn($mockCtxClass);

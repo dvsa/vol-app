@@ -79,7 +79,7 @@ final class UpdateTest extends AbstractHandlerTestCase
 
         $workshops[0]->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($licenceId)
                 ->once()

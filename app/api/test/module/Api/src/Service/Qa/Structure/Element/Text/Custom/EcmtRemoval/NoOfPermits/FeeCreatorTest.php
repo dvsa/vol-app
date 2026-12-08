@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Text\Custom\EcmtRemoval\NoOfPermi
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use DateTime;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * FeeCreatorTest
@@ -57,7 +58,7 @@ final class FeeCreatorTest extends MockeryTestCase
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
         $irhpApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);

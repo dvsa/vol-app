@@ -382,12 +382,12 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $this->expectedUserCacheClear([111, 222]);
 
         $orgUser1 = m::mock(OrganisationUser::class);
-        $user = m::mock();
+        $user = m::mock(User::class);
         $orgUser1->expects('getUser')->withNoArgs()->andReturn($user);
         $user->expects('getId')->withNoArgs()->andReturn(111);
 
         $orgUser2 = m::mock(OrganisationUser::class);
-        $userMock = m::mock();
+        $userMock = m::mock(User::class);
         $orgUser2->expects('getUser')->withNoArgs()->andReturn($userMock);
         $userMock->expects('getId')->withNoArgs()->andReturn(222);
 

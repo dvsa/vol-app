@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Text\Text;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Text\TextGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * AnnualTripsAbroadGeneratorTest
@@ -29,7 +30,7 @@ final class AnnualTripsAbroadGeneratorTest extends MockeryTestCase
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
         $irhpApplication->expects('getIntensityOfUseWarningThreshold')->withNoArgs()
             ->andReturn($intensityWarningThreshold);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('isNi')->withNoArgs()
             ->andReturn($isNi);

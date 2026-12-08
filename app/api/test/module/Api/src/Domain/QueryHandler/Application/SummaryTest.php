@@ -11,6 +11,8 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Transfer\Query\Application\Summary as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\QueryHandler\Application\Summary::class)]
 final class SummaryTest extends QueryHandlerTestCase
@@ -64,7 +66,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(0);
         $mockApplication->setAuthSignature(0);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -76,13 +78,13 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -140,7 +142,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setIsVariation(0);
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setAuthSignature(0);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -153,12 +155,12 @@ final class SummaryTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($mockApplication);
 
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -214,7 +216,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setIsVariation(0);
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setAuthSignature(0);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -228,7 +230,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
@@ -289,7 +291,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(0);
         $mockApplication->setAuthSignature(0);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->times(6)->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->times(4)
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -300,7 +302,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
@@ -358,7 +360,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setIsVariation(0);
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setAuthSignature(0);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -369,13 +371,13 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -432,7 +434,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setIsVariation(0);
         $mockApplication->setAuthSignature(1);
         $mockApplication->expects('getTransportManagers')->withNoArgs()->andReturn($tms);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -443,13 +445,13 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -505,7 +507,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(1);
         $mockApplication->setAuthSignature(1);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -518,12 +520,12 @@ final class SummaryTest extends QueryHandlerTestCase
             ->with($query)
             ->andReturn($mockApplication);
 
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -582,7 +584,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(1);
         $mockApplication->setAuthSignature(1);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -594,7 +596,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->expects('getId')->withNoArgs()->andReturn('apsts_consideration');
         $this->mockFeeRepo->expects('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn(null);
@@ -647,7 +649,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(1);
         $mockApplication->setAuthSignature(1);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -655,7 +657,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setDocuments(new ArrayCollection());
         $mockApplication->expects('getLatestOutstandingApplicationFee')->withNoArgs()->andReturn(null);
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([$this->createStub(Entity\Cases\Cases::class), $this->createStub(Entity\Cases\Cases::class)]);
 
@@ -663,7 +665,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
@@ -723,7 +725,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(1);
         $mockApplication->setAuthSignature(1);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -735,12 +737,12 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -800,7 +802,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(1);
         $mockApplication->setAuthSignature(1);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -812,12 +814,12 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -853,7 +855,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setId(111);
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(1);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -872,13 +874,13 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -922,7 +924,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(0);
         $mockApplication->setAuthSignature(0);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_SPECIAL_RESTRICTED);
@@ -933,13 +935,13 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
 
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([]);
 
@@ -985,7 +987,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setWasAutoGranted(false);
         $mockApplication->setIsVariation(0);
         $mockApplication->setAuthSignature(0);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_SPECIAL_RESTRICTED);
@@ -996,13 +998,13 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn('apsts_consideration');
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn([$this->createStub(Entity\Cases\Cases::class), $this->createStub(Entity\Cases\Cases::class)]);
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
 
         $result = $this->sut->handleQuery($query);
@@ -1047,7 +1049,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $mockApplication->setIsVariation(0);
         $mockApplication->setAuthSignature(0);
         $mockApplication->setWasAutoGranted(false);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $mockApplication->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(Entity\Licence\Licence::LICENCE_TYPE_SPECIAL_RESTRICTED);
@@ -1058,7 +1060,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->with($query)
             ->andReturn($mockApplication);
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()
@@ -1066,7 +1068,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $this->mockCaseRepo->expects('fetchOpenCasesForApplication')->with(111)->andReturn(
             []
         );
-        $mockFee = m::mock()->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
+        $mockFee = m::mock(Fee::class)->shouldReceive('getLatestPaymentRef')->withNoArgs()->andReturn('ref')->once()->getMock();
         $this->mockFeeRepo->shouldReceive('fetchLatestPaidFeeByApplicationId')->with(111)->andReturn($mockFee)->once();
 
         $result = $this->sut->handleQuery($query);
@@ -1108,7 +1110,7 @@ final class SummaryTest extends QueryHandlerTestCase
         ]);
         $application->shouldReceive('serialize')->with(['licence', 'status'])->once()->andReturn(['foo' => 'bar']);
         $application->shouldReceive('getStatus')->withNoArgs()->once()->andReturn($mockRefData);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $application->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')
             ->withNoArgs()->twice()->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -1124,7 +1126,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($application);
 
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->expects('getId')->withNoArgs()
             ->andReturn('apsts_consideration');
@@ -1167,7 +1169,7 @@ final class SummaryTest extends QueryHandlerTestCase
         $application->shouldReceive('getAutoGrantChangeSummary')->withNoArgs()->once()->andReturn([]);
         $application->shouldReceive('serialize')->with(['licence', 'status'])->once()->andReturn(['foo' => 'bar']);
         $application->shouldReceive('getStatus')->withNoArgs()->once()->andReturn($mockRefData);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $application->shouldReceive('getLicenceType')->withNoArgs()->twice()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')
             ->withNoArgs()->twice()->andReturn(Entity\Licence\Licence::LICENCE_TYPE_STANDARD_NATIONAL);
@@ -1183,7 +1185,7 @@ final class SummaryTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($application);
 
-        $refdataReference = m::mock();
+        $refdataReference = m::mock(RefData::class);
         $this->mockAppRepo->expects('getRefdataReference')->with('apsts_consideration')->andReturn($refdataReference);
         $refdataReference->shouldReceive('getId')->withNoArgs()
             ->once()

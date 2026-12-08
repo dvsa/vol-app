@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Entity\System\Sla as SlaEntity;
 use Dvsa\Olcs\Api\Entity\System\SlaTargetDate as SlaTargetDateEntity;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * GenerateSlaTargetDate command handler test
@@ -108,7 +109,7 @@ final class GenerateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock($entityClass)->makePartial();
         $entity->setId($params[$entityParam]);
         $entity->setSlaTargetDates(new ArrayCollection());
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $entity->shouldReceive('getCase')->withNoArgs()->twice()->andReturn($case);
         $case->shouldReceive('isTm')->withNoArgs()->once()->andReturn(false);
         $licence = m::mock();

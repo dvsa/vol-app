@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Organisation as OrganisationRepo;
 use Dvsa\Olcs\Api\Domain\Repository\TrafficArea as TrafficAreaRepo;
 use Dvsa\Olcs\Transfer\Query\Organisation\Organisation as Qry;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class OrganisationTest extends QueryHandlerTestCase
 {
@@ -28,7 +29,7 @@ final class OrganisationTest extends QueryHandlerTestCase
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class)->makePartial();
         $mockOrganisation->expects('serialize')->with(['disqualifications'])->andReturn(['foo' => 'bar']);
-        $disqualifications = m::mock();
+        $disqualifications = m::mock(ArrayCollection::class);
         $mockOrganisation->expects('getDisqualifications')->withNoArgs()->andReturn($disqualifications);
         $disqualifications->expects('count')->withNoArgs()->andReturn(2);
         $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB')->once();
@@ -70,7 +71,7 @@ final class OrganisationTest extends QueryHandlerTestCase
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class)->makePartial();
         $mockOrganisation->expects('serialize')->with(['disqualifications'])->andReturn(['foo' => 'bar']);
-        $disqualifications = m::mock();
+        $disqualifications = m::mock(ArrayCollection::class);
         $mockOrganisation->expects('getDisqualifications')->withNoArgs()->andReturn($disqualifications);
         $disqualifications->expects('count')->withNoArgs()->andReturn(0);
         $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB')->once();

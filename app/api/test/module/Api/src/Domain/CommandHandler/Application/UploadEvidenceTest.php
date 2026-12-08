@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Domain\Command\Task\CreateTask as CreateTaskCmd;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * UploadEvidenceTest
@@ -88,7 +89,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             )->once()->andReturn($documentCollection);
         $application->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(20)
                 ->once()
@@ -231,7 +232,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'financialEvidence' => true
             ]
         );
-        $mockOperatingCentre = m::mock()
+        $mockOperatingCentre = m::mock(ApplicationOperatingCentreEntity::class)
             ->expects('getOperatingCentre')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -282,7 +283,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(20)
                     ->once()
@@ -345,7 +346,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'supportingEvidence' => false,
             ]
         );
-        $mockOperatingCentre = m::mock()
+        $mockOperatingCentre = m::mock(ApplicationOperatingCentreEntity::class)
             ->expects('getOperatingCentre')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -481,7 +482,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
 
         $application->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(20)
                     ->once()

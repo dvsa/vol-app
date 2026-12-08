@@ -102,7 +102,7 @@ final class PeopleLvaServiceTest extends MockeryTestCase
         /** @var Form|m\Mock $form */
         $form = m::mock(Form::class);
 
-        $table = m::mock();
+        $table = m::mock(TableBuilder::class);
         $table->shouldReceive('removeActions')->withNoArgs()
             ->once()
             ->andReturnNull();

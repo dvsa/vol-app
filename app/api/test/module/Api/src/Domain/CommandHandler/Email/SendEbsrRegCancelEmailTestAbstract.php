@@ -21,6 +21,7 @@ use Doctrine\ORM\Query;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Email\SendEbsrAbstract;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Abstract for testing ebsr registered and cancelled emails
@@ -94,7 +95,7 @@ abstract class SendEbsrRegCancelEmailTestAbstract extends AbstractCommandHandler
         $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->withNoArgs()->once()->andReturn($orgEmail);
         $ebsrSubmissionEntity->shouldReceive('getBusReg')->withNoArgs()->once()->andReturn($busRegEntity);
         $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $ebsrSubmissionEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
         $organisation->expects('getAdminEmailAddresses')->withNoArgs()->andReturn($orgAdminEmails);
 

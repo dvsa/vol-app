@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\Role;
 use Dvsa\Olcs\Transfer\Query\User\RoleList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class RoleService
@@ -81,7 +82,7 @@ final class RoleTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -104,7 +105,7 @@ final class RoleTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

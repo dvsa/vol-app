@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Lva\Application\PublishValidationService;
 use Mockery as m;
 use Psr\Container\ContainerInterface;
+use Dvsa\Olcs\Api\Service\FeesHelperService;
 
 /**
  * PublishValidationServiceTest
@@ -31,7 +32,7 @@ final class PublishValidationServiceTest extends \Mockery\Adapter\Phpunit\Mocker
     #[\Override]
     public function setUp(): void
     {
-        $this->feesHelperService = m::mock();
+        $this->feesHelperService = m::mock(FeesHelperService::class);
 
         $sm = m::mock(ContainerInterface::class);
         $sm->shouldReceive('get')->with('FeesHelperService')->once()->andReturn($this->feesHelperService);

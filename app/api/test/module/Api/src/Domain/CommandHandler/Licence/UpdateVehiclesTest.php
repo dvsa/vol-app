@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Transfer\Command\Licence\UpdateVehicles as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Update Vehicles Test
@@ -42,7 +43,7 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $licence = m::mock(Licence::class);
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
         $organisation->shouldReceive('setConfirmShareVehicleInfo')
             ->once()

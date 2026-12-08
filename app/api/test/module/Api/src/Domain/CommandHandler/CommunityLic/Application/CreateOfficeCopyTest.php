@@ -69,7 +69,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getInterimStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -81,7 +81,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
             ->twice()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(LicenceEntity::class)
             ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()
@@ -153,7 +153,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getInterimStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -165,7 +165,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
             ->twice()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(LicenceEntity::class)
             ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()

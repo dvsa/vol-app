@@ -16,6 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Mvc\TermsAgreedListener;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Laminas\Http\Response;
+use Laminas\Router\RouteMatch;
 
 final class TermsAgreedListenerTest extends MockeryTestCase
 {
@@ -144,7 +145,7 @@ final class TermsAgreedListenerTest extends MockeryTestCase
 
         $event = m::mock(MvcEvent::class);
         $event->expects('getRequest')->withNoArgs()->andReturn($request);
-        $routeMatch = m::mock();
+        $routeMatch = m::mock(RouteMatch::class);
         $event->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
         $routeMatch->expects('getMatchedRouteName')->withNoArgs()->andReturn($route);
 

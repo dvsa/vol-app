@@ -33,6 +33,7 @@ use Dvsa\OlcsTest\Api\Entity\Application\ApplicationBuilder;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksApplicationRepositoryTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksApplicationOperatingCentreRepositoryTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksLicenceOperatingCentreRepositoryTrait;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 /**
  * @see \Dvsa\Olcs\Api\Domain\CommandHandler\Application\UpdateOperatingCentres
@@ -142,7 +143,7 @@ final class UpdateOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->expects('isPsv')->withNoArgs()->andReturn(true);
         $application->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $application->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn($trafficArea);
         $trafficArea->expects('getId')->withNoArgs()->andReturn('TA');
         $application->setOperatingCentres($aocs);

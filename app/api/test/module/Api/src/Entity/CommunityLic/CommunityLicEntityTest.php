@@ -61,7 +61,7 @@ final class CommunityLicEntityTest extends EntityTester
         $sut = m::mock(CommunityLicEntity::class)->makePartial()
             ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_PENDING)
                 ->times(3)
@@ -108,7 +108,7 @@ final class CommunityLicEntityTest extends EntityTester
         $sut = m::mock(CommunityLicEntity::class)->makePartial()
             ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(CommunityLicEntity::STATUS_ACTIVE)
                     ->once()
@@ -117,7 +117,7 @@ final class CommunityLicEntityTest extends EntityTester
             ->once()
             ->shouldReceive('getCommunityLicSuspensions')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(ArrayCollection::class)
                     ->expects('matching')
                     ->with(m::type(Criteria::class))
                     ->andReturn($suspensions)
@@ -168,7 +168,7 @@ final class CommunityLicEntityTest extends EntityTester
         $sut = m::mock(CommunityLicEntity::class)->makePartial()
             ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(CommunityLicEntity::STATUS_SUSPENDED)
                     ->once()
@@ -177,7 +177,7 @@ final class CommunityLicEntityTest extends EntityTester
             ->once()
             ->shouldReceive('getCommunityLicSuspensions')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(ArrayCollection::class)
                     ->expects('matching')
                     ->with(m::type(Criteria::class))
                     ->andReturn($suspensions)
@@ -212,7 +212,7 @@ final class CommunityLicEntityTest extends EntityTester
         $sut = m::mock(CommunityLicEntity::class)->makePartial()
             ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(CommunityLicEntity::STATUS_WITHDRAWN)
                     ->once()
@@ -221,7 +221,7 @@ final class CommunityLicEntityTest extends EntityTester
             ->once()
             ->shouldReceive('getCommunityLicWithdrawals')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(ArrayCollection::class)
                 ->expects('matching')
                 ->with(m::type(Criteria::class))
                 ->andReturn($withdrawals)
@@ -243,7 +243,7 @@ final class CommunityLicEntityTest extends EntityTester
     public function testIsActiveTrue(): void
     {
         $sut = m::mock(CommunityLicEntity::class)->makePartial();
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $sut->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->expects('getId')->withNoArgs()
             ->andReturn(CommunityLicEntity::STATUS_ACTIVE);
@@ -255,7 +255,7 @@ final class CommunityLicEntityTest extends EntityTester
     public function testIsActiveFalse(mixed $status): void
     {
         $sut = m::mock(CommunityLicEntity::class)->makePartial();
-        $statusMock = m::mock();
+        $statusMock = m::mock(RefData::class);
         $sut->expects('getStatus')->withNoArgs()->andReturn($statusMock);
         $statusMock->expects('getId')->withNoArgs()
             ->andReturn($status);

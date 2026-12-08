@@ -19,6 +19,7 @@ use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Test Bulk Send email
@@ -68,14 +69,14 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($organisation);
 
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $licenceEntity->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
         $licenceType->shouldReceive('getDescription')
             ->once()
             ->withNoArgs()
             ->andReturn('Restricted');
 
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $licenceEntity->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->shouldReceive('getDescription')
             ->once()

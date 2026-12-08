@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Service\Permits\ApplyRanges\RangeSubsetGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * ForCpProviderTest
@@ -101,7 +102,7 @@ final class ForCpProviderTest extends MockeryTestCase
             'permitsRemaining' => 20
         ];
 
-        $irhpPermitApplication = m::mock();
+        $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpCandidatePermit
             ->expects('getIrhpPermitApplication')
             ->withNoArgs()
@@ -150,7 +151,7 @@ final class ForCpProviderTest extends MockeryTestCase
             'permitsRemaining' => 20
         ];
 
-        $irhpPermitApplication = m::mock();
+        $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpCandidatePermit
             ->expects('getIrhpPermitApplication')
             ->withNoArgs()

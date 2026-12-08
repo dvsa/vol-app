@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\Country;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\ContactDetail\CountryList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class Country Test
@@ -101,7 +102,7 @@ final class CountryTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -124,7 +125,7 @@ final class CountryTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

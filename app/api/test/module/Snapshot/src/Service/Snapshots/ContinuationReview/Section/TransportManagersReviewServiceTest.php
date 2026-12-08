@@ -12,6 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 
 /**
  * TransportManagers review service test
@@ -45,7 +46,7 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
         $tmLic1 = m::mock()
             ->shouldReceive('getTransportManager')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(TransportManager::class)
                     ->shouldReceive('getHomeCd')->withNoArgs()
                     ->andReturn(
                         m::mock()
@@ -79,7 +80,7 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
         $tmLic2 = m::mock()
             ->shouldReceive('getTransportManager')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(TransportManager::class)
                     ->shouldReceive('getHomeCd')->withNoArgs()
                     ->andReturn(
                         m::mock()

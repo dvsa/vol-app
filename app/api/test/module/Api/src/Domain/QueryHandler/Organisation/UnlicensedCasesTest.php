@@ -22,6 +22,7 @@ use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Unlicensed Cases Test
@@ -64,7 +65,7 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
         $mockOrganisation = m::mock(OrganisationEntity::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $licences = m::mock();
+        $licences = m::mock(ArrayCollection::class);
         $mockOrganisation->expects('getLicences')->withNoArgs()->andReturn($licences);
         $first = m::mock();
         $licences->expects('first')->withNoArgs()->andReturn($first);

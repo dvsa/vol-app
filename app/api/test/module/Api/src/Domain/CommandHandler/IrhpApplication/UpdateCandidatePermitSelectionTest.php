@@ -23,6 +23,8 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpCandidatePermit;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateCandidatePermitSelection as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Update candidate permit selection test
@@ -173,7 +175,7 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $this->irhpApplication->expects('canSelectCandidatePermits')
             ->withNoArgs()
             ->andReturnTrue();
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
@@ -187,7 +189,7 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $this->irhpApplication->expects('getIssueFeeProductReference')
             ->withNoArgs()
             ->andReturn($issueFeeProductReference);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $this->irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')
             ->withNoArgs()
@@ -249,7 +251,7 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $this->irhpApplication->expects('canSelectCandidatePermits')
             ->withNoArgs()
             ->andReturnTrue();
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()

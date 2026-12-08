@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Permits\FeeBreakdown\BilateralFeeBreakdownGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * BilateralFeeBreakdownGeneratorTest
@@ -71,7 +72,7 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $irhpPermitStock1->expects('getCountry')
             ->withNoArgs()
             ->andReturn($country1);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication1
             ->shouldReceive('getIrhpPermitWindow')
             ->withNoArgs()
@@ -152,7 +153,7 @@ final class BilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $irhpPermitStock2->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($moroccoPeriodNameKey);
-        $irhpPermitWindowMock = m::mock();
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication2
             ->shouldReceive('getIrhpPermitWindow')
             ->withNoArgs()

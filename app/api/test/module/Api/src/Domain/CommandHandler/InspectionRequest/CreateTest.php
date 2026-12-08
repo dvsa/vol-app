@@ -106,7 +106,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('fetchWithLicence')
             ->with($applicationId)
             ->andReturn(
-                m::mock()
+                m::mock(ApplicationEntity::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($applicationId)
                 ->once()

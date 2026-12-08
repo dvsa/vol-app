@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\ContinuationDetail\CreateSnapshot;
 use Dvsa\Olcs\Api\Domain\Command\ContinuationDetail\CreateSnapshot as CreateSnapshotCmd;
 use Dvsa\Olcs\Api\Entity\System\Category;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Queue letters test
@@ -39,7 +40,7 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
         $mockContinuationDetail = m::mock(ContinuationDetailEntity::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(2)
                     ->once()

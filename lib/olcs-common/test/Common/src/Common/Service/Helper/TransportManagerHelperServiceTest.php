@@ -19,6 +19,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder as TransferAnnotationBuilder;
 use Dvsa\Olcs\Transfer\Query\QueryContainerInterface;
+use Common\Service\Cqrs\Response;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Helper\TransportManagerHelperService::class)]
 final class TransportManagerHelperServiceTest extends MockeryTestCase
@@ -234,7 +235,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
 
         $tmId = 111;
 
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
 
         // Expectations
         $this->transferAnnotationBuilder->expects('createQuery')
@@ -285,7 +286,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         // Mocks
         $mockTable = m::mock(TableBuilder::class);
 
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
 
         $query = m::mock(QueryContainerInterface::class);
 
@@ -316,7 +317,7 @@ final class TransportManagerHelperServiceTest extends MockeryTestCase
         // Mocks
         $mockTable = m::mock(TableBuilder::class);
 
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
 
         $query = m::mock(QueryContainerInterface::class);
 

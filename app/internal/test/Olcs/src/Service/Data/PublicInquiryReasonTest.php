@@ -8,6 +8,7 @@ use Olcs\Service\Data\PublicInquiryReason;
 use Dvsa\Olcs\Transfer\Query\Reason\ReasonList as Qry;
 use Mockery as m;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Common\Service\Cqrs\Response;
 
 final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
 {
@@ -35,7 +36,7 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -57,7 +58,7 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -108,7 +109,7 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()

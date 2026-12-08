@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Service\Lva\SectionAccessService;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\PhpRenderer;
+use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractReviewService;
 
 final class GeneratorTest extends MockeryTestCase
 {
@@ -116,7 +117,7 @@ final class GeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $mockVehicles = m::mock();
+        $mockVehicles = m::mock(AbstractReviewService::class);
         $mockVehicles->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['bar' => 'foo']);
@@ -207,7 +208,7 @@ final class GeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $mockVehicles = m::mock();
+        $mockVehicles = m::mock(AbstractReviewService::class);
         $mockVehicles->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['bar' => 'foo']);
@@ -215,7 +216,7 @@ final class GeneratorTest extends MockeryTestCase
             ->with($expectedData, 'vehicles')
             ->andReturn('review-vehicles-from-service');
 
-        $mockPeople = m::mock();
+        $mockPeople = m::mock(AbstractReviewService::class);
         $mockPeople->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['people' => 'foo']);
@@ -310,7 +311,7 @@ final class GeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $mockVehicles = m::mock();
+        $mockVehicles = m::mock(AbstractReviewService::class);
         $mockVehicles->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['bar' => 'foo']);
@@ -318,7 +319,7 @@ final class GeneratorTest extends MockeryTestCase
             ->with($expectedData, 'vehicles')
             ->andReturn('review-vehicles-from-service');
 
-        $mockUndertakings = m::mock();
+        $mockUndertakings = m::mock(AbstractReviewService::class);
         $mockUndertakings->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['undertakings' => 'foo']);
@@ -404,7 +405,7 @@ final class GeneratorTest extends MockeryTestCase
 
         $kept = null;
 
-        $mockReview = m::mock();
+        $mockReview = m::mock(AbstractReviewService::class);
         $mockReview->expects('getConfigFromData')->andReturn([]);
         $mockReview->expects('getHeaderTranslationKey')->andReturn('header');
 

@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Radio\Radio;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Radio\RadioGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * IntJourneysGeneratorTest
@@ -25,7 +26,7 @@ final class IntJourneysGeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $isNi): void
     {
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('isNi')->withNoArgs()
             ->andReturn($isNi);

@@ -10,6 +10,7 @@ use Dvsa\Olcs\Transfer\Query\DataRetention\RuleAdmin;
 use Dvsa\Olcs\Transfer\Query\DataRetention\RuleList;
 use Mockery as m;
 use Doctrine\DBAL\Connection;
+use Doctrine\ORM\Tools\Pagination\Paginator;
 
 final class DataRetentionRuleTest extends RepositoryTestCase
 {
@@ -26,7 +27,7 @@ final class DataRetentionRuleTest extends RepositoryTestCase
     {
         $qb = $this->createRealQb()->willReturn(['RESULT']);
 
-        $paginator = m::mock();
+        $paginator = m::mock(Paginator::class);
         $paginator->expects('count')->withNoArgs()->andReturn(1);
         $this->sut->expects('getPaginator')->andReturn($paginator);
 
@@ -67,7 +68,7 @@ final class DataRetentionRuleTest extends RepositoryTestCase
     {
         $qb = $this->createRealQb()->willReturn(['RESULT']);
 
-        $paginator = m::mock();
+        $paginator = m::mock(Paginator::class);
         $paginator->expects('count')->withNoArgs()->andReturn(1);
         $this->sut->expects('getPaginator')->andReturn($paginator);
 

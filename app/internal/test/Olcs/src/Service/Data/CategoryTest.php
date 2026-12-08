@@ -9,6 +9,7 @@ use Olcs\Service\Data\Category;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\Category\GetList as Qry;
 use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
+use Common\Service\Cqrs\Response;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\Category::class)]
 final class CategoryTest extends AbstractListDataServiceTestCase
@@ -44,7 +45,7 @@ final class CategoryTest extends AbstractListDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
             ->shouldReceive('getResult')->withNoArgs()->andReturn($results)->once()
             ->getMock();
@@ -92,7 +93,7 @@ final class CategoryTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

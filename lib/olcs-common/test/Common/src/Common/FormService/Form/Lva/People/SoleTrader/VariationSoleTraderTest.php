@@ -83,7 +83,7 @@ final class VariationSoleTraderTest extends MockeryTestCase
             ->with('foo')
             ->andReturnNull();
 
-        $form = m::mock();
+        $form = m::mock(\Common\Form\Form::class);
 
         $this->mockVariationService->shouldReceive('alterForm')
             ->once()

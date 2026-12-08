@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Entity\Si\SeriousInfringement as SiEntity;
 use Dvsa\Olcs\Transfer\Command\Cases\Si\DeleteSi as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * DeleteSi Test
@@ -37,7 +38,7 @@ final class DeleteSiTest extends AbstractCommandHandlerTestCase
 
         $si = m::mock(SiEntity::class)->makePartial();
         $si->setId($id);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $si->expects('getCase')->withNoArgs()->andReturn($case);
         $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(false);
 
@@ -73,7 +74,7 @@ final class DeleteSiTest extends AbstractCommandHandlerTestCase
         $id = 123;
 
         $si = m::mock(SiEntity::class);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $si->expects('getCase')->withNoArgs()->andReturn($case);
         $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(true);
 

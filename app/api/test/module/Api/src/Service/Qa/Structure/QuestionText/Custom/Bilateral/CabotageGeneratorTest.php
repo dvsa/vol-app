@@ -12,6 +12,8 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextGenerator;
 use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableText;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
 
 /**
  * CabotageGeneratorTest
@@ -25,7 +27,7 @@ final class CabotageGeneratorTest extends MockeryTestCase
         $countryCode = 'DE';
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
@@ -45,7 +47,7 @@ final class CabotageGeneratorTest extends MockeryTestCase
             ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
-        $additionalGuidance = m::mock();
+        $additionalGuidance = m::mock(FilteredTranslateableText::class);
         $questionText->expects('getAdditionalGuidance')->withNoArgs()->andReturn($additionalGuidance);
         $additionalGuidance->expects('getTranslateableText')
             ->withNoArgs()

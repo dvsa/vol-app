@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Entity\Queue\Queue as QueueEntity;
 use Dvsa\Olcs\Cli\Service\Queue\Consumer\Permits\GenerateReport as GenerateReportConsumer;
 use Dvsa\OlcsTest\Cli\Service\Queue\Consumer\AbstractConsumerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * @see GenerateReportConsumer
@@ -23,7 +24,7 @@ final class GenerateReportTest extends AbstractConsumerTestCase
 
         $item = m::mock(QueueEntity::class);
         $item->expects('getOptions')->withNoArgs()->andReturn($options);
-        $createdBy = m::mock();
+        $createdBy = m::mock(User::class);
         $item->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
         $createdBy->expects('getId')->withNoArgs()->andReturn($user);
 

@@ -24,6 +24,7 @@ use Laminas\View\Renderer\RendererInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
 
 /**
  * AnswersSummaryRowGeneratorTest
@@ -159,7 +160,7 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
             ->andReturn($shouldIncludeSlug);
 
         $questionText = m::mock(QuestionText::class);
-        $questionSummary = m::mock();
+        $questionSummary = m::mock(FilteredTranslateableText::class);
         $questionText->expects('getQuestionSummary')->withNoArgs()->andReturn($questionSummary);
         $translateableText = m::mock();
         $questionSummary->expects('getTranslateableText')->withNoArgs()->andReturn($translateableText);

@@ -48,6 +48,7 @@ use Dvsa\Olcs\Api\Entity\Task\Task;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuth as PsvAuthEntity;
 use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit as GvPermitEntity;
+use Dvsa\Olcs\Api\Entity\User\Team;
 
 /**
  * Pay Outstanding Fees Test
@@ -103,7 +104,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->andReturn(1)
             ->shouldReceive('getTeam')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Team::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(2)
                 ->getMock()
@@ -1311,7 +1312,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
                 m::mock(PsvAuthEntity::class)
                     ->expects('getOrganisation')->withNoArgs()
                     ->andReturn(
-                        m::mock()
+                        m::mock(OrganisationEntity::class)
                         ->expects('getId')->withNoArgs()
                         ->andReturn($orgId)
                         ->getMock()
@@ -1323,7 +1324,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
                 m::mock(GvPermitEntity::class)
                     ->expects('getOrganisation')->withNoArgs()
                     ->andReturn(
-                        m::mock()
+                        m::mock(OrganisationEntity::class)
                         ->expects('getId')->withNoArgs()
                         ->andReturn($orgId)
                         ->getMock()
@@ -1527,7 +1528,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         // add an outstanding waive transaction
         $waive = m::mock(PaymentEntity::class);
-        $type = m::mock();
+        $type = m::mock(RefData::class);
         $waive->shouldReceive('getType')->withNoArgs()->twice()->andReturn($type);
         $type->shouldReceive('getId')->withNoArgs()->twice()->andReturn(PaymentEntity::TYPE_WAIVE);
         $waive->shouldReceive('isOutstanding')->withNoArgs()->times(4)->andReturn(true);
@@ -1739,7 +1740,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $feeTransaction = m::mock()
+        $feeTransaction = m::mock(FeePaymentEntity::class)
             ->shouldReceive('getTransaction')->withNoArgs()->times(3)
             ->andReturn($transaction)
             ->getMock();
@@ -1825,7 +1826,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getFeeStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(FeeEntity::STATUS_PAID)
                 ->once()

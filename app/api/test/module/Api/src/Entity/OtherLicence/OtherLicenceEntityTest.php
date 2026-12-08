@@ -8,6 +8,8 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence as Entity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 
 /**
  * OtherLicence Entity Unit Tests
@@ -40,7 +42,7 @@ final class OtherLicenceEntityTest extends EntityTester
         $sut = m::mock(Entity::class)->makePartial()
             ->shouldReceive('getPreviousLicenceType')->withNoArgs()->twice()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                 ->shouldReceive('getId')->withNoArgs()->twice()
                 ->andReturn($previousLicenceType)
                 ->getMock()
@@ -93,7 +95,7 @@ final class OtherLicenceEntityTest extends EntityTester
         if (!$previousLicenceType) {
             $mockPreviousLicenceType = null;
         } else {
-            $mockPreviousLicenceType = m::mock()
+            $mockPreviousLicenceType = m::mock(RefData::class)
                 ->expects('getId')->withNoArgs()
                 ->andReturn($previousLicenceType)
                 ->getMock();
@@ -263,7 +265,7 @@ final class OtherLicenceEntityTest extends EntityTester
             )
             ->getMock();
 
-        $mockTransportManager = m::mock()
+        $mockTransportManager = m::mock(TransportManager::class)
             ->shouldReceive('getTmApplications')->withNoArgs()
             ->once()
             ->andReturn([$mockTma1, $mockTma2])

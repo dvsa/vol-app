@@ -16,6 +16,8 @@ use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 final class AvailableLicencesTest extends QueryHandlerTestCase
 {
@@ -51,7 +53,7 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
             ->times($isMultiStock ? 0 : 1)
             ->withNoArgs()
             ->andReturn($stockId);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')->once()->withNoArgs()->andReturn($licenceId);
         $application->shouldReceive('isNotYetSubmitted')->once()->withNoArgs()->andReturn($isNotYetSubmitted);
@@ -66,7 +68,7 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
         $organisation->expects('getId')->withNoArgs()->andReturn($orgId);
 
         $identity = m::mock(Identity::class);
-        $user = m::mock();
+        $user = m::mock(User::class);
         $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
         $organisationUsers = m::mock();
         $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);

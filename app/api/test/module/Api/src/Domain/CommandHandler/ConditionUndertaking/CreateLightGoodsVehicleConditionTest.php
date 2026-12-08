@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Entity\Cases\ConditionUndertaking as ConditionUndertakingEntit
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Transfer\Command\ConditionUndertaking\Create as CreateConditionUndertakingCmd;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Create light goods vehicle condition test
@@ -39,12 +40,12 @@ final class CreateLightGoodsVehicleConditionTest extends AbstractCommandHandlerT
         $licenceId = 62;
 
         $application = m::mock(ApplicationEntity::class);
-        $vehicleType = m::mock();
+        $vehicleType = m::mock(RefData::class);
         $application->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
         $vehicleType->expects('getId')
             ->withNoArgs()
             ->andReturn(RefData::APP_VEHICLE_TYPE_LGV);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')
             ->withNoArgs()
@@ -80,13 +81,13 @@ final class CreateLightGoodsVehicleConditionTest extends AbstractCommandHandlerT
         $licenceId = 31;
 
         $application = m::mock(ApplicationEntity::class);
-        $vehicleType = m::mock();
+        $vehicleType = m::mock(RefData::class);
         $application->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
         $vehicleType->expects('getId')
             ->withNoArgs()
             ->andReturn($vehicleTypeId);
 
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
         $licence->shouldReceive('getId')
             ->withNoArgs()

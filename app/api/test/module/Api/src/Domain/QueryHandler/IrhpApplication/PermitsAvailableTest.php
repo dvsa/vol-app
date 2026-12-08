@@ -12,6 +12,9 @@ use Dvsa\Olcs\Api\Service\Permits\Availability\StockAvailabilityChecker;
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\PermitsAvailable as PermitsAvailableQry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 final class PermitsAvailableTest extends QueryHandlerTestCase
 {
@@ -48,17 +51,17 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $irhpPermitWindow->expects('isActive')
             ->withNoArgs()
             ->andReturn(true);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId);
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturn(true);
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
@@ -84,17 +87,17 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
         $irhpPermitWindow->expects('isActive')
             ->withNoArgs()
             ->andReturn(true);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId);
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturn(true);
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
@@ -119,12 +122,12 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->andReturn(false);
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()
             ->andReturn(true);
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
@@ -140,7 +143,7 @@ final class PermitsAvailableTest extends QueryHandlerTestCase
 
     public function testReturnTrueWhenNotShortTerm(): void
     {
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('isEcmtShortTerm')
             ->withNoArgs()

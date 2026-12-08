@@ -49,7 +49,7 @@ final class StandardFieldsGeneratorTest extends MockeryTestCase
             $permitUsageIds
         );
 
-        $applicationPathGroup = m::mock();
+        $applicationPathGroup = m::mock(ApplicationPathGroup::class);
         $this->irhpPermitStock->expects('getApplicationPathGroup')->withNoArgs()->andReturn($applicationPathGroup);
         $applicationPathGroup->expects('getId')
             ->withNoArgs()
@@ -311,7 +311,7 @@ final class StandardFieldsGeneratorTest extends MockeryTestCase
 
         $unknownApplicationPathGroupId = 940;
 
-        $applicationPathGroup = m::mock();
+        $applicationPathGroup = m::mock(ApplicationPathGroup::class);
         $this->irhpPermitStock->expects('getApplicationPathGroup')->withNoArgs()->andReturn($applicationPathGroup);
         $applicationPathGroup->expects('getId')
             ->withNoArgs()

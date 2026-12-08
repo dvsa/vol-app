@@ -7,6 +7,7 @@ namespace Dvsa\OlcsTest\Api\Service\Document\Bookmark\Base;
 use Dvsa\OlcsTest\Api\Service\Document\Bookmark\Base\Stub\ImageBookmarkStub;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Document\Parser\ParserInterface;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Document\Bookmark\Base\ImageBookmark::class)]
 final class ImageBookmarkTest extends MockeryTestCase
@@ -71,7 +72,7 @@ final class ImageBookmarkTest extends MockeryTestCase
             ->getMock();
 
         /** @var \Dvsa\Olcs\Api\Service\Document\Parser\ParserInterface|m\MockInterface $mockParser */
-        $mockParser = m::mock()
+        $mockParser = m::mock(ParserInterface::class)
             ->expects('renderImage')
             ->with($expectContent, $expectWidth, $expectHeight, 'jpeg')
             ->andReturn('EXPECTED')

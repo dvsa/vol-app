@@ -11,6 +11,7 @@ namespace OlcsTest\Controller\Operator;
 use Olcs\Controller\Operator\OperatorProcessingTasksController as Sut;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Common\Service\Table\TableBuilder;
 
 /**
  * Operator tasks controller tests
@@ -59,7 +60,7 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
             ->andReturn($filters);
 
         // mock table
-        $mockTable =  m::mock()
+        $mockTable =  m::mock(TableBuilder::class)
             ->shouldReceive('removeColumn')
             ->once()
             ->with('name')

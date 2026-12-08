@@ -27,6 +27,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink as PublicationLinkEntity;
 use Dvsa\Olcs\Api\Service\Publication\PublicationGenerator;
 use Dvsa\Olcs\Api\Domain\Command\Result as ResultCmd;
 use Dvsa\Olcs\Api\Domain\Query\Bookmark\UnpublishedBusReg as UnpublishedBusRegQry;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * BusTest
@@ -110,7 +111,7 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $busMock = m::mock(BusRegEntity::class);
         $busMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $revertStatusMock = m::mock();
+        $revertStatusMock = m::mock(RefData::class);
         $busMock->expects('getRevertStatus')->withNoArgs()->andReturn($revertStatusMock);
         $revertStatusMock->expects('getId')->withNoArgs()->andReturn($revertStatus);
         $busMock->expects('getTrafficAreas')->withNoArgs()->andReturn($trafficAreas);
@@ -159,7 +160,7 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $busMock = m::mock(BusRegEntity::class);
         $busMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $revertStatusMock = m::mock();
+        $revertStatusMock = m::mock(RefData::class);
         $busMock->expects('getRevertStatus')->withNoArgs()->andReturn($revertStatusMock);
         $revertStatusMock->expects('getId')->withNoArgs()->andReturn($revertStatus);
         $busMock->expects('getTrafficAreas')->withNoArgs()->andReturn($licenceTrafficAreas);
@@ -225,7 +226,7 @@ final class BusTest extends AbstractCommandHandlerTestCase
 
         $busMock = m::mock(BusRegEntity::class);
         $busMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $revertStatusMock = m::mock();
+        $revertStatusMock = m::mock(RefData::class);
         $busMock->expects('getRevertStatus')->withNoArgs()->andReturn($revertStatusMock);
         $revertStatusMock->expects('getId')->withNoArgs()->andReturn($revertStatus);
         $busMock->expects('getTrafficAreas')->withNoArgs()->andReturn($licenceTrafficAreas);

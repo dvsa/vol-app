@@ -231,7 +231,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
 
         $sut->expects('fetchTemplateById')->with(1)->andReturn(['letterType' => ['id' => 7]]);
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn([
             'letterTypeChoices' => [

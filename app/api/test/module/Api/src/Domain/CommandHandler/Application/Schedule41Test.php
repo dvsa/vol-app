@@ -21,6 +21,7 @@ use Dvsa\Olcs\Api\Domain\Command\Schedule41\CreateS4 as CreateC4Cmd;
 use Dvsa\Olcs\Api\Domain\Command\LicenceOperatingCentre\AssociateS4 as AssociateS4Cmd;
 use Dvsa\Olcs\Api\Domain\Command\ApplicationOperatingCentre\CreateApplicationOperatingCentre as CreateAocCmd;
 use Dvsa\Olcs\Api\Domain\Command\Cases\ConditionUndertaking\CreateConditionUndertaking as CreateCuCmd;
+use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
 
 /**
  * Schedule41 Test
@@ -130,7 +131,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $conditionUndertakings->add($cu2);
 
         $locId = 9;
-        $operatingCentre = m::mock()
+        $operatingCentre = m::mock(OperatingCentre::class)
             ->shouldReceive('getConditionUndertakings')->withNoArgs()
             ->andReturn($conditionUndertakings)
             ->once()

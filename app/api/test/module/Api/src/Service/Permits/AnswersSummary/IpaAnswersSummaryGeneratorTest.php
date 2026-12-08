@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\AnswersSummaryRowsAdderInterfac
 use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\IpaAnswersSummaryGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * IpaAnswersSummaryGeneratorTest
@@ -57,7 +58,7 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
     public function testGenerateWithDefaultRowsAdder(mixed $isSnapshot): void
     {
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpPermitType = m::mock();
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
@@ -79,7 +80,7 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
     public function testGenerateWithCustomRowsAdder(mixed $isSnapshot): void
     {
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpPermitType = m::mock();
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);

@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\TrafficArea;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\TrafficArea\TrafficAreaList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class TrafficArea Test
@@ -76,7 +77,7 @@ final class TrafficAreaTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -99,7 +100,7 @@ final class TrafficAreaTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

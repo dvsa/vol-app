@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\ValidatorListFactory;
 use Dvsa\Olcs\Api\Service\Qa\Structure\ValidatorListGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
 
 /**
  * ValidatorListGeneratorTest
@@ -43,7 +44,7 @@ final class ValidatorListGeneratorTest extends MockeryTestCase
             ->andReturn($validator2);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $question = m::mock();
+        $question = m::mock(Question::class);
         $applicationStepEntity->expects('getQuestion')->withNoArgs()->andReturn($question);
         $question->expects('getApplicationValidations')->withNoArgs()
             ->andReturn($applicationValidations);

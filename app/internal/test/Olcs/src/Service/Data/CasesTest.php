@@ -9,6 +9,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\Cases\Cases as Qry;
 use Mockery as m;
 use Olcs\Service\Data\Cases;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class CasesTest
@@ -36,7 +37,7 @@ final class CasesTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -63,7 +64,7 @@ final class CasesTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

@@ -9,6 +9,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Laminas\ServiceManager\ServiceManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class CommandSenderTest extends MockeryTestCase
 {
@@ -24,7 +25,7 @@ final class CommandSenderTest extends MockeryTestCase
         $this->sut = new CommandSender();
 
         $this->commandService = m::mock();
-        $this->annotationBuilder = m::mock();
+        $this->annotationBuilder = m::mock(AnnotationBuilder::class);
 
         $sm = new ServiceManager();
 

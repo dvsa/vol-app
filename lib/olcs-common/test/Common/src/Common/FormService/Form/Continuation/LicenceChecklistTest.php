@@ -16,6 +16,8 @@ use Common\Service\Helper\FormHelperService;
 use Common\RefData;
 use Common\FormService\FormServiceManager;
 use Laminas\Form\Form;
+use Laminas\Form\ElementInterface;
+use Laminas\InputFilter\InputInterface;
 
 /**
  * Licence checklist form service test
@@ -44,7 +46,7 @@ final class LicenceChecklistTest extends MockeryTestCase
 
     private function smsInputFilter()
     {
-        $input = m::mock()->shouldReceive('setRequired')->with(true)->once()->andReturnNull()->getMock();
+        $input = m::mock(InputInterface::class)->shouldReceive('setRequired')->with(true)->once()->andReturnNull()->getMock();
         return m::mock()->expects('get')->with('smsNumber')->andReturn(
             m::mock()->expects('get')->with('smsNumber')->andReturn($input)->getMock()
         )->getMock();
@@ -180,7 +182,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                     ->shouldReceive('get')
                     ->with('peopleCheckbox')
                     ->andReturn(
-                        m::mock()
+                        m::mock(ElementInterface::class)
                             ->shouldReceive('getLabel')->withNoArgs()
                             ->andReturn('label.')
                             ->once()

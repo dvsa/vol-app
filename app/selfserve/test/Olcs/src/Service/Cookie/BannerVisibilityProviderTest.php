@@ -11,6 +11,7 @@ use Olcs\Service\Cookie\CookieReader;
 use Olcs\Service\Cookie\CookieState;
 use Laminas\Http\Header\Cookie;
 use Laminas\Mvc\MvcEvent;
+use Laminas\Router\RouteMatch;
 
 final class BannerVisibilityProviderTest extends MockeryTestCase
 {
@@ -33,7 +34,7 @@ final class BannerVisibilityProviderTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFalseOnExemptRoute')]
     public function testFalseOnExemptRoute(string $routeName): void
     {
-        $routeMatch = m::mock();
+        $routeMatch = m::mock(RouteMatch::class);
         $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
         $routeMatch->expects('getMatchedRouteName')
             ->withNoArgs()
@@ -59,7 +60,7 @@ final class BannerVisibilityProviderTest extends MockeryTestCase
     {
         $cookie = m::mock(Cookie::class);
 
-        $routeMatch = m::mock();
+        $routeMatch = m::mock(RouteMatch::class);
         $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
         $routeMatch->expects('getMatchedRouteName')
             ->withNoArgs()

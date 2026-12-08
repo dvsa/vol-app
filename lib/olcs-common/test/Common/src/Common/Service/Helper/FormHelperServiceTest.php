@@ -31,6 +31,7 @@ use Laminas\Form\FormInterface;
 use Laminas\InputFilter\InputFilterInterface;
 use Laminas\Form\FieldsetInterface;
 use Common\Form\Elements\Types\Table;
+use Laminas\Uri\Http;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Helper\FormHelperService::class)]
 final class FormHelperServiceTest extends MockeryTestCase
@@ -1187,7 +1188,7 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         $request = m::mock(Request::class);
 
-        $uri = m::mock();
+        $uri = m::mock(Http::class);
         $request->shouldReceive('getUri')->withNoArgs()->twice()->andReturn($uri);
         $uri->expects('getPath')->withNoArgs()
             ->andReturn('URI');
@@ -1213,7 +1214,7 @@ final class FormHelperServiceTest extends MockeryTestCase
 
         $request = m::mock(Request::class);
 
-        $uri = m::mock();
+        $uri = m::mock(Http::class);
         $request->shouldReceive('getUri')->withNoArgs()->twice()->andReturn($uri);
         $uri->expects('getPath')->withNoArgs()
             ->andReturn('URI/');

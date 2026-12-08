@@ -12,6 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Address;
 
 /**
  * OperatingCentres review service test
@@ -167,7 +168,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
                 m::mock()
                     ->expects('getAddress')
                     ->andReturn(
-                        m::mock()
+                        m::mock(Address::class)
                             ->expects('getAddressLine1')
                             ->andReturn($addressLine1)
                             ->withNoArgs()

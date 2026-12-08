@@ -21,6 +21,7 @@ use Dvsa\Olcs\Api\Service\Ebsr\FileProcessor;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Service\File\ContentStoreFileUploader;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
 {
@@ -86,7 +87,7 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $document = m::mock();
+        $document = m::mock(Document::class);
         $submission->expects('getDocument')->withNoArgs()->andReturn($document);
         $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
         $submission->expects('getId')->withNoArgs()->andReturn($submissionId);
@@ -137,7 +138,7 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $document = m::mock();
+        $document = m::mock(Document::class);
         $submission->expects('getDocument')->withNoArgs()->andReturn($document);
         $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
         $submission->expects('getId')->withNoArgs()->andReturn($submissionId);
@@ -184,7 +185,7 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $document = m::mock();
+        $document = m::mock(Document::class);
         $submission->expects('getDocument')->withNoArgs()->andReturn($document);
         $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
 

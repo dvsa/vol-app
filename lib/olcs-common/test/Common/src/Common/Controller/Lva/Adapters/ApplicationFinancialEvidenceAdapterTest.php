@@ -15,6 +15,7 @@ use Laminas\Form\Form;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\Form\FieldsetInterface;
+use Common\Service\Cqrs\Response;
 
 final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
 {
@@ -88,7 +89,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $this->container->shouldReceive('get')
             ->with(AnnotationBuilder::class)
             ->andReturn(
-                m::mock()
+                m::mock(AnnotationBuilder::class)
                     ->shouldReceive('createQuery')
                     ->andReturn('query')
                     ->once()
@@ -197,7 +198,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $this->container->shouldReceive('get')
             ->with(AnnotationBuilder::class)
             ->andReturn(
-                m::mock()->shouldReceive('createQuery')->andReturn('query')->once()->getMock()
+                m::mock(AnnotationBuilder::class)->shouldReceive('createQuery')->andReturn('query')->once()->getMock()
             )
             ->once()
             ->shouldReceive('get')
@@ -222,7 +223,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
     {
         $applicationId = 1;
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
             ->shouldReceive('getResult')->withNoArgs()->andReturn([
                 'analyses' => [
@@ -235,7 +236,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $this->container->shouldReceive('get')
             ->with(AnnotationBuilder::class)
             ->andReturn(
-                m::mock()->shouldReceive('createQuery')
+                m::mock(AnnotationBuilder::class)->shouldReceive('createQuery')
                     ->with(m::on(static fn($dto): bool => $dto instanceof DocumentAnalysisList
                         && $dto->getApplication() === $applicationId
                         && $dto->getPage() === 1

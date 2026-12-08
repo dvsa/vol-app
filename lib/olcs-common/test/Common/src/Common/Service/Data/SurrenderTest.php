@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\Surrender;
 use Dvsa\Olcs\Transfer\Query\Surrender\ByLicence as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 final class SurrenderTest extends AbstractDataServiceTestCase
 {
@@ -37,7 +38,7 @@ final class SurrenderTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -68,7 +69,7 @@ final class SurrenderTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

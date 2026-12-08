@@ -19,6 +19,8 @@ use Olcs\Event\RouteParam;
 use Olcs\Listener\RouteParams;
 use Olcs\Listener\RouteParam\Application;
 use Laminas\Navigation\Page\AbstractPage;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Common\Service\Cqrs\Response;
 
 final class ApplicationTest extends MockeryTestCase
 {
@@ -33,7 +35,7 @@ final class ApplicationTest extends MockeryTestCase
 
     protected function setupMockApplication(mixed $id, mixed $applicationData): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
@@ -43,7 +45,7 @@ final class ApplicationTest extends MockeryTestCase
             }
         );
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($applicationData);
 
@@ -142,7 +144,7 @@ final class ApplicationTest extends MockeryTestCase
             ->getMock()->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
@@ -168,7 +170,7 @@ final class ApplicationTest extends MockeryTestCase
             ->expects('findById')
             ->with('application-quick-actions')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                 ->expects('setVisible')
                 ->with($quickViewActionsVisible)
                 ->andReturnNull()
@@ -176,7 +178,7 @@ final class ApplicationTest extends MockeryTestCase
             )
             ->shouldReceive('findById')->times(11)
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                 ->shouldReceive('setVisible')->times(11)->andReturnNull()
                 ->getMock()
             )
@@ -244,7 +246,7 @@ final class ApplicationTest extends MockeryTestCase
         $mockNavigationService->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
@@ -294,7 +296,7 @@ final class ApplicationTest extends MockeryTestCase
             ->expects('findById')
             ->with('application-quick-actions')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                 ->expects('setVisible')
                 ->with($quickViewActionsVisible)
                 ->andReturnNull()
@@ -302,7 +304,7 @@ final class ApplicationTest extends MockeryTestCase
             )
             ->shouldReceive('findById')->times(11)
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                 ->shouldReceive('setVisible')->times(11)->andReturnNull()
                 ->getMock()
             )
@@ -372,7 +374,7 @@ final class ApplicationTest extends MockeryTestCase
         $mockNavigationService->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
@@ -422,7 +424,7 @@ final class ApplicationTest extends MockeryTestCase
             ->expects('findById')
             ->with('application-quick-actions')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                 ->expects('setVisible')
                 ->with($quickViewActionsVisible)
                 ->andReturnNull()
@@ -430,7 +432,7 @@ final class ApplicationTest extends MockeryTestCase
             )
             ->shouldReceive('findById')->times(11)
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                 ->shouldReceive('setVisible')->times(11)->andReturnNull()
                 ->getMock()
             )
@@ -520,11 +522,11 @@ final class ApplicationTest extends MockeryTestCase
 
         $mockNavigationService = m::mock(Navigation::class);
         $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
-            m::mock()->expects('setVisible')->with(false)->andReturnNull()->getMock()
+            m::mock(AbstractPage::class)->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 
-        $mockButton = m::mock();
+        $mockButton = m::mock(AbstractPage::class);
         $mockButton->shouldReceive('setLabel')->with('Republish application')->once()->andReturnNull();
         $mockButton->shouldReceive('setVisible')->times(12)->andReturnNull();
 
@@ -581,11 +583,11 @@ final class ApplicationTest extends MockeryTestCase
 
         $mockNavigationService = m::mock(Navigation::class);
         $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
-            m::mock()->expects('setVisible')->with(false)->andReturnNull()->getMock()
+            m::mock(AbstractPage::class)->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 
-        $mockButton = m::mock();
+        $mockButton = m::mock(AbstractPage::class);
         $mockButton->shouldReceive('setVisible')->times(12)->andReturnNull();
 
         $mockSidebar = m::mock();
@@ -641,12 +643,12 @@ final class ApplicationTest extends MockeryTestCase
 
         $mockNavigationService = m::mock(Navigation::class);
         $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
-            m::mock()->expects('setVisible')->with(false)->andReturnNull()->getMock()
+            m::mock(AbstractPage::class)->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 
         $mockSidebar = m::mock()->shouldReceive('findById')->times(12)->andReturn(
-            m::mock()->shouldReceive('setVisible')->times(12)->andReturnNull()->getMock()
+            m::mock(AbstractPage::class)->shouldReceive('setVisible')->times(12)->andReturnNull()->getMock()
         )->getMock();
         $this->sut->setSidebarNavigationService($mockSidebar);
 
@@ -724,7 +726,7 @@ final class ApplicationTest extends MockeryTestCase
 
         $event = new Event(null, $routeParam);
 
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(

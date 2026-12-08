@@ -16,6 +16,7 @@ use Dvsa\Olcs\Utils\Translation\TranslatorDelegator;
 use Laminas\Mvc\Application;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Mvc\MvcEvent;
 
 /**
  * TmApplicationManagerType Formatter Test
@@ -63,7 +64,7 @@ final class TmApplicationManagerTypeTest extends MockeryTestCase
         $this->application
             ->expects('getMvcEvent')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(MvcEvent::class)
                     ->expects('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()

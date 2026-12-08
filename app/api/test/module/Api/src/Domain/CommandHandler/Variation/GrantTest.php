@@ -440,7 +440,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $licence->expects('copyInformationFromApplication')
             ->with($application)
             ->andReturnNull();
-        $psvDiscsNotCeased = m::mock();
+        $psvDiscsNotCeased = m::mock(ArrayCollection::class);
         $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
         $psvDiscsNotCeased->shouldReceive('count')->with()->once()->andReturn(123);
 
@@ -524,7 +524,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $licence->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
         $licence->updateTotAuthHgvVehicles(10);
 
-        $psvDiscsNotCeased = m::mock();
+        $psvDiscsNotCeased = m::mock(ArrayCollection::class);
         $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
         $psvDiscsNotCeased->shouldReceive('count')->with()->once()->andReturn(0);
 
@@ -646,7 +646,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class);
         $licence->expects('getLicenceType')
             ->withNoArgs()->andReturn($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
-        $psvDiscsNotCeased = m::mock();
+        $psvDiscsNotCeased = m::mock(ArrayCollection::class);
         $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
         $psvDiscsNotCeased->expects('count')->withNoArgs()->andReturn(0);
         $licence->expects('getTotAuthVehicles')->withNoArgs()->andReturn(1);

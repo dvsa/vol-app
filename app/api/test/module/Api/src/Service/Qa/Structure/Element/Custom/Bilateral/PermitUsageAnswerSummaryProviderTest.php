@@ -10,6 +10,8 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * PermitUsageAnswerSummaryProviderTest
@@ -36,9 +38,9 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
     public function testShouldIncludeSlug(mixed $permitUsageList, mixed $expected): void
     {
         $qaEntity = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $qaEntity->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()

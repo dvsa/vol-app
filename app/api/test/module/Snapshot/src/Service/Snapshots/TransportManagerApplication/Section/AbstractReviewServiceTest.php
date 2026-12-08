@@ -14,6 +14,7 @@ use Dvsa\OlcsTest\Snapshot\Service\Snapshots\TransportManagerApplication\Section
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\AbstractReviewService::class)]
 final class AbstractReviewServiceTest extends MockeryTestCase
@@ -40,7 +41,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
     public function testFormatPersonFullName(): void
     {
         $person = m::mock(Person::class);
-        $title = m::mock();
+        $title = m::mock(RefData::class);
         $person->shouldReceive('getTitle')->withNoArgs()->twice()->andReturn($title);
         $title->expects('getDescription')
             ->withNoArgs()

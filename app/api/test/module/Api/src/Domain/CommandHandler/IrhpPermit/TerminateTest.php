@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\Exception\ForbiddenException;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * Terminate IRHP Permit Test
@@ -98,9 +99,9 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull();
 
-        $irhpPermitApplication = m::mock();
+        $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $permit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpApplication->expects('canBeExpired')->withNoArgs()
             ->andReturn(false);
@@ -149,7 +150,7 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
         $application->expects('canBeExpired')->withNoArgs()
             ->andReturn(true);
 
-        $irhpPermitApplication = m::mock();
+        $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $permit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
         $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()
             ->andReturn($application);

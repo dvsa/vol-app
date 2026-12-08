@@ -14,6 +14,7 @@ use Laminas\View\Helper\Placeholder;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Service\Helper\GuidanceHelperService;
+use Laminas\View\Helper\Placeholder\Container\AbstractContainer;
 
 /**
  * Guidance Helper Service Test
@@ -44,7 +45,7 @@ final class GuidanceHelperServiceTest extends MockeryTestCase
             ->with('guidance')
             ->once()
             ->andReturn(
-                m::mock()
+                m::mock(AbstractContainer::class)
                 ->expects('append')
                 ->with($message)
                 ->andReturnNull()

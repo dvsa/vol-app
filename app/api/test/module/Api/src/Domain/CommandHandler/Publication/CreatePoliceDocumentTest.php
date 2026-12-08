@@ -12,6 +12,8 @@ use Dvsa\Olcs\Api\Entity\Publication\Publication as PublicationEntity;
 use Dvsa\Olcs\Api\Domain\Command\Document\GenerateAndStore as GenerateAndStoreCmd;
 use Dvsa\Olcs\Api\Domain\Command\Publication\CreatePoliceDocument as CreatePoliceDocumentCmd;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Entity\Doc\DocTemplate;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 /**
  * Class CreatePoliceDocumentTest
@@ -53,7 +55,7 @@ final class CreatePoliceDocumentTest extends AbstractCommandHandlerTestCase
         $command = CreatePoliceDocumentCmd::create(['id' => $id]);
 
         $publicationEntity = m::mock(PublicationEntity::class);
-        $docTemplate = m::mock();
+        $docTemplate = m::mock(DocTemplate::class);
         $publicationEntity->shouldReceive('getDocTemplate')->withNoArgs()->times(3)->andReturn($docTemplate);
         $docTemplate->shouldReceive('getDescription')->withNoArgs()->once()->andReturn($docDescription);
         $category = m::mock();
@@ -62,7 +64,7 @@ final class CreatePoliceDocumentTest extends AbstractCommandHandlerTestCase
         $subCategory = m::mock();
         $docTemplate->expects('getSubCategory')->withNoArgs()->andReturn($subCategory);
         $subCategory->shouldReceive('getId')->withNoArgs()->once()->andReturn($docSubCategory);
-        $document = m::mock();
+        $document = m::mock(Document::class);
         $publicationEntity->expects('getDocument')->withNoArgs()->andReturn($document);
         $document->shouldReceive('getId')->withNoArgs()->once()->andReturn($previousDocId);
         $publicationEntity->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($publicationNo);

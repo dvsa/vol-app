@@ -59,7 +59,7 @@ final class BusinessDetailsReviewServiceTest extends MockeryTestCase
         $mockLicence = m::mock(Licence::class)
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                     ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(
                         m::mock()

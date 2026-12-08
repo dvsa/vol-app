@@ -18,6 +18,10 @@ use Dvsa\Olcs\Api\Service\Nr\MsiResponse;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\XmlTools\Xml\XmlNodeBuilder;
+use Dvsa\Olcs\Api\Entity\Si\SiPenaltyType;
+use Dvsa\Olcs\Api\Entity\Si\SiPenaltyErruRequested;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Address;
 
 final class MsiResponseTest extends MockeryTestCase
 {
@@ -59,7 +63,7 @@ final class MsiResponseTest extends MockeryTestCase
         ];
 
         $contactDetails = m::mock(ContactDetails::class);
-        $addressMock = m::mock();
+        $addressMock = m::mock(Address::class);
         $contactDetails->expects('getAddress')->withNoArgs()->andReturn($addressMock);
         $addressMock->expects('toArray')->withNoArgs()->andReturn($addressDetails);
 
@@ -78,7 +82,7 @@ final class MsiResponseTest extends MockeryTestCase
     public function testCreateWithLicenceAndEmptyContactDetails(): void
     {
         $contactDetails = m::mock(ContactDetails::class);
-        $address = m::mock();
+        $address = m::mock(Address::class);
         $contactDetails->expects('getAddress')->withNoArgs()->andReturn($address);
         $address->expects('toArray')->withNoArgs()->andReturn([]);
 
@@ -129,28 +133,28 @@ final class MsiResponseTest extends MockeryTestCase
         $schemaVersion = '3.5';
 
         $penalty1 = m::mock(SiPenaltyEntity::class)->makePartial();
-        $siPenaltyType = m::mock();
+        $siPenaltyType = m::mock(SiPenaltyType::class);
         $penalty1->expects('getSiPenaltyType')->withNoArgs()->andReturn($siPenaltyType);
         $siPenaltyType->expects('getId')->withNoArgs()->andReturn($siPenaltyTypeId1);
         $penalty1->expects('getStartDate')->withNoArgs()->andReturnNull();
         $penalty1->expects('getEndDate')->withNoArgs()->andReturnNull();
         $penalty1->expects('getImposed')->withNoArgs()->andReturn('N');
         $penalty1->expects('getReasonNotImposed')->withNoArgs()->andReturn($reasonNotImposed);
-        $siPenaltyErruRequested = m::mock();
+        $siPenaltyErruRequested = m::mock(SiPenaltyErruRequested::class);
         $penalty1->expects('getSiPenaltyErruRequested')->withNoArgs()->andReturn($siPenaltyErruRequested);
         $siPenaltyErruRequested->expects('getPenaltyRequestedIdentifier')
             ->withNoArgs()
             ->andReturn($penaltyRequestedIdentifier1);
 
         $penalty2 = m::mock(SiPenaltyEntity::class);
-        $siPenaltyTypeMock = m::mock();
+        $siPenaltyTypeMock = m::mock(SiPenaltyType::class);
         $penalty2->expects('getSiPenaltyType')->withNoArgs()->andReturn($siPenaltyTypeMock);
         $siPenaltyTypeMock->expects('getId')->withNoArgs()->andReturn($siPenaltyTypeId2);
         $penalty2->expects('getStartDate')->withNoArgs()->andReturn($startDate);
         $penalty2->expects('getEndDate')->withNoArgs()->andReturn($endDate);
         $penalty2->expects('getImposed')->withNoArgs()->andReturn('Y');
         $penalty2->shouldReceive('getReasonNotImposed')->never();
-        $siPenaltyErruRequestedMock = m::mock();
+        $siPenaltyErruRequestedMock = m::mock(SiPenaltyErruRequested::class);
         $penalty2->expects('getSiPenaltyErruRequested')->withNoArgs()->andReturn($siPenaltyErruRequestedMock);
         $siPenaltyErruRequestedMock->expects('getPenaltyRequestedIdentifier')
             ->withNoArgs()
@@ -174,7 +178,7 @@ final class MsiResponseTest extends MockeryTestCase
         $erruRequest->expects('getOriginatingAuthority')->withNoArgs()->andReturn($erruOriginatingAuthority);
         $erruRequest->expects('getCommunityLicenceNumber')->withNoArgs()->andReturn($communityLicenceNumber);
         $erruRequest->expects('getTotAuthVehicles')->withNoArgs()->andReturn($totAuthVehicles);
-        $communityLicenceStatusMock = m::mock();
+        $communityLicenceStatusMock = m::mock(RefData::class);
         $erruRequest->expects('getCommunityLicenceStatus')->withNoArgs()->andReturn($communityLicenceStatusMock);
         $communityLicenceStatusMock->expects('getDescription')->withNoArgs()->andReturn($communityLicenceStatus);
 

@@ -22,6 +22,7 @@ use Dvsa\Olcs\Api\Service\Nr\MsiResponse as MsiResponseService;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Transfer\Command\Document\Upload as UploadCmd;
 use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class CreateResponseTest extends AbstractCommandHandlerTestCase
 {
@@ -89,7 +90,7 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $case = m::mock(CasesEntity::class);
         $case->expects('getId')->withNoArgs()->andReturn($caseId);
         $case->expects('getErruRequest')->withNoArgs()->andReturn($erruRequest);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $case->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn($licenceId);
         $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();

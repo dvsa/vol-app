@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Controller;
 
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Helper functions for testing controllers
@@ -146,7 +147,7 @@ trait ControllerTestTrait
         bool $ok = true,
         int $times = 1
     ): void {
-        $response = m::mock()
+        $response = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn($ok)
             ->shouldReceive('getResult')->withNoArgs()

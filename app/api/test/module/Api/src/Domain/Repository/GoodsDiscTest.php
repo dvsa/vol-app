@@ -209,7 +209,7 @@ final class GoodsDiscTest extends RepositoryTestCase
     {
         $application = m::mock(Application::class);
         $application->shouldReceive('getId')->withNoArgs()->twice()->andReturn(1102);
-        $licence = m::mock();
+        $licence = m::mock(LicenceEntity::class);
         $application->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
         $licence->shouldReceive('getId')->withNoArgs()->twice()->andReturn(321);
 

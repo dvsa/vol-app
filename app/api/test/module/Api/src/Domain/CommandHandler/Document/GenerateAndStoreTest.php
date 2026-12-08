@@ -21,6 +21,7 @@ use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Entity;
+use Dvsa\Olcs\DocumentShare\Data\Object\File;
 
 /**
  * Generate And Store Test
@@ -91,7 +92,7 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
             ->twice();
 
         $document = m::mock();
-        $file = m::mock();
+        $file = m::mock(File::class);
         $file->shouldReceive('getIdentifier')->withNoArgs()->twice()
             ->andReturn(12345)
             ->shouldReceive('getSize')->withNoArgs()->once()
@@ -178,7 +179,7 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
             ->andReturn(123);
 
         $document = m::mock();
-        $file = m::mock();
+        $file = m::mock(File::class);
         $file->shouldReceive('getIdentifier')->withNoArgs()->twice()
             ->andReturn(12345)
             ->shouldReceive('getSize')->withNoArgs()->once()

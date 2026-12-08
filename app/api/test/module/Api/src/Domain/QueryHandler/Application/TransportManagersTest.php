@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Domain\Repository\TransportManagerApplication as TransportMana
 use Dvsa\Olcs\Api\Domain\Repository\TransportManagerLicence as TransportManagerLicenceRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * TransportManagersTest
@@ -35,7 +36,7 @@ final class TransportManagersTest extends QueryHandlerTestCase
         $licenceId = 1077;
         $query = Query::create(['id' => $applicationId]);
 
-        $application = m::mock()
+        $application = m::mock(Application::class)
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn($applicationId)
             ->twice()

@@ -24,6 +24,7 @@ use Dvsa\Olcs\Transfer\Command\CommunityLic\Restore as Cmd;
 use Dvsa\Olcs\Api\Entity\CommunityLic\CommunityLic as CommunityLicEntity;
 use Dvsa\Olcs\Api\Domain\Command\Licence\UpdateTotalCommunityLicences as UpdateTotalCommunityLicencesCmd;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Restore Test
@@ -154,7 +155,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
 
         $communityLic = null;
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(false)
@@ -244,7 +245,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(false)

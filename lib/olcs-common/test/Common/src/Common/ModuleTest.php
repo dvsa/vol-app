@@ -10,6 +10,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\Mvc\Application;
 use Laminas\Validator\Csrf;
+use Laminas\Uri\Http;
+use Laminas\Http\Headers;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Module::class)]
 final class ModuleTest extends MockeryTestCase
@@ -70,7 +72,7 @@ final class ModuleTest extends MockeryTestCase
         $this->mockReq
             ->expects('isPost')->withNoArgs()->andReturn(true)
             ->shouldReceive('getPost')->never();
-        $uri = m::mock();
+        $uri = m::mock(Http::class);
         $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
         $uri->expects('getPath')->withNoArgs()->andReturn('unit_whitelisted_path');
 
@@ -98,7 +100,7 @@ final class ModuleTest extends MockeryTestCase
             ->expects('count')->withNoArgs()->andReturn(1)
             ->getMock();
 
-        $uri = m::mock();
+        $uri = m::mock(Http::class);
         $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
         $uri->expects('getPath')->withNoArgs()->andReturn('unit_NOT_whitelisted_path');
         $this->mockReq
@@ -121,7 +123,7 @@ final class ModuleTest extends MockeryTestCase
             ->expects('count')->withNoArgs()->andReturn(1)
             ->getMock();
 
-        $uri = m::mock();
+        $uri = m::mock(Http::class);
         $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
         $uri->expects('getPath')->withNoArgs()->andReturn('unit_NOT_whitelisted_host');
         $this->mockReq
@@ -133,7 +135,7 @@ final class ModuleTest extends MockeryTestCase
         $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
         $response = m::mock();
         $this->mockEvent->expects('getResponse')->withNoArgs()->andReturn($response);
-        $headers = m::mock();
+        $headers = m::mock(Headers::class);
         $response->expects('getHeaders')->withNoArgs()->andReturn($headers);
         $headers->shouldReceive('addHeaderLine')
             ->once()

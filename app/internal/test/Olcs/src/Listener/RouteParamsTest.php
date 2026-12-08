@@ -10,6 +10,7 @@ use Mockery as m;
 use Olcs\Event\RouteParam;
 use Olcs\Listener\RouteParams;
 use Laminas\Mvc\MvcEvent;
+use Laminas\Router\RouteMatch;
 
 final class RouteParamsTest extends TestCase
 {
@@ -39,7 +40,7 @@ final class RouteParamsTest extends TestCase
         $params = ['test' => 'value'];
 
         $mockEvent = m::mock(MvcEvent::class);
-        $routeMatch = m::mock();
+        $routeMatch = m::mock(RouteMatch::class);
         $mockEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
         $routeMatch->expects('getParams')->withNoArgs()->andReturn($params);
 

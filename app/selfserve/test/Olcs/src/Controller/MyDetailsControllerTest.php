@@ -20,6 +20,7 @@ use ReflectionClass;
 use LmcRbacMvc\Service\AuthorizationService;
 use Common\Service\Cqrs\Response;
 use Laminas\Form\FieldsetInterface;
+use Laminas\Mvc\Controller\Plugin\Params;
 
 final class MyDetailsControllerTest extends TestCase
 {
@@ -244,7 +245,7 @@ final class MyDetailsControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -301,7 +302,7 @@ final class MyDetailsControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -346,7 +347,7 @@ final class MyDetailsControllerTest extends TestCase
             ->with('unknown-error')
             ->andReturnNull();
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 

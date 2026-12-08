@@ -120,9 +120,9 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $transaction = $this->mapReference(TransactionEntity::class, $transactionId);
         $fee = $this->mapReference(FeeEntity::class, 69);
 
-        $feeTransactions = m::mock();
+        $feeTransactions = m::mock(ArrayCollection::class);
         $transaction->expects('getFeeTransactions')->withNoArgs()->andReturn($feeTransactions);
-        $first = m::mock();
+        $first = m::mock(FeeTransactionEntity::class);
         $feeTransactions->expects('first')->withNoArgs()->andReturn($first);
         $first->expects('getFee')->withNoArgs()
             ->andReturn($fee);
@@ -263,9 +263,9 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $transaction
             ->expects('getPaymentMethod')->withNoArgs()
             ->andReturn($this->mapRefData(FeeEntity::METHOD_CHEQUE));
-        $feeTransactions = m::mock();
+        $feeTransactions = m::mock(ArrayCollection::class);
         $transaction->expects('getFeeTransactions')->withNoArgs()->andReturn($feeTransactions);
-        $first = m::mock();
+        $first = m::mock(FeeTransactionEntity::class);
         $feeTransactions->expects('first')->withNoArgs()->andReturn($first);
         $first->expects('getFee')->withNoArgs()
             ->andReturn($fee);

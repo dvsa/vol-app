@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Command\Bus\RefuseBusReg as Cmd;
 use Dvsa\Olcs\Api\Entity\Bus\BusReg as BusRegEntity;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\Command\Email\SendEbsrRefused;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Refuse BusReg Test
@@ -60,7 +61,7 @@ final class RefuseBusRegTest extends AbstractCommandHandlerTestCase
         $busReg->shouldReceive('refuse')->once()->andReturnNull();
         $busReg->expects('getId')->withNoArgs()->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn(true);
-        $ebsrSubmissions = m::mock();
+        $ebsrSubmissions = m::mock(ArrayCollection::class);
         $busReg->expects('getEbsrSubmissions')->withNoArgs()->andReturn($ebsrSubmissions);
         $first = m::mock();
         $ebsrSubmissions->expects('first')->withNoArgs()->andReturn($first);

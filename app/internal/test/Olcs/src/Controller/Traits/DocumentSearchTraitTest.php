@@ -10,6 +10,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Data\DocumentSubCategory;
 use Laminas\Form\Element\Select;
+use Laminas\Http\Request;
 
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Olcs\Controller\Traits\DocumentSearchTrait::class)]
 final class DocumentSearchTraitTest extends MockeryTestCase
@@ -186,7 +187,7 @@ final class DocumentSearchTraitTest extends MockeryTestCase
         $mockDocumentListResponse->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockDocumentListResponse->shouldReceive('getResult')->with()->once()->andReturn('DOCUMENT_LIST');
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->shouldReceive('getQuery')->with()->once()->andReturn('QUERY');
         $uri = m::mock();
         $mockRequest->expects('getUri')->withNoArgs()->andReturn($uri);

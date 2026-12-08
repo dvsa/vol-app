@@ -19,6 +19,7 @@ use Laminas\EventManager\EventManagerInterface;
 use Laminas\Router\RouteStackInterface;
 use Laminas\View\HelperPluginManager;
 use Laminas\View\Model\ViewModel;
+use Common\Service\Cqrs\Response;
 
 final class ApplicationFurnitureTest extends TestCase
 {
@@ -78,7 +79,7 @@ final class ApplicationFurnitureTest extends TestCase
 
         $event = new Event(null, $routeParam);
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(false);
 
         $this->mockQuerySender->shouldReceive('send')->once()
@@ -184,7 +185,7 @@ final class ApplicationFurnitureTest extends TestCase
             'isMlh' => $isMlh
         ];
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn($data);
 
@@ -290,7 +291,7 @@ final class ApplicationFurnitureTest extends TestCase
             'isMlh' => $isMlh
         ];
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn($data);
 
@@ -392,7 +393,7 @@ final class ApplicationFurnitureTest extends TestCase
             'isMlh' => $isMlh
         ];
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn($data);
 
@@ -494,7 +495,7 @@ final class ApplicationFurnitureTest extends TestCase
             'isMlh' => $isMlh
         ];
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(true);
         $response->expects('getResult')->withNoArgs()->andReturn($data);
 

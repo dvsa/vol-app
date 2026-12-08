@@ -15,6 +15,8 @@ use Mockery as m;
 use Olcs\Listener\RouteParam\OrganisationFurniture;
 use Olcs\Listener\RouteParams;
 use Laminas\View\Model\ViewModel;
+use Common\Service\Cqrs\Response;
+use Laminas\View\Helper\Placeholder;
 
 final class OrganisationFurnitureTest extends MockeryTestCase
 {
@@ -34,7 +36,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
         $mockQuerySender = m::mock(QuerySender::class);
         $this->sut->setQuerySender($mockQuerySender);
 
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
         $mockQuerySender->shouldReceive('send')->once()->andReturn($mockResponse);
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResponse->shouldReceive('getResult')->with()->once()->andReturn($orgData);
@@ -64,7 +66,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
         $mockQuerySender = m::mock(QuerySender::class);
         $this->sut->setQuerySender($mockQuerySender);
 
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
         $mockQuerySender->shouldReceive('send')->once()->andReturn($mockResponse);
         $mockResponse->shouldReceive('isOk')->with()->once()->andReturn(false);
 
@@ -90,7 +92,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
             'organisationIsMlh' => $isMlh
         ];
 
-        $mockPlaceholder = m::mock()
+        $mockPlaceholder = m::mock(Placeholder::class)
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(
@@ -167,7 +169,7 @@ final class OrganisationFurnitureTest extends MockeryTestCase
             'organisationIsMlh' => $isMlh
         ];
 
-        $mockPlaceholder = m::mock()
+        $mockPlaceholder = m::mock(Placeholder::class)
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(

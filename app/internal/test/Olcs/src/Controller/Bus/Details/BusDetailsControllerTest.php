@@ -15,6 +15,7 @@ use Olcs\Controller\Bus\Details\BusDetailsController as Sut;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\Navigation\Navigation;
+use Common\Service\Cqrs\Response;
 
 /**
  * Bus Details Controller Test
@@ -102,7 +103,7 @@ final class BusDetailsControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($data);

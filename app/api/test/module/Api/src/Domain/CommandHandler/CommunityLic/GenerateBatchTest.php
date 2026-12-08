@@ -23,6 +23,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Command\CommunityLic\GenerateBatch as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\PrintScheduler\Enqueue as EnqueueFileCmd;
 use Olcs\Logging\Log\Logger;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Create Other Licence Test
@@ -164,7 +165,7 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
             ->andReturn(1)
             ->getMock();
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(Application::class)
             ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn($isPsv)
             ->twice()

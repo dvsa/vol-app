@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Rbac\Identity;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Application Operating Centre Test
@@ -63,7 +64,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             ->andReturn(false)
             ->shouldReceive('getNiFlag')->withNoArgs()->once()
             ->andReturn('Y');
-        $appliedVia = m::mock();
+        $appliedVia = m::mock(RefData::class);
         $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
         $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')
@@ -119,7 +120,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             ->andReturn(false)
             ->shouldReceive('getNiFlag')->withNoArgs()->once()
             ->andReturn('Y');
-        $appliedVia = m::mock();
+        $appliedVia = m::mock(RefData::class);
         $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
         $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')
@@ -193,7 +194,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             ->andReturn(false)
             ->shouldReceive('getNiFlag')->withNoArgs()->once()
             ->andReturn('Y');
-        $appliedVia = m::mock();
+        $appliedVia = m::mock(RefData::class);
         $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
         $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')

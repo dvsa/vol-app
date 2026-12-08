@@ -62,7 +62,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(LicenceEntity::class)
             ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()

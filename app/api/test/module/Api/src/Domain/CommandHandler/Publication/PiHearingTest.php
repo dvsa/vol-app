@@ -29,6 +29,9 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink as PublicationLinkEntity;
 use Dvsa\Olcs\Api\Service\Publication\PublicationGenerator;
 use Dvsa\Olcs\Api\Domain\Command\Result as ResultCmd;
 use Dvsa\Olcs\Api\Domain\Query\Bookmark\UnpublishedPi as UnpublishedPiQry;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Application\Application;
+use Dvsa\Olcs\Api\Entity\Venue;
 
 /**
  * PiHearingTest
@@ -128,19 +131,19 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $licenceMock = m::mock(LicenceEntity::class);
         $licenceMock->expects('getTrafficArea')->withNoArgs()->andReturn($mockTa);
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $licenceMock->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsv);
         $goodsOrPsv->shouldReceive('getId')->withNoArgs()->andReturn($licType);
 
         $casesMock = m::mock(CasesEntity::class);
         $casesMock->expects('isTm')->withNoArgs()->andReturn($isTm);
         $casesMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
-        $application = m::mock();
+        $application = m::mock(Application::class);
         $casesMock->shouldReceive('getApplication')->withNoArgs()->zeroOrMoreTimes()->andReturn($application);
         $goodsOrPsvMock = m::mock();
         $application->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsvMock);
         $goodsOrPsvMock->shouldReceive('getId')->withNoArgs()->andReturn($licType);
-        $caseTypeMock = m::mock();
+        $caseTypeMock = m::mock(RefData::class);
         $casesMock->expects('getCaseType')->withNoArgs()->andReturn($caseTypeMock);
         $caseTypeMock->expects('getId')->withNoArgs()->andReturn($caseType);
 
@@ -150,7 +153,7 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $piHearingMock = m::mock(PiHearingEntity::class);
         $piHearingMock->expects('getPi')->withNoArgs()->andReturn($piMock);
-        $venue = m::mock();
+        $venue = m::mock(Venue::class);
         $piHearingMock->expects('getVenue')->withNoArgs()->andReturn($venue);
         $venue->expects('getId')->withNoArgs()->andReturn($venueId);
         $piHearingMock->expects('getVenueOther')->withNoArgs()->andReturn($venueOther);
@@ -224,7 +227,7 @@ final class PiHearingTest extends AbstractCommandHandlerTestCase
 
         $piHearingMock = m::mock(PiHearingEntity::class);
         $piHearingMock->expects('getPi')->withNoArgs()->andReturn($piMock);
-        $venue = m::mock();
+        $venue = m::mock(Venue::class);
         $piHearingMock->shouldReceive('getVenue')->withNoArgs()->times(3)->andReturn($venue);
         $venue->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($venueId);
         $piHearingMock->shouldReceive('getVenueOther')->withNoArgs()->times(3)->andReturn($venueOther);

@@ -15,6 +15,7 @@ use Exception;
 use Mockery as m;
 use Mockery\MockInterface;
 use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 final class CanAccessDocumentTest extends AbstractValidatorsTestCase
 {
@@ -413,7 +414,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
         }
 
         $mockDoc->allows('getIsExternal')->andReturn($isExternal);
-        $createdBy = m::mock();
+        $createdBy = m::mock(User::class);
         $mockDoc->shouldReceive('getCreatedBy')->withNoArgs()->zeroOrMoreTimes()->andReturn($createdBy);
         $createdBy->allows('getId')->andReturn($createdById);
         $mockDoc->allows('getCategory')->andReturn($mockCategory);
@@ -431,7 +432,7 @@ final class CanAccessDocumentTest extends AbstractValidatorsTestCase
     private function setupMockIdentity(int $userType, ?m\MockInterface $organisation = null, int $userId = 123456, ?m\MockInterface $localAuthority = null): void
     {
         $mockIdentity = m::mock(Identity::class);
-        $user = m::mock();
+        $user = m::mock(User::class);
         $mockIdentity->allows('getUser')->andReturn($user);
         if ($organisation === null) {
             $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([]));

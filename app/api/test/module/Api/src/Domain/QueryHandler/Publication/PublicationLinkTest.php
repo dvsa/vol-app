@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink as PublicationLinkEntity;
 use Dvsa\Olcs\Transfer\Query\Publication\PublicationLink as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Publication\Publication;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\QueryHandler\Publication\PublicationLink::class)]
 final class PublicationLinkTest extends QueryHandlerTestCase
@@ -31,7 +32,7 @@ final class PublicationLinkTest extends QueryHandlerTestCase
         $publicationLink
             ->shouldReceive('serialize')
             ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn(['PublicationLink' => 'data']);
-        $publication = m::mock();
+        $publication = m::mock(Publication::class);
         $publicationLink->expects('getPublication')->withNoArgs()->andReturn($publication);
         $publication->shouldReceive('isNew')->withNoArgs()->once()->andReturn($isNew);
 

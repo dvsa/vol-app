@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Domain\Repository\PsvDisc as PsvDiscRepo;
 use Dvsa\Olcs\Transfer\Query\DiscSequence\DiscsNumbering as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\DiscSequence;
 
 /**
  * Discs Numbering Test
@@ -70,7 +71,7 @@ final class DiscsNumberingTest extends QueryHandlerTestCase
             ->shouldReceive('fetchById')
             ->with($discSequence)
             ->andReturn(
-                m::mock()
+                m::mock(DiscSequence::class)
                 ->shouldReceive('getDiscNumber')
                 ->with($licenceType)
                 ->andReturn(1)
@@ -122,7 +123,7 @@ final class DiscsNumberingTest extends QueryHandlerTestCase
             ->shouldReceive('fetchById')
             ->with($discSequence)
             ->andReturn(
-                m::mock()
+                m::mock(DiscSequence::class)
                     ->shouldReceive('getDiscNumber')
                     ->with($licenceType)
                     ->andReturn(3)

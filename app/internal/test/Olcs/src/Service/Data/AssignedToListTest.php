@@ -11,6 +11,7 @@ use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\User\UserListInternal as Qry;
 use Dvsa\Olcs\Transfer\Query\MyAccount\MyAccount as MyAccount;
 use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
+use Common\Service\Cqrs\Response;
 
 final class AssignedToListTest extends AbstractListDataServiceTestCase
 {
@@ -110,7 +111,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 
     public function mockUserListResponse(): m\MockInterface
     {
-        $mockUserListResponse = m::mock()
+        $mockUserListResponse = m::mock(Response::class)
             ->expects('isOk')->withNoArgs()
             ->isCallCountConstrained()
             ->andReturn(true)
@@ -123,7 +124,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 
     public function mockUserListResponseEmpty(): m\MockInterface
     {
-        $mockUserListResponse = m::mock()
+        $mockUserListResponse = m::mock(Response::class)
             ->expects('isOk')->withNoArgs()
             ->isCallCountConstrained()
             ->andReturn(true)
@@ -139,7 +140,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
      */
     public function mockCurrentUserResponse(): m\MockInterface
     {
-        $mockCurrentUserResponse = m::mock()
+        $mockCurrentUserResponse = m::mock(Response::class)
             ->expects('isOk')->withNoArgs()
             ->isCallCountConstrained()
             ->andReturn(true)
@@ -151,7 +152,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 
     public function mockCurrentUserResponseIsOkFalse(): m\MockInterface
     {
-        $mockCurrentUserResponseIsOkFalse = m::mock()
+        $mockCurrentUserResponseIsOkFalse = m::mock(Response::class)
             ->expects('isOk')->withNoArgs()
             ->isCallCountConstrained()
             ->andReturn(false)

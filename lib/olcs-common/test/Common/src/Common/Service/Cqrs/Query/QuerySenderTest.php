@@ -11,6 +11,7 @@ use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class QuerySenderTest extends MockeryTestCase
 {
@@ -26,7 +27,7 @@ final class QuerySenderTest extends MockeryTestCase
         $this->sut = new QuerySender();
 
         $this->mockQueryService = m::mock(CachingQueryService::class);
-        $this->mockAnnotationBuilder = m::mock();
+        $this->mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
 
         $sm = m::mock(ContainerInterface::class);
         $sm->expects('get')->with('QueryService')->andReturn($this->mockQueryService);

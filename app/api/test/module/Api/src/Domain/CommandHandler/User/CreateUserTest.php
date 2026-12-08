@@ -139,7 +139,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->expects('getIdentity')
             ->withNoArgs()
             ->andReturn($identity);
-        $userMock = m::mock();
+        $userMock = m::mock(UserEntity::class);
         $identity->expects('getUser')->withNoArgs()->andReturn($userMock);
         $userMock->expects('isAllowedToPerformActionOnRoles')->with([RoleEntity::ROLE_INTERNAL_CASE_WORKER])
             ->andReturn(true);

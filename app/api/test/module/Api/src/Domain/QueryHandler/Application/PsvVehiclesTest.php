@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\Application\PsvVehicles as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Doctrine\ORM\Query;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Psv Vehicles Test
@@ -49,7 +50,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
             ->once()
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(222)
                 ->once()

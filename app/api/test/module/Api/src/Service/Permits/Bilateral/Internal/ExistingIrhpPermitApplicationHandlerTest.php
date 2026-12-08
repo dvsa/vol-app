@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\Internal\QuestionHandlerDelegator;
 use Dvsa\Olcs\Api\Service\Qa\AnswerSaver\ApplicationAnswersClearer;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath;
 
 /**
  * ExistingIrhpPermitApplicationHandlerTest
@@ -56,14 +57,14 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
         $applicationSteps = [$this->applicationStep1, $this->applicationStep2];
 
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getId')
             ->withNoArgs()
             ->andReturn(self::EXISTING_STOCK_ID);
-        $activeApplicationPath = m::mock();
+        $activeApplicationPath = m::mock(ApplicationPath::class);
         $this->irhpPermitApplication
             ->expects('getActiveApplicationPath')
             ->withNoArgs()

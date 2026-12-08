@@ -18,6 +18,7 @@ use Mockery as m;
 use Laminas\EventManager\EventManagerInterface;
 use Laminas\View\HelperPluginManager;
 use Laminas\View\Model\ViewModel;
+use Common\Service\Cqrs\Response;
 
 final class TransportManagerFurnitureTest extends TestCase
 {
@@ -73,7 +74,7 @@ final class TransportManagerFurnitureTest extends TestCase
 
         $event = new Event(null, $routeParam);
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()->andReturn(false);
 
         $this->mockQuerySender->shouldReceive('send')->once()

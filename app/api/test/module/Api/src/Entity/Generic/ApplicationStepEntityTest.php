@@ -8,6 +8,8 @@ use Dvsa\Olcs\Api\Domain\Exception\NotFoundException;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep as Entity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
+use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath;
 
 /**
  * ApplicationStep Entity Unit Tests
@@ -32,7 +34,7 @@ final class ApplicationStepEntityTest extends EntityTester
         $currentApplicationStep = m::mock(Entity::class)->makePartial();
 
         $nextApplicationStep = m::mock(Entity::class)->makePartial();
-        $question = m::mock();
+        $question = m::mock(Question::class);
         $nextApplicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
         $question->expects('getSlug')->withNoArgs()
             ->andReturn($nextStepSlug);
@@ -43,7 +45,7 @@ final class ApplicationStepEntityTest extends EntityTester
             $nextApplicationStep
         ];
 
-        $applicationPath = m::mock();
+        $applicationPath = m::mock(ApplicationPath::class);
         $currentApplicationStep->expects('getApplicationPath')->withNoArgs()->andReturn($applicationPath);
         $applicationSteps = m::mock();
         $applicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
@@ -67,7 +69,7 @@ final class ApplicationStepEntityTest extends EntityTester
             $currentApplicationStep
         ];
 
-        $applicationPath = m::mock();
+        $applicationPath = m::mock(ApplicationPath::class);
         $currentApplicationStep->expects('getApplicationPath')->withNoArgs()->andReturn($applicationPath);
         $applicationSteps = m::mock();
         $applicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
@@ -85,7 +87,7 @@ final class ApplicationStepEntityTest extends EntityTester
         $previousStepSlug = 'previous-slug';
 
         $previousApplicationStep = m::mock(Entity::class);
-        $question = m::mock();
+        $question = m::mock(Question::class);
         $previousApplicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
         $question->expects('getSlug')
             ->withNoArgs()
@@ -130,7 +132,7 @@ final class ApplicationStepEntityTest extends EntityTester
             $nextApplicationStep
         ];
 
-        $applicationPath = m::mock();
+        $applicationPath = m::mock(ApplicationPath::class);
         $currentApplicationStep->expects('getApplicationPath')->withNoArgs()->andReturn($applicationPath);
         $applicationSteps = m::mock();
         $applicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
@@ -157,7 +159,7 @@ final class ApplicationStepEntityTest extends EntityTester
             $nextApplicationStep
         ];
 
-        $applicationPath = m::mock();
+        $applicationPath = m::mock(ApplicationPath::class);
         $currentApplicationStep->expects('getApplicationPath')->withNoArgs()->andReturn($applicationPath);
         $applicationSteps = m::mock();
         $applicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
@@ -186,7 +188,7 @@ final class ApplicationStepEntityTest extends EntityTester
         ];
 
         $applicationStep = m::mock(Entity::class)->makePartial();
-        $question = m::mock();
+        $question = m::mock(Question::class);
         $applicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
         $question->expects('getDecodedOptionSource')->withNoArgs()
             ->andReturn($decodedOptionSource);

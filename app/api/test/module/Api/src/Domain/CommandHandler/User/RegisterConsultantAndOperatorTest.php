@@ -14,6 +14,7 @@ use Dvsa\Olcs\Transfer\Command\User\RegisterUserSelfserve as RegisterUserSelfSer
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTestCase
 {
@@ -58,7 +59,7 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
         $organisationUser->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
 
         $user = m::mock(UserEntity::class)->makePartial();
-        $organisationUsers = m::mock();
+        $organisationUsers = m::mock(ArrayCollection::class);
         $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
         $organisationUsers->expects('first')->withNoArgs()->andReturn($organisationUser);
 

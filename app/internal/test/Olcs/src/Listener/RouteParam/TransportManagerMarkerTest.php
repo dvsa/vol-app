@@ -16,6 +16,8 @@ use Olcs\Listener\RouteParam\TransportManagerMarker;
 use Olcs\Listener\RouteParams;
 use Olcs\Service\Marker\MarkerService;
 use Laminas\ServiceManager\ServiceLocatorInterface;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Common\Service\Cqrs\Response;
 
 final class TransportManagerMarkerTest extends MockeryTestCase
 {
@@ -35,7 +37,7 @@ final class TransportManagerMarkerTest extends MockeryTestCase
         $this->sut = new TransportManagerMarker();
 
         $this->mockQueryService = m::mock();
-        $this->mockAnnotationBuilderService = m::mock();
+        $this->mockAnnotationBuilderService = m::mock(AnnotationBuilder::class);
 
         $this->sut->setAnnotationBuilderService($this->mockAnnotationBuilderService);
         $this->sut->setQueryService($this->mockQueryService);
@@ -119,7 +121,7 @@ final class TransportManagerMarkerTest extends MockeryTestCase
 
     protected function mockQuery(mixed $expectedDtoParams, mixed $result = false, mixed $extra = null): void
     {
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
 
         $this->mockAnnotationBuilderService
             ->shouldReceive('createQuery')

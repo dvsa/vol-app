@@ -16,6 +16,8 @@ use Olcs\Listener\RouteParams;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\View\Helper\Url;
+use Common\Service\Cqrs\Response;
+use Laminas\View\Helper\Placeholder;
 
 final class SubmissionFurnitureTest extends MockeryTestCase
 {
@@ -35,7 +37,7 @@ final class SubmissionFurnitureTest extends MockeryTestCase
         unset($id);
         $mockQuerySender  = m::mock(QuerySender::class);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($data);
 
@@ -94,7 +96,7 @@ final class SubmissionFurnitureTest extends MockeryTestCase
 
         $this->setupMockCase($id, $case);
 
-        $mockPlaceholder = m::mock()
+        $mockPlaceholder = m::mock(Placeholder::class)
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
@@ -172,7 +174,7 @@ final class SubmissionFurnitureTest extends MockeryTestCase
 
         $mockQuerySender  = m::mock(QuerySender::class);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
 
         $mockQuerySender->shouldReceive('send')->once()->andReturn($mockResult);

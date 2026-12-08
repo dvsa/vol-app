@@ -14,6 +14,9 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Dvsa\Olcs\Api\Domain\Command\TransportManagerApplication\Snapshot;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Entity\Application\Application;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * OperatorSignedTest
@@ -66,7 +69,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->shouldReceive('getHomeCd')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(ContactDetails::class)
                 ->shouldReceive('getEmailAddress')->withNoArgs()
                 ->andReturn('email1')
                 ->twice()
@@ -121,7 +124,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->shouldReceive('getHomeCd')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(ContactDetails::class)
                     ->shouldReceive('getEmailAddress')->withNoArgs()
                     ->andReturnNull()
                     ->once()
@@ -163,9 +166,9 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
 
     private function assertEmailSent(mixed $tma): void
     {
-        $application = m::mock();
+        $application = m::mock(Application::class);
         $tma->shouldReceive('getApplication')->withNoArgs()->times(5)->andReturn($application);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
         $licence->shouldReceive('getTranslateToWelsh')->with()->once()->andReturn('Y');
         $organisation = m::mock();

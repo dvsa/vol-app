@@ -16,6 +16,7 @@ use Dvsa\Olcs\Transfer\Command\CommunityLic\Reprint as ReprintCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
 {
@@ -191,7 +192,7 @@ final class ValidatingReprintCallerTest extends AbstractCommandHandlerTestCase
             ->andReturn(42);
         $licence42IncorrectStatus->expects('hasStatusRequiredForCommunityLicenceReprint')->withNoArgs()
             ->andReturn(false);
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $licence42IncorrectStatus->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->expects('getId')->withNoArgs()
             ->andReturn(Licence::LICENCE_STATUS_NOT_TAKEN_UP);

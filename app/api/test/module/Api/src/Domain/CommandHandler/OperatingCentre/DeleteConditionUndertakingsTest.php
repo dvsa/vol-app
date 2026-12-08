@@ -102,7 +102,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             $this->mapReference(ConditionUndertaking::class, 102)->setApplication($application),
             m::mock(ConditionUndertaking::class)->makePartial()->setApplication(m::mock(Application::class)->makePartial()),
         ]);
-        $conditionUndertakingsMock = m::mock();
+        $conditionUndertakingsMock = m::mock(ArrayCollection::class);
         $oc->expects('getConditionUndertakings')->withNoArgs()->andReturn($conditionUndertakingsMock);
         $conditionUndertakingsMock->shouldReceive('matching')
             ->once()
@@ -158,7 +158,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             $this->mapReference(ConditionUndertaking::class, 102)->setLicence($licence),
             m::mock(ConditionUndertaking::class)->makePartial()->setLicence(m::mock(Licence::class)->makePartial()),
         ]);
-        $conditionUndertakingsMock = m::mock();
+        $conditionUndertakingsMock = m::mock(ArrayCollection::class);
         $oc->expects('getConditionUndertakings')->withNoArgs()->andReturn($conditionUndertakingsMock);
         $conditionUndertakingsMock->shouldReceive('matching')
             ->once()

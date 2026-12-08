@@ -12,6 +12,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * People review service test
@@ -109,7 +110,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $mockLicence = m::mock(Licence::class)
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                     ->shouldReceive('getOrganisationPersons')->withNoArgs()
                     ->andReturn($organisationPersons)
                     ->once()
@@ -147,7 +148,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $mockLicence = m::mock(Licence::class)
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                     ->shouldReceive('getOrganisationPersons')->withNoArgs()
                     ->andReturn($organisationPersons)
                     ->once()

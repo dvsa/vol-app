@@ -25,6 +25,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Repository\BusRegSearchView as BusRegSearchViewRepository;
 use Doctrine\Common\Collections\ArrayCollection;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Overview Test
@@ -76,7 +77,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->once()
             ->shouldReceive('getOrganisation')->withNoArgs()->twice()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                 ->shouldReceive('getActiveLicences')->withNoArgs()
                 ->andReturn(new ArrayCollection([1, 2, 3]))
                 ->once()
@@ -187,7 +188,7 @@ final class OverviewTest extends QueryHandlerTestCase
         $licence->expects('getTradingName')->withNoArgs()->andReturn('Foo plc');
         $licence->expects('getOpenComplaintsCount')->withNoArgs()->andReturn(0);
         $licence->expects('getActiveVehicles')->withNoArgs()->andReturn(new ArrayCollection());
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $licence->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisation);
         $organisation->expects('getActiveLicences')->withNoArgs()->andReturn(new ArrayCollection());
         $organisation->expects('getId')->withNoArgs()->andReturn(1);

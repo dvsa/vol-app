@@ -10,6 +10,7 @@ use Common\Service\Data\Licence as LicenceDataService;
 use Mockery as m;
 use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\Venue\VenueList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class Venue Test
@@ -95,7 +96,7 @@ final class VenueTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -129,7 +130,7 @@ final class VenueTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

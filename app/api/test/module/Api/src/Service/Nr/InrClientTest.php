@@ -11,6 +11,7 @@ use Laminas\Http\Response;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Logging\Log\Logger;
+use Laminas\Http\Client\Adapter\AdapterInterface;
 
 /**
  * Class InrClientTest
@@ -54,7 +55,7 @@ final class InrClientTest extends MockeryTestCase
     public function testClose(): void
     {
         $mockRestClient = m::mock(RestClient::class);
-        $adapter = m::mock();
+        $adapter = m::mock(AdapterInterface::class);
         $mockRestClient->expects('getAdapter')->withNoArgs()->andReturn($adapter);
         $adapter->shouldReceive('close')->once()->withNoArgs()->andReturnNull();
 

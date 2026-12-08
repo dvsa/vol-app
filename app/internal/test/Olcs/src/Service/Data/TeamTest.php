@@ -10,6 +10,7 @@ use Dvsa\Olcs\Transfer\Query\Team\TeamListData as Qry;
 use Mockery as m;
 use Olcs\Service\Data\Team;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Common\Service\Cqrs\Response;
 
 final class TeamTest extends AbstractDataServiceTestCase
 {
@@ -60,7 +61,7 @@ final class TeamTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
@@ -81,7 +82,7 @@ final class TeamTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)

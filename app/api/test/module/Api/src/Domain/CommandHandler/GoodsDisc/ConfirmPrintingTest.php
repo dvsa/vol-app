@@ -19,6 +19,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Queue as QueueRepo;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\GoodsDisc\ConfirmPrinting as Cmd;
 use Dvsa\Olcs\Api\Domain\Exception\RuntimeException;
+use Dvsa\Olcs\Api\Entity\System\DiscSequence;
 
 /**
  * Confirm printing
@@ -84,7 +85,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->getMock();
 
-        $mockDiscSequence = m::mock()
+        $mockDiscSequence = m::mock(DiscSequence::class)
             ->shouldReceive('setDiscStartNumber')
             ->with($licenceType, $endNumber + 1)
             ->once()

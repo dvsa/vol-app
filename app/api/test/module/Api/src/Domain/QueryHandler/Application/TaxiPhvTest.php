@@ -14,6 +14,7 @@ use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\QueryHandler\Application\TaxiPhv as QueryHandler;
 use Dvsa\Olcs\Transfer\Query\Application\TaxiPhv as Query;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * TaxiPhvTest
@@ -37,7 +38,7 @@ final class TaxiPhvTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 121]);
 
         $application = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')->with()->once()->andReturn(44);
         $application->shouldReceive('serialize')->with(

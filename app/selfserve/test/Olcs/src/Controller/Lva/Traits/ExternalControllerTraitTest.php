@@ -13,6 +13,7 @@ namespace OlcsTest\Controller\Lva\Traits;
 use OlcsTest\Bootstrap;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Common\Service\Cqrs\Response;
 
 /**
  * External Controller Trait Test
@@ -54,7 +55,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
             )
             ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->andReturn(
-                m::mock()
+                m::mock(Response::class)
                 ->shouldReceive('getResult')->withNoArgs()
                 ->andReturn(
                     [
@@ -108,7 +109,7 @@ final class ExternalControllerTraitTest extends MockeryTestCase
             )
             ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->andReturn(
-                m::mock()
+                m::mock(Response::class)
                     ->shouldReceive('getResult')->withNoArgs()
                     ->andReturn(
                         [

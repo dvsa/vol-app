@@ -16,6 +16,8 @@ use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\BilateralIpaAnswersSummaryRowsA
 use Laminas\View\Renderer\RendererInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * BilateralAnswersSummaryRowsAdderTest
@@ -172,14 +174,14 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
     private function createMockIrhpPermitApplication(mixed $countryName): mixed
     {
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $country = m::mock();
+        $country = m::mock(Country::class);
         $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->twice()->andReturn($country);
         $country->shouldReceive('getCountryDesc')
             ->withNoArgs()->twice()
             ->andReturn($countryName);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication
             ->shouldReceive('getIrhpPermitWindow')
             ->withNoArgs()

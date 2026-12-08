@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Surrender as SurrenderRepo;
 use Dvsa\Olcs\Api\Entity\Surrender as SurrenderEntity;
 use Dvsa\Olcs\Transfer\Command\Surrender\Create as Cmd;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class CreateTest extends AbstractCommandHandlerTestCase
 {
@@ -69,7 +70,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = $this->createCommand();
 
         $surrenderEntity = m::mock(SurrenderEntity::class);
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $surrenderEntity->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->expects('getId')->withNoArgs()->andReturn('surr_sts_withdrawn');
         $surrenderEntity->expects('getId')->withNoArgs()->andReturn('1');
@@ -98,7 +99,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = $this->createCommand();
 
         $surrenderEntity = m::mock(SurrenderEntity::class);
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $surrenderEntity->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->expects('getId')->withNoArgs()->andReturn('surr_sts_start');
 

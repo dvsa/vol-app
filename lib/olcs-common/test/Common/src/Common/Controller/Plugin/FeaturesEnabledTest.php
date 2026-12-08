@@ -9,6 +9,7 @@ use Common\Service\Cqrs\Query\QuerySender;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\Mvc\MvcEvent;
+use Laminas\Router\RouteMatch;
 
 /**
  * FeaturesEnabled Test
@@ -27,7 +28,7 @@ final class FeaturesEnabledTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->mvcEvent = m::mock(MvcEvent::class);
-        $routeMatch = m::mock();
+        $routeMatch = m::mock(RouteMatch::class);
         $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
         $routeMatch->expects('getParam')->with('action')->andReturn($this->action);
         $this->querySender = m::mock(QuerySender::class);

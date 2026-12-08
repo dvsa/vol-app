@@ -17,6 +17,11 @@ use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\Licence\AbstractContinuationDetail;
+use Dvsa\Olcs\Api\Service\FinancialStandingHelperService;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
+use Dvsa\Olcs\Api\Entity\Fee\Transaction;
+use Dvsa\Olcs\Api\Entity\DigitalSignature;
 
 /**
  * Continuation Get test
@@ -30,7 +35,7 @@ final class GetTest extends QueryHandlerTestCase
         $this->mockRepo('Document', DocumentRepo::class);
         $this->mockRepo('SystemParameter', SystemParameterRepo::class);
         $this->mockRepo('Fee', FeeRepo::class);
-        $this->mockedSmServices['FinancialStandingHelperService'] = m::mock();
+        $this->mockedSmServices['FinancialStandingHelperService'] = m::mock(FinancialStandingHelperService::class);
         $this->mockedSmServices['ContinuationReview\Declaration'] = m::mock();
 
         parent::setUp();
@@ -48,7 +53,7 @@ final class GetTest extends QueryHandlerTestCase
             ->shouldReceive('getLicence')->withNoArgs()
             ->times(1)
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getOrganisation')->withNoArgs()
                     ->andReturn(
                         m::mock()
@@ -88,7 +93,7 @@ final class GetTest extends QueryHandlerTestCase
             ->once()
             ->shouldReceive('getSignatureType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(RefData::SIG_PHYSICAL_SIGNATURE)
                     ->once()
@@ -102,7 +107,7 @@ final class GetTest extends QueryHandlerTestCase
 
     private function mockDigitalSignature(): m\MockInterface
     {
-        return m::mock()->shouldReceive('getSignatureName')->with()->once()->andReturn('NAME')
+        return m::mock(DigitalSignature::class)->shouldReceive('getSignatureName')->with()->once()->andReturn('NAME')
             ->shouldReceive('getCreatedOn')->with()->once()->andReturn('DATE')
             ->shouldReceive('getDateOfBirth')->with()->once()->andReturn('DOB')
             ->getMock();
@@ -139,10 +144,10 @@ final class GetTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockContinuationFee = m::mock()
+        $mockContinuationFee = m::mock(Fee::class)
             ->shouldReceive('getLatestTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Transaction::class)
                 ->shouldReceive('getCompletedDate')
                 ->with(true)
                 ->andReturn(new DateTime('now'))
@@ -226,7 +231,7 @@ final class GetTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockContinuationFee = m::mock()
+        $mockContinuationFee = m::mock(Fee::class)
             ->expects('getLatestTransaction')->withNoArgs()
             ->andReturn(null)
             ->getMock();
@@ -308,10 +313,10 @@ final class GetTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockContinuationFee = m::mock()
+        $mockContinuationFee = m::mock(Fee::class)
             ->shouldReceive('getLatestTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Transaction::class)
                     ->shouldReceive('getCompletedDate')
                     ->with(true)
                     ->andReturn(new DateTime('now')->sub(new \DateInterval('P60D')))

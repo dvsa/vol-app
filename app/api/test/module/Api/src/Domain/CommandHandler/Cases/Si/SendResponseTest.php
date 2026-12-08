@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Service\Nr\InrClient;
 use Laminas\Http\Client\Adapter\Exception\RuntimeException as AdapterRuntimeException;
 use Dvsa\Olcs\Api\Service\File\ContentStoreFileUploader;
 use Dvsa\Olcs\DocumentShare\Data\Object\File;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 final class SendResponseTest extends AbstractCommandHandlerTestCase
 {
@@ -66,7 +67,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
         $erruRequest->shouldReceive('getId')->withNoArgs()->once()->andReturn($erruId);
-        $responseDocument = m::mock();
+        $responseDocument = m::mock(Document::class);
         $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
         $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest
@@ -131,7 +132,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
-        $responseDocument = m::mock();
+        $responseDocument = m::mock(Document::class);
         $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
         $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest
@@ -184,7 +185,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
-        $responseDocument = m::mock();
+        $responseDocument = m::mock(Document::class);
         $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
         $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest

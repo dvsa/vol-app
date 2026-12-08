@@ -13,6 +13,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpCandidatePermit\Update as UpdateCmd;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpCandidatePermit as IrhpCandidatePermitEntity;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitRange as IrhpPermitRangeEntity;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Update Irhp Candidate Permit Test
@@ -53,14 +54,14 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($command->getIrhpPermitRange())
             ->andReturn($range);
 
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $range->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(44);
 
-        $irhpPermitRange = m::mock();
+        $irhpPermitRange = m::mock(IrhpPermitRangeEntity::class);
         $entity->expects('getIrhpPermitRange')->withNoArgs()->andReturn($irhpPermitRange);
         $irhpPermitStockMock = m::mock();
         $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
@@ -122,14 +123,14 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($command->getIrhpPermitRange())
             ->andReturn($range);
 
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $range->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(44);
 
-        $irhpPermitRange = m::mock();
+        $irhpPermitRange = m::mock(IrhpPermitRangeEntity::class);
         $entity->expects('getIrhpPermitRange')->withNoArgs()->andReturn($irhpPermitRange);
         $irhpPermitStockMock = m::mock();
         $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);

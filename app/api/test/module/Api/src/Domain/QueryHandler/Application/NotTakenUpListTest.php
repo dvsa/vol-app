@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Mockery as m;
 use Olcs\Logging\Log\Logger;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * NotTakenUpList Test
@@ -62,7 +63,7 @@ final class NotTakenUpListTest extends QueryHandlerTestCase
             ->andReturn([$mockTrafficArea])
             ->once();
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(Application::class)
             ->expects('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()

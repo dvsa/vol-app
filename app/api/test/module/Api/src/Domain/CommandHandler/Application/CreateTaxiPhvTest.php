@@ -8,6 +8,8 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Application\CreateTaxiPhv as CommandHand
 use Dvsa\Olcs\Transfer\Command\Application\CreateTaxiPhv as Command;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Domain\Service\TrafficAreaValidator;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * CreateTaxiPhvTest
@@ -21,7 +23,7 @@ final class CreateTaxiPhvTest extends AbstractCommandHandlerTestCase
         $this->sut = new CommandHandler();
         $this->mockRepo('Application', \Dvsa\Olcs\Api\Domain\Repository\Application::class);
 
-        $this->mockedSmServices['TrafficAreaValidator'] = m::mock();
+        $this->mockedSmServices['TrafficAreaValidator'] = m::mock(TrafficAreaValidator::class);
 
         parent::setUp();
     }
@@ -53,7 +55,7 @@ final class CreateTaxiPhvTest extends AbstractCommandHandlerTestCase
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class)->makePartial();
         $mockApplication->setId(323);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')->with()->once()->andReturn(534);
 

@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Common\DateWithThresholdGe
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementGeneratorContext;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * MotExpiryDateGeneratorTest
@@ -25,7 +26,7 @@ final class MotExpiryDateGeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $isSelfservePageContainer, mixed $isNi, mixed $expectedEnableFileUploads): void
     {
         $irhpApplication = m::mock(IrhpApplication::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
         $licence->shouldReceive('isNi')
             ->withNoArgs()

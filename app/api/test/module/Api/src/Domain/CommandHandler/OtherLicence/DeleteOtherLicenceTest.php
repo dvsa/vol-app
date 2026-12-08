@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence as OtherLicenceEntity;
 use Dvsa\Olcs\Transfer\Command\OtherLicence\DeleteOtherLicence as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Update Other Licence Test
@@ -40,7 +41,7 @@ final class DeleteOtherLicenceTest extends AbstractCommandHandlerTestCase
 
         $otherLicence = m::mock(OtherLicenceEntity::class)->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Application::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()

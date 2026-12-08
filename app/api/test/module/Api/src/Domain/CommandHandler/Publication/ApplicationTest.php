@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Entity\Publication\Publication as PublicationEntity;
 use Dvsa\Olcs\Api\Entity\Publication\PublicationLink as PublicationLinkEntity;
 use Dvsa\Olcs\Api\Service\Publication\PublicationGenerator;
 use Dvsa\Olcs\Api\Domain\Command\Result as ResultCmd;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * ApplicationTest
@@ -102,10 +103,10 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
         $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $applicationMock->shouldReceive('getStatus')->withNoArgs()->twice()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()->twice()->andReturn($appStatus);
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
         $applicationMock->shouldReceive('isNew')->withNoArgs()->twice()->andReturn(true);
@@ -156,7 +157,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
         $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
         $applicationMock->expects('isNew')->withNoArgs()->andReturn(false);
@@ -207,7 +208,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
         $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
 
@@ -262,7 +263,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $applicationMock = m::mock(ApplicationEntity::class);
         $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
         $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
 

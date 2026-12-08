@@ -60,7 +60,7 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->expects('getId')->withNoArgs()
             ->andReturn($id);
 
-        $vehicle = m::mock();
+        $vehicle = m::mock(VehicleEntity::class);
         $licenceVehicle->shouldReceive('getVehicle')->withNoArgs()->twice()->andReturn($vehicle);
         $vehicle->shouldReceive('setVrm')
             ->with('ABC1234')
@@ -115,7 +115,7 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             ->expects('getId')->withNoArgs()
             ->andReturn($id);
 
-        $vehicle = m::mock();
+        $vehicle = m::mock(VehicleEntity::class);
         $licenceVehicle->shouldReceive('getVehicle')->withNoArgs()->twice()->andReturn($vehicle);
         $vehicle->shouldReceive('setVrm')
             ->with('ABC1234')

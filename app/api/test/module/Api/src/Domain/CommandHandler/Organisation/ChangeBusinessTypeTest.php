@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\OrganisationPerson;
 use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Command\Organisation\ChangeBusinessType as Cmd;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Change Business Type Test
@@ -60,7 +61,7 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $organisation = m::mock(Organisation::class);
-        $type = m::mock();
+        $type = m::mock(RefData::class);
         $organisation->expects('getType')->withNoArgs()->andReturn($type);
         $type->expects('getId')->withNoArgs()
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);
@@ -83,7 +84,7 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $organisation = m::mock(Organisation::class);
-        $type = m::mock();
+        $type = m::mock(RefData::class);
         $organisation->expects('getType')->withNoArgs()->andReturn($type);
         $type->expects('getId')->withNoArgs()
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);

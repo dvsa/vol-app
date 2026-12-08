@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
 use Dvsa\Olcs\Api\Service\Permits\Checkable\CreateTaskCommandGenerator;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 
 final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 {
@@ -47,7 +48,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')
             ->withNoArgs()

@@ -426,14 +426,14 @@ final class LicenceVehicleTest extends RepositoryTestCase
 
     public function testMarkDuplicateVehiclesForApplication(): void
     {
-        $vehicle = m::mock();
+        $vehicle = m::mock(Entity::class);
         $vehicleMock = m::mock();
         $vehicle->expects('getVehicle')->withNoArgs()->andReturn($vehicleMock);
         $vehicleMock->expects('getVrm')->withNoArgs()->andReturn('ABC123');
 
         $application = m::mock(ApplicationEntity::class);
         $application->expects('getLicenceVehicles')->withNoArgs()->andReturn([$vehicle]);
-        $licence = m::mock();
+        $licence = m::mock(LicenceEntity::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(7);
 
@@ -453,7 +453,7 @@ final class LicenceVehicleTest extends RepositoryTestCase
     {
         $application = m::mock(ApplicationEntity::class);
         $application->expects('getId')->withNoArgs()->andReturn(1);
-        $licence = m::mock();
+        $licence = m::mock(LicenceEntity::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(7);
 

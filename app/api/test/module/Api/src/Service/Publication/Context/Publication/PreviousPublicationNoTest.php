@@ -8,6 +8,8 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink;
 use Dvsa\Olcs\Api\Service\Publication\Context\Publication\PreviousPublicationNo;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Pi\Pi;
+use Dvsa\Olcs\Api\Entity\Publication\Publication;
 
 /**
  * Class PreviousPublicationNoTest
@@ -32,10 +34,10 @@ Test the previous hearing date filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $publication = m::mock(PublicationLink::class);
-        $piMock = m::mock();
+        $piMock = m::mock(Pi::class);
         $publication->expects('getPi')->withNoArgs()->andReturn($piMock);
         $piMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($pi);
-        $publicationMock = m::mock();
+        $publicationMock = m::mock(Publication::class);
         $publication->shouldReceive('getPublication')->withNoArgs()->twice()->andReturn($publicationMock);
         $publicationMock->shouldReceive('getPubType')->withNoArgs()->once()->andReturn($pubType);
         $publicationMock->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($currentPublicationNo);

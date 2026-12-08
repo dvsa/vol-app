@@ -16,6 +16,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Variation Test
@@ -60,7 +61,7 @@ final class VariationTest extends QueryHandlerTestCase
                 ->andReturn(new \Doctrine\Common\Collections\ArrayCollection())
             ->shouldReceive('getLicence')->withNoArgs()->times(3)
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(222)
                     ->once()

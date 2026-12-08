@@ -17,6 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use ReflectionClass;
+use Laminas\Mvc\Controller\Plugin\Redirect;
 
 final class SignatureVerificationControllerTest extends MockeryTestCase
 {
@@ -83,7 +84,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
 
     private function expectRedirectTo(string $url): void
     {
-        $redirect = m::mock();
+        $redirect = m::mock(Redirect::class);
         $redirect->shouldReceive('toUrl')->once()->with($url)->andReturn(new Response());
         $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
     }
@@ -211,7 +212,7 @@ final class SignatureVerificationControllerTest extends MockeryTestCase
 
         $this->store->shouldReceive('recordOutcome')->once()->with('', self::USER, self::SUCCESS)->andReturnNull();
 
-        $redirect = m::mock();
+        $redirect = m::mock(Redirect::class);
         $redirect->shouldReceive('toUrl')->once()->with(self::SUCCESS)->andReturn(new Response());
         $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
 

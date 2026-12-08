@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\BusRegSearchViewListDataService;
 use Dvsa\Olcs\Transfer\Query\BusRegSearchView\BusRegSearchViewContextList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class BusRegSearchViewListDataServiceTest
@@ -66,7 +67,7 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()

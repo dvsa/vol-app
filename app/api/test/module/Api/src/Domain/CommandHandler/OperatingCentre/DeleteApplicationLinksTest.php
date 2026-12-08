@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Entity\Application\ApplicationOperatingCentre;
 use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Delete Application Links Test
@@ -62,12 +63,12 @@ final class DeleteApplicationLinksTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $application = m::mock();
+        $application = m::mock(Application::class);
         $aoc1->expects('getApplication')->withNoArgs()->andReturn($application);
         $application->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(true);
 
-        $applicationMock = m::mock();
+        $applicationMock = m::mock(Application::class);
         $aoc2->expects('getApplication')->withNoArgs()->andReturn($applicationMock);
         $applicationMock->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(false);

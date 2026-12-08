@@ -216,7 +216,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
             ->andReturn($size);
         $range->expects('getCountrys')->withNoArgs()
             ->andReturn($persistentCollection);
-        $emissionsCategory = m::mock();
+        $emissionsCategory = m::mock(RefData::class);
         $range->expects('getEmissionsCategory')->withNoArgs()->andReturn($emissionsCategory);
         $emissionsCategory->expects('getId')->withNoArgs()
             ->andReturn($emissionsCategoryId);

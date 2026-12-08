@@ -23,6 +23,9 @@ use Laminas\Navigation\Page\Uri as PageUri;
 use Laminas\Navigation\Page\Mvc as PageMvc;
 use Dvsa\Olcs\Transfer\Query\Tm\TransportManager as TmQry;
 use Common\RefData;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Common\Service\Cqrs\Response;
+use Laminas\View\Helper\Placeholder\Container\AbstractContainer;
 
 final class TransportManagerTest extends MockeryTestCase
 {
@@ -141,7 +144,7 @@ final class TransportManagerTest extends MockeryTestCase
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
-            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
+            m::mock(AbstractContainer::class)->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
@@ -192,7 +195,7 @@ final class TransportManagerTest extends MockeryTestCase
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
-            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
+            m::mock(AbstractContainer::class)->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
@@ -288,7 +291,7 @@ final class TransportManagerTest extends MockeryTestCase
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('transportManager')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->once()->with('note')->andReturn(
-            m::mock()->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
+            m::mock(AbstractContainer::class)->shouldReceive('set')->once()->with($tm['latestNote']['comment'])->andReturnNull()->getMock()
         );
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
@@ -307,9 +310,9 @@ final class TransportManagerTest extends MockeryTestCase
 
     private function setupGetTransportManager(TransportManager $sut, bool $isInternalEdit, array $tmData): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService = m::mock();
-        $mockTmResponse = m::mock();
+        $mockTmResponse = m::mock(Response::class);
         $mockAuthService = m::mock(AuthorizationService::class);
 
         $mockAuthService

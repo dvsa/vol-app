@@ -12,6 +12,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Safety review service test
@@ -50,7 +52,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
         $workshop1 = m::mock()
             ->expects('getContactDetails')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(ContactDetails::class)
                     ->shouldReceive('getAddress')->withNoArgs()
                     ->andReturn(
                         m::mock()
@@ -76,7 +78,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
         $workshop2 = m::mock()
             ->expects('getContactDetails')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(ContactDetails::class)
                     ->shouldReceive('getAddress')->withNoArgs()
                     ->andReturn(
                         m::mock()
@@ -147,7 +149,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ->times(2)
             ->shouldReceive('getTachographIns')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(Licence::TACH_EXT)
                 ->once()
@@ -228,7 +230,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ->andReturn('Y')
             ->shouldReceive('getTachographIns')->withNoArgs()->twice()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(Licence::TACH_EXT)
                 ->once()

@@ -15,6 +15,8 @@ use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Dvsa\Olcs\Api\Service\Publication\Process\PiHearing\HearingText1;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Pi\Pi;
 
 /**
  * Class HearingText1Test
@@ -70,7 +72,7 @@ Test the hearing text1 filter')]
         $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
         $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
         $organisationMock->expects('getOrganisationPersons')->withNoArgs()->andReturn($organisationPersons);
-        $type = m::mock();
+        $type = m::mock(RefData::class);
         $organisationMock->expects('getType')->withNoArgs()->andReturn($type);
         $type->expects('getId')->withNoArgs()->andReturn($organisationType);
 
@@ -81,7 +83,7 @@ Test the hearing text1 filter')]
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
         $publicationLink->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licenceMock);
-        $piMock = m::mock();
+        $piMock = m::mock(Pi::class);
         $publicationLink->expects('getPi')->withNoArgs()->andReturn($piMock);
         $piMock->expects('getId')->withNoArgs()->andReturn($pi);
 

@@ -47,7 +47,7 @@ Test the bus reg text 2 filter')]
         $licenceMock = m::mock(LicenceEntity::class);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $licence = m::mock();
+        $licence = m::mock(LicenceEntity::class);
         $publicationLink->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisationMock);
 

@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Transfer\Query\Messaging\Documents;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Can Access Document Test
@@ -34,7 +35,7 @@ final class CanAccessCorrelatedDocumentsTest extends AbstractValidatorsTestCase
     public function testIsValidTrue(): void
     {
         $doc = m::mock(Entity\Doc\Document::class);
-        $createdBy = m::mock();
+        $createdBy = m::mock(User::class);
         $doc->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
         $createdBy->shouldReceive('getId')->withNoArgs()
             ->once()
@@ -66,7 +67,7 @@ final class CanAccessCorrelatedDocumentsTest extends AbstractValidatorsTestCase
     public function testIsValidFalse(): void
     {
         $doc = m::mock(Entity\Doc\Document::class);
-        $createdBy = m::mock();
+        $createdBy = m::mock(User::class);
         $doc->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
         $createdBy->shouldReceive('getId')->withNoArgs()
             ->once()

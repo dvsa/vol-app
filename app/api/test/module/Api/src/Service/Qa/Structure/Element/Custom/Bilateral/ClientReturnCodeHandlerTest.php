@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaContext;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Bilateral\ClientReturnCodeHandler;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * ClientReturnCodeHandlerTest
@@ -49,7 +50,7 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
 
         $countries = new ArrayCollection([$country1]);
 
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpApplication->expects('getCountrys')
             ->withNoArgs()
@@ -69,7 +70,7 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
 
         $countries = new ArrayCollection([$country1, $country2, $country3]);
 
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpApplication->expects('getCountrys')
             ->withNoArgs()

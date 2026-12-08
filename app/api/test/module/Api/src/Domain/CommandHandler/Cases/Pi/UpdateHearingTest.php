@@ -26,6 +26,9 @@ use Dvsa\Olcs\Api\Entity\Task\Task as TaskEntity;
 use Dvsa\Olcs\Api\Domain\Command\Task\CreateTask as CreateTaskCmd;
 use Dvsa\Olcs\Api\Domain\Command\Publication\PiHearing as PublishHearingCmd;
 use Dvsa\Olcs\Api\Domain\Command\System\GenerateSlaTargetDate as GenerateSlaTargetDateCmd;
+use Dvsa\Olcs\Api\Entity\User\Team;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Update Hearing Test
@@ -120,7 +123,7 @@ final class UpdateHearingTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class);
         $user->shouldReceive('getId')->withNoArgs()->once()->andReturn($userId);
-        $team = m::mock();
+        $team = m::mock(Team::class);
         $user->expects('getTeam')->withNoArgs()->andReturn($team);
         $team->shouldReceive('getId')->withNoArgs()->once()->andReturn($teamId);
 
@@ -134,10 +137,10 @@ final class UpdateHearingTest extends AbstractCommandHandlerTestCase
 
         $cases = m::mock(CasesEntity::class);
         $cases->expects('getId')->withNoArgs()->andReturn($case);
-        $transportManager = m::mock();
+        $transportManager = m::mock(TransportManager::class);
         $cases->shouldReceive('getTransportManager')->withNoArgs()->zeroOrMoreTimes()->andReturn($transportManager);
         $transportManager->shouldReceive('getId')->withNoArgs()->andReturn($extraTaskId);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $cases->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
         $licence->shouldReceive('getId')->withNoArgs()->andReturn($extraTaskId);
         $cases->expects('isTm')->withNoArgs()->andReturn($isTm);

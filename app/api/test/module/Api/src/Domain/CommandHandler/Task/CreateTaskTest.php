@@ -29,6 +29,8 @@ use Dvsa\Olcs\Api\Entity\User\Team;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Task\CreateTask::class)]
 final class CreateTaskTest extends AbstractCommandHandlerTestCase
@@ -462,7 +464,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockLicence
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                 ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                 ->once()
@@ -507,7 +509,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockLicence
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                     ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                     ->once()
@@ -549,7 +551,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockLicence
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                     ->shouldReceive('getType')->withNoArgs()
                     ->andReturn('foo')
                     ->once()
@@ -612,7 +614,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockLicence
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                 ->shouldReceive('getType')->withNoArgs()
                 ->andReturn($orgType)
                 ->once()
@@ -664,7 +666,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockLicence
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                 ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                 ->once()
@@ -725,7 +727,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockLicence
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                 ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_PARTNERSHIP)
                 ->once()
@@ -821,7 +823,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockLicence
             ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($operatorType)
                     ->once()
@@ -830,7 +832,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getTrafficAreaForTaskAllocation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(TrafficArea::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('B')
                     ->once()
@@ -843,7 +845,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             $this->mockLicence
                 ->shouldReceive('getOrganisation')->withNoArgs()
                 ->andReturn(
-                    m::mock()
+                    m::mock(Organisation::class)
                         ->shouldReceive('isMlh')->withNoArgs()
                         ->andReturn(false)
                         ->once()
@@ -882,7 +884,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getTrafficAreaForTaskAllocation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(TrafficArea::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('B')
                     ->once()
@@ -891,7 +893,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                     ->shouldReceive('isMlh')->withNoArgs()
                     ->andReturn(false)
                     ->once()

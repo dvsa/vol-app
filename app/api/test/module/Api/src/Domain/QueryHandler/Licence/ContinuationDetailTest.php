@@ -15,6 +15,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\QueryHandler\Licence\ContinuationDetail as QueryHandler;
 use Dvsa\Olcs\Transfer\Query\Licence\ContinuationDetail as Query;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * ContinuationDetailTest
@@ -39,7 +40,7 @@ final class ContinuationDetailTest extends QueryHandlerTestCase
 
         $mockLicence = m::mock(Licence::class)->makePartial();
         $mockLicence->shouldReceive('serialize')->with([])->once()->andReturn(['LICENCE']);
-        $psvDiscsNotCeased = m::mock();
+        $psvDiscsNotCeased = m::mock(ArrayCollection::class);
         $mockLicence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
         $psvDiscsNotCeased->shouldReceive('count')->with()->once()->andReturn(43);
         $mockLicence->shouldReceive('getId')->with()->twice()->andReturn(716);
@@ -71,7 +72,7 @@ final class ContinuationDetailTest extends QueryHandlerTestCase
 
         $mockLicence = m::mock(Licence::class)->makePartial();
         $mockLicence->shouldReceive('serialize')->with([])->once()->andReturn(['LICENCE']);
-        $psvDiscsNotCeased = m::mock();
+        $psvDiscsNotCeased = m::mock(ArrayCollection::class);
         $mockLicence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
         $psvDiscsNotCeased->shouldReceive('count')->with()->once()->andReturn(43);
         $mockLicence->shouldReceive('getId')->with()->twice()->andReturn(716);

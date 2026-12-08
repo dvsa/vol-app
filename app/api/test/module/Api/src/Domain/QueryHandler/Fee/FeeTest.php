@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Transfer\Query\Fee\Fee as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Fee Test
@@ -86,7 +87,7 @@ final class FeeTest extends QueryHandlerTestCase
             ->andReturn(true)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getExpiryDate')->withNoArgs()
                     ->andReturn('2017-01-01')
                     ->once()
@@ -245,11 +246,11 @@ final class FeeTest extends QueryHandlerTestCase
                 ->andReturn($completed)
                 ->shouldReceive('getStatus')->withNoArgs()->once()
                 ->andReturn($status);
-            $typeMock = m::mock();
+            $typeMock = m::mock(RefData::class);
             $transaction->expects('getType')->withNoArgs()->andReturn($typeMock);
             $typeMock->expects('getDescription')->withNoArgs()
                 ->andReturn($type);
-            $paymentMethod = m::mock();
+            $paymentMethod = m::mock(RefData::class);
             $transaction->shouldReceive('getPaymentMethod')->withNoArgs()->twice()->andReturn($paymentMethod);
             $paymentMethod->expects('getDescription')->withNoArgs()
                 ->andReturn($method);

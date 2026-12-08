@@ -405,7 +405,7 @@ class CreateTest extends AbstractCommandHandlerTestCase
     private function uploadedBy(int $userId, ?MessagingMessage $attachedTo): m\MockInterface
     {
         $document = m::mock(Document::class);
-        $createdBy = m::mock();
+        $createdBy = m::mock(User::class);
         $document->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
         $createdBy->allows('getId')->andReturn($userId);
         $document->allows('getMessagingMessage')->andReturn($attachedTo);

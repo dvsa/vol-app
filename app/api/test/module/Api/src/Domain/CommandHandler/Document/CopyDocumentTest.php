@@ -27,6 +27,10 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
 use Mockery as m;
 use Dvsa\Olcs\Api\Service\File\ContentStoreFileUploader;
 use Dvsa\Olcs\Transfer\Command\Document\Upload as UploadCmd;
+use Dvsa\Olcs\Api\Entity\Application\Application;
+use Dvsa\Olcs\DocumentShare\Data\Object\File;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * Copy document test
@@ -66,7 +70,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $mockEntity = m::mock()
+        $mockEntity = m::mock(Application::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -134,7 +138,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $mockEntity = m::mock()
+        $mockEntity = m::mock(Application::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -200,7 +204,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $mockEntity = m::mock()
+        $mockEntity = m::mock(Licence::class)
             ->shouldReceive('getId')->withNoArgs()
             ->andReturn(3)
             ->once()
@@ -322,7 +326,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $mockEntity = m::mock()
+        $mockEntity = m::mock(Cases::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -463,7 +467,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockEntity = m::mock(IrhpApplicationEntity::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $mockEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')
             ->withNoArgs()
@@ -711,7 +715,7 @@ final class CopyDocumentTest extends AbstractCommandHandlerTestCase
     protected function mockCopyDocumentsCommands(mixed $params, bool $emptyDownload = false): void
     {
         if (!$emptyDownload) {
-            $mockDownloadedFile = m::mock()
+            $mockDownloadedFile = m::mock(File::class)
                 ->shouldReceive('getResource')->withNoArgs()
                 ->andReturn('resource')
                 ->once()

@@ -12,6 +12,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OpenSearch\Client;
+use Dvsa\Olcs\Api\Entity\User\Team;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Db\Service\Search\Search::class)]
 final class SearchTest extends MockeryTestCase
@@ -210,7 +211,7 @@ final class SearchTest extends MockeryTestCase
             ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(false);
 
         $this->mockSPRepo->shouldReceive('fetchValue')->with(\Dvsa\Olcs\Api\Entity\System\SystemParameter::DATA_SEPARATION_TEAMS_EXEMPT)->once()->andReturn($excludedTeamIds);
-        $team = m::mock();
+        $team = m::mock(Team::class);
         $this->mockUser->shouldReceive('getTeam')->withNoArgs()->atLeast()->once()->andReturn($team);
         $team->shouldReceive('getId')->withNoArgs()->once()->andReturn($teamId);
         $trafficArea = m::mock();
@@ -257,7 +258,7 @@ final class SearchTest extends MockeryTestCase
             ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(false);
 
         $this->mockSPRepo->shouldReceive('fetchValue')->with(\Dvsa\Olcs\Api\Entity\System\SystemParameter::DATA_SEPARATION_TEAMS_EXEMPT)->once()->andReturn('1');
-        $team = m::mock();
+        $team = m::mock(Team::class);
         $this->mockUser->shouldReceive('getTeam')->withNoArgs()->twice()->andReturn($team);
         $team->shouldReceive('getId')->withNoArgs()->once()->andReturn(17);
         $trafficArea = m::mock();

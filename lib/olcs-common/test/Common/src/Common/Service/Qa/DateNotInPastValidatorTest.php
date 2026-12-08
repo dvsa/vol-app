@@ -14,6 +14,7 @@ use Common\Service\Qa\DateNotInPastValidator;
 use Common\Service\Qa\DateTimeFactory;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use DateTime;
 
 /**
  * Date Not In Past validator Test
@@ -30,7 +31,7 @@ final class DateNotInPastValidatorTest extends MockeryTestCase
         $options = [];
 
         $dateTimeFactory = m::mock(DateTimeFactory::class);
-        $create = m::mock();
+        $create = m::mock(DateTime::class);
         $dateTimeFactory->expects('create')->withNoArgs()->andReturn($create);
         $create->expects('format')
             ->with('Y-m-d')

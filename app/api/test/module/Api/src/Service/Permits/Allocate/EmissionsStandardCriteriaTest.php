@@ -21,7 +21,7 @@ final class EmissionsStandardCriteriaTest extends MockeryTestCase
     public function testMatches(mixed $rangeEmissionsCategoryId, mixed $criteriaEmissionsCategoryId, mixed $expected): void
     {
         $irhpPermitRange = m::mock(IrhpPermitRange::class);
-        $emissionsCategory = m::mock();
+        $emissionsCategory = m::mock(RefData::class);
         $irhpPermitRange->expects('getEmissionsCategory')->withNoArgs()->andReturn($emissionsCategory);
         $emissionsCategory->expects('getId')
             ->withNoArgs()

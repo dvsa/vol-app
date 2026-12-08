@@ -17,6 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\View\Helper\Url;
 use Laminas\View\Model\ViewModel;
+use Common\Service\Cqrs\Response;
 
 final class CasesFurnitureTest extends MockeryTestCase
 {
@@ -35,7 +36,7 @@ final class CasesFurnitureTest extends MockeryTestCase
     {
         $mockQuerySender  = m::mock(QuerySender::class);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($data);
 
@@ -185,7 +186,7 @@ final class CasesFurnitureTest extends MockeryTestCase
 
         $mockQuerySender  = m::mock(QuerySender::class);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
 
         $mockQuerySender->shouldReceive('send')->once()->andReturn($mockResult);

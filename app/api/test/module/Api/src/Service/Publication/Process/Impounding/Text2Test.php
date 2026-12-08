@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Dvsa\Olcs\Api\Service\Publication\Process\Impounding\Text2;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Cases\Impounding;
 
 /**
  * Class Text2Test
@@ -37,7 +38,7 @@ Test the hearing text1 filter')]
         $legislationTypes = new ArrayCollection([$legislation1, $legislation2]);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $impounding = m::mock();
+        $impounding = m::mock(Impounding::class);
         $publicationLink->shouldReceive('getImpounding')->withNoArgs()->twice()->andReturn($impounding);
         $impounding->expects('getVrm')->withNoArgs()->andReturn($vrm);
         $impounding->expects('getImpoundingLegislationTypes')->withNoArgs()->andReturn($legislationTypes);

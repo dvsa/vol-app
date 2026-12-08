@@ -15,6 +15,10 @@ use Dvsa\Olcs\Api\Service\FeesHelperService;
 use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Domain\Repository\ReadonlyRepositoryInterface;
+use Dvsa\Olcs\Api\Entity\Bus\BusReg;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuth;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\FeesHelperService::class)]
 final class FeesHelperServiceTest extends MockeryTestCase
@@ -37,7 +41,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
     public function setUp(): void
     {
         // Mock the repos
-        $this->applicationRepo = m::mock();
+        $this->applicationRepo = m::mock(ReadonlyRepositoryInterface::class);
         $this->irhpApplicationRepo = m::mock(IrhpApplicationRepo::class);
         $feeRepo = m::mock();
         $feeTypeRepo = m::mock();
@@ -324,11 +328,11 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
     public function testGetIdsFromFee(): void
     {
-        $application  = m::mock()->expects('getId')->withNoArgs()->andReturn(2)->getMock();
-        $licence      = m::mock()->expects('getId')->withNoArgs()->andReturn(3)->getMock();
-        $busReg       = m::mock()->expects('getId')->withNoArgs()->andReturn(4)->getMock();
-        $irfoGvPermit = m::mock()->expects('getId')->withNoArgs()->andReturn(5)->getMock();
-        $irfoPsvAuth  = m::mock()->expects('getId')->withNoArgs()->andReturn(6)->getMock();
+        $application  = m::mock(ApplicationEntity::class)->expects('getId')->withNoArgs()->andReturn(2)->getMock();
+        $licence      = m::mock(LicenceEntity::class)->expects('getId')->withNoArgs()->andReturn(3)->getMock();
+        $busReg       = m::mock(BusReg::class)->expects('getId')->withNoArgs()->andReturn(4)->getMock();
+        $irfoGvPermit = m::mock(IrfoGvPermit::class)->expects('getId')->withNoArgs()->andReturn(5)->getMock();
+        $irfoPsvAuth  = m::mock(IrfoPsvAuth::class)->expects('getId')->withNoArgs()->andReturn(6)->getMock();
 
         $fee = m::mock(FeeEntity::class)
             ->shouldReceive('getApplication')->withNoArgs()->twice()
@@ -359,13 +363,13 @@ final class FeesHelperServiceTest extends MockeryTestCase
     {
         $sut = m::mock(FeesHelperService::class)->makePartial();
 
-        $mockFee1 = m::mock()
+        $mockFee1 = m::mock(FeeEntity::class)
             ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->andReturn(123.00)
             ->once()
             ->getMock();
 
-        $mockFee2 = m::mock()
+        $mockFee2 = m::mock(FeeEntity::class)
             ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->andReturn(0.45)
             ->once()
