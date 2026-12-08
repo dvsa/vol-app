@@ -307,7 +307,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         $command = TransXChangeConsumerCmd::create([]);
 
         // Exception will be caught, logged, and visibility reset, then rethrown.
-        $this->expectException(Exception::class);
+        $this->expectException(RuntimeException::class);
 
         $this->sut->handleCommand($command);
     }
