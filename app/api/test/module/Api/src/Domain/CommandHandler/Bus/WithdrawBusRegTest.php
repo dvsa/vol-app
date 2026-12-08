@@ -76,7 +76,7 @@ final class WithdrawBusRegTest extends AbstractCommandHandlerTestCase
                ->andReturnSelf();
         $busReg->shouldReceive('getId')->once()->withNoArgs()->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->once()->withNoArgs()->andReturn($isEbsr);
-        $ebsrSubmissions = m::mock();
+        $ebsrSubmissions = m::mock(ArrayCollection::class);
         $busReg->shouldReceive('getEbsrSubmissions')->withNoArgs()->zeroOrMoreTimes()->andReturn($ebsrSubmissions);
         $first = m::mock();
         $ebsrSubmissions->shouldReceive('first')->withNoArgs()->zeroOrMoreTimes()->andReturn($first);

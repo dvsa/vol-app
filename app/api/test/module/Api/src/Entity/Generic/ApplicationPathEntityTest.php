@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath as Entity;
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep;
 use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
 
 /**
  * ApplicationPath Entity Unit Tests
@@ -70,7 +71,7 @@ final class ApplicationPathEntityTest extends EntityTester
         $applicationSteps = [];
         foreach ([38, 40, 42] as $stepQuestionId) {
             $applicationStep = m::mock(ApplicationStep::class);
-            $question = m::mock();
+            $question = m::mock(Question::class);
             $applicationStep->shouldReceive('getQuestion')->withNoArgs()->zeroOrMoreTimes()->andReturn($question);
             $question->shouldReceive('getId')
                 ->withNoArgs()

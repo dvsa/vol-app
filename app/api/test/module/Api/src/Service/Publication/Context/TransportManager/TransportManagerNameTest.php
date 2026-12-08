@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Publication\Context\TransportManager\TransportManagerName;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 
 /**
  * Class TransportManagerNameTest
@@ -40,7 +41,7 @@ Test the transport manager name filter')]
         $mockPerson->shouldReceive('getFamilyName')->withNoArgs()->once()->andReturn($familyName);
 
         $publication = m::mock(PublicationLink::class);
-        $transportManager = m::mock();
+        $transportManager = m::mock(TransportManager::class);
         $publication->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
         $homeCd = m::mock();
         $transportManager->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
@@ -69,7 +70,7 @@ Test the transport manager name filter')]
         $mockPerson->shouldReceive('getFamilyName')->withNoArgs()->once()->andReturn($familyName);
 
         $publication = m::mock(PublicationLink::class);
-        $transportManager = m::mock();
+        $transportManager = m::mock(TransportManager::class);
         $publication->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
         $homeCd = m::mock();
         $transportManager->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);

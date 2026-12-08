@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Transfer\Query\InspectionRequest\OperatingCentres as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Operating Centres Test
@@ -43,7 +44,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->andReturn('SERIALIZED')
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('getOcForInspectionRequest')->withNoArgs()
             ->once()
             ->andReturn([$mockOperCentreEntity, $mockOperCentreEntity, $mockOperCentreEntity])

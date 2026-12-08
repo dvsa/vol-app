@@ -10,6 +10,7 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\Surrender\Section\DeclarationReviewServ
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class DeclarationReviewServiceTest extends MockeryTestCase
 {
@@ -38,7 +39,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     {
         $mockEntity = m::mock(Surrender::class);
 
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $mockEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getLicNo')->withNoArgs()->andReturn(7)->once();
 

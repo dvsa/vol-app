@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Licence as LicenceRepo;
 use Dvsa\Olcs\Api\Domain\Repository\LicenceVehicle as LicenceVehicleRepo;
 use Dvsa\Olcs\Transfer\Query\Licence\GoodsVehicles as Qry;
 use LmcRbacMvc\Service\AuthorizationService;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * GoodsVehicles Test
@@ -76,7 +77,7 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
             ->shouldReceive('getRemainingSpaces')->withNoArgs()->once()
             ->andReturn(3);
 
-        $otherActiveLicences = m::mock();
+        $otherActiveLicences = m::mock(Collection::class);
         $licence->expects('getOtherActiveLicences')->withNoArgs()->andReturn($otherActiveLicences);
         $otherActiveLicences->expects('count')->withNoArgs()
             ->andReturn(5);

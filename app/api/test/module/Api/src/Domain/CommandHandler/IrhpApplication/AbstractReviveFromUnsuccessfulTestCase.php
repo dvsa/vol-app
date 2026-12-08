@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpCandidatePermit;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHandlerTestCase
 {
@@ -96,7 +97,7 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
         $this->application->expects('canBeRevivedFromUnsuccessful')
             ->withNoArgs()
             ->andReturnTrue();
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->application
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()

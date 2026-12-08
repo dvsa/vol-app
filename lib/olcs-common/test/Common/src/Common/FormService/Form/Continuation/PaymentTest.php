@@ -11,6 +11,7 @@ use Common\FormService\Form\Continuation\Payment;
 use Common\Form\Model\Form\Continuation\Payment as PaymentForm;
 use Common\Service\Helper\FormHelperService;
 use Common\FormService\FormServiceManager;
+use Laminas\Form\ElementInterface;
 
 /**
  * Licence payment form service test
@@ -48,7 +49,7 @@ final class PaymentTest extends MockeryTestCase
                     ->shouldReceive('get')
                     ->with('cancel')
                     ->andReturn(
-                        m::mock()
+                        m::mock(ElementInterface::class)
                         ->shouldReceive('setLabel')
                         ->with('back-to-fees')
                         ->once()

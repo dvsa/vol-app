@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\ContactDetails;
 use Dvsa\Olcs\Transfer\Query\ContactDetail\ContactDetailsList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Data\ContactDetails::class)]
 final class ContactDetailsTest extends AbstractListDataServiceTestCase
@@ -47,7 +48,7 @@ final class ContactDetailsTest extends AbstractListDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
             ->shouldReceive('getResult')->withNoArgs()->andReturn($results)->once()
             ->getMock();
@@ -88,7 +89,7 @@ final class ContactDetailsTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

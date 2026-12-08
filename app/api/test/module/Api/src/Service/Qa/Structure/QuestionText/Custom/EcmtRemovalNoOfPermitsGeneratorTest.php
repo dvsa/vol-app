@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableTextParameter;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
 
 /**
  * EcmtRemovalNoOfPermitsGeneratorTest
@@ -34,7 +35,7 @@ final class EcmtRemovalNoOfPermitsGeneratorTest extends MockeryTestCase
             ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
-        $guidance = m::mock();
+        $guidance = m::mock(FilteredTranslateableText::class);
         $questionText->expects('getGuidance')->withNoArgs()->andReturn($guidance);
         $translateableText = m::mock();
         $guidance->expects('getTranslateableText')->withNoArgs()->andReturn($translateableText);

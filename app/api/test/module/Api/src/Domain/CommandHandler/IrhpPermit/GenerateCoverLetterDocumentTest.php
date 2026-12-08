@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\System\Category as CategoryEntity;
 use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * GenerateCoverLetterDocumentTest
@@ -60,7 +61,7 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
             ->andReturn($irhpPermitTypeId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
@@ -173,7 +174,7 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
             ->andReturn($irhpPermitTypeId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);

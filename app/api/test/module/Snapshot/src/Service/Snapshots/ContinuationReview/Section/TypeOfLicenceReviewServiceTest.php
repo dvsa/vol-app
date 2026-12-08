@@ -11,6 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Type of licence review service test
@@ -49,7 +50,7 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('foo')
                     ->once()
@@ -91,7 +92,7 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('foo')
                     ->once()

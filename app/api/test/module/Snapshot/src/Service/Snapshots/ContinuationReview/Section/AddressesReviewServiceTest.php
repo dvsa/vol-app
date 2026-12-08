@@ -91,7 +91,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL)
                 ->once()
@@ -164,7 +164,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL)
                     ->once()
@@ -225,7 +225,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->once()
             ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(Licence::LICENCE_TYPE_SPECIAL_RESTRICTED)
                     ->once()

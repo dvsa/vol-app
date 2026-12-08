@@ -41,7 +41,7 @@ final class OperatorLicenceReviewServiceTest extends MockeryTestCase
     ): void {
         $mockEntity = m::mock(Surrender::class);
 
-        $licenceDocumentStatus = m::mock();
+        $licenceDocumentStatus = m::mock(RefData::class);
         $mockEntity
             ->shouldReceive('getLicenceDocumentStatus')
             ->withNoArgs()

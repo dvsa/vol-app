@@ -23,6 +23,7 @@ use Olcs\FormService\Form\Lva\People\SoleTrader\ApplicationSoleTrader as Sut;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\Element;
 
 final class ApplicationSoleTraderTest extends MockeryTestCase
 {
@@ -102,7 +103,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
             )
             ->getMock();
 
-        $form = m::mock();
+        $form = m::mock(Form::class);
 
         $form->shouldReceive('get')->with('form-actions')->times(5)->andReturn($formActions);
 
@@ -144,7 +145,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         $formActions->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('save')
             ->andReturn(
-                m::mock()
+                m::mock(Element::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()

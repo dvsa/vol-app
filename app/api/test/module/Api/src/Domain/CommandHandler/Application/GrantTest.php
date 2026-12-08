@@ -25,6 +25,7 @@ use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Command\Application\Grant as Cmd;
 use PHPUnit\Framework\MockObject\MockObject;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 /**
  * Grant Test
@@ -112,7 +113,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(true);
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
         $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
@@ -120,7 +121,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->with(false)
             ->once()
             ->andReturnNull();
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(222);
 
@@ -180,11 +181,11 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(false);
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
         $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(222);
 
@@ -242,11 +243,11 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(false);
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
         $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(222);
 
@@ -315,7 +316,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(true);
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
         $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
@@ -332,7 +333,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull()
             ->getMock();
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(222);
 

@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Application\UpdateVehicles;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Transfer\Command\Application\UpdateVehicles as Cmd;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Update Vehicles Test
@@ -60,7 +61,7 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $activeVehicles = m::mock();
+        $activeVehicles = m::mock(ArrayCollection::class);
         $application->expects('getActiveVehicles')->withNoArgs()->andReturn($activeVehicles);
         $activeVehicles->expects('count')->withNoArgs()
             ->andReturn(0);
@@ -85,7 +86,7 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $activeVehicles = m::mock();
+        $activeVehicles = m::mock(ArrayCollection::class);
         $application->expects('getActiveVehicles')->withNoArgs()->andReturn($activeVehicles);
         $activeVehicles->expects('count')->withNoArgs()
             ->andReturn(1);

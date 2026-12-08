@@ -16,6 +16,8 @@ use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\BilateralIpaAnswersSummaryRowsA
 use Laminas\View\Renderer\RendererInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * BilateralIpaAnswersSummaryRowsAdderTest
@@ -41,7 +43,7 @@ final class BilateralIpaAnswersSummaryRowsAdderTest extends MockeryTestCase
         $irhpPermitStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($periodNameKey);
-        $country = m::mock();
+        $country = m::mock(Country::class);
         $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
         $country->expects('getId')
             ->withNoArgs()
@@ -51,7 +53,7 @@ final class BilateralIpaAnswersSummaryRowsAdderTest extends MockeryTestCase
             ->andReturn($answerSummaryLabelKey);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()

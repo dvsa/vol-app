@@ -76,7 +76,7 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn(123)
             ->shouldReceive('getCommunityLics')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
+                m::mock(ArrayCollection::class)
                     ->shouldReceive('count')->withNoArgs()
                     ->once()
                     ->andReturn(3)
@@ -175,7 +175,7 @@ final class WithdrawApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn(123)
             ->shouldReceive('getCommunityLics')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
+                m::mock(ArrayCollection::class)
                     ->shouldReceive('count')->withNoArgs()
                     ->once()
                     ->andReturn(3)

@@ -680,7 +680,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $activeVehicle = m::mock()
+        $activeVehicle = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -849,7 +849,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $licenceVehicle = m::mock()
+        $licenceVehicle = m::mock(LicenceVehicle::class)
             ->shouldReceive('getApplication')->withNoArgs()->andReturn($this->mockApp)->once()
             ->shouldReceive('getVehicle')->withNoArgs()->andReturn($this->mockVehicle)->once()
             ->getMock();
@@ -894,7 +894,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         $activeVehicles = new ArrayCollection();
 
-        $licenceVehicle = m::mock()
+        $licenceVehicle = m::mock(LicenceVehicle::class)
             ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()

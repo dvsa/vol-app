@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Entity\Application\ApplicationOperatingCentre as ApplicationOp
 use Dvsa\Olcs\Api\Entity\Cases\Complaint;
 use Dvsa\Olcs\Transfer\Query\Application\OperatingCentres as Qry;
 use Mockery as m;
+use Dvsa\Olcs\Api\Domain\Repository\LicenceOperatingCentre;
 
 final class ApplicationOperatingCentreTest extends RepositoryTestCase
 {
@@ -187,7 +188,7 @@ final class ApplicationOperatingCentreTest extends RepositoryTestCase
      */
     private function repositoryServiceManagerReturningLocRepo(): RepositoryServiceManager
     {
-        $locRepo = m::mock();
+        $locRepo = m::mock(LicenceOperatingCentre::class);
         $locRepo->expects('maybeRemoveAdrColumn')->with(['foo' => 'bar'])->andReturn(['foo' => 'bar']);
 
         $serviceManager = m::mock(RepositoryServiceManager::class);

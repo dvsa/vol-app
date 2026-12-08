@@ -21,6 +21,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementGeneratorContext;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * RestrictedCountriesGeneratorTest
@@ -55,7 +56,7 @@ final class RestrictedCountriesGeneratorTest extends MockeryTestCase
         $irhpApplication->expects('hasCountryId')
             ->with('RU')
             ->andReturn(false);
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()

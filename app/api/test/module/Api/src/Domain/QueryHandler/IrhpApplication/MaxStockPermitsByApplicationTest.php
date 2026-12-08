@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\MaxStockPermits as MaxStockPermitsQ
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\MaxStockPermitsByApplication as MaxStockPermitsByApplicationQry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
 {
@@ -52,7 +53,7 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
             ->andReturn($queryHandler);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);

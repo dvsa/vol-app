@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Domain\Repository\DiscSequence as DiscSequenceRepo;
 use Dvsa\Olcs\Transfer\Query\DiscSequence\DiscPrefixes as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\DiscSequence;
 
 /**
  * Disc Prefixes Test
@@ -55,7 +56,7 @@ final class DiscPrefixesTest extends QueryHandlerTestCase
             ['niFlag' => $niFlag, 'operatorType' => $operatorType, 'licenceType' => $licenceType]
         );
 
-        $mockDiscSequence = m::mock()
+        $mockDiscSequence = m::mock(DiscSequence::class)
             ->shouldReceive('getDiscPrefix')
             ->with($licenceType)
             ->andReturn('AB')

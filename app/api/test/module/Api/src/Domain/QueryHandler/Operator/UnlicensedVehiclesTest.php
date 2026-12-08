@@ -21,6 +21,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData as RefData;
 use Dvsa\Olcs\Transfer\Query\Operator\UnlicensedVehicles as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Unlicensed Operator Vehicles Test
@@ -54,7 +55,7 @@ final class UnlicensedVehiclesTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($organisation);
 
-        $licences = m::mock();
+        $licences = m::mock(ArrayCollection::class);
         $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
         $licences->shouldReceive('first')->withNoArgs()
             ->once()

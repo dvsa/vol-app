@@ -23,6 +23,8 @@ use Dvsa\Olcs\Api\Entity\Doc\Document as DocumentEntity;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Laminas\Mail\Transport\Sendmail;
 use Dvsa\Olcs\Email\Exception\EmailNotSentException;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 final class LastTmLetterTest extends AbstractCommandHandlerTestCase
 {
@@ -406,7 +408,7 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
             $this->mockLicence($licence, $dataProvider);
 
             if (!empty($dataProvider['activeVariationHasUpdatedTm'])) {
-                $variation = m::mock();
+                $variation = m::mock(Application::class);
                 $variation->shouldReceive('hasUpdatedTransportManagers')->withNoArgs()
                     ->once()
                     ->andReturn(true);
@@ -555,7 +557,7 @@ final class LastTmLetterTest extends AbstractCommandHandlerTestCase
         $licence->shouldReceive('getLicNo')->withNoArgs()->andReturn($dataProvider['licence']['licNo']);
         $licence->shouldReceive('isNi')->withNoArgs()->andReturn($dataProvider['licence']['isNi']);
         $licence->shouldReceive('isPsv')->withNoArgs()->andReturn($dataProvider['licence']['isPsv']);
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $licence->shouldReceive('getOrganisation')->withNoArgs()->zeroOrMoreTimes()->andReturn($organisation);
         $organisation->shouldReceive('getAllowEmail')->withNoArgs()
             ->andReturn($dataProvider['licence']['organisation']['allowEmail']);

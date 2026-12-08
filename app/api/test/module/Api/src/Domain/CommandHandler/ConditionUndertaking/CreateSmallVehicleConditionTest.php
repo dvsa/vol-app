@@ -14,6 +14,8 @@ use Dvsa\Olcs\Transfer\Command\ConditionUndertaking\Create as CreateConditionUnd
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Create small vehicle condition
@@ -40,7 +42,7 @@ final class CreateSmallVehicleConditionTest extends AbstractCommandHandlerTestCa
         $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getPsvWhichVehicleSizes')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(ApplicationEntity::PSV_VEHICLE_SIZE_SMALL)
                     ->once()
@@ -49,7 +51,7 @@ final class CreateSmallVehicleConditionTest extends AbstractCommandHandlerTestCa
             ->once()
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
@@ -93,7 +95,7 @@ final class CreateSmallVehicleConditionTest extends AbstractCommandHandlerTestCa
         $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getPsvWhichVehicleSizes')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(ApplicationEntity::PSV_VEHICLE_SIZE_MEDIUM_LARGE)
                     ->once()
@@ -120,7 +122,7 @@ final class CreateSmallVehicleConditionTest extends AbstractCommandHandlerTestCa
         $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getPsvWhichVehicleSizes')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(ApplicationEntity::PSV_VEHICLE_SIZE_SMALL)
                     ->once()
@@ -129,7 +131,7 @@ final class CreateSmallVehicleConditionTest extends AbstractCommandHandlerTestCa
             ->once()
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()

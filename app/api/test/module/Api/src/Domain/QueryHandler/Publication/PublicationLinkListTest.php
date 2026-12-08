@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Domain\Repository\PublicationLink as PublicationLinkRepo;
 use Dvsa\Olcs\Transfer\Query\Publication\PublicationLinkList as Qry;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * PublicationLinkByLicence Test
@@ -64,7 +65,7 @@ final class PublicationLinkListTest extends QueryHandlerTestCase
         $mockResult->shouldReceive('serialize')
             ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn('foo');
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(Application::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()

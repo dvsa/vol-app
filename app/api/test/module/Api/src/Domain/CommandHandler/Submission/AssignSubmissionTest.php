@@ -148,7 +148,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $case = m::mock();
+        $case = m::mock(CasesEntity::class);
         $submission->shouldReceive('getCase')->withNoArgs()->times(5)->andReturn($case);
         $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
         $licence = m::mock();
@@ -269,7 +269,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $case = m::mock();
+        $case = m::mock(CasesEntity::class);
         $submission->shouldReceive('getCase')->withNoArgs()->times(5)->andReturn($case);
         $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
         $licence = m::mock();
@@ -563,7 +563,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $case = m::mock();
+        $case = m::mock(CasesEntity::class);
         $submission->shouldReceive('getCase')->withNoArgs()->times(4)->andReturn($case);
         $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
         $transportManager = m::mock();
@@ -687,7 +687,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $case = m::mock();
+        $case = m::mock(CasesEntity::class);
         $submission->shouldReceive('getCase')->withNoArgs()->times(4)->andReturn($case);
         $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
         $transportManager = m::mock();
@@ -806,7 +806,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $case = m::mock();
+        $case = m::mock(CasesEntity::class);
         $submission->shouldReceive('getCase')->withNoArgs()->times(5)->andReturn($case);
         $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
         $licence = m::mock();

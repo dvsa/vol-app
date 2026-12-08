@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\FeeType;
 use Dvsa\Olcs\Transfer\Query\FeeType\GetDistinctList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class Fee Type Test
@@ -65,7 +66,7 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -88,7 +89,7 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

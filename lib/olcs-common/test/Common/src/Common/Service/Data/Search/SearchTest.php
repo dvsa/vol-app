@@ -18,6 +18,7 @@ use Laminas\Stdlib\ArrayObject;
 use Laminas\View\HelperPluginManager as ViewHelperManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Common\Data\Object\Search\SearchAbstract;
 
 /**
  * Class SearchTest
@@ -137,7 +138,7 @@ final class SearchTest extends MockeryTestCase
                 }
             );
 
-        $mockIndex = m::mock();
+        $mockIndex = m::mock(SearchAbstract::class);
         $mockIndex->shouldReceive('getFilters')->withNoArgs()->times(5)->andReturn([]);
         $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->times(3)->andReturn([]);
         $mockIndex->expects('getSearchIndices')->withNoArgs()->andReturn($index);
@@ -176,7 +177,7 @@ final class SearchTest extends MockeryTestCase
                 }
             );
 
-        $mockIndex = m::mock();
+        $mockIndex = m::mock(SearchAbstract::class);
         $mockIndex->shouldReceive('getFilters')->withNoArgs()->times(5)->andReturn([]);
         $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->times(3)->andReturn([]);
         $mockIndex->expects('getSearchIndices')->withNoArgs()->andReturn($index);

@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Repository\IrhpPermitApplication as IrhpPermitApplicati
 use Dvsa\Olcs\Api\Domain\Repository\IrhpPermit as IrhpPermitRepo;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
 {
@@ -51,7 +52,7 @@ final class AllocateCandidatePermitsTest extends AbstractCommandHandlerTestCase
         $irhpPermitType->expects('isEcmtShortTerm')->withNoArgs()->andReturn($isShortTerm);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpApplication->expects('getIrhpPermitType')
             ->withNoArgs()

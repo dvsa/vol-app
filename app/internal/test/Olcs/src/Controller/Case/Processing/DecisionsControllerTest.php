@@ -11,6 +11,7 @@ namespace OlcsTest\Controller\Cases\Processing;
 use Olcs\Controller\Cases\Processing\DecisionsController as Sut;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Common\Service\Cqrs\Response;
 
 /**
  * Case decisions controller tests
@@ -49,7 +50,7 @@ final class DecisionsControllerTest extends MockeryTestCase
             ->andReturn('redirectResponse')
             ->getMock();
 
-        $response = m::mock()
+        $response = m::mock(Response::class)
             ->expects('isOk')->withNoArgs()
             ->andReturn(true)
             ->shouldReceive('getResult')->withNoArgs()->once()

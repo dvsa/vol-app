@@ -9,6 +9,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Olcs\Service\Marker\MarkerPluginManager;
 use Olcs\Service\Marker\MarkerService;
+use Olcs\Service\Marker\MarkerInterface;
 
 final class MarkerServiceTest extends TestCase
 {
@@ -43,8 +44,8 @@ final class MarkerServiceTest extends TestCase
         $mockMarkerPlugin = m::mock(MarkerPluginManager::class);
         $this->sut->setMarkerPluginManager($mockMarkerPlugin);
 
-        $mockMarker1 = m::mock();
-        $mockMarker2 = m::mock();
+        $mockMarker1 = m::mock(MarkerInterface::class);
+        $mockMarker2 = m::mock(MarkerInterface::class);
 
         $mockMarkerPlugin->shouldReceive('getMarkers')->with()->once()->andReturn(['mockMarker1', 'mockMarker2']);
 

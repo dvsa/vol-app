@@ -73,7 +73,7 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn(123)
             ->shouldReceive('getCommunityLics')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
+                m::mock(ArrayCollection::class)
                     ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn([1, 2, 3])
@@ -167,7 +167,7 @@ final class RefuseApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn(123)
             ->shouldReceive('getCommunityLics')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
+                m::mock(ArrayCollection::class)
                     ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn([1, 2, 3])

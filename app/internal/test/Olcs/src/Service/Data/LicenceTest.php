@@ -9,6 +9,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Olcs\Service\Data\Licence;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\Licence\GetList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Licence data service test
@@ -62,7 +63,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -87,7 +88,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
@@ -110,7 +111,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -131,7 +132,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()

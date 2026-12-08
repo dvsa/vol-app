@@ -13,6 +13,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * PeopleTest
@@ -100,7 +101,7 @@ final class PeopleTest extends QueryHandlerTestCase
             ]
         )->once()->andReturn(['SERIALIZED']);
         $mockOrganisation->expects('isUnlicensed')->withNoArgs()->andReturn(true);
-        $licences = m::mock();
+        $licences = m::mock(ArrayCollection::class);
         $mockOrganisation->expects('getLicences')->withNoArgs()->andReturn($licences);
         $licences->expects('first')->withNoArgs()
             ->andReturn($licence);

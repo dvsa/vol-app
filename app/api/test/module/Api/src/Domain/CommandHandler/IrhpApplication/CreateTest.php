@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\Create as CreateCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Create Irhp Application test
@@ -211,7 +212,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $permitType = m::mock(IrhpPermitType::class);
-        $name = m::mock();
+        $name = m::mock(RefData::class);
         $permitType->expects('getName')->withNoArgs()->andReturn($name);
         $name->shouldReceive('getDescription')->once()->withNoArgs()->andReturn($permitDescription);
 

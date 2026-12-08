@@ -14,6 +14,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\DigitalSignature;
 
 /**
  * DeclarationReviewServiceTest
@@ -319,7 +320,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     public function testGetConfigFromDataDigitalSignature(): void
     {
         $this->continuationDetail->setSignatureType(new RefData(RefData::SIG_DIGITAL_SIGNATURE));
-        $mockDigitalSignature = m::mock();
+        $mockDigitalSignature = m::mock(DigitalSignature::class);
         $mockDigitalSignature->shouldReceive('getSignatureName')->with()->once()->andReturn('NAME');
         $mockDigitalSignature->shouldReceive('getDateOfBirth')->with()->once()->andReturn('2017-08-01');
         $mockDigitalSignature->shouldReceive('getCreatedOn')->with()->once()->andReturn('1900-01-01');

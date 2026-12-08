@@ -24,6 +24,13 @@ use Dvsa\Olcs\Api\Entity\Task\Task;
 use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Entity\Fee\Transaction;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\User\Team;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Application\Application;
+use Dvsa\Olcs\Api\Entity\Bus\BusReg;
+use Dvsa\Olcs\Api\Entity\Fee\FeeType;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuth;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit;
 
 /**
  * Resolve Payment Test
@@ -93,7 +100,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->andReturn(1)
             ->shouldReceive('getTeam')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Team::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(2)
                     ->getMock()
@@ -221,7 +228,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             'paymentMethod' => FeeEntity::METHOD_CARD_ONLINE,
         ];
 
-        $feeTransaction1 = m::mock()
+        $feeTransaction1 = m::mock(FeePaymentEntity::class)
             ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -242,7 +249,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $feeTransaction2 = m::mock()
+        $feeTransaction2 = m::mock(FeePaymentEntity::class)
             ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -362,7 +369,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             'paymentMethod' => FeeEntity::METHOD_CARD_ONLINE,
         ];
 
-        $feeTransaction1 = m::mock()
+        $feeTransaction1 = m::mock(FeePaymentEntity::class)
             ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -383,7 +390,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $feeTransaction2 = m::mock()
+        $feeTransaction2 = m::mock(FeePaymentEntity::class)
             ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -417,7 +424,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(10)
                 ->once()
@@ -426,7 +433,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Application::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(20)
                     ->once()
@@ -435,7 +442,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getBusReg')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(BusReg::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(30)
                     ->once()
@@ -444,7 +451,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('getFeeType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(FeeType::class)
                 ->shouldReceive('getFeeType')->withNoArgs()
                 ->andReturn(
                     m::mock()
@@ -462,7 +469,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         if ($type === 'PSV') {
             $fee->shouldReceive('getIrfoPsvAuth')->withNoArgs()
                 ->andReturn(
-                    m::mock()
+                    m::mock(IrfoPsvAuth::class)
                         ->shouldReceive('getOrganisation')->withNoArgs()
                         ->andReturn(
                             m::mock()
@@ -482,7 +489,7 @@ final class ResolvePaymentTest extends AbstractCommandHandlerTestCase
         } else {
             $fee->shouldReceive('getIrfoGvPermit')->withNoArgs()
                 ->andReturn(
-                    m::mock()
+                    m::mock(IrfoGvPermit::class)
                         ->shouldReceive('getOrganisation')->withNoArgs()
                         ->andReturn(
                             m::mock()

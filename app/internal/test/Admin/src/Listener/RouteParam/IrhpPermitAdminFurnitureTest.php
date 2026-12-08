@@ -26,6 +26,7 @@ use Laminas\Navigation\Navigation;
 use Laminas\Navigation\Page\Mvc as NavigationPage;
 use Laminas\View\Helper\Placeholder;
 use Laminas\View\HelperPluginManager;
+use Common\Service\Cqrs\Response;
 
 final class IrhpPermitAdminFurnitureTest extends TestCase
 {
@@ -62,7 +63,7 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
         $mockQuerySender = m::mock(QuerySender::class);
         $this->sut->setQuerySender($mockQuerySender);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
 
         $mockViewHelperManager = m::mock(\Laminas\View\HelperPluginManager::class);
         $this->sut->setViewHelperManager($mockViewHelperManager);

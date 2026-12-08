@@ -38,6 +38,8 @@ use Dvsa\OlcsTest\Api\Domain\Repository\MocksApplicationRepositoryTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksApplicationOperatingCentreRepositoryTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksLicenceOperatingCentreRepositoryTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksUserRepositoryTrait;
+use Doctrine\Common\Collections\Collection;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * @see UpdateVariationCompletion
@@ -1351,7 +1353,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     public function setUpLegacy(): void
     {
         $this->updateHelper = $this->setUpMockService(UpdateOperatingCentreHelper::class);
-        $this->vocHelper = m::mock();
+        $this->vocHelper = m::mock(VariationOperatingCentreHelper::class);
         $this->financialStandingHelper = m::mock(FinancialStandingHelperService::class);
 
         $this->mockedSmServices = [
@@ -1462,7 +1464,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $aop->add('foo');
         $application->setApplicationOrganisationPersons($aop);
 
-        $activeVehicles = m::mock();
+        $activeVehicles = m::mock(ArrayCollection::class);
         $application->shouldReceive('getActiveVehicles')->withNoArgs()->zeroOrMoreTimes()->andReturn($activeVehicles);
         $activeVehicles->shouldReceive('count')->withNoArgs()->andReturn($activeVehiclesCount);
         $application->updateTotAuthHgvVehicles(10);
@@ -1572,7 +1574,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $licence->updateTotAuthHgvVehicles(5);
 
         $licence->shouldReceive('getPsvDiscsNotCeasedCount')->withNoArgs()->andReturn(6);
-        $activeCommunityLicences = m::mock();
+        $activeCommunityLicences = m::mock(Collection::class);
         $licence
             ->shouldReceive('getActiveCommunityLicences')
             ->withNoArgs()
@@ -1580,7 +1582,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->andReturn($activeCommunityLicences);
         $activeCommunityLicences->shouldReceive('count')->withNoArgs()->andReturn(6);
 
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $licence->shouldReceive('getOrganisation')->withNoArgs()->zeroOrMoreTimes()->andReturn($organisation);
         $type = m::mock();
         $organisation->shouldReceive('getType')->withNoArgs()->zeroOrMoreTimes()->andReturn($type);
@@ -1633,7 +1635,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $psvDiscsCollection->add(['foo' => 'bar', 'ceasedDate' => null]);
         $licence->setPsvDiscs($psvDiscsCollection);
 
-        $activeCommunityLicences = m::mock();
+        $activeCommunityLicences = m::mock(Collection::class);
         $licence
             ->shouldReceive('getActiveCommunityLicences')
             ->withNoArgs()
@@ -1659,7 +1661,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
         $licence->updateTotAuthHgvVehicles(3);
 
-        $activeCommunityLicences = m::mock();
+        $activeCommunityLicences = m::mock(Collection::class);
         $licence->expects('getActiveCommunityLicences')->withNoArgs()->andReturn($activeCommunityLicences);
         $activeCommunityLicences->expects('count')->withNoArgs()->andReturn(6);
 

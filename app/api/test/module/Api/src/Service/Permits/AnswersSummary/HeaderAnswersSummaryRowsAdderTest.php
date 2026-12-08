@@ -13,6 +13,8 @@ use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\HeaderAnswersSummaryRowsAdder;
 use Laminas\View\Renderer\RendererInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 
 /**
  * HeaderAnswersSummaryRowsAdderTest
@@ -40,7 +42,7 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
         $licence->expects('getLicNo')
             ->withNoArgs()
             ->andReturn(self::LIC_NO);
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
         $trafficArea->expects('getName')
             ->withNoArgs()
@@ -106,7 +108,7 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
             'trafficAreaName' => self::TRAFFIC_AREA_NAME
         ];
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $name = m::mock();
         $irhpPermitType->expects('getName')->withNoArgs()->andReturn($name);

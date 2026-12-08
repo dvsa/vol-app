@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\Surrender;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
 {
@@ -60,7 +61,7 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
         if ($permission === Permission::SELFSERVE_USER) {
             $entity->expects('hasQueuedRevocation')->withNoArgs()->andReturn($hasQueuedRevocation);
             if (!$hasQueuedRevocation) {
-                $status = m::mock();
+                $status = m::mock(RefData::class);
                 $entity->expects('getStatus')->withNoArgs()->andReturn($status);
                 $status->expects('getId')->withNoArgs()->andReturn($licenceState);
             }
@@ -71,7 +72,7 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
 
         if ($shouldFetchSurrender) {
             $surrender = m::mock(Surrender::class);
-            $statusMock = m::mock();
+            $statusMock = m::mock(RefData::class);
             $surrender->expects('getStatus')->withNoArgs()->andReturn($statusMock);
             $statusMock->expects('getId')->withNoArgs()->andReturn($surrenderStatus);
 

@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Permits\Bilateral\Metadata\CurrentFieldValuesGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * CurrentFieldValuesGeneratorTest
@@ -39,7 +40,7 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGenerate')]
     public function testGenerate(mixed $bilateralRequired, mixed $permitUsageSelection, mixed $expected): void
     {
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
@@ -116,7 +117,7 @@ final class CurrentFieldValuesGeneratorTest extends MockeryTestCase
 
     public function testGenerateNonMatchingIrhpPermitApplication(): void
     {
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()

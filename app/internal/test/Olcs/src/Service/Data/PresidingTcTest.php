@@ -15,6 +15,7 @@ use Olcs\Service\Data\PresidingTc;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\Cases\PresidingTc\GetList as Qry;
 use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
+use Common\Service\Cqrs\Response;
 
 /**
  * PresidingTc data service test
@@ -56,7 +57,7 @@ final class PresidingTcTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -82,7 +83,7 @@ final class PresidingTcTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

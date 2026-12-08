@@ -30,6 +30,7 @@ use Dvsa\Olcs\Api\Service\Letter\VolGrabReplacementService;
 use Doctrine\Common\Collections\ArrayCollection;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Domain\Repository\DocTemplate;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Letter\LetterPreviewService::class)]
 final class LetterPreviewServiceTest extends MockeryTestCase
@@ -45,7 +46,7 @@ final class LetterPreviewServiceTest extends MockeryTestCase
     {
         $this->mockRendererManager = m::mock(SectionRendererPluginManager::class);
         $this->mockContentStore = m::mock();
-        $this->mockDocTemplateRepo = m::mock();
+        $this->mockDocTemplateRepo = m::mock(DocTemplate::class);
         $this->mockVolGrabReplacementService = m::mock(VolGrabReplacementService::class);
 
         // Default: logo lookup returns empty (no logo found)

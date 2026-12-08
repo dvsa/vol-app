@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Service\Lva\SectionAccessService;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\AbstractGeneratorServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ContinuationReview\Section\OperatingCentresReviewService;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Generator Test
@@ -127,7 +128,7 @@ final class GeneratorTest extends MockeryTestCase
         $mockLicence->expects('getNiFlag')->withNoArgs()->andReturn('N');
         $mockLicence->expects('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceType)
                     ->once()
@@ -135,7 +136,7 @@ final class GeneratorTest extends MockeryTestCase
             );
         $mockLicence->expects('getVehicleType')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($vehicleType)
                     ->once()
@@ -145,7 +146,7 @@ final class GeneratorTest extends MockeryTestCase
         $mockLicence->expects('getConditionUndertakings')->withNoArgs()->andReturn([]);
         $mockLicence->expects('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Organisation::class)
                     ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(
                         m::mock()

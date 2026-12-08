@@ -25,6 +25,7 @@ use Dvsa\Olcs\Api\Domain\Command\Application\SetDefaultTrafficAreaAndEnforcement
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Address\Service\AddressInterface;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Address;
 
 /**
  * Set Default Traffic Area And Enforcement Area Test
@@ -188,7 +189,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $operatingCentres = m::mock();
+        $operatingCentres = m::mock(ArrayCollection::class);
         $application->expects('getOperatingCentres')->withNoArgs()->andReturn($operatingCentres);
         $operatingCentres->expects('count')->withNoArgs()->andReturn(1);
         $application->setLicence($licence);
@@ -196,7 +197,7 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
 
         /** @var OperatingCentre $operatingCentre */
         $operatingCentre = m::mock(OperatingCentre::class)->makePartial();
-        $address = m::mock();
+        $address = m::mock(Address::class);
         $operatingCentre->expects('getAddress')->withNoArgs()->andReturn($address);
         $address->expects('getPostcode')->withNoArgs()
             ->andReturn('AB1 1BA');
@@ -325,13 +326,13 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
         $application->setNiFlag('N');
-        $operatingCentres = m::mock();
+        $operatingCentres = m::mock(ArrayCollection::class);
         $application->expects('getOperatingCentres')->withNoArgs()->andReturn($operatingCentres);
         $operatingCentres->shouldReceive('count')->withNoArgs()->andReturn(1)->once();
 
         /** @var OperatingCentre $operatingCentre */
         $operatingCentre = m::mock(OperatingCentre::class)->makePartial();
-        $address = m::mock();
+        $address = m::mock(Address::class);
         $operatingCentre->expects('getAddress')->withNoArgs()->andReturn($address);
         $address->expects('getPostcode')->withNoArgs()
             ->andReturn('SW1A 1AA');
@@ -372,13 +373,13 @@ final class SetDefaultTrafficAreaAndEnforcementAreaTest extends AbstractCommandH
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
         $application->setNiFlag('N');
-        $operatingCentres = m::mock();
+        $operatingCentres = m::mock(ArrayCollection::class);
         $application->expects('getOperatingCentres')->withNoArgs()->andReturn($operatingCentres);
         $operatingCentres->shouldReceive('count')->withNoArgs()->andReturn(1)->once();
 
         /** @var OperatingCentre $operatingCentre */
         $operatingCentre = m::mock(OperatingCentre::class)->makePartial();
-        $address = m::mock();
+        $address = m::mock(Address::class);
         $operatingCentre->expects('getAddress')->withNoArgs()->andReturn($address);
         $address->expects('getPostcode')->withNoArgs()
             ->andReturn('SW1A 1AA');

@@ -17,6 +17,7 @@ use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Laminas\I18n\Translator\LoaderPluginManager;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 
 final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
 {
@@ -72,7 +73,7 @@ final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class);
         $user->expects('getId')->withNoArgs()->andReturn($userId);
-        $contactDetails = m::mock();
+        $contactDetails = m::mock(ContactDetails::class);
         $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
         $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn($emailAddress);
         $user->expects('getLoginId')->withNoArgs()->andReturn($loginId);

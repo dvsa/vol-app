@@ -28,6 +28,8 @@ use Dvsa\Olcs\Api\Entity\CommunityLic\CommunityLicWithdrawalReason as CommunityL
 use Dvsa\Olcs\Transfer\Command\CommunityLic\Stop as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Stop Test
@@ -106,7 +108,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_ANNUL)
                 ->once()
@@ -115,7 +117,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -228,7 +230,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(RefData::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(CommunityLicEntity::STATUS_ANNUL)
                     ->once()
@@ -237,7 +239,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -348,7 +350,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->andReturnNull()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(false)
@@ -447,7 +449,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -505,7 +507,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)

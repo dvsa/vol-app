@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\ApplicationCountryRemover;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateCountries;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * ApplicationCountryRemoverTest
@@ -51,7 +52,7 @@ final class ApplicationCountryRemoverTest extends MockeryTestCase
         $irhpPermitApplication->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($irhpApplication);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);

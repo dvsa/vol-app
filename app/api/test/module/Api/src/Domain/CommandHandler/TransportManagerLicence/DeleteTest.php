@@ -15,6 +15,8 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Api\Entity\System\Category;
 use Dvsa\Olcs\Api\Entity\System\SubCategory;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 
 /**
  * DeleteTest
@@ -50,13 +52,13 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         ]);
 
         $licenceEntity1 = m::mock(LicenceEntity::class);
-        $tmLicences = m::mock();
+        $tmLicences = m::mock(ArrayCollection::class);
         $licenceEntity1->expects('getTmLicences')->withNoArgs()->andReturn($tmLicences);
         $tmLicences->shouldReceive('count')->once()->withNoArgs()->andReturn(2);
         $licenceEntity1->shouldReceive('getId')->once()->withNoArgs()->andReturn($licenceId1);
 
         $licenceEntity2 = m::mock(LicenceEntity::class);
-        $tmLicencesMock = m::mock();
+        $tmLicencesMock = m::mock(ArrayCollection::class);
         $licenceEntity2->expects('getTmLicences')->withNoArgs()->andReturn($tmLicencesMock);
         $tmLicencesMock->shouldReceive('count')->once()->withNoArgs()->andReturn(1);
 
@@ -64,13 +66,13 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $tmlEntity1 = m::mock(TmlEntity::class);
         $tmlEntity1->shouldReceive('getLicence')->once()->withNoArgs()->andReturn($licenceEntity1);
-        $transportManager = m::mock();
+        $transportManager = m::mock(TransportManager::class);
         $tmlEntity1->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
         $transportManager->shouldReceive('getId')->once()->withNoArgs()->andReturn($tmId1);
 
         $tmlEntity2 = m::mock(TmlEntity::class);
         $tmlEntity2->shouldReceive('getLicence')->once()->withNoArgs()->andReturn($licenceEntity2);
-        $transportManagerMock = m::mock();
+        $transportManagerMock = m::mock(TransportManager::class);
         $tmlEntity2->expects('getTransportManager')->withNoArgs()->andReturn($transportManagerMock);
         $transportManagerMock->shouldReceive('getId')->once()->withNoArgs()->andReturn($tmId2);
 

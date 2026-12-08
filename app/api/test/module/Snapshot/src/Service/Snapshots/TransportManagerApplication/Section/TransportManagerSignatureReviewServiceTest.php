@@ -16,6 +16,7 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\Tra
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * TransportManagerSignatureReviewServiceTest
@@ -71,7 +72,7 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         $tma->shouldReceive('getOpDigitalSignature')->withNoArgs()->twice()->andReturn($opDigitalSignature);
         $tma->shouldReceive('getIsOwner')->withNoArgs()->once()->andReturn('N');
 
-        $application = m::mock();
+        $application = m::mock(Application::class);
         $tma->expects('getApplication')->withNoArgs()->andReturn($application);
         $licence = m::mock();
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
@@ -209,7 +210,7 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         $tma->shouldReceive('getOpDigitalSignature')->withNoArgs()->twice()->andReturn($opSignature);
         $tma->shouldReceive('getIsOwner')->withNoArgs()->once()->andReturn($isOwner);
         $tma->shouldReceive('getTmDigitalSignature')->withNoArgs()->twice()->andReturn($tmSignature);
-        $application = m::mock();
+        $application = m::mock(Application::class);
         $tma->expects('getApplication')->withNoArgs()->andReturn($application);
         $licence = m::mock();
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);

@@ -10,6 +10,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Olcs\Service\Data\SubCategory as SubCategoryDS;
 use Laminas\Form\Element\Select;
+use Laminas\Mvc\Controller\Plugin\Redirect;
 
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Olcs\Controller\Traits\TaskSearchTrait::class)]
 final class TaskSearchTraitTest extends MockeryTestCase
@@ -191,7 +192,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
             ->shouldAllowMockingMethod('getRequest')->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest)
             ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->andReturn($mockParams)
             ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')->with($paramName)->andReturn(200);
-        $redirect = m::mock();
+        $redirect = m::mock(Redirect::class);
         $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRoute')
             ->with('task_action', $expected, ['query' => $query])

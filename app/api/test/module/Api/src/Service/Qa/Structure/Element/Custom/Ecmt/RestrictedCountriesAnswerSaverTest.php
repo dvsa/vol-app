@@ -19,6 +19,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Ecmt\RestrictedCountriesAn
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\NamedAnswerFetcher;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * RestrictedCountriesAnswerSaverTest
@@ -136,7 +137,7 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ->ordered()
             ->andReturnNull();
 
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()

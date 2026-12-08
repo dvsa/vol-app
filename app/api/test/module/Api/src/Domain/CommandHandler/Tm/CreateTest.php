@@ -157,7 +157,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $mockContactDetails = m::mock()
+        $mockContactDetails = m::mock(ContactDetailsEntity::class)
             ->shouldReceive('updateContactDetailsWithPersonAndEmailAddress')
             ->with(m::type(PersonEntity::class), 'email@address.com')
             ->once()

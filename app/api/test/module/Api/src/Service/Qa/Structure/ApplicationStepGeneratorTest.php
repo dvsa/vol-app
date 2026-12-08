@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\ValidatorList;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Generic\Question;
+use Dvsa\Olcs\Api\Entity\Generic\QuestionText;
 
 /**
  * ApplicationStepGeneratorTest
@@ -37,7 +38,7 @@ final class ApplicationStepGeneratorTest extends MockeryTestCase
         $elementContainer = 'element-container';
 
         $question = m::mock(Question::class);
-        $activeQuestionText = m::mock();
+        $activeQuestionText = m::mock(QuestionText::class);
         $question->expects('getActiveQuestionText')->withNoArgs()->andReturn($activeQuestionText);
         $activeQuestionText->expects('getQuestionShortKey')
             ->withNoArgs()

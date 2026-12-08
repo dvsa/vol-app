@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 use Dvsa\Olcs\Api\Service\Permits\Bilateral\Metadata\MoroccoFieldsGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * MoroccoFieldsGeneratorTest
@@ -39,7 +40,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
         $moroccoPermitsRequired = 17;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
@@ -82,7 +83,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
     public function testGenerateNonMatchingIrhpPermitApplication(): void
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()

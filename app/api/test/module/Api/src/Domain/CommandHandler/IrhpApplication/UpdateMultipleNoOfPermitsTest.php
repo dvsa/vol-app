@@ -61,7 +61,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
@@ -200,7 +200,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
@@ -344,7 +344,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
@@ -416,7 +416,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
@@ -519,7 +519,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);

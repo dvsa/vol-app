@@ -21,6 +21,7 @@ use phpseclib3\Crypt\AES;
 use Psr\Log\LogLevel;
 use Psr\Log\NullLogger;
 use Laminas\Mvc\MvcEvent;
+use Laminas\EventManager\EventManagerInterface;
 
 /**
  * Tests the Api Module php
@@ -60,7 +61,7 @@ final class ModuleTest extends MockeryTestCase
             )
             ->andReturnNull();
 
-        $mockEm = m::mock();
+        $mockEm = m::mock(EventManagerInterface::class);
         $mockEm->expects('getSharedManager')->withNoArgs()->andReturn($mockShm);
 
         $mockPvl = m::mock();

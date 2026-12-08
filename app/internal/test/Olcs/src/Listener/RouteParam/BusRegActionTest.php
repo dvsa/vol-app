@@ -18,6 +18,8 @@ use Mockery as m;
 use Laminas\EventManager\EventManagerInterface;
 use Laminas\Navigation\Navigation;
 use Laminas\Navigation\Page\AbstractPage;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Laminas\Http\Response;
 
 final class BusRegActionTest extends MockeryTestCase
 {
@@ -33,7 +35,7 @@ final class BusRegActionTest extends MockeryTestCase
 
     public function setupMockBusReg(mixed $id, mixed $data): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
@@ -167,7 +169,7 @@ final class BusRegActionTest extends MockeryTestCase
 
         $event = new Event(null, $routeParam);
 
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
@@ -177,7 +179,7 @@ final class BusRegActionTest extends MockeryTestCase
             }
         );
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
 
         $mockQueryService->shouldReceive('send')->with('QUERY')->once()->andReturn($mockResult);

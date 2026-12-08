@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Dvsa\Olcs\Api\Service\Publication\Process\PiHearing\TmHearingText1;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Pi\Pi;
 
 /**
  * Class TmHearingText1Test
@@ -42,7 +43,7 @@ Test the TmHearingText1 filter')]
         ];
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $piMock = m::mock();
+        $piMock = m::mock(Pi::class);
         $publicationLink->expects('getPi')->withNoArgs()->andReturn($piMock);
         $case = m::mock();
         $piMock->expects('getCase')->withNoArgs()->andReturn($case);

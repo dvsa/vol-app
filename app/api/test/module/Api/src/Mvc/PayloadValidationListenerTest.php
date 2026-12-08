@@ -17,6 +17,7 @@ use Laminas\Http\Request as HttpRequest;
 use Laminas\Http\Response as HttpResponse;
 use Laminas\Mvc\MvcEvent;
 use Laminas\Router\RouteMatch;
+use Laminas\Http\Header\ContentType;
 
 final class PayloadValidationListenerTest extends MockeryTestCase
 {
@@ -192,7 +193,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $params = [];
         $data = ['POST_DATA'];
 
-        $mockContentType = m::mock();
+        $mockContentType = m::mock(ContentType::class);
         $mockContentType->shouldReceive('getMediaType')->withNoArgs()
             ->once()
             ->andReturn(Sut::JSON_MEDIA_TYPE);
@@ -254,7 +255,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $params = [];
         $data = '<xml><some_data>POST_DATA</some_data></xml>';
 
-        $mockContentType = m::mock();
+        $mockContentType = m::mock(ContentType::class);
         $mockContentType->shouldReceive('getMediaType')->withNoArgs()
             ->once()
             ->andReturn('text/xml');
@@ -314,7 +315,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $data = ['data'];
         $files = ['field' => 'file'];
 
-        $mockContentType = m::mock();
+        $mockContentType = m::mock(ContentType::class);
         $mockContentType->shouldReceive('getMediaType')->withNoArgs()
             ->once()
             ->andReturn('application/x-www-form-urlencoded');

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Permits\Availability\WindowAvailabilityChecker;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * WindowAvailabilityCheckerTest
@@ -41,19 +42,19 @@ final class WindowAvailabilityCheckerTest extends MockeryTestCase
         $this->irhpPermitStock3Id = 60;
 
         $irhpPermitWindow1 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow1->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($this->irhpPermitStock1Id);
 
         $irhpPermitWindow2 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitStockMock = m::mock();
+        $irhpPermitStockMock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow2->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
         $irhpPermitStockMock->expects('getId')->withNoArgs()
             ->andReturn($this->irhpPermitStock2Id);
 
         $irhpPermitWindow3 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitStockMock2 = m::mock();
+        $irhpPermitStockMock2 = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow3
             ->shouldReceive('getIrhpPermitStock')
             ->withNoArgs()

@@ -9,6 +9,7 @@ use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\User\UserListInternal as Qry;
 use Olcs\Service\Data\UserListInternal;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * @author Shaun Lizzio <shaun@lizzio.co.uk>
@@ -103,7 +104,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
             ->shouldReceive('getResult')->withNoArgs()->andReturn($results)->once()
             ->getMock();
@@ -130,7 +131,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

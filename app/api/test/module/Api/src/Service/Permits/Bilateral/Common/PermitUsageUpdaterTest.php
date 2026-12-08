@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\Common\PermitUsageUpdater;
 use Dvsa\Olcs\Api\Service\Qa\QaContext;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * PermitUsageUpdaterTest
@@ -23,7 +24,7 @@ final class PermitUsageUpdaterTest extends MockeryTestCase
         $newPermitUsage = 'new_permit_usage_selection';
 
         $qaContext = m::mock(QaContext::class);
-        $qaEntity = m::mock();
+        $qaEntity = m::mock(IrhpPermitApplication::class);
         $qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
         $qaEntity->expects('getBilateralPermitUsageSelection')
             ->withNoArgs()

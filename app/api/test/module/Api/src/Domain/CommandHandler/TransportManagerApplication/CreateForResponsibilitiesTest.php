@@ -77,7 +77,7 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->expects('getId')->withNoArgs()
             ->andReturn(111)
             ->shouldReceive('getLicenceType')->withNoArgs()
@@ -178,7 +178,7 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -242,7 +242,7 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -288,7 +288,7 @@ final class CreateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()

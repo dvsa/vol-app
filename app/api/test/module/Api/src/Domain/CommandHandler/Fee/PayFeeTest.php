@@ -23,6 +23,7 @@ use Dvsa\Olcs\Transfer\Command\Permits\CompleteIssuePayment;
 use Dvsa\Olcs\Transfer\Command\Task\CloseTasks as CloseTasksCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Pay Fee Test
@@ -69,7 +70,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(5)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -110,7 +111,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(5)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -151,7 +152,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(5)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -191,7 +192,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(5)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -232,7 +233,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -263,7 +264,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -295,7 +296,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -328,7 +329,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -365,7 +366,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -401,12 +402,12 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
         $feeTypeMock->shouldReceive('getId')->withNoArgs()->times(3)->andReturn('CONT');
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $fee->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(717);
 
@@ -444,12 +445,12 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
         $feeTypeMock->shouldReceive('getId')->withNoArgs()->times(3)->andReturn('CONT');
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $fee->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(717);
         $statusMock = m::mock();
@@ -482,7 +483,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -527,12 +528,12 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
         $feeTypeMock->shouldReceive('getId')->withNoArgs()->times(3)->andReturn('CONT');
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $fee->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(717);
         $statusMock = m::mock();
@@ -562,12 +563,12 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
 
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
         $feeTypeMock->shouldReceive('getId')->withNoArgs()->times(3)->andReturn('CONT');
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $fee->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()->andReturn(717);
         $statusMock = m::mock();
@@ -612,7 +613,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -668,7 +669,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -710,7 +711,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(4)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(4)->andReturn($feeTypeMock);
@@ -760,7 +761,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setTask($task);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);
@@ -808,7 +809,7 @@ final class PayFeeTest extends AbstractCommandHandlerTestCase
         /** @var FeeEntity $fee */
         $fee = m::mock(FeeEntity::class)->makePartial();
         $fee->setApplication($application);
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeType);
         $feeTypeMock = m::mock();
         $feeType->shouldReceive('getFeeType')->withNoArgs()->times(3)->andReturn($feeTypeMock);

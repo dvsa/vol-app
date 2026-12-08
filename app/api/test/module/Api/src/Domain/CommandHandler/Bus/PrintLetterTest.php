@@ -16,6 +16,8 @@ use Dvsa\Olcs\Api\Entity\System\Category;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Bus\PrintLetter::class)]
 final class PrintLetterTest extends AbstractCommandHandlerTestCase
@@ -63,10 +65,10 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $cmd = TransferCmd\Bus\PrintLetter::create([]);
 
         $mockBusReg = m::mock(Entity\Bus\BusReg::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID);
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $mockBusReg->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()->once()->andReturn('unit_StatusNotFound');
         $mockBusReg->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::BUS_REG_ID);
@@ -88,10 +90,10 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $cmd = TransferCmd\Bus\PrintLetter::create([]);
 
         $mockBusReg = m::mock(Entity\Bus\BusReg::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID);
-        $statusMock = m::mock();
+        $statusMock = m::mock(RefData::class);
         $mockBusReg->shouldReceive('getStatus')->withNoArgs()->twice()->andReturn($statusMock);
         $statusMock->shouldReceive('getId')->withNoArgs()->times(2)->andReturn($status);
         $mockBusReg->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::BUS_REG_ID);

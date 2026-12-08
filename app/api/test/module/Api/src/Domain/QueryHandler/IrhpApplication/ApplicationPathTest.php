@@ -15,6 +15,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\ApplicationPath as ApplicationPathQ
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Service\Qa\Structure\FormFragmentGenerator;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class ApplicationPathTest extends QueryHandlerTestCase
 {
@@ -52,7 +53,7 @@ final class ApplicationPathTest extends QueryHandlerTestCase
         ];
 
         $applicationPathEntity = m::mock(ApplicationPathEntity::class);
-        $applicationSteps = m::mock();
+        $applicationSteps = m::mock(ArrayCollection::class);
         $applicationPathEntity->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
         $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepEntities);

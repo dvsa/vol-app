@@ -15,6 +15,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\ElementInterface;
+use Common\Service\Cqrs\Response;
 
 final class ChecklistControllerTest extends MockeryTestCase
 {
@@ -100,7 +101,7 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->with('continuationDetailId')->andReturn(99);
         $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->andReturn(
-            m::mock()->shouldReceive('isOk')->withNoArgs()->andReturn(true)->getMock()
+            m::mock(Response::class)->shouldReceive('isOk')->withNoArgs()->andReturn(true)->getMock()
                 ->shouldReceive('getResult')->withNoArgs()->andReturn($this->indexData())->getMock()
         );
         $this->request->setMethod('POST');
@@ -173,7 +174,7 @@ final class ChecklistControllerTest extends MockeryTestCase
     {
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->with('continuationDetailId')->twice()->andReturn(99);
         $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->twice()->andReturn(
-            m::mock()->shouldReceive('isOk')->withNoArgs()->twice()->andReturn(true)->getMock()
+            m::mock(Response::class)->shouldReceive('isOk')->withNoArgs()->twice()->andReturn(true)->getMock()
                 ->shouldReceive('getResult')->withNoArgs()->twice()->andReturn($this->indexData())->getMock()
         );
         $this->request->setMethod('GET');
@@ -274,7 +275,7 @@ final class ChecklistControllerTest extends MockeryTestCase
      */
     private function aMockResultWithUserData()
     {
-        return m::mock()->shouldReceive('isOk')->andReturn(true)->getMock()->shouldReceive('getResult')->andReturn(
+        return m::mock(Response::class)->shouldReceive('isOk')->andReturn(true)->getMock()->shouldReceive('getResult')->andReturn(
             [
                 'licence' =>
                     [

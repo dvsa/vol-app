@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Entity\Fee\FeeType;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
 {
@@ -92,7 +93,7 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
         $irhpApplication->expects('getOutstandingApplicationFees')->withNoArgs()
             ->andReturn($existingFees);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);

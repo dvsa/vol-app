@@ -45,7 +45,7 @@ final class VariationOperatingCentreHelperTest extends MockeryTestCase
     #[\Override]
     public function setUp(): void
     {
-        $this->aocRepo = m::mock();
+        $this->aocRepo = m::mock(ApplicationOperatingCentre::class);
         $this->locRepo = m::mock();
 
         $repoSm = m::mock(ServiceLocatorInterface::class);

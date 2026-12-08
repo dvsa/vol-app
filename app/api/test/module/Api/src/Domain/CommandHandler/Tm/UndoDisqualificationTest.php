@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Command\Tm\UndoDisqualification as Cmd;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Undo disqualification test
@@ -56,7 +57,7 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $tm = m::mock(TransportManagerEntity::class);
-        $tmStatus = m::mock();
+        $tmStatus = m::mock(RefData::class);
         $tm->expects('getTmStatus')->withNoArgs()->andReturn($tmStatus);
         $tmStatus->expects('getId')
             ->withNoArgs()
@@ -99,7 +100,7 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->once()
             ->andReturn(
-                m::mock()
+                m::mock(TransportManagerEntity::class)
                     ->shouldReceive('getTmStatus')->withNoArgs()
                     ->once()
                     ->andReturn(

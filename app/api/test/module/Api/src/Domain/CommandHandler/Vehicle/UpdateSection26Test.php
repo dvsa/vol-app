@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Vehicle\UpdateSection26 as CommandHandle
 use Dvsa\Olcs\Transfer\Command\Vehicle\UpdateSection26 as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Entity\Vehicle\Vehicle;
+use Dvsa\Olcs\Db\Service\Search\Search;
 
 /**
  * UpdateSection26Test
@@ -24,7 +25,7 @@ final class UpdateSection26Test extends AbstractCommandHandlerTestCase
         $this->mockRepo('Vehicle', \Dvsa\Olcs\Api\Domain\Repository\Vehicle::class);
 
         $this->mockedSmServices = [
-            'Elasticsearch\Search' => m::mock()
+            'Elasticsearch\Search' => m::mock(Search::class)
         ];
 
         parent::setUp();

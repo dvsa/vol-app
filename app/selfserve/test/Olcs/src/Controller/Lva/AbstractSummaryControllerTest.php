@@ -8,6 +8,7 @@ use Laminas\View\Model\ViewModel;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\Bootstrap;
+use Laminas\Mvc\Controller\Plugin\Url;
 
 /**
  * AbstractSummaryControllerTest
@@ -93,7 +94,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
                     return 'RENDERED';
                 }
             );
-        $params = m::mock();
+        $params = m::mock(Url::class);
         $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
         $params->expects('fromRoute')->with('reference')->andReturn('REF');
 
@@ -141,7 +142,7 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
                     return 'RENDERED';
                 }
             );
-        $params = m::mock();
+        $params = m::mock(Url::class);
         $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
         $params->expects('fromRoute')->with('reference')->andReturn('REF');
 

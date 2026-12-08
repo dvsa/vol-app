@@ -207,7 +207,7 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
 
         $operatingCentres = [$mockOperatingCentre];
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getOcForInspectionRequest')->withNoArgs()
             ->andReturn($operatingCentres)
             ->once()

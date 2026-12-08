@@ -10,6 +10,8 @@ use Dvsa\Olcs\Api\Entity\User\User;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Entity\Bus\LocalAuthority;
 
 /**
  * Check whether the current user can manage a user via selfserve
@@ -43,7 +45,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
     ): void {
         $currentUser = m::mock(User::class);
         $currentUser->shouldReceive('getUserType')->withNoArgs()->andReturn($currentUserType);
-        $partnerContactDetails = m::mock();
+        $partnerContactDetails = m::mock(ContactDetails::class);
         $currentUser
             ->shouldReceive('getPartnerContactDetails')
             ->withNoArgs()
@@ -53,7 +55,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
 
         $user = m::mock(User::class);
         $user->shouldReceive('getUserType')->withNoArgs()->andReturn($userType);
-        $partnerContactDetailsMock = m::mock();
+        $partnerContactDetailsMock = m::mock(ContactDetails::class);
         $user
             ->shouldReceive('getPartnerContactDetails')
             ->withNoArgs()
@@ -92,13 +94,13 @@ final class ManageUserSelfserveTest extends MockeryTestCase
     ): void {
         $currentUser = m::mock(User::class);
         $currentUser->shouldReceive('getUserType')->withNoArgs()->andReturn($currentUserType);
-        $localAuthority = m::mock();
+        $localAuthority = m::mock(LocalAuthority::class);
         $currentUser->shouldReceive('getLocalAuthority')->withNoArgs()->zeroOrMoreTimes()->andReturn($localAuthority);
         $localAuthority->shouldReceive('getId')->withNoArgs()->andReturn($currentUserEntityId);
 
         $user = m::mock(User::class);
         $user->shouldReceive('getUserType')->withNoArgs()->andReturn($userType);
-        $localAuthorityMock = m::mock();
+        $localAuthorityMock = m::mock(LocalAuthority::class);
         $user->shouldReceive('getLocalAuthority')->withNoArgs()->zeroOrMoreTimes()->andReturn($localAuthorityMock);
         $localAuthorityMock->shouldReceive('getId')->withNoArgs()->andReturn($userEntityId);
 

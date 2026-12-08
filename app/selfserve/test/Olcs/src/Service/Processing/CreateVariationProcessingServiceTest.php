@@ -15,6 +15,7 @@ use Laminas\Form\Element;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Processing\CreateVariationProcessingService;
+use Common\Service\Cqrs\Response;
 
 /**
  * Create Variation Processing Service Test
@@ -62,7 +63,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
 
         $result = ['id' => ['application' => 111]];
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()
             ->andReturn(true)
             ->shouldReceive('getResult')->withNoArgs()->once()

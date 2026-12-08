@@ -26,6 +26,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Laminas\Form\FieldsetInterface;
 use Laminas\Navigation\Navigation;
 use Laminas\Form\Element\Select;
+use Laminas\Mvc\Controller\Plugin\Redirect;
 
 /**
  * Internal Licencing Overview Controller Test
@@ -552,7 +553,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
 
         $this->expectQuery(OverviewQuery::class, ['id' => $licenceId], $overviewData);
 
-        $redirect = m::mock();
+        $redirect = m::mock(Redirect::class);
         $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->expects('toRoute')
             ->with('operator-unlicensed', ['organisation' => 1])

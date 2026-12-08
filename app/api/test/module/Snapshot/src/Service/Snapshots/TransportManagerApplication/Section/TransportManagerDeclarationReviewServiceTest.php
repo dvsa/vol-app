@@ -12,6 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\AbstractReviewServiceServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\TransportManagerDeclarationReviewService;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * TransportManagerDeclarationReviewServiceTest
@@ -64,7 +65,7 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $application->expects('getNiFlag')
             ->withNoArgs()
             ->andReturn($niFlag);
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $application->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')
             ->withNoArgs()

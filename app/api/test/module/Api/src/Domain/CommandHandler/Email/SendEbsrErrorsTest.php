@@ -21,6 +21,7 @@ use Doctrine\ORM\Query;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Email\SendEbsrErrors;
 use Dvsa\Olcs\Api\Domain\Command\Email\SendEbsrErrors as Cmd;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Send Ebsr Errors Test
@@ -84,7 +85,7 @@ final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
         $ebsrSubmissionEntity->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubmissionId);
         $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->withNoArgs()->once()->andReturn($orgEmail);
         $ebsrSubmissionEntity->shouldReceive('getBusReg')->withNoArgs()->once()->andReturn($busRegEntity);
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $ebsrSubmissionEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
         $organisation->expects('getAdminEmailAddresses')->withNoArgs()->andReturn($orgAdminEmails);
         $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);

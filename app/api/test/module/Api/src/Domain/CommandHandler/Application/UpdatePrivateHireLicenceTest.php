@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Application\UpdatePrivateHireLicence as 
 use Dvsa\Olcs\Transfer\Command\Application\UpdatePrivateHireLicence as Command;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Domain\Service\TrafficAreaValidator;
 
 /**
  * UpdateTaxiPhvTest
@@ -21,7 +22,7 @@ final class UpdatePrivateHireLicenceTest extends AbstractCommandHandlerTestCase
         $this->sut = new CommandHandler();
         $this->mockRepo('Application', \Dvsa\Olcs\Api\Domain\Repository\Application::class);
 
-        $this->mockedSmServices['TrafficAreaValidator'] = m::mock();
+        $this->mockedSmServices['TrafficAreaValidator'] = m::mock(TrafficAreaValidator::class);
 
         parent::setUp();
     }

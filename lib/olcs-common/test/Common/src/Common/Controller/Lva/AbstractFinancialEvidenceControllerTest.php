@@ -20,6 +20,7 @@ use Laminas\Http\Request;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Common\Controller\Lva\Interfaces\FinancialEvidenceAdapterInterface;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(AbstractFinancialEvidenceController::class)]
 final class AbstractFinancialEvidenceControllerTest extends MockeryTestCase
@@ -50,7 +51,7 @@ final class AbstractFinancialEvidenceControllerTest extends MockeryTestCase
         $scriptFactory = m::mock(ScriptFactory::class);
         $scriptFactory->expects('loadFiles')->once()->with(['financial-evidence'])->andReturnNull();
 
-        $lvaAdapter = m::mock();
+        $lvaAdapter = m::mock(FinancialEvidenceAdapterInterface::class);
         $lvaAdapter->expects('alterFormForLva')->once()->with($form)->andReturnNull();
         $lvaAdapter->expects('getData')->twice()->with('7')->andReturn($lvaData);
 

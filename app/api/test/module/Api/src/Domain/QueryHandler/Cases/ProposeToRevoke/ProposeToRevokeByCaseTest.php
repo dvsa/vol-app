@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Entity\System\SlaTargetDate;
 use Dvsa\Olcs\Transfer\Query\Cases\ProposeToRevoke\ProposeToRevokeByCase as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\Sla;
 
 /**
  * ProposeToRevokeByCase Test
@@ -123,7 +124,7 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
     protected function createSlaTargetDate(mixed $name, mixed $targetDate): mixed
     {
         $mock = m::mock(SlaTargetDate::class);
-        $sla = m::mock();
+        $sla = m::mock(Sla::class);
         $mock->expects('getSla')->withNoArgs()->andReturn($sla);
         $sla->expects('getField')->withNoArgs()->andReturn($name);
         $mock->expects('getTargetDate')->withNoArgs()->andReturn($targetDate);

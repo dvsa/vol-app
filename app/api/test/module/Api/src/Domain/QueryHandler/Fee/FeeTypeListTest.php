@@ -18,6 +18,8 @@ use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 use Dvsa\Olcs\Transfer\Query\Fee\FeeTypeList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermitType;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuthType;
 
 /**
  * FeeType List Test
@@ -118,7 +120,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             ->with(123)
             ->once()
             ->andReturn(
-                m::mock()
+                m::mock(FeeType::class)
                 ->shouldReceive('isShowQuantity')->withNoArgs()
                 ->andReturn(true)
                 ->once()
@@ -133,7 +135,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $mockPermit->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(69);
-        $irfoGvPermitType = m::mock();
+        $irfoGvPermitType = m::mock(IrfoGvPermitType::class);
         $mockPermit->expects('getIrfoGvPermitType')->withNoArgs()->andReturn($irfoGvPermitType);
         $irfoGvPermitType->shouldReceive('getDescription')->withNoArgs()
             ->once()
@@ -150,7 +152,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $mockAuth->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(69);
-        $irfoPsvAuthType = m::mock();
+        $irfoPsvAuthType = m::mock(IrfoPsvAuthType::class);
         $mockAuth->expects('getIrfoPsvAuthType')->withNoArgs()->andReturn($irfoPsvAuthType);
         $irfoPsvAuthType->shouldReceive('getDescription')->withNoArgs()
             ->once()

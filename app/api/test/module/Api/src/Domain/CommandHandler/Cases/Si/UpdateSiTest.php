@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Entity\Si\SiCategoryType as SiCategoryTypeEntity;
 use Dvsa\Olcs\Transfer\Command\Cases\Si\UpdateSi as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * UpdateSi Test
@@ -73,7 +74,7 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
 
         $si = m::mock(SiEntity::class)->makePartial();
         $si->setId($id);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $si->expects('getCase')->withNoArgs()->andReturn($case);
         $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(false);
 
@@ -135,7 +136,7 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
         $version = 1;
 
         $si = m::mock(SiEntity::class);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $si->expects('getCase')->withNoArgs()->andReturn($case);
         $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(true);
 

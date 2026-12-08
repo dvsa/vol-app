@@ -22,6 +22,7 @@ use Laminas\View\Model\ViewModel;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Olcs\Mvc\Controller\Plugin\Placeholder;
 
 final class CacheClearControllerTest extends MockeryTestCase
 {
@@ -72,7 +73,7 @@ final class CacheClearControllerTest extends MockeryTestCase
      */
     private function expectPageScaffolding(): void
     {
-        $placeholder = m::mock();
+        $placeholder = m::mock(Placeholder::class);
 
         $placeholder
             ->expects('setPlaceholder')

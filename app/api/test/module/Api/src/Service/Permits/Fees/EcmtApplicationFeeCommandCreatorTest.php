@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Service\Cqrs\CommandCreator;
 use Dvsa\Olcs\Api\Service\Permits\Fees\EcmtApplicationFeeCommandCreator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * EcmtApplicationFeeCommandCreatorTest
@@ -37,7 +38,7 @@ final class EcmtApplicationFeeCommandCreatorTest extends MockeryTestCase
         $irhpApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationId);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')
             ->withNoArgs()

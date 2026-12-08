@@ -99,7 +99,7 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
         $applicationId = 834;
         $command = Cmd::create(['id' => $applicationId]);
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(LicenceEntity::class)
             ->shouldReceive('setStatus')
             ->with($this->refData[LicenceEntity::LICENCE_STATUS_CANCELLED])
             ->once()

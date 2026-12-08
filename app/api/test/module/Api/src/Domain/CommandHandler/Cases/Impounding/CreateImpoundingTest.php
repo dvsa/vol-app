@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Dvsa\Olcs\Api\Entity\Pi\Pi as PiEntity;
 use Dvsa\Olcs\Api\Domain\Command\Publication\Impounding as PublishImpoundingCmd;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Create Impounding Test
@@ -154,7 +155,7 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
         $this->references[LicenceEntity::class][7]->expects('getTrafficArea')->withNoArgs()
             ->andReturn($this->references[TrafficAreaEntity::class]['B']);
 
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $this->references[LicenceEntity::class][7]->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()
             ->andReturn($licType);
@@ -221,7 +222,7 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
         $this->references[LicenceEntity::class][7]->expects('getTrafficArea')->withNoArgs()
             ->andReturn($this->references[TrafficAreaEntity::class]['B']);
 
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $this->references[ApplicationEntity::class][1]->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()
             ->andReturn($licType);

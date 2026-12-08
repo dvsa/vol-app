@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\Generic\ApplicationPathGroup;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class IrhpPermitWindowTraitTest extends AbstractCommandHandlerTestCase
@@ -26,7 +27,7 @@ final class IrhpPermitWindowTraitTest extends AbstractCommandHandlerTestCase
     public function testValidateStockRangesNonBilateral(): void
     {
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('isBilateral')
             ->withNoArgs()
@@ -56,7 +57,7 @@ final class IrhpPermitWindowTraitTest extends AbstractCommandHandlerTestCase
             ->andReturn($isBilateralStandardAndCabotage);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('isBilateral')
             ->withNoArgs()

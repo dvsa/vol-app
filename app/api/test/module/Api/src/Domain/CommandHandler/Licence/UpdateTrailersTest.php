@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Transfer\Command\Licence\UpdateTrailers as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Update Trailers Test
@@ -42,7 +43,7 @@ final class UpdateTrailersTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $licence = m::mock(Licence::class);
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
         $organisation->shouldReceive('setConfirmShareTrailerInfo')
             ->once()

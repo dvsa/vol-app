@@ -14,6 +14,8 @@ use Olcs\Logging\CliLoggableInterface;
 use Olcs\Logging\Mvc\Listener\LogRequest;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
+use Laminas\Uri\Http;
+use Laminas\Mvc\ApplicationInterface;
 
 final class LogRequestTest extends TestCase
 {
@@ -79,7 +81,7 @@ final class LogRequestTest extends TestCase
         $queryMock = m::mock();
         $mockRequest->expects('getQuery')->withNoArgs()->andReturn($queryMock);
         $queryMock->expects('getArrayCopy')->withNoArgs()->andReturn($query);
-        $uri = m::mock();
+        $uri = m::mock(Http::class);
         $mockRequest->expects('getUri')->withNoArgs()->andReturn($uri);
         $uri->expects('__toString')->withNoArgs()->andReturn($path);
         $mockRequest->expects('getMethod')->withNoArgs()->andReturn($method);
@@ -103,7 +105,7 @@ final class LogRequestTest extends TestCase
 
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
-        $routeMatch = m::mock();
+        $routeMatch = m::mock(\Laminas\Router\RouteMatch::class);
         $mockEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
         $routeMatch->shouldReceive('getParams')->withNoArgs()->once()->andReturn($route);
 
@@ -155,13 +157,13 @@ final class LogRequestTest extends TestCase
 
         $mockRequest = m::mock(Request::class);
 
-        $routeMatch = m::mock();
+        $routeMatch = m::mock(\Laminas\Router\RouteMatch::class);
         $routeMatch->expects('getParam')->with('controller')->andReturn('ControllerAlias');
         $routeMatch->expects('getParam')->with('action')->andReturn('foo');
 
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldReceive('getRouteMatch')->withNoArgs()->twice()->andReturn($routeMatch);
-        $application = m::mock();
+        $application = m::mock(ApplicationInterface::class);
         $mockEvent->expects('getApplication')->withNoArgs()->andReturn($application);
         $serviceManager = m::mock();
         $application->expects('getServiceManager')->withNoArgs()->andReturn($serviceManager);

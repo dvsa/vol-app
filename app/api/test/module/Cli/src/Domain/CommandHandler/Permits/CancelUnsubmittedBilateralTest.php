@@ -19,6 +19,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\CancelApplication as CancelApplic
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateCountries as UpdateCountriesCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Test the cancel unsubmitted bilateral command
@@ -44,7 +45,7 @@ final class CancelUnsubmittedBilateralTest extends AbstractCommandHandlerTestCas
         $closedFranceWindowId = 10;
 
         $irhpApplication1NorwayIpa = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpApplication1NorwayIpa->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getId')
             ->withNoArgs()
@@ -62,7 +63,7 @@ final class CancelUnsubmittedBilateralTest extends AbstractCommandHandlerTestCas
             ->andReturn($irhpApplication1NorwayIpa);
 
         $irhpApplication2FranceIpa = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindowMock = m::mock();
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
         $irhpApplication2FranceIpa->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
         $irhpPermitWindowMock->expects('getId')
             ->withNoArgs()
@@ -83,7 +84,7 @@ final class CancelUnsubmittedBilateralTest extends AbstractCommandHandlerTestCas
             ->andReturn($irhpApplication2FranceIpa);
 
         $irhpApplication3FranceIpa = m::mock(IrhpPermitApplication::class);
-        $irhpPermitWindowMock2 = m::mock();
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
         $irhpApplication3FranceIpa->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
         $irhpPermitWindowMock2->expects('getId')
             ->withNoArgs()
@@ -117,7 +118,7 @@ final class CancelUnsubmittedBilateralTest extends AbstractCommandHandlerTestCas
         $openNorwayWindow->expects('getId')
             ->withNoArgs()
             ->andReturn($openNorwayWindowId);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $openNorwayWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $country = m::mock();
         $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
@@ -129,7 +130,7 @@ final class CancelUnsubmittedBilateralTest extends AbstractCommandHandlerTestCas
         $openFranceWindow->expects('getId')
             ->withNoArgs()
             ->andReturn($openFranceWindowId);
-        $irhpPermitStockMock = m::mock();
+        $irhpPermitStockMock = m::mock(IrhpPermitStock::class);
         $openFranceWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
         $countryMock = m::mock();
         $irhpPermitStockMock->expects('getCountry')->withNoArgs()->andReturn($countryMock);

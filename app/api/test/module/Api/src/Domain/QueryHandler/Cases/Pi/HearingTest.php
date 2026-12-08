@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Entity\Pi\Pi as PiEntity;
 use Dvsa\Olcs\Transfer\Query\Cases\Pi\Hearing as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * Hearing Test
@@ -42,7 +43,7 @@ final class HearingTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $mockPi = m::mock(PiEntity::class);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $mockPi->expects('getCase')->withNoArgs()->andReturn($case);
         $case->expects('isTm')->withNoArgs()->andReturn($isTm);
         $mockPi->shouldReceive('flattenSlaTargetDates')

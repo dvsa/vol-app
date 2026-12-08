@@ -33,6 +33,7 @@ use Dvsa\Olcs\Transfer\Command\Tm\CreateNewUser as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion;
 use Dvsa\Olcs\Api\Entity\Queue\Queue;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Create New User Test
@@ -229,7 +230,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockApplication = m::mock(Application::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
@@ -485,7 +486,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockApplication = m::mock(Application::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 

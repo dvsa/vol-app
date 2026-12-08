@@ -28,6 +28,7 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Api\Domain\Repository\LicenceVehicle as LicenceVehicleRepo;
 use Dvsa\Olcs\Api\Domain\Command\Application\EndInterim as EndInterimCmd;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Class WithdrawApplicationTest
@@ -79,7 +80,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $application->setId(1);
         $application->setLicence($licence);
 
-        $transportManagers = m::mock();
+        $transportManagers = m::mock(ArrayCollection::class);
         $application->expects('getTransportManagers')->withNoArgs()->andReturn($transportManagers);
         $transportManagers->shouldReceive('toArray')->withNoArgs()
             ->once()
@@ -106,7 +107,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
 
-        $communityLics = m::mock();
+        $communityLics = m::mock(ArrayCollection::class);
         $licence->expects('getCommunityLics')->withNoArgs()->andReturn($communityLics);
         $communityLics->shouldReceive('toArray')->withNoArgs()
             ->once()
@@ -206,7 +207,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $application->setId(1);
         $application->setLicence($licence);
 
-        $transportManagers = m::mock();
+        $transportManagers = m::mock(ArrayCollection::class);
         $application->expects('getTransportManagers')->withNoArgs()->andReturn($transportManagers);
         $transportManagers->shouldReceive('toArray')->withNoArgs()
             ->once()
@@ -233,7 +234,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
 
-        $communityLics = m::mock();
+        $communityLics = m::mock(ArrayCollection::class);
         $licence->expects('getCommunityLics')->withNoArgs()->andReturn($communityLics);
         $communityLics->shouldReceive('toArray')->withNoArgs()
             ->once()

@@ -12,6 +12,7 @@ use Olcs\Logging\Helper\LogException;
 use Olcs\Logging\Mvc\Listener\LogError;
 use Olcs\Logging\Log\Processor\RequestId;
 use Psr\Container\ContainerInterface;
+use Laminas\Router\RouteMatch;
 
 final class LogErrorTest extends TestCase
 {
@@ -57,7 +58,7 @@ final class LogErrorTest extends TestCase
         $mockEvent = m::mock(MvcEvent::class);
         $mockEvent->shouldReceive('getParam')->with('exception')->twice()->andReturn($exception);
         $mockEvent->expects('getParam')->with('exceptionNoLog')->andReturn(null);
-        $routeMatch = m::mock();
+        $routeMatch = m::mock(RouteMatch::class);
         $mockEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
         $routeMatch->shouldReceive('getParams')->withNoArgs()->once()->andReturn($params);
 

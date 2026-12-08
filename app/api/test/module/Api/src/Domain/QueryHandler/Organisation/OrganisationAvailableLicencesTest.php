@@ -53,7 +53,7 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
         $query->shouldReceive('getIrhpPermitStock')->once()->withNoArgs()->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->shouldReceive('getId')->withNoArgs()->once()->andReturn(999);
 
@@ -78,7 +78,7 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
         $query->shouldReceive('getIrhpPermitStock')->once()->withNoArgs()->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitTypeMock = m::mock();
+        $irhpPermitTypeMock = m::mock(IrhpPermitType::class);
         $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitTypeMock);
         $irhpPermitTypeMock->shouldReceive('getId')->once()->withNoArgs()->andReturn($permitTypeId);
         $irhpPermitStock->shouldReceive('hasOpenWindow')->once()->withNoArgs()->andReturn($hasOpenWindow);

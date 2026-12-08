@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Transfer\Query\Bus\PaginatedRegistrationHistoryList as RegListQuery;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
 
 /**
  * PaginatedRegistrationHistoryList Test
@@ -57,7 +58,7 @@ final class PaginatedRegistrationHistoryListTest extends QueryHandlerTestCase
             ->with($regListQuery)
             ->andReturn($mockBusReg);
 
-        $queryHandler = m::mock();
+        $queryHandler = m::mock(QueryHandlerManager::class);
         $this->sut->expects('getQueryHandler')->withNoArgs()->andReturn($queryHandler);
         $queryHandler->expects('handleQuery')
             ->with(m::type(LicenceRouteNoQuery::class), false)

@@ -13,6 +13,8 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use Exception;
 use Mockery as m;
 use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
 {
@@ -184,7 +186,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     private function getMockApplication(bool $isSubmitted = false): m\MockInterface
     {
         $mockApplication = m::mock(Entity\Application\Application::class);
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $mockApplication->expects('getStatus')->withNoArgs()->andReturn($status);
         $status->allows('getId')->andReturn($isSubmitted ? Entity\Application\Application::APPLICATION_STATUS_VALID : Entity\Application\Application::APPLICATION_STATUS_NOT_SUBMITTED);
 
@@ -199,7 +201,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     private function setupMockIdentity(int $userType, ?m\MockInterface $organisation = null, int $userId = 123456): void
     {
         $mockIdentity = m::mock(Identity::class);
-        $user = m::mock();
+        $user = m::mock(User::class);
         $mockIdentity->allows('getUser')->andReturn($user);
         if ($organisation === null) {
             $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([]));

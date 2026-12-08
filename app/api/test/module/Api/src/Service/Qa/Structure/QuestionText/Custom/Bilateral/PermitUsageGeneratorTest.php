@@ -12,6 +12,9 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionText;
 use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
 
 /**
  * PermitUsageGeneratorTest
@@ -54,15 +57,15 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
             1 => m::mock(RefData::class),
         ];
 
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()
             ->andReturn($journeys);
 
-        $question = m::mock();
+        $question = m::mock(FilteredTranslateableText::class);
         $this->questionText->expects('getQuestion')->withNoArgs()->andReturn($question);
         $translateableText = m::mock();
         $question->expects('getTranslateableText')->withNoArgs()->andReturn($translateableText);
@@ -84,9 +87,9 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
             2 => m::mock(RefData::class),
         ];
 
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()

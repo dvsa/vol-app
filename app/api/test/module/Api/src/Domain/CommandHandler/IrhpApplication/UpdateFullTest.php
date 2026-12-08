@@ -107,7 +107,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(false);
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplicationEntity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->shouldReceive('getId')
             ->withNoArgs()
@@ -216,7 +216,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(false);
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplicationEntity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->shouldReceive('getId')
             ->withNoArgs()
@@ -478,7 +478,7 @@ final class UpdateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnFalse();
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplicationEntity->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->shouldReceive('getId')
             ->withNoArgs()

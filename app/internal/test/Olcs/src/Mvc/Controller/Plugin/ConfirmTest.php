@@ -17,6 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Olcs\Controller\Cases\Submission\SubmissionController;
 use Olcs\Mvc\Controller\Plugin\Confirm;
 use Olcs\Service\Data\Submission;
+use Laminas\Mvc\Controller\Plugin\Params;
 
 final class ConfirmTest extends TestCase
 {
@@ -97,7 +98,7 @@ final class ConfirmTest extends TestCase
             ->andReturn($mockFormCustomLabels)
             ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()
             ->andReturn(
-                m::mock()
+                m::mock(Params::class)
                     ->expects('fromPost')->withNoArgs()
                     ->andReturn([])
                     ->shouldReceive('fromQuery')->withNoArgs()->once()

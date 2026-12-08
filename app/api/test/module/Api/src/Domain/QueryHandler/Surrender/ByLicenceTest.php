@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity\Surrender;
 use Dvsa\Olcs\Transfer\Query\Surrender\ByLicence;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class ByLicenceTest extends QueryHandlerTestCase
 {
@@ -33,7 +34,7 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $query = ByLicence::create(['id' => 1]);
 
         $surrender = m::mock(Surrender::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $surrender->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
         $correspondenceCd = m::mock();
         $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($correspondenceCd);

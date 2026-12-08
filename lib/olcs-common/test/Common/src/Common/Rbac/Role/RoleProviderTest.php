@@ -9,6 +9,7 @@ use Common\Service\Cqrs\Query\QuerySender;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Mockery as m;
 use Rbac\Role\Role;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class RoleProviderTest
@@ -46,7 +47,7 @@ final class RoleProviderTest extends TestCase
             ]
         ];
 
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
         $mockResponse->expects('isOk')->withNoArgs()->andReturn(true);
         $mockResponse->expects('getResult')->withNoArgs()->andReturn(
             [
@@ -79,7 +80,7 @@ final class RoleProviderTest extends TestCase
     {
         $this->expectException('RuntimeException');
 
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
         $mockResponse->expects('isOk')->withNoArgs()->andReturn(false);
 
         $mockQueryService = m::mock(QuerySender::class);

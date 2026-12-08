@@ -23,6 +23,8 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 /**
  * Fee Entity Unit Tests
@@ -81,7 +83,7 @@ final class FeeEntityTest extends EntityTester
         ];
         yield 'one outstanding' => [
             static fn () => [
-                m::mock()
+                m::mock(FeeTransaction::class)
                     ->expects('getTransaction')->withNoArgs()
                     ->andReturn(
                         m::mock()
@@ -108,10 +110,10 @@ final class FeeEntityTest extends EntityTester
     {
         $pendingPaymentsTimeout = 3600;
 
-        $feeTransaction = m::mock()
+        $feeTransaction = m::mock(FeeTransaction::class)
             ->expects('getTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Transaction::class)
                     ->expects('isOutstanding')->withNoArgs()
                     ->andReturn(true)
                     ->shouldReceive('getType')->withNoArgs()->once()
@@ -137,10 +139,10 @@ final class FeeEntityTest extends EntityTester
     {
         $pendingPaymentsTimeout = 3600;
 
-        $feeTransaction = m::mock()
+        $feeTransaction = m::mock(FeeTransaction::class)
             ->expects('getTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Transaction::class)
                     ->expects('isOutstanding')->withNoArgs()
                     ->andReturn(true)
                     ->shouldReceive('getType')->withNoArgs()->once()
@@ -166,10 +168,10 @@ final class FeeEntityTest extends EntityTester
     {
         $pendingPaymentsTimeout = 3600;
 
-        $feeTransaction = m::mock()
+        $feeTransaction = m::mock(FeeTransaction::class)
             ->expects('getTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Transaction::class)
                     ->expects('isOutstanding')->withNoArgs()
                     ->andReturn(true)
                     ->shouldReceive('getType')->withNoArgs()->once()
@@ -207,7 +209,7 @@ final class FeeEntityTest extends EntityTester
         $licence = $createLicence();
         $irhpApplication = $createIrhpApplication();
 
-        $feeType = m::mock()
+        $feeType = m::mock(FeeType::class)
             ->expects('getAccrualRule')->withNoArgs()
             ->andReturn(new RefData()->setId($accrualRuleId))
             ->getMock();
@@ -246,16 +248,16 @@ final class FeeEntityTest extends EntityTester
         // getMock() on a demeter-chain expectation returns the last mock in the chain, so return the root explicitly
         $irhpApplication = static function () use ($irhpPermitStartDate) {
             $irhpApplication = m::mock(IrhpApplication::class);
-            $irhpPermitApplicationsMock = m::mock();
+            $irhpPermitApplicationsMock = m::mock(ArrayCollection::class);
             $irhpApplication
                 ->expects('getIrhpPermitApplications')
                 ->withNoArgs()
                 ->andReturn($irhpPermitApplicationsMock);
-            $first = m::mock();
+            $first = m::mock(IrhpPermitApplication::class);
             $irhpPermitApplicationsMock->expects('first')->withNoArgs()->andReturn($first);
             $irhpPermitWindow = m::mock();
             $first->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
-            $irhpPermitStock = m::mock();
+            $irhpPermitStock = m::mock(IrhpPermitStock::class);
             $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
             $irhpPermitStock->expects('getValidFrom')
                 ->with(true)
@@ -266,7 +268,7 @@ final class FeeEntityTest extends EntityTester
 
         $irhpApplicationWithoutIrhpPermitApp = static function () {
             $irhpApplication = m::mock(IrhpApplication::class);
-            $irhpPermitApplications = m::mock();
+            $irhpPermitApplications = m::mock(ArrayCollection::class);
             $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()->andReturn($irhpPermitApplications);
             $irhpPermitApplications->expects('first')->withNoArgs()
                 ->andReturn(null);
@@ -375,7 +377,7 @@ final class FeeEntityTest extends EntityTester
     #[\PHPUnit\Framework\Attributes\DataProvider('defermentPeriodProvider')]
     public function testGetDefermentPeriod(mixed $accrualRuleId, mixed $expected): void
     {
-        $feeType = m::mock()
+        $feeType = m::mock(FeeType::class)
             ->expects('getAccrualRule')->withNoArgs()
             ->andReturn(new RefData()->setId($accrualRuleId))
             ->getMock();
@@ -565,7 +567,7 @@ final class FeeEntityTest extends EntityTester
                     $transaction1 = m::mock(Transaction::class);
                     $transaction1->expects('isOutstanding')->withNoArgs()
                         ->andReturn(false);
-                    $type = m::mock();
+                    $type = m::mock(RefData::class);
                     $transaction1->expects('getType')->withNoArgs()->andReturn($type);
                     $type->expects('getId')->withNoArgs()
                         ->andReturn(Transaction::TYPE_WAIVE);
@@ -573,7 +575,7 @@ final class FeeEntityTest extends EntityTester
                     $transaction2 = m::mock(Transaction::class);
                     $transaction2->expects('isOutstanding')->withNoArgs()
                         ->andReturn(true);
-                    $typeMock = m::mock();
+                    $typeMock = m::mock(RefData::class);
                     $transaction2->expects('getType')->withNoArgs()->andReturn($typeMock);
                     $typeMock->expects('getId')->withNoArgs()
                         ->andReturn(Transaction::TYPE_WAIVE);
@@ -779,7 +781,7 @@ final class FeeEntityTest extends EntityTester
     #[\PHPUnit\Framework\Attributes\DataProvider('providerExpiredForLicence')]
     public function testIsExpiredForLicence(mixed $expiryDate, mixed $expected): void
     {
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('getExpiryDate')->withNoArgs()
             ->andReturn('foo')
             ->once()
@@ -1091,7 +1093,7 @@ final class FeeEntityTest extends EntityTester
     {
         $createFeeTransaction = static function (bool $isComplete) {
             $feeTransaction = m::mock(FeeTransaction::class);
-            $transaction = m::mock();
+            $transaction = m::mock(Transaction::class);
             $feeTransaction->shouldReceive('getTransaction')->withNoArgs()->zeroOrMoreTimes()->andReturn($transaction);
             $transaction->shouldReceive('isComplete')->withNoArgs()
                 ->andReturn($isComplete);
@@ -1286,7 +1288,7 @@ final class FeeEntityTest extends EntityTester
         $licence = m::mock(Licence::class);
         $feeType = m::mock(FeeType::class);
 
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $licence->shouldReceive('getTrafficArea')->withNoArgs()->zeroOrMoreTimes()->andReturn($trafficArea);
         $trafficArea->shouldReceive('getSalesPersonReference')->withNoArgs()
             ->andReturn($trafficAreaRef);
@@ -1578,7 +1580,7 @@ final class FeeEntityTest extends EntityTester
     public function testIsRuleBeforeInvoiceDate(mixed $expected, mixed $invoicedDate): void
     {
         // force the rule date to be now
-        $feeType = m::mock()
+        $feeType = m::mock(FeeType::class)
             ->expects('getAccrualRule')->withNoArgs()
             ->andReturn(new RefData()->setId(Entity::ACCRUAL_RULE_IMMEDIATE))
             ->getMock();

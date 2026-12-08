@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\SiCategoryType;
 use Dvsa\Olcs\Transfer\Query\Si\SiCategoryTypeListData as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class SiCategoryType Test
@@ -77,7 +78,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
@@ -100,7 +101,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)

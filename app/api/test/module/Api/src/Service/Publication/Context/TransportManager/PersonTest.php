@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManager as TmEntity;
 use Dvsa\Olcs\Api\Service\Publication\Context\TransportManager\Person as Sut;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 
 /**
  * Class PersonTest
@@ -35,7 +36,7 @@ Test the transport manager name filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $mockTm = m::mock(TmEntity::class);
-        $homeCd = m::mock();
+        $homeCd = m::mock(ContactDetails::class);
         $mockTm->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
         $homeCd->shouldReceive('getPerson')->withNoArgs()->once()->andReturn($mockPerson);
 

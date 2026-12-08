@@ -16,6 +16,7 @@ use Olcs\Service\Data\LicenceDecisionLegislation;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\Decision\DecisionList as Qry;
 use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
+use Common\Service\Cqrs\Response;
 
 /**
  * LicenceDecisionLegislation data service test
@@ -82,7 +83,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -171,7 +172,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

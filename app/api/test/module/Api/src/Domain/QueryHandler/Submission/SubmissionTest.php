@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Submission\Submission as SubmissionEntity;
 use Dvsa\Olcs\Transfer\Query\Submission\Submission as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Submission Test
@@ -29,7 +30,7 @@ final class SubmissionTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $submission = m::mock(SubmissionEntity::class);
-        $submissionType = m::mock();
+        $submissionType = m::mock(RefData::class);
         $submission->expects('getSubmissionType')->withNoArgs()->andReturn($submissionType);
         $submissionType->shouldReceive('getId')->withNoArgs()->once()->andReturn('submission_type_o_bus_reg');
         $submission->shouldReceive('canClose')->withNoArgs()->once()->andReturn(true);

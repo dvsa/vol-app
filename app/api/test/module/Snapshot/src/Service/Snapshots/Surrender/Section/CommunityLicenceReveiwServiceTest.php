@@ -40,7 +40,7 @@ final class CommunityLicenceReveiwServiceTest extends MockeryTestCase
         mixed $expected
     ): void {
         $mockEntity = m::mock(Surrender::class);
-        $communityLicenceDocumentStatus = m::mock();
+        $communityLicenceDocumentStatus = m::mock(RefData::class);
         $mockEntity
             ->shouldReceive('getCommunityLicenceDocumentStatus')
             ->withNoArgs()

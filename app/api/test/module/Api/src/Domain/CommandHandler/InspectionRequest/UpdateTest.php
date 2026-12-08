@@ -75,7 +75,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $mockInspectionRequest = m::mock()
+        $mockInspectionRequest = m::mock(InspectionRequestEntity::class)
             ->shouldReceive('updateInspectionRequest')
             ->once()
             ->andReturnNull()

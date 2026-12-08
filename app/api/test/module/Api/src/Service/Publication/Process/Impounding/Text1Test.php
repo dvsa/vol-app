@@ -15,6 +15,8 @@ use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Dvsa\Olcs\Api\Service\Publication\Process\Impounding\Text1;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Cases\Impounding;
 
 /**
  * Class Text1Test
@@ -69,7 +71,7 @@ Test the hearing text1 filter')]
         $organisationMock = m::mock(OrganisationEntity::class);
         $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
         $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
-        $type = m::mock();
+        $type = m::mock(RefData::class);
         $organisationMock->expects('getType')->withNoArgs()->andReturn($type);
         $type->expects('getId')->withNoArgs()->andReturn($organisationType);
         $organisationMock->expects('isSoleTrader')->withNoArgs()->andReturn(false);
@@ -79,7 +81,7 @@ Test the hearing text1 filter')]
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
         $publicationLink->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licenceMock);
-        $impounding = m::mock();
+        $impounding = m::mock(Impounding::class);
         $publicationLink->expects('getImpounding')->withNoArgs()->andReturn($impounding);
         $impounding->expects('getId')->withNoArgs()->andReturn($impoundingId);
 

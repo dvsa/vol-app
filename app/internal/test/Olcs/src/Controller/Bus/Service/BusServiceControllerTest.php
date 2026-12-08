@@ -14,6 +14,8 @@ use Olcs\Controller\Bus\Service\BusServiceController as Sut;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\Form\Fieldset;
+use Laminas\Mvc\Controller\Plugin\Params;
+use Common\Service\Cqrs\Response;
 
 final class BusServiceControllerTest extends MockeryTestCase
 {
@@ -49,7 +51,7 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $licenceId = 110;
-        $params = m::mock()
+        $params = m::mock(Params::class)
             ->expects('fromRoute')->with('licence')->andReturn($licenceId)
             ->getMock();
 
@@ -85,7 +87,7 @@ final class BusServiceControllerTest extends MockeryTestCase
             m::type('array')
         )->andReturn($mockTable);
 
-        $response = m::mock()
+        $response = m::mock(Response::class)
             ->expects('isServerError')->withNoArgs()
             ->andReturn(false)
             ->shouldReceive('isClientError')->withNoArgs()->once()
@@ -130,13 +132,13 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($data);
 
         $busRegId = 56;
-        $params = m::mock()
+        $params = m::mock(Params::class)
             ->expects('fromRoute')->with('busRegId')->andReturn($busRegId)
             ->getMock();
 

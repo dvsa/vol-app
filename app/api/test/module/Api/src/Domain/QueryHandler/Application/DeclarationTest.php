@@ -29,6 +29,8 @@ use Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture;
 use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
+use Dvsa\Olcs\Api\Entity\DigitalSignature;
 
 final class DeclarationTest extends QueryHandlerTestCase
 {
@@ -76,7 +78,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockFee = m::mock()
+        $mockFee = m::mock(Fee::class)
             ->shouldReceive('getGrossAmount')->withNoArgs()
             ->andReturn(123.45)
             ->once()
@@ -145,7 +147,7 @@ final class DeclarationTest extends QueryHandlerTestCase
     {
         $query = Qry::create(['id' => 111]);
 
-        $mockDigitalSignature = m::mock();
+        $mockDigitalSignature = m::mock(DigitalSignature::class);
         $mockDigitalSignature->shouldReceive('getSignatureName')->with()->once()->andReturn('Bob Smith');
         $mockDigitalSignature->shouldReceive('getCreatedOn')->with()->once()->andReturn('CREATED_ON');
         $mockDigitalSignature->shouldReceive('getDateOfBirth')->with()->once()->andReturn('DOB');
@@ -155,7 +157,7 @@ final class DeclarationTest extends QueryHandlerTestCase
         $mockApplication->shouldReceive('getVariationCompletion')->withNoArgs()->once()->andReturn('foo');
         $mockApplication->shouldReceive('getDigitalSignature')->with()->times(4)->atLeast(1)->andReturn($mockDigitalSignature);
 
-        $mockFee = m::mock()
+        $mockFee = m::mock(Fee::class)
             ->shouldReceive('getGrossAmount')->withNoArgs()
             ->andReturn(123.45)
             ->once()
@@ -283,7 +285,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             ->andReturn([])
             ->once();
 
-        $mockFeeType = m::mock()
+        $mockFeeType = m::mock(FeeTypeEntity::class)
             ->shouldReceive('getFixedValue')->withNoArgs()
             ->twice()
             ->andReturn(123.45)

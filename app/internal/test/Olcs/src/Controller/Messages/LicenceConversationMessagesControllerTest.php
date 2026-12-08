@@ -25,6 +25,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\Messages\LicenceConversationMessagesController as Sut;
 use Olcs\Mvc\Controller\Plugin\Placeholder;
 use Laminas\Form\FieldsetInterface;
+use Laminas\Mvc\Controller\Plugin\Redirect;
 
 final class LicenceConversationMessagesControllerTest extends MockeryTestCase
 {
@@ -199,7 +200,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
 
         $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully')->andReturnNull();
         $redirect = new HttpResponse();
-        $redirectMock = m::mock();
+        $redirectMock = m::mock(Redirect::class);
         $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirectMock);
         $redirectMock->expects('toRoute')
             ->with('licence/conversation/view', ['licence' => '7', 'conversation' => '55'])
@@ -247,7 +248,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
 
         $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully')->andReturnNull();
         $redirect = new HttpResponse();
-        $redirectMock = m::mock();
+        $redirectMock = m::mock(Redirect::class);
         $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirectMock);
         $redirectMock->expects('toRoute')
             ->with('licence/conversation/view', ['licence' => '7', 'conversation' => '55'])->andReturn($redirect);
@@ -282,7 +283,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut = $this->sut(['action' => 'End and Archive Conversation']);
 
         $redirect = new HttpResponse();
-        $redirectMock = m::mock();
+        $redirectMock = m::mock(Redirect::class);
         $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirectMock);
         $redirectMock->expects('toRoute')
             ->with('licence/conversation/close', [], [], true)

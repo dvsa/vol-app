@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\User\Team as TeamEntity;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
+use Dvsa\Olcs\Api\Entity\PrintScan\TeamPrinter;
 
 /**
  * Update Team Test
@@ -62,7 +63,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $mockDefaultPrinter = m::mock()
+        $mockDefaultPrinter = m::mock(TeamPrinter::class)
             ->shouldReceive('getPrinter')->withNoArgs()
             ->andReturn(
                 m::mock()

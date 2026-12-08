@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaContext;
 use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep;
 
 /**
  * GenericAnswerProviderTest
@@ -35,7 +36,7 @@ final class GenericAnswerProviderTest extends MockeryTestCase
         $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
-        $applicationStepEntity = m::mock();
+        $applicationStepEntity = m::mock(ApplicationStep::class);
         $qaContext->expects('getApplicationStepEntity')->withNoArgs()->andReturn($applicationStepEntity);
         $question = m::mock();
         $applicationStepEntity->expects('getQuestion')->withNoArgs()->andReturn($question);

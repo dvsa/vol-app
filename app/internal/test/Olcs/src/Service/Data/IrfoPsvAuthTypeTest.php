@@ -10,6 +10,7 @@ use Olcs\Service\Data\IrfoPsvAuthType;
 use Mockery as m;
 use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Common\Service\Cqrs\Response;
 
 final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
 {
@@ -50,7 +51,7 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -77,7 +78,7 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

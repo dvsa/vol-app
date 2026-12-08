@@ -38,9 +38,9 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
 
     public function setUp(): void
     {
-        $this->repoMap['FinancialStandingRate'] = m::mock();
-        $this->repoMap['Organisation'] = m::mock();
-        $this->repoMap['Application'] = m::mock();
+        $this->repoMap['FinancialStandingRate'] = m::mock(\Dvsa\Olcs\Api\Domain\Repository\FinancialStandingRate::class);
+        $this->repoMap['Organisation'] = m::mock(\Dvsa\Olcs\Api\Domain\Repository\Organisation::class);
+        $this->repoMap['Application'] = m::mock(\Dvsa\Olcs\Api\Domain\Repository\Application::class);
 
         $this->repoMap['FinancialStandingRate']
             ->shouldReceive('fetchRatesInEffect')
@@ -342,10 +342,10 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $organisationId = 69;
 
         $application1 = m::mock(Entity\Application\Application::class)->makePartial()->setId(1);
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $application1->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $application1->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
         $licenceType->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
         $application1->expects('getTotAuthVehicles')->withNoArgs()->andReturn(4);
@@ -353,10 +353,10 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $application1->expects('getTotAuthLgvVehiclesZeroCoalesced')->withNoArgs()->andReturn(0);
 
         $application2 = m::mock(Entity\Application\Application::class)->makePartial()->setId(2);
-        $goodsOrPsvMock = m::mock();
+        $goodsOrPsvMock = m::mock(RefData::class);
         $application2->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsvMock);
         $goodsOrPsvMock->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
-        $licenceTypeMock = m::mock();
+        $licenceTypeMock = m::mock(RefData::class);
         $application2->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
         $licenceTypeMock->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL);
         $application2->expects('getTotAuthVehicles')->withNoArgs()->andReturn(5);
@@ -366,10 +366,10 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $application3 = m::mock(Entity\Application\Application::class)->makePartial()->setId(2)->setIsVariation(true);
 
         $licence1 = m::mock(Entity\Licence\Licence::class)->makePartial()->setId(1);
-        $goodsOrPsvMock2 = m::mock();
+        $goodsOrPsvMock2 = m::mock(RefData::class);
         $licence1->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsvMock2);
         $goodsOrPsvMock2->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_CATEGORY_PSV);
-        $licenceTypeMock2 = m::mock();
+        $licenceTypeMock2 = m::mock(RefData::class);
         $licence1->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock2);
         $licenceTypeMock2->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
         $licence1->expects('getTotAuthVehicles')->withNoArgs()->andReturn(6);
@@ -377,10 +377,10 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $licence1->expects('getTotAuthLgvVehiclesZeroCoalesced')->withNoArgs()->andReturn(0);
 
         $licence2 = m::mock(Entity\Licence\Licence::class)->makePartial()->setId(2);
-        $goodsOrPsvMock3 = m::mock();
+        $goodsOrPsvMock3 = m::mock(RefData::class);
         $licence2->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsvMock3);
         $goodsOrPsvMock3->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_CATEGORY_PSV);
-        $licenceTypeMock3 = m::mock();
+        $licenceTypeMock3 = m::mock(RefData::class);
         $licence2->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock3);
         $licenceTypeMock3->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_TYPE_RESTRICTED);
         $licence2->expects('getTotAuthVehicles')->withNoArgs()->andReturn(7);
@@ -666,7 +666,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
     private function createMockApplicationOrLicence(mixed $class, mixed $type, mixed $totAuthVehicles, mixed $totAuthHgvVehicles, mixed $totAuthLgvVehicles, mixed $category): mixed
     {
         $licence = m::mock($class)->makePartial();
-        $licenceTypeMock4 = m::mock();
+        $licenceTypeMock4 = m::mock(RefData::class);
         $licence->shouldReceive('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock4);
         $licenceTypeMock4->shouldReceive('getId')
             ->withNoArgs()
@@ -680,7 +680,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $licence->shouldReceive('getTotAuthLgvVehiclesZeroCoalesced')
             ->withNoArgs()
             ->andReturn($totAuthLgvVehicles);
-        $goodsOrPsvMock4 = m::mock();
+        $goodsOrPsvMock4 = m::mock(RefData::class);
         $licence->shouldReceive('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsvMock4);
         $goodsOrPsvMock4->shouldReceive('getId')
             ->withNoArgs()
@@ -703,7 +703,7 @@ final class FinancialStandingHelperServiceTest extends MockeryTestCase
         $application->shouldReceive('getId')
             ->withNoArgs()->times(3)
             ->andReturn($applicationId);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $application->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getOrganisation')
             ->withNoArgs()

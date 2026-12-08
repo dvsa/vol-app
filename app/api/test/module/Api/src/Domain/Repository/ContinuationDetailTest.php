@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Fee\FeeType as FeeTypeEntity;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail as Entity;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class ContinuationDetailTest extends RepositoryTestCase
 {
@@ -252,17 +253,17 @@ final class ContinuationDetailTest extends RepositoryTestCase
     private function continuationDetailWithFee(string $feeType, string $feeStatus): Entity|m\MockInterface
     {
         $fee = m::mock(FeeEntity::class);
-        $feeTypeMock = m::mock();
+        $feeTypeMock = m::mock(FeeTypeEntity::class);
         $fee->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
         $feeTypeMock2 = m::mock();
         $feeTypeMock->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
         $feeTypeMock2->expects('getId')->withNoArgs()->andReturn($feeType);
-        $feeStatusMock = m::mock();
+        $feeStatusMock = m::mock(RefData::class);
         $fee->shouldReceive('getFeeStatus')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeStatusMock);
         $feeStatusMock->shouldReceive('getId')->withNoArgs()->andReturn($feeStatus);
 
         $detail = m::mock(Entity::class);
-        $licence = m::mock();
+        $licence = m::mock(LicenceEntity::class);
         $detail->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getFees')->withNoArgs()->andReturn(new ArrayCollection([$fee]));
 

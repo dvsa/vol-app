@@ -59,7 +59,7 @@ final class TransactionTest extends QueryHandlerTestCase
             ->getMock();
 
         $reversal = m::mock(FeeTransaction::class);
-        $transaction = m::mock();
+        $transaction = m::mock(TransactionEntity::class);
         $reversal->shouldReceive('getTransaction')->withNoArgs()->twice()->andReturn($transaction);
         $transaction->expects('getId')->withNoArgs()->andReturn(999);
         $type = m::mock();

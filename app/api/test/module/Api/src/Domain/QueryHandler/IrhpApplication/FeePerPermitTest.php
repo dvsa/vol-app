@@ -72,7 +72,7 @@ final class FeePerPermitTest extends QueryHandlerTestCase
             ->andReturn($issueFeeType2020);
 
         $irhpApplication = m::mock(IrhpApplication::class)->makePartial();
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($permitTypeId);
@@ -116,7 +116,7 @@ final class FeePerPermitTest extends QueryHandlerTestCase
         $this->expectExceptionMessage('FeePerPermit query only supports bilateral and multilateral types');
 
         $irhpApplication = m::mock(IrhpApplication::class)->makePartial();
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($permitTypeId);

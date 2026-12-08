@@ -9,6 +9,7 @@ use Common\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\IndexController;
+use LmcRbacMvc\Service\AuthorizationService;
 
 /**
  * Class Index Controller Test
@@ -27,7 +28,7 @@ final class IndexControllerTest extends MockeryTestCase
 
     public function testIndexLogin(): void
     {
-        $currentUser = m::mock();
+        $currentUser = m::mock(AuthorizationService::class);
         $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
         $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
@@ -48,7 +49,7 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity = new User();
         $mockIdentity->setUserType(User::USER_TYPE_ANON);
 
-        $currentUser = m::mock();
+        $currentUser = m::mock(AuthorizationService::class);
         $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
         $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
@@ -69,7 +70,7 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity = new User();
         $mockIdentity->setUserType(User::USER_TYPE_NOT_IDENTIFIED);
 
-        $currentUser = m::mock();
+        $currentUser = m::mock(AuthorizationService::class);
         $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
         $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
@@ -86,7 +87,7 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity->setUserType(User::USER_TYPE_OPERATOR);
         $mockIdentity->setUserData(['eligibleForPrompt' => false]);
 
-        $currentUser = m::mock();
+        $currentUser = m::mock(AuthorizationService::class);
         $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
         $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
@@ -112,7 +113,7 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity->setUserType(User::USER_TYPE_OPERATOR);
         $mockIdentity->setUserData(['eligibleForPrompt' => true]);
 
-        $currentUser = m::mock();
+        $currentUser = m::mock(AuthorizationService::class);
         $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
         $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
@@ -137,7 +138,7 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity = new User();
         $mockIdentity->setUserType(User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $currentUser = m::mock();
+        $currentUser = m::mock(AuthorizationService::class);
         $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
         $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
@@ -162,7 +163,7 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity = new User();
         $mockIdentity->setUserType(User::USER_TYPE_OPERATOR);
 
-        $currentUser = m::mock();
+        $currentUser = m::mock(AuthorizationService::class);
         $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
         $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()

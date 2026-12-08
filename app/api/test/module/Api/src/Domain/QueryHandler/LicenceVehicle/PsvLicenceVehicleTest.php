@@ -18,6 +18,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Entity\User\Permission;
+use Dvsa\Olcs\Api\Entity\Vehicle\Vehicle;
 
 /**
  * Psv Licence Vehicle Test
@@ -54,7 +55,7 @@ final class PsvLicenceVehicleTest extends QueryHandlerTestCase
             ->andReturn(['foo' => 'bar'])
             ->shouldReceive('getVehicle')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
+                m::mock(Vehicle::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()

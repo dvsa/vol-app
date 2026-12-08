@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\SelfservePageFactory;
 use Dvsa\Olcs\Api\Service\Qa\Structure\SelfservePageGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * SelfservePageGeneratorTest
@@ -56,7 +57,7 @@ final class SelfservePageGeneratorTest extends MockeryTestCase
         $questionEntity->expects('getActiveQuestionText')
             ->withNoArgs()
             ->andReturn($questionTextEntity);
-        $submitOptions = m::mock();
+        $submitOptions = m::mock(RefData::class);
         $questionEntity->expects('getSubmitOptions')->withNoArgs()->andReturn($submitOptions);
         $submitOptions->expects('getId')
             ->withNoArgs()

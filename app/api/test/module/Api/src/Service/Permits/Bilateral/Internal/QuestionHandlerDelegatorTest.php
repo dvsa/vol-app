@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaContextFactory;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
 
 /**
  * QuestionHandlerDelegatorTest
@@ -63,7 +64,7 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
     {
         $qaContext = m::mock(QaContext::class);
 
-        $question = m::mock();
+        $question = m::mock(Question::class);
         $this->applicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
         $question->expects('getId')
             ->withNoArgs()
@@ -90,7 +91,7 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('No question handler specified for question id 99');
 
-        $question = m::mock();
+        $question = m::mock(Question::class);
         $this->applicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
         $question->expects('getId')
             ->withNoArgs()

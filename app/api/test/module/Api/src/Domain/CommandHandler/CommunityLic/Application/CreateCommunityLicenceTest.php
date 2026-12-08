@@ -81,7 +81,7 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(10)
             ->once()
@@ -191,7 +191,7 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(10)
             ->once()
@@ -302,7 +302,7 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             'identifier' => $identifier
         ];
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(1)
             ->once()

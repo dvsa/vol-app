@@ -12,6 +12,8 @@ use Dvsa\Olcs\Api\Entity\Si\SiPenaltyType as SiPenaltyTypeEntity;
 use Dvsa\Olcs\Transfer\Command\Cases\Si\Applied\Update as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Si\SeriousInfringement;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * Update Test
@@ -65,9 +67,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $penaltyEntity = m::mock(SiPenaltyEntity::class)->makePartial();
         $penaltyEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($penaltyId);
-        $seriousInfringement = m::mock();
+        $seriousInfringement = m::mock(SeriousInfringement::class);
         $penaltyEntity->expects('getSeriousInfringement')->withNoArgs()->andReturn($seriousInfringement);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $seriousInfringement->expects('getCase')->withNoArgs()->andReturn($case);
         $case->shouldReceive('isOpenErruCase')->withNoArgs()->once()->andReturn(true);
 
@@ -105,9 +107,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         );
 
         $penaltyEntity = m::mock(SiPenaltyEntity::class)->makePartial();
-        $seriousInfringement = m::mock();
+        $seriousInfringement = m::mock(SeriousInfringement::class);
         $penaltyEntity->expects('getSeriousInfringement')->withNoArgs()->andReturn($seriousInfringement);
-        $case = m::mock();
+        $case = m::mock(Cases::class);
         $seriousInfringement->expects('getCase')->withNoArgs()->andReturn($case);
         $case->shouldReceive('isOpenErruCase')->withNoArgs()->once()->andReturn(false);
 

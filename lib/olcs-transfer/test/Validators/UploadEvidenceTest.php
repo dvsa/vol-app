@@ -7,6 +7,7 @@ namespace Dvsa\OlcsTest\Transfer\Validators;
 use Dvsa\Olcs\Transfer\Validators\UploadEvidence;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Laminas\Validator\Translator\TranslatorInterface;
 
 /**
  * Upload evidence validator test
@@ -28,7 +29,7 @@ final class UploadEvidenceTest extends MockeryTestCase
     {
         $this->sut->expects('getTranslator')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(TranslatorInterface::class)
                     ->shouldReceive('translate')
                     ->with('upload_evidence_validator_please_upload_advert')
                     ->andReturn('translated')

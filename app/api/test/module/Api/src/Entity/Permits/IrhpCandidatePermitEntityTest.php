@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication as IrhpPermitApplicationE
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitRange as IrhpPermitRangeEntity;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * IrhpCandidatePermit Entity Unit Tests
@@ -188,7 +189,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpApplication->expects('isUnderConsideration')->withNoArgs()
             ->andReturn($isUc);
@@ -212,7 +213,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpApplication->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(true);
@@ -242,7 +243,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $irhpApplication->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(false);
@@ -263,7 +264,7 @@ final class IrhpCandidatePermitEntityTest extends EntityTester
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication->shouldReceive('getIrhpApplication')->withNoArgs()->twice()->andReturn($irhpApplication);
         $irhpApplication->shouldReceive('isUnderConsideration')->withNoArgs()->twice()
             ->andReturn($uc);

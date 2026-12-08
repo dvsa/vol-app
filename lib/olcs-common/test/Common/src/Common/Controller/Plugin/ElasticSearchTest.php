@@ -25,6 +25,7 @@ use CommonTest\Common\Controller\Plugin\ControllerStub;
 use Psr\Container\ContainerInterface;
 use Common\Service\Data\Search\SearchType;
 use Laminas\Navigation\Navigation;
+use Laminas\View\Helper\Placeholder\Container\AbstractContainer;
 
 final class ElasticSearchTest extends MockeryTestCase
 {
@@ -171,8 +172,8 @@ final class ElasticSearchTest extends MockeryTestCase
         )->andReturn($indexes);
 
         $mockQuery = m::mock();
-        $mockRequest = m::mock();
-        $mockIndex = m::mock();
+        $mockRequest = m::mock(Search::class);
+        $mockIndex = m::mock(Search::class);
 
         $mockQuery->expects('setRequest')->with(m::type('object'))->andReturn($mockRequest);
         $mockRequest->expects('setIndex')->with('SEARCHINDEX')->andReturn($mockIndex);
@@ -241,7 +242,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $mi->shouldReceive('findOneBy')->with('id', 'remove-id')->once()->andReturn($page);
         $mi->shouldReceive('removePage')->with($page, true)->once()->andReturnTrue();
 
-        $this->mockPlaceholder->shouldReceive('getContainer')->with('horizontalNavigationContainer')->andReturn(m::mock()->shouldReceive('set')->once()->with($mi)->getMock());
+        $this->mockPlaceholder->shouldReceive('getContainer')->with('horizontalNavigationContainer')->andReturn(m::mock(AbstractContainer::class)->shouldReceive('set')->once()->with($mi)->getMock());
 
         $plugin = $this->sut->getPlugin();
         $plugin->setSearchTypeService($mockSearchTypeService);
@@ -279,8 +280,8 @@ final class ElasticSearchTest extends MockeryTestCase
         $mockSearchService = m::mock(Search::class);
 
         $mockQuery = m::mock();
-        $mockRequest = m::mock();
-        $mockIndex = m::mock();
+        $mockRequest = m::mock(Search::class);
+        $mockIndex = m::mock(Search::class);
 
         $mockQuery->expects('setRequest')->with(m::type('object'))->andReturn($mockRequest);
         $mockRequest->expects('setIndex')->with('SEARCHINDEX')->andReturn($mockIndex);

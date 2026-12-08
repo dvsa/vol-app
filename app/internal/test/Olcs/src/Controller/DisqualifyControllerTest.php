@@ -13,6 +13,8 @@ use Laminas\View\HelperPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\InputFilter\InputFilterInterface;
+use Laminas\Http\Request;
+use Laminas\InputFilter\InputInterface;
 
 /**
  * DisqualifyController
@@ -70,7 +72,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $this->sut->shouldReceive('getPerson')->with(12)->once()->andReturn($data);
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->shouldReceive('isPost')->with()->twice()->andReturn(false);
 
         $this->sut->shouldReceive('getRequest')->with()->once()->andReturn($mockRequest);
@@ -107,7 +109,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $this->sut->shouldReceive('getPerson')->with(12)->once()->andReturn($data);
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->shouldReceive('isPost')->with()->twice()->andReturn(true);
         $mockRequest->shouldReceive('getPost')->with()->once()->andReturn($postData);
 
@@ -117,7 +119,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $mockForm->shouldReceive('setData')->with($postData)->once()->andReturnNull();
         $inputFilter = m::mock(InputFilterInterface::class);
         $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
-        $get = m::mock();
+        $get = m::mock(InputInterface::class);
         $inputFilter->expects('get')->with('startDate')->andReturn($get);
         $get->shouldReceive('setRequired')->with(false)->once()->andReturnNull();
         $mockForm->shouldReceive('isValid')->with()->once()->andReturn(true);
@@ -158,7 +160,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $this->sut->shouldReceive('getPerson')->with(12)->once()->andReturn($data);
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->shouldReceive('isPost')->with()->twice()->andReturn(true);
         $mockRequest->shouldReceive('getPost')->with()->once()->andReturn($postData);
 
@@ -168,7 +170,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $mockForm->shouldReceive('setData')->with($postData)->once()->andReturnNull();
         $inputFilter = m::mock(InputFilterInterface::class);
         $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
-        $get = m::mock();
+        $get = m::mock(InputInterface::class);
         $inputFilter->expects('get')->with('startDate')->andReturn($get);
         $get->shouldReceive('setRequired')->with(false)->once()->andReturnNull();
         $mockForm->shouldReceive('isValid')->with()->once()->andReturn(false);
@@ -195,7 +197,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $this->sut->shouldReceive('getOrganisation')->with(191)->once()->andReturn($data);
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->shouldReceive('isPost')->with()->twice()->andReturn(false);
 
         $this->sut->shouldReceive('getRequest')->with()->once()->andReturn($mockRequest);

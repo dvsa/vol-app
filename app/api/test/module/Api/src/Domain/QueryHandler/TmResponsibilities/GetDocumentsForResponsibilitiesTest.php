@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Domain\Repository\TransportManagerLicence as TransportMangerLi
 use Dvsa\Olcs\Transfer\Query\TmResponsibilities\GetDocumentsForResponsibilities as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManagerLicence;
 
 /**
  * GetDocumentsForResponsibilities Test
@@ -97,7 +98,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ]
         );
 
-        $tmLicenceMock = m::mock()
+        $tmLicenceMock = m::mock(TransportManagerLicence::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()

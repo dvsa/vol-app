@@ -105,7 +105,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $ft1 = $this->mapReference(FeeTransactionEntity::class, 101);
-        $transactionMock = m::mock();
+        $transactionMock = m::mock(TransactionEntity::class);
         $ft1->expects('getTransaction')->withNoArgs()->andReturn($transactionMock);
         $transactionMock->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_1');
@@ -114,7 +114,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn('10.00');
 
         $ft2 = $this->mapReference(FeeTransactionEntity::class, 102);
-        $transactionMock2 = m::mock();
+        $transactionMock2 = m::mock(TransactionEntity::class);
         $ft2->expects('getTransaction')->withNoArgs()->andReturn($transactionMock2);
         $transactionMock2->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_2');
@@ -123,7 +123,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn('5.00');
 
         $ft3 = $this->mapReference(FeeTransactionEntity::class, 103);
-        $transactionMock3 = m::mock();
+        $transactionMock3 = m::mock(TransactionEntity::class);
         $ft3->expects('getTransaction')->withNoArgs()->andReturn($transactionMock3);
         $transactionMock3->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_3');
@@ -132,7 +132,7 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         $fee->setFeeTransactions(new ArrayCollection([$ft1, $ft2, $ft3]));
         $fee->expects('getFeeTransactionsForRefund')->withNoArgs()
             ->andReturn(new ArrayCollection([$ft1, $ft2, $ft3]));
-        $feeType = m::mock();
+        $feeType = m::mock(FeeType::class);
         $fee->expects('getFeeType')->withNoArgs()->andReturn($feeType);
         $feeType->expects('getFeeType')->withNoArgs()->andReturn(new RefData(FeeType::FEE_TYPE_GRANT));
 

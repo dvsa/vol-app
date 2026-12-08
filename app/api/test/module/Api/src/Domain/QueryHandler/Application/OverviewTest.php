@@ -16,6 +16,8 @@ use Dvsa\Olcs\Transfer\Query\Licence\Overview as LicenceOverviewQry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion as UpdateApplicationCompletionCmd;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
 
 /**
  * Overview Test
@@ -53,7 +55,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->setId($applicationId)
             ->expects('serialize')
             ->andReturn(['id' => $applicationId]);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);
@@ -92,7 +94,7 @@ final class OverviewTest extends QueryHandlerTestCase
             ->expects('serialize')->withNoArgs()
             ->andReturn(['id' => $licenceId])
             ->getMock();
-        $queryHandler = m::mock();
+        $queryHandler = m::mock(QueryHandlerManager::class);
         $this->sut->expects('getQueryHandler')->withNoArgs()->andReturn($queryHandler);
         $queryHandler->expects('handleQuery')
             ->with(m::type(LicenceOverviewQry::class), false)

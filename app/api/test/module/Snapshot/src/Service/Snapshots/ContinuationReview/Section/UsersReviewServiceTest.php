@@ -13,6 +13,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 final class UsersReviewServiceTest extends MockeryTestCase
 {
@@ -116,7 +118,7 @@ final class UsersReviewServiceTest extends MockeryTestCase
             ->andReturn($name)
             ->once()
             ->getMock();
-        $mockContactDetails = m::mock()
+        $mockContactDetails = m::mock(ContactDetails::class)
             ->shouldReceive('getPerson')->withNoArgs()
             ->andReturn($mockPerson)
             ->once()
@@ -125,7 +127,7 @@ final class UsersReviewServiceTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $mockUser = m::mock()
+        $mockUser = m::mock(User::class)
             ->shouldReceive('getContactDetails')->withNoArgs()
             ->andReturn($mockContactDetails)
             ->twice()

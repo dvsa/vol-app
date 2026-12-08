@@ -8,6 +8,7 @@ use Common\Service\Helper\ResponseHelperService;
 use Common\Service\Table\TableBuilder;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Http\Headers;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Helper\ResponseHelperService::class)]
 final class ResponseHelperServiceTest extends MockeryTestCase
@@ -44,7 +45,7 @@ final class ResponseHelperServiceTest extends MockeryTestCase
             ->shouldReceive('render')->withNoArgs()->once()->andReturn($body)
             ->getMock();
 
-        $mockHeaders = m::mock()
+        $mockHeaders = m::mock(Headers::class)
             ->expects('addHeaderLine')->with('Content-Type', 'text/csv')->andReturnSelf()
             ->shouldReceive('addHeaderLine')
             ->once()

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\Licence\PsvVehicles as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Doctrine\ORM\Query;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * Psv Vehicles Test
@@ -40,7 +41,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
 
         /** @var Entity\Licence\Licence|m\MockInterface $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
-        $otherActiveLicences = m::mock();
+        $otherActiveLicences = m::mock(Collection::class);
         $licence->expects('getOtherActiveLicences')->withNoArgs()->andReturn($otherActiveLicences);
         $otherActiveLicences->expects('isEmpty')->withNoArgs()->andReturn(true);
         $licence->expects('serialize')
@@ -53,7 +54,7 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
             ->andReturn(1)
             ->once()
             ->getMock();
-        $licenceVehicles = m::mock();
+        $licenceVehicles = m::mock(ArrayCollection::class);
         $licence->expects('getLicenceVehicles')->withNoArgs()->andReturn($licenceVehicles);
         $licenceVehicles->shouldReceive('count')->withNoArgs()->andReturn(3)->once()->getMock();
 

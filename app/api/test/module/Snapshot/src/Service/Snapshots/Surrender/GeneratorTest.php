@@ -18,6 +18,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\PhpRenderer;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class GeneratorTest extends MockeryTestCase
 {
@@ -94,7 +95,7 @@ final class GeneratorTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class);
         $licence->expects('getLicNo')->withNoArgs()->andReturn('AB1234567');
-        $licenceTypeMock = m::mock();
+        $licenceTypeMock = m::mock(RefData::class);
         $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
         $licenceTypeMock->expects('getId')->withNoArgs()->andReturn($licenceType);
 

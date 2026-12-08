@@ -46,7 +46,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             )
             ->andReturn([$ipw1]);
 
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $ipw1->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $validTo = m::mock();
         $irhpPermitStock->expects('getValidTo')->with(true)->andReturn($validTo);

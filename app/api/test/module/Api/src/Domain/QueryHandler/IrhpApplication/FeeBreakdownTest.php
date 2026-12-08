@@ -56,7 +56,7 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
             ],
         ];
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')
             ->withNoArgs()
@@ -88,7 +88,7 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGenerateFeeBreakdownNotAvailable')]
     public function testGenerateFeeBreakdownNotAvailable(mixed $irhpPermitTypeId): void
     {
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')
             ->withNoArgs()

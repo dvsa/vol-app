@@ -19,6 +19,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\Bus\DeleteBus as Cmd;
 use Dvsa\Olcs\Api\Entity\Bus\BusReg as BusEntity;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Delete Bus Test
@@ -69,7 +70,7 @@ final class DeleteBusTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getTxcInboxs')->withNoArgs()
             ->once()
             ->andReturn($mockTxcInboxList);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->shouldReceive('getId')->withNoArgs()
             ->once()

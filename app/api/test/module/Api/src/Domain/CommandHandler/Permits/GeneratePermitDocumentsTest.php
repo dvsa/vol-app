@@ -18,6 +18,8 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock as IrhpPermitStockEntity;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType as IrhpPermitTypeEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * GeneratePermitDocumentsTest
@@ -61,7 +63,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn(false);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
@@ -70,7 +72,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitType);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock = m::mock();
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
         $irhpPermitStockMock = m::mock();
         $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
@@ -79,7 +81,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitType);
 
         $irhpPermitApplication3 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock2 = m::mock();
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication3->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
         $irhpPermitStockMock2 = m::mock();
         $irhpPermitWindowMock2->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock2);
@@ -206,19 +208,19 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
         $irhpPermitStock->shouldReceive('getIrhpPermitType')
             ->withNoArgs()->times(3)
             ->andReturn($irhpPermitType);
-        $country = m::mock();
+        $country = m::mock(CountryEntity::class);
         $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->times(3)->andReturn($country);
         $country->shouldReceive('getId')
             ->withNoArgs()->times(3)
             ->andReturn($countryId);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock);
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication1->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $licence = m::mock();
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
@@ -227,12 +229,12 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId1);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock = m::mock();
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
         $irhpPermitWindowMock->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock);
-        $irhpApplicationMock = m::mock();
+        $irhpApplicationMock = m::mock(IrhpApplication::class);
         $irhpPermitApplication2->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplicationMock);
         $licenceMock = m::mock();
         $irhpApplicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
@@ -241,12 +243,12 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId1);
 
         $irhpPermitApplication3 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock2 = m::mock();
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication3->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
         $irhpPermitWindowMock2->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock);
-        $irhpApplicationMock2 = m::mock();
+        $irhpApplicationMock2 = m::mock(IrhpApplication::class);
         $irhpPermitApplication3->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplicationMock2);
         $licenceMock2 = m::mock();
         $irhpApplicationMock2->expects('getLicence')->withNoArgs()->andReturn($licenceMock2);
@@ -372,28 +374,28 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
         $irhpPermitStock->shouldReceive('getIrhpPermitType')
             ->withNoArgs()->times(3)
             ->andReturn($irhpPermitType);
-        $country = m::mock();
+        $country = m::mock(CountryEntity::class);
         $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->times(3)->andReturn($country);
         $country->shouldReceive('getId')
             ->withNoArgs()->times(3)
             ->andReturn($countryId);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock = m::mock();
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
         $irhpPermitWindowMock->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock);
 
         $irhpPermitApplication3 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock2 = m::mock();
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication3->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
         $irhpPermitWindowMock2->expects('getIrhpPermitStock')
             ->withNoArgs()
@@ -488,14 +490,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication1->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $licence = m::mock();
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
@@ -504,14 +506,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId1);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock = m::mock();
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
         $irhpPermitStockMock = m::mock();
         $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
         $irhpPermitStockMock->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplicationMock = m::mock();
+        $irhpApplicationMock = m::mock(IrhpApplication::class);
         $irhpPermitApplication2->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplicationMock);
         $licenceMock = m::mock();
         $irhpApplicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
@@ -520,14 +522,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId1);
 
         $irhpPermitApplication3 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock2 = m::mock();
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication3->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
         $irhpPermitStockMock2 = m::mock();
         $irhpPermitWindowMock2->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock2);
         $irhpPermitStockMock2->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplicationMock2 = m::mock();
+        $irhpApplicationMock2 = m::mock(IrhpApplication::class);
         $irhpPermitApplication3->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplicationMock2);
         $licenceMock2 = m::mock();
         $irhpApplicationMock2->expects('getLicence')->withNoArgs()->andReturn($licenceMock2);
@@ -646,14 +648,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication1->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $licence = m::mock();
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
@@ -662,14 +664,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId1);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock = m::mock();
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
         $irhpPermitStockMock = m::mock();
         $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
         $irhpPermitStockMock->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplicationMock = m::mock();
+        $irhpApplicationMock = m::mock(IrhpApplication::class);
         $irhpPermitApplication2->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplicationMock);
         $licenceMock = m::mock();
         $irhpApplicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
@@ -678,14 +680,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId1);
 
         $irhpPermitApplication3 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock2 = m::mock();
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication3->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
         $irhpPermitStockMock2 = m::mock();
         $irhpPermitWindowMock2->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock2);
         $irhpPermitStockMock2->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplicationMock2 = m::mock();
+        $irhpApplicationMock2 = m::mock(IrhpApplication::class);
         $irhpPermitApplication3->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplicationMock2);
         $licenceMock2 = m::mock();
         $irhpApplicationMock2->expects('getLicence')->withNoArgs()->andReturn($licenceMock2);
@@ -807,14 +809,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $irhpPermitApplication1 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
         $irhpPermitStock = m::mock();
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplication = m::mock();
+        $irhpApplication = m::mock(IrhpApplication::class);
         $irhpPermitApplication1->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
         $licence = m::mock();
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
@@ -823,14 +825,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId1);
 
         $irhpPermitApplication2 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock = m::mock();
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication2->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
         $irhpPermitStockMock = m::mock();
         $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
         $irhpPermitStockMock->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplicationMock = m::mock();
+        $irhpApplicationMock = m::mock(IrhpApplication::class);
         $irhpPermitApplication2->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplicationMock);
         $licenceMock = m::mock();
         $irhpApplicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
@@ -839,14 +841,14 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
             ->andReturn($licenceId1);
 
         $irhpPermitApplication3 = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitWindowMock2 = m::mock();
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
         $irhpPermitApplication3->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
         $irhpPermitStockMock2 = m::mock();
         $irhpPermitWindowMock2->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock2);
         $irhpPermitStockMock2->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitType);
-        $irhpApplicationMock2 = m::mock();
+        $irhpApplicationMock2 = m::mock(IrhpApplication::class);
         $irhpPermitApplication3->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplicationMock2);
         $licenceMock2 = m::mock();
         $irhpApplicationMock2->expects('getLicence')->withNoArgs()->andReturn($licenceMock2);

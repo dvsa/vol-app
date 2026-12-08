@@ -18,6 +18,8 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableText;
 use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableTextGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * PermitUsageGeneratorTest
@@ -84,9 +86,9 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
             new RefData(RefData::JOURNEY_SINGLE)->setDescription('Single'),
         ];
 
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->shouldReceive('getPermitUsageList')
             ->withNoArgs()
@@ -132,9 +134,9 @@ final class PermitUsageGeneratorTest extends MockeryTestCase
 
         $returnedOptions = [];
 
-        $irhpPermitWindow = m::mock();
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
         $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->shouldReceive('getPermitUsageList')
             ->withNoArgs()

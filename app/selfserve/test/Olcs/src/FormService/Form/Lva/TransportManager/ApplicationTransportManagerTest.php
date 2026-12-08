@@ -12,6 +12,7 @@ use Common\Service\Helper\FormHelperService;
 use Common\FormService\FormServiceManager;
 use Laminas\Form\ElementInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Form\Form;
 
 /**
  * Application TransportManager Test
@@ -38,7 +39,7 @@ final class ApplicationTransportManagerTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $form = m::mock();
+        $form = m::mock(Form::class);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\TransportManagers')

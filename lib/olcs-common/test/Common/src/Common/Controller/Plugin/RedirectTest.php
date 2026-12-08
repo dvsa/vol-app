@@ -12,6 +12,8 @@ namespace CommonTest\Controller\Plugin;
 
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Laminas\Http\Request;
+use Laminas\Http\Headers;
 
 /**
  * Redirect Test
@@ -42,7 +44,7 @@ final class RedirectTest extends MockeryTestCase
         $options = ['option_1' => 'val 1'];
 
         $mockController = m::mock();
-        $request = m::mock();
+        $request = m::mock(Request::class);
         $mockController->expects('getRequest')->withNoArgs()->andReturn($request);
         $request->expects('isXmlHttpRequest')->withNoArgs()
             ->andReturn(false);
@@ -64,7 +66,7 @@ final class RedirectTest extends MockeryTestCase
         $options = ['fragment' => 'frag'];
 
         $mockResponse = m::mock(\Laminas\Http\Response::class);
-        $headers = m::mock();
+        $headers = m::mock(Headers::class);
         $mockResponse->expects('getHeaders')->withNoArgs()->andReturn($headers);
         $headers->expects('addHeaders')
             ->with(['Content-Type' => 'application/json'])
@@ -75,7 +77,7 @@ final class RedirectTest extends MockeryTestCase
             ->andReturnNull();
 
         $mockController = m::mock(\Laminas\Mvc\Controller\AbstractActionController::class);
-        $request = m::mock();
+        $request = m::mock(Request::class);
         $mockController->expects('getRequest')->withNoArgs()->andReturn($request);
         $request->expects('isXmlHttpRequest')->withNoArgs()
             ->andReturn(true);

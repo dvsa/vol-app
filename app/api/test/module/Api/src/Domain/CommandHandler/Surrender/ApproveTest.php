@@ -83,10 +83,10 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Licence']->expects('fetchById')->with(45)->andReturn($licenceEntity);
 
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $licenceEntity->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($data['goodsOrPsv']);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $licenceEntity->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
         $licenceType->expects('getId')->withNoArgs()->andReturn($data['licType']);
         $licenceEntity->expects('isNi')->withNoArgs()->andReturn($data['isNi']);
@@ -262,10 +262,10 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
         $surrenderEntity->expects('getEcmsChecked')->withNoArgs()->andReturn(true);
         $surrenderEntity->expects('getSignatureChecked')->withNoArgs()->andReturn(true);
 
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $licenceEntity->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
         $goodsOrPsv->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_CATEGORY_PSV);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $licenceEntity->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
         $licenceType->expects('getId')->withNoArgs()->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
         $licenceEntity->expects('isNi')->withNoArgs()->andReturn(true);
@@ -338,10 +338,10 @@ final class ApproveTest extends AbstractCommandHandlerTestCase
         $surrenderEntity->expects('getEcmsChecked')->withNoArgs()->andReturn($data['ecmsChecked']);
         $surrenderEntity->shouldReceive('getSignatureChecked')->withNoArgs()->andReturn($data['signatureChecked']);
 
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $licenceEntity->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsv);
         $goodsOrPsv->shouldReceive('getId')->withNoArgs()->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE);
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $licenceEntity->shouldReceive('getLicenceType')->withNoArgs()->zeroOrMoreTimes()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()->andReturn(Licence::LICENCE_TYPE_STANDARD_NATIONAL);
         $licenceEntity->shouldReceive('isNi')->withNoArgs()->andReturn(true);

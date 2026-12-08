@@ -88,7 +88,7 @@ final class LicenceSoleTraderTest extends MockeryTestCase
             ->with('foo')
             ->andReturnNull();
 
-        $form = m::mock();
+        $form = m::mock(\Common\Form\Form::class);
 
         $this->mockLicenceService->shouldReceive('alterForm')
             ->once()

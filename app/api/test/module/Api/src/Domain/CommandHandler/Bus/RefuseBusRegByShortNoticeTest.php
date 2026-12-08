@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Command\Bus\RefuseBusRegByShortNotice as Cmd;
 use Dvsa\Olcs\Api\Entity\Bus\BusReg as BusRegEntity;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\Command\Email\SendEbsrRefusedBySn;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Refuse Bus Reg By Short Notice Test
@@ -50,7 +51,7 @@ final class RefuseBusRegByShortNoticeTest extends AbstractCommandHandlerTestCase
         $busReg->shouldReceive('refuseByShortNotice')->with(null)->once()->andReturnNull();
         $busReg->expects('getId')->withNoArgs()->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn(true);
-        $ebsrSubmissions = m::mock();
+        $ebsrSubmissions = m::mock(ArrayCollection::class);
         $busReg->expects('getEbsrSubmissions')->withNoArgs()->andReturn($ebsrSubmissions);
         $first = m::mock();
         $ebsrSubmissions->expects('first')->withNoArgs()->andReturn($first);

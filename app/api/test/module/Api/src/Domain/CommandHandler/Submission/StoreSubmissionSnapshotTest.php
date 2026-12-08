@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class StoreSubmissionSnapshotTest extends AbstractCommandHandlerTestCase
 {
@@ -48,7 +49,7 @@ final class StoreSubmissionSnapshotTest extends AbstractCommandHandlerTestCase
         $case->expects('getId')->withNoArgs()->andReturn($caseId);
         $case->expects('getLicence')->withNoArgs()->andReturn($licence);
 
-        $submissionType = m::mock();
+        $submissionType = m::mock(RefData::class);
         $submission->expects('getSubmissionType')->withNoArgs()->andReturn($submissionType);
         $submissionType->expects('getDescription')->withNoArgs()->andReturn('DESC');
         $submission->expects('getCase')->withNoArgs()->andReturn($case);

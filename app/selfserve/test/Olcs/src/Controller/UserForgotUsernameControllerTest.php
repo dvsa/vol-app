@@ -14,6 +14,9 @@ use Olcs\Controller\UserForgotUsernameController as Sut;
 use ReflectionClass;
 use LmcRbacMvc\Service\AuthorizationService;
 use Common\Service\Cqrs\Response;
+use Laminas\Http\Request;
+use Laminas\Mvc\Controller\Plugin\Redirect;
+use Laminas\Mvc\Controller\Plugin\Params;
 
 final class UserForgotUsernameControllerTest extends TestCase
 {
@@ -53,7 +56,7 @@ final class UserForgotUsernameControllerTest extends TestCase
 
     public function testIndexActionForGet(): void
     {
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -73,7 +76,7 @@ final class UserForgotUsernameControllerTest extends TestCase
 
     public function testIndexActionForPostWithCancel(): void
     {
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -87,7 +90,7 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(true);
 
-        $redirect = m::mock();
+        $redirect = m::mock(Redirect::class);
         $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRoute')
             ->with('index')
@@ -106,7 +109,7 @@ final class UserForgotUsernameControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -123,7 +126,7 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -158,7 +161,7 @@ final class UserForgotUsernameControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -175,7 +178,7 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -210,7 +213,7 @@ final class UserForgotUsernameControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -230,7 +233,7 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -258,7 +261,7 @@ final class UserForgotUsernameControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -275,7 +278,7 @@ final class UserForgotUsernameControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 

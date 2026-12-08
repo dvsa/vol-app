@@ -44,7 +44,7 @@ final class RangeSubsetGeneratorTest extends MockeryTestCase
         $expectedRanges = array_values(array_intersect_key($ranges, array_flip($expectedRangeIndexes)));
 
         $irhpCandidatePermit = m::mock(IrhpCandidatePermit::class);
-        $assignedEmissionsCategory = m::mock();
+        $assignedEmissionsCategory = m::mock(RefData::class);
         $irhpCandidatePermit
             ->expects('getAssignedEmissionsCategory')
             ->withNoArgs()

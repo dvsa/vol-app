@@ -117,7 +117,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['application' => 863, 'user' => 234, 'action' => 'D', 'dob' => '2015-11-26']);
 
         $user = $this->loggedInUser;
-        $contactDetails = m::mock();
+        $contactDetails = m::mock(ContactDetails::class);
         $this->loggedInUser->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
         $person = m::mock();
         $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);

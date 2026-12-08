@@ -80,7 +80,7 @@ final class LicenceTest extends QueryHandlerTestCase
             ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn(false)
             ->once();
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $licence->shouldReceive('getStatus')->withNoArgs()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
@@ -158,7 +158,7 @@ final class LicenceTest extends QueryHandlerTestCase
             ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn(true)
             ->once();
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $licence->shouldReceive('getStatus')->withNoArgs()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
@@ -239,7 +239,7 @@ final class LicenceTest extends QueryHandlerTestCase
             )
             ->shouldReceive('isSpecialRestricted')->withNoArgs()->andReturn(true)->once()
             ->shouldReceive('isExpiring')->with()->once()->andReturn($isExpiring);
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $licence->shouldReceive('getStatus')->withNoArgs()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);
@@ -337,7 +337,7 @@ final class LicenceTest extends QueryHandlerTestCase
                     ->getMock()
             )
             ->shouldReceive('isSpecialRestricted')->withNoArgs()->andReturn(true)->once();
-        $status = m::mock();
+        $status = m::mock(RefData::class);
         $licence->shouldReceive('getStatus')->withNoArgs()->andReturn($status);
         $status->shouldReceive('getId')->withNoArgs()
             ->andReturn(LicenceEntity::LICENCE_STATUS_VALID);

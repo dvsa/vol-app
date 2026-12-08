@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use Laminas\I18n\Translator\Translator;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Abstract permit email tester
@@ -122,7 +123,7 @@ abstract class AbstractPermitTestCase extends AbstractCommandHandlerTestCase
         $this->applicationEntity = m::mock($this->applicationEntityClass);
         $this->applicationEntity->shouldReceive('getApplicationRef')->withNoArgs()->andReturn($this->applicationRef);
         $this->applicationEntity->shouldReceive('getId')->withNoArgs()->andReturn($this->permitAppId);
-        $this->licence = m::mock();
+        $this->licence = m::mock(Licence::class);
         $this->applicationEntity->shouldReceive('getLicence')->withNoArgs()->andReturn($this->licence);
         $this->licence->shouldReceive('getOrganisation')
             ->atMost(2)

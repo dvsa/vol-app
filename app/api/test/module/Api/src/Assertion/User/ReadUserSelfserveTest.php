@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Read User Selfserve Test
@@ -39,7 +40,7 @@ final class ReadUserSelfserveTest extends MockeryTestCase
         mixed $expected
     ): void {
         $currentUserOrgUser = m::mock(OrganisationUser::class);
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $currentUserOrgUser->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
         $organisation->expects('getId')->withNoArgs()->andReturn($currentUserEntityId);
 
@@ -48,7 +49,7 @@ final class ReadUserSelfserveTest extends MockeryTestCase
             ->withNoArgs()->twice()->andReturn(new ArrayCollection([$currentUserOrgUser]));
 
         $userOrgUser = m::mock(OrganisationUser::class);
-        $organisationMock = m::mock();
+        $organisationMock = m::mock(Organisation::class);
         $userOrgUser->expects('getOrganisation')->withNoArgs()->andReturn($organisationMock);
         $organisationMock->expects('getId')->withNoArgs()->andReturn($userEntityId);
 

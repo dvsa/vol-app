@@ -19,6 +19,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Transfer\Query\Variation\TypeOfLicence as Qry;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Type Of Licence Test
@@ -45,12 +46,12 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(true);
 
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
         $licenceType->expects('getId')
             ->withNoArgs()
             ->andReturn('curLicType');
-        $vehicleType = m::mock();
+        $vehicleType = m::mock(RefData::class);
         $licence->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
         $vehicleType->expects('getId')
             ->withNoArgs()

@@ -14,6 +14,8 @@ use Dvsa\Olcs\Transfer\Command\Licence\CreateVariation;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Processing\CreateVariationProcessingService;
+use Common\Service\Cqrs\Response;
+use Laminas\Form\FormInterface;
 
 /**
  * Create Variation Processing Service Test
@@ -69,7 +71,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
 
         $result = ['id' => ['application' => 111]];
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->expects('isOk')->withNoArgs()
             ->andReturn(true)
             ->shouldReceive('getResult')->withNoArgs()->once()
@@ -105,7 +107,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $mockRequest = m::mock(\Laminas\Http\Request::class);
 
         // Mocks
-        $mockForm = m::mock();
+        $mockForm = m::mock(FormInterface::class);
 
         // Expectations
         $this->formHelper->expects('createFormWithRequest')
@@ -133,7 +135,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $postData = ['foo' => 'bar'];
 
         // Mocks
-        $mockForm = m::mock();
+        $mockForm = m::mock(FormInterface::class);
 
         // Expectations
         $this->formHelper->expects('createFormWithRequest')

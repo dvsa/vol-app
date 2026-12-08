@@ -21,6 +21,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Mockery as m;
 use Dvsa\Olcs\Email\Exception\EmailNotSentException;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
 {
@@ -360,7 +361,7 @@ final class FirstTmLetterTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()->andReturn($dataProvider['licence']['translateToWelsh']);
 
         // organisation chain used in both generateDocuments + email
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $licence->shouldReceive('getOrganisation')->withNoArgs()->atLeast()->once()->andReturn($organisation);
         $organisation->expects('getAllowEmail')->withNoArgs()
             ->andReturn($dataProvider['licence']['organisation']['allowEmail']);

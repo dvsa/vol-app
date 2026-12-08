@@ -8,6 +8,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\Validation\Handlers\AbstractHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Validation\Handlers\Document\CanCreateDocument;
+use Doctrine\Common\Collections\ArrayCollection;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Validation\Handlers\Document\CanCreateDocument::class)]
 final class CanCreateDocumentTest extends AbstractHandlerTestCase
@@ -77,7 +78,7 @@ final class CanCreateDocumentTest extends AbstractHandlerTestCase
         $organisation->setId(876);
         $mockUser = $this->mockUser();
         $mockUser->shouldReceive('isSystemUser')->withNoArgs()->twice()->andReturn(false);
-        $organisationUsers = m::mock();
+        $organisationUsers = m::mock(ArrayCollection::class);
         $mockUser->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
         $organisationUsers->shouldReceive('isEmpty')->with()->once()->andReturn(false);
         $mockUser->shouldReceive('getRelatedOrganisation')->with()->once()->andReturn($organisation);

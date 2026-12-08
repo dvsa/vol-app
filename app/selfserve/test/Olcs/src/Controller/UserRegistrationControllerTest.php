@@ -20,6 +20,9 @@ use Olcs\Session\ConsultantRegistration;
 use ReflectionClass;
 use LmcRbacMvc\Service\AuthorizationService;
 use Common\Service\Cqrs\Response;
+use Laminas\Http\Request;
+use Laminas\Mvc\Controller\Plugin\Redirect;
+use Laminas\Mvc\Controller\Plugin\Params;
 
 final class UserRegistrationControllerTest extends TestCase
 {
@@ -80,7 +83,7 @@ final class UserRegistrationControllerTest extends TestCase
 
     public function testAddActionForGet(): void
     {
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -136,7 +139,7 @@ final class UserRegistrationControllerTest extends TestCase
 
     public function testAddActionForPostWithCancel(): void
     {
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -150,7 +153,7 @@ final class UserRegistrationControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(true);
 
-        $redirect = m::mock();
+        $redirect = m::mock(Redirect::class);
         $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRoute')
             ->with('index')
@@ -176,7 +179,7 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -194,7 +197,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -234,7 +237,7 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
@@ -257,7 +260,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -327,7 +330,7 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
@@ -353,7 +356,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -414,7 +417,7 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
@@ -438,7 +441,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(false);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -501,7 +504,7 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
@@ -519,7 +522,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(true);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
@@ -572,7 +575,7 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
@@ -596,7 +599,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(true);
 
-        $mockParams = m::mock();
+        $mockParams = m::mock(Params::class);
         $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
         $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 

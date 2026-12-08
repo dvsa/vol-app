@@ -13,6 +13,7 @@ use Olcs\Listener\RouteParam\CaseMarker;
 use Mockery as m;
 use Olcs\Listener\RouteParams;
 use Olcs\Service\Marker\MarkerService;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class CaseMarkerTest extends TestCase
 {
@@ -26,7 +27,7 @@ final class CaseMarkerTest extends TestCase
         $this->sut = new CaseMarker();
 
         $this->mockQueryService = m::mock();
-        $this->mockAnnotationBuilderService = m::mock();
+        $this->mockAnnotationBuilderService = m::mock(AnnotationBuilder::class);
 
         $this->sut->setAnnotationBuilderService($this->mockAnnotationBuilderService);
         $this->sut->setQueryService($this->mockQueryService);

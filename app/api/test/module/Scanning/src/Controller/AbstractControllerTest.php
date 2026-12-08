@@ -13,6 +13,7 @@ namespace Dvsa\OlcsTest\Scanning\Controller;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Logging\Log\Logger;
+use Laminas\Http\Headers;
 
 /**
  * Abstract controller test
@@ -43,7 +44,7 @@ final class AbstractControllerTest extends MockeryTestCase
             ->andReturnSelf()
             ->shouldReceive('getHeaders')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
+                m::mock(Headers::class)
                 ->expects('addHeaderLine')
                 ->with('Content-Type', 'application/problem+json')
                 ->andReturnNull()

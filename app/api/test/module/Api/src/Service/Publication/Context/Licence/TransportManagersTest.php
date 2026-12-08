@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink;
 use Dvsa\Olcs\Api\Service\Publication\Context\Licence\TransportManagers;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Class TransportManagersTest
@@ -19,7 +20,7 @@ final class TransportManagersTest extends MockeryTestCase
     public function testProvideEmpty(): void
     {
         $publicationLink = m::mock(PublicationLink::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $publicationLink->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getTmLicences')->withNoArgs()
             ->andReturn(new ArrayCollection());
@@ -40,7 +41,7 @@ Test the application transport managers filter')]
         $tma2 = $this->setupTransportManagerApplication();
 
         $publicationLink = m::mock(PublicationLink::class);
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $publicationLink->expects('getLicence')->withNoArgs()->andReturn($licence);
         $licence->expects('getTmLicences')->withNoArgs()
             ->andReturn(new ArrayCollection([$tma1, $tma2]));

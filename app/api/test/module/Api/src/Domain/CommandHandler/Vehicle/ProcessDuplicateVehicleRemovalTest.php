@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Domain\Command\Vehicle\ProcessDuplicateVehicleRemoval as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\Vehicle\RemoveDuplicateVehicle as RemoveDuplicateVehicleCmd;
 use Dvsa\Olcs\Email\Domain\Command\SendEmail as SendEmailCmd;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
+use Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle;
 
 /**
  * Process Duplicate Vehicle Removal Test
@@ -73,7 +74,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->once()
             ->getMock();
 
-        $licenceVehicle1 = m::mock()
+        $licenceVehicle1 = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -92,7 +93,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->andReturnNull()
             ->getMock();
 
-        $licenceVehicle2 = m::mock()
+        $licenceVehicle2 = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -189,7 +190,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
 
         $mockLicence = m::mock(LicenceEntity::class);
 
-        $licenceVehicle = m::mock()
+        $licenceVehicle = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -251,7 +252,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->once()
             ->getMock();
 
-        $licenceVehicle = m::mock()
+        $licenceVehicle = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -334,7 +335,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->once()
             ->getMock();
 
-        $licenceVehicle1 = m::mock()
+        $licenceVehicle1 = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -352,7 +353,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->once()
             ->getMock();
 
-        $licenceVehicle2 = m::mock()
+        $licenceVehicle2 = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -370,7 +371,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->once()
             ->getMock();
 
-        $licenceVehicle3 = m::mock()
+        $licenceVehicle3 = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
@@ -475,7 +476,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->once()
             ->getMock();
 
-        $licenceVehicle = m::mock()
+        $licenceVehicle = m::mock(LicenceVehicle::class)
             ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()

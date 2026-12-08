@@ -20,6 +20,9 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Generator;
 use Dvsa\Olcs\Transfer\Command\Document\Upload;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
+use Dvsa\Olcs\Api\Entity\Application\Application;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Snapshot Test
@@ -45,12 +48,12 @@ final class SnapshotTest extends AbstractCommandHandlerTestCase
 
         $tma = m::mock(TransportManagerApplication::class);
 
-        $transportManager = m::mock();
+        $transportManager = m::mock(TransportManager::class);
         $tma->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn($transportManager);
         $transportManager->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(222);
 
-        $application = m::mock();
+        $application = m::mock(Application::class);
         $tma->shouldReceive('getApplication')->withNoArgs()->times(3)->andReturn($application);
         $application->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(333);
@@ -60,7 +63,7 @@ final class SnapshotTest extends AbstractCommandHandlerTestCase
         $licence->expects('getId')->withNoArgs()
             ->andReturn(444);
 
-        $tmApplicationStatus = m::mock();
+        $tmApplicationStatus = m::mock(RefData::class);
         $tma->expects('getTmApplicationStatus')->withNoArgs()->andReturn($tmApplicationStatus);
         $tmApplicationStatus->expects('getId')->withNoArgs()
             ->andReturn($tmaStatus);

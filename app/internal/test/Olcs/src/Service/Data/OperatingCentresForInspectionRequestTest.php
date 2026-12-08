@@ -9,6 +9,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\InspectionRequest\OperatingCentres as Qry;
 use Mockery as m;
 use Olcs\Service\Data\OperatingCentresForInspectionRequest;
+use Common\Service\Cqrs\Response;
 
 /**
  * OperatingCentresForInspectionRequest Service test
@@ -106,7 +107,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
@@ -127,7 +128,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)

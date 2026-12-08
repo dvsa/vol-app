@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\LocalAuthority;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\LocalAuthority\LocalAuthorityList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class LocalAuthority Test
@@ -75,7 +76,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -99,7 +100,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

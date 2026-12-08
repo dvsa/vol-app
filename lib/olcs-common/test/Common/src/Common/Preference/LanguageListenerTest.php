@@ -11,6 +11,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\EventManager\EventManagerInterface;
 use Laminas\Http\Request;
 use Laminas\Mvc\MvcEvent;
+use Common\Preference\Language;
+use Common\Service\Helper\FlashMessengerHelperService;
 
 final class LanguageListenerTest extends MockeryTestCase
 {
@@ -28,8 +30,8 @@ final class LanguageListenerTest extends MockeryTestCase
     #[\Override]
     protected function setUp(): void
     {
-        $this->languagePref = m::mock();
-        $this->flashMessenger = m::mock();
+        $this->languagePref = m::mock(Language::class);
+        $this->flashMessenger = m::mock(FlashMessengerHelperService::class);
         $this->translator = m::mock();
 
         $sm = new ServiceManager();

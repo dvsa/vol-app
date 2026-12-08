@@ -19,6 +19,8 @@ use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
 use Dvsa\Olcs\Transfer\Command\Irfo\GenerateIrfoGvPermit as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermitType;
 
 /**
  * Generate Irfo Gv Permit Test
@@ -53,10 +55,10 @@ final class GenerateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
         $irfoGvPermit->expects('isGeneratable')->withNoArgs()->andReturn(true);
         $irfoGvPermit->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($id);
         $irfoGvPermit->expects('getNoOfCopies')->withNoArgs()->andReturn($noOfCopies);
-        $organisation = m::mock();
+        $organisation = m::mock(Organisation::class);
         $irfoGvPermit->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisation);
         $organisation->shouldReceive('getId')->withNoArgs()->twice()->andReturn($orgId);
-        $irfoGvPermitType = m::mock();
+        $irfoGvPermitType = m::mock(IrfoGvPermitType::class);
         $irfoGvPermit->expects('getIrfoGvPermitType')->withNoArgs()->andReturn($irfoGvPermitType);
         $irfoCountry = m::mock();
         $irfoGvPermitType->expects('getIrfoCountry')->withNoArgs()->andReturn($irfoCountry);

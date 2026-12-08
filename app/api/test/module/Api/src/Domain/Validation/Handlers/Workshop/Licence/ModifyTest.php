@@ -79,7 +79,7 @@ final class ModifyTest extends AbstractHandlerTestCase
 
         $workshops[0]->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($licenceId)
                 ->once()
@@ -125,7 +125,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         $mockApplication = m::mock(Application::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                     ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licence)
                     ->once()

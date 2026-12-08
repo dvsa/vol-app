@@ -11,6 +11,7 @@ use Laminas\Http\Response;
 use Laminas\View\Model\ViewModel;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Http\Request;
 
 /**
  * CRUD Table Trait Test
@@ -121,7 +122,7 @@ final class CrudTableTraitTest extends MockeryTestCase
 
     public function testDeleteAction(): void
     {
-        $request = m::mock()
+        $request = m::mock(Request::class)
             ->expects('isPost')->withNoArgs()
             ->andReturn(false)
             ->getMock();

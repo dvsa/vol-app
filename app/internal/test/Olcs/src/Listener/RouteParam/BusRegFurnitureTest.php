@@ -17,6 +17,8 @@ use Olcs\Listener\RouteParams;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\View\Model\ViewModel;
+use Common\Service\Cqrs\Response;
+use Laminas\View\Helper\Placeholder;
 
 final class BusRegFurnitureTest extends MockeryTestCase
 {
@@ -33,7 +35,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
 
     public function setupMockBusReg(mixed $data): void
     {
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($data);
 
@@ -91,7 +93,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
 
         $this->setupMockBusReg($busReg);
 
-        $mockPlaceholder = m::mock()
+        $mockPlaceholder = m::mock(Placeholder::class)
             ->shouldReceive('getContainer')
             ->once()
             ->with('status')

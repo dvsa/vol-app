@@ -10,6 +10,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Assertion\Licence\UpdateLicenceType;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Check whether the current user can update the type of licence for the given licence
@@ -32,12 +33,12 @@ final class UpdateLicenceTypeTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class);
 
-        $goodsOrPsv = m::mock();
+        $goodsOrPsv = m::mock(RefData::class);
         $licence->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsv);
         $goodsOrPsv->shouldReceive('getId')->withNoArgs()
             ->andReturn($licCat);
 
-        $licenceType = m::mock();
+        $licenceType = m::mock(RefData::class);
         $licence->shouldReceive('getLicenceType')->withNoArgs()->zeroOrMoreTimes()->andReturn($licenceType);
         $licenceType->shouldReceive('getId')->withNoArgs()
             ->andReturn($licTyp);

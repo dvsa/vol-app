@@ -17,6 +17,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Repository\InspectionRequest as InspectionRequestRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Application Inspection Request List Test
@@ -38,7 +39,7 @@ final class ApplicationInspectionRequestListTest extends QueryHandlerTestCase
     {
         $query = Query::create(['application' => 1]);
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Application::class)
             ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()

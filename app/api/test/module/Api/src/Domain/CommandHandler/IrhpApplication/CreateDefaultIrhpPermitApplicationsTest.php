@@ -33,7 +33,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
@@ -101,7 +101,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
@@ -129,7 +129,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $stockId = 22;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
@@ -188,7 +188,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpApplicationId = 5;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);

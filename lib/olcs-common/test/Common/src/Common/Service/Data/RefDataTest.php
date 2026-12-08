@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\RefData;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\RefData\RefDataList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class RefDataTest
@@ -149,7 +150,7 @@ final class RefDataTest extends RefDataTestCase
                 }
             );
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -176,7 +177,7 @@ final class RefDataTest extends RefDataTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

@@ -26,6 +26,7 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture;
 use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Service\Lva\SectionAccessService;
 
 /**
  * Application Test
@@ -54,7 +55,7 @@ final class ApplicationTest extends QueryHandlerTestCase
 
         $this->mockedSmServices = [
             'FeesHelperService' => m::mock(),
-            'SectionAccessService' => m::mock(),
+            'SectionAccessService' => m::mock(SectionAccessService::class),
             AuthorizationService::class => m::mock(AuthorizationService::class),
             SmsNumberCapture::class => new SmsNumberCapture($this->toggleService),
         ];
@@ -85,7 +86,7 @@ final class ApplicationTest extends QueryHandlerTestCase
             ->once()
             ->shouldReceive('getLicence')->withNoArgs()->times(3)
             ->andReturn(
-                m::mock()
+                m::mock(Licence::class)
                 ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(222)
                 ->once()

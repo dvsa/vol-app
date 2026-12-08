@@ -10,6 +10,8 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermit;
 use Dvsa\Olcs\Api\Service\Qa\PostSubmit\IrhpApplicationPostSubmitHandler;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * IrhpApplicationPostSubmitHandlerTest
@@ -68,12 +70,12 @@ final class IrhpApplicationPostSubmitHandlerTest extends MockeryTestCase
 
         $irhpPermits = [$irhpPermit1, $irhpPermit2];
 
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('isEcmtRemoval')
             ->withNoArgs()
             ->andReturnTrue();
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
@@ -87,7 +89,7 @@ final class IrhpApplicationPostSubmitHandlerTest extends MockeryTestCase
 
     public function testHandleWhenNotEcmtRemoval(): void
     {
-        $irhpPermitType = m::mock();
+        $irhpPermitType = m::mock(IrhpPermitType::class);
         $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
         $irhpPermitType->expects('isEcmtRemoval')
             ->withNoArgs()

@@ -30,6 +30,7 @@ use Dvsa\Olcs\Api\Service\Publication\PublicationGenerator;
 use Dvsa\Olcs\Api\Domain\Command\Result as ResultCmd;
 use Dvsa\Olcs\Api\Domain\Query\Bookmark\UnpublishedImpounding as UnpublishedImpoundingQry;
 use Dvsa\Olcs\Api\Entity\Venue as VenueEntity;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Publish Impounding Test
@@ -436,7 +437,7 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         $caseMock = m::mock(CasesEntity::class);
         $caseMock->expects('getCaseType')->withNoArgs()->andReturn($this->refData[$caseType]);
 
-        $outcomeMock = m::mock();
+        $outcomeMock = m::mock(RefData::class);
         $outcomeMock->expects('getDescription')->withNoArgs()->andReturn('Withdrawn');
 
         $impoundingMock = m::mock(ImpoundingEntity::class);

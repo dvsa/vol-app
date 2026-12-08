@@ -19,6 +19,7 @@ use Dvsa\Olcs\Api\Service\Permits\Fees\EcmtApplicationFeeCommandCreator;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\ResetToNotYetSubmittedFromCancelled as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * Reset to Not Yet Submitted from Cancelled test
@@ -60,7 +61,7 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
         );
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $firstIrhpPermitApplication = m::mock();
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $irhpApplication
             ->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()

@@ -20,6 +20,8 @@ use Laminas\Stdlib\Parameters;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Mvc\Controller\Plugin\Url;
+use Laminas\Mvc\Controller\Plugin\Redirect;
 
 /**
  * When the API refuses for a missing SMS number, the user is told why and sent to the addresses page.
@@ -71,7 +73,7 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
     {
         $this->sut->shouldReceive('addErrorMessage')->once()->with('Give an SMS number')->andReturnNull();
         $this->flashMessengerHelper->shouldReceive('addUnknownError')->never();
-        $redirect = m::mock();
+        $redirect = m::mock(Redirect::class);
         $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRoute')
             ->once()
@@ -81,7 +83,7 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
 
     public function testPayPathRefusalShowsSmsMessage(): void
     {
-        $url = m::mock();
+        $url = m::mock(Url::class);
         $this->sut->shouldAllowMockingMethod('url')->expects('url')->withNoArgs()->andReturn($url);
         $url->expects('fromRoute')
             ->with('lva-application/result', ['action' => 'payment-result'], ['force_canonical' => true], true)->andReturn('https://redirect');
@@ -127,7 +129,7 @@ final class PaymentSubmissionSmsNumberTest extends MockeryTestCase
         $this->sut->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')->once()->andReturn($response);
 
         $this->flashMessengerHelper->shouldReceive('addUnknownError')->withNoArgs()->once()->andReturnNull();
-        $redirect = m::mock();
+        $redirect = m::mock(Redirect::class);
         $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
         $redirect->shouldReceive('toRoute')
             ->once()

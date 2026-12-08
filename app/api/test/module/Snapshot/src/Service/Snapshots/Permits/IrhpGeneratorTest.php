@@ -14,6 +14,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\PhpRenderer;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Class IrhpGeneratorTest
@@ -84,7 +86,7 @@ final class IrhpGeneratorTest extends MockeryTestCase
         $html = '<html>';
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $name = m::mock();
+        $name = m::mock(RefData::class);
         $irhpPermitType->expects('getName')->withNoArgs()->andReturn($name);
         $name->shouldReceive('getDescription')->withNoArgs()->once()->andReturn($permitTypeDescription);
         $irhpPermitType->shouldReceive('getId')->once()->withNoArgs()->andReturn($permitTypeId);
@@ -97,7 +99,7 @@ final class IrhpGeneratorTest extends MockeryTestCase
 
         $irhpApplication->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($irhpPermitType);
 
-        $licence = m::mock();
+        $licence = m::mock(Licence::class);
         $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
         $organisation = m::mock();
         $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);

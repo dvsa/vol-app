@@ -61,7 +61,7 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
         $communityLicenceSuspensions = new ArrayCollection();
         $communityLicenceSuspensions->add($mockCommunityLicenceSuspension);
 
-        $mockCommunityLicence = m::mock()
+        $mockCommunityLicence = m::mock(CommunityLic::class)
             ->shouldReceive('setStatus')
             ->with($this->refData[CommunityLic::STATUS_ACTIVE])
             ->once()

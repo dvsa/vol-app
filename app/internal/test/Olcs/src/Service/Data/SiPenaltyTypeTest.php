@@ -10,6 +10,7 @@ use Dvsa\Olcs\Transfer\Query\Si\SiPenaltyTypeListData as Qry;
 use Mockery as m;
 use Olcs\Service\Data\SiPenaltyType;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Common\Service\Cqrs\Response;
 
 final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
 {
@@ -51,7 +52,7 @@ final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
@@ -78,7 +79,7 @@ final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
+        $mockResponse = m::mock(Response::class)
             ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()

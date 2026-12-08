@@ -597,7 +597,7 @@ final class IrhpPermitEntityTest extends EntityTester
         $permitNumber = 473;
         $stockValidTo = new DateTime('2200-10-10 10:10:10');
 
-        $irhpPermitStock = m::mock();
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
         $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
         $irhpPermitStock->shouldReceive('getValidTo')
             ->once()

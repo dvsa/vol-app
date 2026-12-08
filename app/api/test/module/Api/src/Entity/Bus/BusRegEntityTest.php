@@ -22,6 +22,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData as RefDataEntity;
 use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Domain\Exception\ForbiddenException;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 /**
  * BusReg Entity Unit Tests
@@ -2220,7 +2221,7 @@ final class BusRegEntityTest extends EntityTester
         $publication3 = m::mock(PublicationEntity::class)->makePartial();
         $publication3->shouldReceive('isNew')->withNoArgs()->once()->andReturn(true);
         $publication3->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($pub3No);
-        $trafficArea = m::mock();
+        $trafficArea = m::mock(TrafficArea::class);
         $publication3->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
         $trafficArea->shouldReceive('getName')->withNoArgs()->once()->andReturn($pub3TrafficArea);
 
@@ -2228,7 +2229,7 @@ final class BusRegEntityTest extends EntityTester
         $publication4 = m::mock(PublicationEntity::class)->makePartial();
         $publication4->shouldReceive('isNew')->withNoArgs()->once()->andReturn(true);
         $publication4->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($pub4No);
-        $trafficAreaMock = m::mock();
+        $trafficAreaMock = m::mock(TrafficArea::class);
         $publication4->expects('getTrafficArea')->withNoArgs()->andReturn($trafficAreaMock);
         $trafficAreaMock->shouldReceive('getName')->withNoArgs()->once()->andReturn($pub4TrafficArea);
 

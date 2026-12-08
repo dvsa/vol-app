@@ -15,6 +15,7 @@ use Laminas\Navigation\Navigation;
 use Olcs\Controller\Bus\Short\BusShortController as Sut;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Bus Short Controller Test
@@ -48,7 +49,7 @@ final class BusShortControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($data);

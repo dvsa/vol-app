@@ -15,6 +15,7 @@ use Dvsa\Olcs\Transfer\Command\ContinuationDetail\Submit as UpdateCommand;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail as ContinuationDetailEntity;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * SubmitTest
@@ -120,7 +121,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $continuationDetail->setId(154);
         $continuationDetail->setSignatureType($this->refData[RefData::SIG_DIGITAL_SIGNATURE]);
         $continuationDetail->setLicence(
-            m::mock()
+            m::mock(Licence::class)
                 ->shouldReceive('getId')->with()->twice()->andReturn(654)
                 ->shouldReceive('getVersion')->with()->once()->andReturn(99)
                 ->shouldReceive('getTotAuthVehicles')->with()->once()->andReturn(456)
