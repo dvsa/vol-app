@@ -53,9 +53,6 @@ class NotifyMessageEntityTest extends EntityTester
 
     public function testDatetimeTypeIsRestored(): void
     {
-        if (!Type::hasType('datetime')) {
-            $this->markTestSkipped('no datetime type registered');
-        }
         $before = Type::getType('datetime')::class;
 
         $this->testRequestedOnSurvivesTheAppDateTimeType();
