@@ -1,5 +1,5 @@
 {
-  "Comment": "Orchestrates the full IDP pipeline for a FinancialEvidenceDocumentSubmitted event from the VOL app (vol.api). Checks for an existing Classification S3 tag, optionally runs the Classification SM, then runs Extraction and AI Analysis SMs synchronously. Emits FinancialDocumentAnalysed on the default event bus.",
+  "Comment": "Orchestrates the full IDP pipeline for a FinancialEvidenceDocumentSubmitted event from the VOL app (vol.api). Confirms GuardDuty has tagged the document clean, checks for an existing Classification S3 tag, optionally runs the Classification SM, then runs Extraction and AI Analysis SMs synchronously. Emits FinancialDocumentAnalysed on the default event bus.",
   "StartAt": "BuildPipelineInput",
   "TimeoutSeconds": 2700,
   "States": {
@@ -30,7 +30,7 @@
         "Key.$": "$.key"
       },
       "ResultPath": "$.s3Tags",
-      "Next": "IsAlreadyClassified",
+      "Next": "EvaluateScanStatus",
       "Retry": [
         {
           "ErrorEquals": ["S3.ServiceException", "ThrottlingException"],
@@ -46,6 +46,34 @@
           "Next": "EmitFailedEvent"
         }
       ]
+    },
+    "EvaluateScanStatus": {
+      "Type": "Pass",
+      "QueryLanguage": "JSONata",
+      "Comment": "scanStatus is MISSING when the object has no GuardDuty tag.",
+      "Output": "{% ( $scan := $filter($states.input.s3Tags.TagSet, function($t){ $t.Key = 'GuardDutyMalwareScanStatus' })[0].Value; $merge([$states.input, { 'scanStatus': $exists($scan) ? $scan : 'MISSING', 'scanTagAttempts': ($exists($states.input.scanTagAttempts) ? $states.input.scanTagAttempts : 0) + 1 }]) ) %}",
+      "Next": "IsScannedClean"
+    },
+    "IsScannedClean": {
+      "Type": "Choice",
+      "QueryLanguage": "JSONata",
+      "Comment": "Before IsAlreadyClassified, so classified documents cannot bypass the check. A missing tag is retried: the submit can arrive while the scan is still running.",
+      "Choices": [
+        {
+          "Condition": "{% $states.input.scanStatus = 'NO_THREATS_FOUND' %}",
+          "Next": "IsAlreadyClassified"
+        },
+        {
+          "Condition": "{% $states.input.scanStatus = 'MISSING' and $states.input.scanTagAttempts < 18 %}",
+          "Next": "WaitForScanTag"
+        }
+      ],
+      "Default": "EmitSkippedNotCleanEvent"
+    },
+    "WaitForScanTag": {
+      "Type": "Wait",
+      "Seconds": 10,
+      "Next": "GetExistingClassification"
     },
     "IsAlreadyClassified": {
       "Type": "Choice",
@@ -108,6 +136,20 @@
           "Variable": "$.classificationResult.smOutput.status",
           "StringEquals": "FAILED",
           "Next": "EmitFailedEvent"
+        },
+        {
+          "Comment": "The upload-triggered execution classified it first: re-read the tag and reuse it.",
+          "And": [
+            {
+              "Variable": "$.classificationResult.smOutput.reasonCode",
+              "IsPresent": true
+            },
+            {
+              "Variable": "$.classificationResult.smOutput.reasonCode",
+              "StringEquals": "ALREADY_CLASSIFIED"
+            }
+          ],
+          "Next": "GetExistingClassification"
         },
         {
           "Variable": "$.classificationResult.smOutput.status",
@@ -319,6 +361,25 @@
               "application_id.$": "$.applicationId",
               "status": "SKIPPED",
               "reason": "Document is not a supported type for analysis"
+            },
+            "DetailType": "DocumentProcessing-FinancialDocumentSkipped",
+            "Source": "custom.documentProcessing"
+          }
+        ]
+      },
+      "End": true
+    },
+    "EmitSkippedNotCleanEvent": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::events:putEvents",
+      "Parameters": {
+        "Entries": [
+          {
+            "Detail": {
+              "analysis_token.$": "$.analysisToken",
+              "application_id.$": "$.applicationId",
+              "status": "SKIPPED",
+              "reason": "Document is not tagged clean by GuardDuty"
             },
             "DetailType": "DocumentProcessing-FinancialDocumentSkipped",
             "Source": "custom.documentProcessing"

@@ -314,9 +314,8 @@ Both PHPUnit configs register `Support\DoctrineDeprecations` as a bootstrap
 extension, so every run ends with the Doctrine deprecations it triggered:
 
 ```
-5 distinct Doctrine deprecations (248 occurrences):
+4 distinct Doctrine deprecations (214 occurrences):
   207x https://github.com/doctrine/orm/issues/11313
-  34x https://github.com/doctrine/collections/pull/472
   4x https://github.com/doctrine/collections/pull/389
   2x https://github.com/doctrine/orm/issues/12192
   1x https://github.com/doctrine/orm/pull/12005
@@ -456,6 +455,46 @@ reviewed act:
 REGENERATE_SCHEMA_DRIFT_BASELINE=1 vendor/bin/phpunit \
   -c phpunit-integration.xml --filter SchemaDriftTest
 ```
+
+## Getters and stored values
+
+An in-memory `Criteria` filter (`$collection->matching($criteria)` on a list
+that is already loaded) can read a field of each record in two ways: by calling
+its getter, or by reading the stored property. doctrine/collections 2 called
+the getter. Version 3, which the API has used since VOL-7595, always reads the
+stored property.
+
+`app/api/test/module/Api/src/Entity/GetterReadsStoredValueTest.php` checks that
+the two reads give the same value for every mapped field of every entity, with
+the property untouched, set to representative values and set to null. Where the
+two reads agree on those values, a filter sees the value the getter returns. It
+lives in the normal unit suite, so it runs on every PR. Four fields are listed
+as known differences:
+
+- `DocumentAnalysis::$token`: a loaded row holds a stream and the getter
+  returns its bytes as a string, or `''` when nothing is stored.
+- `BusRegSearchView::$isTxcApp`: the `bool` return type converts 0/1 and throws
+  on null.
+- `BusRegSearchView::$organisationId`: there is no getter.
+- `TaskSearchView::$messaging`: the return type is `int` but the column holds
+  `'Y'` or `'N'`, so the getter throws.
+
+None of the four is used in a `Criteria`. When the test fails, either make the
+getter return the stored value, or add the field to the list in the test and
+make sure nothing filters on it in memory.
+
+`app/api/test/integration/src/Entity/FilteredFieldReadTest.php` makes the same
+comparison on rows loaded from the local database, for the fields our filters
+read, and checks that the stored read loads a lazy record and gives the
+getter's value. It runs only in the local integration suite. Its list of
+classes and fields is kept by hand, so when a filter starts reading a new
+field, add the field to it.
+
+Tests in the group `pins-current-behaviour` record how some in-memory filters
+behave today when they meet the values a loaded record holds. They are not
+statements of intended behaviour. They were added so that the move to reading
+the stored property could be shown not to change them. Run them from `app/api`
+with `vendor/bin/phpunit --group pins-current-behaviour`.
 
 ## Table output escaping
 

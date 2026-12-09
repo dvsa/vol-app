@@ -11,6 +11,31 @@ $pageLang = $this->plugin('languageNavigation')->currentLanguage();
 <html lang="<?php echo $this->escapeHtmlAttr($pageLang); ?>" class="govuk-template app-html-class">
 
 <head>
+  <?php
+      $userId = $currentUser->getUniqueId();
+      if (!empty($userId)) {
+          $userType = 'Anonymous';
+          $numberOfVehicles = $currentUser->getNumberOfVehicles();
+          if ($currentUser->isPartner()) {
+              $userType = 'Partner';
+          } elseif ($currentUser->isLocalAuthority()) {
+              $userType = 'Local authority';
+          } elseif ($currentUser->isOperator()) {
+              $userType = 'Operator';
+          } elseif ($currentUser->isTransportManager()) {
+              $userType = 'Transport Manager';
+          }
+    ?>
+    <script type="text/javascript">
+      var dataLayer = window.dataLayer = window.dataLayer || [];
+      dataLayer.push({
+          'userID' : '<?php echo $userId; ?>',
+          'userType' : '<?php echo $userType; ?>',
+          'noOfVehicles': <?php echo $numberOfVehicles; ?>
+      });
+    </script>
+  <?php } ?>
+  <?php echo $this->partial('partials/google-tag-manager'); ?>
   <!-- Meta tags -->
   <meta charset="utf-8">
   <?php if ($cookieBannerMode == 'confirmation'): ?>
@@ -69,34 +94,10 @@ $pageLang = $this->plugin('languageNavigation')->currentLanguage();
 </head>
 
 <body class="govuk-template__body app-body-class selfserve" id="<?php echo $this->pageId(); ?>">
+  <?php echo $this->partial('partials/google-tag-manager-noscript'); ?>
   <script>
     document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
   </script>
-  <?php
-      $userId = $currentUser->getUniqueId();
-      if (!empty($userId)) {
-          $userType = 'Anonymous';
-          $numberOfVehicles = $currentUser->getNumberOfVehicles();
-          if ($currentUser->isPartner()) {
-              $userType = 'Partner';
-          } elseif ($currentUser->isLocalAuthority()) {
-              $userType = 'Local authority';
-          } elseif ($currentUser->isOperator()) {
-              $userType = 'Operator';
-          } elseif ($currentUser->isTransportManager()) {
-              $userType = 'Transport Manager';
-          }
-    ?>
-    <script type="text/javascript">
-      var dataLayer = window.dataLayer = window.dataLayer || [];
-      dataLayer.push({
-          'userID' : '<?php echo $userId; ?>',
-          'userType' : '<?php echo $userType; ?>',
-          'noOfVehicles': <?php echo $numberOfVehicles; ?>
-      });
-    </script>
-  <?php } ?>
-  <?php echo $this->partial('partials/google-tag-manager'); ?>
   <?php echo $this->version(); ?>
 
   <script data-queueit-c='dvsavol' type='text/javascript' src='//static.queue-it.net/script/queueconfigloader.min.js'></script>
