@@ -91,6 +91,27 @@
 }
 
 table {
+  th:has(> .govuk-checkboxes, > .govuk-radios),
+  td:has(> .govuk-checkboxes, > .govuk-radios) {
+    padding-top: 0;
+    padding-bottom: 0;
+    vertical-align: middle;
+  }
+
+  .govuk-checkboxes__input:has(+ .govuk-checkboxes__label > .govuk-visually-hidden:only-child),
+  .govuk-radios__input:has(+ .govuk-radios__label > .govuk-visually-hidden:only-child) {
+    flex-shrink: 0;
+  }
+
+  .govuk-checkboxes__label:has(> .govuk-visually-hidden:only-child),
+  .govuk-radios__label:has(> .govuk-visually-hidden:only-child) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0;
+  }
+
   [type="checkbox"]:not(.govuk-checkboxes__input),
   [type="radio"]:not(.govuk-radios__input) {
     margin: 0.25em auto 0;
