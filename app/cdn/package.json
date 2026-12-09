@@ -9,7 +9,7 @@
     "build:staging": "npm run build:grunt:staging",
     "start": "./node_modules/grunt-cli/bin/grunt serve",
     "pretest": "./node_modules/grunt-cli/bin/grunt browserify:editorJsGovuk",
-    "test": "playwright test --config=test/playwright.config.js",
+    "test": "node --test test/*.test.js && playwright test --config=test/playwright.config.js",
     "assets:save": "node tools/asset-snapshot.mjs save",
     "assets:compare": "node tools/asset-snapshot.mjs compare"
   },
