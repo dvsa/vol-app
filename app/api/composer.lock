@@ -4,7 +4,7 @@
     "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
     "This file is @generated automatically"
   ],
-  "content-hash": "5afb10ff6e9a93b3d6fcd47ba55b72fd",
+  "content-hash": "0700c7a81cb39deec8730d1e85be788b",
   "packages": [
     {
       "name": "alphagov/notifications-php-client",
@@ -513,29 +513,29 @@
     },
     {
       "name": "doctrine/collections",
-      "version": "2.6.0",
+      "version": "3.1.1",
       "source": {
         "type": "git",
         "url": "https://github.com/doctrine/collections.git",
-        "reference": "7713da39d8e237f28411d6a616a3dce5e20d5de2"
+        "reference": "9cc6668eac8bea1b5f2f3d35e73b0e9370836d0c"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/doctrine/collections/zipball/7713da39d8e237f28411d6a616a3dce5e20d5de2",
-        "reference": "7713da39d8e237f28411d6a616a3dce5e20d5de2",
+        "url": "https://api.github.com/repos/doctrine/collections/zipball/9cc6668eac8bea1b5f2f3d35e73b0e9370836d0c",
+        "reference": "9cc6668eac8bea1b5f2f3d35e73b0e9370836d0c",
         "shasum": ""
       },
       "require": {
         "doctrine/deprecations": "^1",
-        "php": "^8.1",
-        "symfony/polyfill-php84": "^1.30"
+        "php": "^8.4",
+        "symfony/polyfill-php86": "^1.36"
       },
       "require-dev": {
         "doctrine/coding-standard": "^14",
         "ext-json": "*",
         "phpstan/phpstan": "^2.1.30",
         "phpstan/phpstan-phpunit": "^2.0.7",
-        "phpunit/phpunit": "^10.5.58 || ^11.5.42 || ^12.4"
+        "phpunit/phpunit": "^12.4"
       },
       "type": "library",
       "autoload": {
@@ -572,7 +572,7 @@
       "keywords": ["array", "collections", "iterators", "php"],
       "support": {
         "issues": "https://github.com/doctrine/collections/issues",
-        "source": "https://github.com/doctrine/collections/tree/2.6.0"
+        "source": "https://github.com/doctrine/collections/tree/3.1.1"
       },
       "funding": [
         {
@@ -588,7 +588,7 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-01-15T10:01:58+00:00"
+      "time": "2026-11-03T10:57:17+00:00"
     },
     {
       "name": "doctrine/common",
@@ -8235,16 +8235,16 @@
     },
     {
       "name": "symfony/mailer",
-      "version": "v8.1.10",
+      "version": "v8.1.12",
       "source": {
         "type": "git",
         "url": "https://github.com/symfony/mailer.git",
-        "reference": "4ba81a8f04fbf0bb1691f7bff760b301f1956fd7"
+        "reference": "535515ab0bdc7efbfb7161fe23c6bf7434e26b93"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/symfony/mailer/zipball/4ba81a8f04fbf0bb1691f7bff760b301f1956fd7",
-        "reference": "4ba81a8f04fbf0bb1691f7bff760b301f1956fd7",
+        "url": "https://api.github.com/repos/symfony/mailer/zipball/535515ab0bdc7efbfb7161fe23c6bf7434e26b93",
+        "reference": "535515ab0bdc7efbfb7161fe23c6bf7434e26b93",
         "shasum": ""
       },
       "require": {
@@ -8287,7 +8287,7 @@
       "description": "Helps sending emails",
       "homepage": "https://symfony.com",
       "support": {
-        "source": "https://github.com/symfony/mailer/tree/v8.1.10"
+        "source": "https://github.com/symfony/mailer/tree/v8.1.12"
       },
       "funding": [
         {
@@ -8307,7 +8307,7 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-10-23T17:06:53+00:00"
+      "time": "2026-11-24T18:01:43+00:00"
     },
     {
       "name": "symfony/mime",
@@ -8993,75 +8993,6 @@
         }
       ],
       "time": "2026-09-25T15:50:05+00:00"
-    },
-    {
-      "name": "symfony/polyfill-php84",
-      "version": "v1.43.0",
-      "source": {
-        "type": "git",
-        "url": "https://github.com/symfony/polyfill-php84.git",
-        "reference": "22c6548499cbe5c5bb072fc0c42312dff062a015"
-      },
-      "dist": {
-        "type": "zip",
-        "url": "https://api.github.com/repos/symfony/polyfill-php84/zipball/22c6548499cbe5c5bb072fc0c42312dff062a015",
-        "reference": "22c6548499cbe5c5bb072fc0c42312dff062a015",
-        "shasum": ""
-      },
-      "require": {
-        "php": ">=7.2"
-      },
-      "type": "library",
-      "extra": {
-        "thanks": {
-          "url": "https://github.com/symfony/polyfill",
-          "name": "symfony/polyfill"
-        }
-      },
-      "autoload": {
-        "files": ["bootstrap.php"],
-        "psr-4": {
-          "Symfony\\Polyfill\\Php84\\": ""
-        },
-        "classmap": ["Resources/stubs"]
-      },
-      "notification-url": "https://packagist.org/downloads/",
-      "license": ["MIT"],
-      "authors": [
-        {
-          "name": "Nicolas Grekas",
-          "email": "p@tchwork.com"
-        },
-        {
-          "name": "Symfony Community",
-          "homepage": "https://symfony.com/contributors"
-        }
-      ],
-      "description": "Symfony polyfill backporting some PHP 8.4+ features to lower PHP versions",
-      "homepage": "https://symfony.com",
-      "keywords": ["compatibility", "polyfill", "portable", "shim"],
-      "support": {
-        "source": "https://github.com/symfony/polyfill-php84/tree/v1.43.0"
-      },
-      "funding": [
-        {
-          "url": "https://symfony.com/sponsor",
-          "type": "custom"
-        },
-        {
-          "url": "https://github.com/fabpot",
-          "type": "github"
-        },
-        {
-          "url": "https://github.com/nicolas-grekas",
-          "type": "github"
-        },
-        {
-          "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-          "type": "tidelift"
-        }
-      ],
-      "time": "2026-09-23T22:01:09+00:00"
     },
     {
       "name": "symfony/polyfill-php85",
@@ -9950,16 +9881,16 @@
     },
     {
       "name": "twig/twig",
-      "version": "v3.30.0",
+      "version": "v3.31.1",
       "source": {
         "type": "git",
         "url": "https://github.com/twigphp/Twig.git",
-        "reference": "8c737079b726af72ff8ef3c595be9f6a810ea1ef"
+        "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/twigphp/Twig/zipball/8c737079b726af72ff8ef3c595be9f6a810ea1ef",
-        "reference": "8c737079b726af72ff8ef3c595be9f6a810ea1ef",
+        "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
+        "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
         "shasum": ""
       },
       "require": {
@@ -10010,7 +9941,7 @@
       "keywords": ["templating"],
       "support": {
         "issues": "https://github.com/twigphp/Twig/issues",
-        "source": "https://github.com/twigphp/Twig/tree/v3.30.0"
+        "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
       },
       "funding": [
         {
@@ -10022,7 +9953,7 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-09-25T13:20:01+00:00"
+      "time": "2026-11-24T12:48:40+00:00"
     },
     {
       "name": "webimpress/safe-writer",
@@ -14716,6 +14647,75 @@
         }
       ],
       "time": "2026-05-04T13:25:50+00:00"
+    },
+    {
+      "name": "symfony/polyfill-php84",
+      "version": "v1.43.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/polyfill-php84.git",
+        "reference": "22c6548499cbe5c5bb072fc0c42312dff062a015"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/symfony/polyfill-php84/zipball/22c6548499cbe5c5bb072fc0c42312dff062a015",
+        "reference": "22c6548499cbe5c5bb072fc0c42312dff062a015",
+        "shasum": ""
+      },
+      "require": {
+        "php": ">=7.2"
+      },
+      "type": "library",
+      "extra": {
+        "thanks": {
+          "url": "https://github.com/symfony/polyfill",
+          "name": "symfony/polyfill"
+        }
+      },
+      "autoload": {
+        "files": ["bootstrap.php"],
+        "psr-4": {
+          "Symfony\\Polyfill\\Php84\\": ""
+        },
+        "classmap": ["Resources/stubs"]
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": ["MIT"],
+      "authors": [
+        {
+          "name": "Nicolas Grekas",
+          "email": "p@tchwork.com"
+        },
+        {
+          "name": "Symfony Community",
+          "homepage": "https://symfony.com/contributors"
+        }
+      ],
+      "description": "Symfony polyfill backporting some PHP 8.4+ features to lower PHP versions",
+      "homepage": "https://symfony.com",
+      "keywords": ["compatibility", "polyfill", "portable", "shim"],
+      "support": {
+        "source": "https://github.com/symfony/polyfill-php84/tree/v1.43.0"
+      },
+      "funding": [
+        {
+          "url": "https://symfony.com/sponsor",
+          "type": "custom"
+        },
+        {
+          "url": "https://github.com/fabpot",
+          "type": "github"
+        },
+        {
+          "url": "https://github.com/nicolas-grekas",
+          "type": "github"
+        },
+        {
+          "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+          "type": "tidelift"
+        }
+      ],
+      "time": "2026-09-23T22:01:09+00:00"
     },
     {
       "name": "symfony/polyfill-time",
