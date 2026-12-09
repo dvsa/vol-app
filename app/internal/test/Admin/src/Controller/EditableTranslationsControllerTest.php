@@ -12,33 +12,44 @@ use PHPUnit\Framework\TestCase;
 
 final class EditableTranslationsControllerTest extends TestCase
 {
-    public function testNestedSaveErrorsAreShown(): void
+    public function testClientErrorShowsNestedMessagesFromTheApi(): void
     {
-        $messages = ['messages' => ['description' => ['stringLengthTooLong' => 'Description is too long']]];
+        $result = ['messages' => ['description' => ['stringLengthTooLong' => 'Description is too long']]];
 
         $flash = $this->createMock(FlashMessengerHelperService::class);
-        $flash->expects(self::once())->method('addErrorMessages')->with($messages)->willReturn(1);
+        $flash->expects(self::once())->method('addErrorMessages')->with($result)->willReturn(1);
         $flash->expects(self::never())->method('addErrorMessage');
 
-        $this->saveWithApiError($messages, $flash);
+        $this->saveWithApiError($result, 400, $flash);
     }
 
-    public function testSaveErrorFallsBackToGenericMessage(): void
+    public function testClientErrorWithNoMessagesShowsGenericSaveError(): void
     {
         $flash = $this->createMock(FlashMessengerHelperService::class);
-        $flash->method('addErrorMessages')->willReturn(0);
+        $flash->expects(self::once())->method('addErrorMessages')->with([])->willReturn(0);
         $flash->expects(self::once())->method('addErrorMessage')->with('Error saving translations');
 
-        $this->saveWithApiError([], $flash);
+        $this->saveWithApiError([], 400, $flash);
     }
 
-    private function saveWithApiError(array $result, FlashMessengerHelperService $flash): void
+    public function testServerErrorShowsUnknownErrorAndDoesNotFlattenTheBody(): void
+    {
+        $flash = $this->createMock(FlashMessengerHelperService::class);
+        $flash->expects(self::never())->method('addErrorMessages');
+        $flash->expects(self::once())->method('addErrorMessage')->with('unknown-error');
+
+        $this->saveWithApiError(['trace' => 'SQLSTATE[HY000] something internal'], 500, $flash);
+    }
+
+    private function saveWithApiError(array $result, int $status, FlashMessengerHelperService $flash): void
     {
         $request = new Request();
         $request->setMethod('POST');
 
         $response = $this->createStub(CqrsResponse::class);
         $response->method('isOk')->willReturn(false);
+        $response->method('isClientError')->willReturn($status < 500);
+        $response->method('isServerError')->willReturn($status >= 500);
         $response->method('getResult')->willReturn($result);
 
         // handleCommand is a controller plugin reached through __call, so a subclass stands in for it

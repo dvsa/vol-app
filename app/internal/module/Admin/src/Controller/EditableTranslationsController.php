@@ -160,8 +160,12 @@ class EditableTranslationsController extends AbstractInternalController implemen
                     $this->flashMessengerHelperService->addSuccessMessage($this->editSuccessMessage);
                     return $this->redirectTo($response->getResult());
                 } else {
-                    if ($this->flashMessengerHelperService->addErrorMessages($result) === 0) {
-                        $this->flashMessengerHelperService->addErrorMessage('Error saving translations');
+                    if ($response->isClientError()) {
+                        if ($this->flashMessengerHelperService->addErrorMessages($result) === 0) {
+                            $this->flashMessengerHelperService->addErrorMessage('Error saving translations');
+                        }
+                    } elseif ($response->isServerError()) {
+                        $this->handleErrors($result);
                     }
                 }
             }
