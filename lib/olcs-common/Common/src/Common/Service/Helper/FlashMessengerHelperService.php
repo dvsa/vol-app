@@ -101,6 +101,34 @@ class FlashMessengerHelperService
         return $this->flashMessenger->addErrorMessage($message);
     }
 
+    /**
+     * Add error messages, flattening nested arrays and skipping anything that isn't a non-empty string
+     *
+     * @param array $errors errors, optionally wrapped in a 'messages' key
+     *
+     * @return int number of messages added
+     */
+    public function addErrorMessages(array $errors): int
+    {
+        if (isset($errors['messages']) && is_array($errors['messages'])) {
+            $errors = $errors['messages'];
+        }
+
+        $count = 0;
+
+        array_walk_recursive(
+            $errors,
+            function ($message) use (&$count) {
+                if (is_string($message) && trim($message) !== '') {
+                    $this->addErrorMessage($message);
+                    $count++;
+                }
+            }
+        );
+
+        return $count;
+    }
+
     public function addProminentErrorMessage($message): static
     {
         $namespace = $this->flashMessenger->getNamespace();
