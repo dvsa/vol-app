@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace OlcsTest\Controller;
 
+use Common\Controller\Plugin\Redirect;
 use Common\Service\Cqrs\Exception\NotFoundException;
+use Common\Service\Cqrs\Response;
 use Dvsa\Olcs\Transfer\Query\Bus\SearchViewList;
 use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 use Laminas\Filter\FilterPluginManager;
+use Laminas\Http\Response as HttpResponse;
 use Laminas\ServiceManager\ServiceManager;
 use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
@@ -16,7 +19,7 @@ use Olcs\Controller\TaskController as Sut;
 
 final class TaskControllerTest extends MockeryTestCase
 {
-    protected $sut;
+    private Sut&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -38,29 +41,29 @@ final class TaskControllerTest extends MockeryTestCase
     {
         $this->mockVariationSearch(['results' => [['id' => 100]]]);
 
-        $this->mockRedirect('licence/bus-details/service', ['licence' => 5, 'busRegId' => 100]);
+        $response = $this->mockRedirect('licence/bus-details/service', ['licence' => 5, 'busRegId' => 100]);
 
-        $this->assertSame('REDIRECT', $this->sut->editAction());
+        $this->assertSame($response, $this->sut->editAction());
     }
 
     public function testEditActionDeletedBusRegWithNoVariationRedirectsToBusList(): void
     {
         $this->mockVariationSearch(['results' => []]);
 
-        $this->mockRedirect('licence/bus', ['licence' => 5]);
+        $response = $this->mockRedirect('licence/bus', ['licence' => 5]);
 
-        $this->assertSame('REDIRECT', $this->sut->editAction());
+        $this->assertSame($response, $this->sut->editAction());
     }
 
     private function mockVariationSearch(array $result): void
     {
-        $response = m::mock();
+        $response = m::mock(Response::class);
         $response->shouldReceive('getResult')->once()->withNoArgs()->andReturn($result);
 
         $this->sut->shouldReceive('handleQuery')
             ->once()
             ->with(m::on(
-                static fn($query): bool => $query instanceof SearchViewList
+                static fn(mixed $query): bool => $query instanceof SearchViewList
                     && $query->getLicId() === 5
                     && $query->getRegNo() === 'PB1234567/1'
                     && $query->getPage() === 1
@@ -83,11 +86,15 @@ final class TaskControllerTest extends MockeryTestCase
         return $builder->createQuery($query)->isValid();
     }
 
-    private function mockRedirect(string $route, array $params): void
+    private function mockRedirect(string $route, array $params): m\MockInterface
     {
-        $redirect = m::mock();
-        $redirect->shouldReceive('toRouteAjax')->once()->with($route, $params)->andReturn('REDIRECT');
+        $response = m::mock(HttpResponse::class);
+
+        $redirect = m::mock(Redirect::class);
+        $redirect->shouldReceive('toRouteAjax')->once()->with($route, $params)->andReturn($response);
 
         $this->sut->shouldReceive('redirect')->once()->withNoArgs()->andReturn($redirect);
+
+        return $response;
     }
 }
