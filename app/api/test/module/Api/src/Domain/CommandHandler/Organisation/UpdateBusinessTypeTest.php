@@ -370,11 +370,9 @@ final class UpdateBusinessTypeTest extends AbstractCommandHandlerTestCase
         $organisation = m::mock(OrganisationEntity::class)->makePartial();
         $organisation->setId(11);
         $organisation->setType($this->refData[OrganisationEntity::ORG_TYPE_REGISTERED_COMPANY]);
-        $organisation->setCompanyOrLlpNo('12345678');
 
         $organisation->shouldReceive('hasInforceLicences')
             ->andReturn(false);
-        $organisation->shouldReceive('unlinkPeopleFromCompaniesHouse')->once();
 
         $command = Cmd::create($data);
 

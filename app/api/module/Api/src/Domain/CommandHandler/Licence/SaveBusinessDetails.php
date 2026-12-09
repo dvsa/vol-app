@@ -108,12 +108,7 @@ final class SaveBusinessDetails extends AbstractCommandHandler implements AuthAw
                 throw new ForbiddenException(self::ERR_NOT_ALLOW_UPDATE_ORG_NUM);
             }
 
-            $companiesHouseNumber = $this->org->getCompaniesHouseNumber();
             $this->org->setCompanyOrLlpNo($number);
-
-            if ($companiesHouseNumber !== $this->org->getCompaniesHouseNumber()) {
-                $this->org->unlinkPeopleFromCompaniesHouse();
-            }
         }
 
         // update allowEmail flag regardless of all conditions

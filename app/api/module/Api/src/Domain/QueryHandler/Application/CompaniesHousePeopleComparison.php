@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Dvsa\Olcs\Api\Domain\QueryHandler\Application;
 
-use Dvsa\Olcs\Api\Domain\CompaniesHousePeopleTrait;
 use Dvsa\Olcs\Api\Domain\QueryHandler\AbstractQueryHandler;
 use Dvsa\Olcs\Api\Domain\ToggleAwareTrait;
 use Dvsa\Olcs\Api\Domain\ToggleRequiredInterface;
 use Dvsa\Olcs\Api\Entity\Person\Person;
 use Dvsa\Olcs\Api\Entity\System\FeatureToggle;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
 use Dvsa\Olcs\CompaniesHouse\Service\Exception\ServiceException;
 use Dvsa\Olcs\CompaniesHouse\Service\PeopleLookup;
 use Dvsa\Olcs\Transfer\Query\QueryInterface;
@@ -18,7 +18,6 @@ use Psr\Container\ContainerInterface;
 class CompaniesHousePeopleComparison extends AbstractQueryHandler implements ToggleRequiredInterface
 {
     use ToggleAwareTrait;
-    use CompaniesHousePeopleTrait;
 
     public const RESULT_MATCH = 'match';
     public const RESULT_BIRTH_DATE_DIFFERS = 'birth-date-differs';
@@ -31,6 +30,8 @@ class CompaniesHousePeopleComparison extends AbstractQueryHandler implements Tog
     protected $repoServiceName = 'Application';
 
     private PeopleLookup $peopleLookup;
+
+    private CompaniesHousePeople $companiesHousePeople;
 
     #[\Override]
     public function handleQuery(QueryInterface $query)
@@ -49,11 +50,11 @@ class CompaniesHousePeopleComparison extends AbstractQueryHandler implements Tog
             throw new \Exception($exception->getMessage(), 0, $exception);
         }
 
-        $people = $this->currentPeople($application);
+        $people = $this->companiesHousePeople->currentPeople($application);
         $rows = [];
 
         foreach ($officers as $officer) {
-            $person = $officer['isCorporate'] ? null : $this->matchingPerson($officer, $people);
+            $person = $officer['isCorporate'] ? null : $this->companiesHousePeople->matchingPerson($officer, $people);
 
             if ($person !== null) {
                 unset($people[$person->getId()]);
@@ -95,7 +96,7 @@ class CompaniesHousePeopleComparison extends AbstractQueryHandler implements Tog
             return self::RESULT_NOT_ON_APPLICATION;
         }
 
-        return $this->birthMonthMatches($person, $officer)
+        return $this->companiesHousePeople->birthMonthMatches($person, $officer)
             ? self::RESULT_MATCH
             : self::RESULT_BIRTH_DATE_DIFFERS;
     }
@@ -111,6 +112,7 @@ class CompaniesHousePeopleComparison extends AbstractQueryHandler implements Tog
     public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null)
     {
         $this->peopleLookup = $container->get(PeopleLookup::class);
+        $this->companiesHousePeople = $container->get(CompaniesHousePeople::class);
 
         return parent::__invoke($container, $requestedName, $options);
     }

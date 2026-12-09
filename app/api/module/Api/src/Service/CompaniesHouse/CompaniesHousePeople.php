@@ -2,30 +2,32 @@
 
 declare(strict_types=1);
 
-namespace Dvsa\Olcs\Api\Domain;
+namespace Dvsa\Olcs\Api\Service\CompaniesHouse;
 
 use Dvsa\Olcs\Api\Entity\Application\Application;
 use Dvsa\Olcs\Api\Entity\Application\ApplicationOrganisationPerson;
 use Dvsa\Olcs\Api\Entity\Person\Person;
 use Dvsa\Olcs\Api\Entity\System\FeatureToggle;
+use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 
-/**
- * Calls getToggleService(), so the handler using it must also use ToggleAwareTrait
- */
-trait CompaniesHousePeopleTrait
+class CompaniesHousePeople
 {
-    protected function canImportFromCompaniesHouse(Application $application): bool
+    public function __construct(private readonly ToggleService $toggleService)
+    {
+    }
+
+    public function canImportFromCompaniesHouse(Application $application): bool
     {
         return !$application->isVariation()
             && $application->getLicence()->getOrganisation()->getCompaniesHouseNumber() !== null
-            && $this->getToggleService()->isEnabled(FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT);
+            && $this->toggleService->isEnabled(FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT);
     }
 
     /**
      * Only until the application is submitted: the section status is recalculated on every save, so asking
      * later would stop applications already with a caseworker from being granted
      */
-    protected function hasPeopleNotFromCompaniesHouse(Application $application): bool
+    public function hasPeopleNotFromCompaniesHouse(Application $application): bool
     {
         if (!$application->isNotSubmitted() || !$this->canImportFromCompaniesHouse($application)) {
             return false;
@@ -43,7 +45,7 @@ trait CompaniesHousePeopleTrait
     /**
      * @return Person[] The people currently on the application, by person id
      */
-    protected function currentPeople(Application $application): array
+    public function currentPeople(Application $application): array
     {
         $people = [];
 
@@ -72,7 +74,7 @@ trait CompaniesHousePeopleTrait
     /**
      * @param Person[] $people
      */
-    protected function matchingPerson(array $officer, array $people): ?Person
+    public function matchingPerson(array $officer, array $people): ?Person
     {
         foreach ($people as $person) {
             if (!empty($officer['officerId']) && $person->getCompaniesHouseOfficerId() === $officer['officerId']) {
@@ -97,7 +99,7 @@ trait CompaniesHousePeopleTrait
         return $namesake;
     }
 
-    protected function birthMonthMatches(Person $person, array $officer): bool
+    public function birthMonthMatches(Person $person, array $officer): bool
     {
         $birthDate = $person->getBirthDate(true);
 

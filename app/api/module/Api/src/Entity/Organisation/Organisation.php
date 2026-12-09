@@ -200,11 +200,40 @@ class Organisation extends AbstractOrganisation implements ContextProviderInterf
             : null;
     }
 
+    #[\Override]
+    public function setType($type)
+    {
+        $previousCompaniesHouseNumber = $this->getCompaniesHouseNumber();
+
+        parent::setType($type);
+
+        return $this->unlinkPeopleIfCompaniesHouseNumberChanged($previousCompaniesHouseNumber);
+    }
+
+    #[\Override]
+    public function setCompanyOrLlpNo($companyOrLlpNo)
+    {
+        $previousCompaniesHouseNumber = $this->getCompaniesHouseNumber();
+
+        parent::setCompanyOrLlpNo($companyOrLlpNo);
+
+        return $this->unlinkPeopleIfCompaniesHouseNumberChanged($previousCompaniesHouseNumber);
+    }
+
     /**
-     * Anything that changes the business type or company number must call this when getCompaniesHouseNumber()
-     * changes: imported people are only known to match the company they were imported from
+     * Imported people are only known to match the company they were imported from. Only the setters above call
+     * this, so assigning $this->type or $this->companyOrLlpNo directly would leave people linked to the old company
      */
-    public function unlinkPeopleFromCompaniesHouse(): void
+    private function unlinkPeopleIfCompaniesHouseNumberChanged(?string $previousCompaniesHouseNumber): static
+    {
+        if ($previousCompaniesHouseNumber !== $this->getCompaniesHouseNumber()) {
+            $this->unlinkPeopleFromCompaniesHouse();
+        }
+
+        return $this;
+    }
+
+    private function unlinkPeopleFromCompaniesHouse(): void
     {
         foreach ($this->getOrganisationPersons() as $organisationPerson) {
             $organisationPerson->getPerson()->setCompaniesHouseOfficerId(null);
@@ -277,7 +306,7 @@ class Organisation extends AbstractOrganisation implements ContextProviderInterf
             $this->isIrfo = 'N';
         }
         if ($companyNumber) {
-            $this->companyOrLlpNo = $companyNumber;
+            $this->setCompanyOrLlpNo($companyNumber);
         }
         if (!empty($lastName)) {
             $this->name = trim($firstName . ' ' . $lastName);

@@ -163,8 +163,6 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getVersion')->once()->andReturn(self::VERSION + 1)
             ->shouldReceive('setName')->once()->with('unit_OrgName')
             ->shouldReceive('setCompanyOrLlpNo')->once()->with('123456798')
-            ->shouldReceive('getCompaniesHouseNumber')->twice()->andReturn('12345678', '87654321')
-            ->shouldReceive('unlinkPeopleFromCompaniesHouse')->once()
             ->shouldReceive('setAllowEmail')->once()->with('Yes')
             ->shouldReceive('setNatureOfBusiness')->with('unit_NoB')->once()
             ->shouldReceive('setContactDetails')->once()->andReturnUsing(
@@ -195,34 +193,6 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
             ],
             'flags' => ['hasChanged' => 1, 'tradingNamesChanged' => 1]
         ], $actual->toArray());
-    }
-
-    public function testPeopleStayLinkedWhenTheCompanyNumberIsOnlyReformatted(): void
-    {
-        $this->mockIsGranted(Permission::INTERNAL_USER, true);
-        $this->expectedLicenceCacheClearSideEffect(self::ID);
-
-        $command = DomainCmd\Licence\SaveBusinessDetails::create(
-            ['id' => self::ID, 'companyOrLlpNo' => '01234567', 'version' => self::VERSION]
-        );
-
-        $this->expectedSideEffect(
-            DomainCmd\Organisation\UpdateTradingNames::class,
-            ['licence' => self::ID, 'tradingNames' => []],
-            new Result()
-        );
-
-        $this->mockOrgEntity
-            ->shouldReceive('getVersion')->andReturn(self::VERSION)
-            ->shouldReceive('getCompanyOrLlpNo')->andReturn('1234567')
-            ->shouldReceive('setCompanyOrLlpNo')->once()->with('01234567')
-            ->shouldReceive('getCompaniesHouseNumber')->twice()->andReturn('01234567')
-            ->shouldReceive('unlinkPeopleFromCompaniesHouse')->never();
-
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->once()->with($command)
-            ->andReturn($this->mockLicenceEntity);
-
-        $this->sut->handleCommand($command);
     }
 
     public function testHandlerDetailsNotChanged(): void

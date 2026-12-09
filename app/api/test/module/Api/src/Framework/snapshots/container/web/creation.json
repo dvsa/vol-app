@@ -87,6 +87,7 @@
     },
     "Dvsa\\Olcs\\Api\\Service\\AddressHelper\\AddressHelperService": "Dvsa\\Olcs\\Api\\Service\\AddressHelper\\AddressHelperService",
     "Dvsa\\Olcs\\Api\\Service\\Common\\CurrentDateTimeFactory": "Dvsa\\Olcs\\Api\\Service\\Common\\CurrentDateTimeFactory",
+    "Dvsa\\Olcs\\Api\\Service\\CompaniesHouse\\CompaniesHousePeople": "Dvsa\\Olcs\\Api\\Service\\CompaniesHouse\\CompaniesHousePeople",
     "Dvsa\\Olcs\\Api\\Service\\Cpms\\ApiServiceFactory": {
       "error": "TypeError: Dvsa\\Olcs\\Cpms\\Service\\ApiServiceFactory::__construct(): Argument #2 ($userId) must be of type string, null given, called in {app}/module/Api/src/Service/Cpms/ApiServiceFactory.php"
     },

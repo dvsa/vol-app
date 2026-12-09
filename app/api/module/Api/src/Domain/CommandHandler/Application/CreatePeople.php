@@ -11,11 +11,9 @@ namespace Dvsa\Olcs\Api\Domain\CommandHandler\Application;
 use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractCommandHandler;
 use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
 use Dvsa\Olcs\Api\Domain\Command\Result;
-use Dvsa\Olcs\Api\Domain\CompaniesHousePeopleTrait;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
-use Dvsa\Olcs\Api\Domain\ToggleAwareInterface;
-use Dvsa\Olcs\Api\Domain\ToggleAwareTrait;
 use Dvsa\Olcs\Api\Entity\Application\Application;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
 use Dvsa\Olcs\CompaniesHouse\Service\Exception\ServiceException;
 use Dvsa\Olcs\CompaniesHouse\Service\PeopleLookup;
 use Dvsa\Olcs\Transfer\Command\Application\CreatePeople as CreatePeopleCmd;
@@ -28,11 +26,8 @@ use Psr\Container\ContainerInterface;
  *
  * @author Mat Evans <mat.evans@valtech.co.uk>
  */
-final class CreatePeople extends AbstractCommandHandler implements TransactionedInterface, ToggleAwareInterface
+final class CreatePeople extends AbstractCommandHandler implements TransactionedInterface
 {
-    use ToggleAwareTrait;
-    use CompaniesHousePeopleTrait;
-
     public const ERROR_OFFICER_NOT_FOUND = 'people.companies-house.officer-not-found';
     public const ERROR_OFFICER_ALREADY_ADDED = 'people.companies-house.officer-already-added';
     public const ERROR_BIRTH_DATE_MISMATCH = 'people.companies-house.birth-date-mismatch';
@@ -42,6 +37,8 @@ final class CreatePeople extends AbstractCommandHandler implements Transactioned
     protected $extraRepos = ['OrganisationPerson', 'ApplicationOrganisationPerson', 'Person'];
 
     private PeopleLookup $peopleLookup;
+
+    private CompaniesHousePeople $companiesHousePeople;
 
     #[\Override]
     public function handleCommand(CommandInterface $command)
@@ -106,7 +103,7 @@ final class CreatePeople extends AbstractCommandHandler implements Transactioned
 
     private function companiesHouseOfficer(Application $application, CreatePeopleCmd $command): array
     {
-        if (!$this->canImportFromCompaniesHouse($application)) {
+        if (!$this->companiesHousePeople->canImportFromCompaniesHouse($application)) {
             throw new ValidationException([self::ERROR_OFFICER_NOT_FOUND]);
         }
 
@@ -123,7 +120,7 @@ final class CreatePeople extends AbstractCommandHandler implements Transactioned
             throw new ValidationException([self::ERROR_OFFICER_NOT_FOUND]);
         }
 
-        foreach ($this->currentPeople($application) as $person) {
+        foreach ($this->companiesHousePeople->currentPeople($application) as $person) {
             if ($person->getCompaniesHouseOfficerId() === $officer['officerId']) {
                 throw new ValidationException([self::ERROR_OFFICER_ALREADY_ADDED]);
             }
@@ -146,6 +143,7 @@ final class CreatePeople extends AbstractCommandHandler implements Transactioned
     public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null)
     {
         $this->peopleLookup = $container->get(PeopleLookup::class);
+        $this->companiesHousePeople = $container->get(CompaniesHousePeople::class);
 
         return parent::__invoke($container, $requestedName, $options);
     }

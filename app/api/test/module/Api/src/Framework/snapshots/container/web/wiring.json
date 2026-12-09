@@ -39,6 +39,7 @@
     "Dvsa\\Olcs\\Api\\Service\\AccessToken\\Provider": "Dvsa\\Olcs\\Api\\Service\\AccessToken\\ProviderFactory",
     "Dvsa\\Olcs\\Api\\Service\\AddressHelper\\AddressHelperService": "Dvsa\\Olcs\\Api\\Service\\AddressHelper\\AddressHelperServiceFactory",
     "Dvsa\\Olcs\\Api\\Service\\Common\\CurrentDateTimeFactory": "Laminas\\ServiceManager\\Factory\\InvokableFactory",
+    "Dvsa\\Olcs\\Api\\Service\\CompaniesHouse\\CompaniesHousePeople": "Dvsa\\Olcs\\Api\\Service\\CompaniesHouse\\CompaniesHousePeopleFactory",
     "Dvsa\\Olcs\\Api\\Service\\Cpms\\ApiServiceFactory": "Dvsa\\Olcs\\Api\\Service\\Cpms\\ApiServiceFactory",
     "Dvsa\\Olcs\\Api\\Service\\Cqrs\\CommandCreator": "Laminas\\ServiceManager\\Factory\\InvokableFactory",
     "Dvsa\\Olcs\\Api\\Service\\Date": "Laminas\\ServiceManager\\Factory\\InvokableFactory",

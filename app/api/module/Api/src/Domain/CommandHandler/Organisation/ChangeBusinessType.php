@@ -79,17 +79,11 @@ class ChangeBusinessType extends AbstractCommandHandler implements Transactioned
             throw new RequiresConfirmationException(json_encode($transitions), self::BUS_TYP_REQ_CONF);
         }
 
-        $companiesHouseNumber = $organisation->getCompaniesHouseNumber();
-
         $this->processTransitions($transitions, $organisation);
 
         $newType = $this->getRepo()->getRefdataReference($command->getBusinessType());
 
         $organisation->setType($newType);
-
-        if ($companiesHouseNumber !== $organisation->getCompaniesHouseNumber()) {
-            $organisation->unlinkPeopleFromCompaniesHouse();
-        }
 
         $this->getRepo()->save($organisation);
 

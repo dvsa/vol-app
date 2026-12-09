@@ -21,6 +21,7 @@ use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Entity\Person\Person;
 use Dvsa\Olcs\Api\Entity\System\FeatureToggle;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
 use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 use Dvsa\Olcs\CompaniesHouse\Service\Exception\ServiceException;
 use Dvsa\Olcs\CompaniesHouse\Service\PeopleLookup;
@@ -44,6 +45,9 @@ final class CreatePeopleTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Person', PersonRepo::class);
         $this->mockedSmServices[PeopleLookup::class] = m::mock(PeopleLookup::class);
         $this->mockedSmServices[ToggleService::class] = m::mock(ToggleService::class);
+        $this->mockedSmServices[CompaniesHousePeople::class] = new CompaniesHousePeople(
+            $this->mockedSmServices[ToggleService::class]
+        );
 
         parent::setUp();
     }

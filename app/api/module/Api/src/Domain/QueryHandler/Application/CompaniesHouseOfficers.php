@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Dvsa\Olcs\Api\Domain\QueryHandler\Application;
 
-use Dvsa\Olcs\Api\Domain\CompaniesHousePeopleTrait;
 use Dvsa\Olcs\Api\Domain\QueryHandler\AbstractQueryHandler;
 use Dvsa\Olcs\Api\Domain\ToggleAwareTrait;
 use Dvsa\Olcs\Api\Domain\ToggleRequiredInterface;
 use Dvsa\Olcs\Api\Entity\System\FeatureToggle;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
 use Dvsa\Olcs\CompaniesHouse\Service\Exception\ServiceException;
 use Dvsa\Olcs\CompaniesHouse\Service\PeopleLookup;
 use Dvsa\Olcs\Transfer\Query\QueryInterface;
@@ -17,7 +17,6 @@ use Psr\Container\ContainerInterface;
 class CompaniesHouseOfficers extends AbstractQueryHandler implements ToggleRequiredInterface
 {
     use ToggleAwareTrait;
-    use CompaniesHousePeopleTrait;
 
     protected $toggleConfig = [FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT];
 
@@ -25,12 +24,14 @@ class CompaniesHouseOfficers extends AbstractQueryHandler implements ToggleRequi
 
     private PeopleLookup $peopleLookup;
 
+    private CompaniesHousePeople $companiesHousePeople;
+
     #[\Override]
     public function handleQuery(QueryInterface $query)
     {
         /** @var \Dvsa\Olcs\Api\Entity\Application\Application $application */
         $application = $this->getRepo()->fetchUsingId($query);
-        if (!$this->canImportFromCompaniesHouse($application)) {
+        if (!$this->companiesHousePeople->canImportFromCompaniesHouse($application)) {
             return ['count' => 0, 'result' => []];
         }
 
@@ -48,12 +49,13 @@ class CompaniesHouseOfficers extends AbstractQueryHandler implements ToggleRequi
             throw new \Exception($exception->getMessage(), 0, $exception);
         }
 
-        $people = $this->currentPeople($application);
+        $people = $this->companiesHousePeople->currentPeople($application);
 
         foreach ($officers as $key => $officer) {
-            $person = $officer['isCorporate'] ? null : $this->matchingPerson($officer, $people);
+            $person = $officer['isCorporate'] ? null : $this->companiesHousePeople->matchingPerson($officer, $people);
             $officers[$key]['alreadyAdded'] = $person !== null
-                && ($person->isFromCompaniesHouse() || $this->birthMonthMatches($person, $officer));
+                && ($person->isFromCompaniesHouse()
+                    || $this->companiesHousePeople->birthMonthMatches($person, $officer));
         }
 
         return ['count' => count($officers), 'result' => $officers];
@@ -63,6 +65,7 @@ class CompaniesHouseOfficers extends AbstractQueryHandler implements ToggleRequi
     public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null)
     {
         $this->peopleLookup = $container->get(PeopleLookup::class);
+        $this->companiesHousePeople = $container->get(CompaniesHousePeople::class);
 
         return parent::__invoke($container, $requestedName, $options);
     }

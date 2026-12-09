@@ -34,6 +34,18 @@ final class OrganisationEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
+    /**
+     * The generic test passes strings, and setType() needs a RefData to work out the Companies House number
+     */
+    #[\Override]
+    public function getGettersAndSetters(): mixed
+    {
+        return array_filter(
+            parent::getGettersAndSetters(),
+            static fn (array $testCase): bool => $testCase[0] !== 'Type'
+        );
+    }
+
     public function testHasInforceLicences(): void
     {
         /** @var Entity $organisation */
@@ -1176,7 +1188,8 @@ final class OrganisationEntityTest extends EntityTester
         ];
     }
 
-    public function testUnlinkPeopleFromCompaniesHouse(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpCompaniesHouseNumberChanges')]
+    public function testPeopleAreUnlinkedWhenTheCompaniesHouseNumberChanges(\Closure $change, bool $stillLinked): void
     {
         $organisationPerson = new \Dvsa\Olcs\Api\Entity\Person\Person();
         $organisationPerson->setCompaniesHouseOfficerId('aB1_cD2-e');
@@ -1184,12 +1197,15 @@ final class OrganisationEntityTest extends EntityTester
         $applicationPerson->setCompaniesHouseOfficerId('Zy9_xW8-v');
 
         $organisation = new Entity();
+        $organisation->setType(new RefData(Entity::ORG_TYPE_REGISTERED_COMPANY));
+        $organisation->setCompanyOrLlpNo('1234567');
+
         $link = new \Dvsa\Olcs\Api\Entity\Organisation\OrganisationPerson();
         $link->setPerson($organisationPerson);
         $organisation->setOrganisationPersons(new ArrayCollection([$link]));
 
-        $licence = new LicenceEntity($organisation, new \Dvsa\Olcs\Api\Entity\System\RefData());
-        $application = new ApplicationEntity($licence, new \Dvsa\Olcs\Api\Entity\System\RefData(), 1);
+        $licence = new LicenceEntity($organisation, new RefData());
+        $application = new ApplicationEntity($licence, new RefData(), 1);
         $application->setApplicationOrganisationPersons(
             new ArrayCollection(
                 [
@@ -1204,9 +1220,59 @@ final class OrganisationEntityTest extends EntityTester
         $licence->setApplications(new ArrayCollection([$application]));
         $organisation->setLicences(new ArrayCollection([$licence]));
 
-        $organisation->unlinkPeopleFromCompaniesHouse();
+        $change($organisation);
 
-        $this->assertFalse($organisationPerson->isFromCompaniesHouse());
-        $this->assertFalse($applicationPerson->isFromCompaniesHouse());
+        $this->assertSame($stillLinked, $organisationPerson->isFromCompaniesHouse());
+        $this->assertSame($stillLinked, $applicationPerson->isFromCompaniesHouse());
+    }
+
+    public static function dpCompaniesHouseNumberChanges(): \Iterator
+    {
+        yield 'different company number' => [
+            static fn (Entity $organisation) => $organisation->setCompanyOrLlpNo('87654321'),
+            false,
+        ];
+        yield 'company number removed' => [
+            static fn (Entity $organisation) => $organisation->setCompanyOrLlpNo(null),
+            false,
+        ];
+        yield 'same company number, reformatted' => [
+            static fn (Entity $organisation) => $organisation->setCompanyOrLlpNo(' 01234567 '),
+            true,
+        ];
+        yield 'no longer a company' => [
+            static fn (Entity $organisation) => $organisation->setType(new RefData(Entity::ORG_TYPE_SOLE_TRADER)),
+            false,
+        ];
+        yield 'company to LLP, same number' => [
+            static fn (Entity $organisation) => $organisation->setType(new RefData(Entity::ORG_TYPE_LLP)),
+            true,
+        ];
+        yield 'different company number via updateOrganisation' => [
+            static fn (Entity $organisation) => $organisation->updateOrganisation(
+                'name',
+                '87654321',
+                null,
+                null,
+                'N',
+                'nob',
+                null,
+                'Y'
+            ),
+            false,
+        ];
+        yield 'same company number via updateOrganisation' => [
+            static fn (Entity $organisation) => $organisation->updateOrganisation(
+                'name',
+                '1234567',
+                null,
+                null,
+                'N',
+                'nob',
+                null,
+                'Y'
+            ),
+            true,
+        ];
     }
 }

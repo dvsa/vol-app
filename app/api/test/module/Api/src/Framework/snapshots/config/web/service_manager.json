@@ -179,6 +179,7 @@
     "Dvsa\\Olcs\\Api\\Service\\Sms\\SmsGate": "Dvsa\\Olcs\\Api\\Service\\Sms\\SmsGateFactory",
     "Dvsa\\Olcs\\Api\\Service\\Sms\\SmsNumberCapture": "Dvsa\\Olcs\\Api\\Service\\Sms\\SmsNumberCaptureFactory",
     "Dvsa\\Olcs\\Api\\Service\\Sms\\SmsTransportInterface": "Dvsa\\Olcs\\Api\\Service\\Sms\\SmsTransportFactory",
+    "Dvsa\\Olcs\\Api\\Service\\CompaniesHouse\\CompaniesHousePeople": "Dvsa\\Olcs\\Api\\Service\\CompaniesHouse\\CompaniesHousePeopleFactory",
     "Dvsa\\Olcs\\Api\\Service\\EditorJs\\ConverterService": "Dvsa\\Olcs\\Api\\Service\\EditorJs\\ConverterServiceFactory",
     "Dvsa\\Olcs\\Api\\Domain\\Logger\\EntityAccessLogger": "Dvsa\\Olcs\\Api\\Domain\\Logger\\EntityAccessLoggerFactory",
     "ConvertToPdf": "Dvsa\\Olcs\\Api\\Service\\ConvertToPdf\\ConvertToPdfFactory",

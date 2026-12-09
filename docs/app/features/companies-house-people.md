@@ -44,7 +44,7 @@ page behaves as it did before.
 | The API is the authority             | `Application\CreatePeople` with a `companiesHouseOfficer` reads the officer from Companies House itself and ignores posted names. It refuses an officer who is not at the company or is already on the application.                                           |
 | The lock                             | `Person::updatePerson()` and `Person::setOtherName()` leave an imported person's names and title alone and only accept a new day of birth in the same month and year. The forms show the locked fields with a padlock.                                        |
 | Explanation required                 | Until it is submitted, an application that could import its people must explain anyone who was not imported: the People page will not continue and the section stays incomplete (`UpdatePeopleStatus`). Applications already submitted are left as they were. |
-| When a person stops being "imported" | If the organisation's company number or business type changes, its people are unlinked (`Organisation::unlinkPeopleFromCompaniesHouse()`): they were only known to match the old company.                                                                     |
+| When a person stops being "imported" | If the organisation's company number or business type changes, its people are unlinked (`Organisation::setType()`, `setCompanyOrLlpNo()`): they were only known to match the old company.                                                                     |
 | Matching for the comparison          | By officer id for imported people; otherwise by surname and first forename, preferring the same month and year of birth. Either way, a different month or year of birth is shown as date of birth differs.                                                    |
 
 :::warning People already on the organisation
@@ -130,7 +130,7 @@ register.
 
 - `module/CompaniesHouse/src/Service/` — `Client` (officers, appointments, disqualified officers),
   `InteractiveClient` and `ClientFactory`, `PeopleLookup`, `DisqualificationLookup`
-- `module/Api/src/Domain/CompaniesHousePeopleTrait.php` — who can import, who needs explaining, matching
+- `module/Api/src/Service/CompaniesHouse/CompaniesHousePeople.php` — who can import, who needs explaining, matching
 - `module/Api/src/Domain/QueryHandler/Application/{People,CompaniesHouseOfficers,CompaniesHousePeopleComparison}.php`,
   `module/Api/src/Domain/QueryHandler/Person/CompaniesHouseDisqualifications.php`
 - `module/Api/src/Domain/CommandHandler/Application/{CreatePeople,UpdatePeople,UpdatePeopleCompaniesHouseDetails}.php`,

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Transfer\Query\Application\People as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
 use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 
 /**
@@ -32,6 +33,9 @@ final class PeopleTest extends QueryHandlerTestCase
         $this->mockRepo('OrganisationPerson', Repository\OrganisationPerson::class);
         $this->mockRepo('ApplicationOrganisationPerson', Repository\ApplicationOrganisationPerson::class);
         $this->mockedSmServices[ToggleService::class] = m::mock(ToggleService::class);
+        $this->mockedSmServices[CompaniesHousePeople::class] = new CompaniesHousePeople(
+            $this->mockedSmServices[ToggleService::class]
+        );
 
         parent::setUp();
     }

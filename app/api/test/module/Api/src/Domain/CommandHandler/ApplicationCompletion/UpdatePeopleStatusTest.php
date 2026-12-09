@@ -22,6 +22,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\OrganisationPerson;
 use Dvsa\Olcs\Api\Entity\Person\Person;
 use Dvsa\Olcs\Api\Entity\System\FeatureToggle;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
 use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 
 /**
@@ -43,10 +44,14 @@ final class UpdatePeopleStatusTest extends AbstractUpdateStatusTestCase
         $this->sut = new UpdatePeopleStatus();
         $this->command = Cmd::create(['id' => 111]);
         $this->mockedSmServices[ToggleService::class] = m::mock(ToggleService::class);
+        $this->mockedSmServices[CompaniesHousePeople::class] = new CompaniesHousePeople(
+            $this->mockedSmServices[ToggleService::class]
+        );
 
         parent::setUp();
 
         $this->organisation = m::mock(Organisation::class)->makePartial();
+        $this->organisation->initCollections();
         $this->licence->setOrganisation($this->organisation);
         $this->application->setApplicationOrganisationPersons(new \Doctrine\Common\Collections\ArrayCollection());
     }

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Application\Application;
 use Dvsa\Olcs\Api\Entity\Application\ApplicationOrganisationPerson;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Entity\System\FeatureToggle;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
 use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 use Dvsa\Olcs\CompaniesHouse\Service\Exception\RateLimitException;
 use Dvsa\Olcs\CompaniesHouse\Service\PeopleLookup;
@@ -37,6 +38,9 @@ final class CompaniesHouseOfficersTest extends QueryHandlerTestCase
         $this->mockRepo('Application', Repository\Application::class);
         $this->mockedSmServices[PeopleLookup::class] = m::mock(PeopleLookup::class);
         $this->mockedSmServices[ToggleService::class] = m::mock(ToggleService::class);
+        $this->mockedSmServices[CompaniesHousePeople::class] = new CompaniesHousePeople(
+            $this->mockedSmServices[ToggleService::class]
+        );
         $this->mockedSmServices[ToggleService::class]->shouldReceive('isEnabled')
             ->with(FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT)->andReturnTrue();
 

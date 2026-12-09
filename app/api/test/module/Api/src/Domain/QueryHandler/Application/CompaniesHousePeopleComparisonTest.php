@@ -9,6 +9,8 @@ use Dvsa\Olcs\Api\Domain\QueryHandler\Application\CompaniesHousePeopleComparison
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
+use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 use Dvsa\Olcs\CompaniesHouse\Service\Exception\RateLimitException;
 use Dvsa\Olcs\CompaniesHouse\Service\PeopleLookup;
 use Dvsa\Olcs\Transfer\Query\Application\CompaniesHousePeopleComparison as Query;
@@ -30,6 +32,9 @@ final class CompaniesHousePeopleComparisonTest extends QueryHandlerTestCase
         $this->sut = new CompaniesHousePeopleComparison();
         $this->mockRepo('Application', Repository\Application::class);
         $this->mockedSmServices[PeopleLookup::class] = m::mock(PeopleLookup::class);
+        $this->mockedSmServices[CompaniesHousePeople::class] = new CompaniesHousePeople(
+            m::mock(ToggleService::class)
+        );
 
         parent::setUp();
     }
