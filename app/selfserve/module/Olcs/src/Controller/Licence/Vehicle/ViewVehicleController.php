@@ -30,7 +30,7 @@ use Permits\Data\Mapper\MapperManager;
  */
 class ViewVehicleController extends AbstractVehicleController
 {
-    public const REF_DATA_ATTRIBUTES = ['description', 'displayOrder', 'id', 'refDataCategoryId', 'version'];
+    public const REF_DATA_ATTRIBUTES = ['description', 'displayOrder', 'id', 'olbsKey', 'refDataCategoryId', 'version'];
 
     protected $formConfig = [
         'default' => [

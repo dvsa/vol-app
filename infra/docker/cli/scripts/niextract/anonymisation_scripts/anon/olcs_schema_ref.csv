@@ -1861,6 +1861,7 @@ recipient_traffic_area,traffic_area_id
 ref_data,id
 ref_data,description
 ref_data,ref_data_category_id
+ref_data,olbs_key
 ref_data,parent_id
 ref_data,display_order
 ref_data,version

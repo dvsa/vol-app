@@ -2282,6 +2282,9 @@ IF NOT EXISTS (SELECT index_name FROM information_schema.statistics WHERE table_
     CREATE INDEX ix_recipient_traffic_area_recipient_id ON recipient_traffic_area (recipient_id); 
 END IF;
 
+IF NOT EXISTS (SELECT index_name FROM information_schema.statistics WHERE table_schema = database() AND table_name = 'ref_data' AND index_name = 'uk_ref_data_ref_data_category_id_olbs_key') THEN
+    CREATE UNIQUE  INDEX uk_ref_data_ref_data_category_id_olbs_key ON ref_data (ref_data_category_id,olbs_key); 
+END IF;
 IF NOT EXISTS (SELECT index_name FROM information_schema.statistics WHERE table_schema = database() AND table_name = 'ref_data' AND index_name = 'ix_ref_data_parent_id') THEN
     CREATE INDEX ix_ref_data_parent_id ON ref_data (parent_id); 
 END IF;
