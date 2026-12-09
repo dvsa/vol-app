@@ -4,7 +4,7 @@ $element = $this->element;
 $id = $element->getAttribute('id');
 ?>
 <div class="govuk-form-group">
-    <div class="govuk-checkboxes<?= $this->small ? ' govuk-checkboxes--small' : '' ?>" data-module="govuk-checkboxes">
+    <div class="govuk-checkboxes app-checkboxes--single<?= $this->small ? ' govuk-checkboxes--small' : '' ?>" data-module="govuk-checkboxes">
         <div class="govuk-checkboxes__item">
             <?= $this->input ?>
             <?= $this->formLabel($element, $this->translate($element->getLabel())) ?>
