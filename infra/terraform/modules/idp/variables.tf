@@ -10,7 +10,7 @@ variable "documents_bucket_name" {
 
 variable "documents_key_prefix" {
   type        = string
-  description = "S3 key prefix used as the EventBridge filter. Only Object Created events whose key starts with this prefix will start the Classification SM. The SM itself further narrows to the current year/month dynamically at runtime."
+  description = "S3 key prefix used as the EventBridge filter. Only GuardDuty clean scan result events for objects whose key starts with this prefix will start the Classification SM. The SM itself further narrows to the current year/month dynamically at runtime."
   default     = "migration/olcs/documents/Application/Financial_Evidence_Digital/"
 }
 

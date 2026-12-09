@@ -147,4 +147,48 @@ final class FlashMessengerHelperServiceTest extends MockeryTestCase
 
         $this->assertSame($this->mockFlashMessenger, $this->sut->addConflictError());
     }
+
+    public static function dpAddErrorMessages(): array
+    {
+        return [
+            'wrapped in messages, keyed string' => [
+                ['messages' => ['err_team_exists' => 'Team with such a name already exists']],
+                ['Team with such a name already exists'],
+            ],
+            'wrapped in messages, nested' => [
+                ['messages' => ['role' => ['ERR_A'], 'other' => ['ERR_B', 'ERR_C']]],
+                ['ERR_A', 'ERR_B', 'ERR_C'],
+            ],
+            'flat list' => [
+                ['FOO', 'BAR'],
+                ['FOO', 'BAR'],
+            ],
+            'non-strings and blanks skipped' => [
+                ['messages' => ['', '  ', null, [], 123, 'KEEP']],
+                ['KEEP'],
+            ],
+            'empty messages' => [
+                ['messages' => []],
+                [],
+            ],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpAddErrorMessages')]
+    public function testAddErrorMessages(array $errors, array $expected): void
+    {
+        foreach ($expected as $message) {
+            $this->mockFlashMessenger->shouldReceive('addErrorMessage')
+                ->once()
+                ->with($message)
+                ->ordered()
+                ->andReturnSelf();
+        }
+
+        if ($expected === []) {
+            $this->mockFlashMessenger->shouldNotReceive('addErrorMessage');
+        }
+
+        $this->assertSame(count($expected), $this->sut->addErrorMessages($errors));
+    }
 }

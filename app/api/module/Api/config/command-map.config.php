@@ -518,7 +518,11 @@ return [
     TransferCommand\Document\AcceptDocumentAnalysisReview::class
         => CommandHandler\Document\AcceptDocumentAnalysisReviewFactory::class,
     TransferCommand\Document\UpdateDocumentAnalysisAssessmentStatus::class
-        => CommandHandler\Document\UpdateDocumentAnalysisAssessmentStatus::class,
+        => CommandHandler\Document\UpdateDocumentAnalysisAssessmentStatusFactory::class,
+    TransferCommand\Document\OverrideDocumentAnalysisFlag::class
+        => CommandHandler\Document\OverrideDocumentAnalysisFlagFactory::class,
+    TransferCommand\Document\OverridePassedDocumentAnalysisFlag::class
+        => CommandHandler\Document\OverridePassedDocumentAnalysisFlagFactory::class,
 
     // Transfer - DocumentTemplate
     TransferCommand\DocTemplate\Create::class => CommandHandler\DocTemplate\Create::class,
@@ -1130,6 +1134,12 @@ return [
         CommandHandler\Messaging\Conversation\Disable::class,
     TransferCommand\Messaging\Conversation\Enable::class       =>
         CommandHandler\Messaging\Conversation\Enable::class,
+    TransferCommand\Messaging\Subject\Create::class =>
+        CommandHandler\Messaging\Subject\Create::class,
+    TransferCommand\Messaging\Subject\Update::class =>
+        CommandHandler\Messaging\Subject\Update::class,
+    TransferCommand\Messaging\Subject\Delete::class =>
+        CommandHandler\Messaging\Subject\Delete::class,
     TransferCommand\Messaging\DisableFileUpload::class =>
         CommandHandler\Messaging\DisableFileUpload::class,
     TransferCommand\Messaging\EnableFileUpload::class =>

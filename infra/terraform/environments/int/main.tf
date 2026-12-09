@@ -209,6 +209,27 @@ locals {
         "arn:aws:rds:eu-west-1:054614622558:db:olcs-anon-*",
         "arn:aws:rds:eu-west-1:054614622558:db:ni-extract-*"
       ]
+    },
+    # idp-store-document-analysis-result Batch job needs to retrieve the
+    # analysis result S3 location from the AnalyseFinancialDocument SM execution output,
+    # and fetch the result JSON from the IDP output bucket.
+    {
+      effect  = "Allow"
+      actions = ["states:DescribeExecution"]
+      resources = [
+        "arn:aws:states:eu-west-1:054614622558:execution:vol-idp-int-analyse-financial-document:*"
+      ]
+    },
+    {
+      effect = "Allow"
+      actions = [
+        "s3:ListBucket",
+        "s3:GetObject",
+      ]
+      resources = [
+        "arn:aws:s3:::vol-idp-int-output",
+        "arn:aws:s3:::vol-idp-int-output/*"
+      ]
     }
 
   ]
@@ -646,6 +667,21 @@ module "service" {
         schedule = ["cron(0/5 6-20 * * ? *)"],
       },
       {
+        name     = "idp-sweep-stale-document-analysis",
+        commands = ["idp:sweep-stale-document-analysis"],
+        timeout  = 300,
+        schedule = ["cron(15 * * * ? *)"],
+      },
+      {
+        name = "idp-store-document-analysis-result",
+        commands = [
+          "idp:store-document-analysis-result",
+          "--analysis-token", "Ref::analysis_token",
+          "--execution-arn", "Ref::execution_arn",
+        ],
+        timeout = 300,
+      },
+      {
         name     = "cancel-unsubmitted-bilateral",
         commands = ["permits:cancel-unsubmitted-bilateral"],
       },
@@ -791,6 +827,13 @@ module "service" {
       },
     ]
   }
+}
+
+module "idp" {
+  source = "../../modules/idp"
+
+  environment           = "int"
+  documents_bucket_name = "olcs-devappqa-base-sabredav"
 }
 
 resource "null_resource" "deployed_versions" {
