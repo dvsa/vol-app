@@ -585,6 +585,56 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
         ];
     }
 
+    /**
+     * Handler instances are shared, so a second call must not return ids from the first call
+     */
+    public function testHandleCommandCalledTwiceDoesNotAccumulateIds(): void
+    {
+        foreach ([1 => 123, 2 => 456] as $irhpPermitId => $permitNo) {
+            $licence = m::mock(LicenceEntity::class);
+            $licence->shouldReceive('getId')->andReturn(10);
+            $licence->shouldReceive('getOrganisation->getId')->andReturn(11);
+
+            $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
+            $irhpPermitStock->shouldReceive('getId')->andReturn(100);
+            $irhpPermitStock->shouldReceive('getIrhpPermitType->getId')
+                ->andReturn(IrhpPermitTypeEntity::IRHP_PERMIT_TYPE_ID_ECMT);
+
+            $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
+            $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+                ->andReturn($irhpPermitStock);
+            $irhpPermitApplication->shouldReceive('getIrhpApplication->getLicence')->andReturn($licence);
+
+            $irhpPermit = m::mock(IrhpPermitEntity::class);
+            $irhpPermit->shouldReceive('getIrhpPermitApplication')->andReturn($irhpPermitApplication);
+            $irhpPermit->shouldReceive('getId')->andReturn($irhpPermitId);
+            $irhpPermit->shouldReceive('getPermitNumber')->andReturn($permitNo);
+
+            $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+                ->with($irhpPermitId, Query::HYDRATE_OBJECT)
+                ->andReturn($irhpPermit);
+        }
+
+        $this->commandHandler->shouldReceive('handleCommand')
+            ->twice()
+            ->with(m::type(GenerateAndStore::class), false)
+            ->andReturn(
+                new Result()->addId('document', 200),
+                new Result()->addId('document', 201)
+            );
+
+        $this->sut->handleCommand(Cmd::create(['irhpPermit' => 1]));
+        $result = $this->sut->handleCommand(Cmd::create(['irhpPermit' => 2]));
+
+        $this->assertEquals(
+            [
+                'id' => ['permit' => 201],
+                'messages' => ['IRHP PERMIT ECMT 456 RTF created and stored'],
+            ],
+            $result->toArray()
+        );
+    }
+
     public function testHandleCommandForUndefinedTemplate(): void
     {
         $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\RuntimeException::class);
