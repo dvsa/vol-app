@@ -9,6 +9,20 @@ The financial evidence assessment page in the internal application shows casewor
 IDP pipeline made of each bank statement an applicant uploaded. It is behind the `IDP` feature
 toggle and appears as a section on applications, variations and licences.
 
+## Requesting analysis
+
+Analysis is requested when an application is submitted: `SubmitApplication` dispatches
+`AnalyseFinancialEvidence`, which creates a `PENDING` `document_analysis` row for each financial
+evidence document and emits a `FinancialEvidenceDocumentSubmitted` event for the IDP pipeline.
+
+This only happens while the `IDP` feature toggle is on. With it off, `SubmitApplication` does not
+dispatch the command at all, so no row is created and no event is emitted; the submission itself
+is unaffected and an info line is logged. Either way a failure to request analysis never blocks a
+submission.
+
+The pipeline will only process a document that GuardDuty has tagged clean. See
+[State Machines](../../infrastructure/terraform/idp/state-machines/README.md#guardduty-gate).
+
 ## Data flow
 
 1. The IDP pipeline analyses a document and writes an **analysis report** to S3:

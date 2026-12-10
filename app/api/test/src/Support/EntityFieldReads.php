@@ -22,6 +22,6 @@ final class EntityFieldReads
 
     public static function stored(object $entity, string $field): mixed
     {
-        return ClosureExpressionVisitor::getObjectFieldValue($entity, $field, true);
+        return ClosureExpressionVisitor::getObjectFieldValue($entity, $field);
     }
 }

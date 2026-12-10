@@ -602,8 +602,8 @@ abstract class AbstractInternalController extends AbstractOlcsController
             } elseif ($response->isClientError()) {
                 $flashErrors = $mapperClass::mapFromErrors($form, $response->getResult());
 
-                foreach ($flashErrors as $error) {
-                    $this->flashMessengerHelperService->addErrorMessage($error);
+                if ($this->flashMessengerHelperService->addErrorMessages($flashErrors) === 0 && empty($form->getMessages())) {
+                    $this->flashMessengerHelperService->addUnknownError();
                 }
             } elseif ($response->isServerError()) {
                     $this->handleErrors($response->getResult());
@@ -671,8 +671,8 @@ abstract class AbstractInternalController extends AbstractOlcsController
             } elseif ($response->isClientError()) {
                 $flashErrors = $mapperClass::mapFromErrors($form, $response->getResult());
 
-                foreach ($flashErrors as $error) {
-                    $this->flashMessengerHelperService->addErrorMessage($error);
+                if ($this->flashMessengerHelperService->addErrorMessages($flashErrors) === 0 && empty($form->getMessages())) {
+                    $this->flashMessengerHelperService->addUnknownError();
                 }
             } elseif ($response->isServerError()) {
                 $this->handleErrors($response->getResult());
@@ -704,6 +704,7 @@ abstract class AbstractInternalController extends AbstractOlcsController
 
         return $this->viewBuilder()->buildViewFromTemplate($editViewTemplate);
     }
+
 
     /**
      * Map from form

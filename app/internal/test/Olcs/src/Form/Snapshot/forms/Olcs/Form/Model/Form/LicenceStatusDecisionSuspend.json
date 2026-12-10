@@ -58,7 +58,8 @@
                 "label": "licence-status.suspension.from",
                 "create_empty_option": true,
                 "max_year_delta": "+10",
-                "min_year_delta": "-5"
+                "min_year_delta": "-5",
+                "display_every_minute": true
               }
             }
           },
@@ -72,7 +73,8 @@
                 "label": "licence-status.suspension.to",
                 "create_empty_option": true,
                 "max_year_delta": "+10",
-                "min_year_delta": "0"
+                "min_year_delta": "0",
+                "display_every_minute": true
               }
             }
           }

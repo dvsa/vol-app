@@ -42,7 +42,7 @@
     "aws/aws-sdk-php": "^3.385",
     "beberlei/doctrineextensions": "^1.5",
     "caseyamcl/guzzle_retry_middleware": "^2.13",
-    "doctrine/collections": "^2.6",
+    "doctrine/collections": "^3.1",
     "doctrine/common": "^3.5",
     "doctrine/orm": "^3.8",
     "dvsa/authentication-cognito": "^4.1",
