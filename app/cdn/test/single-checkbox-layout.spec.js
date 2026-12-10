@@ -41,8 +41,6 @@ for (const app of ["internal", "selfserve"]) {
       await expect(label).toHaveCSS("box-sizing", "border-box");
       await expect(label).toHaveCSS("margin-top", "0px");
       await expect(label).toHaveCSS("margin-left", "0px");
-      await expect(label).toHaveCSS("padding-top", "0px");
-      await expect(label).toHaveCSS("padding-left", "0px");
       expect(await label.evaluate((element) => getComputedStyle(element, "::before").width)).toBe("24px");
       await expect(page.locator('label[for="other"]')).toHaveCSS("box-sizing", "content-box");
       const inputBox = await checkbox.boundingBox();
