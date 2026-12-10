@@ -168,7 +168,7 @@ jobs:
 
       - name: Terraform init
         id: init
-        run: terraform init -no-color -input=false -upgrade -reconfigure
+        run: terraform init -no-color -input=false -lockfile=readonly -reconfigure
 
       - name: Get Current Versions from Terraform State
         id: get_current_versions
