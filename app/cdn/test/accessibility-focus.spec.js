@@ -31,6 +31,46 @@ for (const app of ["internal", "selfserve"]) {
 }
 
 for (const app of ["internal", "selfserve"]) {
+  test(`${app} focuses the upload control from a missing-evidence error`, async ({ page }) => {
+    const css = sass.compile(path.join(assets, `_styles/themes/${app}.scss`), {
+      logger: sass.Logger.silent,
+    }).css;
+    await page.setContent(`
+      <html class="js-enabled">
+        <body class="govuk-frontend-supported">
+          <div class="govuk-error-summary" data-module="govuk-error-summary">
+            <h2>There is a problem</h2>
+            <ul><li><a href="#evidence[files][file]">Upload evidence</a></li></ul>
+          </div>
+          <input type="hidden" id="uploadedFileCount">
+          <div id="files" class="file-uploader">
+            <label class="attach-action__label">Attach file(s)
+              <input class="attach-action__input js-visually-hidden" type="file" id="evidence[files][file]">
+            </label>
+          </div>
+        </body>
+      </html>
+    `);
+    await page.addStyleTag({ content: css });
+    await page.addScriptTag({
+      path: path.join(
+        __dirname,
+        "../node_modules/govuk-frontend/dist/govuk/components/error-summary/error-summary.bundle.js",
+      ),
+    });
+    await page.addScriptTag({ path: path.join(__dirname, "../node_modules/jquery/dist/jquery.js") });
+    await page.addScriptTag({ path: path.join(assets, "_js/components/errorSummary.js") });
+    await page.evaluate(() => {
+      window.OLCS.eventEmitter = { on() {} };
+      window.OLCS.errorSummary(window.GOVUKFrontend.ErrorSummary);
+      new window.GOVUKFrontend.ErrorSummary(document.querySelector(".govuk-error-summary"));
+    });
+
+    await page.getByRole("link", { name: "Upload evidence" }).click();
+    await expect(page.locator('input[type="file"]')).toBeFocused();
+    await expect(page.locator(".attach-action__label")).toHaveCSS("background-color", "rgb(255, 221, 0)");
+  });
+
   test(`${app} keeps the file upload focus indicator with native input focus`, async ({ page }) => {
     const css = sass.compile(path.join(assets, `_styles/themes/${app}.scss`), {
       logger: sass.Logger.silent,

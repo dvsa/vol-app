@@ -1,4 +1,5 @@
-<form method="post" id="letter-create-form" data-generate-url="/letter/generate?<?= http_build_query($queryParams) ?>">
+<form method="post" id="letter-create-form" data-generate-url="/letter/generate?<?= http_build_query($queryParams) ?>"
+      data-no-selection-error="<?= $this->escapeHtmlAttr($this->translate('Please choose at least one issue or appendix')) ?>">
 <input type="hidden" name="letterType" value="<?= $this->escapeHtmlAttr($templateId) ?>">
 <?php // posted back as "security", see Common\Module::validateCsrfToken ?>
 <input type="hidden" name="security" value="<?= $this->escapeHtmlAttr($csrfToken) ?>">
@@ -6,7 +7,8 @@
 <p class="govuk-body">Use the checkboxes in the sections below to choose what to include in your letter. You can also add attachments.</p>
 
 <div id="validation-error" class="govuk-error-message" style="display: none; margin-bottom: 1rem;">
-    <span class="govuk-visually-hidden">Error:</span> <span id="validation-error-text"></span>
+    <span class="govuk-visually-hidden"><?= $this->escapeHtml($this->translate('Error')) ?>:</span>
+    <span id="validation-error-text"></span>
 </div>
 
 <?php if (!empty($previousLetters)): ?>
@@ -82,7 +84,7 @@
                 <div class="letter-group__content">
                 <p id="letter-choice-group-<?= $groupIndex ?>-hint" class="govuk-hint govuk-!-margin-bottom-1">Select one</p>
                 <p class="govuk-error-message letter-choice-group-error" style="display: none;">
-                    <span class="govuk-visually-hidden">Error:</span> Select <?= $this->escapeHtml($groupLabel) ?>
+                    <span class="govuk-visually-hidden"><?= $this->escapeHtml($this->translate('Error')) ?>:</span> Select <?= $this->escapeHtml($groupLabel) ?>
                 </p>
                 <div class="govuk-radios govuk-radios--small">
                     <?php foreach ($choices as $choice): ?>

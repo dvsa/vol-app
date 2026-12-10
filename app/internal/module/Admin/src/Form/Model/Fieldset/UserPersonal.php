@@ -30,6 +30,6 @@ class UserPersonal
     #[Form\Required(false)]
     #[Form\Filter('DateSelectNullifier')]
     #[Form\Validator('Date', options: ['format' => 'Y-m-d'])]
-    #[Form\Validator('\Common\Form\Elements\Validators\DateNotInFuture')]
+    #[Form\Validator('\Dvsa\Olcs\Transfer\Validators\DateOfBirth', options: ['format' => 'Y-m-d'])]
     public $birthDate = null;
 }

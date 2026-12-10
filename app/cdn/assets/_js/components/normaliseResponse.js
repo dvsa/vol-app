@@ -64,6 +64,7 @@ OLCS.normaliseResponse = (function (window, $, undefined) {
       var title = "";
       var body = "";
       var script = "";
+      var root = "";
       var response;
 
       // this can throw if the response we get back can't be parsed (i.e. var dumped data during debug)
@@ -71,6 +72,7 @@ OLCS.normaliseResponse = (function (window, $, undefined) {
         title = $(responseString).find(titleSelector);
         body = $(responseString).find(bodySelector);
         script = $(responseString).find(scriptSelector);
+        root = $(responseString).filter(rootSelector).add($(responseString).find(rootSelector)).first();
       } catch (e) {
         OLCS.logger.debug("Caught error parsing response", "normaliseResponse");
       }
@@ -81,6 +83,7 @@ OLCS.normaliseResponse = (function (window, $, undefined) {
         status: 200,
         title: "",
         body: responseString,
+        errorTitlePrefix: root.length ? root.attr("data-error-title-prefix") : undefined,
         //errors: [],
         hasErrors: false,
         hasWarnings: false,

@@ -56,6 +56,10 @@ fieldset,
   }
 } // fieldset
 
+[data-company-number-lookup] {
+  display: flow-root;
+}
+
 .date-time-input {
   display: flex;
   flex-wrap: wrap;

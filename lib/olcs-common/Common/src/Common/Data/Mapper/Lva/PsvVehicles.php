@@ -22,7 +22,7 @@ class PsvVehicles implements MapperInterface
     /**
      * @return (mixed|null|string)[][]
      *
-     * @psalm-return array{data: array{version: mixed, hasEnteredReg: 'Y'|mixed}, shareInfo: array{shareInfo: mixed|null}}
+     * @psalm-return array{data: array{version: mixed, hasEnteredReg: mixed}, shareInfo: array{shareInfo: mixed|null}}
      */
     #[\Override]
     public static function mapFromResult(array $data)
@@ -30,9 +30,8 @@ class PsvVehicles implements MapperInterface
         return [
             'data' => [
                 'version' => $data['version'],
-                // @NOTE: licences don't have this flag, but we haven't defined their behaviour
-                // on PSV pages yet. As such, this just prevents a PHP error
-                'hasEnteredReg' => $data['hasEnteredReg'] ?? 'Y'
+                // Licences do not have this flag; preserve their existing default.
+                'hasEnteredReg' => array_key_exists('hasEnteredReg', $data) ? $data['hasEnteredReg'] : 'Y'
             ],
             'shareInfo' => [
                 'shareInfo' => $data['organisation']['confirmShareVehicleInfo'] ?? null

@@ -84,6 +84,64 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('peopleCreateRequests')]
+    public function testPeopleCreateBirthDateAtApiBoundary(string $commandClass, array $data, bool $nested): void
+    {
+        $builder = new AnnotationBuilder();
+        $serviceManager = m::mock(\Laminas\ServiceManager\ServiceManager::class);
+        $builder->setFilterManager(new \Laminas\Filter\FilterPluginManager($serviceManager));
+        $builder->setValidatorManager(new \Laminas\Validator\ValidatorPluginManager($serviceManager));
+        $listener = new Sut($builder);
+        $today = new \DateTimeImmutable('now', new \DateTimeZone('Europe/London'));
+
+        foreach ([$today->modify('+1 day')->format('Y-m-d'), '1990-01-01'] as $birthDate) {
+            $payload = $data;
+            if ($nested) {
+                $payload['person']['birthDate'] = $birthDate;
+            } else {
+                $payload['birthDate'] = $birthDate;
+            }
+
+            $request = new HttpRequest();
+            $request->setMethod(HttpRequest::METHOD_POST);
+            $request->getHeaders()->addHeaderLine('Content-Type', 'application/json');
+            $request->setContent(json_encode($payload, JSON_THROW_ON_ERROR));
+            $event = new MvcEvent();
+            $event->setRequest($request);
+            $event->setRouteMatch(new RouteMatch(['dto' => $commandClass]));
+
+            $response = $listener->onRoute($event);
+            if ($birthDate === '1990-01-01') {
+                self::assertNull($response);
+                continue;
+            }
+
+            self::assertInstanceOf(HttpResponse::class, $response);
+            self::assertSame(422, $response->getStatusCode());
+            $messages = json_decode($response->getContent(), true, 512, JSON_THROW_ON_ERROR);
+            if ($nested) {
+                $messages = $messages['person'];
+            }
+            self::assertArrayHasKey('birthDate', $messages);
+            self::assertArrayHasKey('inFuture', $messages['birthDate']);
+        }
+    }
+
+    public static function peopleCreateRequests(): array
+    {
+        $people = ['id' => 1, 'forename' => 'Jane', 'familyName' => 'Smith'];
+
+        return [
+            'application' => [\Dvsa\Olcs\Transfer\Command\Application\CreatePeople::class, $people, false],
+            'licence' => [\Dvsa\Olcs\Transfer\Command\Licence\CreatePeople::class, $people, false],
+            'organisation' => [
+                \Dvsa\Olcs\Transfer\Command\OrganisationPerson\Create::class,
+                ['organisation' => 1, 'person' => ['forename' => 'Jane', 'familyName' => 'Smith']],
+                true,
+            ],
+        ];
+    }
+
     public function testAttach(): void
     {
         $mockEventManager = m::mock(EventManagerInterface::class);

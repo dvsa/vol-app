@@ -149,8 +149,8 @@ OLCS.ready(function () {
     }
   }
 
-  // Show a message above the create form. Only the words change: the "Error:" before them is
-  // read out by screen readers and stays as it is.
+  // Show a message above the create form. The translated "Error:" prefix is separate so it
+  // remains available to screen readers.
   function showCreateError(message) {
     var $error = $("#validation-error");
     if (!$error.length) {
@@ -187,7 +187,7 @@ OLCS.ready(function () {
 
     // Validate at least one issue or appendix is selected
     if ($issueCheckboxes.length === 0 && $appendixCheckboxes.length === 0) {
-      showCreateError("Please choose at least one issue or appendix");
+      showCreateError($form.attr("data-no-selection-error"));
       return false;
     }
 

@@ -7,6 +7,7 @@ namespace CommonTest\Form\View\Helper;
 use Common\Form\Elements\Types\FileUploadList;
 use Common\Form\Elements\Types\FileUploadListItem;
 use Common\Form\Elements\Types\Address;
+use Common\Form\Elements\Types\CompanyNumber;
 use Common\Form\Elements\Types\HoursPerWeek;
 use Common\Form\Elements\Types\PostcodeSearch;
 use Common\Form\Elements\Types\RadioHorizontal;
@@ -307,6 +308,81 @@ final class FormCollectionTest extends MockeryTestCase
         $this->assertStringContainsString('aria-describedby="postcode-error"', $markup);
     }
 
+    public function testCompanyNumberInputDescribesItsHint(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\BusinessDetails::class
+            )
+        );
+        $element = (new \Laminas\Form\Factory())->createFieldset($spec['fieldsets'][0]['spec']);
+        $form = new Form();
+        $data = new Fieldset('data');
+        $data->add($element);
+        $form->add($data);
+        $form->prepare();
+
+        $viewHelper = $this->prepareViewHelper(true);
+        $view = $viewHelper->getView();
+        $view->getHelperPluginManager()->setService(
+            'form_plain_text',
+            (new \Common\Form\View\Helper\FormPlainText())->setView($view)
+        );
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $viewHelper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+
+        $document = new \DOMDocument();
+        $markup = $viewHelper($element, true);
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(
+            'company-number-hint',
+            $xpath->evaluate('string(//input[@id="company_number"]/@aria-describedby)')
+        );
+        self::assertSame(1, $xpath->query('//div[@id="company-number-hint" and @class="field hint"]')->length);
+        self::assertSame(0, $xpath->query('//*[@id="company-number-hint"]/*')->length);
+        self::assertSame(
+            'selfserve-business-registered-company-description',
+            $xpath->evaluate('string(//*[@id="company-number-hint"])')
+        );
+        self::assertSame(1, $xpath->query('//div[@data-group="data[companyNumber]"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-company-number-lookup="true"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset | //legend')->length);
+        self::assertSame(1, $xpath->query('//label[@for="company_number" and @class="legend"]')->length, $markup);
+
+        $element->setMessages([['Invalid company number']]);
+        $document->loadHTML($viewHelper($element, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//div[@class="validation-wrapper"]//div[@data-company-number-lookup="true"]')->length);
+    }
+
+    public function testCollectionCanLabelAChildInput(): void
+    {
+        $element = new Fieldset('search');
+        $element->setLabel('Search');
+        $element->setOption('wrapperElement', 'div');
+        $element->setLabelAttributes(['for' => 'query', 'class' => 'question', 'title' => 'Search "here"']);
+        $input = new \Laminas\Form\Element\Text('query');
+        $input->setAttribute('id', 'query');
+        $element->add($input);
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($element, true));
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//div[@data-group="search"]/label[@for="query" and text()="Search"]')->length);
+        self::assertSame(1, $xpath->query('//input[@id="query"]')->length);
+        $label = $xpath->query('//label[@for="query"]')->item(0);
+        self::assertSame('question', $label->getAttribute('class'));
+        self::assertSame('Search "here"', $label->getAttribute('title'));
+    }
+
     public function testContextualPostcodeSearchHasVisibleLabelAndNoFieldset(): void
     {
         $element = $this->postcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
@@ -398,7 +474,7 @@ final class FormCollectionTest extends MockeryTestCase
         self::assertSame(1, $xpath->query('//div[@data-group="advertisements[adPlacedContent]"]')->length);
         self::assertSame(1, $xpath->query('//div[@class="file-uploader"]')->length);
         self::assertSame(0, $xpath->query('//fieldset[contains(@class, "file-uploader")] | //div/legend')->length);
-        self::assertSame(1, $xpath->query('//div[@class="file-uploader"]/h2')->length);
+        self::assertSame(1, $xpath->query('//div[@class="file-uploader"]/label[@for]')->length);
         self::assertSame(1, $xpath->query('//fieldset[.//input[@id="adPlacedDate_day"]]')->length);
         self::assertSame(1, $xpath->query('//div[@class="file-uploader"]//input[@type="file"]')->length);
         self::assertSame(1, $xpath->query('//fieldset[@class="date adPlacedDate"]/legend')->length);
@@ -407,6 +483,87 @@ final class FormCollectionTest extends MockeryTestCase
         $document->loadHTML($helper($content, true));
         $xpath = new \DOMXPath($document);
         self::assertSame(1, $xpath->query('//div[@class="validation-wrapper"]//fieldset[@class="date adPlacedDate"]/legend')->length);
+    }
+
+    public function testCertificateUploadLabelsInputAndDescribesHintsAndErrors(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\TransportManager\Details::class
+            )
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'certificate'
+        ));
+        $spec['elements'] = [];
+        unset($spec['input_filter']);
+        $details = (new \Laminas\Form\Factory())->createFieldset($spec);
+        $details->setName('details');
+        $form = new Form();
+        $form->add($details);
+        $form->prepare();
+        $upload = $form->get('details')->get('certificate');
+        $file = $upload->get('file');
+        $file->setAttribute('aria-describedby', 'existing-description');
+        $file->setMessages(['invalid' => 'Invalid file']);
+        $upload->get('fileCount')->setMessages(['missing' => 'Upload a certificate']);
+        $upload->get('__messages__')->setMessages(['upload' => 'Upload failed']);
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $plugins = $view->getHelperPluginManager();
+        $plugins->setService('formfile', new Helper\FormFile());
+        $plugins->setService('formhidden', new Helper\FormHidden());
+        $plugins->setService('forminput', new Helper\FormInput());
+        $plugins->setService('form', new Helper\Form());
+        $row = new \Common\Form\View\Helper\FormRow();
+        $row->setView($view);
+        $row->setTranslator($this->translator());
+        $helper->setElementHelper($row);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($upload, true));
+        $xpath = new \DOMXPath($document);
+        $input = $xpath->query('//input[@type="file"]')->item(0);
+        self::assertNotNull($input);
+        $id = $input->getAttribute('id');
+        self::assertSame(1, $xpath->query('//div[contains(@class, "file-uploader")]/label[@for="' . $id . '"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset | //legend')->length);
+        self::assertSame('details[certificate]', $xpath->evaluate('string(//div[contains(@class, "file-uploader")]/@data-group)'));
+        $descriptions = explode(' ', $input->getAttribute('aria-describedby'));
+        self::assertContains('existing-description', $descriptions);
+        foreach (['details[certificate]-hint', $id . '-hint', $id . '-error', 'details[certificate][fileCount]-error', 'details[certificate][__messages__]-error'] as $description) {
+            self::assertContains($description, $descriptions);
+            self::assertSame(1, $xpath->query('//*[@id="' . $description . '"]')->length);
+        }
+    }
+
+    public function testUnlabelledUploadKeepsBrowseLabelWithoutEmptyDescriptions(): void
+    {
+        $upload = new Fieldset('upload');
+        $upload->setAttribute('class', 'file-uploader');
+        $file = new \Common\Form\Elements\Types\AttachFilesButton('file');
+        $file->setOptions(['value' => 'Choose file']);
+        $upload->add($file);
+        $form = new Form();
+        $form->add($upload);
+        $form->prepare();
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->getHelperPluginManager()->setService('formfile', new Helper\FormFile());
+        $row = new \Common\Form\View\Helper\FormRow();
+        $row->setView($view);
+        $row->setTranslator($this->translator());
+        $helper->setElementHelper($row);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($upload, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(0, $xpath->query('//fieldset | //legend | //div[@class="file-uploader"]/label')->length);
+        self::assertSame(1, $xpath->query('//label[contains(text(), "Choose file")]/input[@type="file"]')->length);
+        self::assertSame(0, $xpath->query('//input[@type="file"]/@aria-describedby')->length);
     }
 
     public function testPostcodeSearchRendersTranslatedLabels(): void

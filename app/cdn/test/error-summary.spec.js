@@ -9,6 +9,8 @@ const targets = [
   ["licence[safetyInsVaries]", "More frequent inspections"],
   ["licence[tachographIns]", "Tachograph analyser"],
   ["licence[tachographInsName]", "Contractor name"],
+  ["application[isMaintenanceSuitable]", "Suitable maintenance"],
+  ["application[safetyConfirmation]", "Safety confirmation"],
 ];
 
 for (const viewport of [
@@ -111,6 +113,22 @@ for (const viewport of [
                 <input type="text" id="licence[tachographInsName]">
               </div>
             </fieldset>
+            <fieldset data-group="application">
+              <fieldset id="maintenance-wrapper">
+                <legend>Suitable maintenance</legend>
+                <input type="hidden" name="application[isMaintenanceSuitable]">
+                <input type="radio" id="application[isMaintenanceSuitable]" name="application[isMaintenanceSuitable]" value="Y">
+                <label for="application[isMaintenanceSuitable]">Yes</label>
+                <input type="radio" id="maintenance-no" name="application[isMaintenanceSuitable]" value="N" checked>
+                <label for="maintenance-no">No</label>
+              </fieldset>
+              <div class="field">
+                <input type="hidden" name="application[safetyConfirmation]" value="N">
+                <label for="application[safetyConfirmation]">
+                  <input type="checkbox" id="application[safetyConfirmation]">Safety confirmation
+                </label>
+              </div>
+            </fieldset>
           </form>
           <footer></footer>
         </body>
@@ -143,6 +161,9 @@ for (const viewport of [
       test(`keeps ${label.toLowerCase()} and its label visible after following an error`, async ({ page }) => {
         await page.getByRole("link", { name: label, exact: true }).click();
         const input = page.locator(`[id="${id}"]`);
+        await expect(input).toBeFocused();
+        await page.getByRole("link", { name: label, exact: true }).focus();
+        await page.keyboard.press("Enter");
         await expect(input).toBeFocused();
         await expect(input).toBeInViewport({ ratio: 1 });
         const heading = await input.evaluate((element) => {

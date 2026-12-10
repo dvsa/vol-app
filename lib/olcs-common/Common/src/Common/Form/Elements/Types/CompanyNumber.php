@@ -19,9 +19,11 @@ class CompanyNumber extends Fieldset
 {
     public function __construct($name = null, $options = [])
     {
-        parent::__construct($name, $options);
+        parent::__construct($name);
+        $this->setOptions($options);
 
         $this->setAttribute('class', 'lookup');
+        $this->setAttribute('data-company-number-lookup', 'true');
 
         $this->add(
             [
@@ -29,9 +31,11 @@ class CompanyNumber extends Fieldset
                 'name' => 'description',
                 'attributes' => [
                     'data-container-class' => 'hint',
+                    'id' => 'company-number-hint',
                 ],
                 'options' => [
-                    'value' => 'selfserve-business-registered-company-description'
+                    'value' => 'selfserve-business-registered-company-description',
+                    'render-id' => true,
                 ]
             ]
         );
@@ -41,7 +45,10 @@ class CompanyNumber extends Fieldset
                 'type' => \Common\Form\Elements\InputFilters\CompanyNumber::class,
                 'name' => 'company_number',
                 'attributes' => [
+                    'id' => 'company_number',
                     'data-container-class' => 'inline',
+                    'aria-label' => 'application_your-business_business-details.data.company_number',
+                    'aria-describedby' => 'company-number-hint',
                     'pattern' => '\d*'
                 ],
             ]
@@ -61,6 +68,24 @@ class CompanyNumber extends Fieldset
                 ],
             ]
         );
+    }
+
+    #[\Override]
+    public function setOptions(iterable $options)
+    {
+        parent::setOptions($options);
+        $this->setOption('wrapperElement', 'div');
+
+        $attributes = $this->getLabelAttributes();
+        $classes = preg_split('/\s+/', trim($attributes['class'] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
+        if (!in_array('legend', $classes, true)) {
+            $classes[] = 'legend';
+        }
+        $attributes['class'] = implode(' ', $classes);
+        $attributes['for'] = 'company_number';
+        $this->setLabelAttributes($attributes);
+
+        return $this;
     }
 
 

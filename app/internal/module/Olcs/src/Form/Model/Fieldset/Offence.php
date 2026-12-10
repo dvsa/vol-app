@@ -41,7 +41,7 @@ class Offence extends Base
     #[Form\Input('Common\InputFilter\OffenceDateOfBirth')]
     #[Form\Filter('DateSelectNullifier')]
     #[Form\Validator('Laminas\Validator\NotEmpty', options: ['null'])]
-    #[Form\Validator('ValidateIf', options: ['context_field' => 'defendantType', 'context_values' => ['def_t_op', ''], 'context_truth' => false, 'validators' => [['name' => '\Common\Validator\Date'], ['name' => 'Date', 'options' => ['format' => 'Y-m-d']], ['name' => '\Common\Form\Elements\Validators\DateNotInFuture']]])]
+    #[Form\Validator('ValidateIf', options: ['context_field' => 'defendantType', 'context_values' => ['def_t_op', ''], 'context_truth' => false, 'validators' => [['name' => '\Common\Validator\Date'], ['name' => 'Date', 'options' => ['format' => 'Y-m-d']], ['name' => '\Dvsa\Olcs\Transfer\Validators\DateOfBirth', 'options' => ['format' => 'Y-m-d']]]])]
     public $birthDate = null;
 
     #[Form\Required(false)]

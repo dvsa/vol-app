@@ -93,6 +93,7 @@ final class FormCheckboxTest extends TestCase
 
         self::assertSame(1, $xpath->query('//fieldset')->length);
         self::assertSame(1, $xpath->query('//div[@class="govuk-form-group"]')->length);
+        self::assertSame(1, $xpath->query('//div[contains(@class, "app-checkboxes--single")]')->length);
         self::assertSame(
             1,
             $xpath->query(

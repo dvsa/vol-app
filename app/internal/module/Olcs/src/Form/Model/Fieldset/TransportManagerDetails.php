@@ -64,7 +64,7 @@ class TransportManagerDetails
     #[Form\Validator('\Common\Validator\Date')]
     #[Form\Validator('Date', options: ['format' => 'Y-m-d'])]
     #[Form\Validator('\Laminas\Validator\NotEmpty')]
-    #[Form\Validator('\Common\Form\Elements\Validators\DateNotInFuture')]
+    #[Form\Validator('\Dvsa\Olcs\Transfer\Validators\DateOfBirth', options: ['format' => 'Y-m-d'])]
     public $birthDate = null;
 
     #[Form\Attributes(['id' => '', 'class' => 'medium'])]

@@ -37,7 +37,12 @@ echo $this->doctype(); ?>
 
 <html lang="en">
   <head>
-    <?php echo $this->partial('partials/head', ['title' => $title]); ?>
+    <?php
+      if ($this->placeholder('pageHasErrors')->getValue()) {
+          $this->headTitle()->setPrefix($this->translate('Error') . ': ');
+      }
+      echo $this->partial('partials/head', ['title' => $title]);
+    ?>
   </head>
   <body class="internal govuk-frontend-supported" id="<?php echo $this->pageId(); ?>">
     <?php echo $this->version(); ?>

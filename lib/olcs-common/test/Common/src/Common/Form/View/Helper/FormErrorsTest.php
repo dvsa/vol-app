@@ -109,6 +109,57 @@ final class FormErrorsTest extends MockeryTestCase
         $this->assertStringContainsString('<a href="#add">ERR_OC_V_4-translated</a>', $result);
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('evidenceFormProvider')]
+    public function testMissingUploadLinksToRenderedFileInput(string $formClass): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification($formClass)
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'evidence'
+        ));
+        $spec['elements'] = [];
+        unset($spec['input_filter']);
+        $form = (new \Laminas\Form\Factory())->createForm($spec);
+        $form->setMessages(['evidence' => ['uploadedFileCount' => ['fileCountTooFew' => 'Upload evidence']]]);
+        $summaryBefore = $this->sut->__invoke($form);
+
+        $form->prepare();
+        $file = $form->get('evidence')->get('files')->get('file');
+        $translator = new \CommonTest\Common\Util\DummyTranslator();
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $helpers = $view->getHelperPluginManager();
+        $helpers->configure((new \Laminas\Form\ConfigProvider())->getViewHelperConfig());
+        $translate = new \Laminas\I18n\View\Helper\Translate();
+        $translate->setTranslator($translator);
+        $helpers->setService('translate', $translate);
+        $helpers->setService(
+            'form_element_errors',
+            new \Common\Form\View\Helper\FormElementErrors(new FormElementMessageFormatter($translator), $translator)
+        );
+        $renderer = new \Common\Form\View\Helper\FormElement();
+        $renderer->setView($view);
+        $markup = html_entity_decode($renderer->render($file), ENT_QUOTES, 'UTF-8');
+
+        $this->assertStringContainsString('type="file"', $markup);
+        $this->assertStringContainsString('id="evidence[files][file]"', $markup);
+        foreach ([$summaryBefore, $this->sut->__invoke($form)] as $summary) {
+            $this->assertStringContainsString('href="#evidence[files][file]"', $summary);
+            $this->assertStringNotContainsString('href="#uploadedFileCount"', $summary);
+        }
+    }
+
+    public static function evidenceFormProvider(): array
+    {
+        return [
+            'financial evidence' => [\Common\Form\Model\Form\Lva\FinancialEvidence::class],
+            'knowledge and experience' => [\Common\Form\Model\Form\Lva\KnowledgeExperience::class],
+            'small vehicle declarations' => [\Common\Form\Model\Form\Lva\VehiclesDeclarationsEvidenceSmall::class],
+            'large vehicle declarations' => [\Common\Form\Model\Form\Lva\VehiclesDeclarationsEvidenceLarge::class],
+        ];
+    }
+
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeRenderWithMessagesWithoutLabelOrAnchor(): void
@@ -225,7 +276,7 @@ final class FormErrorsTest extends MockeryTestCase
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function invokeRenderWithMessagesWithAnchor2(): void
+    public function invokeRenderWithMessagesIgnoresLabelAnchor(): void
     {
         $messages = [
             'foo' => [
@@ -251,7 +302,8 @@ final class FormErrorsTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
 
         $element = $this->setUpElement();
-        $element->setOption('label_attributes', ['id' => 'foo-id']);
+        $element->setAttribute('id', 'foo-id');
+        $element->setOption('label_attributes', ['id' => 'label-id']);
 
         // Expectations
         $form->shouldReceive('hasValidated')
@@ -282,7 +334,7 @@ final class FormErrorsTest extends MockeryTestCase
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function invokeRenderWithMessagesWithAnchor3(): void
+    public function invokeRenderWithMessagesIgnoresFieldsetAnchor(): void
     {
         $messages = [
             'foo' => [
@@ -308,7 +360,8 @@ final class FormErrorsTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
 
         $element = $this->setUpElement();
-        $element->setOption('fieldset-attributes', ['id' => 'foo-id']);
+        $element->setAttribute('id', 'foo-id');
+        $element->setOption('fieldset-attributes', ['id' => 'fieldset-id']);
 
         // Expectations
         $form->shouldReceive('hasValidated')
@@ -451,6 +504,8 @@ final class FormErrorsTest extends MockeryTestCase
     public function testNestedAnchorMatchesRenderedInput(bool $prepareFirst, ?string $explicitId): void
     {
         $reply = new \Laminas\Form\Element\Textarea('reply');
+        $reply->setOption('label_attributes', ['id' => 'reply-label']);
+        $reply->setOption('fieldset-attributes', ['id' => 'reply-fieldset']);
         if ($explicitId !== null) {
             $reply->setAttribute('id', $explicitId);
         }
@@ -500,6 +555,70 @@ final class FormErrorsTest extends MockeryTestCase
             'explicit ID before preparation' => [false, 'reply-input'],
             'explicit ID after preparation' => [true, 'reply-input'],
         ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('radioAnchorProvider')]
+    public function testRadioAnchorMatchesFirstRenderedAnswer(string $type, bool $explicitOptionId): void
+    {
+        $radio = $type === \Common\Form\Element\DynamicRadio::class
+            ? new $type(m::mock(\Common\Service\Data\PluginManager::class), 'answer')
+            : new $type('answer');
+        $radio->setLabel('Question');
+        $radio->setOption('fieldset-attributes', ['id' => 'question-wrapper']);
+        $radio->setValueOptions([
+            'Y' => [
+                'value' => 'Y',
+                'label' => 'Yes',
+                'attributes' => $explicitOptionId ? ['id' => 'first-answer'] : [],
+            ],
+            'N' => 'No',
+        ]);
+        $fields = new \Laminas\Form\Fieldset('fields');
+        $fields->add($radio);
+        $form = new Form();
+        $form->add($fields);
+        $form->setMessages(['fields' => ['answer' => ['isEmpty' => 'Choose an answer']]]);
+        $summaryBefore = $this->sut->__invoke($form);
+
+        $form->prepare();
+        $translator = new \CommonTest\Common\Util\DummyTranslator();
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $helpers = $view->getHelperPluginManager();
+        $helpers->configure((new \Laminas\Form\ConfigProvider())->getViewHelperConfig());
+        $radioHelper = new \Common\Form\View\Helper\FormRadio();
+        $radioHelper->setView($view);
+        $helpers->setService('formradio', $radioHelper);
+        $helpers->setService(
+            'form_element_errors',
+            new \Common\Form\View\Helper\FormElementErrors(new FormElementMessageFormatter($translator), $translator)
+        );
+        $renderer = new \Common\Form\View\Helper\FormElement();
+        $renderer->setView($view);
+        $markup = $renderer->render($radio);
+
+        foreach ([$summaryBefore, $this->sut->__invoke($form)] as $summary) {
+            $document = new \DOMDocument();
+            $document->loadHTML($summary . $markup);
+            $xpath = new \DOMXPath($document);
+            $target = substr($xpath->evaluate('string(//a/@href)'), 1);
+            $this->assertNotSame('', $target);
+            $this->assertSame(
+                $xpath->evaluate('string((//input[@type="radio"])[1]/@id)'),
+                $target
+            );
+            $this->assertSame(1, $xpath->query('//input[@id="' . $target . '"]')->length);
+        }
+    }
+
+    public static function radioAnchorProvider(): array
+    {
+        $cases = [];
+        foreach ([Element\Radio::class, Radio::class, \Common\Form\Element\DynamicRadio::class] as $type) {
+            foreach ([false, true] as $explicitOptionId) {
+                $cases[$type . ($explicitOptionId ? ' explicit option ID' : ' default option ID')] = [$type, $explicitOptionId];
+            }
+        }
+        return $cases;
     }
 
     public function testNestedCollectionAnchorExcludesValidatorKeys(): void
@@ -686,6 +805,7 @@ final class FormErrorsTest extends MockeryTestCase
 
         $element = $this->setUpElement();
         $element->setOption('short-label', 'foo-label');
+        $element->setAttribute('id', 'foo-id');
         $element->setOption('fieldset-attributes', ['id' => 'foo-id']);
 
         // Expectations
@@ -1028,7 +1148,8 @@ final class FormErrorsTest extends MockeryTestCase
     #[\Override]
     protected function setUpDefaultServices(ServiceManager $serviceManager): ServiceManager
     {
-        $serviceManager->setService(TranslatorInterface::class, $this->setUpTranslator());
+        $translator = $this->setUpTranslator();
+        $serviceManager->setService('translator', $translator);
         $serviceManager->setFactory(FormElementMessageFormatter::class, new FormElementMessageFormatterFactory());
         $serviceManager->setService(static::VALIDATOR_MANAGER, m::mock(ValidatorPluginManager::class));
         return $serviceManager;

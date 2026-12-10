@@ -95,6 +95,22 @@ final class FormElementErrorsTest extends MockeryTestCase
         $this->assertSame($expectedMarkup, $markup);
     }
 
+    public function testRenderTranslatesTheErrorPrefix(): void
+    {
+        $translator = m::mock(TranslatorInterface::class);
+        $translator->shouldReceive('translate')->andReturnUsing(
+            static fn(string $message): string => $message === 'Error' ? 'Gwall' : $message
+        );
+        $element = new Element('test');
+        $element->setMessages(['Message']);
+        $sut = new FormElementErrors(new FormElementMessageFormatter($translator), $translator);
+
+        $this->assertStringContainsString(
+            '<span class="govuk-visually-hidden">Gwall:</span>',
+            $sut->render($element)
+        );
+    }
+
     #[\PHPUnit\Framework\Attributes\DataProvider('multipleMessagesProvider')]
     public function testRenderMultipleMessages(array $messages, ?string $elementId, array $attributes, string $expectedId, string $expectedClass): void
     {

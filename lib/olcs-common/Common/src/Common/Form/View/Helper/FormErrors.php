@@ -3,11 +3,9 @@
 namespace Common\Form\View\Helper;
 
 use Common\Form\Elements\Types\PostcodeSearch;
-use Common\Form\Elements\Types\Radio;
 use Common\Form\Elements\Validators\Messages\FormElementMessageFormatter;
 use Laminas\Form\Element\DateSelect;
 use Laminas\Form\Element\MultiCheckbox;
-use Laminas\Form\Element\Radio as LaminasRadio;
 use Laminas\Form\ElementInterface;
 use Laminas\Form\View\Helper\AbstractHelper;
 use Laminas\Form\FormInterface;
@@ -199,31 +197,12 @@ class FormErrors extends AbstractHelper
             return ($element->getAttribute('id') ?: ($fallbackName ?? $element->getName())) . '_' . $part;
         }
 
-        if ($element instanceof Radio) {
-            $valueOptions = $element->getValueOptions();
-            $firstOption = reset($valueOptions);
-            $radioId = is_array($firstOption) ? ($firstOption['attributes']['id'] ?? null) : null;
-            if (!empty($radioId)) {
-                return $radioId;
-            }
-        }
-
-        if ($element instanceof MultiCheckbox && !($element instanceof LaminasRadio)) {
+        // Radio extends MultiCheckbox; both groups link to their first answer.
+        if ($element instanceof MultiCheckbox) {
             $options = $element->getValueOptions();
             $firstOption = reset($options);
             return (is_array($firstOption) ? ($firstOption['attributes']['id'] ?? null) : null)
                 ?? ($element->getAttribute('id') ?: ($fallbackName ?? $element->getName()));
-        }
-
-        $fieldsetAttributes = $element->getOption('fieldset-attributes');
-        if (isset($fieldsetAttributes['id'])) {
-            return $fieldsetAttributes['id'];
-        }
-
-        $labelAttributes = $element->getOption('label_attributes');
-
-        if (isset($labelAttributes['id'])) {
-            return $labelAttributes['id'];
         }
 
         $id = $element->getAttribute('id');

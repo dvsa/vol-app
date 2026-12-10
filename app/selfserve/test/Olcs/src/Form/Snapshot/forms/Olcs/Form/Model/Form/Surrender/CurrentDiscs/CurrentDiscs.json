@@ -36,7 +36,8 @@
             "spec": {
               "name": "header",
               "options": {
-                "hint": "Select all options that are relevant to your discs."
+                "hint": "Select all options that are relevant to your discs.",
+                "error-anchor": "surrender-discs-in-possession"
               },
               "attributes": {
                 "value": "markup-licence-surrender-current-disc-form-header"
@@ -62,7 +63,8 @@
               "name": "inPossession",
               "type": "OlcsCheckbox",
               "attributes": {
-                "class": "govuk-checkboxes__input"
+                "class": "govuk-checkboxes__input",
+                "id": "surrender-discs-in-possession"
               },
               "options": {
                 "label": "licence.surrender.current_discs.in_possession.label",

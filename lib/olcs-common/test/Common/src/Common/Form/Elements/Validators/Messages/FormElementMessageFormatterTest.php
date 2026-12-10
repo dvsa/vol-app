@@ -98,6 +98,50 @@ final class FormElementMessageFormatterTest extends MockeryTestCase
         self::assertSame('DOB: Other error', $formatter->formatElementMessage($element, 'Other error'));
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('pastDateMessages')]
+    public function testPastDateMessagesAreTranslatedWithoutShortLabel(string $key, string $translation): void
+    {
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('translate')->willReturnCallback(
+            static fn(string $message): string => $message === $key ? $translation : $message
+        );
+        $formatter = new FormElementMessageFormatter($translator);
+        $element = new \Laminas\Form\Element('date', ['short-label' => 'Some date']);
+
+        self::assertSame($translation, $formatter->formatElementMessage($element, $key, 'inFuture'));
+        self::assertSame($translation, $formatter->formatElementMessage($element, $translation, 'inFuture'));
+        self::assertSame(
+            'Some date: This date should be in the future',
+            $formatter->formatElementMessage($element, 'This date should be in the future', 'inFuture')
+        );
+    }
+
+    public static function pastDateMessages(): array
+    {
+        return [
+            'generic' => ['validation.date.must-be-in-the-past', 'Date must be in the past'],
+            'date of birth' => ['validation.date-of-birth.must-be-in-the-past', 'Date of birth must be in the past'],
+        ];
+    }
+
+    public function testDateMessageUsesLabelWithMissingTranslationProcessor(): void
+    {
+        $translator = new \Laminas\I18n\Translator\Translator();
+        $translator->enableEventManager();
+        $processor = new \Dvsa\Olcs\Utils\Translation\MissingTranslationProcessor(
+            $this->createStub(\Laminas\View\Renderer\RendererInterface::class),
+            $this->createStub(\Laminas\View\Resolver\ResolverInterface::class),
+        );
+        $processor->attach($translator->getEventManager());
+        $formatter = new FormElementMessageFormatter($translator);
+        $element = new \Laminas\Form\Element('interimStart', ['label' => 'Interim start date']);
+
+        self::assertSame(
+            'Interim start date must include a month',
+            $formatter->formatElementMessage($element, '{{fieldLabel}} must include a month', 'dateIncomplete')
+        );
+    }
+
     #[\PHPUnit\Framework\Attributes\Test]
     public function getReplacementForIsCallable(): void
     {
@@ -530,7 +574,9 @@ prefix/suffix curly braces so that they no longer get correctly replaced.')]
     #[\Override]
     protected function setUpDefaultServices(ServiceManager $serviceManager): ServiceManager
     {
-        $serviceManager->setService(TranslatorInterface::class, $this->setUpDefaultTranslator());
+        $translator = $this->setUpDefaultTranslator();
+        $serviceManager->setService('translator', $translator);
+        $serviceManager->setService(TranslatorInterface::class, $translator);
         $serviceManager->setService(static::VALIDATOR_MANAGER, m::mock(ValidatorPluginManager::class));
         $serviceManager->setFactory(FormElementMessageFormatter::class, new FormElementMessageFormatterFactory());
         return $serviceManager;

@@ -1222,6 +1222,31 @@ final class TableBuilderTest extends MockeryTestCase
         $table->renderActions();
     }
 
+    public function testEmptySafetyTableRendersAddButtonWithErrorAnchorId(): void
+    {
+        $table = $this->getMockTableBuilder(
+            ['isInternalReadOnly'],
+            [
+                $this->getMockServiceLocator(),
+                $this->getMockPermissionService(),
+                $this->getMockTranslator(),
+                $this->getMockUrlHelperService(),
+                ['tables' => ['partials' => ['html' => __DIR__ . '/../../../../../../Common/view/table/']]],
+                $this->mockFormatterPluginManager,
+            ]
+        );
+        $table->method('isInternalReadOnly')->willReturn(false);
+        $config = require __DIR__ . '/../../../../../../Common/src/Common/Table/Tables/lva-safety.table.php';
+        $table->setType(TableBuilder::TYPE_FORM_TABLE)
+            ->setRows([])
+            ->setSettings($config['settings']);
+
+        $markup = $table->renderActions();
+
+        self::assertStringContainsString('id="add"', $markup);
+        self::assertStringContainsString('Add safety inspector', $markup);
+    }
+
     /**
      * Test renderActions
      */

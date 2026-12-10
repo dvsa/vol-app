@@ -38,9 +38,7 @@
       "spec": {
         "name": "uploadedFileCount",
         "options": {
-          "fieldset-attributes": {
-            "id": "advertisements[file][file]"
-          }
+          "error-anchor": "advertisements[file][file]"
         },
         "attributes": {
           "required": false,
