@@ -9,6 +9,7 @@
 namespace Common\Form\View\Helper;
 
 use Common\Form\Elements\Types\AbstractInputSearch;
+use Common\Form\Elements\Types\AttachFilesButton;
 use Common\Form\Elements\Types\CheckboxAdvanced;
 use Common\Form\Elements\Types\CompanyNumber;
 use Common\Form\Elements\Types\FileUploadList;
@@ -173,6 +174,35 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
             ));
         }
 
+        $uploadInput = null;
+        if (!$readOnly && $element instanceof FieldsetInterface && $element->has('file')) {
+            $file = $element->get('file');
+            if ($file instanceof AttachFilesButton) {
+                $uploadInput = $file;
+                if (!$file->getAttribute('id')) {
+                    $file->setAttribute('id', $file->getName());
+                }
+
+                $describedBy = $file->getAttribute('aria-describedby');
+                if (!empty($hint)) {
+                    $describedBy = AriaDescribedBy::merge($describedBy, $hintId);
+                }
+                foreach (['fileCount', '__messages__'] as $errorFieldName) {
+                    if ($element->has($errorFieldName)) {
+                        $errorField = $element->get($errorFieldName);
+                        if ($errorField->getMessages() !== []) {
+                            $errorsHelper = $this->view->plugin('form_element_errors');
+                            assert($errorsHelper instanceof FormElementErrors);
+                            $describedBy = AriaDescribedBy::merge($describedBy, $errorsHelper->getErrorId($errorField));
+                        }
+                    }
+                }
+                if ($describedBy) {
+                    $file->setAttribute('aria-describedby', $describedBy);
+                }
+            }
+        }
+
         foreach ($element->getIterator() as $elementOrFieldset) {
             // Check if this element class has a bespoke view helper
             foreach ($this->classMap as $class => $helperName) {
@@ -203,7 +233,7 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
             $markup .= $templateMarkup;
         }
 
-        $fieldsetWrapper = $element->getOption('wrapperElement') ?: 'fieldset';
+        $fieldsetWrapper = $uploadInput ? 'div' : ($element->getOption('wrapperElement') ?: 'fieldset');
 
         // Every collection is wrapped by a fieldset if needed
         if ($element->getOption('shouldWrap') || $this->shouldWrap) {
@@ -227,15 +257,24 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                     $label = sprintf('<h1 class="govuk-fieldset__heading">%s</h1>', $label);
                 }
 
-                $legendAttributesString = $this->createAttributesString($element->getLabelAttributes());
+                $labelAttributes = $element->getLabelAttributes();
+                $legendAttributesString = $this->createAttributesString($labelAttributes);
+                if ($uploadInput) {
+                    $legendAttributesString .= ' for="' . $this->getEscapeHtmlAttrHelper()($uploadInput->getAttribute('id')) . '"';
+                    $legendAttributesString = ltrim($legendAttributesString);
+                }
 
                 if ($legendAttributesString !== '' && $legendAttributesString !== '0') {
                     $legendAttributesString = ' ' . $legendAttributesString;
                 }
 
-                $legend = $element->getOption('label-as-heading') === true
-                    ? sprintf('<h2 class="legend">%s</h2>', $label)
-                    : sprintf('<legend%s>%s</legend>', $legendAttributesString, $label);
+                if ($uploadInput) {
+                    $legend = sprintf('<label%s>%s</label>', $legendAttributesString, $label);
+                } else {
+                    $legend = $element->getOption('label-as-heading') === true
+                        ? sprintf('<h2 class="legend">%s</h2>', $label)
+                        : sprintf('<legend%s>%s</legend>', $legendAttributesString, $label);
+                }
             }
 
             $subtitle = $element->getOption('subtitle');
@@ -250,7 +289,7 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                 $attributes['data-group'] = $fieldsetName;
             }
 
-            if (!empty($hint)) {
+            if (!empty($hint) && !$uploadInput) {
                 $attributes['aria-describedby'] = $hintId;
             }
 
