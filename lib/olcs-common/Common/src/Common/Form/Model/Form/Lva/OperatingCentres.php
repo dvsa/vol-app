@@ -11,7 +11,7 @@ class OperatingCentres
 {
     #[Form\Name('table')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Table')]
-    #[Form\Options(['error-anchor' => 'add'])]
+    #[Form\Options(['error-anchor' => 'add', 'wrapperElement' => 'div'])]
     public $table;
 
     #[Form\Name('dataTrafficArea')]

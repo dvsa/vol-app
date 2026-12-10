@@ -310,11 +310,17 @@ final class FormCollectionTest extends MockeryTestCase
 
     public function testCompanyNumberInputDescribesItsHint(): void
     {
-        $element = new CompanyNumber('companyNumber');
-        $element->setLabel('Company number');
-        $input = $element->get('company_number');
-        $input->setAttribute('id', 'company-number-input');
-        $element->prepareElement(new Form());
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\BusinessDetails::class
+            )
+        );
+        $element = (new \Laminas\Form\Factory())->createFieldset($spec['fieldsets'][0]['spec']);
+        $form = new Form();
+        $data = new Fieldset('data');
+        $data->add($element);
+        $form->add($data);
+        $form->prepare();
 
         $viewHelper = $this->prepareViewHelper(true);
         $view = $viewHelper->getView();
@@ -326,12 +332,13 @@ final class FormCollectionTest extends MockeryTestCase
         $viewHelper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
 
         $document = new \DOMDocument();
-        $document->loadHTML($viewHelper($element, true));
+        $markup = $viewHelper($element, true);
+        $document->loadHTML($markup);
         $xpath = new \DOMXPath($document);
 
         self::assertSame(
             'company-number-hint',
-            $xpath->evaluate('string(//input[@id="company-number-input"]/@aria-describedby)')
+            $xpath->evaluate('string(//input[@id="company_number"]/@aria-describedby)')
         );
         self::assertSame(1, $xpath->query('//div[@id="company-number-hint" and @class="field hint"]')->length);
         self::assertSame(0, $xpath->query('//*[@id="company-number-hint"]/*')->length);
@@ -339,6 +346,41 @@ final class FormCollectionTest extends MockeryTestCase
             'selfserve-business-registered-company-description',
             $xpath->evaluate('string(//*[@id="company-number-hint"])')
         );
+        self::assertSame(1, $xpath->query('//div[@data-group="data[companyNumber]"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-company-number-lookup="true"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset | //legend')->length);
+        self::assertSame(1, $xpath->query('//label[@for="company_number" and @class="legend"]')->length, $markup);
+
+        $element->setMessages([['Invalid company number']]);
+        $document->loadHTML($viewHelper($element, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//div[@class="validation-wrapper"]//div[@data-company-number-lookup="true"]')->length);
+    }
+
+    public function testCollectionCanLabelAChildInput(): void
+    {
+        $element = new Fieldset('search');
+        $element->setLabel('Search');
+        $element->setOption('wrapperElement', 'div');
+        $element->setLabelAttributes(['for' => 'query', 'class' => 'question', 'title' => 'Search "here"']);
+        $input = new \Laminas\Form\Element\Text('query');
+        $input->setAttribute('id', 'query');
+        $element->add($input);
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($element, true));
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//div[@data-group="search"]/label[@for="query" and text()="Search"]')->length);
+        self::assertSame(1, $xpath->query('//input[@id="query"]')->length);
+        $label = $xpath->query('//label[@for="query"]')->item(0);
+        self::assertSame('question', $label->getAttribute('class'));
+        self::assertSame('Search "here"', $label->getAttribute('title'));
     }
 
     public function testContextualPostcodeSearchHasVisibleLabelAndNoFieldset(): void

@@ -258,19 +258,18 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                 }
 
                 $labelAttributes = $element->getLabelAttributes();
-                $legendAttributesString = $this->createAttributesString($labelAttributes);
                 if ($uploadInput) {
-                    $legendAttributesString .= ' for="' . $this->getEscapeHtmlAttrHelper()($uploadInput->getAttribute('id')) . '"';
-                    $legendAttributesString = ltrim($legendAttributesString);
+                    $labelAttributes['for'] = $uploadInput->getAttribute('id');
                 }
 
-                if ($legendAttributesString !== '' && $legendAttributesString !== '0') {
-                    $legendAttributesString = ' ' . $legendAttributesString;
-                }
-
-                if ($uploadInput) {
-                    $legend = sprintf('<label%s>%s</label>', $legendAttributesString, $label);
+                if (!empty($labelAttributes['for'])) {
+                    $labelHelper = $this->view->plugin('form_label');
+                    $legend = $labelHelper->openTag($labelAttributes) . $label . $labelHelper->closeTag();
                 } else {
+                    $legendAttributesString = $this->createAttributesString($labelAttributes);
+                    if ($legendAttributesString !== '' && $legendAttributesString !== '0') {
+                        $legendAttributesString = ' ' . $legendAttributesString;
+                    }
                     $legend = $element->getOption('label-as-heading') === true
                         ? sprintf('<h2 class="legend">%s</h2>', $label)
                         : sprintf('<legend%s>%s</legend>', $legendAttributesString, $label);

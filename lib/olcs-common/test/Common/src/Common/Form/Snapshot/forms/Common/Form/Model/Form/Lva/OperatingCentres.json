@@ -55,7 +55,8 @@
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
         "options": {
-          "error-anchor": "add"
+          "error-anchor": "add",
+          "wrapperElement": "div"
         }
       }
     },

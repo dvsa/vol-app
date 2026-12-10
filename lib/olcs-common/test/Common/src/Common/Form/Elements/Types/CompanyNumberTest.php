@@ -17,5 +17,17 @@ final class CompanyNumberTest extends \PHPUnit\Framework\TestCase
             'application_your-business_business-details.data.company_number',
             $element->get('company_number')->getAttribute('aria-label')
         );
+        $this->assertSame('company_number', $element->get('company_number')->getAttribute('id'));
+    }
+
+    public function testRenderingOptionsSurviveFactoryConfiguration(): void
+    {
+        $element = new CompanyNumber();
+        $element->setOptions(['label_attributes' => ['class' => 'existing']]);
+        $element->setOptions(['label' => 'Company number']);
+
+        self::assertSame('div', $element->getOption('wrapperElement'));
+        self::assertSame('company_number', $element->getLabelAttributes()['for']);
+        self::assertSame('existing legend', $element->getLabelAttributes()['class']);
     }
 }
